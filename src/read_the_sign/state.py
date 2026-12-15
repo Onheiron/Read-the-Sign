@@ -34,6 +34,12 @@ class RunState:
     offer_rerolls: int = 3
     claimed: list[str] = field(default_factory=list)  # rewards already given
     over: bool = False
+    # Story (feature flag "story")
+    quest_done: list[str] = field(default_factory=list)
+    quest_events: list[str] = field(default_factory=list)  # "trigger|target" already happened
+    pending_rewards: list[list[str]] = field(default_factory=list)  # [source, key]
+    ending: str | None = None
+    title: str | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -59,4 +65,9 @@ class RunState:
             offer_rerolls=int(data.get("offer_rerolls", 3)),
             claimed=list(data.get("claimed", [])),
             over=bool(data.get("over", False)),
+            quest_done=list(data.get("quest_done", [])),
+            quest_events=list(data.get("quest_events", [])),
+            pending_rewards=[list(p) for p in data.get("pending_rewards", [])],
+            ending=data.get("ending"),
+            title=data.get("title"),
         )

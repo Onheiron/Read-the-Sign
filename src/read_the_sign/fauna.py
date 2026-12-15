@@ -80,8 +80,9 @@ def spawn(
     visible: set[tuple[int, int]],
     period: str,
     r: random.Random,
+    calm: bool = False,
 ) -> list[dict]:
-    """Creatures around the player on arrival at a spot."""
+    """Creatures around the player on arrival at a spot. `calm` keeps hunters away (the first day)."""
     out: list[dict] = []
     tiles = [t for t in visible if world.walkable(*t)]
     is_night = period in ("night", "dusk")
@@ -94,6 +95,7 @@ def spawn(
             fits = [
                 s for s in species
                 if biome in s.biomes and (s.active == "any" or (s.active == "night") == is_night)
+                and not (calm and s.temperament == "aggressive")
             ]
             if fits:
                 s = r.choice(fits)

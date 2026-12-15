@@ -25,7 +25,16 @@ peoples, perception rolls, reroll and back):
   with six rarities, as in Birds vs Bats; you can reroll an offer a few
   times per run.
 
-Next: the story, a quest graph with difficulty tiers (M3).
+M3 adds the story: a quest graph generated from the planet and the run.
+Find the village, hear of the Ancients from the elder, recover fragments
+of a key from three ruins or from the guardian of the farthest one, read
+the standing stone with two fragments, and climb to the spire at the
+highest point of the planet, where you decide what to do with the
+signal. The ending and your build give your avatar a title (Herald the
+Unseen, Keeper Beastbane...). The village also gives side quests. Steps
+open in tiers, and anything you did before a step opened still counts.
+
+Next: the ship between runs, persistent avatars and planets (M4).
 
 ## Run it
 

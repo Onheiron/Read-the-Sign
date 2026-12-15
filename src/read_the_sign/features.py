@@ -19,6 +19,8 @@ DEFAULTS: dict[str, bool] = {
     "time": True,
     # M2: fauna, a village, turn-based combat, cards
     "life": True,
+    # M3: the quest graph, endings and titles
+    "story": True,
 }
 
 _overrides: dict[str, bool] = {}

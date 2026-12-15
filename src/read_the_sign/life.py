@@ -130,14 +130,24 @@ class CombatScene(Scene):
         self.write(f"The {self.species.short()} falls still.")
         line = f"Defeated {self.species.look()}."
         self.state.journal.append(line)
+        notify = getattr(self.back, "notify", None)
+        if notify:
+            notify("defeat", self.species.id)
+            notify("defeat", self.creature["id"])
         source = SIZES[self.species.size]["reward"]
         return reward_scene(self.state, self.write, source, f"fight:{self.state.roll_count}:{self.creature['id']}", self.back)
+
+
+def resume(scene: Scene) -> Scene:
+    """Go back to a scene, letting it hand over anything waiting (more rewards, an ending)."""
+    hook = getattr(scene, "resume", None)
+    return hook() if hook else scene
 
 
 def reward_scene(state: RunState, write: Write, source: str, key: str, back: Scene) -> Scene:
     """A card offer for a reward, given once per key."""
     if key in state.claimed:
-        return back
+        return resume(back)
     state.claimed.append(key)
     assert state.character is not None
     c = Character.from_dict(state.character)
@@ -169,7 +179,7 @@ class CardOfferScene(Scene):
         out = [Action(cards.describe_card(cid, rar), self._take(cid, rar)) for cid, rar in self.cards]
         if self.state.offer_rerolls > 0:
             out.append(Action(f"Reroll these cards ({self.state.offer_rerolls} left this run)", self._reroll))
-        out.append(Action("Take nothing", lambda: self.back))
+        out.append(Action("Take nothing", lambda: resume(self.back)))
         return out
 
     def _take(self, card_id: str, rarity: str):
@@ -182,7 +192,7 @@ class CardOfferScene(Scene):
             self.state.hp = min(c.hp_max, self.state.hp + effects.get("heal", 0))
             self.state.attention = min(self.state.attention, c.attention_max)
             self.write(f"You take {cards.BY_ID[card_id].name}.")
-            return self.back
+            return resume(self.back)
 
         return run
 

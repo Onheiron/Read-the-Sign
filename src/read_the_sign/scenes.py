@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from . import clock, features, grammar, rng
+from . import clock, features, grammar, quest, rng
 from .character import Character
 from .fauna import DOING, SIZES, Species, generate_species, spawn
 from .game import Action, Scene, Write
@@ -66,7 +66,9 @@ class CreationScene(Scene):
             self.state.attention = character.attention_max
             self.state.journal.append(f"Landed on {self.world.name} as {name}, one of the {self.race.name}.")
             self.write(f"\nYour lander touches down. You step out onto {self.world.name}.")
-            return WorldScene(self.state, self.write, self.world)
+            scene = WorldScene(self.state, self.write, self.world)
+            scene.notify("landed", "")
+            return scene
 
         return run
 
@@ -77,6 +79,9 @@ class WorldScene(Scene):
         self.world = world
         self.life = features.enabled("life")
         self.species: dict[str, Species] = {s.id: s for s in generate_species(world)} if self.life else {}
+        self.story = (
+            quest.generate(world, generate_species(world), state.event_seed) if features.enabled("story") else None
+        )
         if state.hp < 0 and state.character is not None:
             state.hp = self.character.hp_max
         if not state.rolls:
@@ -154,6 +159,59 @@ class WorldScene(Scene):
         return describe(self.current(), self.world, r)
 
     def actions(self) -> list[Action]:
+        return [Action(a.label, self._then_resume(a.run)) for a in self._actions()]
+
+    def _then_resume(self, run):
+        def wrapped() -> Scene | None:
+            result = run()
+            if result is None and (self.state.pending_rewards or self.state.ending == "pending"):
+                return self.resume()
+            return result
+
+        return wrapped
+
+    def resume(self) -> Scene:
+        """Back in the world: hand over waiting rewards, or the ending."""
+        if self.state.pending_rewards:
+            source, key = self.state.pending_rewards.pop(0)
+            return reward_scene(self.state, self.write, source, key, self)
+        if self.state.ending == "pending":
+            return EndingScene(self.state, self.write, self.world, self)
+        return self
+
+    def notify(self, trigger: str, target: str) -> None:
+        """A game event: complete the quest steps it matches."""
+        if self.story is None:
+            return
+        for step in quest.on_event(self.story, self.state, trigger, target):
+            if step.id == "spire":
+                self.state.ending = "pending"
+                continue
+            self.write(step.done_text)
+            self._note(("Done: " if step.main else "Side quest done: ") + step.objective)
+        opened = [s for s in quest.open_steps(self.story, self.state) if f"Goal: {s.objective}" not in self.state.journal]
+        for s in opened:
+            self.state.journal.append(f"Goal: {s.objective}")
+            self.write(f"New goal: {s.objective}")
+
+    def _pull_target(self) -> tuple[int, int] | None:
+        """Once the key is whole enough, its fragments pull toward the next place of the main story."""
+        if not self.story:
+            return None
+        open_ids = {s.id: s for s in quest.open_steps(self.story, self.state)}
+        for sid in ("decipher", "spire"):
+            step = open_ids.get(sid)
+            if step and step.target:
+                x, y = map(int, step.target.split(","))
+                return (x, y)
+        return None
+
+    def objectives(self) -> list[str]:
+        if self.story is None:
+            return []
+        return [("" if s.main else "(side) ") + s.objective for s in quest.open_steps(self.story, self.state)]
+
+    def _actions(self) -> list[Action]:
         facts = self.current()
         out: list[Action] = []
         here = {f.kind: f for f in facts if f.distance == 0}
@@ -192,6 +250,11 @@ class WorldScene(Scene):
             out.append(Action(label, self._travel(f.pos)))
         if not moves:
             out.append(Action("Wander", self._wander))
+        pull = self._pull_target()
+        if pull:
+            d = self.world.direction_to(self.pos, pull)
+            if d:
+                out.append(Action(f"Follow the fragments' pull, {d}", self._travel(pull)))
 
         out.append(Action(f"Look around again ({self._cost_word()})", self._reroll))
         if self.state.roll_ptr > 0:
@@ -269,6 +332,15 @@ class WorldScene(Scene):
         c = self.character
         self.write(f"{c.name}, one of the {c.race}.")
         self.write("  " + "  ".join(f"{s} {v}" for s, v in c.stats.items()))
+        goals = self.objectives()
+        if goals:
+            self.write("Goals:")
+            for g in goals:
+                self.write(f"  * {g}")
+        if self.life:
+            names = [c["id"] for c in self.character.cards]
+            if names:
+                self.write("Cards: " + ", ".join(names))
         self.write("Journal:")
         for line in self.state.journal[-8:]:
             self.write(f"  - {line}")
@@ -283,9 +355,17 @@ class WorldScene(Scene):
         period = clock.moment(self.state.turn).period if features.enabled("time") else "day"
         r = rng.stream(self.state.event_seed, "spawn", str(self.state.roll_count))
         seen = visible_tiles(self.world, self.pos, self._radius())
-        self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r)
+        calm = self.state.turn < 24  # the first day is quiet: no hunters near the landing site
+        self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r, calm)
+        self._spawn_guardian()
         self._new_roll()
         lm = self.world.landmarks.get(self.pos)
+        if lm:
+            self.notify("reach", quest.key(self.pos))
+        if self.story and math.dist(self.pos, self.story.spire) <= 1.5:
+            self.notify("reach", quest.key(self.story.spire))
+            if self.state.ending == "pending":
+                return self.resume()
         if lm and lm.kind == "village" and f"village:{lm.pos}" not in self.state.claimed:
             self.write(f"Villagers come out to meet you. This is {lm.name}. They give you food and a small gift.")
             self._note(f"Reached the village {lm.name}.")
@@ -293,14 +373,31 @@ class WorldScene(Scene):
             return reward_scene(self.state, self.write, "village", f"village:{lm.pos}", self)
         return self._ambush()
 
+    def _spawn_guardian(self) -> None:
+        story = self.story
+        if not story or not story.guardian_ruin or not story.guardian_species:
+            return
+        if "elder" not in self.state.quest_done or "guardian" in self.state.quest_done:
+            return
+        if any(k["id"] == "guardian" for k in self.state.creatures):
+            return
+        if math.dist(self.pos, story.guardian_ruin) > 4:
+            return
+        gx, gy = story.guardian_ruin
+        spots = [t for t in self.world.neighbours(gx, gy) if self.world.walkable(*t) and t != self.pos] or [story.guardian_ruin]
+        self.state.creatures.append(
+            {"id": "guardian", "species": story.guardian_species, "pos": list(spots[0]), "hp": 30, "guardian": True}
+        )
+
     def _ambush(self) -> Scene | None:
         c = self.character
         for k in self.state.creatures:
             sp = self.species[k["species"]]
-            if sp.temperament != "aggressive" or math.dist(self.pos, k["pos"]) > 2.5:
+            fierce = sp.temperament == "aggressive" or k.get("guardian")
+            if not fierce or math.dist(self.pos, k["pos"]) > 2.5:
                 continue
             r = rng.stream(self.state.event_seed, "ambush", k["id"], str(self.state.roll_count))
-            if r.random() + 0.07 * c.mod("Stealth") < 0.55:
+            if r.random() + 0.07 * c.mod("Stealth") < 0.35:
                 return CombatScene(self.state, self.write, k, sp, self, ambush=True)
         return None
 
@@ -382,6 +479,10 @@ class WorldScene(Scene):
         if lm is None:
             return
         self.state.turn += 1
+        before = len(self.state.quest_done)
+        self.notify("talk", quest.key(self.pos))
+        if len(self.state.quest_done) > before:
+            return
         r = rng.stream(self.state.event_seed, "talk", str(self.state.turn))
         if r.random() + 0.08 * self.character.mod("Presence") < 0.45:
             self.write("The villagers answer politely, but tell you nothing of use.")
@@ -489,6 +590,7 @@ class WorldScene(Scene):
                 kind = lm.inscription[0] if lm.inscription else "ruin"
                 self.write(f"You puzzle it out: it points {d}, toward a {kind} called {name}.")
                 self._note(f"A signpost points {d} toward the {kind} {name}.")
+                self.notify("read", quest.key(lm.pos))
             else:
                 self.write("The letters mean nothing to you yet.")
         elif lm.kind == "stone":
@@ -497,12 +599,18 @@ class WorldScene(Scene):
             if r.random() + 0.08 * c.mod("Intellect") >= 0.6:
                 self.write(f"You recognise a name among them: {lm.name}.")
                 self._note(f"A standing stone bears the name {lm.name}.")
+                self.notify("decipher", quest.key(lm.pos))
             else:
                 self.write("Whatever it remembers, it keeps to itself.")
         else:
             if r.random() + 0.05 * c.mod("Perception") + 0.05 * c.mod("Luck") >= 0.55:
                 self.write(f"Under the rubble you find a carved lintel. One word repeats on it: {lm.name}.")
                 self._note(f"Found the ruin {lm.name}.")
+                before = len(self.state.quest_done)
+                self.notify("search", quest.key(lm.pos))
+                if len(self.state.quest_done) > before:
+                    self.state.claimed.append(f"ruin:{lm.pos}")  # the quest reward replaces the ruin's
+                    return None
                 if self.life:
                     self.write("Behind the lintel, something old and humming is waiting for you.")
                     return reward_scene(self.state, self.write, "ruin", f"ruin:{lm.pos}", self)
@@ -517,3 +625,65 @@ class WorldScene(Scene):
     def _note(self, line: str) -> None:
         if line not in self.state.journal:
             self.state.journal.append(line)
+
+
+ENDINGS = {
+    "wake": ("Herald", "You wake the signal. Light pours from the spire into the sky, and far above, your ship answers."),
+    "silence": ("Keeper", "You silence the signal. The spire goes dark, and the planet keeps its secret a while longer."),
+    "rewrite": ("Archivist", "You rewrite the signal. It will tell the stars the story of this people, not of the Ancients."),
+}
+EPITHETS = {
+    "Vigor": "the Strong", "Agility": "the Swift", "Perception": "the Watchful", "Intellect": "the Learned",
+    "Presence": "the Beloved", "Luck": "the Lucky", "Attention": "the Patient", "Stealth": "the Unseen",
+}
+
+
+def title_for(state: RunState, ending: str) -> str:
+    """A title from the ending and the build: what kind of explorer the run made."""
+    assert state.character is not None
+    c = Character.from_dict(state.character)
+    defeats = sum(line.startswith("Defeated") for line in state.journal)
+    if defeats >= 5:
+        epithet = "Beastbane"
+    elif len(state.known_species) >= 5:
+        epithet = "the Naturalist"
+    elif sum(1 for card in c.cards if card["id"] in ("berserker", "gambler")) >= 2:
+        epithet = "the Cursed"
+    else:
+        best = max(c.stats, key=lambda k: (c.stats[k], k))
+        epithet = EPITHETS[best]
+    return f"{ENDINGS[ending][0]} {epithet}"
+
+
+class EndingScene(Scene):
+    def __init__(self, state: RunState, write: Write, world: World, back: Scene) -> None:
+        super().__init__(state, write)
+        self.world = world
+        self.back = back
+
+    def header(self) -> str:
+        return "[The spire]"
+
+    def describe(self) -> str:
+        return (
+            f"At the highest point of {self.world.name}, half buried in ice, a spire of black glass hums under your hand. "
+            "The fragments of the key click into place. The signal is yours to decide."
+        )
+
+    def actions(self) -> list[Action]:
+        out = [Action("Wake the signal", self._end("wake")), Action("Silence the signal", self._end("silence"))]
+        if self.back.character.stats["Intellect"] >= 6:
+            out.append(Action("Rewrite the signal (you understand enough of their language)", self._end("rewrite")))
+        return out
+
+    def _end(self, ending: str):
+        def run() -> None:
+            self.state.ending = ending
+            self.state.title = title_for(self.state, ending)
+            day = clock.moment(self.state.turn).day
+            self.write(ENDINGS[ending][1])
+            self.write(f"After {day} days on {self.world.name}, your avatar earns a title: {self.state.title}.")
+            self.state.journal.append(f"Ending: {ending}. Title: {self.state.title}.")
+            self.state.over = True
+
+        return run
