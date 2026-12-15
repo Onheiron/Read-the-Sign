@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from . import rng
+from . import features, grammar, rng
 from .character import Character
 from .game import Action, Scene, Write
 from .narration import describe, short_name
@@ -112,6 +112,8 @@ class WorldScene(Scene):
     def describe(self) -> str:
         entry = self.state.rolls[self.state.roll_ptr]
         r = rng.stream(self.state.event_seed, "narrate", str(entry["n"]))
+        if features.enabled("narration2"):
+            return grammar.describe(self.current(), self.world, r)
         return describe(self.current(), self.world, r)
 
     def actions(self) -> list[Action]:

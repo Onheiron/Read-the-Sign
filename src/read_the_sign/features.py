@@ -13,6 +13,8 @@ import os
 DEFAULTS: dict[str, bool] = {
     # M1 vertical slice: generated planet, character creation, perception rolls.
     "world": True,
+    # M2: grammar-based narration (grouped facts, distance bands)
+    "narration2": True,
 }
 
 _overrides: dict[str, bool] = {}
