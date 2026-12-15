@@ -2,12 +2,14 @@
 
 A planet has two seeds: the build seed (geography, languages, history),
 fixed for that planet, and the event seed, new for every run, which drives
-the story of that visit.
+the story of that visit. The planet itself is rebuilt from its seed, so
+only what the run changed is saved here.
 """
 
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from typing import Any
 
 
 @dataclass
@@ -17,6 +19,14 @@ class RunState:
     turn: int = 0
     rerolls_used: int = 0
     log: list[str] = field(default_factory=list)
+    # World scene (feature flag "world")
+    character: dict[str, Any] | None = None
+    pos: list[int] | None = None
+    attention: int = 0
+    rolls: list[dict[str, Any]] = field(default_factory=list)  # descriptions rolled at this spot
+    roll_ptr: int = 0  # which of them is shown (back moves it)
+    roll_count: int = 0  # every roll gets its own random stream
+    journal: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -29,4 +39,11 @@ class RunState:
             turn=int(data.get("turn", 0)),
             rerolls_used=int(data.get("rerolls_used", 0)),
             log=list(data.get("log", [])),
+            character=data.get("character"),
+            pos=list(data["pos"]) if data.get("pos") else None,
+            attention=int(data.get("attention", 0)),
+            rolls=list(data.get("rolls", [])),
+            roll_ptr=int(data.get("roll_ptr", 0)),
+            roll_count=int(data.get("roll_count", 0)),
+            journal=list(data.get("journal", [])),
         )

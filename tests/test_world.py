@@ -1,0 +1,60 @@
+import itertools
+import math
+
+from read_the_sign.lang import Language
+from read_the_sign.races import generate_races
+from read_the_sign.world import WATER, World
+
+
+def test_same_seed_same_planet():
+    a, b = World(11), World(11)
+    assert a.name == b.name
+    assert a.biome == b.biome
+    assert a.start == b.start
+    assert a.landmarks.keys() == b.landmarks.keys()
+
+
+def test_planets_are_islands_with_relief():
+    for seed in range(5):
+        w = World(seed)
+        assert 0.3 < w.land_fraction() < 0.7
+        biomes = {b for row in w.biome for b in row}
+        assert {"ocean", "hills", "mountain", "peak"} <= biomes
+        assert all(w.biome_at(x, 0) in WATER for x in range(w.width))
+        assert w.walkable(*w.start)
+
+
+def test_rivers_flow_downhill_to_water_or_lake():
+    w = World(1)
+    assert w.rivers
+    for river in w.rivers:
+        alts = [w.alt[y][x] for x, y in river.path]
+        assert all(b <= a for a, b in itertools.pairwise(alts))
+
+
+def test_signposts_point_at_ruins():
+    w = World(2)
+    signs = [lm for lm in w.landmarks.values() if lm.kind == "signpost"]
+    assert signs
+    for s in signs:
+        assert w.landmarks[s.points_to].kind == "ruin"
+    for a in w.landmarks:
+        for b in w.landmarks:
+            if a != b:
+                assert math.dist(a, b) >= 5
+
+
+def test_language_is_consistent():
+    lang = Language.generate(5)
+    assert lang.word_for("ruin") == Language.generate(5).word_for("ruin")
+    assert lang.translate(["ruin", "north"]).count(" ") == 1
+
+
+def test_races():
+    lang = Language.generate(5)
+    races = generate_races(9, lang)
+    assert len(races) == 3
+    assert len({r.name for r in races}) == 3
+    for r in races:
+        assert sum(r.modifiers.values()) == 3  # two +2 traits, one -1 weakness
+        assert r.description().startswith(f"The {r.name} are")

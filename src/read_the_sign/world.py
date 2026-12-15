@@ -1,0 +1,226 @@
+"""Planet generation: altitude, climate, biomes, rivers, landmarks.
+
+Everything is derived from the build seed, so a planet can be rebuilt
+from its seed alone and never needs to be saved.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+from . import rng
+from .lang import Language
+from .noise import fractal
+
+WIDTH = 64
+HEIGHT = 64
+SEA_LEVEL = 0.42
+
+DIRS = {
+    "north": (0, -1),
+    "northeast": (1, -1),
+    "east": (1, 0),
+    "southeast": (1, 1),
+    "south": (0, 1),
+    "southwest": (-1, 1),
+    "west": (-1, 0),
+    "northwest": (-1, -1),
+}
+
+WATER = {"ocean", "lake"}
+TALL_COVER = {"forest", "jungle", "taiga"}
+
+
+@dataclass
+class Landmark:
+    kind: str  # ruin, stone, signpost
+    name: str
+    pos: tuple[int, int]
+    inscription: list[str] = field(default_factory=list)  # concepts, written in the planet language
+    points_to: tuple[int, int] | None = None
+
+
+@dataclass
+class River:
+    name: str
+    path: list[tuple[int, int]]  # source to mouth
+
+
+class World:
+    def __init__(self, seed: int) -> None:
+        self.seed = seed
+        self.width, self.height = WIDTH, HEIGHT
+        self.language = Language.generate(rng.derive_seed(seed, "language"))
+        r = rng.stream(seed, "world", "names")
+        self.name = self.language.name(r, 2, 3)
+        self._terrain()
+        self._climate()
+        self._rivers()
+        self._biomes()
+        self._landmarks()
+        self.start = self._start()
+
+    # --- generation -------------------------------------------------------
+    def _terrain(self) -> None:
+        base = fractal(self.seed, "altitude", self.width, self.height, cell=16, octaves=5)
+        cx, cy = (self.width - 1) / 2, (self.height - 1) / 2
+        self.alt = []
+        for y in range(self.height):
+            row = []
+            for x in range(self.width):
+                d = math.hypot((x - cx) / cx, (y - cy) / cy) / math.sqrt(2)
+                if min(x, y, self.width - 1 - x, self.height - 1 - y) < 2:
+                    d = 1.0  # a ring of sea around the map edge
+                row.append(max(0.0, base[y][x] * 0.9 + 0.45 - d**1.4 * 1.1))
+            self.alt.append(row)
+
+    def _climate(self) -> None:
+        heat = fractal(self.seed, "heat", self.width, self.height, cell=24, octaves=3)
+        wet = fractal(self.seed, "moisture", self.width, self.height, cell=12, octaves=4)
+        self.temp, self.moist = [], []
+        for y in range(self.height):
+            trow, mrow = [], []
+            lat = y / (self.height - 1)  # north is cold, south is warm
+            for x in range(self.width):
+                above = max(0.0, self.alt[y][x] - SEA_LEVEL)
+                trow.append(max(0.0, min(1.0, 0.15 + 0.6 * lat + 0.25 * heat[y][x] - above * 0.9)))
+                mrow.append(wet[y][x])
+            self.temp.append(trow)
+            self.moist.append(mrow)
+
+    def _rivers(self) -> None:
+        r = rng.stream(self.seed, "world", "rivers")
+        self.rivers: list[River] = []
+        self.river_at: dict[tuple[int, int], River] = {}
+        self.lakes: set[tuple[int, int]] = set()
+        sources = [
+            (x, y)
+            for y in range(self.height)
+            for x in range(self.width)
+            if self.alt[y][x] > 0.6 and self.moist[y][x] > 0.4
+        ]
+        r.shuffle(sources)
+        for src in sources[:12]:
+            if src in self.river_at or len(self.rivers) >= 5:
+                continue
+            path = [src]
+            x, y = src
+            while self.alt[y][x] >= SEA_LEVEL and len(path) < 200:
+                nxt = min(self.neighbours(x, y), key=lambda p: self.alt[p[1]][p[0]])
+                if self.alt[nxt[1]][nxt[0]] >= self.alt[y][x]:
+                    self.lakes.add((x, y))  # a basin: the river pools into a lake
+                    break
+                if nxt in self.river_at:  # joins another river
+                    path.append(nxt)
+                    break
+                path.append(nxt)
+                x, y = nxt
+            if len(path) < 6:
+                continue
+            river = River(self.language.name(r, 2, 3), path)
+            self.rivers.append(river)
+            for p in path:
+                self.river_at.setdefault(p, river)
+
+    def _biome_for(self, x: int, y: int) -> str:
+        a, t, m = self.alt[y][x], self.temp[y][x], self.moist[y][x]
+        if (x, y) in self.lakes:
+            return "lake"
+        if a < SEA_LEVEL:
+            return "ocean"
+        if a < SEA_LEVEL + 0.02:
+            return "beach" if t > 0.25 else "tundra"
+        if a > self._peak_level:
+            return "peak"
+        if a > self._mountain_level:
+            return "mountain"
+        if a > self._hill_level:
+            return "hills"
+        if t < 0.3:
+            return "taiga" if m > 0.5 else "tundra"
+        if t > 0.68:
+            if m < 0.35:
+                return "desert"
+            return "jungle" if m > 0.62 else "grassland"
+        if m > 0.72 and a < SEA_LEVEL + 0.1:
+            return "swamp"
+        return "forest" if m > 0.48 else "grassland"
+
+    def _biomes(self) -> None:
+        # Relief thresholds are quantiles of the land, so every planet has
+        # some hills and a few peaks whatever its overall height.
+        land = sorted(a for row in self.alt for a in row if a >= SEA_LEVEL) or [1.0]
+        q = lambda f: land[min(len(land) - 1, int(len(land) * f))]
+        self._hill_level, self._mountain_level, self._peak_level = q(0.72), q(0.88), q(0.97)
+        self.biome = [[self._biome_for(x, y) for x in range(self.width)] for y in range(self.height)]
+
+    def _landmarks(self) -> None:
+        r = rng.stream(self.seed, "world", "landmarks")
+        land = [
+            (x, y)
+            for y in range(self.height)
+            for x in range(self.width)
+            if self.walkable(x, y) and self.biome[y][x] not in ("peak",)
+        ]
+        r.shuffle(land)
+        self.landmarks: dict[tuple[int, int], Landmark] = {}
+        kinds = ["ruin", "ruin", "ruin", "stone", "stone", "stone", "stone"]
+        for pos in land:
+            if not kinds:
+                break
+            if any(math.dist(pos, p) < 8 for p in self.landmarks):
+                continue
+            kind = kinds.pop()
+            self.landmarks[pos] = Landmark(kind, self.language.name(r, 2, 3), pos)
+        targets = [lm for lm in self.landmarks.values() if lm.kind == "ruin"]
+        signs = 0
+        for pos in land:
+            if signs >= 6 or not targets:
+                break
+            if pos in self.landmarks or any(math.dist(pos, p) < 5 for p in self.landmarks):
+                continue
+            target = min(targets, key=lambda lm: math.dist(pos, lm.pos))
+            inscription = ["ruin", target.name.lower(), self.direction_to(pos, target.pos) or "here"]
+            self.landmarks[pos] = Landmark("signpost", "signpost", pos, inscription, target.pos)
+            signs += 1
+
+    def _start(self) -> tuple[int, int]:
+        r = rng.stream(self.seed, "world", "start")
+        cx, cy = self.width // 2, self.height // 2
+        good = [
+            (x, y)
+            for y in range(self.height)
+            for x in range(self.width)
+            if self.biome[y][x] in ("grassland", "forest", "beach", "taiga")
+        ]
+        if not good:
+            good = [(x, y) for y in range(self.height) for x in range(self.width) if self.walkable(x, y)]
+        good.sort(key=lambda p: math.dist(p, (cx, cy)))
+        return r.choice(good[:20])
+
+    # --- queries ----------------------------------------------------------
+    def inside(self, x: int, y: int) -> bool:
+        return 0 <= x < self.width and 0 <= y < self.height
+
+    def neighbours(self, x: int, y: int) -> list[tuple[int, int]]:
+        return [(x + dx, y + dy) for dx, dy in DIRS.values() if self.inside(x + dx, y + dy)]
+
+    def walkable(self, x: int, y: int) -> bool:
+        return self.inside(x, y) and self.biome_at(x, y) not in WATER
+
+    def biome_at(self, x: int, y: int) -> str:
+        return self.biome[y][x]
+
+    def land_fraction(self) -> float:
+        cells = [b for row in self.biome for b in row]
+        return sum(b not in WATER for b in cells) / len(cells)
+
+    @staticmethod
+    def direction_to(a: tuple[int, int], b: tuple[int, int]) -> str | None:
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        if dx == 0 and dy == 0:
+            return None
+        angle = math.degrees(math.atan2(dx, -dy)) % 360  # 0 = north, clockwise
+        names = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
+        return names[int((angle + 22.5) // 45) % 8]
