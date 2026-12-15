@@ -72,11 +72,12 @@ Decisions so far:
 | `survival.py` | Food, energy, adaptation, effective stats. |
 | `life.py` | Combat, card rewards (`CardOfferScene`). `cards.py`: the card table. |
 | `quest.py` | Quest graph: arcs, steps, endings. First visits (flag `arcs`) pick signal, feud (two peoples and a town burned in the generated history) or beast (a hunter's lair); a signal ending leads to hunters/mourning. `Story.spire` is where the ending plays, `Story.stage` its name. |
+| `questgen.py` | M6 quest engine (not in the game yet): one quest per run as a WHAT/HOW/BUT graph built from the planet's facts (tensions from history, peoples' traits/customs, beasts, ruins, stones, rivers, mountains, distance). HOW = action + stat check (fail = closed for good); BUT = new WHAT; same WHAT = one shared node; a BUT that leads back up = dilemma (stat check). Run lost when the root has no HOW left. `tools/quest_test.py` prints 10 quests on fresh seeds. |
 | `ship.py`, `profile.py` | Ship hub, avatars, planet records, titles → bonuses. |
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (79). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (83). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -103,6 +104,12 @@ Milestones M0–M5 are on `main`:
 - M1 world + perception rolls, M2 time/weather/fauna/combat/cards, M3 quest graph and endings,
   M4 ship hub, persistent avatars/planets, peoples/history/towns/roads/travellers/seasons,
   M5 alien planets, survival, loot, peoples' ways, encyclopedia, finds, roguelite rhythm.
+
+M6 (approved): the quest engine. Carlo's rules: the whole graph is generated at landing; one big quest per run,
+no side quests; every HOW is a check that can fail, you go on while alternatives remain, else the run is lost;
+the only ending is completing the graph (where you start, e.g. siding with X or Y, is just a different entry).
+Done: `questgen.py` + `tools/quest_test.py`. Next: wire it into the game behind a flag `questgen` (replacing
+`quest.py` arcs), show it in the inspector.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).

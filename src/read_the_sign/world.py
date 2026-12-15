@@ -74,6 +74,7 @@ class World:
             self.planet = alien.generate(seed, self.language)
         self.cultures: list = []
         self.chronicle: list[str] = []
+        self.settlements: list = []  # every settlement history founded, the fallen ones included (civ.Settlement)
         self.roads: set[tuple[int, int]] = set()
         self._landmarks()
         if self.civ:
@@ -213,6 +214,7 @@ class World:
         self.cultures = civ.make_cultures(self, self.seed)
         taken = list(self.landmarks)
         settlements, self.chronicle = civ.simulate(self, self.cultures, taken)
+        self.settlements = settlements
         alive = [s for s in settlements if s.fallen is None]
         for s in settlements:
             c = self.cultures[s.culture]
