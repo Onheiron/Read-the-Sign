@@ -379,6 +379,7 @@ class Engine:
         self.whats: dict[int, What] = {}
         self.hows: dict[int, How] = {}
         self.by_key: dict[tuple, int] = {}
+        self.said: dict[str, int] = {}
         self.crossed: set[tuple] = set()  # rivers, ranges and long roads already in the graph
 
     def lair(self, s: Species) -> tuple[int, int] | None:
@@ -420,6 +421,10 @@ class Engine:
         self.by_key[key] = wid
         fixes = list(fixes)
         self.r.shuffle(fixes)
+        if depth <= 1:  # near the goal every way asks for something first: no two-step wins
+            hard = [fx for fx in fixes if fx.needs or (fx.act.pos and self.f.cost.get(fx.act.pos, 0) > 30)]
+            if len(hard) >= 2 - depth:
+                fixes = hard
         for fix in fixes[:HOWS_PER_WHAT[min(depth, MAX_DEPTH)]]:
             hid = len(self.hows) + 1
             how = How(hid, fix.text, fix.stat.lower(), fix.stat, (4 if depth == 0 else 3) + self.r.randint(0, 2), fix.act)
@@ -430,11 +435,18 @@ class Engine:
                 if depth >= MAX_DEPTH:
                     break
                 if need.key in above or need.key == key:
-                    how.buts.append(But(f"{need.text} But that is what you are trying to get: a circle.", circular=True,
+                    how.buts.append(But(f"{self.say(need.text)} But that is what you are trying to get: a circle.", circular=True,
                                         stat=self.r.choice(["Presence", "Intellect", "Luck"]), dc=5))
                     continue
-                how.buts.append(But(need.text, self.what(need.key, depth + 1, above + (key,))))
+                how.buts.append(But(self.say(need.text), self.what(need.key, depth + 1, above + (key,))))
         return wid
+
+    def say(self, text: str) -> str:
+        """Lines with variants ("a|b|c") rotate, so one graph does not repeat itself."""
+        options = text.split("|")
+        n = self.said.get(text, self.r.randrange(len(options)))
+        self.said[text] = n + 1
+        return options[n % len(options)]
 
     # generic rules -------------------------------------------------------------------
     def rule(self, key: tuple) -> tuple[str, str, list[Fix]]:
@@ -455,8 +467,11 @@ class Engine:
                                  [Need(f"The {c.name} ask for something {f.values(c.index)} in return.", have((f.values(c.index), 4)))]))
                 break
         if len(reqs) == 2:
-            fixes.append(Fix("Bind two materials into one", "Intellect", Act("craft", req_text(reqs)),
-                             [Need(f"First, something {reqs[0][0]}.", have(reqs[0])), Need(f"Then something {reqs[1][0]}.", have(reqs[1]))]))
+            (p1, n1), (p2, _n2) = reqs
+            fixes.append(Fix(f"Bind something {p1} to something {p2}", "Intellect", Act("craft", req_text(reqs)),
+                             [Need(f"The {p1} part must be {p1} {n1} at least.|You still need a {p1} base.|Start with something {p1}.", have(reqs[0])),
+                              Need(f"Then it wants something {p2}.|It is no good without something {p2} to hold it.|"
+                                   f"The other half: something {p2}.", have(reqs[1]))]))
         if not fixes:
             fixes.append(Fix(f"Search the wild for anything {req_text(reqs)}", "Luck", Act("search", "the wild")))
         names = ", ".join(m.text() for m in ok[:3]) or "nothing on this planet alone"
@@ -494,7 +509,7 @@ class Engine:
         fixes = [
             Fix(f"Bring the {c.name} a gift", "Presence", Act("bring", "a gift", t.pos),
                 [Need(f"The {c.name} live in {c.homes}: they prize what is {f.values(p)}.", have((f.values(p), 6)))]),
-            Fix(f"Speak to the {c.name} in their tongue", "Intellect", Act("talk", t.name, t.pos), [Need("You do not know it.", ("know", f"tongue:{p}"))]),
+            Fix(f"Speak to the {c.name} in their tongue", "Intellect", Act("talk", t.name, t.pos), [Need("You do not know it.|Their words still sound like birds to you.|Signs and smiles go only so far.", ("know", f"tongue:{p}"))]),
             Fix(f"Honour their custom: they {c.customs[0]}", "Presence", Act("talk", t.name, t.pos)),
         ]
         own = [k for k in (("well", t.name), ("fever", t.name), ("cold", t.name), ("bell", t.name)) if k in self.problem_keys]
@@ -510,25 +525,43 @@ class Engine:
             p = int(what.split(":")[1])
             c = f.peoples[p]
             t = (f.towns_of(p) or f.towns)[0]
-            fixes = [Fix(f"Listen in the market of {t.name} for days", "Attention", Act("wait", "in the market", t.pos), [Need("They fall silent when a stranger listens.", ("trust", p))])]
+            fixes = [Fix(f"Listen in the market of {t.name} for days", "Attention", Act("wait", "in the market", t.pos), [Need("They fall silent when a stranger listens.|"
+                                                                                                                               "Nobody speaks freely in front of an off-worlder.", ("trust", p))])]
             signs = [s for s in f.signs if s.culture == p]
             if signs:
                 fixes.append(Fix("Puzzle out their signposts against the places you know", "Intellect", Act("read", "a signpost", signs[0].pos)))
-            fixes.append(Fix(f"Travel with a {c.name} caravan", "Presence", Act("reach", "the road")))
+            fixes.append(Fix(f"Travel with a {c.name} caravan", "Presence", Act("reach", "the road"),
+                             [Need(f"The {c.name} caravans carry no passengers for free.|The caravan master wants a gift first.",
+                                   have((f.values(p), 4)))]))
             return f"Learn the {c.name} tongue", f"Their words: {', '.join(c.language.word_for(x) for x in ('friend', 'water', 'fire'))}...", fixes
         if what == "the Ancient word":
-            fixes = [Fix(f"Read the stone {st.name}", "Intellect", Act("read", f"the stone {st.name}", st.pos)) for st in f.stones[:2]]
-            fixes.append(Fix("Listen to the hum of the ruin at night", "Attention", Act("wait", "a night in the ruin")))
+            fixes = [Fix(f"Read the stone {st.name}", "Intellect", Act("read", f"the stone {st.name}", st.pos),
+                         [Need("The carving is worn almost smooth: only a rubbing would bring it out.|"
+                               "Wind has sanded the signs flat; you need something soft to take a rubbing.", have(("soft", 4)))])
+                     for st in f.stones[:2]]
+            fixes.append(Fix("Listen to the hum of the ruin at night", "Attention", Act("wait", "a night in the ruin"),
+                             [Need("Nights in the ruin are black as pitch.|No fire burns long down there.", have(("glowing", 4)))]))
+            if f.peoples:
+                fixes.append(Fix("Ask the people who still keep the old songs", "Presence", Act("talk", "the singers"),
+                                 [Need("The songs are not sung for strangers.", ("trust", self.r.randrange(len(f.peoples))))]))
             return "Learn the word that opens the Ancients' doors", "It is carved on the standing stones, if anyone could read them.", fixes
         if what == "safe food":
             return "Find out which plants are safe", "Some look alike, and one kind kills.", [
-                Fix("Taste a little of each, and wait", "Luck", Act("eat", "a little of each")),
+                Fix("Taste a little of each, and wait", "Luck", Act("eat", "a little of each"),
+                    [Need("One of them might kill you: keep a remedy at hand.", have(("healing", 4)))]),
                 Fix("Watch what the grazers eat", "Perception", Act("wait", "near a herd")),
             ]
         return f"Find out about {what}", "Only the old ones remember.", [
-            Fix("Ask the oldest in the nearest town", "Presence", Act("talk", "the elders")),
-            Fix("Search the old maps of the signposts", "Intellect", Act("read", "the signposts")),
+            Fix("Ask the oldest in the nearest town", "Presence", Act("talk", "the elders"),
+                [Need("The elders talk only to friends.", ("trust", self.people_near()))]),
+            Fix("Search the old maps of the signposts", "Intellect", Act("read", "the signposts"),
+                [Need("The maps are in a tongue you do not read.", ("know", f"tongue:{self.people_near()}"))]),
+            Fix("Walk the banks until you find it", "Perception", Act("search", "the banks")),
         ]
+
+    def people_near(self) -> int:
+        t = min(self.f.towns, key=lambda t: self.f.cost[t.pos]) if self.f.towns else None
+        return self.f.people_of(t) if t else 0
 
     def rule_lair(self, sid: str) -> tuple[str, str, list[Fix]]:
         s = next(x for x in self.f.species if x.id == sid)
@@ -542,17 +575,21 @@ class Engine:
         ]
         if s.temperament == "aggressive":
             fixes.append(Fix("Bait it with something it loves", "Intellect", Act("wait", "by the bait", lair),
-                             [Need("You need a strong smell.", have(("scented", 4)))]))
+                             [Need(f"The {s.short()} follows its nose before its eyes.|Bait needs a smell that carries.|"
+                                  f"Meat alone will not draw a {s.short()}: it wants something sharper on the wind.", have(("scented", 4)))]))
         else:
-            fixes.append(Fix("Ask the herders where it beds down", "Presence", Act("talk", "the herders")))
+            fixes.append(Fix("Ask the herders where it beds down", "Presence", Act("talk", "the herders"),
+                             [Need(f"Herders keep the {s.short()} grounds to themselves.", ("trust", self.people_near()))]))
         return f"Find where the {s.short()} sleeps", f"It roams the {', '.join(s.biomes)} {hours}.", fixes
 
     def rule_past(self, sid: str) -> tuple[str, str, list[Fix]]:
         s = next(x for x in self.f.species if x.id == sid)
         return f"Get past the {s.short()}", f"A {s.size}, {s.temperament} {s.short()} with {s.coat}.", [
             Fix("Slip by while it hunts elsewhere", "Stealth", Act("wait", "for your moment")),
-            Fix("Fight your way through", "Vigor", Act("defeat", f"the {s.short()}"), [Need("You need a real weapon.", have(("sharp", 5)))]),
-            Fix("Mask your smell", "Intellect", Act("craft", "a mask of smells"), [Need("You need something that smells stronger than you.", have(("scented", 5)))]),
+            Fix("Fight your way through", "Vigor", Act("defeat", f"the {s.short()}"), [Need(f"Its {s.coat} turns a knife.|Bare hands will not do against a {s.size} {s.short()}.|"
+                                                                      "You need an edge that bites.", have(("sharp", 5)))]),
+            Fix("Mask your smell", "Intellect", Act("craft", "a mask of smells"), [Need(f"The {s.short()} knows your smell by now.|Your own smell must be buried under a stronger one.|"
+                      "Off-world skin smells like nothing here, and that alone gives you away.", have(("scented", 5)))]),
         ]
 
     def rule_cross(self, name: str) -> tuple[str, str, list[Fix]]:
@@ -560,8 +597,10 @@ class Engine:
         mid = river.path[len(river.path) // 2]
         return f"Cross the {name}", "It is wide and fast.", [
             Fix("Ford it where it runs shallow", "Vigor", Act("reach", f"the {name}", mid)),
-            Fix("Build a raft", "Intellect", Act("craft", "a raft"), [Need("A raft must float.", have(("buoyant", 5)))]),
-            Fix("Swing across on a line", "Agility", Act("craft", "a line"), [Need("The line must hold your weight.", have(("fibrous", 5), ("elastic", 3)))]),
+            Fix("Build a raft", "Intellect", Act("craft", "a raft"), [Need(f"The {name} would swallow plain wood.|A raft wants something that floats high.|"
+                                                                            "Whatever you lash together must ride the current.", have(("buoyant", 5)))]),
+            Fix("Swing across on a line", "Agility", Act("craft", "a line"), [Need("The line must hold your weight.|A line across that water must stretch, not snap.|"
+                                                                                       "Rope of grass would snap at the first swing.", have(("fibrous", 5), ("elastic", 3)))]),
         ]
 
     def rule_range(self, rid) -> tuple[str, str, list[Fix]]:
@@ -593,6 +632,7 @@ def generate(world: World, species: list[Species], event_seed: int) -> Quest:
     for pr in probs:
         kinds[pr.key[0]] = kinds.get(pr.key[0], 0) + 1
     best: Quest | None = None
+    best_score: tuple = ()
     options = list(probs)
     while options:
         i = e.r.choices(range(len(options)), weights=[pr.weight / kinds[pr.key[0]] for pr in options])[0]
@@ -600,9 +640,10 @@ def generate(world: World, species: list[Species], event_seed: int) -> Quest:
         e.reset()
         root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)
         q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows)
-        if best is None or len(q.whats) > len(best.whats):
-            best = q
-        if len(q.whats) >= MIN_WHATS:
+        score = (q.cost() >= 3, len(q.whats) >= MIN_WHATS, len(q.whats))
+        if best is None or score > best_score:
+            best, best_score = q, score
+        if score[0] and score[1]:
             break
     assert best is not None
     return best
