@@ -65,3 +65,14 @@ def test_peoples_do_not_share_traits():
     for seed in range(20):
         traits = [t for race in generate_races(seed, lang) for t in race.traits]
         assert len(traits) == len(set(traits))
+
+
+def test_generated_words_are_clean():
+    import random
+
+    from read_the_sign.lang import Language, acceptable
+
+    assert not acceptable("Pedo") and not acceptable("Ipedoa") and acceptable("Pedira")
+    for seed in range(40):
+        lang, r = Language.generate(seed), random.Random(seed)
+        assert all(acceptable(lang.name(r)) for _ in range(200))

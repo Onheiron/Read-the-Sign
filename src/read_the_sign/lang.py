@@ -11,6 +11,23 @@ CONSONANTS = ["p", "t", "k", "b", "d", "g", "m", "n", "s", "z", "r", "l", "v", "
 VOWELS = ["a", "e", "i", "o", "u", "ae", "ai", "ou", "ei", "y"]
 PATTERNS = ["CV", "CVC", "V", "VC", "CVV"]
 
+# Generated words must not read as slurs or crude words in English or Italian.
+# Whole words are refused if they match BANNED_WORDS; any word containing a BANNED_ROOTS entry is refused.
+BANNED_WORDS = frozenset({
+    "pedo", "pede", "ass", "anus", "anal", "tit", "tits", "fag", "gay", "dick", "cock", "cum", "poo", "pee", "piss", "fart",
+    "nazi", "kkk", "rape", "slut", "whore", "porn", "sex", "sexy", "negro", "nig", "coon", "spic", "kike", "gook", "homo",
+    "culo", "cul", "cazo", "figa", "fica", "pene", "tette", "troia", "zoccola", "merda", "frocio", "negra", "nego", "puta",
+    "putt", "piscio", "scemo", "stronzo", "coglio", "pisello", "sega", "mona", "pirla", "kaka", "caca", "cacca", "shit", "fuk",
+})
+BANNED_ROOTS = ("pedo", "nigg", "nazi", "fuck", "shit", "cunt", "rape", "whor", "slut", "porn", "dick", "cock", "fag",
+                "cazz", "figa", "fica", "merd", "putt", "troi", "frocio", "stronz", "coglio", "pompin", "kkk", "sex", "piss",
+                "tett", "culo", "fottu", "fott")
+
+
+def acceptable(word: str) -> bool:
+    w = word.lower()
+    return w not in BANNED_WORDS and not any(root in w for root in BANNED_ROOTS)
+
 
 @dataclass(frozen=True)
 class Language:
@@ -41,8 +58,11 @@ class Language:
         return "".join(out)
 
     def word(self, r: random.Random, min_syl: int = 1, max_syl: int = 3) -> str:
-        w = "".join(self._syllable(r) for _ in range(r.randint(min_syl, max_syl)))
-        return w[:14]
+        for _ in range(50):  # draw again (same stream, so still deterministic) until the word is clean
+            w = "".join(self._syllable(r) for _ in range(r.randint(min_syl, max_syl)))[:14]
+            if acceptable(w):
+                return w
+        return w
 
     def name(self, r: random.Random, min_syl: int = 2, max_syl: int = 3) -> str:
         return self.word(r, min_syl, max_syl).capitalize()
