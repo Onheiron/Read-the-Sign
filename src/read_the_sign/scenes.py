@@ -307,7 +307,7 @@ class WorldScene(Scene):
     def _plan(self, target: tuple[int, int]) -> list[tuple[int, int]]:
         path: list[tuple[int, int]] = []
         cur = self.pos
-        for _ in range(TRAVEL_STEPS):
+        for _ in range(2 if self.survive else TRAVEL_STEPS):  # short, direct moves
             if cur == target:
                 break
             options = [t for t in self.world.neighbours(*cur) if self.world.walkable(*t)]
@@ -419,7 +419,8 @@ class WorldScene(Scene):
             if f.distance <= 1.5:
                 out.append(Action(f"Attack the {name}", self._attack(f.data["creature"])))
             else:
-                out.append(Action(f"Approach the {name} to the {f.direction}{self._h(self._hours(self._plan(f.pos)))}",
+                where = "" if self.survive else f" to the {f.direction}"
+                out.append(Action(f"Approach the {name}{where}{self._h(self._hours(self._plan(f.pos)))}",
                                   self._approach(f.data["creature"])))
             if not f.data["known"]:
                 out.append(Action(f"Observe the {name}{self._h(1)}", self._observe(f.data["creature"])))
@@ -433,10 +434,17 @@ class WorldScene(Scene):
                 out.append(Action(f"Follow the road {d}{self._h(self._hours([nxt] * ROAD_STEPS, road=True))}", self._follow_road(nxt)))
         for f in facts:
             if f.kind == "traveller" and f.distance <= 6:
-                out.append(Action(f"Meet the {f.data['short']} to the {f.direction}{self._h(1)}", self._meet(f.data["tid"])))
+                where = "" if self.survive else f" to the {f.direction}"
+                out.append(Action(f"Meet the {f.data['short']}{where}{self._h(1)}", self._meet(f.data["tid"])))
 
         moves = self._move_targets(facts)
-        for f in moves:
+        if self.survive:
+            labels = [self._move_label(f) for f in moves]
+            for f, label in zip(moves, labels):
+                if labels.count(label) > 1:
+                    label += f", {f.direction}"  # only when two moves would read the same
+                out.append(Action(label + self._h(self._hours(self._plan(f.pos))), self._travel(f.pos, self._dest(f))))
+        for f in moves if not self.survive else []:
             if f.kind == "land" and f.subject == self.world.biome_at(*self.pos):
                 through = "through" if f.subject in ("forest", "jungle", "taiga", "swamp") else "across"
                 label = f"Walk {f.direction} {through} the {self._place_name(f)}"
@@ -450,7 +458,8 @@ class WorldScene(Scene):
         if pull:
             d = self.world.direction_to(self.pos, pull)
             if d:
-                out.append(Action(f"Follow the fragments' pull, {d}{self._h(self._hours(self._plan(pull)))}", self._travel(pull)))
+                label = "Follow the fragments' pull" if self.survive else f"Follow the fragments' pull, {d}"
+                out.append(Action(f"{label}{self._h(self._hours(self._plan(pull)))}", self._travel(pull)))
 
         if self.survive:
             out.append(Action(f"Search around here more closely (1h, {self._cost_word()})", self._reroll))
@@ -476,6 +485,58 @@ class WorldScene(Scene):
         if self.codex is not None and sp.id != "machine":
             return self.codex.word(f"animal:{sp.id}")
         return sp.name
+
+    def _move_label(self, f: Fact) -> str:
+        """A short, direct move: where you go, not which way."""
+        name = self._place_name(f)
+        here = self.world.biome_at(*self.pos)
+        if f.kind == "landmark":
+            lm = self.world.landmarks.get(f.pos)
+            if lm is not None and lm.kind in SETTLEMENTS:
+                known = f"place:{lm.pos[0]},{lm.pos[1]}" in self.state.codex
+                return f"Walk to {lm.name}" if known else f"Walk to the {lm.kind}"
+            return f"Go to the {name}"
+        if f.kind == "relief":
+            return "Reach the hills" if f.subject == "hills" else f"Climb the {name}"
+        if f.kind in ("river", "road"):
+            return f"Go to the {f.kind}"
+        if f.subject == here:
+            return f"Go deeper into the {name}"
+        if f.subject in ("forest", "jungle", "taiga"):
+            return f"Enter the {name}"
+        return f"Walk into the {name}"
+
+    def _dest(self, f: Fact) -> str:
+        label = self._move_label(f)
+        return "the " + label.split(" the ", 1)[1] if " the " in label else label.split(" ", 2)[-1]
+
+    def _arrival_loot(self) -> None:
+        """What a new place gives you as you reach it: rolled every time you move."""
+        if not self.survive:
+            return
+        r = rng.stream(self.state.event_seed, "arrival", str(self.state.turn), f"{self.pos}")
+        c = self.character
+        luck = 0.05 * c.mod("Perception") + 0.04 * c.mod("Luck") + items.bonus(self.state.inventory, "snare") / 100
+        if self.pos in self.world.river_at and r.random() < 0.3 + 0.04 * c.mod("Agility"):
+            fish = {"id": "food", "name": "river fish", "food": 4, "safe": True, "uses": 1}
+            if pack.add_item(self.state, self.write, fish):
+                self.write("Loot: a river fish, caught in the shallows.")
+            return
+        plants = [p for p in growing(self.world, self.flora, self.pos) if f"poison:{p.id}" not in self.state.knowledge]
+        if plants and r.random() < 0.35 + luck:
+            p = r.choice(plants)
+            food = pack.food_from_plant(p, self.state, self.codex)
+            if pack.add_item(self.state, self.write, food):
+                tag = "" if food["safe"] else ", not sure it is safe"
+                self.write(f"Loot: {food['name']} (+{food['food']} food{tag}).")
+            return
+        near = self.pos in self.world.roads or any(math.dist(self.pos, p) <= 2 for p in self.world.landmarks)
+        if self.loot and r.random() < (0.12 if near else 0.05) + luck / 2:
+            item = items.roll_item("wild", r, max(0, c.mod("Luck")))
+            if pack.add_item(self.state, self.write, item):
+                self.write(f"Loot: {items.with_article(item)}, left behind by someone.")
+            return
+        self.write("Loot: nothing here.")
 
     def _place_name(self, f: Fact) -> str:
         if self.codex is not None and f.pos is not None:
@@ -705,9 +766,9 @@ class WorldScene(Scene):
         seen = visible_tiles(self.world, self.pos, self._radius())
         calm = self.state.turn < 36  # the first day and a half is quiet: no hunters near the landing site
         self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r, calm)
+        self._arrival_loot()
         self._spawn_story_creatures()
         self._spawn_travellers()
-        self._find_food(0.4)
         self._new_roll()
         lm = self.world.landmarks.get(self.pos)
         if lm:
@@ -1036,11 +1097,17 @@ class WorldScene(Scene):
             rough = sum(1 for t in walked if self.world.biome_at(*t) in ROUGH)
             heavy = self.world.planet is not None and self.world.planet.gravity > 1.25
             self.state.tired_clock += rough + (len(walked) // 2 if heavy else 0)  # hard ground and heavy limbs tire you
-        self.write("You walk on." if moved > 1 else "You take a few careful steps.")
+        dest, self._dest_name = getattr(self, "_dest_name", ""), ""
+        if dest and self.survive:
+            arrived = len(walked) == len(path)
+            self.write(f"You reach {dest}." if arrived else f"You head for {dest} and stop on the way.")
+        else:
+            self.write("You walk on." if moved > 1 else "You take a few careful steps.")
         return self._arrive(self._hours(walked))
 
-    def _travel(self, target: tuple[int, int]):
+    def _travel(self, target: tuple[int, int], dest: str = ""):
         def run() -> Scene | None:
+            self._dest_name = dest
             return self._walk(self._plan(target))
 
         return run

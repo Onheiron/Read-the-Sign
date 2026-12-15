@@ -40,7 +40,18 @@ class Codex:
         return key in self.state.codex
 
     def word(self, key: str) -> str:
-        return self.language.word(rng.stream(self.language.seed, "codex", key), 1, 2)
+        """Your people's word for a thing: the same every time, and never the word of another thing."""
+        names = self.state.codex.setdefault("_names", {"title": "", "notes": []}).setdefault("words", {})
+        if key in names:
+            return names[key]
+        taken = set(names.values())
+        w = ""
+        for i in range(12):
+            w = self.language.word(rng.stream(self.language.seed, "codex", key, str(i)), 1, 2)
+            if w not in taken and len(w) > 2:
+                break
+        names[key] = w
+        return w
 
     def add(self, key: str, title: str, line: str) -> None:
         entry = self.state.codex.setdefault(key, {"title": title, "notes": []})
@@ -53,7 +64,9 @@ class Codex:
 
     def lines(self) -> list[str]:
         out = []
-        for entry in sorted(self.state.codex.values(), key=lambda e: e["title"]):
+        for key, entry in sorted(self.state.codex.items(), key=lambda kv: kv[1]["title"]):
+            if key.startswith("_"):
+                continue
             out.append(f"{entry['title']}: " + " ".join(entry["notes"]))
         return out
 

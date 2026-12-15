@@ -48,12 +48,14 @@ LOOT_TABLES = {
     "village": {"rations": 5, "salve": 2, "rope": 2, "lantern": 2, "bedroll": 2, "satchel": 2, "snare": 2, "tonic": 2},
     "ruin": {"blade": 4, "shield": 3, "spyglass": 2, "lantern": 2, "satchel": 1, "salve": 2, "tonic": 1},
     "traveller": {"rations": 4, "salve": 2, "tonic": 2, "rope": 1, "snare": 1},
+    "wild": {"rope": 2, "salve": 2, "rations": 2, "lantern": 1, "blade": 1, "snare": 2, "satchel": 1, "tonic": 2},
 }
 # Rarity weights per source (common .. mythical).
 RARITY_WEIGHTS = {
     "village": [55, 35, 10, 0, 0, 0],
     "ruin": [25, 40, 25, 8, 2, 0],
     "traveller": [65, 30, 5, 0, 0, 0],
+    "wild": [70, 25, 5, 0, 0, 0],
 }
 
 
