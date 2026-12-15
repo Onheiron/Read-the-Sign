@@ -17,6 +17,7 @@ from .world import DIRS, SETTLEMENTS, World
 
 STEEP = {"mountain": 0.45, "peak": 0.65}
 ROAD_STEPS = 5
+FOLK = {"village": "villagers", "town": "townsfolk"}
 TRAVELLERS = {
     "caravan": {"vague": "figures on the road", "look": "a caravan of {people} merchants", "short": "caravan",
                 "doing": "moving slowly"},
@@ -257,7 +258,7 @@ class WorldScene(Scene):
         if "landmark_here" in here:
             kind = here["landmark_here"].subject
             if kind in SETTLEMENTS:
-                out.append(Action("Talk to the villagers", self._talk))
+                out.append(Action(f"Talk to the {FOLK[kind]}", self._talk))
                 if self.world.chronicle and self._next_history() is not None:
                     out.append(Action("Ask about the old days", self._history))
                 out.append(Action("Sleep at the inn", self._inn))
@@ -416,10 +417,11 @@ class WorldScene(Scene):
                 return self.resume()
         if lm and lm.kind in SETTLEMENTS and f"village:{lm.pos}" not in self.state.claimed:
             if self.state.reputation > 0:
-                self.write(f"Villagers run out to meet you: they remember {self.character.name}! Welcome back to {lm.name}.")
+                self.write(f"{FOLK[lm.kind].capitalize()} run out to meet you: they remember {self.character.name}! "
+                           f"Welcome back to {lm.name}.")
             else:
-                self.write(f"Villagers come out to meet you. This is {lm.name}. They give you food and a small gift.")
-            self._note(f"Reached the village {lm.name}.")
+                self.write(f"{FOLK[lm.kind].capitalize()} come out to meet you. This is {lm.name}. They give you food and a small gift.")
+            self._note(f"Reached the {lm.kind} {lm.name}.")
             self.state.hp = self.character.hp_max
             return reward_scene(self.state, self.write, "village", f"village:{lm.pos}", self)
         return self._ambush()
@@ -637,7 +639,7 @@ class WorldScene(Scene):
             return
         r = rng.stream(self.state.event_seed, "talk", str(self.state.turn))
         if r.random() + 0.08 * self.character.mod("Presence") + 0.05 * self.state.reputation < 0.45:
-            self.write("The villagers answer politely, but tell you nothing of use.")
+            self.write(f"The {FOLK.get(lm.kind, 'locals')} answer politely, but tell you nothing of use.")
             return
         ruins = [x for x in self.world.landmarks.values() if x.kind == "ruin" and f"Found the ruin {x.name}." not in self.state.journal]
         if not ruins:
