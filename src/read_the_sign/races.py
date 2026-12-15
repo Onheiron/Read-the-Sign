@@ -52,7 +52,7 @@ class Race:
         return f"The {self.name} are {self.body}. They are {self.traits[0]}, {self.traits[1]}, but {self.weakness}."
 
 
-def generate_races(seed: int, language: Language, count: int = 3) -> list[Race]:
+def generate_races(seed: int, language: Language, count: int = 3, languages: list[Language] | None = None) -> list[Race]:
     r = rng.stream(seed, "races")
     bodies = r.sample(BODIES, k=count)
     trait_pool = r.sample(TRAITS, k=2 * count)  # no two peoples share a trait
@@ -72,7 +72,7 @@ def generate_races(seed: int, language: Language, count: int = 3) -> list[Race]:
         mods[weak_stat] = mods.get(weak_stat, 0) - 1
         races.append(
             Race(
-                name=language.name(r, 2, 3),
+                name=(languages[i] if languages else language).name(r, 2, 3),
                 body=bodies[i],
                 traits=[t[0] for t in traits],
                 weakness=weak_word,

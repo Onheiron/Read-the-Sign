@@ -30,6 +30,7 @@ class RunState:
     # Life (feature flag "life"): health, creatures around, cards
     hp: int = -1  # -1 means full health, set when the world scene starts
     creatures: list[dict[str, Any]] = field(default_factory=list)
+    travellers: list[dict[str, Any]] = field(default_factory=list)
     known_species: list[str] = field(default_factory=list)
     offer_rerolls: int = 3
     claimed: list[str] = field(default_factory=list)  # rewards already given
@@ -65,6 +66,7 @@ class RunState:
             journal=list(data.get("journal", [])),
             hp=int(data.get("hp", -1)),
             creatures=list(data.get("creatures", [])),
+            travellers=list(data.get("travellers", [])),
             known_species=list(data.get("known_species", [])),
             offer_rerolls=int(data.get("offer_rerolls", 3)),
             claimed=list(data.get("claimed", [])),

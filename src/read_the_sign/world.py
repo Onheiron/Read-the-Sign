@@ -29,6 +29,7 @@ DIRS = {
 }
 
 WATER = {"ocean", "lake"}
+SETTLEMENTS = {"village", "town"}
 TALL_COVER = {"forest", "jungle", "taiga"}
 RELIEF_BIOMES = {"mountain", "peak"}
 
@@ -40,6 +41,9 @@ class Landmark:
     pos: tuple[int, int]
     inscription: list[str] = field(default_factory=list)  # concepts, written in the planet language
     points_to: tuple[int, int] | None = None
+    culture: int | None = None  # which people built it (civ)
+    ancient: bool = True  # ruins of the Ancients, as opposed to fallen towns
+    story: str = ""  # what history says about it
 
 
 @dataclass
@@ -59,7 +63,15 @@ class World:
         self._climate()
         self._rivers()
         self._biomes()
+        from . import features
+
+        self.civ = features.enabled("civ")
+        self.cultures: list = []
+        self.chronicle: list[str] = []
+        self.roads: set[tuple[int, int]] = set()
         self._landmarks()
+        if self.civ:
+            self._civilise()
         self.start = self._start()
 
     # --- generation -------------------------------------------------------
@@ -174,6 +186,8 @@ class World:
                 continue
             kind = kinds.pop()
             self.landmarks[pos] = Landmark(kind, self.language.name(r, 2, 3), pos)
+        if self.civ:
+            return  # settlements, roads and signposts come from history
         self.village = self._place_village(r, land)
         targets = [lm for lm in self.landmarks.values() if lm.kind in ("ruin", "village")]
         signs = 0
@@ -186,6 +200,58 @@ class World:
             inscription = [target.kind, target.name.lower(), self.direction_to(pos, target.pos) or "here"]
             self.landmarks[pos] = Landmark("signpost", "signpost", pos, inscription, target.pos)
             signs += 1
+
+    def _civilise(self) -> None:
+        from . import civ
+
+        self.cultures = civ.make_cultures(self, self.seed)
+        taken = list(self.landmarks)
+        settlements, self.chronicle = civ.simulate(self, self.cultures, taken)
+        alive = [s for s in settlements if s.fallen is None]
+        for s in settlements:
+            c = self.cultures[s.culture]
+            if s.fallen is None:
+                story = f"A {s.kind} of the {c.name}, founded in year {s.founded}."
+                self.landmarks[s.pos] = Landmark(s.kind, s.name, s.pos, culture=s.culture, ancient=False, story=story)
+            else:
+                story = f"Once {s.name}, a {s.kind} of the {c.name}, burned by the {self.cultures[s.fallen_to].name} in year {s.fallen}."
+                self.landmarks[s.pos] = Landmark("ruin", s.name, s.pos, culture=s.culture, ancient=False, story=story)
+        cx, cy = self.width / 2, self.height / 2
+        self.village = min(
+            (self.landmarks[s.pos] for s in alive), key=lambda lm: math.dist(lm.pos, (cx, cy)), default=None
+        )
+        self.roads = civ.build_roads(self, [s.pos for s in alive])
+        # signposts where roads meet or every few steps, pointing to the nearest settlement
+        r = rng.stream(self.seed, "world", "signs")
+        towns = [self.landmarks[s.pos] for s in alive]
+        candidates = sorted(self.roads)
+        r.shuffle(candidates)
+        signs = 0
+        for pos in candidates:
+            if signs >= 8:
+                break
+            if pos in self.landmarks or any(math.dist(pos, p) < 5 for p in self.landmarks):
+                continue
+            target = min(towns, key=lambda lm: math.dist(pos, lm.pos))
+            culture = target.culture or 0
+            inscription = [target.kind, target.name.lower(), self.direction_to(pos, target.pos) or "here"]
+            self.landmarks[pos] = Landmark("signpost", "signpost", pos, inscription, target.pos, culture=culture)
+            signs += 1
+        ancient = [lm for lm in self.landmarks.values() if lm.kind == "ruin" and lm.ancient]
+        for pos in [p for p in candidates if p not in self.landmarks][:40]:
+            if signs >= 11 or not ancient:
+                break
+            if any(math.dist(pos, p) < 5 for p in self.landmarks):
+                continue
+            target = min(ancient, key=lambda lm: math.dist(pos, lm.pos))
+            inscription = ["ruin", target.name.lower(), self.direction_to(pos, target.pos) or "here"]
+            self.landmarks[pos] = Landmark("signpost", "signpost", pos, inscription, target.pos, culture=0)
+            signs += 1
+
+    def language_of(self, lm: Landmark) -> Language:
+        if self.cultures and lm.culture is not None:
+            return self.cultures[lm.culture].language
+        return self.language
 
     def _place_village(self, r, land: list[tuple[int, int]]) -> Landmark | None:
         """One village, on gentle ground by a river or the coast, away from the other landmarks."""

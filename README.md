@@ -44,6 +44,14 @@ hunters walk the planet; silence it and the village mourns), and the
 ship's log shows how much of each planet you have explored. Saves live in
 `~/.read-the-sign/saves/` (`profile.json` and the landing in progress).
 
+Planets now have a past. Three peoples, each with its own language, settle
+the land over three centuries: villages grow into towns, wars burn some of
+them, and what is left is ruins with a story you can dig up. Roads link the
+living settlements, signposts name them, and caravans, pilgrims and
+messengers travel the roads with news and rumours. Ask in town about the
+old days to hear the chronicle. Seasons turn every ten days and change the
+weather (flag `civ`).
+
 ## Run it
 
 Python 3.11 or newer.

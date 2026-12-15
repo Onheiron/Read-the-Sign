@@ -44,11 +44,32 @@ def hours_until(turn: int, hour: int) -> int:
     return (hour - now) % 24 or 24
 
 
+SEASONS = ["spring", "summer", "autumn", "winter"]
+SEASON_DAYS = 10
+SEASON_TEMP = {"spring": 0.0, "summer": 0.15, "autumn": -0.05, "winter": -0.25}
+SEASON_LINES = {
+    "spring": ["New green shoots are everywhere.", "The air smells of rain and growing things."],
+    "summer": ["The heat of high summer hangs over the land.", "Insects drone in the summer air."],
+    "autumn": ["The leaves are turning red and gold.", "An autumn chill is in the air."],
+    "winter": ["It is deep winter.", "Frost clings to every surface."],
+}
+
+
+def season(turn: int, event_seed: int) -> str:
+    """Each run lands in a season of its own; a season lasts ten days."""
+    offset = rng.stream(event_seed, "season").randrange(4)
+    return SEASONS[((START_HOUR + turn) // 24 // SEASON_DAYS + offset) % 4]
+
+
 def weather(world: World, pos: tuple[int, int], event_seed: int, turn: int) -> str:
     x, y = pos
     block = (START_HOUR + turn) // WEATHER_HOURS
     r = rng.stream(event_seed, "weather", str(block), str(x // 16), str(y // 16))
     t, m = world.temp[y][x], world.moist[y][x]
+    from . import features
+
+    if features.enabled("civ"):
+        t += SEASON_TEMP[season(turn, event_seed)]
     biome = world.biome_at(x, y)
     options = {"clear": 4.0, "cloudy": 2.5}
     if m > 0.45:

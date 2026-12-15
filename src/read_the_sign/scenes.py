@@ -13,9 +13,18 @@ from .narration import describe, short_name
 from .perception import Fact, gather_facts, resolve, roll, sight_radius, visible_tiles
 from .races import Race, generate_races
 from .state import RunState
-from .world import DIRS, World
+from .world import DIRS, SETTLEMENTS, World
 
 STEEP = {"mountain": 0.45, "peak": 0.65}
+ROAD_STEPS = 5
+TRAVELLERS = {
+    "caravan": {"vague": "figures on the road", "look": "a caravan of {people} merchants", "short": "caravan",
+                "doing": "moving slowly"},
+    "pilgrims": {"vague": "figures on the road", "look": "pilgrims of the {people}", "short": "pilgrims",
+                 "doing": "walking in single file"},
+    "messenger": {"vague": "a lone figure", "look": "a {people} messenger", "short": "messenger",
+                  "doing": "hurrying along"},
+}
 TRAVEL_STEPS = 3
 REST_TURNS = 4
 
@@ -42,7 +51,10 @@ class CreationScene(Scene):
         super().__init__(state, write)
         self.world = world
         self.on_created = on_created
-        self.races = generate_races(rng.derive_seed(state.build_seed, "races"), world.language)
+        if world.cultures:
+            self.races = [c.race for c in world.cultures]
+        else:
+            self.races = generate_races(rng.derive_seed(state.build_seed, "races"), world.language)
         self.race: Race | None = None
 
     def describe(self) -> str:
@@ -123,6 +135,16 @@ class WorldScene(Scene):
 
     def _facts(self) -> list[Fact]:
         facts = gather_facts(self.world, self.pos, self._radius())
+        if self.state.travellers:
+            seen = visible_tiles(self.world, self.pos, self._radius())
+            for t in self.state.travellers:
+                tile = (t["pos"][0], t["pos"][1])
+                if tile not in seen or tile == self.pos:
+                    continue
+                data = {**TRAVELLERS[t["kind"]], "tid": t["id"]}
+                data["look"] = data["look"].format(people=self.world.cultures[t["culture"]].name)
+                facts.append(Fact(f"traveller:{t['id']}", "traveller", t["kind"], self.world.direction_to(self.pos, tile),
+                                  math.dist(self.pos, tile), 0.65, tile, data=data))
         if self.life and self.state.creatures:
             seen = visible_tiles(self.world, self.pos, self._radius())
             for k in self.state.creatures:
@@ -157,6 +179,8 @@ class WorldScene(Scene):
     def header(self) -> str:
         c = self.character
         when = clock.moment(self.state.turn).label() if features.enabled("time") else f"Turn {self.state.turn}"
+        if features.enabled("time") and self.world.civ:
+            when += f", {clock.season(self.state.turn, self.state.event_seed)}"
         health = f" | Health {self.state.hp}/{c.hp_max}" if self.life else ""
         return f"[{when} | {c.name}{health} | Attention {self.state.attention}/{c.attention_max}]"
 
@@ -168,6 +192,8 @@ class WorldScene(Scene):
             if features.enabled("time"):
                 period = clock.moment(self.state.turn).period
                 extra.append(clock.sky_sentence(period, self._weather(), r))
+                if self.world.civ and period == "day" and r.random() < 0.5:
+                    extra.append(r.choice(clock.SEASON_LINES[clock.season(self.state.turn, self.state.event_seed)]))
             return grammar.describe(self.current(), self.world, r, extra, period)
         return describe(self.current(), self.world, r)
 
@@ -230,8 +256,10 @@ class WorldScene(Scene):
         here = {f.kind: f for f in facts if f.distance == 0}
         if "landmark_here" in here:
             kind = here["landmark_here"].subject
-            if kind == "village":
+            if kind in SETTLEMENTS:
                 out.append(Action("Talk to the villagers", self._talk))
+                if self.world.chronicle and self._next_history() is not None:
+                    out.append(Action("Ask about the old days", self._history))
                 out.append(Action("Sleep at the inn", self._inn))
             else:
                 label = {"ruin": "Search the ruin", "stone": "Examine the standing stone", "signpost": "Read the signpost"}[kind]
@@ -251,6 +279,12 @@ class WorldScene(Scene):
         if "river_here" in here:
             out.append(Action("Follow the river downstream", self._follow_river(+1)))
             out.append(Action("Follow the river upstream", self._follow_river(-1)))
+        if "road_here" in here:
+            for d, nxt in self._road_ways():
+                out.append(Action(f"Follow the road {d}", self._follow_road(nxt)))
+        for f in facts:
+            if f.kind == "traveller" and f.distance <= 6:
+                out.append(Action(f"Meet the {f.data['short']} to the {f.direction}", self._meet(f.data["tid"])))
 
         moves = self._move_targets(facts)
         for f in moves:
@@ -285,7 +319,7 @@ class WorldScene(Scene):
         Landmarks and rivers always get their own action; the rest is one per direction.
         """
         here = self.world.biome_at(*self.pos)
-        priority = {"landmark": 0, "river": 1, "relief": 2, "land": 3}
+        priority = {"landmark": 0, "river": 1, "road": 1, "relief": 2, "land": 3}
         candidates = [
             f
             for f in facts
@@ -296,7 +330,7 @@ class WorldScene(Scene):
         chosen: list[Fact] = []
         used: set[str] = set()
         for f in candidates:
-            if f.kind in ("landmark", "river") or f.direction not in used:
+            if f.kind in ("landmark", "river", "road") or f.direction not in used:
                 chosen.append(f)
             else:
                 continue
@@ -371,6 +405,7 @@ class WorldScene(Scene):
         calm = self.state.turn < 24  # the first day is quiet: no hunters near the landing site
         self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r, calm)
         self._spawn_story_creatures()
+        self._spawn_travellers()
         self._new_roll()
         lm = self.world.landmarks.get(self.pos)
         if lm:
@@ -379,7 +414,7 @@ class WorldScene(Scene):
             self.notify("reach", quest.key(self.story.spire))
             if self.state.ending == "pending":
                 return self.resume()
-        if lm and lm.kind == "village" and f"village:{lm.pos}" not in self.state.claimed:
+        if lm and lm.kind in SETTLEMENTS and f"village:{lm.pos}" not in self.state.claimed:
             if self.state.reputation > 0:
                 self.write(f"Villagers run out to meet you: they remember {self.character.name}! Welcome back to {lm.name}.")
             else:
@@ -406,6 +441,105 @@ class WorldScene(Scene):
             self.state.creatures.append(
                 {"id": sp["id"], "species": sp["species"], "pos": list(spots[0]), "hp": sp["hp"], "guardian": True}
             )
+
+    def _spawn_travellers(self) -> None:
+        self.state.travellers = []
+        if not self.world.roads or not self.world.cultures:
+            return
+        seen = visible_tiles(self.world, self.pos, self._radius())
+        road = sorted(t for t in seen if t in self.world.roads and t != self.pos)
+        r = rng.stream(self.state.event_seed, "travellers", str(self.state.roll_count))
+        if not road or r.random() > 0.35:
+            return
+        tile = r.choice(road)
+        towns = [lm for lm in self.world.landmarks.values() if lm.kind in SETTLEMENTS]
+        culture = min(towns, key=lambda lm: math.dist(tile, lm.pos)).culture or 0 if towns else 0
+        self.state.travellers.append({"id": f"t{self.state.roll_count}", "kind": r.choice(list(TRAVELLERS)),
+                                      "pos": list(tile), "culture": culture})
+
+    def _road_ways(self) -> list[tuple[str, tuple[int, int]]]:
+        out, seen_dirs = [], set()
+        for n in self.world.neighbours(*self.pos):
+            if n in self.world.roads:
+                d = self.world.direction_to(self.pos, n)
+                if d and d not in seen_dirs:
+                    seen_dirs.add(d)
+                    out.append((d, n))
+        return out[:3]
+
+    def _follow_road(self, first: tuple[int, int]):
+        def run() -> Scene | None:
+            path, prev, cur = [first], self.pos, first
+            for _ in range(ROAD_STEPS - 1):
+                if cur in self.world.landmarks:
+                    break
+                nxt = [n for n in self.world.neighbours(*cur) if n in self.world.roads and n != prev and n not in path]
+                if not nxt:
+                    break
+                # keep going the same way when the road forks
+                heading = (cur[0] - prev[0], cur[1] - prev[1])
+                nxt.sort(key=lambda n: -((n[0] - cur[0]) * heading[0] + (n[1] - cur[1]) * heading[1]))
+                prev, cur = cur, nxt[0]
+                path.append(cur)
+            moved = 0
+            for tile in path:
+                if not self.world.walkable(*tile):
+                    break
+                self.state.pos = list(tile)
+                moved += 1
+            self.write("You follow the road." if moved > 1 else "You take a few steps along the road.")
+            return self._arrive(moved)
+
+        return run
+
+    def _meet(self, tid: str):
+        def run() -> Scene | None:
+            t = next((t for t in self.state.travellers if t["id"] == tid), None)
+            if t is None:
+                return None
+            self.state.turn += 1
+            self.state.pos = list(t["pos"])
+            people = self.world.cultures[t["culture"]].name
+            r = rng.stream(self.state.event_seed, "meet", tid)
+            self.state.travellers.remove(t)
+            if t["kind"] == "caravan" and self.life:
+                self.state.hp = min(self.character.hp_max, self.state.hp + 4)
+                self.write(f"The {people} merchants share bread and water with you.")
+            else:
+                self.write(f"The {people} travellers stop to talk.")
+            self._rumour(r)
+            self.state.rolls, self.state.roll_ptr = [], 0
+            self._new_roll()
+            return None
+
+        return run
+
+    def _rumour(self, r) -> None:
+        unseen = [lm for lm in self.world.landmarks.values()
+                  if lm.kind in SETTLEMENTS | {"ruin"} and lm.name not in " ".join(self.state.journal)]
+        if unseen and r.random() < 0.7:
+            lm = r.choice(unseen)
+            d = self.world.direction_to(self.pos, lm.pos) or "here"
+            what = "the ruin of" if lm.kind == "ruin" else f"the {lm.kind} of"
+            self.write(f"They tell you of {what} {lm.name}, to the {d}.")
+            self._note(f"Travellers spoke of {what} {lm.name}, to the {d}.")
+        else:
+            line = self._next_history()
+            if line:
+                self.write(f"They tell an old story: {line}")
+                self._note(f"History: {line}")
+            else:
+                self.write("They have no news you have not heard.")
+
+    def _next_history(self) -> str | None:
+        return next((line for line in self.world.chronicle if f"History: {line}" not in self.state.journal), None)
+
+    def _history(self) -> None:
+        self.state.turn += 1
+        line = self._next_history()
+        if line:
+            self.write(f"An old man remembers: {line}")
+            self._note(f"History: {line}")
 
     def _ambush(self) -> Scene | None:
         c = self.character
@@ -597,7 +731,7 @@ class WorldScene(Scene):
         c = self.character
         r = rng.stream(self.state.event_seed, "inspect", f"{lm.pos}", str(self.state.turn))
         self.state.turn += 1
-        lang = self.world.language
+        lang = self.world.language_of(lm)
         if lm.kind == "signpost":
             text = lang.translate(lm.inscription)
             self.write(f'The arm reads: "{text}".')
@@ -622,7 +756,10 @@ class WorldScene(Scene):
                 self.write("Whatever it remembers, it keeps to itself.")
         else:
             if r.random() + 0.05 * c.mod("Perception") + 0.05 * c.mod("Luck") >= 0.55:
-                self.write(f"Under the rubble you find a carved lintel. One word repeats on it: {lm.name}.")
+                if lm.ancient:
+                    self.write(f"Under the rubble you find a carved lintel. One word repeats on it: {lm.name}.")
+                else:
+                    self.write(f"Under the ash you find a burnt sign. {lm.story}")
                 self._note(f"Found the ruin {lm.name}.")
                 before = len(self.state.quest_done)
                 self.notify("search", quest.key(lm.pos))

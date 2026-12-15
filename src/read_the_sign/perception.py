@@ -17,7 +17,8 @@ from .world import DIRS, TALL_COVER, WATER, World
 
 RELIEF = {"hills": 1, "mountain": 2, "peak": 3}
 RELIEF_SALIENCE = {"hills": 0.5, "mountain": 0.8, "peak": 0.95}
-LANDMARK_SALIENCE = {"ruin": 0.75, "stone": 0.55, "signpost": 0.35, "village": 0.9}
+ROAD_SALIENCE = 0.5
+LANDMARK_SALIENCE = {"ruin": 0.75, "stone": 0.55, "signpost": 0.35, "village": 0.9, "town": 0.95}
 EYE_HEIGHT = 0.03
 COVER_HEIGHT = 0.03
 LOS_TOLERANCE = 0.01
@@ -87,6 +88,8 @@ def gather_facts(world: World, pos: tuple[int, int], radius: int) -> list[Fact]:
     if pos in world.landmarks:
         lm = world.landmarks[pos]
         facts.append(Fact("landmark_here", "landmark_here", lm.kind, pos=pos))
+    if pos in world.roads:
+        facts.append(Fact("road_here", "road_here", "road", pos=pos))
 
     seen = visible_tiles(world, pos, radius)
     sectors: dict[str, list[tuple[int, int]]] = {}
@@ -111,6 +114,10 @@ def gather_facts(world: World, pos: tuple[int, int], radius: int) -> list[Fact]:
         if water:
             tile = nearest(water)
             facts.append(Fact(f"water:{d}", "water", world.biome_at(*tile), d, math.dist(pos, tile), 0.8, tile))
+        road = [t for t in tiles if t in world.roads]
+        if road and pos not in world.roads:
+            tile = nearest(road)
+            facts.append(Fact(f"road:{d}", "road", "road", d, math.dist(pos, tile), 0.5, tile))
         land = [t for t in tiles if world.biome_at(*t) not in WATER and world.biome_at(*t) not in RELIEF]
         if land:
             biome, _ = Counter(world.biome_at(*t) for t in land).most_common(1)[0]

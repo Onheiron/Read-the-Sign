@@ -23,6 +23,8 @@ DEFAULTS: dict[str, bool] = {
     "story": True,
     # M4: the ship between runs, persistent avatars and planets
     "ship": True,
+    # M4: peoples with their own languages, simulated history, towns, roads, travellers, seasons
+    "civ": True,
 }
 
 _overrides: dict[str, bool] = {}

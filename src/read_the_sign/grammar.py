@@ -109,6 +109,8 @@ NOUNS: dict[tuple[str, str], list[str]] = {
     ("landmark", "stone"): ["a lone standing stone", "a tall carved stone"],
     ("landmark", "signpost"): ["a weathered signpost", "a wooden signpost"],
     ("landmark", "village"): ["the roofs of a village+", "smoke rising from a village", "a village"],
+    ("road", "road"): ["a road", "a dirt track", "a worn road"],
+    ("landmark", "town"): ["the walls of a town+", "the towers of a town+", "a walled town"],
 }
 SAME_AS_HERE = {
     "grassland": "more grassland", "forest": "more forest", "jungle": "more jungle", "taiga": "more pines",
@@ -121,6 +123,8 @@ VERBS = {
     "land": (["spreads", "stretches", "lies"], ["spread", "stretch"]),
     "river": (["winds", "runs", "flows"], ["wind", "run"]),
     "landmark": (["stands", "waits"], ["stand"]),
+    "road": (["runs", "winds", "leads away"], ["run"]),
+    "traveller": (["moves along", "rests"], ["move along"]),
 }
 
 BANDS = [
@@ -173,9 +177,18 @@ def _creature_clause(g: Group) -> str:
     return f"{noun} {verb} {join_dirs(g.dirs)}"
 
 
+def _traveller_clause(g: Group) -> str:
+    f = g.facts[0]
+    noun = f.data["look"] if (g.detailed or f.distance <= 5) else f.data["vague"]
+    verb = "are" if noun.startswith(("figures", "pilgrims")) else "is"
+    return f"{noun} {verb} {f.data['doing']} {join_dirs(g.dirs)}"
+
+
 def _clause(g: Group, here: str, world: World, r: random.Random) -> str:
     if g.kind == "creature":
         return _creature_clause(g)
+    if g.kind == "traveller":
+        return _traveller_clause(g)
     noun, singular = _noun(g, here, r)
     verbs = VERBS[g.kind][0 if singular else 1]
     clause = f"{noun} {r.choice(verbs)} {join_dirs(g.dirs)}"
@@ -198,7 +211,7 @@ def group_facts(facts: list[Fact]) -> list[Group]:
     for f in facts:
         if not f.direction:
             continue
-        key = (f.kind, f.subject if f.kind not in ("landmark", "creature") else f"{f.subject}:{f.id}")
+        key = (f.kind, f.subject if f.kind not in ("landmark", "creature", "traveller") else f"{f.subject}:{f.id}")
         if f.kind == "river":
             key = ("river", f.subject)
         g = groups.setdefault(key, Group(f.kind, f.subject))
@@ -237,6 +250,8 @@ def describe(
             sentences.append(r.choice(["A river runs past your feet.", "You stand on the bank of a river.", "A river murmurs beside you."]))
         elif f.kind == "landmark_here":
             sentences.append(LANDMARK_HERE[f.subject])
+        elif f.kind == "road_here":
+            sentences.append(r.choice(["You stand on a road of packed earth.", "A road runs under your feet.", "You are on a worn road."]))
 
     groups = group_facts(facts)
     if not groups:

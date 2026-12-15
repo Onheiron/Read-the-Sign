@@ -50,12 +50,14 @@ LANDMARK = {
     "stone": "a lone standing stone",
     "signpost": "a weathered signpost",
     "village": "the roofs of a village",
+    "town": "the walls of a town",
 }
 LANDMARK_HERE = {
     "ruin": "Broken walls rise around you: you stand inside an old ruin.",
     "stone": "A standing stone towers beside you, carved with worn marks.",
     "signpost": "A weathered signpost stands here, its arm carved with strange letters.",
     "village": "You stand among the houses of a village. Faces turn toward you.",
+    "town": "You stand in the busy streets of a town. Nobody pays you much attention.",
 }
 
 
@@ -80,9 +82,11 @@ def short_name(f: Fact) -> str:
     if f.kind == "river":
         return "river"
     if f.kind == "landmark":
-        return {"ruin": "ruin", "stone": "standing stone", "signpost": "signpost", "village": "village"}[f.subject]
-    if f.kind == "creature":
+        return {"ruin": "ruin", "stone": "standing stone", "signpost": "signpost", "village": "village", "town": "town"}[f.subject]
+    if f.kind in ("creature", "traveller"):
         return f.data.get("short", "creature")
+    if f.kind == "road":
+        return "road"
     return f.subject
 
 
@@ -97,6 +101,10 @@ def _phrase(f: Fact, world: World) -> str:
         thing = "a river"
     elif f.kind == "creature":
         thing = f.data["look"] if f.detailed or f.data.get("known") else f.data["vague"]
+    elif f.kind == "road":
+        thing = "a road"
+    elif f.kind == "traveller":
+        thing = f.data["look"]
     else:
         thing = LANDMARK[f.subject]
         if f.detailed and f.subject == "signpost":

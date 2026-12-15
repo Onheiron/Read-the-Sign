@@ -95,7 +95,7 @@ def places(world: World) -> Places:
     lms = [lm for lm in world.landmarks.values() if lm.pos in reach]
     village = world.village if world.village and world.village.pos in reach else None
     hub = village.pos if village else world.start
-    ruins = sorted((lm for lm in lms if lm.kind == "ruin"), key=lambda lm: math.dist(hub, lm.pos))
+    ruins = sorted((lm for lm in lms if lm.kind == "ruin" and lm.ancient), key=lambda lm: math.dist(hub, lm.pos))
     stones = sorted((lm for lm in lms if lm.kind == "stone"), key=lambda lm: math.dist(hub, lm.pos))
     signs = sorted((lm for lm in lms if lm.kind == "signpost"), key=lambda lm: math.dist(world.start, lm.pos))
     peaks = [p for p in reach if world.biome_at(*p) in ("peak", "mountain")]
