@@ -1,0 +1,49 @@
+"""Feature flags.
+
+Work in progress lands on main behind a flag that is off by default.
+Override flags with the READ_THE_SIGN_FEATURES environment variable or
+the --features option, as a comma-separated list: `world` turns a flag on,
+`-world` turns it off.
+"""
+
+from __future__ import annotations
+
+import os
+
+DEFAULTS: dict[str, bool] = {
+    # M1 vertical slice: generated planet, character creation, perception rolls.
+    "world": False,
+}
+
+_overrides: dict[str, bool] = {}
+
+
+def parse(spec: str) -> dict[str, bool]:
+    flags: dict[str, bool] = {}
+    for item in spec.split(","):
+        item = item.strip()
+        if not item:
+            continue
+        on = not item.startswith("-")
+        name = item.lstrip("+-")
+        if name not in DEFAULTS:
+            raise ValueError(f"Unknown feature flag: {name!r}")
+        flags[name] = on
+    return flags
+
+
+def configure(spec: str | None) -> None:
+    """Apply overrides from a spec string (on top of the environment)."""
+    _overrides.clear()
+    _overrides.update(parse(os.environ.get("READ_THE_SIGN_FEATURES", "")))
+    if spec:
+        _overrides.update(parse(spec))
+
+
+def enabled(name: str) -> bool:
+    if name not in DEFAULTS:
+        raise KeyError(name)
+    if name in _overrides:
+        return _overrides[name]
+    env = parse(os.environ.get("READ_THE_SIGN_FEATURES", ""))
+    return env.get(name, DEFAULTS[name])

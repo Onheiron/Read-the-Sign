@@ -1,12 +1,13 @@
 """The main game loop: describe, list actions, read the choice, advance.
 
-Input and output are injected so tests can drive the loop with a script.
-The description here is a placeholder until the world and perception
-systems arrive (milestone M1).
+What is described and which actions exist comes from the current Scene
+(branch by abstraction: the placeholder scene and the world scene share
+this loop). Input and output are injected so tests can drive the loop.
 """
 
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -14,6 +15,32 @@ from pathlib import Path
 from . import rng
 from .save import save_run
 from .state import RunState
+
+Write = Callable[[str], None]
+
+
+@dataclass
+class Action:
+    label: str
+    run: Callable[[], Scene | None]
+
+
+class Scene(ABC):
+    """One mode of play: it describes the situation and offers actions."""
+
+    def __init__(self, state: RunState, write: Write) -> None:
+        self.state = state
+        self.write = write
+
+    def header(self) -> str | None:
+        return None
+
+    @abstractmethod
+    def describe(self) -> str: ...
+
+    @abstractmethod
+    def actions(self) -> list[Action]: ...
+
 
 PLACEHOLDER_SIGHTS = [
     "a weathered signpost leaning into the wind",
@@ -25,10 +52,28 @@ PLACEHOLDER_SIGHTS = [
 ]
 
 
-@dataclass
-class Action:
-    key: str
-    label: str
+class PlaceholderScene(Scene):
+    """The M0 scene, kept while the `world` flag is off."""
+
+    def header(self) -> str | None:
+        return f"[Turn {self.state.turn}]"
+
+    def describe(self) -> str:
+        r = rng.stream(self.state.event_seed, "describe", str(self.state.turn), str(self.state.rerolls_used))
+        seen = r.sample(PLACEHOLDER_SIGHTS, k=2)
+        return f"You stand on unknown ground. You notice {seen[0]} and {seen[1]}."
+
+    def actions(self) -> list[Action]:
+        return [Action("Walk on", self._walk), Action("Look around again", self._look)]
+
+    def _walk(self) -> None:
+        self.state.turn += 1
+        self.state.rerolls_used = 0
+        self.state.log.append("walked")
+
+    def _look(self) -> None:
+        self.state.rerolls_used += 1
+        self.state.log.append("looked")
 
 
 class Game:
@@ -37,59 +82,51 @@ class Game:
         state: RunState,
         save_path: Path,
         read: Callable[[str], str] = input,
-        write: Callable[[str], None] = print,
+        write: Write = print,
+        scene: Scene | None = None,
     ) -> None:
         self.state = state
         self.save_path = save_path
         self.read = read
         self.write = write
+        self.scene = scene or PlaceholderScene(state, write)
         self.running = True
 
     def describe(self) -> str:
-        """A placeholder roll: which sights are noticed depends on the event seed, turn and rerolls."""
-        r = rng.stream(self.state.event_seed, "describe", str(self.state.turn), str(self.state.rerolls_used))
-        seen = r.sample(PLACEHOLDER_SIGHTS, k=2)
-        return f"You stand on unknown ground. You notice {seen[0]} and {seen[1]}."
+        return self.scene.describe()
 
-    def actions(self) -> list[Action]:
-        return [
-            Action("1", "Walk on"),
-            Action("2", "Look around again"),
-            Action("3", "Save"),
-            Action("4", "Save and quit"),
-        ]
+    def _save(self) -> None:
+        save_run(self.state, self.save_path)
+        self.write("Saved.")
+
+    def _quit(self) -> None:
+        save_run(self.state, self.save_path)
+        self.write("Saved. Until the next planet.")
+        self.running = False
+
+    def all_actions(self) -> list[Action]:
+        return self.scene.actions() + [Action("Save", self._save), Action("Save and quit", self._quit)]
 
     def step(self) -> None:
         self.write("")
-        self.write(f"[Turn {self.state.turn}]")
-        self.write(self.describe())
-        options = self.actions()
-        for action in options:
-            self.write(f"  {action.key}. {action.label}")
+        header = self.scene.header()
+        if header:
+            self.write(header)
+        self.write(self.scene.describe())
+        options = self.all_actions()
+        for i, action in enumerate(options, 1):
+            self.write(f"  {i}. {action.label}")
         try:
             choice = self.read("> ").strip()
         except EOFError:
-            choice = "4"
-        self.handle(choice, options)
-
-    def handle(self, choice: str, options: list[Action]) -> None:
-        if choice == "1":
-            self.state.turn += 1
-            self.state.rerolls_used = 0
-            self.state.log.append("walked")
-        elif choice == "2":
-            self.state.rerolls_used += 1
-            self.state.log.append("looked")
-        elif choice == "3":
-            save_run(self.state, self.save_path)
-            self.write("Saved.")
-        elif choice == "4":
-            save_run(self.state, self.save_path)
-            self.write("Saved. Until the next planet.")
-            self.running = False
-        else:
-            valid = ", ".join(a.key for a in options)
-            self.write(f"Choose one of: {valid}.")
+            self._quit()
+            return
+        if not (choice.isdigit() and 1 <= int(choice) <= len(options)):
+            self.write(f"Choose a number from 1 to {len(options)}.")
+            return
+        next_scene = options[int(choice) - 1].run()
+        if next_scene is not None:
+            self.scene = next_scene
 
     def run(self) -> None:
         self.write("READ THE SIGN")

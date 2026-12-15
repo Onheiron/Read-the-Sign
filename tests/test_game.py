@@ -16,7 +16,7 @@ def test_walk_look_and_quit(tmp_path):
     game, out = play(RunState(build_seed=1, event_seed=2), ["1", "2", "x", "4"], path)
     assert game.state.turn == 1
     assert game.state.rerolls_used == 1
-    assert any("Choose one of" in line for line in out)
+    assert any("Choose a number" in line for line in out)
     assert load_run(path) == game.state
 
 
