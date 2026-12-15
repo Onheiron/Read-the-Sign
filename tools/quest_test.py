@@ -1,11 +1,15 @@
 """Generate quest graphs with the quest engine, on fresh random planets every time.
 
+Each call writes a new file in quest-tests/ (next to this repo's README) and prints its path.
+
 Usage:
   python tools/quest_test.py            10 examples, new seeds each call
   python tools/quest_test.py 3          3 examples
   python tools/quest_test.py 1 BUILD EVENT   one quest from given seeds (to look again at one you liked)
 """
 
+import contextlib
+import datetime
 import pathlib
 import sys
 
@@ -41,11 +45,16 @@ def example(n: int, build: int, event: int) -> None:
 
 def main() -> None:
     count = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-    if len(sys.argv) > 3:
-        example(1, int(sys.argv[2]), int(sys.argv[3]))
-        return
-    for n in range(1, count + 1):
-        example(n, rng.new_seed(), rng.new_seed())
+    folder = pathlib.Path(__file__).resolve().parents[1] / "quest-tests"
+    folder.mkdir(exist_ok=True)
+    path = folder / f"quests-{datetime.datetime.now():%Y%m%d-%H%M%S}.txt"
+    with path.open("w", encoding="utf-8") as out, contextlib.redirect_stdout(out):
+        if len(sys.argv) > 3:
+            example(1, int(sys.argv[2]), int(sys.argv[3]))
+        else:
+            for n in range(1, count + 1):
+                example(n, rng.new_seed(), rng.new_seed())
+    print(f"Wrote {path}")
 
 
 if __name__ == "__main__":
