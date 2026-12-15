@@ -1,0 +1,75 @@
+"""A crude goal-seeking bot that plays one run and prints the transcript (for playtests).
+
+Usage: python tools/playtest_agent.py BUILD_SEED EVENT_SEED MAX_STEPS
+Use fresh random seeds every time.
+"""
+import tempfile
+import sys, random, pathlib, math; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+from read_the_sign import features, quest
+from read_the_sign.state import RunState
+from read_the_sign.scenes import start_scene, WorldScene, EndingScene
+from read_the_sign.life import CombatScene, CardOfferScene
+from read_the_sign.game import Game
+from read_the_sign.pack import PackScene
+from read_the_sign.finds import FindScene
+out=[]; st=RunState(build_seed=int(sys.argv[1]), event_seed=int(sys.argv[2]), planet_history=sys.argv[4].split(",") if len(sys.argv)>4 else []); r=random.Random(int(sys.argv[2]))
+steps=[0]; MAX=int(sys.argv[3]); tries={}
+def read(_p):
+    sc=g.scene; labels=[a.label for a in g.all_actions()]; steps[0]+=1
+    def has(k): return next((l for l in labels if l.startswith(k)), None)
+    pick=None
+    if steps[0]>MAX: pick="Save and quit"
+    elif isinstance(sc,CardOfferScene): pick=labels[0]
+    elif isinstance(sc,EndingScene): pick=labels[0]
+    elif isinstance(sc,CombatScene):
+        pick = "Try to flee" if st.hp < sc.character.hp_max*0.3 else "Strike"
+    elif isinstance(sc,PackScene):
+        eat=[l for l in labels if l.startswith("Eat") and ("meat" in l or "rations" in l)] or [l for l in labels if l.startswith("Eat")]
+        heal=has("Use the") if st.hp<0.5*g.scene.back.character.hp_max else None
+        if st.energy<=2 and any("tonic" in l for l in labels): heal=next(l for l in labels if "tonic" in l and l.startswith("Use"))
+        pick = (eat[0] if eat and st.food<=6 else None) or heal or "Close the pack"
+    elif isinstance(sc,FindScene):
+        food=[l for l in labels if "Food:" in l]
+        nfood=sum(1 for i in st.inventory if i["id"] in ("food","rations"))
+        pick = food[0] if food and (st.food<=6 or nfood<2) else labels[0]
+    elif not isinstance(sc,WorldScene): pick=labels[0]
+    else:
+        p=tuple(st.pos)
+        packfood=any(i["id"] in ("food","rations") for i in st.inventory)
+        if st.food<=4 and packfood and tries.get(("eat",st.turn),0)<1: tries[("eat",st.turn)]=1; pick=has("Open your pack")
+        elif st.hp<0.4*sc.character.hp_max and any(i["id"]=="salve" for i in st.inventory) and tries.get(("heal",st.turn),0)<1: tries[("heal",st.turn)]=1; pick=has("Open your pack")
+        elif st.food<=4 and not packfood and has("Fish") and tries.get(("fish",p),0)<3: tries[("fish",p)]=tries.get(("fish",p),0)+1; pick=has("Fish")
+        elif st.food<=4 and not packfood and has("Forage") and tries.get(("forage",p),0)<3: tries[("forage",p)]=tries.get(("forage",p),0)+1; pick=has("Forage")
+        elif st.energy<=2: pick=has("Sleep at the inn") or has("Sleep until dawn") or has("Lie down")
+        if pick: i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
+        for key in ("Ask about the old days","Talk to the","Greet","Talk to the villagers","Search the ruin","Examine","Read the signpost"):
+            if has(key) and tries.get((key,p),0)<6: pick=has(key); tries[(key,p)]=tries.get((key,p),0)+1; break
+        if not pick and st.hp<0.4*sc.character.hp_max: pick=has("Sleep") or has("Rest")
+        if not pick and has("Follow the fragments"): pick=has("Follow the fragments")
+        if not pick:
+            m=[l for l in labels if l.startswith(("Walk to","Go to the")) and not l.startswith(("Go to the road","Go to the river")) and tries.get(("go",l,p),0)<1]
+            if m: pick=r.choice(m); tries[("go",pick,p)]=1
+        if not pick:
+            spawnpos={d["id"]:d["pos"] for d in sc.story.spawns}
+            opens=[x for x in quest.open_steps(sc.story, st) if x.main and x.target and ("," in x.target or x.target in spawnpos)]
+            if opens and r.random()<0.7:
+                t=opens[0].target
+                tx,ty=map(int,t.split(",")) if "," in t else spawnpos[t]
+                import math
+                best=min(sc._move_targets(sc.current()), key=lambda f: math.dist(f.pos,(tx,ty)), default=None)
+                if best is not None and math.dist(best.pos,(tx,ty)) < math.dist(p,(tx,ty)):
+                    m=[l for l in labels if l.startswith(sc._move_label(best))]
+                    if m: pick=m[0]
+        if not pick and st.attention>1 and len(st.rolls)<2 and r.random()<0.5: pick=has("Search around")
+        if not pick and st.attention==0: pick=has("Sleep") or has("Rest")
+        if not pick:
+            moves=[l for l in labels if l.startswith(("Head","Walk","Climb","Follow","Wander","Go ","Reach","Enter"))]
+            pick=r.choice(moves)
+    i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
+g=Game(st,pathlib.Path(tempfile.gettempdir()) / "playtest_agent.json",read=read,write=out.append,scene=start_scene(st,out.append))
+g.run()
+print("\n".join(out))
+print("DONE", st.quest_done, "ending", st.ending, "title", st.title, "over", st.over, "day", __import__("read_the_sign.clock",fromlist=['x']).moment(st.turn).day)
+print("\n=== Encyclopedia at the end of the run ===")
+for e in sorted((v for k,v in st.codex.items() if not k.startswith("_")), key=lambda e: e["title"]):
+    print(f"* {e['title']}: " + " ".join(e["notes"]))

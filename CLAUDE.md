@@ -1,0 +1,105 @@
+# Read the Sign: context for Claude
+
+Read this first. It holds what the owner (Carlo, GitHub `Onheiron`) decided,
+how the code is laid out, where the game stands and what he complained about
+last. Keep it up to date when something important changes.
+
+## How Carlo works
+
+- He writes in Italian; answer in Italian, short and plain. Game text is English only.
+- **Trunk-based**: commit and push straight to `main`. No feature branches, no PRs.
+  Unfinished work goes behind feature flags; big changes use branch by abstraction.
+- **Releases** = pushing a version tag on `main` (none pushed yet; never tag without his OK).
+- Propose a new milestone before building it and wait for his OK. Fixes he asks for: just do them.
+- Verify facts instead of guessing (e.g. read Birds vs Bats docs before copying a mechanic). Don't waste tokens.
+- He often has no PC: play the game with the scripted agent (`tools/playtest_agent.py`) and send him a
+  transcript. **Use fresh random seeds every time**: he noticed the same seeds and phrases over and over.
+- Before every commit: `ruff check --line-length 130 src tests` and `python -m pytest -q`, both green.
+  CI (GitHub Actions) runs pytest on Python 3.11 and 3.13.
+
+## The game (Carlo's vision)
+
+A text roguelite for the terminal, sci-fantasy. You are a space explorer with a ship; each run is a
+landing on a planet. You never see the map: everything you know comes from descriptions that are
+*rolls* on your position, line of sight, stats, luck and the world's state. Actions are generated from
+what was described. Everything is procedural (no LLM): terrain, biomes, climate, rivers, suns, flora,
+fauna, peoples, languages, names, history, towns, roads, signs, the story.
+
+Decisions so far:
+- Python, no runtime dependencies. Turn-based, menu actions; combat too.
+- Ship hub: pick a new planet or replay one (same build seed, new event seed); grow a new avatar or wear
+  an old one. Avatars persist, keep their reputation per planet, and earn permanent upgrades from how a
+  run ended (title words give stats, e.g. "Keeper the Unseen" lands with +2 Stealth). Past runs' events
+  persist on a planet and shape the next story. Each planet has a finite pool of things to do.
+- Upgrades follow Birds vs Bats (https://github.com/Onheiron/PY-birds-vs-bats, `docs/cards.md`):
+  6 rarities, effects ×1/1.6/2.4/3.5/5/7, guaranteed card of the reward's rarity, others from the
+  OTHER_SLOTS table, rerolls and skips. Stat cards now come **only from quest steps**.
+- **Loot = an egg in Birds vs Bats**: every place reached (once a day), ruin searched, creature killed,
+  people met opens a *find*: 3 choices (4 with Perception mod ≥ 2) among tools, supplies, food and
+  discoveries, rarity from the place's tier + distance from landing + Luck. 3 rerolls, 3 skips per run.
+- **Turn rhythm**: choose a move → open the find of the new place → read the new place and its moves.
+  Moves are short (≤ 2 tiles) and concise ("Walk to the village", "Reach the hills", "Enter the od
+  trees"), every action shows its cost in hours. Compass directions belong in descriptions, not labels.
+  No standing "forage here": staying put means searching (1h + 1 attention), which also opens a find.
+- **Never repeat descriptions**: a plant or animal is described in full once, then called by the name
+  your avatar's people give it; the encyclopedia keeps observations and other peoples' names. Sky,
+  season and air are told only when they change; an unchanged view says "nothing has changed".
+- Suns follow real geometry: day and night from rotation and the main sun; a close companion rises and
+  sets just ahead of/behind it; a far companion drifts round the clock once a year and can light the
+  night. Tilt changes day length and seasons.
+- Survival: food and energy drain with time (food 1 per 3h awake, energy 1 per 2h, rough ground and
+  heavy gravity tire more); hunger and tiredness lower stats; the new body is weaker for the first days.
+- Generated words go through a blocklist (`lang.py`) after a race came out as "Pedo".
+
+## Code map (`src/read_the_sign/`)
+
+| Module | What it does |
+|---|---|
+| `features.py` | Feature flags. All on now: world, narration2, time, life, story, ship, civ, loot, survival, peoples, alien. Override with `--features` or `READ_THE_SIGN_FEATURES` (`name` on, `-name` off). |
+| `rng.py`, `noise.py`, `lang.py` | Named deterministic random streams (sha256), value noise, procedural languages + word filter. |
+| `world.py` | 64×64 island: altitude, climate, biomes, rivers, landmarks; `_civilise` adds settlements, roads, signposts; `world.planet` (alien). |
+| `civ.py` | Three peoples (language, race, homes, dress, customs, craft), 300 years of history (founding, growth, wars, conquests, migrations → mixed towns), roads (A*). |
+| `alien.py` | Planet: suns (`primary`/`close`/`wide`), moons, day/year length, tilt, gravity, air, sky, weather, scanner summary. |
+| `clock.py` | Turn = 1 hour. Moment/period/season/weather; follows the planet via `clock.use_planet` (module global). |
+| `flora.py` | 38 plants per planet in layers (canopy, ground, shrub, rock, water), patchy by noise; traits = part × doing. |
+| `fauna.py` | Species (alien body plans when `alien`), spawning by biome and time. |
+| `codex.py` | Encyclopedia + landscape text: names in the avatar's language, first-look descriptions, land nouns from flora. |
+| `perception.py` | Line of sight, facts per sector, the perception roll. |
+| `grammar.py` / `narration.py` | Facts → prose (v2 grammar / v1 fallback); settlement descriptions. |
+| `scenes.py` | `WorldScene` (the main loop: actions, moves, arrival, finds queue, talk, streets, inn, ruins), creation, ending. |
+| `finds.py` | Finds (eggs): tiers, option building, `FindScene`. |
+| `items.py`, `pack.py` | Tools/supplies with rarity, pack and food bag, eating, knowledge as loot (talk). |
+| `survival.py` | Food, energy, adaptation, effective stats. |
+| `life.py` | Combat, card rewards (`CardOfferScene`). `cards.py`: the card table. |
+| `quest.py` | Quest graph: arcs (signal, hunters, mourning) chosen from the planet's history, steps, endings. |
+| `ship.py`, `profile.py` | Ship hub, avatars, planet records, titles → bonuses. |
+| `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
+
+Tests in `tests/` (69). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+uses the card flow, `test_grammar.py` the plain Earth tables).
+
+## Playtesting
+
+`tools/playtest_agent.py BUILD_SEED EVENT_SEED MAX_STEPS` plays a run with a crude goal-seeking bot
+and prints the transcript plus the encyclopedia at the end. Example with random seeds:
+
+```sh
+python tools/playtest_agent.py $((RANDOM%9000)) $((RANDOM%9000)) 4000 > /tmp/run.txt
+```
+
+Transcripts sent to Carlo live in the project files (`playtests/`). Last result: the bot finishes the
+story on about 3 planets out of 8; it dies of poison, hunger or fights it should flee. Balance has not
+been tuned for a human player yet.
+
+## Where we are (2026-12-15)
+
+Milestones M0–M5 are on `main`:
+- M1 world + perception rolls, M2 time/weather/fauna/combat/cards, M3 quest graph and endings,
+  M4 ship hub, persistent avatars/planets, peoples/history/towns/roads/travellers/seasons,
+  M5 alien planets, survival, loot, peoples' ways, encyclopedia, finds, roguelite rhythm.
+
+Open points and likely next steps (ask Carlo before starting a milestone):
+- Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).
+- Check the new rhythm and the finds feel right to Carlo (he has not answered yet).
+- History lines ("Year 25: settlers from X founded Y") are still raw chronicle text.
+- First release tag (offered, no answer).
