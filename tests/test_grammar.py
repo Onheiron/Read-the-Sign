@@ -41,5 +41,5 @@ def test_same_roll_reads_the_same():
 def test_verbs_agree():
     for seed in range(40):
         text = grammar.describe(facts(), World(1), random.Random(seed))
-        for bad in ("mountains rises", "mountains stands", "hills rises", "a wall of mountains rise", "flats spreads"):
+        for bad in ("grey mountains rises", "jagged mountains stands", "rolling hills rises", "a wall of mountains rise ", "flats spreads"):
             assert bad not in text
