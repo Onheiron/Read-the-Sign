@@ -122,3 +122,16 @@ def test_events_before_a_step_unlocks_still_count():
     quest.on_event(story, state, "reach", story.by_id("arrive").target)
     quest.on_event(story, state, "talk", story.by_id("elder").target)
     assert "fragment0" in state.quest_done
+
+
+def test_the_stone_must_be_read_with_the_fragments_in_hand():
+    w = World(2)
+    story = quest.generate(w, generate_species(w), 3)
+    state = RunState(build_seed=2, event_seed=3)
+    stone = story.by_id("decipher").target
+    quest.on_event(story, state, "decipher", stone)
+    state.quest_done += ["arrive", "elder", "fragment0", "fragment1"]
+    quest.on_event(story, state, "reach", "0,0")
+    assert "decipher" not in state.quest_done
+    quest.on_event(story, state, "decipher", stone)
+    assert "decipher" in state.quest_done

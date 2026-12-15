@@ -35,6 +35,7 @@ class Step:
     count: int = 0
     reward: str | None = None  # card reward source
     main: bool = True
+    replay: bool = True  # whether an event from before the step opened counts
 
 
 @dataclass
@@ -117,7 +118,8 @@ def generate(world: World, species: list[Species], event_seed: int) -> Story:
         d = world.direction_to(hub, stone.pos)
         steps.append(Step("decipher", 3, f"With two fragments, read the standing stone to the {d}: it should show the way.",
                           f"The fragments fit the marks on the stone. They point to the highest place on {world.name}, to the {d_spire}.",
-                          "decipher", key(stone.pos), any_of=fragments, count=min(2, len(fragments)), reward="ruin"))
+                          "decipher", key(stone.pos), any_of=fragments, count=min(2, len(fragments)), reward="ruin",
+                          replay=False))
         before_spire = ["decipher"]
     else:
         before_spire = []
@@ -171,7 +173,8 @@ def on_event(story: Story, state: RunState, trigger: str, target: str) -> list[S
     while changed:
         changed = False
         for step in open_steps(story, state):
-            if step.trigger == "auto" or f"{step.trigger}|{step.target}" in seen:
+            now = step.trigger == trigger and step.target == target
+            if step.trigger == "auto" or now or (step.replay and f"{step.trigger}|{step.target}" in seen):
                 state.quest_done.append(step.id)
                 completed.append(step)
                 if step.reward:
