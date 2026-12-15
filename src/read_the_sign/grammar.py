@@ -75,6 +75,20 @@ HERE = {
     ],
 }
 
+NIGHT_HERE = {
+    "grassland": "Dark grass whispers around you.",
+    "forest": "Black trunks stand all around you in the dark.",
+    "jungle": "The jungle is loud and invisible around you.",
+    "taiga": "The pines are a black wall around you.",
+    "tundra": "The bare ground is pale and cold under the dark sky.",
+    "desert": "The sand has turned cold around you.",
+    "swamp": "Unseen water drips and gurgles around you.",
+    "beach": "Waves hiss on the dark shore beside you.",
+    "hills": "You stand on a dark hillside.",
+    "mountain": "You stand on cold rock high on the mountain.",
+    "peak": "You stand on the summit, wind roaring in the dark.",
+}
+
 # What a thing is called. A trailing "+" marks a plural noun.
 NOUNS: dict[tuple[str, str], list[str]] = {
     ("relief", "hills"): ["rolling hills+", "low green hills+", "a line of hills"],
@@ -190,11 +204,16 @@ def _sentence(opener: str, clauses: list[str]) -> str:
     return f"{opener}, {body}."
 
 
-def describe(facts: list[Fact], world: World, r: random.Random, extra: list[str] | None = None) -> str:
+def describe(
+    facts: list[Fact], world: World, r: random.Random, extra: list[str] | None = None, period: str = "day"
+) -> str:
     here_biome = next((f.subject for f in facts if f.kind == "here"), "")
     sentences: list[str] = []
     for f in facts:
         if f.kind == "here":
+            if period == "night":
+                sentences.append(NIGHT_HERE[f.subject])
+                continue
             sentences.append(r.choice(HERE[f.subject]))
             if f.detailed:
                 sentences.append(HERE_DETAIL[f.subject])

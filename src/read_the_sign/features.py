@@ -15,6 +15,8 @@ DEFAULTS: dict[str, bool] = {
     "world": True,
     # M2: grammar-based narration (grouped facts, distance bands)
     "narration2": True,
+    # M2: day and night, weather, sleeping
+    "time": True,
 }
 
 _overrides: dict[str, bool] = {}

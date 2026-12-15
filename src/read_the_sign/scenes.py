@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from . import features, grammar, rng
+from . import clock, features, grammar, rng
 from .character import Character
 from .game import Action, Scene, Write
 from .narration import describe, short_name
@@ -88,7 +88,14 @@ class WorldScene(Scene):
         return (self.state.pos[0], self.state.pos[1])
 
     def _radius(self) -> int:
-        return sight_radius(self.world, self.pos, self.character)
+        radius = sight_radius(self.world, self.pos, self.character)
+        if features.enabled("time"):
+            now = clock.moment(self.state.turn)
+            radius -= clock.SIGHT_PENALTY[now.period] + clock.SIGHT_PENALTY[self._weather()]
+        return max(1, radius)
+
+    def _weather(self) -> str:
+        return clock.weather(self.world, self.pos, self.state.event_seed, self.state.turn)
 
     def _facts(self) -> list[Fact]:
         return gather_facts(self.world, self.pos, self._radius())
@@ -107,13 +114,18 @@ class WorldScene(Scene):
     # --- scene ------------------------------------------------------------
     def header(self) -> str:
         c = self.character
-        return f"[Turn {self.state.turn} | {c.name} | Attention {self.state.attention}/{c.attention_max}]"
+        when = clock.moment(self.state.turn).label() if features.enabled("time") else f"Turn {self.state.turn}"
+        return f"[{when} | {c.name} | Attention {self.state.attention}/{c.attention_max}]"
 
     def describe(self) -> str:
         entry = self.state.rolls[self.state.roll_ptr]
         r = rng.stream(self.state.event_seed, "narrate", str(entry["n"]))
         if features.enabled("narration2"):
-            return grammar.describe(self.current(), self.world, r)
+            extra, period = [], "day"
+            if features.enabled("time"):
+                period = clock.moment(self.state.turn).period
+                extra.append(clock.sky_sentence(period, self._weather(), r))
+            return grammar.describe(self.current(), self.world, r, extra, period)
         return describe(self.current(), self.world, r)
 
     def actions(self) -> list[Action]:
@@ -143,7 +155,10 @@ class WorldScene(Scene):
         out.append(Action(f"Look around again ({self._cost_word()})", self._reroll))
         if self.state.roll_ptr > 0:
             out.append(Action(f"Recall the previous view ({self._cost_word()})", self._back))
-        out.append(Action("Rest", self._rest))
+        if features.enabled("time") and clock.moment(self.state.turn).period in ("night", "dusk"):
+            out.append(Action("Sleep until dawn", self._sleep))
+        else:
+            out.append(Action("Rest", self._rest))
         out.append(Action("Check yourself and your journal", self._sheet))
         return out
 
@@ -197,6 +212,13 @@ class WorldScene(Scene):
         self.state.turn += REST_TURNS
         self.state.attention = self.character.attention_max
         self.write("You rest for a while. Your mind feels clear again.")
+
+    def _sleep(self) -> None:
+        self.state.turn += clock.hours_until(self.state.turn, 6)
+        self.state.attention = self.character.attention_max
+        self.write("You find shelter and sleep until dawn.")
+        self.state.rolls = []
+        self._new_roll()
 
     def _sheet(self) -> None:
         c = self.character
