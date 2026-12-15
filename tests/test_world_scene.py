@@ -85,3 +85,18 @@ def test_random_play_never_crashes(tmp_path):
             game.scene.describe()
             x, y = game.state.pos
             assert game.scene.world.walkable(x, y)
+
+
+def test_landmarks_always_get_a_move_action(tmp_path):
+    from read_the_sign.perception import Fact
+
+    game, _ = new_game(tmp_path, ["1", "1"])
+    create(game)
+    scene = game.scene
+    x, y = scene.pos
+    facts = [
+        Fact("land:east", "land", "forest", "east", 2.0, 0.6, (x + 2, y)),
+        Fact("landmark:a", "landmark", "signpost", "east", 3.0, 0.35, (x + 3, y)),
+    ]
+    targets = scene._move_targets(facts)
+    assert targets[0].kind == "landmark"

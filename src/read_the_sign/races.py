@@ -55,17 +55,20 @@ class Race:
 def generate_races(seed: int, language: Language, count: int = 3) -> list[Race]:
     r = rng.stream(seed, "races")
     bodies = r.sample(BODIES, k=count)
+    trait_pool = r.sample(TRAITS, k=2 * count)  # no two peoples share a trait
+    used_weak: set[str] = set()
     races = []
     for i in range(count):
-        traits = r.sample(TRAITS, k=2)
+        traits = trait_pool[2 * i : 2 * i + 2]
         mods: dict[str, int] = {}
         sight = 0
         for _, bonus, extra in traits:
             for stat, v in bonus.items():
                 mods[stat] = mods.get(stat, 0) + v
             sight += extra
-        weak_options = [w for w in WEAKNESSES if w[1] not in mods]
-        weak_word, weak_stat = r.choice(weak_options)
+        weak_options = [w for w in WEAKNESSES if w[1] not in mods and w[0] not in used_weak]
+        weak_word, weak_stat = r.choice(weak_options or [w for w in WEAKNESSES if w[1] not in mods])
+        used_weak.add(weak_word)
         mods[weak_stat] = mods.get(weak_stat, 0) - 1
         races.append(
             Race(

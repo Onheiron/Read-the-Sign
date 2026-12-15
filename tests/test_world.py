@@ -58,3 +58,10 @@ def test_races():
     for r in races:
         assert sum(r.modifiers.values()) == 3  # two +2 traits, one -1 weakness
         assert r.description().startswith(f"The {r.name} are")
+
+
+def test_peoples_do_not_share_traits():
+    lang = Language.generate(1)
+    for seed in range(20):
+        traits = [t for race in generate_races(seed, lang) for t in race.traits]
+        assert len(traits) == len(set(traits))

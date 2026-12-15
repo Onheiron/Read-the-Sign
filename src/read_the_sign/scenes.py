@@ -126,13 +126,15 @@ class WorldScene(Scene):
             out.append(Action("Follow the river downstream", self._follow_river(+1)))
             out.append(Action("Follow the river upstream", self._follow_river(-1)))
 
-        moves: dict[str, Fact] = {}
-        for f in sorted((f for f in facts if f.direction and f.pos), key=lambda f: -f.salience):
-            if f.direction not in moves and f.kind != "water":
-                moves[f.direction] = f
-        for d, f in list(moves.items())[:6]:
-            verb = "Climb" if f.kind == "relief" and f.subject != "hills" else "Head"
-            out.append(Action(f"{verb} {d} toward the {short_name(f)}", self._travel(f.pos)))
+        moves = self._move_targets(facts)
+        for f in moves:
+            if f.kind == "land" and f.subject == self.world.biome_at(*self.pos):
+                through = "through" if f.subject in ("forest", "jungle", "taiga", "swamp") else "across"
+                label = f"Walk {f.direction} {through} the {short_name(f)}"
+            else:
+                verb = "Climb" if f.kind == "relief" and f.subject != "hills" else "Head"
+                label = f"{verb} {f.direction} toward the {short_name(f)}"
+            out.append(Action(label, self._travel(f.pos)))
         if not moves:
             out.append(Action("Wander", self._wander))
 
@@ -142,6 +144,30 @@ class WorldScene(Scene):
         out.append(Action("Rest", self._rest))
         out.append(Action("Check yourself and your journal", self._sheet))
         return out
+
+    def _move_targets(self, facts: list[Fact]) -> list[Fact]:
+        """Where the player can head: landmarks and rivers first, then relief, then other land.
+
+        Landmarks and rivers always get their own action; the rest is one per direction.
+        """
+        here = self.world.biome_at(*self.pos)
+        priority = {"landmark": 0, "river": 1, "relief": 2, "land": 3}
+        candidates = [
+            f
+            for f in facts
+            if f.direction and f.pos and f.kind in priority
+            and not (f.kind == "relief" and f.subject == here)
+        ]
+        candidates.sort(key=lambda f: (priority[f.kind], f.distance))
+        chosen: list[Fact] = []
+        used: set[str] = set()
+        for f in candidates:
+            if f.kind in ("landmark", "river") or f.direction not in used:
+                chosen.append(f)
+            else:
+                continue
+            used.add(f.direction)
+        return chosen[:7]
 
     def _cost_word(self) -> str:
         return "1 attention" if self.state.attention > 0 else "no attention left"
