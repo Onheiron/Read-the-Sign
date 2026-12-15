@@ -13,7 +13,7 @@ from read_the_sign.world import World
 
 @pytest.fixture(autouse=True)
 def story_on(monkeypatch):
-    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "story,life")
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "story,life,-arcs")
     features.configure(None)
     yield
     monkeypatch.delenv("READ_THE_SIGN_FEATURES")

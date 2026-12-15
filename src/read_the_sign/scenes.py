@@ -1024,6 +1024,11 @@ class WorldScene(Scene):
                 self.write(f"You creep closer to the {sp.short()}.")
             self.state.rolls, self.state.roll_ptr = [], 0
             self._new_roll()
+            if k in self.state.creatures:  # you are watching it: it stays in the view, whatever the roll
+                fid = f"creature:{k['id']}"
+                ids = self.state.rolls[-1]["facts"]
+                if fid not in ids and any(f.id == fid for f in self._facts()):
+                    ids.append(fid)
             return None
 
         return run
@@ -1229,6 +1234,8 @@ class WorldScene(Scene):
 ENDING_TITLES = {
     "wake": "Herald", "silence": "Keeper", "rewrite": "Archivist",
     "shatter": "Liberator", "command": "Envoy", "restore": "Reconciler", "keep": "Keeper",
+    "peace": "Peacemaker", "truth": "Truthteller", "side": "Champion",
+    "trophy": "Slayer", "feast": "Provider", "rites": "Ritualist",
 }
 EPITHETS = {
     "Vigor": "the Strong", "Agility": "the Swift", "Perception": "the Watchful", "Intellect": "the Learned",
@@ -1260,7 +1267,7 @@ class EndingScene(Scene):
         self.back = back
 
     def header(self) -> str:
-        return "[The spire]"
+        return f"[{self.story.stage}]"
 
     def describe(self) -> str:
         return self.story.finale

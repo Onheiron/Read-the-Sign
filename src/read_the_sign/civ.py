@@ -29,7 +29,7 @@ GOOD_LAND = ("grassland", "forest", "beach", "taiga", "jungle")
 HOMES = ["domes of fused glass", "houses on tall stilts", "towers of stacked stone", "burrows with round doors",
          "tents of stretched hide", "halls walled with giant shells", "houses woven from living plants", "terraces cut into the rock"]
 DRESS = ["long hooded robes", "paint and little else", "layered, many-coloured scarves", "harnesses hung with beads",
-         "masks of carved bark", "coats of overlapping scales", "loose white wraps", "rings of beaten copper"]
+         "masks of carved shell", "coats of overlapping scales", "loose white wraps", "rings of beaten copper"]
 CUSTOMS = ["greet strangers by touching foreheads", "never speak while eating", "sing to their dead every evening",
            "trade only by barter, never by coin", "keep bright, chattering birds in every house", "wear a token of each ancestor",
            "settle quarrels with riddles", "leave food out for the Ancients", "count the days by the moons, not the suns",

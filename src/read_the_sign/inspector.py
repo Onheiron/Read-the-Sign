@@ -210,7 +210,7 @@ def snapshot(state: RunState, profile=None) -> dict:
         st = quest.generate(world, species, state.event_seed, state.planet_history)
         done = set(state.quest_done)
         story = {
-            "arc": st.arc, "intro": st.intro, "finale": st.finale, "spire": list(st.spire),
+            "arc": st.arc, "stage": st.stage, "intro": st.intro, "finale": st.finale, "spire": list(st.spire),
             "ruins": [list(p) for p in st.ruins], "spawns": st.spawns,
             "choices": [{"key": ch.key, "label": ch.label, "text": ch.text, "needs": ch.needs} for ch in st.choices],
             "steps": [{"id": s.id, "tier": s.tier, "objective": s.objective, "done_text": s.done_text, "trigger": s.trigger,

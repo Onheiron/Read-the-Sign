@@ -3,10 +3,18 @@ import threading
 import urllib.request
 from http.server import ThreadingHTTPServer
 
-from read_the_sign import inspector
+import pytest
+
+from read_the_sign import clock, inspector
 from read_the_sign.save import save_run
 from read_the_sign.scenes import start_scene
 from read_the_sign.state import RunState
+
+
+@pytest.fixture(autouse=True)
+def reset_clock():
+    yield
+    clock.use_planet(None)
 
 
 def started_run() -> RunState:

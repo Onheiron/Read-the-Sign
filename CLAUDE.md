@@ -55,7 +55,7 @@ Decisions so far:
 
 | Module | What it does |
 |---|---|
-| `features.py` | Feature flags. All on now: world, narration2, time, life, story, ship, civ, loot, survival, peoples, alien. Override with `--features` or `READ_THE_SIGN_FEATURES` (`name` on, `-name` off). |
+| `features.py` | Feature flags. All on now: world, narration2, time, life, story, ship, civ, loot, survival, peoples, alien, arcs. Override with `--features` or `READ_THE_SIGN_FEATURES` (`name` on, `-name` off). |
 | `rng.py`, `noise.py`, `lang.py` | Named deterministic random streams (sha256), value noise, procedural languages + word filter. |
 | `world.py` | 64×64 island: altitude, climate, biomes, rivers, landmarks; `_civilise` adds settlements, roads, signposts; `world.planet` (alien). |
 | `civ.py` | Three peoples (language, race, homes, dress, customs, craft), 300 years of history (founding, growth, wars, conquests, migrations → mixed towns), roads (A*). |
@@ -71,12 +71,12 @@ Decisions so far:
 | `items.py`, `pack.py` | Tools/supplies with rarity, pack and food bag, eating, knowledge as loot (talk). |
 | `survival.py` | Food, energy, adaptation, effective stats. |
 | `life.py` | Combat, card rewards (`CardOfferScene`). `cards.py`: the card table. |
-| `quest.py` | Quest graph: arcs (signal, hunters, mourning) chosen from the planet's history, steps, endings. |
+| `quest.py` | Quest graph: arcs, steps, endings. First visits (flag `arcs`) pick signal, feud (two peoples and a town burned in the generated history) or beast (a hunter's lair); a signal ending leads to hunters/mourning. `Story.spire` is where the ending plays, `Story.stage` its name. |
 | `ship.py`, `profile.py` | Ship hub, avatars, planet records, titles → bonuses. |
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (73). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (80). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -109,6 +109,8 @@ Open points and likely next steps (ask Carlo before starting a milestone):
 - Check the new rhythm and the finds feel right to Carlo (he has not answered yet).
 - History lines ("Year 25: settlers from X founded Y") are still raw chronicle text.
 - First release tag (offered, no answer).
+- Carlo was angry that every story was "collect the key fragments": first visits used to be always `signal`.
+  More arcs are welcome; keep them rooted in what the planet generated (history, peoples, fauna).
 - Plant names: a people's word for a plant differs between what your avatar calls it (`Codex.word`, stream
   `codex/<id>/<i>`) and what locals of the same people tell you (`pack._local_name`, stream `codex/<id>`). Seen in the
   inspector; not fixed yet.

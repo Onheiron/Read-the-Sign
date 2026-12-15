@@ -25,6 +25,9 @@ ENDING_VERBS = {
     "wake": "woke the signal", "silence": "silenced the signal", "rewrite": "rewrote the signal",
     "shatter": "shattered the spire", "command": "set the silver hunters to guard the village",
     "restore": "sang the spire back to life", "keep": "left the spire silent",
+    "peace": "made two peoples swear peace", "truth": "told two peoples the truth of an old fire",
+    "side": "took a side in an old feud", "trophy": "hung a beast's skull over a gate",
+    "feast": "fed a village with the beast that hunted it", "rites": "buried a beast with the rites of its hunters",
 }
 
 
@@ -211,9 +214,9 @@ def after_run(ship: ShipScene, state: RunState) -> Scene:
     world = World(state.build_seed)
     arc = None
     if state.ending:
-        from .quest import choose_arc
+        from .quest import generate
 
-        arc = choose_arc(state.planet_history, rng.stream(state.event_seed, "story"))
+        arc = generate(world, generate_species(world), state.event_seed, state.planet_history).arc
     record_run(ship.profile, state, world, arc)
     save_profile(ship.profile, ship.profile_path)
     if ship.run_path.exists():

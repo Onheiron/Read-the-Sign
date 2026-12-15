@@ -14,7 +14,7 @@ import math
 from collections import deque
 from dataclasses import dataclass, field
 
-from . import rng
+from . import features, rng
 from .fauna import Species
 from .state import RunState
 from .world import World
@@ -56,6 +56,7 @@ class Story:
     choices: list[Choice]
     spawns: list[dict] = field(default_factory=list)  # {"id", "species", "pos", "hp", "after"}
     ruins: list[Pos] = field(default_factory=list)
+    stage: str = "The spire"  # where the ending is played, for the ending's header
 
     def by_id(self, sid: str) -> Step:
         return next(s for s in self.steps if s.id == sid)
@@ -103,10 +104,14 @@ def places(world: World) -> Places:
     return Places(village, hub, ruins, stones, signs, spire, world.direction_to(hub, spire) or "here")
 
 
+FIRST_VISIT = ("signal", "feud", "beast")
+
+
 def choose_arc(history: list[str], r) -> str:
     """Which story this visit tells, from the endings of earlier runs on the planet."""
+    arcs = features.enabled("arcs")
     if not history:
-        return "signal"
+        return r.choice(FIRST_VISIT) if arcs else "signal"
     last = history[-1]
     if last == "wake":
         return "hunters"
@@ -114,6 +119,8 @@ def choose_arc(history: list[str], r) -> str:
         return "mourning"
     if last == "rewrite":
         return r.choice(["hunters", "mourning"])
+    if arcs:
+        return r.choice(FIRST_VISIT)
     return r.choice(["signal", "hunters", "mourning"])
 
 
@@ -256,13 +263,123 @@ def _mourning(world: World, pl: Places, species: list[Species], r) -> Story:
     )
 
 
-ARCS = {"signal": _signal, "hunters": _hunters, "mourning": _mourning}
+def _settlements(world: World, reach: set[Pos]) -> list:
+    return [lm for lm in world.landmarks.values() if lm.kind in ("village", "town") and lm.pos in reach]
+
+
+def _people(world: World, lm) -> int | None:
+    if lm.peoples:
+        return lm.peoples[0]
+    return lm.culture
+
+
+def _feud(world: World, pl: Places, species: list[Species], r) -> Story | None:
+    """Two peoples, one old fire: find out who burned the town, hear both sides, then speak."""
+    if not pl.village or not world.cultures:
+        return None
+    reach = reachable(world, world.start)
+    home = pl.village
+    ours = _people(world, home)
+    rivals = [lm for lm in _settlements(world, reach) if _people(world, lm) not in (ours, None)]
+    scars = [lm for lm in world.landmarks.values() if lm.kind == "ruin" and not lm.ancient and lm.pos in reach]
+    if not rivals or not scars:
+        return None
+    rival = min(rivals, key=lambda lm: math.dist(home.pos, lm.pos))
+    scar = min(scars, key=lambda lm: math.dist(home.pos, lm.pos) + math.dist(rival.pos, lm.pos))
+    us, them = world.cultures[ours].name, world.cultures[_people(world, rival)].name
+    steps, opener = _opening(
+        world, pl, "Ask the people of {village} why nobody walks the road to " + rival.name + ".",
+        f"The elder lowers his voice: the {them} of {rival.name} are arming. Everyone remembers the fire at {scar.name}, "
+        "and nobody agrees who lit it.")
+    d_scar = world.direction_to(home.pos, scar.pos) or "here"
+    d_rival = world.direction_to(home.pos, rival.pos) or "here"
+    steps.append(Step("ashes", 2, f"Search the ashes of {scar.name}, to the {d_scar}: what really happened there?",
+                      f"Under a burnt beam you find what the fire left: {scar.story}", "search", key(scar.pos),
+                      requires=[opener], reward="ruin"))
+    steps.append(Step("rival", 2, f"Go to {rival.name}, to the {d_rival}, and hear the {them} side of the story.",
+                      f"The {them} of {rival.name} let you in, and tell the fire their own way: it was never their quarrel.",
+                      "talk", key(rival.pos), requires=[opener], reward="village"))
+    steps.append(Step("spire", 3, f"Call the {them} of {rival.name} to {home.name}, and stand between the two peoples.",
+                      "", "reach", key(home.pos), requires=["ashes", "rival"], replay=False))
+    steps += _side_quests(world, pl, species, r)
+    return Story(
+        "feud", steps, home.pos,
+        f"From orbit, your ship saw smoke rising from two towns of {world.name}, and the roads between them empty.",
+        f"In the square of {home.name} the {us} stand on one side and the {them} on the other. Nobody has drawn a blade "
+        "yet. Every face turns to the stranger who walked between them.",
+        [
+            Choice("peace", "Make them swear peace over the ashes (they hang on your words)",
+                   f"Your words carry. The {us} and the {them} swear on the ashes of {scar.name}, and the road opens again.",
+                   ("Presence", 6)),
+            Choice("truth", "Tell them what you found in the ashes, all of it",
+                   "You tell them everything. It is not what either side wanted to hear, but it is the same story for both."),
+            Choice("side", f"Stand with the {us}",
+                   f"You stand with the {us}. The {them} go home in silence, and the road stays empty."),
+        ],
+        [], [], f"The square of {home.name}",
+    )
+
+
+def _beast(world: World, pl: Places, species: list[Species], r) -> Story | None:
+    """A beast that takes the herds: hear where it sleeps, hunt it in its lair, come back with proof."""
+    if not pl.village:
+        return None
+    reach = reachable(world, world.start)
+    home = pl.village
+    hunters = [s for s in species if s.temperament == "aggressive" and s.id != "machine"]
+    hunters = hunters or [s for s in species if s.id != "machine"]
+    beast = max(hunters, key=lambda s: (["small", "medium", "large"].index(s.size), s.id))
+    lairs = [p for p in reach if world.biome_at(*p) in beast.biomes and 9 <= math.dist(p, home.pos) <= 22
+             and p not in world.landmarks]
+    if not lairs:
+        return None
+    lair = r.choice(sorted(lairs))
+    d_lair = world.direction_to(home.pos, lair) or "here"
+    biome = world.biome_at(*lair)
+    a = "an" if beast.short()[0] in "aeiou" else "a"
+    steps, opener = _opening(
+        world, pl, "Ask the people of {village} why their gates are shut at noon.",
+        f"The elder tells of {a} {beast.short()} with {beast.coat} that takes their herds. Nobody who followed it came back.")
+    after = opener
+    others = [lm for lm in _settlements(world, reach) if lm.pos != home.pos]
+    if others:
+        town = min(others, key=lambda lm: math.dist(lm.pos, lair))
+        d_town = world.direction_to(home.pos, town.pos) or "here"
+        steps.append(Step("tracks", 2, f"In {town.name}, to the {d_town}, they say someone has seen where the beast sleeps.",
+                          f"In {town.name} a hunter draws its trail in the dust: it lairs in the {biome} to the {d_lair} of {home.name}.",
+                          "talk", key(town.pos), requires=[opener], reward="village"))
+        after = "tracks"
+    steps.append(Step("beast", 3, f"Hunt down the {beast.short()} in its lair, in the {biome} to the {d_lair} of {home.name}.",
+                      f"The {beast.short()} falls. The herds of {home.name} are safe.", "defeat", "beast",
+                      requires=[after], reward="large_creature"))
+    steps.append(Step("spire", 4, f"Bring proof of the kill back to {home.name}.", "", "reach", key(home.pos),
+                      requires=["beast"], replay=False))
+    steps += _side_quests(world, pl, species, r)
+    culture = world.cultures[_people(world, home)].name if world.cultures and _people(world, home) is not None else "villagers"
+    return Story(
+        "beast", steps, home.pos,
+        f"Your ship's scanners show herds scattered all over {world.name}, and the gates of a village shut.",
+        f"The whole of {home.name} comes out to see what you carry. Children touch the hide; the elder waits for you to say "
+        "what should be done with it.",
+        [
+            Choice("trophy", "Hang its skull over the gate", "The skull goes up over the gate. Nothing with teeth comes near it again."),
+            Choice("feast", "Give the meat to the whole village", "The village eats for three days, and sings your name for longer."),
+            Choice("rites", f"Bury it with the rites of the {culture} (you have learned their ways)",
+                   f"You bury it as the {culture} bury their own. The elder nods: you are less of a stranger now.",
+                   ("Intellect", 6)),
+        ],
+        [{"id": "beast", "species": beast.id, "pos": lair, "hp": 34, "after": after}], [], f"The gate of {home.name}",
+    )
+
+
+ARCS = {"signal": _signal, "hunters": _hunters, "mourning": _mourning, "feud": _feud, "beast": _beast}
 
 
 def generate(world: World, species: list[Species], event_seed: int, history: list[str] | None = None) -> Story:
     r = rng.stream(event_seed, "story")
     arc = choose_arc(history or [], r)
-    return ARCS[arc](world, places(world), species, r)
+    pl = places(world)
+    return ARCS[arc](world, pl, species, r) or _signal(world, pl, species, r)
 
 
 def unlocked(story: Story, done: set[str], step: Step) -> bool:

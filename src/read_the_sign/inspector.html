@@ -51,13 +51,15 @@ pre { white-space:pre-wrap; font:12px/1.4 ui-monospace, monospace; }
       <label>Layer <select id="layer">
         <option value="biome">Biomes</option><option value="alt">Altitude</option><option value="temp">Temperature</option>
         <option value="moist">Moisture</option><option value="people">Peoples (nearest settlement)</option>
-        <option value="plant">One plant (choose below)</option></select></label>
+        <option value="plant">One plant (choose below)</option><option value="animal">One animal: where it lives</option></select></label>
       <label id="plantpick" style="display:none">Plant <select id="plantsel"></select></label>
+      <label id="animalpick" style="display:none">Animal <select id="animalsel"></select></label>
       <label><input type="checkbox" id="o-shade" checked> relief</label>
       <label><input type="checkbox" id="o-rivers" checked> rivers</label>
       <label><input type="checkbox" id="o-roads" checked> roads</label>
       <label><input type="checkbox" id="o-places" checked> places</label>
       <label><input type="checkbox" id="o-story" checked> quest</label>
+      <label><input type="checkbox" id="o-life" checked> creatures</label>
       <label><input type="checkbox" id="o-sight"> shade what you cannot see</label>
       <label><input type="checkbox" id="o-grid"> grid</label>
       <label>Zoom <input type="range" id="zoom" min="5" max="16" value="10"></label>
@@ -130,6 +132,8 @@ function tileColour(x, y, layer) {
   if (layer === "temp") return water ? [30,40,60] : ramp(D.map.temp[i], [[60,90,220],[90,200,200],[230,220,90],[220,70,50]]);
   if (layer === "moist") return water ? [30,40,60] : ramp(D.map.moist[i], [[200,160,90],[120,180,90],[40,110,200]]);
   if (layer === "people") { const c = nearest[i]; return water ? [30,40,60] : c == null ? [70,70,70] : hex(PEOPLE_COL[c]); }
+  if (layer === "animal") { const sp = D.species[+$("#animalsel").value];
+    return water ? [30,40,60] : sp.biomes.includes(b) ? [255,128,64] : [60,60,60]; }
   if (layer === "plant") { const p = +$("#plantsel").value; const cov = D.map.cover[i];
     if (water) return [30,40,60];
     if (Object.values(cov).includes(p)) return [240,200,60];
@@ -161,9 +165,16 @@ function drawMap() {
   if ($("#o-story").checked && D.story) {
     const mark = (x, y, c) => { g.strokeStyle = c; g.lineWidth = 2; g.strokeRect(x * z + 1, y * z + 1, z - 2, z - 2); };
     mark(...D.story.spire, "#ff5bd1");
-    for (const s of D.story.spawns) mark(...s.pos, "#ff8040");
-    for (const c of D.run.creatures || []) mark(...c.pos, "#ffe14d");
-    for (const t of D.run.travellers || []) if (t.pos) mark(...t.pos, "#9df");
+    for (const st of D.story.steps) if (st.status === "open" && /^\d+,\d+$/.test(st.target)) mark(...st.target.split(",").map(Number), "#ff5bd1");
+  }
+  if ($("#o-life").checked) {
+    const tag = (x, y, ch, col) => { g.fillStyle = "rgba(0,0,0,.75)"; g.fillRect(x * z, y * z, z, z); g.fillStyle = col; g.fillText(ch, x * z + z / 2, y * z + z / 2); };
+    g.font = `bold ${Math.round(z * 1.1)}px sans-serif`;
+    if (D.story) for (const sp of D.story.spawns) { const st = spawnState(sp); tag(...sp.pos, st === "dead" ? "✝" : "!", st === "dead" ? "#888" : "#ff8040"); }
+    for (const c of D.run.creatures || []) { const sp = D.species.find(x => x.id === c.species);
+      tag(...c.pos, (spName(c.species)[0] || "?").toUpperCase(), TEMPER_COL[sp?.temperament] || "#fff"); }
+    for (const t of D.run.travellers || []) if (t.pos) tag(...t.pos, "T", "#9df");
+    g.font = `bold ${Math.round(z * 1.5)}px sans-serif`;
   }
   g.fillStyle = "#fff"; g.strokeStyle = "#000"; g.lineWidth = 2;
   const star = (x, y, ch, c) => { g.fillStyle = "#000"; g.fillText(ch, x * z + z / 2 + 1, y * z + z / 2 + 1); g.fillStyle = c; g.fillText(ch, x * z + z / 2, y * z + z / 2); };
@@ -174,14 +185,22 @@ function drawMap() {
   if (sel) { g.strokeStyle = "#fff"; g.lineWidth = 2; g.strokeRect(sel[0] * z, sel[1] * z, z, z); }
   legend(layer);
 }
+const TEMPER_COL = { skittish:"#8fe08f", wary:"#ffe14d", aggressive:"#ff5b5b" };
+function spawnState(sp) {
+  if ((D.run.quest_events || []).includes("defeat|" + sp.id)) return "dead";
+  if ((D.run.creatures || []).some(c => c.id === sp.id)) return "out";
+  return (D.run.quest_done || []).includes(sp.after) ? "waiting in its lair" : "not yet (after " + sp.after + ")";
+}
 function legend(layer) {
   let h = "";
   if (layer === "biome") h += D.map.biomes.map(b => `<span><i style="background:${BIOME_COL[b]}"></i>${b}</span>`).join("");
   if (layer === "people") h += D.peoples.map((p, i) => `<span><i style="background:${PEOPLE_COL[i]}"></i>${esc(p.name)}</span>`).join("");
+  if (layer === "animal") h += `<span><i style="background:#ff8040"></i>its biomes</span>`;
   if (layer === "plant") h += `<span><i style="background:#f0c83c"></i>covers the tile</span><span><i style="background:#967828"></i>grows there</span>`;
   h += `<br><span>@ you</span><span>⌂ landing</span><span>▪ village ■ town (people's colour)</span><span style="color:#e07a6a">✕ ruin</span>
     <span style="color:#c9a0ff">◆ stone</span><span style="color:#ffd27a">† signpost</span><span style="color:#5fb0ff">· river</span><span style="color:#c08a50">· road</span>
-    <span style="color:#ff5bd1">□ spire</span><span style="color:#ff8040">□ quest creature</span><span style="color:#ffe14d">□ creature near you</span><span style="color:#9df">□ traveller</span>`;
+    <span style="color:#ff5bd1">□ story's last place / open goal</span><span style="color:#ff8040">! quest creature</span>
+    <span style="color:#8fe08f">A skittish</span><span style="color:#ffe14d">A wary</span><span style="color:#ff5b5b">A aggressive</span> <span>(creatures around you, first letter of their name)</span><span style="color:#9df">T traveller</span>`;
   $("#legend").innerHTML = h;
 }
 function plantName(i) { const p = D.plants[i], own = D.languages.find(l => l.avatar) || D.languages[0];
@@ -209,11 +228,13 @@ function tileInfo(x, y) {
     if (l.points_to) out.push(`<div class="dim">points to ${l.points_to.join(", ")}</div>`);
   }
   if (D.story) {
-    if (D.story.spire[0] === x && D.story.spire[1] === y) out.push(`<p class="acc">The spire: the story's last place.</p>`);
-    for (const s of D.story.spawns) if (s.pos[0] === x && s.pos[1] === y) out.push(`<p class="acc">Quest creature <b>${esc(s.id)}</b> (${esc(spName(s.species))}, ${s.hp} hp, after step ${esc(s.after)})</p>`);
+    if (D.story.spire[0] === x && D.story.spire[1] === y) out.push(`<p class="acc">${esc(D.story.stage)}: the story ends here.</p>`);
+    for (const s of D.story.spawns) if (s.pos[0] === x && s.pos[1] === y) out.push(`<p class="acc">Quest creature <b>${esc(s.id)}</b>: ${esc(spName(s.species))}, ${s.hp} hp, ${esc(spawnState(s))}</p>`);
     for (const s of D.story.steps) if (s.target === key(x, y)) out.push(`<p>Quest step <b>${esc(s.id)}</b> (${s.trigger}, ${s.status})</p>`);
   }
-  for (const c of D.run.creatures || []) if (c.pos[0] === x && c.pos[1] === y) out.push(`<p>Creature here: ${esc(spName(c.species))}, ${c.hp} hp</p>`);
+  for (const c of D.run.creatures || []) if (c.pos[0] === x && c.pos[1] === y) { const sp = D.species.find(s => s.id === c.species);
+    out.push(`<p>Creature here: <b>${esc(spName(c.species))}</b>${c.guardian ? " (quest)" : ""}, ${c.hp}/${sp?.hp ?? "?"} hp, ${sp?.temperament}, active by ${sp?.active}<br><span class="dim">${esc(sp?.look)}</span></p>`); }
+  for (const t of D.run.travellers || []) if (t.pos && t.pos[0] === x && t.pos[1] === y) out.push(`<p>Travellers here: ${esc(t.kind)} of the ${esc(people(t.culture))}</p>`);
   const cov = D.map.cover[i];
   if (Object.keys(cov).length) out.push(`<h3>Plants</h3><div>main by layer: ${Object.entries(cov).map(([layer, p]) => `<div>${layer}: ${plantName(p)}</div>`).join("")}</div>`);
   if (D.map.plants[i].length) out.push(`<div class="dim" style="margin-top:4px">you can find: ${D.map.plants[i].map(p => plantName(p)).join(", ")}</div>`);
@@ -225,8 +246,9 @@ function spName(id) { const s = D.species.find(s => s.id === id); if (!s) return
   const own = D.languages.find(l => l.avatar) || D.languages[0]; return `${own.own["animal:" + id]} (${s.body} ${s.noun})`; }
 $("#map").onclick = e => { const z = +$("#zoom").value, r = e.target.getBoundingClientRect();
   sel = [Math.floor((e.clientX - r.left) / z), Math.floor((e.clientY - r.top) / z)]; $("#mapinfo").innerHTML = tileInfo(...sel); drawMap(); };
-["#layer","#plantsel","#zoom","#o-shade","#o-rivers","#o-roads","#o-places","#o-story","#o-sight","#o-grid"].forEach(s => $(s).oninput = () => {
-  $("#plantpick").style.display = $("#layer").value === "plant" ? "" : "none"; drawMap(); });
+["#layer","#plantsel","#animalsel","#o-life","#zoom","#o-shade","#o-rivers","#o-roads","#o-places","#o-story","#o-sight","#o-grid"].forEach(s => $(s).oninput = () => {
+  $("#plantpick").style.display = $("#layer").value === "plant" ? "" : "none";
+  $("#animalpick").style.display = $("#layer").value === "animal" ? "" : "none"; drawMap(); });
 
 // ---------- player ----------
 function bar(v, max) { return `<span class="bar"><b style="width:${Math.max(0, Math.min(100, 100 * v / max))}%"></b></span> ${v}/${max}`; }
@@ -407,13 +429,13 @@ function renderStory() {
   if (!S) { el.innerHTML = "<p>No story (flag 'story' is off).</p>"; return; }
   const col = { done:"good", open:"acc", locked:"dim" };
   el.innerHTML = `<div class="card"><h2>Arc: ${esc(S.arc)}</h2><p>${esc(S.intro)}</p><p class="dim">Finale: ${esc(S.finale)}</p>
-    <div class="dim">spire at ${S.spire.join(",")} · story ruins ${S.ruins.map(r => r.join(",")).join(" · ")}</div></div>
+    <div class="dim">ends at ${esc(S.stage)} (${S.spire.join(",")})${S.ruins.length ? " · story ruins " + S.ruins.map(r => r.join(",")).join(" · ") : ""}</div></div>
     <h2>Steps</h2><table><thead><tr><th>Status</th><th>Tier</th><th>Id</th><th>Objective</th><th>Trigger → target</th><th>Needs</th><th>Reward</th></tr></thead><tbody>` +
     S.steps.map(s => `<tr><td class="${col[s.status]}">${s.status}</td><td>${s.tier}</td><td>${esc(s.id)}${s.main ? "" : " <span class='dim'>(side)</span>"}</td>
       <td>${esc(s.objective)}<br><span class="dim">${esc(s.done_text)}</span></td><td>${s.trigger} → ${esc(s.target)}</td>
       <td class="dim">${s.requires.join(", ")}${s.any_of.length ? ` ${s.count} of: ${s.any_of.join(", ")}` : ""}</td><td>${esc(s.reward ?? "")}</td></tr>`).join("") +
     `</tbody></table><h2>Endings</h2>` + S.choices.map(c => `<div class="card" style="margin-bottom:6px"><b>${esc(c.label)}</b>${c.needs ? ` <span class="dim">(needs ${c.needs[0]} ${c.needs[1]})</span>` : ""}<br>${esc(c.text)}</div>`).join("") +
-    `<h2>Quest creatures</h2>` + S.spawns.map(s => `<div>${esc(s.id)}: ${esc(spName(s.species))} at ${s.pos.join(",")}, ${s.hp} hp, after ${esc(s.after)}</div>`).join("");
+    `<h2>Quest creatures</h2>` + (S.spawns.map(s => `<div>${esc(s.id)}: ${esc(spName(s.species))} at ${s.pos.join(",")}, ${s.hp} hp, ${esc(spawnState(s))}</div>`).join("") || "<span class='dim'>none</span>");
 }
 
 // ---------- raw ----------
@@ -426,6 +448,7 @@ function renderRaw() {
 async function load() {
   try { D = await api("/api/snapshot"); } catch (e) { document.querySelector("main").innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
   $("#meta").textContent = `${D.world.name} · build seed ${D.world.build_seed} · event seed ${D.world.event_seed} · ${D.time.label} (turn ${D.time.turn}), ${D.time.period}, ${D.time.season} · land ${Math.round(D.world.land * 100)}%`;
+  $("#animalsel").innerHTML = D.species.map((s, i) => `<option value="${i}">${s.id} · ${esc(spName(s.id))}</option>`).join("");
   $("#plantsel").innerHTML = D.plants.map((p, i) => `<option value="${i}">${p.id} · ${esc(p.colour)} ${esc(p.form)} (${p.layer})</option>`).join("");
   computeNearest(); drawMap(); if (sel) $("#mapinfo").innerHTML = tileInfo(...sel);
   else if (D.player) { sel = D.player.pos; $("#mapinfo").innerHTML = tileInfo(...sel); drawMap(); }
