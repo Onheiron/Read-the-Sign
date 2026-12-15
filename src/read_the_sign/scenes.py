@@ -306,6 +306,9 @@ class WorldScene(Scene):
             if kind in SETTLEMENTS:
                 if not self.loot or self._talk_key() not in self.state.claimed:
                     out.append(Action(f"Talk to the {FOLK[kind]}", self._talk))
+                lm_here = self.world.landmarks.get(self.pos)
+                if lm_here is not None and lm_here.peoples and self._streets_key() not in self.state.claimed:
+                    out.append(Action("Walk the streets", self._streets))
                 if not self.loot and self.world.chronicle and self._next_history() is not None:
                     out.append(Action("Ask about the old days", self._history))
                 out.append(Action("Sleep at the inn", self._inn))
@@ -486,6 +489,51 @@ class WorldScene(Scene):
         self.write("Something with too many fins thrashes in your hands. You have a fish.")
         pack.add_item(self.state, self.write, {"id": "food", "name": "river fish", "food": 4, "safe": True, "uses": 1})
 
+    def _kin(self, lm) -> bool:
+        return any(self.world.cultures[p].name == self.character.race for p in lm.peoples)
+
+    def _stranger(self, lm) -> str:
+        if self._kin(lm):
+            return f"They see a {self.character.race} body and smile: you look like one of their own."
+        return "They stare at your body: it is not one of theirs, and they keep their children close."
+
+    def _speaker(self, lm, r) -> str:
+        if not lm.peoples:
+            return ""
+        c = self.world.cultures[r.choice(lm.peoples)]
+        who = r.choice(["An old woman", "A trader", "A child", "A tired guard", "A net-mender", "A priest"])
+        return f"{who} of the {c.name}, in {c.dress},"
+
+    def _streets_key(self) -> str:
+        return f"streets:{self.pos[0]},{self.pos[1]}:{clock.moment(self.state.turn).day}"
+
+    def _streets(self) -> None:
+        """An hour among the houses: the deeper look at a place and its people."""
+        lm = self.world.landmarks.get(self.pos)
+        if lm is None or not lm.peoples:
+            return
+        self.state.turn += 1
+        self.state.claimed.append(self._streets_key())
+        r = rng.stream(self.state.event_seed, "streets", self._streets_key())
+        c = self.character
+        details = []
+        for p in lm.peoples:
+            k = self.world.cultures[p]
+            details.append(f"The {k.name} here {r.choice(k.customs)}.")
+            details.append(f"In the market the {k.name} sell {k.craft}.")
+        if lm.story:
+            details.append(lm.story)
+        planet = self.world.planet
+        if planet:
+            details.append(f"Children chase each other between the {planet.tree}; nobody here looks twice at the {planet.sky} sky.")
+        r.shuffle(details)
+        n = 1 + (r.random() + 0.07 * c.mod("Perception") >= 0.4) + (r.random() + 0.07 * c.mod("Intellect") >= 0.6)
+        self.write("You spend an hour walking among the houses.")
+        for line in details[:n]:
+            self.write(line)
+            if line != lm.story:
+                self._note(f"{lm.name}: {line}")
+
     def _talk_key(self) -> str:
         return f"talk:{self.pos[0]},{self.pos[1]}:{clock.moment(self.state.turn).day}"
 
@@ -521,7 +569,7 @@ class WorldScene(Scene):
         period = clock.moment(self.state.turn).period if features.enabled("time") else "day"
         r = rng.stream(self.state.event_seed, "spawn", str(self.state.roll_count))
         seen = visible_tiles(self.world, self.pos, self._radius())
-        calm = self.state.turn < 24  # the first day is quiet: no hunters near the landing site
+        calm = self.state.turn < 36  # the first day and a half is quiet: no hunters near the landing site
         self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r, calm)
         self._spawn_story_creatures()
         self._spawn_travellers()
@@ -537,6 +585,10 @@ class WorldScene(Scene):
             if self.state.reputation > 0:
                 self.write(f"{FOLK[lm.kind].capitalize()} run out to meet you: they remember {self.character.name}! "
                            f"Welcome back to {lm.name}.")
+            elif lm.peoples:
+                main = self.world.cultures[lm.peoples[0]]
+                self.write(f"{main.name} in {main.dress} come out to meet you. This is {lm.name}. {self._stranger(lm)}"
+                           + ("" if self.loot else " They give you food and a small gift."))
             else:
                 self.write(f"{FOLK[lm.kind].capitalize()} come out to meet you. This is {lm.name}."
                            + ("" if self.loot else " They give you food and a small gift."))
@@ -633,6 +685,9 @@ class WorldScene(Scene):
                 self.write(f"The {people} merchants share bread and water with you.")
             else:
                 self.write(f"The {people} travellers stop to talk.")
+            if features.enabled("peoples"):
+                c = self.world.cultures[t["culture"]]
+                self.write(f"They are {c.look()}. Like all the {c.name}, they {r.choice(c.customs)}.")
             if self.loot:
                 pack.teach(self, r, None, 1)
                 if t["kind"] == "caravan" or r.random() < 0.3:
@@ -769,8 +824,9 @@ class WorldScene(Scene):
         r = rng.stream(self.state.event_seed, "talk", str(self.state.turn))
         if self.loot:
             self.state.claimed.append(self._talk_key())
-            count = 1 + (r.random() + 0.08 * self.character.mod("Presence") + 0.05 * self.state.reputation >= 0.6)
-            if not pack.teach(self, r, lm.name, count):
+            kin = 0.1 if self._kin(lm) else 0.0
+            count = 1 + (r.random() + 0.08 * self.character.mod("Presence") + 0.05 * self.state.reputation + kin >= 0.6)
+            if not pack.teach(self, r, lm.name, count, self._speaker(lm, r)):
                 self.write("They have nothing to tell you that you do not already know.")
             return
         if r.random() + 0.08 * self.character.mod("Presence") + 0.05 * self.state.reputation < 0.45:
@@ -818,7 +874,8 @@ class WorldScene(Scene):
             if not self._step_ok(tile):
                 self.write("The slope is too steep here. You slip back and have to stop.")
                 slipped = True
-                if self.world.planet and self.world.planet.gravity > 1.25 and self.life:
+                fall = rng.stream(self.state.event_seed, "fall", str(self.state.turn)).random() < 0.5
+                if fall and self.world.planet and self.world.planet.gravity > 1.25 and self.life:
                     self.state.hp -= 2
                     self.write("In this gravity the fall hurts.")
                     if self.state.hp <= 0:

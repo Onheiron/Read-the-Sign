@@ -44,6 +44,7 @@ class Landmark:
     culture: int | None = None  # which people built it (civ)
     ancient: bool = True  # ruins of the Ancients, as opposed to fallen towns
     story: str = ""  # what history says about it
+    peoples: tuple[int, ...] = ()  # who lives there now, the biggest group first (flag "peoples")
 
 
 @dataclass
@@ -217,7 +218,12 @@ class World:
             c = self.cultures[s.culture]
             if s.fallen is None:
                 story = f"A {s.kind} of the {c.name}, founded in year {s.founded}."
-                self.landmarks[s.pos] = Landmark(s.kind, s.name, s.pos, culture=s.culture, ancient=False, story=story)
+                peoples = tuple(s.peoples or [s.culture])
+                if len(peoples) > 1:
+                    others = " and ".join(self.cultures[p].name for p in peoples if p != s.culture)
+                    story += f" The {others} live there too now."
+                self.landmarks[s.pos] = Landmark(s.kind, s.name, s.pos, culture=s.culture, ancient=False, story=story,
+                                                 peoples=peoples)
             else:
                 story = f"Once {s.name}, a {s.kind} of the {c.name}, burned by the {self.cultures[s.fallen_to].name} in year {s.fallen}."
                 self.landmarks[s.pos] = Landmark("ruin", s.name, s.pos, culture=s.culture, ancient=False, story=story)

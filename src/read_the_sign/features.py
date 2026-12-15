@@ -25,9 +25,10 @@ DEFAULTS: dict[str, bool] = {
     "ship": True,
     # M4: peoples with their own languages, simulated history, towns, roads, travellers, seasons
     "civ": True,
-    "loot": False,  # M5: rolled tools and knowledge instead of cards from places and creatures
-    "survival": False,  # M5: food, energy, adapting to a new body
-    "alien": False,  # M5: star systems, alien day and seasons, gravity, air, alien flora and fauna
+    "loot": True,  # M5: rolled tools and knowledge instead of cards from places and creatures
+    "survival": True,  # M5: food, energy, adapting to a new body
+    "peoples": True,  # M5: who lives where, what they look like, their ways; deeper descriptions
+    "alien": True,  # M5: star systems, alien day and seasons, gravity, air, alien flora and fauna
 }
 
 _overrides: dict[str, bool] = {}

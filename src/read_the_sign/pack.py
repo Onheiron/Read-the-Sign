@@ -127,7 +127,7 @@ def knowledge_options(scene, here_name: str | None) -> list[tuple[str, str, str,
         key = f"story:{i}"
         if key not in state.knowledge:
             w = 3.0 if here_name and here_name in line else 1.0
-            out.append((key, f"An old story: {line}", f"History: {line}", w))
+            out.append((key, f"an old story|{line}", f"History: {line}", w))
     for lm in world.landmarks.values():
         if lm.kind not in ("village", "town", "ruin"):
             continue
@@ -138,15 +138,15 @@ def knowledge_options(scene, here_name: str | None) -> list[tuple[str, str, str,
         far = "a day's walk" if math.dist(scene.pos, lm.pos) > 12 else "not far"
         what = "the ruin of" if lm.kind == "ruin" else f"the {lm.kind} of"
         gossip = _gossip(scene, lm)
-        out.append((key, f"Gossip: {gossip} {what.capitalize()} {lm.name} lies {far} to the {d}.",
+        out.append((key, f"some gossip|{gossip} {what.capitalize()} {lm.name} lies {far} to the {d}.",
                     f"Heard of {what} {lm.name}, to the {d}.", 2.0 if lm.kind == "ruin" else 1.0))
     for p in getattr(scene, "flora", []):
         if f"safe:{p.id}" in state.knowledge or f"poison:{p.id}" in state.knowledge:
             continue
         if p.edible:
-            text = f"Plant lore: the {p.look()} are good to eat. Here they call them {p.name}."
+            text = f"something about plants|The {p.look()} are good to eat. Here they call them {p.name}."
         else:
-            text = f"Plant lore: never eat the {p.look()}. Here they call them {p.name}, and bury those who did."
+            text = f"a warning|Never eat the {p.look()}. Here they call them {p.name}, and bury those who did."
         out.append((f"lore:{p.id}", text, "", 1.5))
     return out
 
@@ -163,7 +163,7 @@ def _gossip(scene, lm) -> str:
                      "There was a fight there last season.", "They are building a new wall."])
 
 
-def teach(scene, r, here_name: str | None, count: int = 1) -> int:
+def teach(scene, r, here_name: str | None, count: int = 1, speaker: str = "") -> int:
     """Roll pieces of knowledge you did not have; returns how many you learned."""
     learned = 0
     for _ in range(count):
@@ -172,7 +172,11 @@ def teach(scene, r, here_name: str | None, count: int = 1) -> int:
             break
         key, text, note, _w = r.choices(options, weights=[o[3] for o in options])[0]
         scene.state.knowledge.append(key)
-        scene.write(text)
+        label, body = text.split("|", 1)
+        if speaker and learned == 0:
+            scene.write(f"{speaker} tells you {label}: {body}")
+        else:
+            scene.write(f"{label[0].upper() + label[1:]}: {body}")
         if key.startswith("lore:"):
             plant = next(p for p in scene.flora if p.id == key[5:])
             scene.state.knowledge.append(f"name:{plant.id}")

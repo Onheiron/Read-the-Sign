@@ -193,6 +193,9 @@ def _clause(g: Group, here: str, world: World, r: random.Random) -> str:
     if g.kind == "traveller":
         return _traveller_clause(g)
     noun, singular = _noun(g, here, world, r)
+    lm = world.landmarks.get(g.facts[0].pos) if g.kind == "landmark" and g.facts[0].pos else None
+    if lm is not None and lm.peoples:
+        noun, singular = settlement_noun(lm, world, g.detailed), True
     verbs = VERBS[g.kind][0 if singular else 1]
     clause = f"{noun} {r.choice(verbs)} {join_dirs(g.dirs)}"
     if g.detailed:
@@ -207,6 +210,31 @@ def _clause(g: Group, here: str, world: World, r: random.Random) -> str:
         elif g.kind == "river":
             clause += ", bright between its banks"
     return clause
+
+
+def settlement_noun(lm, world: World, detailed: bool) -> str:
+    """A village or town seen from afar: whose it is, and (seen well) how they build."""
+    c = world.cultures[lm.peoples[0]]
+    noun = f"a {lm.kind} of the {c.name}"
+    if detailed:
+        noun += f" with its {c.homes}"
+    return noun
+
+
+def settlement_here(lm, world: World, r: random.Random) -> str:
+    """Standing in a village or town: who built it, who lives there, what they look like."""
+    main = world.cultures[lm.peoples[0]]
+    founders = world.cultures[lm.culture] if lm.culture is not None else main
+    busy = "busy streets" if lm.kind == "town" else "lanes"
+    text = f"You stand in the {busy} of {lm.name}, among {main.homes}."
+    if founders.index != main.index:
+        text += f" The {founders.name} built it; the {main.name} rule it now."
+    text += f" Most faces here are {main.name}: {main.look()}."
+    others = [world.cultures[p] for p in lm.peoples[1:] if p != main.index]
+    if others:
+        names = " and ".join(o.name for o in others)
+        text += r.choice([f" {names} live here too, in a quarter of their own.", f" You also see {names} among the crowd."])
+    return text
 
 
 def group_facts(facts: list[Fact]) -> list[Group]:
@@ -253,7 +281,8 @@ def describe(
         if f.kind == "river_here":
             sentences.append(r.choice(["A river runs past your feet.", "You stand on the bank of a river.", "A river murmurs beside you."]))
         elif f.kind == "landmark_here":
-            sentences.append(LANDMARK_HERE[f.subject])
+            lm = world.landmarks.get(f.pos) if f.pos else None
+            sentences.append(settlement_here(lm, world, r) if lm is not None and lm.peoples else LANDMARK_HERE[f.subject])
         elif f.kind == "road_here":
             sentences.append(r.choice(["You stand on a road of packed earth.", "A road runs under your feet.", "You are on a worn road."]))
 

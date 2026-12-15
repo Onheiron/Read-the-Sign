@@ -13,7 +13,7 @@ import heapq
 import math
 from dataclasses import dataclass
 
-from . import rng
+from . import features, rng
 from .lang import Language
 from .races import Race, generate_races
 
@@ -26,15 +26,35 @@ ROAD_COST = {
 GOOD_LAND = ("grassland", "forest", "beach", "taiga", "jungle")
 
 
+HOMES = ["domes of fused glass", "houses on tall stilts", "towers of stacked stone", "burrows with round doors",
+         "tents of stretched hide", "halls walled with giant shells", "houses woven from living plants", "terraces cut into the rock"]
+DRESS = ["long hooded robes", "paint and little else", "layered, many-coloured scarves", "harnesses hung with beads",
+         "masks of carved bark", "coats of overlapping scales", "loose white wraps", "rings of beaten copper"]
+CUSTOMS = ["greet strangers by touching foreheads", "never speak while eating", "sing to their dead every evening",
+           "trade only by barter, never by coin", "keep bright, chattering birds in every house", "wear a token of each ancestor",
+           "settle quarrels with riddles", "leave food out for the Ancients", "count the days by the moons, not the suns",
+           "paint the doors of the newly married"]
+CRAFTS = ["glass beads", "dyed cloth", "carved bone", "bitter tea", "copper tools", "fermented roots", "woven mats", "smoked meat"]
+
+
 @dataclass
 class Culture:
     index: int
     language: Language
     race: Race
+    homes: str = ""
+    dress: str = ""
+    customs: tuple[str, ...] = ()
+    craft: str = ""
 
     @property
     def name(self) -> str:
         return self.race.name
+
+    def look(self) -> str:
+        """How one of them looks at a glance."""
+        body = self.race.body.split(",")[0]
+        return f"{body}, in {self.dress}"
 
 
 @dataclass
@@ -46,6 +66,7 @@ class Settlement:
     size: int = 1  # grows with time
     fallen: int | None = None  # year it fell
     fallen_to: int | None = None
+    peoples: list[int] | None = None  # who lives there, the biggest group first (flag "peoples")
 
     @property
     def kind(self) -> str:
@@ -55,7 +76,14 @@ class Settlement:
 def make_cultures(world, seed: int) -> list[Culture]:
     languages = [world.language] + [Language.generate(rng.derive_seed(seed, "language", str(i))) for i in (1, 2)]
     races = generate_races(rng.derive_seed(seed, "races"), world.language, languages=languages)
-    return [Culture(i, languages[i], races[i]) for i in range(3)]
+    cultures = [Culture(i, languages[i], races[i]) for i in range(3)]
+    r = rng.stream(seed, "ways")  # a stream of its own, so the rest of the planet does not change
+    homes, dress, crafts = r.sample(HOMES, 3), r.sample(DRESS, 3), r.sample(CRAFTS, 3)
+    customs = r.sample(CUSTOMS, 6)
+    for c in cultures:
+        c.homes, c.dress, c.craft = homes[c.index], dress[c.index], crafts[c.index]
+        c.customs = tuple(customs[2 * c.index: 2 * c.index + 2])
+    return cultures
 
 
 def _site_score(world, pos) -> float:
@@ -73,6 +101,8 @@ def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tu
     r.shuffle(land)
     settlements: list[Settlement] = []
     chronicle: list[str] = []
+    mixing = features.enabled("peoples")
+    mr = rng.stream(world.seed, "migrations")
 
     def free(pos, spacing=7) -> bool:
         return all(math.dist(pos, p) >= spacing for p in taken + [s.pos for s in settlements])
@@ -85,7 +115,7 @@ def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tu
         if not options:
             continue
         pos = max(options[:60], key=lambda p: _site_score(world, p))
-        s = Settlement(c.language.name(r, 2, 3), pos, c.index, 0, size=2)
+        s = Settlement(c.language.name(r, 2, 3), pos, c.index, 0, size=2, peoples=[c.index])
         settlements.append(s)
         chronicle.append(f"Year 0: the {c.name} built {s.name}, their first home.")
 
@@ -103,9 +133,17 @@ def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tu
                 near = [p for p in land if 5 <= math.dist(p, home.pos) <= 14 and free(p)]
                 if near:
                     pos = max(near[:30], key=lambda p: _site_score(world, p))
-                    new = Settlement(c.language.name(r, 2, 3), pos, c.index, year)
+                    new = Settlement(c.language.name(r, 2, 3), pos, c.index, year, peoples=[c.index])
                     settlements.append(new)
                     chronicle.append(f"Year {year}: settlers from {home.name} founded {new.name}.")
+        # peaceful migrations: families of one people move to a growing town of another
+        if mixing:
+            for s in [s for s in settlements if s.fallen is None and s.size >= 3]:
+                if mr.random() < 0.1:
+                    other = mr.choice([c.index for c in cultures if c.index not in s.peoples] or [s.culture])
+                    if other not in s.peoples:
+                        s.peoples.append(other)
+                        chronicle.append(f"Year {year}: families of the {cultures[other].name} came to live in {s.name}.")
         # wars between close neighbours of different peoples
         alive = [s for s in settlements if s.fallen is None]
         for a in alive:
@@ -117,6 +155,14 @@ def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tu
                 strong_a = a.size + r.random() * 3
                 strong_b = b.size + r.random() * 3
                 win, lose = (a, b) if strong_a >= strong_b else (b, a)
+                if mixing and lose.size >= 2 and r.random() < 0.4:
+                    # conquered, not burned: the winners move in and the town is shared from now on
+                    if win.culture not in lose.peoples:
+                        lose.peoples.insert(0, win.culture)
+                    lose.size = max(1, lose.size - 1)
+                    chronicle.append(f"Year {year}: the {cultures[win.culture].name} of {win.name} took {lose.name} "
+                                     f"from the {cultures[lose.culture].name}, and settled among them.")
+                    continue
                 lose.fallen, lose.fallen_to = year, win.culture
                 chronicle.append(
                     f"Year {year}: the {cultures[win.culture].name} of {win.name} burned {lose.name} "

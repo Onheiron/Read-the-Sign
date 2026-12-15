@@ -52,6 +52,20 @@ messengers travel the roads with news and rumours. Ask in town about the
 old days to hear the chronicle. Seasons turn every ten days and change the
 weather (flag `civ`).
 
+M5 makes planets alien and survival real. Each planet has its own star
+system (up to three suns on their own cycles, so one can set while another
+rises and the light never quite repeats), moons, day and year length,
+tilt-driven seasons, gravity and air that weigh on your body, its own kind
+of weather, and alien plants and animals in every description (flag
+`alien`). Your new body is weaker for the first days; food and energy run
+down, so you forage (some plants are poison until you learn better), fish,
+hunt, and find a place to sleep (flag `survival`). Places, people and
+creatures give rolled loot: tools such as a blade, a rope or a lantern, food,
+and knowledge such as old stories, gossip and plant lore, each only once.
+Stat cards now come only from quest steps (flag `loot`). Every settlement
+says which people built it and who lives there now, how they dress and
+build, and walking the streets shows their ways (flag `peoples`).
+
 ## Run it
 
 Python 3.11 or newer.

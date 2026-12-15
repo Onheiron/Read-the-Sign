@@ -15,7 +15,7 @@ from read_the_sign.world import World
 
 @pytest.fixture(autouse=True)
 def life_on(monkeypatch):
-    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "life")
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "life,-loot,-survival,-alien,-peoples")
     features.configure(None)
     yield
     monkeypatch.delenv("READ_THE_SIGN_FEATURES")

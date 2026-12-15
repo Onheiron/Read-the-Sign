@@ -1,8 +1,20 @@
 import random
 
-from read_the_sign import grammar
+import pytest
+
+from read_the_sign import features, grammar
 from read_the_sign.perception import Fact
 from read_the_sign.world import World
+
+
+@pytest.fixture(autouse=True)
+def earthlike(monkeypatch):
+    """These tests read the plain (non-alien) word tables."""
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "-alien")
+    features.configure(None)
+    yield
+    monkeypatch.delenv("READ_THE_SIGN_FEATURES")
+    features.configure(None)
 
 
 def facts():

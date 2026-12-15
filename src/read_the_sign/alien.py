@@ -256,6 +256,16 @@ def cap(text: str) -> str:
 
 def generate(seed: int, language) -> Planet:
     r = rng.stream(seed, "alien")
+    used: set[str] = set()
+
+    def fresh_name() -> str:
+        for _ in range(20):
+            n = language.name(r, 1, 2)
+            if n not in used:
+                break
+        used.add(n)
+        return n
+
     n_stars = r.choices([1, 2, 3], weights=[5, 4, 2])[0]
     day = r.randint(16, 40)
     stars = []
@@ -263,9 +273,9 @@ def generate(seed: int, language) -> Planet:
         colour, light, bright, _w = r.choices(STAR_TYPES, weights=[t[3] for t in STAR_TYPES])[0]
         # companions get periods that do not divide the main one, so the pattern runs for a very long time
         period = day if i == 0 else int(day * r.uniform(0.55, 2.6)) + r.choice([1, 3, 7])
-        stars.append(Star(language.name(r, 1, 2), colour, light, bright * (1 if i == 0 else 0.7), period,
+        stars.append(Star(fresh_name(), colour, light, bright * (1 if i == 0 else 0.7), period,
                           -0.25 if i == 0 else r.random()))  # the main sun is up from a quarter to three quarters of the day
-    moons = tuple(Moon(language.name(r, 1, 2), r.choice(["white", "red", "green", "blue", "gold", "pale"]),
+    moons = tuple(Moon(fresh_name(), r.choice(["white", "red", "green", "blue", "gold", "pale"]),
                        r.randint(day + 3, day * 3), r.random()) for _ in range(r.choices([0, 1, 2, 3], weights=[2, 4, 3, 1])[0]))
     palette = tuple(r.sample(PALETTE, k=4))
     weather = r.choice(list(ALIEN_WEATHER))
