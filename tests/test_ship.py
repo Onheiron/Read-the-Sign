@@ -42,7 +42,7 @@ def test_title_bonuses():
 
 def test_a_run_from_the_ship_and_back(tmp_path):
     out: list[str] = []
-    ship, game = make_ship(tmp_path, out)
+    _ship, game = make_ship(tmp_path, out)
     assert [a.label for a in game.all_actions()][-1].startswith("Leave the ship")
     choose(game, "Set course")
     assert isinstance(game.scene, AvatarScene)
@@ -78,14 +78,14 @@ def test_a_run_from_the_ship_and_back(tmp_path):
 
 def test_resume_a_landing(tmp_path):
     out: list[str] = []
-    ship, game = make_ship(tmp_path, out)
+    _ship, game = make_ship(tmp_path, out)
     choose(game, "Set course")
     choose(game, "Grow a new avatar")
     choose(game, "Become")
     choose(game, "")
     choose(game, "Save and quit")
-    ship2, game2 = make_ship(tmp_path, out)
-    assert [a.label for a in game2.all_actions()][0].startswith("Resume the landing")
+    _ship2, game2 = make_ship(tmp_path, out)
+    assert next(a.label for a in game2.all_actions()).startswith("Resume the landing")
     choose(game2, "Resume")
     assert isinstance(game2.scene, WorldScene)
 
