@@ -12,7 +12,7 @@ import os
 
 DEFAULTS: dict[str, bool] = {
     # M1 vertical slice: generated planet, character creation, perception rolls.
-    "world": False,
+    "world": True,
 }
 
 _overrides: dict[str, bool] = {}

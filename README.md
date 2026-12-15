@@ -9,9 +9,15 @@ state of the world.
 
 ## Status
 
-Milestone M0: the project skeleton. There is a game loop with a placeholder
-description, seeds, saving and tests. The world, perception and story
-systems come next.
+Milestone M1, the vertical slice. You choose one of three generated peoples
+and a name, then land on a generated island planet: hills, mountains,
+rivers, forests, ruins, standing stones and signposts in the planet's own
+language. Every description is a perception roll on line of sight,
+distance, Perception and Luck. Looking around again (reroll) and recalling
+the previous view (back) spend Attention, which comes back when you rest.
+Actions come from what was described.
+
+Next: day and night, weather, fauna, settlements, combat and cards (M2).
 
 ## Run it
 
@@ -27,6 +33,12 @@ pytest
 
 Saves go to `~/.read-the-sign/saves/` unless `READ_THE_SIGN_SAVE_DIR` or
 `--save` says otherwise.
+
+## Feature flags
+
+Work in progress lands on `main` behind flags in
+`src/read_the_sign/features.py`. Override them with `--features` or the
+`READ_THE_SIGN_FEATURES` variable: `world` turns a flag on, `-world` off.
 
 ## Seeds
 
