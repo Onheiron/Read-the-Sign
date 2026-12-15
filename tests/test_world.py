@@ -37,7 +37,7 @@ def test_signposts_point_at_ruins():
     signs = [lm for lm in w.landmarks.values() if lm.kind == "signpost"]
     assert signs
     for s in signs:
-        assert w.landmarks[s.points_to].kind == "ruin"
+        assert w.landmarks[s.points_to].kind in ("ruin", "village")
     for a in w.landmarks:
         for b in w.landmarks:
             if a != b:

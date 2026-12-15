@@ -1,0 +1,106 @@
+"""Procedural fauna: species of a planet and who is around right now."""
+
+from __future__ import annotations
+
+import math
+import random
+from dataclasses import dataclass
+
+from . import rng
+from .world import WATER, World
+
+SIZES = {
+    "small": {"hp": 6, "damage": (1, 3), "salience": 0.3, "reward": "small_creature"},
+    "medium": {"hp": 12, "damage": (2, 4), "salience": 0.55, "reward": "medium_creature"},
+    "large": {"hp": 20, "damage": (3, 7), "salience": 0.8, "reward": "large_creature"},
+}
+BODIES = ["six-legged", "long-necked", "armoured", "spiny", "many-eyed", "long-tailed", "hunched", "slender", "horned"]
+COATS = ["grey fur", "striped hide", "copper scales", "pale feathers", "black plates", "mottled skin", "green fur"]
+NOUNS = {"small": ["critter", "creature", "scuttler"], "medium": ["beast", "creature", "animal"], "large": ["beast", "brute", "giant"]}
+TEMPERAMENTS = ["skittish", "skittish", "wary", "wary", "aggressive"]
+DOING = {
+    "skittish": ["grazing", "nibbling at the ground", "sniffing the air"],
+    "wary": ["watching you", "standing still", "pacing slowly"],
+    "aggressive": ["prowling", "watching you hungrily", "stalking something"],
+}
+
+
+@dataclass(frozen=True)
+class Species:
+    id: str
+    name: str
+    size: str
+    temperament: str
+    body: str
+    coat: str
+    noun: str
+    biomes: tuple[str, ...]
+    active: str  # day, night, any
+
+    def vague(self) -> str:
+        return {"small": "something small", "medium": "an animal", "large": "something large"}[self.size]
+
+    def look(self) -> str:
+        return f"a {self.size} {self.body} {self.noun} with {self.coat}"
+
+    def short(self) -> str:
+        return f"{self.body} {self.noun}"
+
+
+def generate_species(world: World) -> list[Species]:
+    r = rng.stream(world.seed, "fauna")
+    land = sorted({b for row in world.biome for b in row} - WATER - {"peak"})
+    out = []
+    for i in range(10):
+        size = r.choice(["small", "small", "medium", "medium", "large"])
+        temperament = r.choice(TEMPERAMENTS)
+        if size == "small" and temperament == "aggressive":
+            temperament = "wary"
+        biomes = tuple(sorted(r.sample(land, k=min(len(land), r.randint(2, 4)))))
+        out.append(
+            Species(
+                id=f"s{i}",
+                name=world.language.name(r, 2, 3),
+                size=size,
+                temperament=temperament,
+                body=r.choice(BODIES),
+                coat=r.choice(COATS),
+                noun=r.choice(NOUNS[size]),
+                biomes=biomes,
+                active=r.choice(["day", "day", "night", "any"]),
+            )
+        )
+    return out
+
+
+def spawn(
+    world: World,
+    species: list[Species],
+    pos: tuple[int, int],
+    visible: set[tuple[int, int]],
+    period: str,
+    r: random.Random,
+) -> list[dict]:
+    """Creatures around the player on arrival at a spot."""
+    out: list[dict] = []
+    tiles = [t for t in visible if world.walkable(*t)]
+    is_night = period in ("night", "dusk")
+    for _ in range(2):
+        if r.random() > 0.45:
+            continue
+        r.shuffle(tiles)
+        for tile in tiles[:12]:
+            biome = world.biome_at(*tile)
+            fits = [
+                s for s in species
+                if biome in s.biomes and (s.active == "any" or (s.active == "night") == is_night)
+            ]
+            if fits:
+                s = r.choice(fits)
+                out.append({"id": f"c{len(out)}", "species": s.id, "pos": list(tile), "hp": SIZES[s.size]["hp"]})
+                break
+    return out
+
+
+def distance(a: tuple[int, int], b: list[int]) -> float:
+    return math.dist(a, (b[0], b[1]))

@@ -6,9 +6,11 @@ import math
 
 from . import clock, features, grammar, rng
 from .character import Character
+from .fauna import DOING, SIZES, Species, generate_species, spawn
 from .game import Action, Scene, Write
+from .life import CombatScene, reward_scene
 from .narration import describe, short_name
-from .perception import Fact, gather_facts, resolve, roll, sight_radius
+from .perception import Fact, gather_facts, resolve, roll, sight_radius, visible_tiles
 from .races import Race, generate_races
 from .state import RunState
 from .world import DIRS, World
@@ -73,6 +75,10 @@ class WorldScene(Scene):
     def __init__(self, state: RunState, write: Write, world: World) -> None:
         super().__init__(state, write)
         self.world = world
+        self.life = features.enabled("life")
+        self.species: dict[str, Species] = {s.id: s for s in generate_species(world)} if self.life else {}
+        if state.hp < 0 and state.character is not None:
+            state.hp = self.character.hp_max
         if not state.rolls:
             self._new_roll()
 
@@ -98,7 +104,25 @@ class WorldScene(Scene):
         return clock.weather(self.world, self.pos, self.state.event_seed, self.state.turn)
 
     def _facts(self) -> list[Fact]:
-        return gather_facts(self.world, self.pos, self._radius())
+        facts = gather_facts(self.world, self.pos, self._radius())
+        if self.life and self.state.creatures:
+            seen = visible_tiles(self.world, self.pos, self._radius())
+            for k in self.state.creatures:
+                tile = (k["pos"][0], k["pos"][1])
+                sp = self.species.get(k["species"])
+                if sp is None or tile not in seen or tile == self.pos:
+                    continue
+                r = rng.stream(self.state.event_seed, "doing", k["id"], str(self.state.roll_count))
+                data = {
+                    "vague": sp.vague(), "look": sp.look(), "short": sp.short(), "name": sp.name,
+                    "doing": r.choice(DOING[sp.temperament]), "known": sp.id in self.state.known_species,
+                    "creature": k["id"],
+                }
+                facts.append(
+                    Fact(f"creature:{k['id']}", "creature", sp.id, self.world.direction_to(self.pos, tile),
+                         math.dist(self.pos, tile), SIZES[sp.size]["salience"], tile, data=data)
+                )
+        return facts
 
     def _new_roll(self) -> None:
         self.state.roll_count += 1
@@ -115,7 +139,8 @@ class WorldScene(Scene):
     def header(self) -> str:
         c = self.character
         when = clock.moment(self.state.turn).label() if features.enabled("time") else f"Turn {self.state.turn}"
-        return f"[{when} | {c.name} | Attention {self.state.attention}/{c.attention_max}]"
+        health = f" | Health {self.state.hp}/{c.hp_max}" if self.life else ""
+        return f"[{when} | {c.name}{health} | Attention {self.state.attention}/{c.attention_max}]"
 
     def describe(self) -> str:
         entry = self.state.rolls[self.state.roll_ptr]
@@ -134,8 +159,24 @@ class WorldScene(Scene):
         here = {f.kind: f for f in facts if f.distance == 0}
         if "landmark_here" in here:
             kind = here["landmark_here"].subject
-            label = {"ruin": "Search the ruin", "stone": "Examine the standing stone", "signpost": "Read the signpost"}[kind]
-            out.append(Action(label, self._inspect))
+            if kind == "village":
+                out.append(Action("Talk to the villagers", self._talk))
+                out.append(Action("Sleep at the inn", self._inn))
+            else:
+                label = {"ruin": "Search the ruin", "stone": "Examine the standing stone", "signpost": "Read the signpost"}[kind]
+                out.append(Action(label, self._inspect))
+        for f in facts:
+            if f.kind != "creature":
+                continue
+            name = f.data["short"] if (f.detailed or f.data["known"]) else f.data["vague"].replace("something ", "") + " thing"
+            if f.data["vague"] == "an animal" and not (f.detailed or f.data["known"]):
+                name = "animal"
+            if f.distance <= 1.5:
+                out.append(Action(f"Attack the {name}", self._attack(f.data["creature"])))
+            else:
+                out.append(Action(f"Approach the {name} to the {f.direction}", self._approach(f.data["creature"])))
+            if not f.data["known"]:
+                out.append(Action(f"Observe the {name}", self._observe(f.data["creature"])))
         if "river_here" in here:
             out.append(Action("Follow the river downstream", self._follow_river(+1)))
             out.append(Action("Follow the river upstream", self._follow_river(-1)))
@@ -211,11 +252,15 @@ class WorldScene(Scene):
     def _rest(self) -> None:
         self.state.turn += REST_TURNS
         self.state.attention = self.character.attention_max
+        if self.life:
+            self.state.hp = min(self.character.hp_max, self.state.hp + 3)
         self.write("You rest for a while. Your mind feels clear again.")
 
     def _sleep(self) -> None:
         self.state.turn += clock.hours_until(self.state.turn, 6)
         self.state.attention = self.character.attention_max
+        if self.life:
+            self.state.hp = self.character.hp_max
         self.write("You find shelter and sleep until dawn.")
         self.state.rolls = []
         self._new_roll()
@@ -228,10 +273,135 @@ class WorldScene(Scene):
         for line in self.state.journal[-8:]:
             self.write(f"  - {line}")
 
-    def _arrive(self, moved: int) -> None:
+    def _arrive(self, moved: int) -> Scene | None:
         self.state.turn += max(moved, 1)
         self.state.rolls = []
         self.state.roll_ptr = 0
+        if not self.life:
+            self._new_roll()
+            return None
+        period = clock.moment(self.state.turn).period if features.enabled("time") else "day"
+        r = rng.stream(self.state.event_seed, "spawn", str(self.state.roll_count))
+        seen = visible_tiles(self.world, self.pos, self._radius())
+        self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r)
+        self._new_roll()
+        lm = self.world.landmarks.get(self.pos)
+        if lm and lm.kind == "village" and f"village:{lm.pos}" not in self.state.claimed:
+            self.write(f"Villagers come out to meet you. This is {lm.name}. They give you food and a small gift.")
+            self._note(f"Reached the village {lm.name}.")
+            self.state.hp = self.character.hp_max
+            return reward_scene(self.state, self.write, "village", f"village:{lm.pos}", self)
+        return self._ambush()
+
+    def _ambush(self) -> Scene | None:
+        c = self.character
+        for k in self.state.creatures:
+            sp = self.species[k["species"]]
+            if sp.temperament != "aggressive" or math.dist(self.pos, k["pos"]) > 2.5:
+                continue
+            r = rng.stream(self.state.event_seed, "ambush", k["id"], str(self.state.roll_count))
+            if r.random() + 0.07 * c.mod("Stealth") < 0.55:
+                return CombatScene(self.state, self.write, k, sp, self, ambush=True)
+        return None
+
+    def _creature(self, cid: str) -> dict | None:
+        return next((k for k in self.state.creatures if k["id"] == cid), None)
+
+    def _observe(self, cid: str):
+        def run() -> None:
+            k = self._creature(cid)
+            if k is None:
+                return
+            sp = self.species[k["species"]]
+            self.state.turn += 1
+            r = rng.stream(self.state.event_seed, "observe", cid, str(self.state.roll_count))
+            if r.random() + 0.07 * self.character.mod("Perception") >= 0.4:
+                self.state.known_species.append(sp.id)
+                self._note(f"The {sp.name}: {sp.look()}, {sp.temperament}, active by {sp.active if sp.active != 'any' else 'day and night'}.")
+                self.write(f"You watch it closely: {sp.look()}. It seems {sp.temperament}. You will remember it as the {sp.name}.")
+            else:
+                self.write("You watch, but it keeps to the shadows and you learn little.")
+
+        return run
+
+    def _approach(self, cid: str):
+        def run() -> Scene | None:
+            k = self._creature(cid)
+            if k is None:
+                return None
+            sp = self.species[k["species"]]
+            target = (k["pos"][0], k["pos"][1])
+            path, cur = [], self.pos
+            for _ in range(TRAVEL_STEPS):
+                if math.dist(cur, target) <= 1.5:
+                    break
+                options = [t for t in self.world.neighbours(*cur) if self.world.walkable(*t) and t != target]
+                if not options:
+                    break
+                nxt = min(options, key=lambda t: math.dist(t, target))
+                if math.dist(nxt, target) >= math.dist(cur, target):
+                    break
+                path.append(nxt)
+                cur = nxt
+            moved = 0
+            for tile in path:
+                if not self._step_ok(tile):
+                    self.write("The slope is too steep here. You slip back and have to stop.")
+                    break
+                self.state.pos = list(tile)
+                moved += 1
+            self.state.turn += max(moved, 1)
+            r = rng.stream(self.state.event_seed, "approach", cid, str(self.state.turn))
+            sneaky = r.random() + 0.08 * self.character.mod("Stealth")
+            if sp.temperament == "skittish" and sneaky < 0.6:
+                self.write(f"The {sp.short()} notices you and bolts away.")
+                self.state.creatures.remove(k)
+            elif sp.temperament == "aggressive" and sneaky < 0.5:
+                self.state.rolls, self.state.roll_ptr = [], 0
+                self._new_roll()
+                return CombatScene(self.state, self.write, k, sp, self, ambush=True)
+            else:
+                self.write(f"You creep closer to the {sp.short()}.")
+            self.state.rolls, self.state.roll_ptr = [], 0
+            self._new_roll()
+            return None
+
+        return run
+
+    def _attack(self, cid: str):
+        def run() -> Scene | None:
+            k = self._creature(cid)
+            if k is None:
+                return None
+            return CombatScene(self.state, self.write, k, self.species[k["species"]], self, ambush=False)
+
+        return run
+
+    def _talk(self) -> None:
+        lm = self.world.landmarks.get(self.pos)
+        if lm is None:
+            return
+        self.state.turn += 1
+        r = rng.stream(self.state.event_seed, "talk", str(self.state.turn))
+        if r.random() + 0.08 * self.character.mod("Presence") < 0.45:
+            self.write("The villagers answer politely, but tell you nothing of use.")
+            return
+        ruins = [x for x in self.world.landmarks.values() if x.kind == "ruin" and f"Found the ruin {x.name}." not in self.state.journal]
+        if not ruins:
+            self.write("They have no more stories you have not heard.")
+            return
+        ruin = min(ruins, key=lambda x: math.dist(self.pos, x.pos))
+        d = self.world.direction_to(self.pos, ruin.pos)
+        self.write(f"An old woman tells you of the ruin of {ruin.name}, somewhere to the {d}. Nobody goes there anymore.")
+        self._note(f"In {lm.name} they speak of the ruin {ruin.name}, to the {d}.")
+
+    def _inn(self) -> None:
+        hours = clock.hours_until(self.state.turn, 8) if features.enabled("time") else REST_TURNS
+        self.state.turn += hours
+        self.state.attention = self.character.attention_max
+        self.state.hp = self.character.hp_max
+        self.write("You sleep in a real bed for the first time since you landed.")
+        self.state.rolls, self.state.roll_ptr = [], 0
         self._new_roll()
 
     def _step_ok(self, tile: tuple[int, int]) -> bool:
@@ -242,7 +412,7 @@ class WorldScene(Scene):
         r = rng.stream(self.state.event_seed, "climb", str(self.state.turn), f"{tile}")
         return r.random() + 0.07 * self.character.mod("Agility") >= STEEP[biome]
 
-    def _walk(self, path: list[tuple[int, int]]) -> None:
+    def _walk(self, path: list[tuple[int, int]]) -> Scene | None:
         moved = 0
         slipped = False
         for tile in path:
@@ -258,12 +428,12 @@ class WorldScene(Scene):
             if not slipped:
                 self.write("You cannot find a way forward.")
             self.state.turn += 1
-            return
+            return None
         self.write("You walk on." if moved > 1 else "You take a few careful steps.")
-        self._arrive(moved)
+        return self._arrive(moved)
 
     def _travel(self, target: tuple[int, int]):
-        def run() -> None:
+        def run() -> Scene | None:
             path = []
             cur = self.pos
             for _ in range(TRAVEL_STEPS):
@@ -277,34 +447,34 @@ class WorldScene(Scene):
                     break
                 path.append(nxt)
                 cur = nxt
-            self._walk(path)
+            return self._walk(path)
 
         return run
 
     def _follow_river(self, direction: int):
-        def run() -> None:
+        def run() -> Scene | None:
             river = self.world.river_at.get(self.pos)
             if river is None:
-                return
+                return None
             i = river.path.index(self.pos)
             steps = river.path[i + 1 : i + 1 + TRAVEL_STEPS] if direction > 0 else river.path[max(0, i - TRAVEL_STEPS) : i][::-1]
             if not steps:
                 self.write("The river goes no further this way.")
-                return
-            self._walk(steps)
+                return None
+            return self._walk(steps)
 
         return run
 
-    def _wander(self) -> None:
+    def _wander(self) -> Scene | None:
         r = rng.stream(self.state.event_seed, "wander", str(self.state.turn))
         dx, dy = r.choice(list(DIRS.values()))
         x, y = self.pos
-        self._walk([(x + dx, y + dy)])
+        return self._walk([(x + dx, y + dy)])
 
-    def _inspect(self) -> None:
+    def _inspect(self) -> Scene | None:
         lm = self.world.landmarks.get(self.pos)
         if lm is None:
-            return
+            return None
         c = self.character
         r = rng.stream(self.state.event_seed, "inspect", f"{lm.pos}", str(self.state.turn))
         self.state.turn += 1
@@ -316,8 +486,9 @@ class WorldScene(Scene):
             if known or r.random() + 0.08 * c.mod("Intellect") >= 0.5:
                 d = self.world.direction_to(lm.pos, lm.points_to) if lm.points_to else "nowhere"
                 name = self._target_name(lm)
-                self.write(f"You puzzle it out: it points {d}, toward a ruin called {name}.")
-                self._note(f"A signpost points {d} toward the ruin {name}.")
+                kind = lm.inscription[0] if lm.inscription else "ruin"
+                self.write(f"You puzzle it out: it points {d}, toward a {kind} called {name}.")
+                self._note(f"A signpost points {d} toward the {kind} {name}.")
             else:
                 self.write("The letters mean nothing to you yet.")
         elif lm.kind == "stone":
@@ -332,8 +503,12 @@ class WorldScene(Scene):
             if r.random() + 0.05 * c.mod("Perception") + 0.05 * c.mod("Luck") >= 0.55:
                 self.write(f"Under the rubble you find a carved lintel. One word repeats on it: {lm.name}.")
                 self._note(f"Found the ruin {lm.name}.")
+                if self.life:
+                    self.write("Behind the lintel, something old and humming is waiting for you.")
+                    return reward_scene(self.state, self.write, "ruin", f"ruin:{lm.pos}", self)
             else:
                 self.write("You search the rubble but find only dust and broken stone.")
+        return None
 
     def _target_name(self, lm) -> str:
         target = self.world.landmarks.get(lm.points_to) if lm.points_to else None

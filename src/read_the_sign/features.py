@@ -17,6 +17,8 @@ DEFAULTS: dict[str, bool] = {
     "narration2": True,
     # M2: day and night, weather, sleeping
     "time": True,
+    # M2: fauna, a village, turn-based combat, cards
+    "life": True,
 }
 
 _overrides: dict[str, bool] = {}

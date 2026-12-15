@@ -9,15 +9,23 @@ state of the world.
 
 ## Status
 
-Milestone M1, the vertical slice. You choose one of three generated peoples
-and a name, then land on a generated island planet: hills, mountains,
-rivers, forests, ruins, standing stones and signposts in the planet's own
-language. Every description is a perception roll on line of sight,
-distance, Perception and Luck. Looking around again (reroll) and recalling
-the previous view (back) spend Attention, which comes back when you rest.
-Actions come from what was described.
+Milestone M2, a living world. On top of the M1 slice (generated island,
+peoples, perception rolls, reroll and back):
 
-Next: day and night, weather, fauna, settlements, combat and cards (M2).
+- descriptions come from a small grammar that groups what you see and
+  orders it from near to far;
+- time passes hour by hour, with night, dawn, dusk and weather that
+  shorten your sight; you sleep until dawn;
+- ten generated species roam their biomes; you can observe them to learn
+  their name and nature, approach, or fight;
+- fights are turn-based: strike, guard or flee;
+- one village per planet, with signposts pointing to it, villagers who
+  tell you where ruins are, and an inn;
+- rewards (a fight won, a ruin searched, the village reached) offer cards
+  with six rarities, as in Birds vs Bats; you can reroll an offer a few
+  times per run.
+
+Next: the story, a quest graph with difficulty tiers (M3).
 
 ## Run it
 

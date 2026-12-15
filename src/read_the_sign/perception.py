@@ -17,7 +17,7 @@ from .world import DIRS, TALL_COVER, WATER, World
 
 RELIEF = {"hills": 1, "mountain": 2, "peak": 3}
 RELIEF_SALIENCE = {"hills": 0.5, "mountain": 0.8, "peak": 0.95}
-LANDMARK_SALIENCE = {"ruin": 0.75, "stone": 0.55, "signpost": 0.35}
+LANDMARK_SALIENCE = {"ruin": 0.75, "stone": 0.55, "signpost": 0.35, "village": 0.9}
 EYE_HEIGHT = 0.03
 COVER_HEIGHT = 0.03
 LOS_TOLERANCE = 0.01

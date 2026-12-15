@@ -27,6 +27,13 @@ class RunState:
     roll_ptr: int = 0  # which of them is shown (back moves it)
     roll_count: int = 0  # every roll gets its own random stream
     journal: list[str] = field(default_factory=list)
+    # Life (feature flag "life"): health, creatures around, cards
+    hp: int = -1  # -1 means full health, set when the world scene starts
+    creatures: list[dict[str, Any]] = field(default_factory=list)
+    known_species: list[str] = field(default_factory=list)
+    offer_rerolls: int = 3
+    claimed: list[str] = field(default_factory=list)  # rewards already given
+    over: bool = False
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -46,4 +53,10 @@ class RunState:
             roll_ptr=int(data.get("roll_ptr", 0)),
             roll_count=int(data.get("roll_count", 0)),
             journal=list(data.get("journal", [])),
+            hp=int(data.get("hp", -1)),
+            creatures=list(data.get("creatures", [])),
+            known_species=list(data.get("known_species", [])),
+            offer_rerolls=int(data.get("offer_rerolls", 3)),
+            claimed=list(data.get("claimed", [])),
+            over=bool(data.get("over", False)),
         )

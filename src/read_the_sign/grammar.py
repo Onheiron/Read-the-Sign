@@ -108,6 +108,7 @@ NOUNS: dict[tuple[str, str], list[str]] = {
     ("landmark", "ruin"): ["the broken walls of a ruin+", "a ruin", "crumbling stonework"],
     ("landmark", "stone"): ["a lone standing stone", "a tall carved stone"],
     ("landmark", "signpost"): ["a weathered signpost", "a wooden signpost"],
+    ("landmark", "village"): ["the roofs of a village+", "smoke rising from a village", "a village"],
 }
 SAME_AS_HERE = {
     "grassland": "more grassland", "forest": "more forest", "jungle": "more jungle", "taiga": "more pines",
@@ -161,7 +162,20 @@ def _noun(g: Group, here: str, r: random.Random) -> tuple[str, bool]:
     return choice.rstrip("+"), not choice.endswith("+")
 
 
+def _creature_clause(g: Group) -> str:
+    f = g.facts[0]
+    known = f.data.get("known")
+    noun = f.data["look"] if (g.detailed or known) else f.data["vague"]
+    if known:
+        noun = f"{noun} (a {f.data['name']})"
+    doing = f.data["doing"] if (g.detailed or known) else "moves"
+    verb = f"is {doing}" if doing != "moves" else "moves"
+    return f"{noun} {verb} {join_dirs(g.dirs)}"
+
+
 def _clause(g: Group, here: str, world: World, r: random.Random) -> str:
+    if g.kind == "creature":
+        return _creature_clause(g)
     noun, singular = _noun(g, here, r)
     verbs = VERBS[g.kind][0 if singular else 1]
     clause = f"{noun} {r.choice(verbs)} {join_dirs(g.dirs)}"
@@ -184,7 +198,7 @@ def group_facts(facts: list[Fact]) -> list[Group]:
     for f in facts:
         if not f.direction:
             continue
-        key = (f.kind, f.subject if f.kind != "landmark" else f"{f.subject}:{f.id}")
+        key = (f.kind, f.subject if f.kind not in ("landmark", "creature") else f"{f.subject}:{f.id}")
         if f.kind == "river":
             key = ("river", f.subject)
         g = groups.setdefault(key, Group(f.kind, f.subject))

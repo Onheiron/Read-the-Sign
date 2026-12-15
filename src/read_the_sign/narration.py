@@ -45,11 +45,17 @@ LAND = {
 }
 RELIEF = {"hills": "rolling hills", "mountain": "grey mountains", "peak": "a snow-capped peak"}
 WATER = {"ocean": "the sea", "lake": "the still water of a lake"}
-LANDMARK = {"ruin": "the broken walls of a ruin", "stone": "a lone standing stone", "signpost": "a weathered signpost"}
+LANDMARK = {
+    "ruin": "the broken walls of a ruin",
+    "stone": "a lone standing stone",
+    "signpost": "a weathered signpost",
+    "village": "the roofs of a village",
+}
 LANDMARK_HERE = {
     "ruin": "Broken walls rise around you: you stand inside an old ruin.",
     "stone": "A standing stone towers beside you, carved with worn marks.",
     "signpost": "A weathered signpost stands here, its arm carved with strange letters.",
+    "village": "You stand among the houses of a village. Faces turn toward you.",
 }
 
 
@@ -74,7 +80,9 @@ def short_name(f: Fact) -> str:
     if f.kind == "river":
         return "river"
     if f.kind == "landmark":
-        return {"ruin": "ruin", "stone": "standing stone", "signpost": "signpost"}[f.subject]
+        return {"ruin": "ruin", "stone": "standing stone", "signpost": "signpost", "village": "village"}[f.subject]
+    if f.kind == "creature":
+        return f.data.get("short", "creature")
     return f.subject
 
 
@@ -87,6 +95,8 @@ def _phrase(f: Fact, world: World) -> str:
         thing = LAND.get(f.subject, f.subject)
     elif f.kind == "river":
         thing = "a river"
+    elif f.kind == "creature":
+        thing = f.data["look"] if f.detailed or f.data.get("known") else f.data["vague"]
     else:
         thing = LANDMARK[f.subject]
         if f.detailed and f.subject == "signpost":

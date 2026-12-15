@@ -30,11 +30,12 @@ DIRS = {
 
 WATER = {"ocean", "lake"}
 TALL_COVER = {"forest", "jungle", "taiga"}
+RELIEF_BIOMES = {"mountain", "peak"}
 
 
 @dataclass
 class Landmark:
-    kind: str  # ruin, stone, signpost
+    kind: str  # ruin, stone, signpost, village
     name: str
     pos: tuple[int, int]
     inscription: list[str] = field(default_factory=list)  # concepts, written in the planet language
@@ -173,7 +174,8 @@ class World:
                 continue
             kind = kinds.pop()
             self.landmarks[pos] = Landmark(kind, self.language.name(r, 2, 3), pos)
-        targets = [lm for lm in self.landmarks.values() if lm.kind == "ruin"]
+        self.village = self._place_village(r, land)
+        targets = [lm for lm in self.landmarks.values() if lm.kind in ("ruin", "village")]
         signs = 0
         for pos in land:
             if signs >= 6 or not targets:
@@ -181,9 +183,32 @@ class World:
             if pos in self.landmarks or any(math.dist(pos, p) < 5 for p in self.landmarks):
                 continue
             target = min(targets, key=lambda lm: math.dist(pos, lm.pos))
-            inscription = ["ruin", target.name.lower(), self.direction_to(pos, target.pos) or "here"]
+            inscription = [target.kind, target.name.lower(), self.direction_to(pos, target.pos) or "here"]
             self.landmarks[pos] = Landmark("signpost", "signpost", pos, inscription, target.pos)
             signs += 1
+
+    def _place_village(self, r, land: list[tuple[int, int]]) -> Landmark | None:
+        """One village, on gentle ground by a river or the coast, away from the other landmarks."""
+        cx, cy = self.width / 2, self.height / 2
+        good = []
+        for x, y in land:
+            if self.biome[y][x] not in ("grassland", "forest", "beach"):
+                continue
+            if not 4 <= math.dist((x, y), (cx, cy)) <= 18:
+                continue
+            if any(math.dist((x, y), p) < 6 for p in self.landmarks):
+                continue
+            near_water = any(
+                n in self.river_at or self.biome_at(*n) in WATER for n in self.neighbours(x, y)
+            )
+            if near_water:
+                good.append((x, y))
+        if not good:
+            return None
+        pos = r.choice(good)
+        village = Landmark("village", self.language.name(r, 2, 3), pos)
+        self.landmarks[pos] = village
+        return village
 
     def _start(self) -> tuple[int, int]:
         r = rng.stream(self.seed, "world", "start")

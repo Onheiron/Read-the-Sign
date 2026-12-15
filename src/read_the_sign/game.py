@@ -127,6 +127,10 @@ class Game:
         next_scene = options[int(choice) - 1].run()
         if next_scene is not None:
             self.scene = next_scene
+        if self.state.over:
+            save_run(self.state, self.save_path)
+            self.write("Your journey on this planet is over.")
+            self.running = False
 
     def run(self) -> None:
         self.write("READ THE SIGN")
