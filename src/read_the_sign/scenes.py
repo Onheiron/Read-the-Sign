@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from . import clock, features, finds, grammar, items, pack, quest, rng, survival
+from . import clock, features, finds, grammar, items, pack, quest, questplay, rng, survival
 from .character import Character
 from .codex import Codex
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
@@ -57,7 +57,12 @@ def land(state: RunState, write: Write, world: World) -> WorldScene:
         if scene.survive:
             write("Your legs shake under the new body. Its weight, its reach, even its eyes feel borrowed. It will take days to feel at home.")
         write("You carry a ration pack from the ship. It will not last long.")
-    if scene.story:
+    if scene.play:
+        for line in scene.play.intro():
+            write(line)
+            if line.startswith("New goal:"):
+                state.journal.append("Goal: " + line[len("New goal: "):].rstrip("."))
+    elif scene.story:
         write(scene.story.intro)
     scene.notify("landed", "")
     return scene
@@ -125,9 +130,14 @@ class WorldScene(Scene):
         self.flora = generate_flora(world) if (self.loot or self.survive) else []
         self.codex = Codex(state, world, self.flora) if world.planet is not None and self.flora else None
         self._slept = 0  # hours of the last action spent asleep
+        self.play = (
+            questplay.Play(world, generate_species(world), state)
+            if features.enabled("story") and features.enabled("questgen")
+            else None
+        )
         self.story = (
             quest.generate(world, generate_species(world), state.event_seed, state.planet_history)
-            if features.enabled("story")
+            if features.enabled("story") and self.play is None
             else None
         )
         if state.hp < 0 and state.character is not None:
@@ -388,6 +398,8 @@ class WorldScene(Scene):
         return None
 
     def objectives(self) -> list[str]:
+        if self.play is not None:
+            return self.play.goals(self.pos)
         if self.story is None:
             return []
         return [("" if s.main else "(side) ") + s.objective for s in quest.open_steps(self.story, self.state)]
@@ -395,6 +407,11 @@ class WorldScene(Scene):
     def _actions(self) -> list[Action]:
         facts = self.current()
         out: list[Action] = []
+        if self.play is not None and not self.state.over:
+            for hid in self.play.here(self.pos):
+                h = self.play.q.hows[hid]
+                odds = questplay.Play.odds(self.character.stats[h.stat], h.dc)
+                out.append(Action(f"{h.text} [{h.stat}, {odds}]{self._h(questplay.HOURS)}", self._quest_try(hid)))
         here = {f.kind: f for f in facts if f.distance == 0}
         if "landmark_here" in here:
             kind = here["landmark_here"].subject
@@ -639,6 +656,30 @@ class WorldScene(Scene):
             return False
         self.state.attention -= 1
         return True
+
+    def _quest_try(self, hid: int):
+        def run() -> None:
+            assert self.play is not None
+            self.state.turn += questplay.HOURS
+            r = rng.stream(self.state.event_seed, "questplay", str(hid), str(self.state.turn))
+            for line in self.play.attempt(hid, self.character.stats, r):
+                self.write(line)
+                self._note(line)
+            if self.play.won():
+                self.write(f"{self.play.q.whats[self.play.q.root].text}: it is done. Word of it will travel further than you ever will.")
+                self.state.ending = "mended"
+                self.state.title = title_for(self.state, "mended")
+                self.write(f"Your avatar earns a title: {self.state.title}.")
+                self.state.journal.append(f"Ending: mended. Title: {self.state.title}.")
+                self.state.over = True
+            elif self.play.lost():
+                self.write("There is no way left to reach your goal. Your lander waits; there is nothing more to do here.")
+                self.state.ending = "failed"
+                self.state.journal.append("Ending: failed. No way left.")
+                self.state.over = True
+            self._new_roll()
+
+        return run
 
     def _reroll(self) -> None:
         if self._spend_attention():
@@ -1235,7 +1276,7 @@ ENDING_TITLES = {
     "wake": "Herald", "silence": "Keeper", "rewrite": "Archivist",
     "shatter": "Liberator", "command": "Envoy", "restore": "Reconciler", "keep": "Keeper",
     "peace": "Peacemaker", "truth": "Truthteller", "side": "Champion",
-    "trophy": "Slayer", "feast": "Provider", "rites": "Ritualist",
+    "trophy": "Slayer", "feast": "Provider", "rites": "Ritualist", "mended": "Mender",
 }
 EPITHETS = {
     "Vigor": "the Strong", "Agility": "the Swift", "Perception": "the Watchful", "Intellect": "the Learned",

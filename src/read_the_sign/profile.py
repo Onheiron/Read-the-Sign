@@ -15,7 +15,7 @@ TITLE_BONUS = {
     "Herald": "Presence", "Keeper": "Stealth", "Archivist": "Intellect", "Liberator": "Vigor",
     "Envoy": "Presence", "Reconciler": "Presence",
     "Peacemaker": "Presence", "Truthteller": "Intellect", "Champion": "Vigor",
-    "Slayer": "Vigor", "Provider": "Luck", "Ritualist": "Attention",
+    "Slayer": "Vigor", "Provider": "Luck", "Ritualist": "Attention", "Mender": "Intellect",
     "the Strong": "Vigor", "the Swift": "Agility", "the Watchful": "Perception", "the Learned": "Intellect",
     "the Beloved": "Presence", "the Lucky": "Luck", "the Patient": "Attention", "the Unseen": "Stealth",
     "Beastbane": "Vigor", "the Naturalist": "Perception", "the Cursed": "Luck",

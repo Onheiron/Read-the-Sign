@@ -39,6 +39,8 @@ class RunState:
     quest_done: list[str] = field(default_factory=list)
     quest_events: list[str] = field(default_factory=list)  # "trigger|target" already happened
     pending_rewards: list[list[str]] = field(default_factory=list)  # [source, key]
+    qg_solved: list[int] = field(default_factory=list)  # questgen WHATs solved
+    qg_closed: list[int] = field(default_factory=list)  # questgen HOWs failed, closed for good
     ending: str | None = None
     title: str | None = None
     # Ship (feature flag "ship"): who is wearing which avatar, what the planet remembers
@@ -88,6 +90,8 @@ class RunState:
             quest_done=list(data.get("quest_done", [])),
             quest_events=list(data.get("quest_events", [])),
             pending_rewards=[list(p) for p in data.get("pending_rewards", [])],
+            qg_solved=[int(x) for x in data.get("qg_solved", [])],
+            qg_closed=[int(x) for x in data.get("qg_closed", [])],
             ending=data.get("ending"),
             title=data.get("title"),
             avatar_id=data.get("avatar_id"),

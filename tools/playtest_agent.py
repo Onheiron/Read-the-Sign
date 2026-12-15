@@ -42,6 +42,11 @@ def read(_p):
         elif st.food<=4 and not packfood and has("Forage") and tries.get(("forage",p),0)<3: tries[("forage",p)]=tries.get(("forage",p),0)+1; pick=has("Forage")
         elif st.energy<=2: pick=has("Sleep at the inn") or has("Sleep until dawn") or has("Lie down")
         if pick: i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
+        if getattr(sc, "play", None) is not None:
+            qa=[l for l in labels for hid in sc.play.here(p) if l.startswith(sc.play.q.hows[hid].text + " [")]
+            rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
+            qa.sort(key=lambda l: rank.get(l.split(", ")[-1].split("]")[0], 4))
+            if qa: pick=qa[0]; i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         for key in ("Ask about the old days","Talk to the","Greet","Talk to the villagers","Search the ruin","Examine","Read the signpost"):
             if has(key) and tries.get((key,p),0)<6: pick=has(key); tries[(key,p)]=tries.get((key,p),0)+1; break
         if not pick and st.hp<0.4*sc.character.hp_max: pick=has("Sleep") or has("Rest")
@@ -49,13 +54,20 @@ def read(_p):
         if not pick:
             m=[l for l in labels if l.startswith(("Walk to","Go to the")) and not l.startswith(("Go to the road","Go to the river")) and tries.get(("go",l,p),0)<1]
             if m: pick=r.choice(m); tries[("go",pick,p)]=1
-        if not pick:
+        if not pick and getattr(sc, "play", None) is not None:
+            spots=[sc.play.q.hows[h].act.pos for h in sc.play.ready() if sc.play.q.hows[h].act.pos]
+            if spots and r.random()<0.8:
+                tx,ty=min(spots, key=lambda t: math.dist(t,p))
+                best=min(sc._move_targets(sc.current()), key=lambda f: math.dist(f.pos,(tx,ty)), default=None)
+                if best is not None and math.dist(best.pos,(tx,ty)) < math.dist(p,(tx,ty)):
+                    m=[l for l in labels if l.startswith(sc._move_label(best))]
+                    if m: pick=m[0]
+        if not pick and sc.story is not None:
             spawnpos={d["id"]:d["pos"] for d in sc.story.spawns}
             opens=[x for x in quest.open_steps(sc.story, st) if x.main and x.target and ("," in x.target or x.target in spawnpos)]
             if opens and r.random()<0.7:
                 t=opens[0].target
                 tx,ty=map(int,t.split(",")) if "," in t else spawnpos[t]
-                import math
                 best=min(sc._move_targets(sc.current()), key=lambda f: math.dist(f.pos,(tx,ty)), default=None)
                 if best is not None and math.dist(best.pos,(tx,ty)) < math.dist(p,(tx,ty)):
                     m=[l for l in labels if l.startswith(sc._move_label(best))]
@@ -69,7 +81,7 @@ def read(_p):
 g=Game(st,pathlib.Path(tempfile.gettempdir()) / "playtest_agent.json",read=read,write=out.append,scene=start_scene(st,out.append))
 g.run()
 print("\n".join(out))
-print("DONE", st.quest_done, "ending", st.ending, "title", st.title, "over", st.over, "day", __import__("read_the_sign.clock",fromlist=['x']).moment(st.turn).day)
+print("DONE", st.quest_done, "quest solved", st.qg_solved, "closed", st.qg_closed, "ending", st.ending, "title", st.title, "over", st.over, "day", __import__("read_the_sign.clock",fromlist=['x']).moment(st.turn).day)
 print("\n=== Encyclopedia at the end of the run ===")
 for e in sorted((v for k,v in st.codex.items() if not k.startswith("_")), key=lambda e: e["title"]):
     print(f"* {e['title']}: " + " ".join(e["notes"]))

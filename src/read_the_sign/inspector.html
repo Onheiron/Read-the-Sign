@@ -162,15 +162,17 @@ function drawMap() {
   if ($("#o-places").checked) for (const l of D.map.landmarks) { const [col, ch] = KIND_MARK[l.kind] || ["#fff", "?"];
     const [x, y] = l.pos; g.fillStyle = "#000"; g.fillText(ch, x * z + z / 2 + 1, y * z + z / 2 + 1); g.fillStyle = l.culture != null && l.kind !== "signpost" && l.kind !== "ruin" ? PEOPLE_COL[l.culture] : col;
     g.fillText(ch, x * z + z / 2, y * z + z / 2); }
-  if ($("#o-story").checked && D.story) {
-    const mark = (x, y, c) => { g.strokeStyle = c; g.lineWidth = 2; g.strokeRect(x * z + 1, y * z + 1, z - 2, z - 2); };
+  const mark = (x, y, c) => { g.strokeStyle = c; g.lineWidth = 2; g.strokeRect(x * z + 1, y * z + 1, z - 2, z - 2); };
+  if ($("#o-story").checked && D.story && D.story.engine === "questgen") {
+    for (const h of Object.values(D.story.hows)) if (h.pos && h.status !== "closed" && h.status !== "dead") mark(...h.pos, h.status === "ready" ? "#ff5bd1" : "#7a4a70");
+  } else if ($("#o-story").checked && D.story) {
     mark(...D.story.spire, "#ff5bd1");
     for (const st of D.story.steps) if (st.status === "open" && /^\d+,\d+$/.test(st.target)) mark(...st.target.split(",").map(Number), "#ff5bd1");
   }
   if ($("#o-life").checked) {
     const tag = (x, y, ch, col) => { g.fillStyle = "rgba(0,0,0,.75)"; g.fillRect(x * z, y * z, z, z); g.fillStyle = col; g.fillText(ch, x * z + z / 2, y * z + z / 2); };
     g.font = `bold ${Math.round(z * 1.1)}px sans-serif`;
-    if (D.story) for (const sp of D.story.spawns) { const st = spawnState(sp); tag(...sp.pos, st === "dead" ? "✝" : "!", st === "dead" ? "#888" : "#ff8040"); }
+    if (D.story && D.story.spawns) for (const sp of D.story.spawns) { const st = spawnState(sp); tag(...sp.pos, st === "dead" ? "✝" : "!", st === "dead" ? "#888" : "#ff8040"); }
     for (const c of D.run.creatures || []) { const sp = D.species.find(x => x.id === c.species);
       tag(...c.pos, (spName(c.species)[0] || "?").toUpperCase(), TEMPER_COL[sp?.temperament] || "#fff"); }
     for (const t of D.run.travellers || []) if (t.pos) tag(...t.pos, "T", "#9df");
@@ -227,7 +229,10 @@ function tileInfo(x, y) {
     if (l.written) out.push(`<p>Written: <b>${esc(l.written)}</b>${l.inscription.length ? `<br><span class="dim">means: ${esc(l.inscription.join(" "))}</span>` : ""}</p>`);
     if (l.points_to) out.push(`<div class="dim">points to ${l.points_to.join(", ")}</div>`);
   }
-  if (D.story) {
+  if (D.story && D.story.engine === "questgen") {
+    for (const h of Object.values(D.story.hows)) if (h.pos && h.pos[0] === x && h.pos[1] === y)
+      out.push(`<p>Quest: <b>${esc(h.text)}</b> [${h.stat} ${h.dc}] <span class="dim">${h.status}</span></p>`);
+  } else if (D.story) {
     if (D.story.spire[0] === x && D.story.spire[1] === y) out.push(`<p class="acc">${esc(D.story.stage)}: the story ends here.</p>`);
     for (const s of D.story.spawns) if (s.pos[0] === x && s.pos[1] === y) out.push(`<p class="acc">Quest creature <b>${esc(s.id)}</b>: ${esc(spName(s.species))}, ${s.hp} hp, ${esc(spawnState(s))}</p>`);
     for (const s of D.story.steps) if (s.target === key(x, y)) out.push(`<p>Quest step <b>${esc(s.id)}</b> (${s.trigger}, ${s.status})</p>`);
@@ -424,9 +429,29 @@ function drawYear(s) {
 }
 
 // ---------- quest ----------
+function renderGraph(S, el) {
+  const col = { solved:"good", open:"acc", lost:"bad", ready:"acc", waiting:"dim", closed:"bad", dead:"bad" };
+  const shown = new Set();
+  const what = (id, depth) => {
+    const w = S.whats[id];
+    if (shown.has(id)) return `<div style="margin-left:${depth*18}px" class="dim">#${id} ${esc(w.text)} (shared, see above)</div>`;
+    shown.add(id);
+    return `<div style="margin-left:${depth*18}px"><b class="${col[w.status]}">#${id} ${esc(w.text)}</b> <span class="tag ${col[w.status]}">${w.status}</span>
+      <div class="dim">${esc(w.why)}</div>` + w.hows.map(hid => { const h = S.hows[hid];
+        return `<div style="margin-left:18px">HOW <span class="tag ${col[h.status]}">${h.status}</span> [${h.stat} ${h.dc}] ${esc(h.text)} <span class="dim">→ ${esc(h.act)}</span></div>` +
+          h.buts.map(b => b.circular ? `<div style="margin-left:36px" class="dim">BUT ${esc(b.text)} → dilemma ${b.stat} ${b.dc}</div>`
+            : `<div style="margin-left:36px">BUT ${esc(b.text)}</div>` + what(b.what, depth + 3)).join(""); }).join("") + `</div>`;
+  };
+  const n = Object.keys(S.whats).length, h = Object.keys(S.hows).length;
+  el.innerHTML = `<div class="card"><h2>${esc(S.whats[S.root].text)}</h2><p>${esc(S.tension)}</p>
+    <div class="dim">${n} WHAT · ${h} HOW · depth ${S.depth} · fewest actions ${S.cost} · ${S.won ? "<b class='good'>won</b>" : S.lost ? "<b class='bad'>lost</b>" : "in play"}</div></div>
+    <h2>Graph</h2><div class="card">${what(S.root, 0)}</div>`;
+}
+
 function renderStory() {
   const S = D.story, el = $("#t-story");
   if (!S) { el.innerHTML = "<p>No story (flag 'story' is off).</p>"; return; }
+  if (S.engine === "questgen") return renderGraph(S, el);
   const col = { done:"good", open:"acc", locked:"dim" };
   el.innerHTML = `<div class="card"><h2>Arc: ${esc(S.arc)}</h2><p>${esc(S.intro)}</p><p class="dim">Finale: ${esc(S.finale)}</p>
     <div class="dim">ends at ${esc(S.stage)} (${S.spire.join(",")})${S.ruins.length ? " · story ruins " + S.ruins.map(r => r.join(",")).join(" · ") : ""}</div></div>

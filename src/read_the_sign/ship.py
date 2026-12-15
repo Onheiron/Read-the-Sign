@@ -28,6 +28,7 @@ ENDING_VERBS = {
     "peace": "made two peoples swear peace", "truth": "told two peoples the truth of an old fire",
     "side": "took a side in an old feud", "trophy": "hung a beast's skull over a gate",
     "feast": "fed a village with the beast that hunted it", "rites": "buried a beast with the rites of its hunters",
+    "mended": "mended what was broken", "failed": "found no way left",
 }
 
 

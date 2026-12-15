@@ -427,7 +427,7 @@ class Engine:
                 fixes = hard
         for fix in fixes[:HOWS_PER_WHAT[min(depth, MAX_DEPTH)]]:
             hid = len(self.hows) + 1
-            how = How(hid, fix.text, fix.stat.lower(), fix.stat, (4 if depth == 0 else 3) + self.r.randint(0, 2), fix.act)
+            how = How(hid, fix.text, fix.stat.lower(), fix.stat, (3 if depth == 0 else 2) + self.r.randint(0, 2), fix.act)
             self.hows[hid] = how
             node.hows.append(hid)
             needs = list(fix.needs) + (self.way(fix.act.pos) if depth <= 3 else [])
@@ -570,25 +570,25 @@ class Engine:
         when = "after dark" if s.active == "night" else "at first light"
         hours = "at any hour" if s.active == "any" else f"by {s.active}"
         fixes = [
-            Fix(f"Follow its tracks through the {biome}", "Perception", Act("reach", f"the {biome}", lair)),
-            Fix(f"Wait for it {when} and follow it home", "Stealth", Act("wait", f"in the {biome}", lair)),
+            Fix(f"Follow the {s.short()} tracks through the {biome}", "Perception", Act("reach", f"the {biome}", lair)),
+            Fix(f"Wait for the {s.short()} {when} and follow it home", "Stealth", Act("wait", f"in the {biome}", lair)),
         ]
         if s.temperament == "aggressive":
-            fixes.append(Fix("Bait it with something it loves", "Intellect", Act("wait", "by the bait", lair),
+            fixes.append(Fix(f"Bait the {s.short()} with something it loves", "Intellect", Act("wait", "by the bait", lair),
                              [Need(f"The {s.short()} follows its nose before its eyes.|Bait needs a smell that carries.|"
                                   f"Meat alone will not draw a {s.short()}: it wants something sharper on the wind.", have(("scented", 4)))]))
         else:
-            fixes.append(Fix("Ask the herders where it beds down", "Presence", Act("talk", "the herders"),
+            fixes.append(Fix(f"Ask the herders where the {s.short()} beds down", "Presence", Act("talk", "the herders"),
                              [Need(f"Herders keep the {s.short()} grounds to themselves.", ("trust", self.people_near()))]))
         return f"Find where the {s.short()} sleeps", f"It roams the {', '.join(s.biomes)} {hours}.", fixes
 
     def rule_past(self, sid: str) -> tuple[str, str, list[Fix]]:
         s = next(x for x in self.f.species if x.id == sid)
         return f"Get past the {s.short()}", f"A {s.size}, {s.temperament} {s.short()} with {s.coat}.", [
-            Fix("Slip by while it hunts elsewhere", "Stealth", Act("wait", "for your moment")),
-            Fix("Fight your way through", "Vigor", Act("defeat", f"the {s.short()}"), [Need(f"Its {s.coat} turns a knife.|Bare hands will not do against a {s.size} {s.short()}.|"
+            Fix(f"Slip past the {s.short()} while it hunts elsewhere", "Stealth", Act("wait", "for your moment")),
+            Fix(f"Fight your way past the {s.short()}", "Vigor", Act("defeat", f"the {s.short()}"), [Need(f"Its {s.coat} turns a knife.|Bare hands will not do against a {s.size} {s.short()}.|"
                                                                       "You need an edge that bites.", have(("sharp", 5)))]),
-            Fix("Mask your smell", "Intellect", Act("craft", "a mask of smells"), [Need(f"The {s.short()} knows your smell by now.|Your own smell must be buried under a stronger one.|"
+            Fix(f"Mask your smell from the {s.short()}", "Intellect", Act("craft", "a mask of smells"), [Need(f"The {s.short()} knows your smell by now.|Your own smell must be buried under a stronger one.|"
                       "Off-world skin smells like nothing here, and that alone gives you away.", have(("scented", 5)))]),
         ]
 
@@ -596,10 +596,10 @@ class Engine:
         river = next(r for r in self.world.rivers if r.name == name)
         mid = river.path[len(river.path) // 2]
         return f"Cross the {name}", "It is wide and fast.", [
-            Fix("Ford it where it runs shallow", "Vigor", Act("reach", f"the {name}", mid)),
-            Fix("Build a raft", "Intellect", Act("craft", "a raft"), [Need(f"The {name} would swallow plain wood.|A raft wants something that floats high.|"
+            Fix(f"Ford the {name} where it runs shallow", "Vigor", Act("reach", f"the {name}", mid)),
+            Fix(f"Build a raft for the {name}", "Intellect", Act("craft", "a raft"), [Need(f"The {name} would swallow plain wood.|A raft wants something that floats high.|"
                                                                             "Whatever you lash together must ride the current.", have(("buoyant", 5)))]),
-            Fix("Swing across on a line", "Agility", Act("craft", "a line"), [Need("The line must hold your weight.|A line across that water must stretch, not snap.|"
+            Fix(f"Swing across the {name} on a line", "Agility", Act("craft", "a line"), [Need("The line must hold your weight.|A line across that water must stretch, not snap.|"
                                                                                        "Rope of grass would snap at the first swing.", have(("fibrous", 5), ("elastic", 3)))]),
         ]
 

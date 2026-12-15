@@ -204,7 +204,28 @@ def snapshot(state: RunState, profile=None) -> dict:
             "weather": clock.weather(world, pos, state.event_seed, state.turn),
         }
     story = None
-    if features.enabled("story"):
+    if features.enabled("story") and features.enabled("questgen"):
+        from . import questplay
+
+        play = questplay.Play(world, species, state)
+        q = play.q
+        ready = set(play.ready())
+
+        def how_status(hid: int) -> str:
+            return "closed" if hid in play.closed else "dead" if play.how_dead(hid) else "ready" if hid in ready else "waiting"
+
+        story = {
+            "engine": "questgen", "root": q.root, "tension": q.tension, "cost": q.cost(), "depth": q.depth(),
+            "won": play.won(), "lost": play.lost(),
+            "whats": {str(w.id): {"id": w.id, "text": w.text, "why": w.why, "depth": w.depth, "hows": w.hows, "key": [str(k) for k in w.key],
+                                  "status": "solved" if w.id in play.solved else "lost" if play.what_lost(w.id) else "open"}
+                      for w in q.whats.values()},
+            "hows": {str(h.id): {"id": h.id, "text": h.text, "stat": h.stat, "dc": h.dc, "act": h.act.text(),
+                                 "pos": list(h.act.pos) if h.act.pos else None, "status": how_status(h.id),
+                                 "buts": [{"text": b.text, "what": b.what, "circular": b.circular, "stat": b.stat, "dc": b.dc} for b in h.buts]}
+                     for h in q.hows.values()},
+        }
+    elif features.enabled("story"):
         from . import quest
 
         st = quest.generate(world, species, state.event_seed, state.planet_history)

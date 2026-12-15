@@ -36,7 +36,7 @@ def test_snapshot_has_everything():
         assert all(p["id"] in lang["own"] for p in data["plants"])
         assert all(f"animal:{s['id']}" in lang["own"] for s in data["species"] if s["id"] != "machine")
     assert sum(lang["avatar"] for lang in data["languages"]) == 1
-    assert data["story"]["steps"]
+    assert data["story"]["engine"] == "questgen" and data["story"]["whats"] and data["story"]["hows"]
     json.dumps(data)  # plain data only
 
 
