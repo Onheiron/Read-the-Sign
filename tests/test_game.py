@@ -35,3 +35,10 @@ def test_end_of_input_saves_and_quits(tmp_path):
     game = Game(RunState(build_seed=1, event_seed=2), path, read=read, write=lambda _s: None)
     game.run()
     assert path.exists()
+
+
+def test_every_action_autosaves(tmp_path):
+    path = tmp_path / "run.json"
+    game = Game(RunState(build_seed=1, event_seed=2), path, read=lambda _p: "1", write=lambda _t: None)
+    game.step()  # walk on, without choosing Save
+    assert load_run(path).turn == 1

@@ -136,6 +136,8 @@ class Game:
         if getattr(self.scene, "quit", False):
             self.running = False
             return
+        if getattr(self.scene, "in_run", True) and self.state is not None and not self.state.over:
+            save_run(self.state, self.save_path)  # autosave after every action: a crash loses nothing, tools see the run live
         if getattr(self.scene, "in_run", True) and self.state is not None and self.state.over:
             save_run(self.state, self.save_path)
             self.write("Your journey on this planet is over.")
