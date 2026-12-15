@@ -1,31 +1,63 @@
-"""Procedural flora: what grows on a planet, and what of it you can eat.
+"""Procedural flora: a few dozen plants per planet, growing in patches.
 
-Each plant has a local name, a look built from alien forms, the biomes it
-grows in, and whether it feeds you or makes you sick. You only know which
-is which by eating it, or by being told.
+Each plant belongs to a layer (the canopy of woods, the ground cover, the
+shrubs of dry land, the lichens of rock, the plants of the water), grows in
+some biomes, and is common in some regions and absent from others: two
+woods of the same planet can be made of different trees. Each has a look,
+one thing you notice when you first see it close, and whether it feeds you
+or makes you sick. You only know which by eating it, or by being told.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 from . import rng
-from .world import WATER, World
+from .noise import value_noise
 
-FORMS = ["bulb", "frond", "spire", "cap", "pod", "tendril", "bladder", "fan", "coil", "husk"]
-TEXTURES = ["glassy", "waxy", "velvety", "brittle", "rubbery", "spongy", "scaled", "hairy"]
-COLOURS = ["violet", "rust-red", "bone-white", "teal", "amber", "black", "silver", "indigo", "ochre", "pale green"]
-TRAITS = ["that hum faintly", "that turn to follow you", "that glow at the edges", "that smell of metal",
-          "that curl shut when touched", "that ooze a bright sap", "that rattle in the wind", "that drip cold water"]
-PARTS = {"bulb": "bulbs", "frond": "fronds", "spire": "spires", "cap": "caps", "pod": "pods", "tendril": "tendrils",
-         "bladder": "bladders", "fan": "fans", "coil": "coils", "husk": "husks"}
+# (form, the word for its kind once you know its name)
+FORMS = {
+    "canopy": [("stalk-trees", "trees"), ("umbrella fungi", "fungi"), ("crystal spires", "spires"), ("coral towers", "towers"),
+               ("bladder-palms", "palms"), ("fan-trees", "trees"), ("rib-trees", "trees"), ("spiral trunks", "trees"),
+               ("giant glass reeds", "reeds"), ("pillar-sponges", "sponges"), ("web-trees", "trees"), ("bell-trees", "trees"),
+               ("lantern-trees", "trees"), ("knot-pines", "pines")],
+    "ground": [("filaments", "grass"), ("moss-tufts", "moss"), ("bead-grass", "grass"), ("ribbon-weed", "weed"),
+               ("jelly-moss", "moss"), ("wire-grass", "grass"), ("feather-reeds", "reeds"), ("star-clover", "clover"),
+               ("bubble-moss", "moss"), ("hair-grass", "grass"), ("scale-weed", "weed"), ("cup-flowers", "flowers"),
+               ("thread-vines", "vines"), ("button-fungi", "fungi")],
+    "shrub": [("thorn-balls", "bushes"), ("stone-flowers", "flowers"), ("salt-bushes", "bushes"), ("whip-cacti", "cacti"),
+              ("husk-bushes", "bushes"), ("pod-shrubs", "shrubs"), ("claw-bushes", "bushes"), ("bottle-plants", "plants")],
+    "rock": [("lichen plates", "lichen"), ("rock-blisters", "lichen"), ("frost-ferns", "ferns"), ("crust-moss", "moss"),
+             ("glass-lichen", "lichen"), ("vein-moss", "moss")],
+    "water": [("bladder-reeds", "reeds"), ("float-pads", "pads"), ("stilt-roots", "roots"), ("drift-weed", "weed")],
+}
+COUNTS = {"canopy": 10, "ground": 12, "shrub": 7, "rock": 5, "water": 4}
+LAYER_BIOMES = {
+    "canopy": ["forest", "jungle", "taiga"],
+    "ground": ["grassland", "tundra", "swamp", "hills", "forest", "jungle", "taiga"],
+    "shrub": ["desert", "beach", "hills", "tundra", "grassland"],
+    "rock": ["mountain", "peak", "hills"],
+    "water": ["swamp"],
+}
+TEXTURES = ["glassy", "waxy", "velvety", "brittle", "rubbery", "spongy", "scaled", "hairy", "slick", "papery", "knobbled"]
+COLOURS = ["violet", "rust-red", "bone-white", "teal", "amber", "black", "silver", "indigo", "ochre", "pale green",
+           "scarlet", "blue", "grey-green", "gold", "copper", "pink"]
+TRAITS = ["they hum faintly when the wind drops", "they turn slowly to follow you", "their edges glow in the shade",
+          "they smell of hot metal", "they curl shut when touched", "they ooze a bright, sticky sap", "they rattle in the wind",
+          "they drip cold water even in the heat", "they pulse slowly, as if breathing", "tiny animals nest in their folds",
+          "they crackle with static when you brush them", "they release puffs of glittering spores", "they are warm to the touch",
+          "they sing a high note when you snap one", "their shadows are the wrong colour", "they twitch in time with your steps"]
+PATCH_CELL = 9
 
 
 @dataclass(frozen=True)
 class Plant:
     id: str
-    name: str
+    index: int
+    layer: str
     form: str
+    kind: str  # the word for what it is once named: trees, moss, grass ...
     texture: str
     colour: str
     trait: str
@@ -35,33 +67,61 @@ class Plant:
     harm: int  # health lost if it is poison
 
     def look(self) -> str:
-        return f"{self.texture} {self.colour} {PARTS[self.form]} {self.trait}"
+        return f"{self.texture} {self.colour} {self.form}"
 
     def short(self) -> str:
-        return f"{self.colour} {PARTS[self.form]}"
+        return f"{self.colour} {self.form}"
 
 
-def generate_flora(world: World, count: int = 9) -> list[Plant]:
-    r = rng.stream(world.seed, "flora")
-    land = sorted({b for row in world.biome for b in row} - WATER - {"peak"})
+@lru_cache(maxsize=8)
+def _generate(seed: int, biomes: tuple[str, ...]) -> tuple[Plant, ...]:
+    r = rng.stream(seed, "flora2")
+    out: list[Plant] = []
+    traits = list(TRAITS)
+    r.shuffle(traits)
+    for layer, n in COUNTS.items():
+        options = [b for b in LAYER_BIOMES[layer] if b in biomes] or LAYER_BIOMES[layer][:1]
+        forms = r.sample(FORMS[layer], k=min(n, len(FORMS[layer])))
+        for i in range(n):
+            form, kind = forms[i % len(forms)]
+            edible = r.random() < 0.6
+            out.append(Plant(
+                id=f"p{len(out)}", index=len(out), layer=layer, form=form, kind=kind,
+                texture=r.choice(TEXTURES), colour=r.choice(COLOURS), trait=traits[len(out) % len(traits)],
+                biomes=tuple(r.sample(options, k=min(len(options), r.randint(1, 3)))),
+                edible=edible, food=r.randint(3, 5), harm=0 if edible else r.randint(2, 5),
+            ))
+    return tuple(out)
+
+
+def generate_flora(world) -> list[Plant]:
+    biomes = tuple(sorted({b for row in world.biome for b in row}))
+    return list(_generate(world.seed, biomes))
+
+
+@lru_cache(maxsize=4)
+def _patches(seed: int, n: int, width: int, height: int) -> tuple:
+    return tuple(value_noise(seed, f"flora{i}", width, height, PATCH_CELL) for i in range(n))
+
+
+def dominant(world, flora: list[Plant], tile: tuple[int, int], layer: str, rank: int = 0) -> Plant | None:
+    """The plant of a layer that covers a tile (rank 1 = the next most common)."""
+    x, y = tile
+    biome = world.biome_at(x, y)
+    fits = [p for p in flora if p.layer == layer and biome in p.biomes]
+    if not fits:
+        return None
+    patches = _patches(world.seed, len(flora), world.width, world.height)
+    fits.sort(key=lambda p: -patches[p.index][y][x])
+    return fits[rank] if rank < len(fits) else None
+
+
+def growing(world, flora: list[Plant], tile: tuple[int, int]) -> list[Plant]:
+    """The plants you can find on a tile: the main ones of each layer."""
     out = []
-    forms = r.sample(FORMS, k=min(count, len(FORMS)))
-    for i in range(count):
-        edible = i % 3 != 2  # two in three are food, but you cannot tell which by looking
-        out.append(Plant(
-            id=f"plant{i}",
-            name=world.language.name(r, 2, 3),
-            form=forms[i % len(forms)],
-            texture=r.choice(TEXTURES),
-            colour=r.choice(COLOURS),
-            trait=r.choice(TRAITS),
-            biomes=tuple(r.sample(land, k=min(len(land), r.randint(2, 4)))),
-            edible=edible,
-            food=r.randint(2, 4) if edible else 0,
-            harm=0 if edible else r.randint(2, 5),
-        ))
+    for layer in COUNTS:
+        for rank in (0, 1):
+            p = dominant(world, flora, tile, layer, rank)
+            if p and p not in out:
+                out.append(p)
     return out
-
-
-def growing(flora: list[Plant], biome: str) -> list[Plant]:
-    return [p for p in flora if biome in p.biomes]

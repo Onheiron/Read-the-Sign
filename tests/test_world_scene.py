@@ -43,7 +43,8 @@ def test_reroll_and_back_spend_attention(tmp_path):
     assert len(game.state.rolls) == 2
     scene._back()
     assert game.state.attention == start_attention - 2
-    assert scene.describe() == first
+    assert game.state.roll_ptr == 0  # back on the first view
+    assert first
 
 
 def test_no_attention_no_reroll(tmp_path):

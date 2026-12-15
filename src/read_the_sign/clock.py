@@ -18,10 +18,17 @@ WEATHER_HOURS = 6
 _planet = None  # the alien planet whose day the clock follows (flag "alien"), or None for 24-hour days
 
 
-def use_planet(planet) -> None:
-    """Make the clock follow a planet's own day length (branch by abstraction for the "alien" flag)."""
-    global _planet
-    _planet = planet
+_offset = 0.0  # where in the planet's year this visit begins
+
+
+def use_planet(planet, offset: float = 0.0) -> None:
+    """Make the clock follow a planet's own sky (branch by abstraction for the "alien" flag)."""
+    global _planet, _offset
+    _planet, _offset = planet, offset
+
+
+def year_offset(event_seed: int) -> float:
+    return rng.stream(event_seed, "season").randrange(4) / 4 + 0.02
 
 
 def day_length() -> int:
@@ -33,9 +40,12 @@ class Moment:
     day: int
     hour: int
     length: int = 24
+    light: str = ""  # the planet's own light, when its sky decides it
 
     @property
     def period(self) -> str:
+        if self.light:
+            return self.light
         f = self.hour / self.length * 24  # the same shape of day, stretched to the planet's length
         if 5 <= f < 7:
             return "dawn"
@@ -54,12 +64,21 @@ class Moment:
 def moment(turn: int) -> Moment:
     length = day_length()
     total = round(START_HOUR * length / 24) + turn
-    return Moment(total // length + 1, total % length, length)
+    light = _planet.period(turn, _offset) if _planet is not None else ""
+    return Moment(total // length + 1, total % length, length, light)
 
 
 def hours_until(turn: int, hour: int) -> int:
     """Hours until a time of day, given on a 24-hour clock and stretched to the planet's day."""
     length = day_length()
+    if _planet is not None:
+        # sleep until the sky says so: the main sun rising (6) or full day (8)
+        want = "dawn" if hour < 7 else "day"
+        for h in range(1, 2 * length):
+            p = _planet.period(turn + h, _offset)
+            if p == want and _planet.period(turn + h - 1, _offset) != want:
+                return h
+        return length
     target = round(hour * length / 24)
     now = moment(turn).hour
     return (target - now) % length or length
@@ -78,10 +97,11 @@ SEASON_LINES = {
 
 def season(turn: int, event_seed: int) -> str:
     """Each run lands in a season of its own; a season lasts ten days."""
+    if _planet is not None:
+        return _planet.season(turn, _offset)
     offset = rng.stream(event_seed, "season").randrange(4)
     m = moment(turn)
-    days = max(2, _planet.year_days // 4) if _planet is not None else SEASON_DAYS
-    return SEASONS[((m.day - 1) // days + offset) % 4]
+    return SEASONS[((m.day - 1) // SEASON_DAYS + offset) % 4]
 
 
 def weather(world: World, pos: tuple[int, int], event_seed: int, turn: int) -> str:

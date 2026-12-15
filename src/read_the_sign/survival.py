@@ -17,8 +17,10 @@ ENERGY_HOURS = 2
 # Stat penalty while adapting, by day on the planet (day 1 = index 0).
 ADAPT = [{"Vigor": -2, "Agility": -2, "Perception": -1}, {"Vigor": -1, "Agility": -1, "Perception": -1},
          {"Agility": -1}]
-HUNGRY = {"Vigor": -1, "Agility": -1}
-EXHAUSTED = {"Agility": -2, "Perception": -1, "Attention": -2}
+HUNGRY = {"Vigor": -1}
+STARVING = {"Vigor": -2, "Agility": -1, "Perception": -1}
+TIRED = {"Agility": -1, "Perception": -1}
+EXHAUSTED = {"Agility": -2, "Perception": -2, "Attention": -2}
 
 
 def day(turn: int) -> int:
@@ -32,11 +34,10 @@ def penalties(state: RunState, adapt_days: int = len(ADAPT)) -> dict[str, int]:
     if d < adapt_days:
         for s, v in ADAPT[min(d, len(ADAPT) - 1)].items():
             out[s] = out.get(s, 0) + v
-    if state.food <= 0:
-        for s, v in HUNGRY.items():
-            out[s] = out.get(s, 0) + v
-    if state.energy <= 0:
-        for s, v in EXHAUSTED.items():
+    hunger = STARVING if state.food <= 0 else HUNGRY if state.food <= 3 else {}
+    tired = EXHAUSTED if state.energy <= 0 else TIRED if state.energy <= 3 else {}
+    for table in (hunger, tired):
+        for s, v in table.items():
             out[s] = out.get(s, 0) + v
     return out
 

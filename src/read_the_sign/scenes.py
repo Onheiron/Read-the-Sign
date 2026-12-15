@@ -6,6 +6,7 @@ import math
 
 from . import clock, features, grammar, items, pack, quest, rng, survival
 from .character import Character
+from .codex import Codex
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
 from .flora import generate_flora, growing
 from .game import Action, Scene, Write
@@ -29,6 +30,11 @@ TRAVELLERS = {
 }
 TRAVEL_STEPS = 3
 REST_TURNS = 4
+# Hours to cross one tile (flag "survival"); roads are quicker.
+TILE_HOURS = {"grassland": 1.0, "beach": 1.0, "tundra": 1.2, "desert": 1.3, "forest": 1.5, "taiga": 1.5, "hills": 1.5,
+              "jungle": 2.0, "swamp": 2.0, "mountain": 3.0, "peak": 4.0}
+ROAD_HOURS = 0.6
+ROUGH = {"jungle", "swamp", "mountain", "peak"}
 
 
 def start_scene(state: RunState, write: Write) -> Scene:
@@ -110,13 +116,14 @@ class WorldScene(Scene):
     def __init__(self, state: RunState, write: Write, world: World) -> None:
         super().__init__(state, write)
         self.world = world
-        clock.use_planet(world.planet)
+        clock.use_planet(world.planet, clock.year_offset(state.event_seed))
         self.life = features.enabled("life")
         self.species: dict[str, Species] = {s.id: s for s in generate_species(world)} if self.life else {}
         self.species[MACHINE.id] = MACHINE
         self.loot = features.enabled("loot")
         self.survive = features.enabled("survival")
         self.flora = generate_flora(world) if (self.loot or self.survive) else []
+        self.codex = Codex(state, world, self.flora) if world.planet is not None and self.flora else None
         self._slept = 0  # hours of the last action spent asleep
         self.story = (
             quest.generate(world, generate_species(world), state.event_seed, state.planet_history)
@@ -176,7 +183,7 @@ class WorldScene(Scene):
                     continue
                 r = rng.stream(self.state.event_seed, "doing", k["id"], str(self.state.roll_count))
                 data = {
-                    "vague": sp.vague(), "look": sp.look(), "short": sp.short(), "name": sp.name,
+                    "vague": sp.vague(), "look": sp.look(), "short": sp.short(), "name": self._creature_name(sp),
                     "doing": r.choice(DOING[sp.temperament]), "known": sp.id in self.state.known_species,
                     "creature": k["id"],
                 }
@@ -216,21 +223,105 @@ class WorldScene(Scene):
                 period = clock.moment(self.state.turn).period
                 planet = self.world.planet
                 if planet:
-                    extra.append(planet.sky_sentence(period, self._weather(), self.state.turn, r))
-                    if period == "night" and planet.second_light(self.state.turn):
+                    extra += self._alien_sky(planet, period, r)
+                    if period == "night" and planet.second_light(self.state.turn, clock._offset):
                         period = "dusk"
                 else:
                     extra.append(clock.sky_sentence(period, self._weather(), r))
-                if self.world.civ and period == "day" and r.random() < 0.5:
-                    season = clock.season(self.state.turn, self.state.event_seed)
-                    extra.append(planet.season_line(season, r) if planet else r.choice(clock.SEASON_LINES[season]))
-                if planet and r.random() < 0.35:
-                    extra.append(planet.air_sentence(r))
+                    if self.world.civ and period == "day" and r.random() < 0.5:
+                        extra.append(r.choice(clock.SEASON_LINES[clock.season(self.state.turn, self.state.event_seed)]))
+            if self.codex is not None:
+                if self.state.shown_roll == entry["n"]:
+                    # the same view as before: say so, and only what changed in the sky
+                    return " ".join(["Around you, nothing has changed."] + extra)
+                self.state.shown_roll = entry["n"]
+                return grammar.describe(self.current(), self.world, r, extra, period, self.codex, self.pos, self._place_here)
             return grammar.describe(self.current(), self.world, r, extra, period)
         return describe(self.current(), self.world, r)
 
+    def _alien_sky(self, planet, period: str, r) -> list[str]:
+        """The sky, the season and the air: told when they change, not at every step."""
+        weather = self._weather()
+        season = clock.season(self.state.turn, self.state.event_seed)
+        lit = period == "night" and planet.second_light(self.state.turn, clock._offset) is not None
+        suns = ",".join(st.name for st in planet.suns_up(self.state.turn, clock._offset))
+        key = f"{period}|{weather}|{suns}|{lit}|{season}"
+        out = []
+        changes = planet.changes(self.state.turn, clock._offset)
+        if key != self.state.sky_seen or changes:
+            old_season = self.state.sky_seen.rsplit("|", 1)[-1] if self.state.sky_seen else ""
+            out.append(planet.sky_sentence(period, weather, self.state.turn, r, clock._offset))
+            if season != old_season and self.codex is not None:
+                out.append(self._season_line(season, r))
+            self.state.sky_seen = key
+        if self.codex is not None and not self.codex.known("air"):
+            self.codex.add("air", "The air of " + self.world.name, f"It smells of {planet.smell}; there is {planet.sound}.")
+            out.append(f"The air smells of {planet.smell}, and all around there is {planet.sound}.")
+            if planet.gravity > 1.25:
+                out.append("Your limbs feel heavy; every step costs more than it should.")
+            elif planet.gravity < 0.75:
+                out.append("Each step lifts you a little too far, as if the ground does not want you.")
+        return out
+
+    def _season_line(self, season: str, r) -> str:
+        main, _ = self.codex.cover(self.pos)
+        thing = self.codex.ref(main) if main else "plants"
+        lines = {
+            "spring": f"It is spring: new {thing} are uncurling everywhere.",
+            "summer": f"It is summer, and the {thing} have opened wide to the light.",
+            "autumn": f"It is autumn: the {thing} are shedding husks that crunch underfoot.",
+            "winter": f"It is winter. The {thing} have curled tight against the cold.",
+        }
+        return lines[season]
+
+    def _place_here(self, lm, r) -> str:
+        """Standing at a landmark: in full the first time, briefly after that."""
+        key = f"place:{lm.pos[0]},{lm.pos[1]}"
+        if self.codex is not None and self.codex.known(key):
+            if lm.kind in SETTLEMENTS:
+                main = self.world.cultures[lm.peoples[0]] if lm.peoples else None
+                homes = f", among {main.homes}" if main else ""
+                return r.choice([f"You are in {lm.name}{homes}.", f"You are back in the {'streets' if lm.kind == 'town' else 'lanes'} of {lm.name}."])
+            what = {"ruin": f"the ruin of {lm.name}", "stone": "the standing stone", "signpost": "the signpost"}[lm.kind]
+            return f"You are at {what}."
+        if lm.kind in SETTLEMENTS and lm.peoples:
+            text = grammar.settlement_here(lm, self.world, r)
+        else:
+            from .narration import LANDMARK_HERE
+
+            text = LANDMARK_HERE[lm.kind]
+        if self.codex is not None:
+            title = lm.name if lm.kind in SETTLEMENTS or lm.kind == "ruin" else f"A {lm.kind}"
+            self.codex.add(key, title, text if not lm.story else f"{text} {lm.story}")
+        return text
+
     def actions(self) -> list[Action]:
         return [Action(a.label, self._then_resume(a.run)) for a in self._actions()]
+
+    def _hours(self, path: list[tuple[int, int]], road: bool = False) -> int:
+        if not self.survive:
+            return max(1, len(path))
+        total = sum(ROAD_HOURS if (road or t in self.world.roads) else TILE_HOURS.get(self.world.biome_at(*t), 1.0) for t in path)
+        return max(1, math.ceil(total))
+
+    def _plan(self, target: tuple[int, int]) -> list[tuple[int, int]]:
+        path: list[tuple[int, int]] = []
+        cur = self.pos
+        for _ in range(TRAVEL_STEPS):
+            if cur == target:
+                break
+            options = [t for t in self.world.neighbours(*cur) if self.world.walkable(*t)]
+            if not options:
+                break
+            nxt = min(options, key=lambda t: math.dist(t, target))
+            if math.dist(nxt, target) >= math.dist(cur, target):
+                break
+            path.append(nxt)
+            cur = nxt
+        return path
+
+    def _h(self, hours: int) -> str:
+        return f" ({hours}h)" if self.survive else ""
 
     def _then_resume(self, run):
         def wrapped() -> Scene | None:
@@ -259,6 +350,7 @@ class WorldScene(Scene):
         lines = survival.drain(self.state, slept, sleeping=True) + survival.drain(self.state, hours - slept)
         for line in dict.fromkeys(lines):
             self.write(line)
+        self.state.hp = min(self.state.hp, self.character.hp_max)
         if self.state.hp <= 0:
             self.state.hp, self.state.over = 0, True
             self.write("Your legs give way. You lie down and do not get up again.")
@@ -305,16 +397,19 @@ class WorldScene(Scene):
             kind = here["landmark_here"].subject
             if kind in SETTLEMENTS:
                 if not self.loot or self._talk_key() not in self.state.claimed:
-                    out.append(Action(f"Talk to the {FOLK[kind]}", self._talk))
+                    out.append(Action(f"Talk to the {FOLK[kind]}{self._h(1)}", self._talk))
                 lm_here = self.world.landmarks.get(self.pos)
                 if lm_here is not None and lm_here.peoples and self._streets_key() not in self.state.claimed:
-                    out.append(Action("Walk the streets", self._streets))
+                    out.append(Action(f"Walk the streets{self._h(1)}", self._streets))
                 if not self.loot and self.world.chronicle and self._next_history() is not None:
                     out.append(Action("Ask about the old days", self._history))
-                out.append(Action("Sleep at the inn", self._inn))
+                night = features.enabled("time") and clock.moment(self.state.turn).period in ("night", "dusk")
+                if not self.survive or night or self.state.energy <= 4:
+                    inn = clock.hours_until(self.state.turn, 8) if features.enabled("time") else REST_TURNS
+                    out.append(Action(f"Sleep at the inn{self._h(inn)}", self._inn))
             else:
                 label = {"ruin": "Search the ruin", "stone": "Examine the standing stone", "signpost": "Read the signpost"}[kind]
-                out.append(Action(label, self._inspect))
+                out.append(Action(label + self._h(1), self._inspect))
         for f in facts:
             if f.kind != "creature":
                 continue
@@ -324,53 +419,110 @@ class WorldScene(Scene):
             if f.distance <= 1.5:
                 out.append(Action(f"Attack the {name}", self._attack(f.data["creature"])))
             else:
-                out.append(Action(f"Approach the {name} to the {f.direction}", self._approach(f.data["creature"])))
+                out.append(Action(f"Approach the {name} to the {f.direction}{self._h(self._hours(self._plan(f.pos)))}",
+                                  self._approach(f.data["creature"])))
             if not f.data["known"]:
-                out.append(Action(f"Observe the {name}", self._observe(f.data["creature"])))
-        if self.survive and self.world.biome_at(*self.pos) not in ("beach",) and growing(self.flora, self.world.biome_at(*self.pos)):
-            out.append(Action("Forage for food", self._forage))
-        if self.survive and "river_here" in here:
-            out.append(Action("Fish in the river", self._fish))
+                out.append(Action(f"Observe the {name}{self._h(1)}", self._observe(f.data["creature"])))
         if "river_here" in here:
-            out.append(Action("Follow the river downstream", self._follow_river(+1)))
-            out.append(Action("Follow the river upstream", self._follow_river(-1)))
+            for label, direction in (("downstream", +1), ("upstream", -1)):
+                steps = self._river_steps(direction)
+                if steps:
+                    out.append(Action(f"Follow the river {label}{self._h(self._hours(steps))}", self._follow_river(direction)))
         if "road_here" in here:
             for d, nxt in self._road_ways():
-                out.append(Action(f"Follow the road {d}", self._follow_road(nxt)))
+                out.append(Action(f"Follow the road {d}{self._h(self._hours([nxt] * ROAD_STEPS, road=True))}", self._follow_road(nxt)))
         for f in facts:
             if f.kind == "traveller" and f.distance <= 6:
-                out.append(Action(f"Meet the {f.data['short']} to the {f.direction}", self._meet(f.data["tid"])))
+                out.append(Action(f"Meet the {f.data['short']} to the {f.direction}{self._h(1)}", self._meet(f.data["tid"])))
 
         moves = self._move_targets(facts)
         for f in moves:
             if f.kind == "land" and f.subject == self.world.biome_at(*self.pos):
                 through = "through" if f.subject in ("forest", "jungle", "taiga", "swamp") else "across"
-                label = f"Walk {f.direction} {through} the {short_name(f)}"
+                label = f"Walk {f.direction} {through} the {self._place_name(f)}"
             else:
                 verb = "Climb" if f.kind == "relief" and f.subject != "hills" else "Head"
-                label = f"{verb} {f.direction} toward the {short_name(f)}"
-            out.append(Action(label, self._travel(f.pos)))
+                label = f"{verb} {f.direction} toward the {self._place_name(f)}"
+            out.append(Action(label + self._h(self._hours(self._plan(f.pos))), self._travel(f.pos)))
         if not moves:
             out.append(Action("Wander", self._wander))
         pull = self._pull_target()
         if pull:
             d = self.world.direction_to(self.pos, pull)
             if d:
-                out.append(Action(f"Follow the fragments' pull, {d}", self._travel(pull)))
+                out.append(Action(f"Follow the fragments' pull, {d}{self._h(self._hours(self._plan(pull)))}", self._travel(pull)))
 
-        out.append(Action(f"Look around again ({self._cost_word()})", self._reroll))
+        if self.survive:
+            out.append(Action(f"Search around here more closely (1h, {self._cost_word()})", self._reroll))
+        else:
+            out.append(Action(f"Look around again ({self._cost_word()})", self._reroll))
         if self.state.roll_ptr > 0:
             out.append(Action(f"Recall the previous view ({self._cost_word()})", self._back))
-        if features.enabled("time") and clock.moment(self.state.turn).period in ("night", "dusk"):
-            out.append(Action("Sleep until dawn", self._sleep))
-        elif self.survive and self.state.energy <= 3:
-            out.append(Action("Lie down and sleep", self._nap))
-        else:
+        night = features.enabled("time") and clock.moment(self.state.turn).period in ("night", "dusk")
+        if night and not (self.survive and self.state.energy >= 8):
+            out.append(Action(f"Sleep until dawn{self._h(clock.hours_until(self.state.turn, 6))}", self._sleep))
+        elif self.survive and self.state.energy <= 4:
+            out.append(Action(f"Lie down and sleep{self._h(6)}", self._nap))
+        elif not self.survive:
             out.append(Action("Rest", self._rest))
         if self.loot or self.survive:
-            out.append(Action("Open your pack", lambda: pack.PackScene(self.state, self.write, self, self.flora)))
+            out.append(Action("Open your pack", lambda: pack.PackScene(self.state, self.write, self, self.flora, self.codex)))
+        if self.codex is not None:
+            out.append(Action("Read your encyclopedia", self._encyclopedia))
         out.append(Action("Check yourself and your journal", self._sheet))
         return out
+
+    def _creature_name(self, sp) -> str:
+        if self.codex is not None and sp.id != "machine":
+            return self.codex.word(f"animal:{sp.id}")
+        return sp.name
+
+    def _place_name(self, f: Fact) -> str:
+        if self.codex is not None and f.pos is not None:
+            if f.kind == "land":
+                main, _ = self.codex.cover(f.pos)
+                if main is not None:
+                    return self.codex.ref(main)
+            if f.kind == "landmark":
+                lm = self.world.landmarks.get(f.pos)
+                if lm is not None and f"place:{lm.pos[0]},{lm.pos[1]}" in self.state.codex and lm.kind != "signpost":
+                    return lm.name if lm.kind in SETTLEMENTS else f"ruin of {lm.name}" if lm.kind == "ruin" else short_name(f)
+        return short_name(f)
+
+    def _river_steps(self, direction: int) -> list[tuple[int, int]]:
+        river = self.world.river_at.get(self.pos)
+        if river is None:
+            return []
+        i = river.path.index(self.pos)
+        return river.path[i + 1 : i + 1 + TRAVEL_STEPS] if direction > 0 else river.path[max(0, i - TRAVEL_STEPS) : i][::-1]
+
+    def _encyclopedia(self) -> None:
+        lines = self.codex.lines() if self.codex else []
+        if not lines:
+            self.write("Your encyclopedia is still empty.")
+            return
+        self.write("Your encyclopedia:")
+        for line in lines:
+            self.write(f"  * {line}")
+
+    def _find_food(self, chance: float) -> None:
+        """While you explore, you may spot something to eat (or something you think you can eat)."""
+        if not self.survive:
+            return
+        r = rng.stream(self.state.event_seed, "find", str(self.state.turn), f"{self.pos}")
+        c = self.character
+        if self.pos in self.world.river_at and r.random() < 0.25 + 0.04 * c.mod("Agility"):
+            self.write("In the shallows something with too many fins thrashes; you catch it. A fish.")
+            pack.add_item(self.state, self.write, {"id": "food", "name": "river fish", "food": 4, "safe": True, "uses": 1})
+            return
+        plants = [p for p in growing(self.world, self.flora, self.pos) if f"poison:{p.id}" not in self.state.knowledge]
+        luck = 0.06 * c.mod("Perception") + 0.04 * c.mod("Luck") + items.bonus(self.state.inventory, "snare") / 100
+        if not plants or r.random() > chance + luck:
+            return
+        p = r.choice(plants)
+        name = self.codex.ref(p) if self.codex else p.short()
+        self.write(f"As you go you pick some {name}: they look like they could be eaten.")
+        pack.add_item(self.state, self.write, pack.food_from_plant(p, self.state, self.codex))
 
     def _move_targets(self, facts: list[Fact]) -> list[Fact]:
         """Where the player can head: landmarks and rivers first, then relief, then other land.
@@ -410,7 +562,12 @@ class WorldScene(Scene):
     def _reroll(self) -> None:
         if self._spend_attention():
             self.state.rerolls_used += 1
-            self.write("You take a slower look around.")
+            if self.survive:
+                self.state.turn += 1
+                self.write("You spend an hour searching the area.")
+                self._find_food(0.5)
+            else:
+                self.write("You take a slower look around.")
             self._new_roll()
 
     def _back(self) -> None:
@@ -463,32 +620,6 @@ class WorldScene(Scene):
         self.state.rolls, self.state.roll_ptr = [], 0
         self._new_roll()
 
-    def _forage(self) -> None:
-        self.state.turn += 1
-        c = self.character
-        r = rng.stream(self.state.event_seed, "forage", str(self.state.turn), f"{self.pos}")
-        plants = [p for p in growing(self.flora, self.world.biome_at(*self.pos)) if f"poison:{p.id}" not in self.state.knowledge]
-        chance = 0.55 + 0.06 * c.mod("Perception") + 0.04 * c.mod("Luck") + items.bonus(self.state.inventory, "snare") / 100
-        if not plants:
-            self.write("Nothing grows here that you would dare to eat again.")
-            return
-        if r.random() > chance:
-            self.write("You search for an hour and find nothing you would dare to eat.")
-            return
-        p = r.choice(plants)
-        self.write(f"You gather some {p.look()}.")
-        pack.add_item(self.state, self.write, pack.food_from_plant(p, self.state))
-
-    def _fish(self) -> None:
-        self.state.turn += 2
-        c = self.character
-        r = rng.stream(self.state.event_seed, "fish", str(self.state.turn), f"{self.pos}")
-        if r.random() > 0.4 + 0.06 * c.mod("Agility") + 0.04 * c.mod("Luck") + items.bonus(self.state.inventory, "snare") / 100:
-            self.write("You crouch by the water for two hours. Nothing bites.")
-            return
-        self.write("Something with too many fins thrashes in your hands. You have a fish.")
-        pack.add_item(self.state, self.write, {"id": "food", "name": "river fish", "food": 4, "safe": True, "uses": 1})
-
     def _kin(self, lm) -> bool:
         return any(self.world.cultures[p].name == self.character.race for p in lm.peoples)
 
@@ -524,8 +655,11 @@ class WorldScene(Scene):
         if lm.story:
             details.append(lm.story)
         planet = self.world.planet
-        if planet:
-            details.append(f"Children chase each other between the {planet.tree}; nobody here looks twice at the {planet.sky} sky.")
+        if planet and self.codex is not None:
+            main, _ = self.codex.cover(self.pos)
+            if main is not None:
+                details.append(f"Children chase each other between the {self.codex.ref(main)}; "
+                               f"nobody here looks twice at the {planet.sky} sky.")
         r.shuffle(details)
         n = 1 + (r.random() + 0.07 * c.mod("Perception") >= 0.4) + (r.random() + 0.07 * c.mod("Intellect") >= 0.6)
         self.write("You spend an hour walking among the houses.")
@@ -559,8 +693,8 @@ class WorldScene(Scene):
         for line in self.state.journal[-8:]:
             self.write(f"  - {line}")
 
-    def _arrive(self, moved: int) -> Scene | None:
-        self.state.turn += max(moved, 1)
+    def _arrive(self, hours: int) -> Scene | None:
+        self.state.turn += max(hours, 1)
         self.state.rolls = []
         self.state.roll_ptr = 0
         if not self.life:
@@ -573,6 +707,7 @@ class WorldScene(Scene):
         self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r, calm)
         self._spawn_story_creatures()
         self._spawn_travellers()
+        self._find_food(0.4)
         self._new_roll()
         lm = self.world.landmarks.get(self.pos)
         if lm:
@@ -665,7 +800,7 @@ class WorldScene(Scene):
                 self.state.pos = list(tile)
                 moved += 1
             self.write("You follow the road." if moved > 1 else "You take a few steps along the road.")
-            return self._arrive(moved)
+            return self._arrive(self._hours(path[:moved], road=True))
 
         return run
 
@@ -752,8 +887,15 @@ class WorldScene(Scene):
             r = rng.stream(self.state.event_seed, "observe", cid, str(self.state.roll_count))
             if r.random() + 0.07 * self.character.mod("Perception") >= 0.4:
                 self.state.known_species.append(sp.id)
-                self._note(f"The {sp.name}: {sp.look()}, {sp.temperament}, active by {sp.active if sp.active != 'any' else 'day and night'}.")
-                self.write(f"You watch it closely: {sp.look()}. It seems {sp.temperament}. You will remember it as the {sp.name}.")
+                name = self._creature_name(sp)
+                when = sp.active if sp.active != "any" else "day and night"
+                if self.codex is not None:
+                    self.codex.add(f"animal:{sp.id}", name.capitalize(), f"{sp.look().capitalize()}; {sp.temperament}; active by {when}.")
+                    self.write(f"You watch it closely: {sp.look()}. It seems {sp.temperament}. "
+                               f"The {self.codex.race} word for it comes to you: {name}.")
+                else:
+                    self._note(f"The {sp.name}: {sp.look()}, {sp.temperament}, active by {when}.")
+                    self.write(f"You watch it closely: {sp.look()}. It seems {sp.temperament}. You will remember it as the {sp.name}.")
             else:
                 self.write("You watch, but it keeps to the shadows and you learn little.")
 
@@ -785,7 +927,7 @@ class WorldScene(Scene):
                     break
                 self.state.pos = list(tile)
                 moved += 1
-            self.state.turn += max(moved, 1)
+            self.state.turn += self._hours(path[:moved]) if moved else 1
             r = rng.stream(self.state.event_seed, "approach", cid, str(self.state.turn))
             sneaky = r.random() + 0.08 * self.character.mod("Stealth")
             if sp.temperament == "skittish" and sneaky < 0.6:
@@ -889,35 +1031,23 @@ class WorldScene(Scene):
                 self.write("You cannot find a way forward.")
             self.state.turn += 1
             return None
+        walked = path[:moved]
+        if self.survive:
+            rough = sum(1 for t in walked if self.world.biome_at(*t) in ROUGH)
+            heavy = self.world.planet is not None and self.world.planet.gravity > 1.25
+            self.state.tired_clock += rough + (len(walked) // 2 if heavy else 0)  # hard ground and heavy limbs tire you
         self.write("You walk on." if moved > 1 else "You take a few careful steps.")
-        return self._arrive(moved)
+        return self._arrive(self._hours(walked))
 
     def _travel(self, target: tuple[int, int]):
         def run() -> Scene | None:
-            path = []
-            cur = self.pos
-            for _ in range(TRAVEL_STEPS):
-                if cur == target:
-                    break
-                options = [t for t in self.world.neighbours(*cur) if self.world.walkable(*t)]
-                if not options:
-                    break
-                nxt = min(options, key=lambda t: math.dist(t, target))
-                if math.dist(nxt, target) >= math.dist(cur, target):
-                    break
-                path.append(nxt)
-                cur = nxt
-            return self._walk(path)
+            return self._walk(self._plan(target))
 
         return run
 
     def _follow_river(self, direction: int):
         def run() -> Scene | None:
-            river = self.world.river_at.get(self.pos)
-            if river is None:
-                return None
-            i = river.path.index(self.pos)
-            steps = river.path[i + 1 : i + 1 + TRAVEL_STEPS] if direction > 0 else river.path[max(0, i - TRAVEL_STEPS) : i][::-1]
+            steps = self._river_steps(direction)
             if not steps:
                 self.write("The river goes no further this way.")
                 return None

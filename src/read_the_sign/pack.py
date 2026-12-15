@@ -19,9 +19,9 @@ def add_item(state: RunState, write: Write, item: dict) -> bool:
     return True
 
 
-def food_from_plant(p: Plant, state: RunState) -> dict:
+def food_from_plant(p: Plant, state: RunState, codex=None) -> dict:
     known = f"safe:{p.id}" in state.knowledge
-    label = p.name if known or f"name:{p.id}" in state.knowledge else p.short()
+    label = codex.ref(p) if codex is not None else p.short()
     return {"id": "food", "plant": p.id, "name": f"handful of {label}", "food": p.food or 2, "safe": known, "uses": 1}
 
 
@@ -33,10 +33,11 @@ def meat(species_short: str, size: str) -> dict:
 class PackScene(Scene):
     """Open the pack: eat, use or drop what you carry."""
 
-    def __init__(self, state: RunState, write: Write, back: Scene, flora: list[Plant]) -> None:
+    def __init__(self, state: RunState, write: Write, back: Scene, flora: list[Plant], codex=None) -> None:
         super().__init__(state, write)
         self.back = back
         self.flora = {p.id: p for p in flora}
+        self.codex = codex
 
     def header(self) -> str:
         cap = items.capacity(self.state.inventory)
@@ -75,9 +76,9 @@ class PackScene(Scene):
                 if plant is not None and not plant.edible:
                     s.hp -= plant.harm
                     s.food = min(survival.FULL, s.food + 1)
-                    self.write(f"The {plant.short()} burn in your throat. You retch and shake for an hour.")
+                    self.write(f"The {item['name'].removeprefix('handful of ')} burn in your throat. You retch and shake for an hour.")
                     s.turn += 1
-                    learn_plant(s, plant, safe=False)
+                    learn_plant(s, plant, safe=False, codex=self.codex)
                     if s.hp <= 0:
                         s.hp, s.over = 0, True
                         s.journal.append(f"Poisoned by {plant.look()}.")
@@ -85,7 +86,7 @@ class PackScene(Scene):
                     s.food = min(survival.FULL, s.food + item["food"])
                     self.write(f"You eat the {item['name']}.")
                     if plant is not None:
-                        learn_plant(s, plant, safe=True)
+                        learn_plant(s, plant, safe=True, codex=self.codex)
                 item["uses"] = 0
             else:
                 d = items.BY_ID[item["id"]]
@@ -106,11 +107,14 @@ class PackScene(Scene):
         return run
 
 
-def learn_plant(state: RunState, plant: Plant, safe: bool) -> None:
+def learn_plant(state: RunState, plant: Plant, safe: bool, codex=None) -> None:
     key = f"{'safe' if safe else 'poison'}:{plant.id}"
     if key in state.knowledge:
         return
     state.knowledge.append(key)
+    if codex is not None:
+        codex.learn_eating(plant, safe)
+        return
     verdict = "are good to eat" if safe else "are poison"
     line = f"The {plant.look()} {verdict}."
     if line not in state.journal:
@@ -140,15 +144,30 @@ def knowledge_options(scene, here_name: str | None) -> list[tuple[str, str, str,
         gossip = _gossip(scene, lm)
         out.append((key, f"some gossip|{gossip} {what.capitalize()} {lm.name} lies {far} to the {d}.",
                     f"Heard of {what} {lm.name}, to the {d}.", 2.0 if lm.kind == "ruin" else 1.0))
+    codex = getattr(scene, "codex", None)
     for p in getattr(scene, "flora", []):
         if f"safe:{p.id}" in state.knowledge or f"poison:{p.id}" in state.knowledge:
             continue
+        thing = codex.ref(p) if codex is not None else p.look()
+        local = _local_name(scene, p, here_name)
         if p.edible:
-            text = f"something about plants|The {p.look()} are good to eat. Here they call them {p.name}."
+            text = f"something about plants|The {thing} are good to eat. Here they call them {local}."
         else:
-            text = f"a warning|Never eat the {p.look()}. Here they call them {p.name}, and bury those who did."
+            text = f"a warning|Never eat the {thing}. Here they call them {local}, and bury those who did."
         out.append((f"lore:{p.id}", text, "", 1.5))
     return out
+
+
+def _local_name(scene, p: Plant, here_name: str | None) -> str:
+    """What the people telling you call a plant, in their own language."""
+    from . import rng
+
+    lm = scene.world.landmarks.get(scene.pos)
+    if lm is not None and lm.peoples:
+        lang = scene.world.cultures[lm.peoples[0]].language  # the people who live here now
+    else:
+        lang = scene.world.language_of(lm) if lm is not None else scene.world.language
+    return lang.word(rng.stream(lang.seed, "codex", p.id), 1, 2)
 
 
 def _gossip(scene, lm) -> str:
@@ -180,7 +199,12 @@ def teach(scene, r, here_name: str | None, count: int = 1, speaker: str = "") ->
         if key.startswith("lore:"):
             plant = next(p for p in scene.flora if p.id == key[5:])
             scene.state.knowledge.append(f"name:{plant.id}")
-            learn_plant(scene.state, plant, safe=plant.edible)
+            codex = getattr(scene, "codex", None)
+            learn_plant(scene.state, plant, safe=plant.edible, codex=codex)
+            if codex is not None:
+                lm = scene.world.landmarks.get(scene.pos)
+                people = scene.world.cultures[lm.peoples[0]].name if lm is not None and lm.peoples else "locals"
+                codex.learn_local_name(plant, people, _local_name(scene, plant, here_name))
         elif note:
             scene._note(note)
         learned += 1

@@ -48,6 +48,9 @@ class RunState:
     # Loot (feature flag "loot"): what you carry and what you have learned
     inventory: list[dict[str, Any]] = field(default_factory=list)
     knowledge: list[str] = field(default_factory=list)  # keys of stories, gossip and lore already learned
+    codex: dict[str, Any] = field(default_factory=dict)  # the encyclopedia: key -> {"title", "notes"}
+    shown_roll: int = -1  # the last view described in full
+    sky_seen: str = ""  # the last sky described, so it is only told again when it changes
     # Survival (feature flag "survival")
     food: int = 10
     energy: int = 10
@@ -89,6 +92,9 @@ class RunState:
             planet_history=list(data.get("planet_history", [])),
             inventory=[dict(i) for i in data.get("inventory", [])],
             knowledge=list(data.get("knowledge", [])),
+            codex=dict(data.get("codex", {})),
+            sky_seen=str(data.get("sky_seen", "")),
+            shown_roll=int(data.get("shown_roll", -1)),
             food=int(data.get("food", 10)),
             energy=int(data.get("energy", 10)),
             hunger_clock=int(data.get("hunger_clock", 0)),

@@ -1,0 +1,164 @@
+"""The encyclopedia: what you have seen, what your body calls it, what you learned.
+
+The first time you see a plant or an animal up close it is described in
+full, and your avatar's people give you their word for it. From then on it
+is called by that name, and what you already noticed is not repeated. Every
+observation, and every name other peoples use, goes into the encyclopedia.
+The land itself is described from the plants that cover it.
+"""
+
+from __future__ import annotations
+
+import random
+
+from . import rng
+from .flora import Plant, dominant
+from .state import RunState
+
+CANOPY = ("forest", "jungle", "taiga")
+GROUND = ("grassland", "tundra", "swamp")
+SANDY = ("desert", "beach")
+
+
+def cap(text: str) -> str:
+    return text[0].upper() + text[1:] if text else text
+
+
+class Codex:
+    def __init__(self, state: RunState, world, flora: list[Plant]) -> None:
+        self.state = state
+        self.world = world
+        self.flora = flora
+        self.planet = world.planet
+        race = (state.character or {}).get("race", "")
+        culture = next((c for c in getattr(world, "cultures", []) if c.name == race), None)
+        self.race = race or "your"
+        self.language = culture.language if culture else world.language
+
+    # --- entries -----------------------------------------------------------
+    def known(self, key: str) -> bool:
+        return key in self.state.codex
+
+    def word(self, key: str) -> str:
+        return self.language.word(rng.stream(self.language.seed, "codex", key), 1, 2)
+
+    def add(self, key: str, title: str, line: str) -> None:
+        entry = self.state.codex.setdefault(key, {"title": title, "notes": []})
+        if line and line not in entry["notes"]:
+            entry["notes"].append(line)
+
+    def note(self, key: str, line: str) -> None:
+        if key in self.state.codex and line not in self.state.codex[key]["notes"]:
+            self.state.codex[key]["notes"].append(line)
+
+    def lines(self) -> list[str]:
+        out = []
+        for entry in sorted(self.state.codex.values(), key=lambda e: e["title"]):
+            out.append(f"{entry['title']}: " + " ".join(entry["notes"]))
+        return out
+
+    # --- plants ------------------------------------------------------------
+    def plant_name(self, p: Plant) -> str:
+        return f"{self.word(p.id)} {p.kind}"
+
+    def ref(self, p: Plant) -> str:
+        """How a plant is called: by name once you know it, by its look until then."""
+        return self.plant_name(p) if self.known(p.id) else p.short()
+
+    def meet(self, p: Plant) -> str | None:
+        """First close look at a plant: describe it in full and name it. None if already known."""
+        if self.known(p.id):
+            return None
+        name = self.plant_name(p)
+        where = ", ".join(sorted(set(p.biomes)))
+        self.add(p.id, cap(name), f"{cap(p.look())}; {p.trait}. Grows in: {where}.")
+        return f"Up close, these {p.look()} are like nothing you know: {p.trait}. The {self.race} word for them comes to you: {name}."
+
+    def learn_eating(self, p: Plant, safe: bool) -> None:
+        if not self.known(p.id):
+            self.add(p.id, cap(self.plant_name(p)), f"{cap(p.look())}; {p.trait}.")
+        self.note(p.id, "Good to eat." if safe else "Poison: never eat it.")
+
+    def learn_local_name(self, p: Plant, people: str, local: str) -> None:
+        if not self.known(p.id):
+            self.add(p.id, cap(self.plant_name(p)), f"{cap(p.look())}; {p.trait}.")
+        self.note(p.id, f"The {people} call it {local}.")
+
+    # --- the land ------------------------------------------------------------
+    def cover(self, tile: tuple[int, int]) -> tuple[Plant | None, Plant | None]:
+        """The main plant and the one beneath or between it."""
+        biome = self.world.biome_at(*tile)
+        if biome in CANOPY:
+            return dominant(self.world, self.flora, tile, "canopy"), dominant(self.world, self.flora, tile, "ground")
+        if biome in GROUND:
+            under = dominant(self.world, self.flora, tile, "water" if biome == "swamp" else "shrub")
+            return dominant(self.world, self.flora, tile, "ground"), under
+        if biome in SANDY:
+            return dominant(self.world, self.flora, tile, "shrub"), None
+        if biome == "hills":
+            return dominant(self.world, self.flora, tile, "ground"), dominant(self.world, self.flora, tile, "rock")
+        if biome in ("mountain", "peak"):
+            return dominant(self.world, self.flora, tile, "rock"), dominant(self.world, self.flora, tile, "rock", 1)
+        return None, None
+
+    def here(self, tile: tuple[int, int], r: random.Random, night: bool) -> list[str]:
+        """Sentences for the ground you stand on."""
+        biome = self.world.biome_at(*tile)
+        main, under = self.cover(tile)
+        pl = self.planet
+        out: list[str] = []
+        if night:
+            if main:
+                out.append(r.choice([f"The {self.ref(main)} are dark shapes around you.", f"You feel your way through {self.ref(main)} in the dark."]))
+            return out
+        if biome in CANOPY and main:
+            mood = {"forest": "", "jungle": ", hot and dripping", "taiga": ", stiff with frost"}[biome]
+            out.append(r.choice([f"You stand among {self.ref(main)}{mood}.", f"{cap(self.ref(main))} crowd around you{mood}.",
+                                 f"You walk under a roof of {self.ref(main)}{mood}."]))
+        elif biome in GROUND and main:
+            mood = {"grassland": "", "tundra": ", stiff with frost", "swamp": ", floating on black water"}[biome]
+            out.append(r.choice([f"{cap(self.ref(main))} cover the ground around you{mood}.", f"You wade through {self.ref(main)}{mood}.",
+                                 f"A plain of {self.ref(main)} stretches around you{mood}."]))
+        elif biome in SANDY:
+            sand = pl.sand if pl else "sand"
+            shore = f" at the edge of the {pl.sea if pl else 'grey'} sea" if biome == "beach" else ""
+            among = f", among scattered {self.ref(main)}" if main else ""
+            out.append(r.choice([f"You stand on {sand}{shore}{among}.", f"{cap(sand)} shifts under your feet{shore}{among}.",
+                                 f"Wind drags {sand} across the ground{shore}{among}."]))
+        elif biome in ("hills", "mountain", "peak"):
+            high = {"hills": "a hillside", "mountain": "a mountainside", "peak": "a summit"}[biome]
+            rock = f"{pl.rock} stone" if pl else "stone"
+            patch = f" {self.ref(main)}" if main else ""
+            out.append(r.choice([f"You stand on {high} of {rock}" + (f", patched with{patch}." if main else "."),
+                                 f"{cap(rock)} breaks through the ground here" + (f", between clumps of{patch}." if main else "."),
+                                 f"The ground tilts under you: {rock}, loose and sharp" + (f", with{patch} in the cracks." if main else ".")]))
+        for p in (main, under):
+            if p is not None:
+                intro = self.meet(p)
+                if intro:
+                    out.append(intro)
+                    break
+        else:
+            if under and r.random() < 0.4:
+                out.append(r.choice([f"Between them grow {self.ref(under)}.", f"Here and there you see {self.ref(under)}."]))
+        return out
+
+    def far(self, kind: str, subject: str, tile: tuple[int, int] | None, here: bool, r: random.Random) -> tuple[str, bool] | None:
+        """A noun phrase for land seen from afar, and whether it is singular."""
+        pl = self.planet
+        if kind == "land" and tile is not None:
+            main, _ = self.cover(tile)
+            if subject in SANDY:
+                return (f"a stretch of {pl.sand}", True) if pl else None
+            if main is None:
+                return None
+            if here:
+                return f"more {self.ref(main)}", False
+            word = "wood" if subject in CANOPY else "plain" if subject in GROUND else "stretch"
+            return r.choice([(f"a {word} of {self.ref(main)}", True), (self.ref(main), False)])
+        if pl and kind == "water" and subject == "ocean":
+            return r.choice([f"the {pl.sea} sea", f"the {pl.sea} line of the sea"]), True
+        if pl and kind == "relief":
+            return {"hills": (f"{pl.rock} hills", False), "mountain": (f"{pl.rock} mountains", False),
+                    "peak": (f"a lone {pl.rock} peak", True)}[subject]
+        return None

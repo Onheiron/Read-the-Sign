@@ -157,15 +157,17 @@ def join_dirs(dirs: list[str]) -> str:
     return "to " + ", ".join(names[:-1]) + " and " + names[-1]
 
 
-def _noun(g: Group, here: str, world: World, r: random.Random) -> tuple[str, bool]:
+def _noun(g: Group, here: str, world: World, r: random.Random, codex=None) -> tuple[str, bool]:
     """The noun phrase and whether it is singular."""
-    planet = getattr(world, "planet", None)
-    if g.kind == "land" and g.subject == here:
-        if planet and planet.same(here):
-            return planet.same(here), False
+    same = g.kind == "land" and g.subject == here
+    if codex is not None:
+        alien = codex.far(g.kind, g.subject, g.facts[0].pos, same, r)
+        if alien:
+            return alien
+    if same:
         return SAME_AS_HERE.get(here, "more of the same"), True
     key = (g.kind, "*" if g.kind == "river" else g.subject)
-    choice = (planet and planet.noun(g.kind, g.subject, r)) or r.choice(NOUNS.get(key, [g.subject]))
+    choice = r.choice(NOUNS.get(key, [g.subject]))
     return choice.rstrip("+"), not choice.endswith("+")
 
 
@@ -187,12 +189,12 @@ def _traveller_clause(g: Group) -> str:
     return f"{noun} {verb} {f.data['doing']} {join_dirs(g.dirs)}"
 
 
-def _clause(g: Group, here: str, world: World, r: random.Random) -> str:
+def _clause(g: Group, here: str, world: World, r: random.Random, codex=None) -> str:
     if g.kind == "creature":
         return _creature_clause(g)
     if g.kind == "traveller":
         return _traveller_clause(g)
-    noun, singular = _noun(g, here, world, r)
+    noun, singular = _noun(g, here, world, r, codex)
     lm = world.landmarks.get(g.facts[0].pos) if g.kind == "landmark" and g.facts[0].pos else None
     if lm is not None and lm.peoples:
         noun, singular = settlement_noun(lm, world, g.detailed), True
@@ -263,26 +265,33 @@ def _sentence(opener: str, clauses: list[str]) -> str:
 
 
 def describe(
-    facts: list[Fact], world: World, r: random.Random, extra: list[str] | None = None, period: str = "day"
+    facts: list[Fact], world: World, r: random.Random, extra: list[str] | None = None, period: str = "day",
+    codex=None, pos: tuple[int, int] | None = None, settlement=None,
 ) -> str:
     here_biome = next((f.subject for f in facts if f.kind == "here"), "")
-    planet = getattr(world, "planet", None)
     sentences: list[str] = []
     for f in facts:
         if f.kind == "here":
-            if period == "night":
-                sentences.append((planet and planet.night(f.subject)) or NIGHT_HERE[f.subject])
+            alien = codex.here(pos, r, period == "night") if codex is not None and pos is not None else []
+            if alien:
+                sentences += alien
                 continue
-            sentences.append((planet and planet.here(f.subject, r)) or r.choice(HERE[f.subject]))
+            if period == "night":
+                sentences.append(NIGHT_HERE[f.subject])
+                continue
+            sentences.append(r.choice(HERE[f.subject]))
             if f.detailed:
-                sentences.append((planet and planet.detail(f.subject)) or HERE_DETAIL[f.subject])
+                sentences.append(HERE_DETAIL[f.subject])
     sentences += extra or []
     for f in facts:
         if f.kind == "river_here":
             sentences.append(r.choice(["A river runs past your feet.", "You stand on the bank of a river.", "A river murmurs beside you."]))
         elif f.kind == "landmark_here":
             lm = world.landmarks.get(f.pos) if f.pos else None
-            sentences.append(settlement_here(lm, world, r) if lm is not None and lm.peoples else LANDMARK_HERE[f.subject])
+            if settlement is not None and lm is not None:
+                sentences.append(settlement(lm, r))
+            else:
+                sentences.append(settlement_here(lm, world, r) if lm is not None and lm.peoples else LANDMARK_HERE[f.subject])
         elif f.kind == "road_here":
             sentences.append(r.choice(["You stand on a road of packed earth.", "A road runs under your feet.", "You are on a worn road."]))
 
@@ -297,7 +306,7 @@ def describe(
         if not band:
             continue
         band.sort(key=lambda g: -g.salience)
-        clauses = [_clause(g, here_biome, world, r) for g in band]
+        clauses = [_clause(g, here_biome, world, r, codex) for g in band]
         opener = r.choice(openers)
         # at most three clauses a sentence, so it stays readable
         for i in range(0, len(clauses), 3):
