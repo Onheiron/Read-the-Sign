@@ -1,51 +1,62 @@
 """The quest engine: one big quest per run, generated as a graph of WHAT / HOW / BUT.
 
-A WHAT is something that must come true ("end the feud between the A and the B").
-Each WHAT has a few HOWs, the ways to get there; any one of them is enough. A HOW
-is an action the game knows (reach, talk, search, defeat, read, bring, gather, wait)
-and a check on a stat: it can fail, and a failed HOW is closed for good. Before you
-can try a HOW, each of its BUTs must be dealt with: every BUT is a new WHAT, with
-its own HOWs and BUTs. A BUT that would lead back to a WHAT above it is a circle:
-it becomes a dilemma, broken only by a stat check.
+The goal is a PROBLEM of the planet: something in a bad state that the world itself
+produced (a well poisoned by a plant that grows next to it, a bridge down on a road,
+a beast that hunts near a town, a feud from the chronicle, a dark or flooded or
+sealed ruin, a town that will freeze or starve...). A problem lists FIXES; a fix is a
+verb, a stat check and what it NEEDS: properties of materials ("sticky 5 and fibrous
+5" for a net), trust, knowledge, a way past a beast.
 
-Nothing is invented: every WHAT, HOW and BUT is taken from what the planet
-generated (its peoples and their traits and customs, its history of fires and
-conquests, its towns, ruins, stones and signposts, its beasts and plants). The
-same WHAT reached twice is one node: the graph is shared, not a tree.
+Every need is a new WHAT, solved by generic rules over the planet's facts:
+- HAVE a property: gather the plant whose material has it, take it from an animal,
+  trade for it with a people whose craft gives it, or bind two materials together;
+- TRUST of a people: a gift of the property they value, their tongue, honouring a
+  custom, or fixing a problem of their own town;
+- KNOW something (a tongue, a lair, an Ancient word): ask, read, watch;
+- GET PAST a beast, CROSS a river or a mountain range on the real walking path
+  (each crossing appears once per quest, where it is first needed).
 
-The run is won when the root WHAT comes true, and lost when it has no HOW left.
+A HOW is an action plus a check: a failed HOW is closed for good. The run is lost
+when the goal has no HOW left. The same WHAT is one node; a need that leads back
+up the graph becomes a dilemma, broken only by a check.
 """
 
 from __future__ import annotations
 
+import heapq
 import math
 import random
 from dataclasses import dataclass, field
 
 from . import rng
-from .civ import YEARS
 from .fauna import Species
-from .flora import Plant, generate_flora
+from .flora import generate_flora, growing
+from .materials import Material, planet_materials
 from .world import World
 
-APPROACH = {"force": "Vigor", "words": "Presence", "wit": "Intellect", "eye": "Perception", "stealth": "Stealth",
-            "gift": "Presence", "patience": "Attention", "luck": "Luck", "nimble": "Agility"}
+STATS = ["Vigor", "Agility", "Perception", "Intellect", "Presence", "Luck", "Attention", "Stealth"]
+APPROACH = {s.lower(): s for s in STATS}  # kept for callers that list the stats
 MAX_DEPTH = 4
-BUT_CHANCE = [1.0, 0.85, 0.6, 0.35, 0.0]  # chance that a possible BUT is real, by depth of the WHAT
 HOWS_PER_WHAT = [4, 3, 3, 2, 2]
-# How a people's weakness gets in the way of making peace with them.
-GRUDGE = {"frail": "have buried too many of their own to forgive", "clumsy": "never forget who laughed at them",
-          "short-sighted": "see only their own side of it", "easily distracted": "forget every promise by the next moon",
-          "loud": "shout down anyone who speaks for the other side", "blunt": "say things that start new fights"}
-FOOD_LAYERS = ("ground", "shrub", "water")
+MIN_WHATS = 8
+
+# What each people makes (and trades), and what it values as a gift, from its craft and its homes.
+CRAFT_GIVES = {"glass beads": ["glowing", "hard"], "dyed cloth": ["fibrous", "soft"], "carved bone": ["hard", "sharp"],
+               "bitter tea": ["healing"], "copper tools": ["sharp", "hard"], "fermented roots": ["nutritious", "healing"],
+               "woven mats": ["fibrous", "soft"], "smoked meat": ["nutritious", "warm"]}
+HOME_VALUES = {"domes of fused glass": "glowing", "houses on tall stilts": "buoyant", "towers of stacked stone": "hard",
+               "burrows with round doors": "soft", "tents of stretched hide": "waterproof", "halls walled with giant shells": "resonant",
+               "houses woven from living plants": "fibrous", "terraces cut into the rock": "sharp"}
+COLD = ("tundra", "taiga", "mountain", "peak")
+WET = ("swamp", "beach")
 
 
 @dataclass
 class Act:
-    verb: str  # reach, talk, search, defeat, read, bring, gather, wait
-    target: str  # a name for people to read
+    verb: str
+    target: str
     pos: tuple[int, int] | None = None
-    ref: str = ""  # species id, plant id ...
+    ref: str = ""
 
     def text(self) -> str:
         where = f" ({self.pos[0]},{self.pos[1]})" if self.pos else ""
@@ -55,8 +66,8 @@ class Act:
 @dataclass
 class But:
     text: str
-    what: int | None = None  # the WHAT it becomes
-    circular: bool = False  # leads back up the graph: a dilemma, broken by a check
+    what: int | None = None
+    circular: bool = False
     stat: str = ""
     dc: int = 0
 
@@ -92,7 +103,7 @@ class Quest:
     hows: dict[int, How]
 
     def cost(self) -> int:
-        """The fewest actions that solve the root, if every check succeeds."""
+        """The fewest actions that solve the goal, if every check succeeds."""
         memo: dict[int, float] = {}
 
         def what(wid: int, path: frozenset) -> float:
@@ -105,8 +116,7 @@ class Quest:
             return best
 
         def how(hid: int, path: frozenset) -> float:
-            h = self.hows[hid]
-            return 1 + sum(1 if b.circular else what(b.what, path) for b in h.buts if b.what is not None or b.circular)
+            return 1 + sum(1 if b.circular else what(b.what, path) for b in self.hows[hid].buts)
 
         return int(what(self.root, frozenset()))
 
@@ -114,605 +124,113 @@ class Quest:
         return max(w.depth for w in self.whats.values())
 
 
+@dataclass
+class Need:
+    """Something a fix or a source needs, as a WHAT key and the line that explains it."""
+    text: str
+    key: tuple
+
+
+@dataclass
+class Fix:
+    text: str
+    stat: str
+    act: Act
+    needs: list[Need] = field(default_factory=list)
+
+
+def have(*reqs: tuple[str, int]) -> tuple:
+    return ("have",) + tuple(sorted(reqs))
+
+
+def req_text(reqs) -> str:
+    return " and ".join(f"{p} {n}+" for p, n in reqs)
+
+
 # --- what the planet offers ---------------------------------------------------
 class Facts:
-    def __init__(self, world: World, species: list[Species], flora: list[Plant]) -> None:
-        from .quest import reachable
-
+    def __init__(self, world: World, species: list[Species]) -> None:
         self.world = world
         self.species = [s for s in species if s.id != "machine"]
-        self.flora = flora
-        self.reach = reachable(world, world.start)
-        self.peoples = world.cultures
+        self.flora = generate_flora(world)
+        self.materials = planet_materials(world.seed, self.flora, self.species)
+        self.cost, self.prev = self._walk(world.start)
+        self.reach = set(self.cost)
         lms = [lm for lm in world.landmarks.values() if lm.pos in self.reach]
         self.towns = [lm for lm in lms if lm.kind in ("village", "town")]
         self.ancient = [lm for lm in lms if lm.kind == "ruin" and lm.ancient]
         self.stones = [lm for lm in lms if lm.kind == "stone"]
         self.signs = [lm for lm in lms if lm.kind == "signpost"]
         self.fallen = [s for s in world.settlements if s.fallen is not None and s.pos in self.reach]
-        self.conquered = [s for s in world.settlements if s.fallen is None and s.peoples and s.peoples[0] != s.culture
-                          and s.pos in self.reach]
         self.hunters = [s for s in self.species if s.temperament == "aggressive"]
-        self.grazers = [s for s in self.species if s.temperament == "skittish"]
+        self.peoples = world.cultures
+        self.ranges = _ranges(world)
+        self.where: dict[str, list[tuple[int, int]]] = {p.id: [] for p in self.flora}
+        for tile in sorted(self.reach):
+            for p in growing(world, self.flora, tile):
+                self.where[p.id].append(tile)
+
+    def _walk(self, start):
+        w = self.world
+        cost, prev = {start: 0.0}, {start: None}
+        frontier = [(0.0, start)]
+        while frontier:
+            c, cur = heapq.heappop(frontier)
+            if c > cost[cur]:
+                continue
+            for n in w.neighbours(*cur):
+                if not w.walkable(*n):
+                    continue
+                step = 0.6 if n in w.roads else {"mountain": 3.0, "peak": 4.0, "swamp": 2.0, "jungle": 2.0}.get(w.biome_at(*n), 1.0)
+                if cost[cur] + step < cost.get(n, 1e9):
+                    cost[n], prev[n] = cost[cur] + step, cur
+                    heapq.heappush(frontier, (cost[n], n))
+        return cost, prev
+
+    def path(self, pos) -> list[tuple[int, int]]:
+        out = []
+        while pos is not None and pos in self.prev:
+            out.append(pos)
+            pos = self.prev[pos]
+        return out[::-1]
 
     def name(self, p: int) -> str:
         return self.peoples[p].name
-
-    def town(self, name: str):
-        return next((t for t in self.towns if t.name == name), None)
-
-    def fallen_town(self, name: str):
-        return next((s for s in self.fallen if s.name == name), None)
 
     def people_of(self, town) -> int:
         return town.peoples[0] if town.peoples else (town.culture or 0)
 
     def towns_of(self, p: int) -> list:
-        return sorted((t for t in self.towns if self.people_of(t) == p), key=lambda t: math.dist(t.pos, self.world.start))
+        return sorted((t for t in self.towns if self.people_of(t) == p), key=lambda t: self.cost[t.pos])
 
-    def biomes_near(self, pos, radius: int = 6) -> set[str]:
+    def values(self, p: int) -> str:
+        return HOME_VALUES.get(self.peoples[p].homes, "glowing")
+
+    def near(self, pos, radius: float) -> set[str]:
         x0, y0 = pos
-        return {self.world.biome_at(x, y) for y in range(y0 - radius, y0 + radius + 1) for x in range(x0 - radius, x0 + radius + 1)
-                if self.world.inside(x, y)}
+        r = int(radius)
+        return {self.world.biome_at(x, y) for y in range(y0 - r, y0 + r + 1) for x in range(x0 - r, x0 + r + 1)
+                if self.world.inside(x, y) and math.dist(pos, (x, y)) <= radius}
 
-    def threats_to(self, pos) -> list[Species]:
-        near = self.biomes_near(pos)
-        return [s for s in self.hunters if set(s.biomes) & near]
+    def hunters_near(self, pos, radius: float = 5) -> list[Species]:
+        b = self.near(pos, radius)
+        return [s for s in self.hunters if set(s.biomes) & b]
 
-    def lair(self, s: Species, r: random.Random, near=None) -> tuple[int, int] | None:
-        near = near or self.world.start
-        tiles = sorted(p for p in self.reach if self.world.biome_at(*p) in s.biomes and 4 <= math.dist(p, near) <= 16
-                       and p not in self.world.landmarks)
-        return r.choice(tiles) if tiles else None
+    def plants_near(self, pos, radius: float = 3) -> list:
+        seen = []
+        for p in self.flora:
+            if any(math.dist(t, pos) <= radius for t in self.where[p.id]):
+                seen.append(p)
+        return seen
 
-    def growing_near(self, pos, edible: bool) -> list[Plant]:
-        near = self.biomes_near(pos, 4)
-        return [p for p in self.flora if p.edible == edible and p.layer in FOOD_LAYERS and set(p.biomes) & near]
+    def material(self, mid: str) -> Material:
+        return next(m for m in self.materials if m.id == mid)
 
     def nearest(self, items, pos):
         return min(items, key=lambda x: math.dist(x.pos, pos)) if items else None
 
 
-# --- the engine ------------------------------------------------------------------
-@dataclass
-class HowSpec:
-    text: str
-    approach: str
-    act: Act
-    buts: list[tuple[str, tuple]] = field(default_factory=list)  # (text, key of the WHAT it becomes)
-
-
-class Engine:
-    def __init__(self, world: World, species: list[Species], event_seed: int) -> None:
-        self.world = world
-        self.f = Facts(world, species, generate_flora(world))
-        self.r = rng.stream(event_seed, "questgen")
-        self.whats: dict[int, What] = {}
-        self.hows: dict[int, How] = {}
-        self.by_key: dict[tuple, int] = {}
-        self.lairs: dict[str, tuple[int, int] | None] = {}
-        self.ranges = _ranges(world)
-
-    def pick(self, options: list[str]) -> str:
-        return self.r.choice(options)
-
-    def lair(self, s: Species, near=None) -> tuple[int, int] | None:
-        if s.id not in self.lairs:
-            self.lairs[s.id] = self.f.lair(s, self.r, near)
-        return self.lairs[s.id]
-
-    # building the graph
-    def what(self, key: tuple, depth: int, above: tuple[tuple, ...]) -> int:
-        if key in self.by_key:
-            return self.by_key[key]
-        text, why = self.describe(key)
-        wid = len(self.whats) + 1
-        node = What(wid, key, text, why, depth)
-        self.whats[wid] = node
-        self.by_key[key] = wid
-        specs = [s for s in RULES[key[0]](self, *key[1:]) if s is not None]
-        self.r.shuffle(specs)
-        if depth == 0:  # the goal itself is never one errand away: keep the ways that have something in the way
-            hard = [sp for sp in specs if sp.buts or self.obstacles(sp.act)]
-            specs = hard if len(hard) >= 2 else specs
-        for spec in specs[:HOWS_PER_WHAT[min(depth, MAX_DEPTH)]]:
-            hid = len(self.hows) + 1
-            stat = APPROACH[spec.approach]
-            dc = (4 if depth == 0 else 3) + self.r.randint(0, 2)
-            how = How(hid, spec.text, spec.approach, stat, dc, spec.act)
-            self.hows[hid] = how
-            node.hows.append(hid)
-            for text, bkey in spec.buts + (self.obstacles(spec.act) if depth <= 2 else []):
-                if depth >= MAX_DEPTH or self.r.random() > BUT_CHANCE[min(depth, MAX_DEPTH)]:
-                    continue
-                if bkey in above or bkey == key:
-                    stat2 = self.r.choice(["Presence", "Intellect", "Luck"])
-                    how.buts.append(But(f"{text} And that is the very thing you are trying to fix: a circle.",
-                                        circular=True, stat=stat2, dc=5 + self.r.randint(0, 1)))
-                    continue
-                how.buts.append(But(text, self.what(bkey, depth + 1, above + (key,))))
-        return wid
-
-    def obstacles(self, act: Act) -> list[tuple[str, tuple]]:
-        """What the land puts between the landing site and the place of an action."""
-        if act.pos is None:
-            return []
-        w, start = self.world, self.world.start
-        n = max(abs(act.pos[0] - start[0]), abs(act.pos[1] - start[1]))
-        line = [(round(start[0] + (act.pos[0] - start[0]) * i / n), round(start[1] + (act.pos[1] - start[1]) * i / n))
-                for i in range(1, n)] if n > 1 else []
-        out: list[tuple[str, tuple]] = []
-        river = next((w.river_at[t] for t in line if t in w.river_at), None)
-        if river is not None:
-            out.append((f"The river {river.name} runs across the way there.", ("river", river.name)))
-        high = [t for t in line if t in self.ranges and math.dist(t, act.pos) > 2]
-        if len(high) >= 2:
-            out.append(("The way there crosses the mountains.", ("mountains", self.ranges[high[0]])))
-        if math.dist(start, act.pos) > 20:
-            days = round(math.dist(start, act.pos) * 1.5 / 24 + 0.5)
-            out.append((f"It is {days} days on foot, and the land on the way feeds nobody.", ("journey", act.target)))
-        return out
-
-    def describe(self, key: tuple) -> tuple[str, str]:
-        f, k = self.f, key[0]
-        if k == "end_feud":
-            a, b = f.name(key[1]), f.name(key[2])
-            lines = [c for c in f.world.chronicle if a in c and b in c]
-            return f"End the feud between the {a} and the {b}", " ".join(lines[-2:]) or f"The {a} and the {b} do not trade or marry."
-        if k == "trust":
-            p = f.peoples[key[1]]
-            return f"Win the trust of the {p.name}", f"The {p.name} are {p.race.traits[0]} but {p.race.weakness}; they {p.customs[0]}."
-        if k == "tongue":
-            if key[1] < 0:
-                return "Learn to read the words of the Ancients", "Their marks are on every stone, and nobody alive reads them."
-            return f"Learn enough of the {f.name(key[1])} tongue", "Words are carved on their signposts and spoken in their streets."
-        if k == "record":
-            s = f.fallen_town(key[1])
-            return f"Find out what really happened at {key[1]}", (f"{key[1]} of the {f.name(s.culture)} burned in year {s.fallen}; "
-                                                                  f"the {f.name(s.fallen_to)} are blamed.")
-        if k == "prove":
-            s = self.species_by(key[1])
-            return f"Make the {f.name(key[2])} see the {s.short()} as a danger", f"It is a {s.size}, {s.temperament} beast with {s.coat}."
-        if k == "lair":
-            s = self.species_by(key[1])
-            return f"Find where the {s.short()} sleeps", f"It roams the {', '.join(s.biomes)}, by {s.active}."
-        if k == "threat":
-            s = self.species_by(key[1])
-            return f"Free {key[2]} from the {s.short()}", f"A {s.size} {s.short()} with {s.coat} hunts around {key[2]}."
-        if k == "uncover":
-            return f"Uncover what the Ancients left in {key[1]}", "Your ship picked up a faint, patterned signal from that ruin."
-        if k == "seal":
-            return f"Open the way into {key[1]}", "The Ancients sealed their halls."
-        if k == "resettle":
-            s = f.fallen_town(key[2])
-            return f"Help the {f.name(key[1])} return to {key[2]}", (f"They lost it to the {f.name(s.fallen_to)} in year {s.fallen}, "
-                                                                     "and still sing about it.")
-        if k == "feed":
-            return f"Get {key[1]} through the hungry season", "The stores are low and the fields are poor."
-        if k == "gift":
-            p = f.peoples[key[1]]
-            return f"Find a gift worthy of the {p.name}", f"The {p.name} {p.customs[1]}."
-        if k == "weapon":
-            return "Find a weapon fit for a giant", "Nothing you carry would scratch it."
-        if k == "river":
-            return f"Cross the river {key[1]}", "It is wide and fast, and there is no ferry."
-        if k == "mountains":
-            pl = f.world.planet
-            rock = f"{pl.rock} " if pl else ""
-            return f"Get across the {rock}mountains", "The peaks stand in the way."
-        if k == "journey":
-            return f"Get ready for the long road to {key[1]}", "Food and strength run out on the way."
-        return key[0], ""
-
-    def species_by(self, sid: str) -> Species:
-        return next(s for s in self.f.species if s.id == sid)
-
-
-# --- the rules: for each kind of WHAT, the HOWs the planet allows, each with its possible BUTs ---------
-def _end_feud(e: Engine, a: int, b: int) -> list[HowSpec | None]:
-    f = e.f
-    A, B = f.name(a), f.name(b)
-    ta, tb = (f.towns_of(a) or f.towns)[0], (f.towns_of(b) or f.towns)[0]
-    out: list[HowSpec | None] = []
-    fires = [s for s in f.fallen if {s.culture, s.fallen_to} == {a, b}]
-    if fires:
-        fire = max(fires, key=lambda s: s.fallen)
-        out.append(HowSpec(e.pick([f"Bring out the truth about the fire at {fire.name}", f"Settle who really burned {fire.name}"]), "wit",
-                           Act("talk", f"the elders of {ta.name} and {tb.name}", ta.pos),
-                           [(f"It happened {YEARS - fire.fallen} years ago, and nobody who saw it is alive.", ("record", fire.name)),
-                            (f"The {f.name(fire.culture)} will not listen to anyone who has not shared their grief.",
-                             ("trust", fire.culture))]))
-    for s in f.hunters:
-        if set(s.biomes) & (f.biomes_near(ta.pos) | f.biomes_near(tb.pos)):
-            lair = e.lair(s, ta.pos)
-            if lair is None:
-                continue
-            calm = tb if not set(s.biomes) & f.biomes_near(tb.pos) else ta
-            who = b if calm is tb else a
-            out.append(HowSpec(f"Unite them against the {s.short()}", "force", Act("defeat", f"the {s.short()}", lair, s.id),
-                               [(f"The {f.name(who)} do not fear the {s.short()}: it never comes near {calm.name}.", ("prove", s.id, who)),
-                                ("Nobody knows where it sleeps.", ("lair", s.id))]))
-            break
-    wa = f.peoples[a].race.weakness
-    out.append(HowSpec(e.pick(["Clear the old grudge with honest words", "Talk the grudge out of them, elder by elder"]), "words",
-                       Act("talk", f"the elders of {ta.name}", ta.pos),
-                       [(f"The {A} {GRUDGE.get(wa, 'are slow to forgive')}.", ("trust", a)),
-                        (f"The {B} {f.peoples[b].customs[0]}, and expect the same of you.", ("gift", b))]))
-    mixed = [t for t in f.towns if a in t.peoples and b in t.peoples]
-    if mixed:
-        t = mixed[0]
-        con = next((s for s in f.conquered if s.name == t.name), None)
-        buts = [(f"{t.name} was taken by force, and the {f.name(con.culture)} have not forgotten.", ("trust", con.culture))] if con else []
-        out.append(HowSpec(f"Show them {t.name}, where both peoples already live side by side", "words", Act("talk", t.name, t.pos), buts))
-    if f.stones and f.ancient:
-        st = f.nearest(f.stones, ta.pos)
-        out.append(HowSpec("Remind them of the Ancients both peoples honour", "wit", Act("read", f"the stone {st.name}", st.pos),
-                           [("Nobody remembers what the Ancients taught.", ("uncover", f.nearest(f.ancient, st.pos).name))]))
-    out.append(HowSpec(f"Carry messages between {ta.name} and {tb.name} until the elders agree to meet", "patience",
-                       Act("reach", tb.name, tb.pos), [(f"{tb.name} does not open its gates to a friend of the {A}.", ("trust", b))]))
-    return out
-
-
-def _trust(e: Engine, p: int) -> list[HowSpec | None]:
-    f = e.f
-    P = f.peoples[p]
-    towns = f.towns_of(p) or f.towns
-    t = towns[0]
-    out: list[HowSpec | None] = [
-        HowSpec(f"Bring the {P.name} a gift they value", "gift", Act("bring", f"a gift to {t.name}", t.pos),
-                [(f"The {P.name} {P.customs[1]}; a stranger's trinket means nothing to them.", ("gift", p))]),
-        HowSpec(f"Speak to the {P.name} in their own tongue", "wit", Act("talk", t.name, t.pos),
-                [(f"You do not know a word of the {P.name} tongue.", ("tongue", p))]),
-        HowSpec(f"Honour their ways: they {P.customs[0]}", "words", Act("talk", t.name, t.pos), []),
-    ]
-    threats = f.threats_to(t.pos)
-    if threats:
-        s = threats[0]
-        out.append(HowSpec("Help them with what they fear most", "force", Act("talk", t.name, t.pos),
-                           [(f"A {s.short()} takes their herds, and they think of nothing else.", ("threat", s.id, t.name))]))
-    return out
-
-
-def _tongue(e: Engine, p: int) -> list[HowSpec | None]:
-    f = e.f
-    if p < 0:  # the Ancients
-        out: list[HowSpec | None] = []
-        for st in f.stones[:2]:
-            out.append(HowSpec(f"Copy the marks of the stone {st.name} and compare them", "wit", Act("read", f"the stone {st.name}", st.pos)))
-        if f.ancient:
-            r = f.ancient[-1]
-            out.append(HowSpec(f"Search {r.name} for a carving with words and pictures side by side", "eye",
-                               Act("search", r.name, r.pos)))
-        leave = [c for c in f.peoples if "Ancients" in " ".join(c.customs)]
-        if leave:
-            c = leave[0]
-            t = (f.towns_of(c.index) or f.towns)[0]
-            out.append(HowSpec(f"Ask the {c.name}, who still leave food for the Ancients", "words", Act("talk", t.name, t.pos),
-                               [(f"The {c.name} keep those words for their own.", ("trust", c.index))]))
-        return out or [HowSpec("Puzzle the marks out alone, night after night", "patience", Act("wait", "three nights"))]
-    P = f.peoples[p]
-    t = (f.towns_of(p) or f.towns)[0]
-    out = [HowSpec(f"Listen for days in the streets of {t.name}", "patience", Act("talk", t.name, t.pos),
-                   [(f"{t.name} has no love for strangers who stare.", ("trust", p))])]
-    signs = [s for s in f.signs if s.culture == p]
-    if signs:
-        s = signs[0]
-        out.append(HowSpec("Puzzle out a signpost they carved, against the places you know", "wit", Act("read", "a signpost", s.pos)))
-    if f.world.roads:
-        road = sorted(f.world.roads & f.reach)
-        if road:
-            pos = road[len(road) // 2]
-            out.append(HowSpec(f"Walk with a {P.name} caravan and learn as you go", "words", Act("reach", "the road", pos)))
-    return out
-
-
-def _record(e: Engine, name: str) -> list[HowSpec | None]:
-    f = e.f
-    s = f.fallen_town(name)
-    out: list[HowSpec | None] = []
-    buts = []
-    den = [h for h in f.hunters if set(h.biomes) & f.biomes_near(s.pos, 2)]
-    if den:
-        buts.append((f"A {den[0].short()} has made its den among the ashes.", ("threat", den[0].id, name)))
-    out.append(HowSpec(f"Search the ashes of {name}", "eye", Act("search", name, s.pos), buts))
-    if f.stones:
-        st = f.nearest(f.stones, s.pos)
-        out.append(HowSpec(f"Read the stone {st.name}, which remembers the old towns", "wit", Act("read", f"the stone {st.name}", st.pos),
-                           [(f"It is carved in the tongue of the {f.name(s.culture)}, as it was spoken then.", ("tongue", s.culture))]))
-    kin = f.towns_of(s.culture)
-    if kin:
-        t = kin[0]
-        out.append(HowSpec(f"Ask the oldest of {t.name}", "words", Act("talk", t.name, t.pos),
-                           [("The old ones will not speak of the fire to a stranger.", ("trust", s.culture))]))
-    foes = f.towns_of(s.fallen_to)
-    if foes:
-        t = foes[0]
-        out.append(HowSpec(f"Find the song the {f.name(s.fallen_to)} of {t.name} sing about their victory", "stealth",
-                           Act("talk", t.name, t.pos)))
-    return out
-
-
-def _prove(e: Engine, sid: str, p: int) -> list[HowSpec | None]:
-    f = e.f
-    s = e.species_by(sid)
-    lair = e.lair(s)
-    P = f.name(p)
-    biome = f.world.biome_at(*lair) if lair else s.biomes[0]
-    return [
-        HowSpec(f"Bring the {P} a trophy of the {s.short()}", "force", Act("defeat", f"the {s.short()}", lair, sid),
-                [("Nobody knows where it sleeps.", ("lair", sid))]),
-        HowSpec(f"Lead a {P} hunter to its trail", "eye", Act("reach", f"its trail in the {biome}", lair),
-                [(f"The {P} will not follow a stranger into the {biome}.", ("trust", p))]),
-        HowSpec(f"Let the {P} see it hunt, from a safe place", "stealth", Act("wait", f"by its trail in the {biome}", lair)),
-    ]
-
-
-def _lair(e: Engine, sid: str) -> list[HowSpec | None]:
-    f = e.f
-    s = e.species_by(sid)
-    lair = e.lair(s)
-    if lair is None:
-        return [HowSpec(f"Wander until you cross the {s.short()}", "luck", Act("wait", "in the wild"))]
-    biome = f.world.biome_at(*lair)
-    t = f.nearest(f.towns, lair)
-    out: list[HowSpec | None] = [HowSpec(f"Follow its tracks through the {biome}", "eye", Act("reach", f"the {biome}", lair))]
-    if t:
-        out.append(HowSpec(f"Ask the hunters of {t.name}", "words", Act("talk", t.name, t.pos)))
-    when = "after dark" if s.active == "night" else "at first light"
-    out.append(HowSpec(f"Wait for it {when} and follow it home", "stealth", Act("wait", f"near the {biome}", lair)))
-    return out
-
-
-def _threat(e: Engine, sid: str, place: str) -> list[HowSpec | None]:
-    f = e.f
-    s = e.species_by(sid)
-    lair = e.lair(s)
-    t = f.town(place)
-    buts = [("Nobody knows where it sleeps.", ("lair", sid))]
-    if s.size == "large":
-        buts.append(("It is bigger than anything you have fought.", ("weapon",)))
-    out: list[HowSpec | None] = [HowSpec(f"Hunt the {s.short()} down", "force", Act("defeat", f"the {s.short()}", lair, sid), buts)]
-    poison = f.growing_near(lair or f.world.start, edible=False)
-    if poison:
-        pl = poison[0]
-        b2 = [(f"Nobody in {place} knows which plant it fears.", ("trust", f.people_of(t)))] if t else []
-        out.append(HowSpec(f"Drive it off with the smoke of {pl.colour} {pl.form}", "wit", Act("gather", f"{pl.colour} {pl.form}", None, pl.id), b2))
-    out.append(HowSpec(f"Lead it far from {place}, into the wild", "nimble", Act("reach", "its hunting ground", lair),
-                       [("Nobody knows where it sleeps.", ("lair", sid))]))
-    return out
-
-
-def _weapon(e: Engine) -> list[HowSpec | None]:
-    f = e.f
-    out: list[HowSpec | None] = []
-    if f.ancient:
-        r = f.ancient[0]
-        out.append(HowSpec(f"Search {r.name} for a weapon of the Ancients", "eye", Act("search", r.name, r.pos),
-                           [(f"The halls of {r.name} are sealed.", ("seal", r.name))]))
-    smiths = [c for c in f.peoples if "tools" in c.craft or "copper" in c.craft]
-    if smiths:
-        c = smiths[0]
-        t = (f.towns_of(c.index) or f.towns)[0]
-        out.append(HowSpec(f"Have the {c.name} of {t.name} forge you a spear", "gift", Act("bring", t.name, t.pos),
-                           [(f"The {c.name} want something worthy in return.", ("gift", c.index))]))
-    out.append(HowSpec("Lay a trap at a narrow pass", "wit", Act("wait", "at a pass")))
-    return out
-
-
-def _uncover(e: Engine, name: str) -> list[HowSpec | None]:
-    f = e.f
-    r = next(x for x in f.ancient if x.name == name)
-    out: list[HowSpec | None] = [HowSpec(f"Search {name} to its depths", "eye", Act("search", name, r.pos),
-                                         [("The way in is sealed.", ("seal", name))])]
-    if f.stones:
-        st = f.nearest(f.stones, r.pos)
-        out.append(HowSpec(f"Read the stones that name {name}", "wit", Act("read", f"the stone {st.name}", st.pos),
-                           [("The Ancients wrote in a tongue nobody speaks now.", ("tongue", -1))]))
-    guards = [h for h in f.hunters if set(h.biomes) & f.biomes_near(r.pos, 3)]
-    if guards:
-        g = guards[0]
-        out.append(HowSpec(f"Follow the {g.short()} that goes in and out of {name}", "stealth", Act("reach", name, r.pos),
-                           [(f"The {g.short()} does not like to be followed.", ("threat", g.id, name))]))
-    return out
-
-
-def _seal(e: Engine, name: str) -> list[HowSpec | None]:
-    f = e.f
-    r = next(x for x in f.ancient if x.name == name)
-    out: list[HowSpec | None] = [HowSpec("Force the seal", "force", Act("search", name, r.pos))]
-    if f.stones:
-        st = f.nearest(f.stones, r.pos)
-        out.append(HowSpec(f"Find the opening word on the stone {st.name}", "wit", Act("read", f"the stone {st.name}", st.pos),
-                           [("The word is in the tongue of the Ancients.", ("tongue", -1))]))
-    out.append(HowSpec("Find a crack the builders missed", "luck", Act("search", name, r.pos)))
-    return out
-
-
-def _resettle(e: Engine, p: int, name: str) -> list[HowSpec | None]:
-    f = e.f
-    s = f.fallen_town(name)
-    out: list[HowSpec | None] = []
-    den = [h for h in f.hunters if set(h.biomes) & f.biomes_near(s.pos, 3)]
-    out.append(HowSpec(f"Clear the ruins of {name}", "force", Act("search", name, s.pos),
-                       [(f"A {den[0].short()} has made its home among the stones.", ("threat", den[0].id, name))] if den else []))
-    if s.fallen_to is not None and s.fallen_to != p and f.towns_of(s.fallen_to):
-        t = f.towns_of(s.fallen_to)[0]
-        out.append(HowSpec(f"Win back the right to {name} from the {f.name(s.fallen_to)}", "words", Act("talk", t.name, t.pos),
-                           [(f"The {f.name(s.fallen_to)} still hold that {name} was theirs to burn.", ("end_feud", *sorted((p, s.fallen_to))))]))
-    if f.stones:
-        st = f.nearest(f.stones, s.pos)
-        out.append(HowSpec(f"Find the old boundary stone of {name}", "wit", Act("read", f"the stone {st.name}", st.pos),
-                           [(f"The boundary is written in the old {f.name(p)} script.", ("tongue", p))]))
-    exiles = [t for t in f.towns if p in t.peoples and f.people_of(t) != p]
-    if exiles:
-        t = exiles[0]
-        out.append(HowSpec(f"Gather the {f.name(p)} families scattered in {t.name}", "words", Act("talk", t.name, t.pos),
-                           [(f"The {f.name(p)} of {t.name} have made a life there, and fear to lose it.", ("trust", p))]))
-    return out
-
-
-def _feed(e: Engine, name: str) -> list[HowSpec | None]:
-    f = e.f
-    t = f.town(name)
-    p = f.people_of(t)
-    out: list[HowSpec | None] = []
-    food = f.growing_near(t.pos, edible=True)
-    if food:
-        pl = food[0]
-        like = [q for q in f.flora if not q.edible and q.form == pl.form and q.id != pl.id]
-        buts = [(f"They fear it: it looks just like the {like[0].colour} {like[0].form}, which is poison.", ("trust", p))] if like else []
-        out.append(HowSpec(f"Show them that the {pl.colour} {pl.form} is good to eat", "wit",
-                           Act("gather", f"{pl.colour} {pl.form}", None, pl.id), buts))
-    if f.grazers:
-        g = f.grazers[0]
-        out.append(HowSpec(f"Hunt {g.short()}s for their stores", "nimble", Act("defeat", f"a {g.short()}", e.lair(g, t.pos), g.id)))
-    others = [o for o in f.towns if o.name != name]
-    if others:
-        o = f.nearest(others, t.pos)
-        q = f.people_of(o)
-        buts = []
-        threat = [h for h in f.hunters if set(h.biomes) & f.biomes_near(o.pos, 4)]
-        if threat:
-            buts.append((f"The road to {o.name} crosses the hunting ground of a {threat[0].short()}.", ("threat", threat[0].id, o.name)))
-        if q != p and any({s.culture, s.fallen_to} == {p, q} for s in f.fallen):
-            buts.append((f"The {f.name(q)} of {o.name} will not trade with the {f.name(p)}.", ("end_feud", *sorted((p, q)))))
-        out.append(HowSpec(f"Open the road to {o.name} for trade", "words", Act("reach", o.name, o.pos), buts))
-    return out
-
-
-def _gift(e: Engine, p: int) -> list[HowSpec | None]:
-    f = e.f
-    out: list[HowSpec | None] = []
-    for c in f.peoples:
-        if c.index != p and f.towns_of(c.index):
-            t = f.towns_of(c.index)[0]
-            out.append(HowSpec(f"Trade for {c.craft} in {t.name}", "gift", Act("bring", c.craft, t.pos),
-                               [(f"The {c.name} want {f.peoples[p].craft} in return.", ("gift", c.index))]))
-            break
-    if f.ancient:
-        r = f.ancient[-1]
-        out.append(HowSpec(f"Search {r.name} for something old and beautiful", "luck", Act("search", r.name, r.pos)))
-    sweet = [q for q in f.flora if q.edible and q.layer in FOOD_LAYERS]
-    if sweet:
-        q = sweet[0]
-        out.append(HowSpec(f"Gather {q.colour} {q.form}, which do not grow near them", "eye",
-                           Act("gather", f"{q.colour} {q.form}", None, q.id)))
-    return out
-
-
-def _river(e: Engine, name: str) -> list[HowSpec | None]:
-    f = e.f
-    river = next(r for r in f.world.rivers if r.name == name)
-    mid = river.path[len(river.path) // 2]
-    out: list[HowSpec | None] = [HowSpec(f"Ford the {name} where it runs shallow", "force", Act("reach", f"the {name}", mid))]
-    bridge = [t for t in river.path if t in f.world.roads]
-    if bridge:
-        out.append(HowSpec("Find the bridge where the road crosses it", "eye", Act("reach", "the bridge", bridge[0])))
-    wood = [p for p in f.flora if p.layer in ("canopy", "water")]
-    if wood:
-        p = wood[0]
-        out.append(HowSpec(f"Build a raft from {p.colour} {p.form}", "wit", Act("gather", f"{p.colour} {p.form}", None, p.id)))
-    out.append(HowSpec("Swim it at night, when it runs slow", "nimble", Act("wait", "for the night by the river", mid)))
-    return out
-
-
-def _mountains(e: Engine, where: tuple[int, int]) -> list[HowSpec | None]:
-    f = e.f
-    out: list[HowSpec | None] = []
-    buts = []
-    if f.world.planet is not None and f.world.planet.air == "thin":
-        buts.append(("The air up there is too thin for a body that is still new.", ("journey", "the high passes")))
-    out.append(HowSpec("Climb straight over the ridge", "force", Act("reach", "the ridge", where), buts))
-    out.append(HowSpec("Find the pass the caravans use", "eye", Act("reach", "the pass", where)))
-    t = f.nearest(f.towns, where)
-    if t:
-        p = f.people_of(t)
-        out.append(HowSpec(f"Hire a {f.name(p)} guide in {t.name}", "words", Act("talk", t.name, t.pos),
-                           [(f"The guides of {t.name} want {f.peoples[p].craft} for their trouble.", ("gift", p))]))
-    return out
-
-
-def _journey(e: Engine, target: str) -> list[HowSpec | None]:
-    f = e.f
-    out: list[HowSpec | None] = []
-    food = [p for p in f.flora if p.edible and p.layer in FOOD_LAYERS]
-    if food:
-        p = food[0]
-        out.append(HowSpec(f"Fill your bag with {p.colour} {p.form}, which keeps", "eye", Act("gather", f"{p.colour} {p.form}", None, p.id)))
-    if f.towns:
-        t = f.towns[0]
-        out.append(HowSpec(f"Buy travel food in {t.name}", "gift", Act("bring", "something to trade", t.pos)))
-    if f.world.roads:
-        out.append(HowSpec("Go by the roads, from village to village", "patience", Act("wait", "a few more days on the road")))
-    out.append(HowSpec("Go light and fast, and hunt on the way", "nimble", Act("wait", "on the way")))
-    return out
-
-
-RULES = {
-    "end_feud": _end_feud, "trust": _trust, "tongue": _tongue, "record": _record, "prove": _prove, "lair": _lair,
-    "threat": _threat, "weapon": lambda e: _weapon(e), "uncover": _uncover, "seal": _seal, "resettle": _resettle,
-    "feed": _feed, "gift": _gift, "river": _river, "mountains": _mountains, "journey": _journey,
-}
-
-
-# --- the root: the planet's sharpest tension ----------------------------------------
-def tensions(e: Engine) -> list[tuple[float, tuple, str]]:
-    f = e.f
-    out: list[tuple[float, tuple, str]] = []
-    pairs: dict[tuple[int, int], int] = {}
-    for s in f.world.settlements:
-        if s.fallen is not None and s.fallen_to is not None and s.fallen_to != s.culture:
-            pairs[tuple(sorted((s.culture, s.fallen_to)))] = pairs.get(tuple(sorted((s.culture, s.fallen_to))), 0) + 1
-        if s.fallen is None and s.peoples and s.peoples[0] != s.culture:
-            pairs[tuple(sorted((s.culture, s.peoples[0])))] = pairs.get(tuple(sorted((s.culture, s.peoples[0]))), 0) + 1
-    for (a, b), n in pairs.items():
-        if f.towns_of(a) and f.towns_of(b):
-            out.append((2.0 + n, ("end_feud", a, b), f"{n} fire(s) and conquest(s) between the {f.name(a)} and the {f.name(b)} in the chronicle"))
-    for t in f.towns:
-        for s in f.threats_to(t.pos)[:1]:
-            if e.lair(s, t.pos):
-                out.append((1.5, ("threat", s.id, t.name), f"a {s.size} {s.short()} hunts around {t.name}"))
-    for s in f.fallen:
-        if f.towns_of(s.culture):
-            out.append((1.5, ("resettle", s.culture, s.name), f"the {f.name(s.culture)} lost {s.name} in year {s.fallen}"))
-    for r in f.ancient:
-        out.append((1.2, ("uncover", r.name), f"a signal from the ruin {r.name}"))
-    for t in f.towns:
-        if f.world.biome_at(*t.pos) in ("tundra", "taiga", "desert", "beach"):
-            out.append((1.0, ("feed", t.name), f"{t.name} stands on poor land ({f.world.biome_at(*t.pos)})"))
-    # a kind of tension weighs the same however many towns or ruins offer it
-    count: dict[str, int] = {}
-    for _w, key, _t in out:
-        count[key[0]] = count.get(key[0], 0) + 1
-    return [(w / count[key[0]], key, t) for w, key, t in out]
-
-
-MIN_WHATS = 7  # a run's quest must be a real graph, not a single errand
-
-
-def generate(world: World, species: list[Species], event_seed: int) -> Quest:
-    """The run's one quest: the planet's tensions, drawn by weight, until one grows into a full graph."""
-    e = Engine(world, species, event_seed)
-    options = tensions(e)
-    if not options:
-        raise ValueError("this planet offers no tension to build a quest on")
-    best: Quest | None = None
-    while options:
-        i = e.r.choices(range(len(options)), weights=[w for w, _k, _t in options])[0]
-        _w, key, why = options.pop(i)
-        e.whats, e.hows, e.by_key = {}, {}, {}
-        root = e.what(key, 0, ())
-        q = Quest(world.seed, event_seed, why, root, e.whats, e.hows)
-        if best is None or len(q.whats) > len(best.whats):
-            best = q
-        if len(q.whats) >= MIN_WHATS:
-            break
-    assert best is not None
-    return best
-
-
 def _ranges(world: World) -> dict[tuple[int, int], tuple[int, int]]:
-    """Each mountain tile, mapped to the first tile of its range (tiles that touch are one range)."""
     out: dict[tuple[int, int], tuple[int, int]] = {}
     for y in range(world.height):
         for x in range(world.width):
@@ -727,6 +245,376 @@ def _ranges(world: World) -> dict[tuple[int, int], tuple[int, int]]:
                         out[n] = (x, y)
                         stack.append(n)
     return out
+
+
+# --- problems: what is wrong on this planet, and the fixes each allows ----------------------------------------------
+@dataclass
+class Problem:
+    key: tuple
+    text: str
+    why: str
+    weight: float
+    fixes: list[Fix]
+
+
+def problems(f: Facts, r: random.Random) -> list[Problem]:
+    out: list[Problem] = []
+    w = f.world
+    for t in f.towns:
+        p = f.people_of(t)
+        P = f.name(p)
+        biome = w.biome_at(*t.pos)
+        toxic = [pl for pl in f.plants_near(t.pos, 3) if not pl.edible]
+        if toxic:
+            pl = toxic[0]
+            m = f.material(f"m:{pl.id}")
+            out.append(Problem(("well", t.name), f"Clean the poisoned well of {t.name}",
+                               f"The {m.name} that grow around {t.name} have seeped into its water; the {P} are falling sick.", 1.2, [
+                Fix(f"Filter the water of {t.name}", "Intellect", Act("bring", "a filter to the well", t.pos), [Need("A filter needs something that soaks up the poison.", have(("absorbent", 5)))]),
+                Fix(f"Burn the {m.name} out around the well", "Vigor", Act("burn", f"the {m.name}", t.pos), [Need("They will not burn without fuel.", have(("flammable", 6)))]),
+                Fix(f"Brew a cure for the sick of {t.name}", "Intellect", Act("bring", "the cure", t.pos), [Need("A cure needs a healing herb.", have(("healing", 5)))]),
+                Fix("Dig a new well upstream", "Vigor", Act("dig", "a well", t.pos), [Need("The ground is stone; you need a hard tool.", have(("hard", 6), ("sharp", 3)))]),
+            ]))
+        out.append(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
+            Fix("Make a healing draught", "Intellect", Act("bring", "the draught", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
+            Fix("Keep the elder warm through the crisis", "Attention", Act("wait", "by the bed", t.pos), [Need("A blanket must be warm and soft.", have(("warm", 5), ("soft", 4)))]),
+            Fix("Fetch healers of another people", "Presence", Act("talk", "the healers", t.pos),
+                [Need("The healers of the other peoples will not come for a stranger.", ("trust", (p + 1) % len(f.peoples)))]),
+        ]))
+        for s in f.hunters_near(t.pos, 5)[:1]:
+            out.append(Problem(("beast", s.id, t.name), f"Stop the {s.short()} that raids {t.name}",
+                               f"A {s.size} {s.short()} with {s.coat} comes out {'at any hour' if s.active == 'any' else 'by ' + s.active} and takes the {P}'s herds.", 1.3, [
+                Fix("Catch it in a net", "Agility", Act("trap", f"the {s.short()}"), [Need("A net must be sticky and strong.", have(("sticky", 5), ("fibrous", 5))), Need("You must know where it passes.", ("lair", s.id))]),
+                Fix("Hunt it down", "Vigor", Act("defeat", f"the {s.short()}"), [Need("Its hide turns a common blade.", have(("sharp", 6))), Need("You must find where it sleeps.", ("lair", s.id))]),
+                Fix(f"Lure it away from {t.name} with a strong smell", "Stealth", Act("lure", f"the {s.short()}"), [Need("You need a smell it cannot resist.", have(("scented", 6)))]),
+                Fix("Scare it off with a terrible noise", "Presence", Act("scare", f"the {s.short()}", t.pos), [Need("You need something that rings loud.", have(("resonant", 6)))]),
+            ]))
+        if biome in COLD or (w.planet is not None and w.planet.tilt > 0.6):
+            out.append(Problem(("cold", t.name), f"Get {t.name} through the coming winter",
+                               f"{t.name} stands in the {biome}; the last winter killed the old and the young.", 1.0, [
+                Fix("Lay in fuel for the winter", "Vigor", Act("bring", "fuel", t.pos), [Need("You need something that burns long.", have(("flammable", 6)))]),
+                Fix("Make warm clothes for the children", "Intellect", Act("bring", "clothes", t.pos), [Need("Clothes must be warm and soft.", have(("warm", 5), ("soft", 5)))]),
+                Fix("Seal the houses against the wind", "Attention", Act("seal", "the houses", t.pos), [Need("The seal must keep the wet out and stick.", have(("waterproof", 5), ("sticky", 4)))]),
+            ]))
+        if biome in ("desert", "tundra", "beach", "hills"):
+            edible = [pl for pl in f.plants_near(t.pos, 6) if pl.edible]
+            out.append(Problem(("famine", t.name), f"Feed {t.name} until the harvest",
+                               f"The {biome} gives little, and the stores of {t.name} are empty.", 1.0, [
+                Fix("Bring in food", "Perception", Act("bring", "food", t.pos), [Need("Food must be filling.", have(("nutritious", 7)))]),
+                Fix(f"Teach them which {edible[0].kind if edible else 'plants'} are safe", "Intellect", Act("talk", t.name, t.pos),
+                    [Need("You must be sure yourself.", ("know", "safe food"))]),
+                Fix("Open trade with a richer town", "Presence", Act("reach", "a richer town"),
+                    [Need("The other peoples do not trade with the hungry.", ("trust", (p + 1) % len(f.peoples)))]),
+            ]))
+        out.append(Problem(("bell", t.name), f"Mend the great bell of {t.name}",
+                           f"The {P} call the seasons with a bell; it cracked in the last frost, and they will not sow without it.", 0.45, [
+            Fix("Cast a new voice for the bell", "Intellect", Act("bring", "a new bell", t.pos), [Need("A bell needs something that rings.", have(("resonant", 7)))]),
+            Fix("Glue the crack shut", "Agility", Act("mend", "the bell", t.pos), [Need("The glue must be strong and hard when set.", have(("sticky", 6), ("hard", 4)))]),
+        ]))
+    for river in w.rivers:
+        bridges = [p for p in river.path if p in w.roads and p in f.reach]
+        if bridges:
+            b = bridges[0]
+            t = f.nearest(f.towns, b)
+            out.append(Problem(("bridge", river.name), f"Rebuild the bridge over the {river.name}",
+                               f"The bridge near {t.name if t else 'the road'} fell in the spring flood; {t.name if t else 'the town'} is cut off.", 1.1, [
+                Fix("Rebuild it with beams and lashings", "Vigor", Act("build", "the bridge", b), [Need("Beams must be hard, lashings strong.", have(("hard", 5), ("fibrous", 5)))]),
+                Fix("Run a ferry until it is rebuilt", "Intellect", Act("build", "a ferry", b), [Need("A ferry must float.", have(("buoyant", 6)))]),
+                Fix("Find the old ford the elders speak of", "Perception", Act("reach", "the ford", b), [Need("Only the old ones remember where it was.", ("know", "the ford"))]),
+            ]))
+    for rn in f.ancient:
+        wet = any(math.dist(rn.pos, p) <= 3 for p in w.river_at) or w.biome_at(*rn.pos) in WET
+        if wet:
+            out.append(Problem(("flooded", rn.name), f"Reach the drowned halls of {rn.name}",
+                               "Your ship picked up a signal from under the water that fills the ruin.", 1.0, [
+                Fix("Float down through the halls", "Agility", Act("search", rn.name, rn.pos), [Need("You need something that floats you.", have(("buoyant", 7)))]),
+                Fix("Dig a channel and drain them", "Vigor", Act("dig", "a channel", rn.pos), [Need("The rock needs a hard, sharp tool.", have(("hard", 6), ("sharp", 4)))]),
+                Fix("Seal a pocket of air and dive", "Stealth", Act("search", rn.name, rn.pos), [Need("The seal must keep water out.", have(("waterproof", 7)))]),
+            ]))
+        out.append(Problem(("dark", rn.name), f"Find what calls from the depths of {rn.name}",
+                           "Your ship picked up a faint, patterned signal from the dark under the ruin.", 1.0, [
+            Fix("Light your way down", "Perception", Act("search", rn.name, rn.pos), [Need("Fire dies down there: you need a cold light.", have(("glowing", 6)))]),
+            Fix("Feel your way by the echoes", "Attention", Act("search", rn.name, rn.pos), [Need("You need something that rings true.", have(("resonant", 5)))]),
+            Fix("Open the singing door at the bottom", "Intellect", Act("read", "the door", rn.pos), [Need("The door answers only to the Ancients' word.", ("know", "the Ancient word"))]),
+        ]))
+    pairs: dict[tuple[int, int], list] = {}
+    for s in w.settlements:
+        if s.fallen is not None and s.fallen_to is not None and s.fallen_to != s.culture:
+            pairs.setdefault(tuple(sorted((s.culture, s.fallen_to))), []).append(s)
+    for (a, b), fires in pairs.items():
+        if not (f.towns_of(a) and f.towns_of(b)):
+            continue
+        fire = max(fires, key=lambda s: s.fallen)
+        A, B = f.name(a), f.name(b)
+        out.append(Problem(("feud", a, b), f"End the feud between the {A} and the {B}",
+                           f"In year {fire.fallen} the {f.name(fire.fallen_to)} burned {fire.name}; the roads between them are still empty.", 1.5, [
+            Fix("Bring both elders to one fire", "Presence", Act("talk", "both elders"), [Need(f"The {A} must trust you.", ("trust", a)), Need(f"So must the {B}.", ("trust", b))]),
+            Fix("Seal the peace with gifts", "Presence", Act("bring", "gifts"), [Need(f"The {A} value what is {f.values(a)}.", have((f.values(a), 6))),
+                                                                           Need(f"The {B} value what is {f.values(b)}.", have((f.values(b), 6)))]),
+            Fix(f"Show both what really burned {fire.name}", "Intellect", Act("search", fire.name, fire.pos),
+                [Need("The ashes are cold and the night is long.", have(("glowing", 4))), Need(f"The record is in the {f.name(fire.culture)} tongue.", ("know", f"tongue:{fire.culture}"))]),
+        ]))
+    for s in f.fallen:
+        if f.towns_of(s.culture):
+            out.append(Problem(("rebuild", s.name), f"Help the {f.name(s.culture)} rebuild {s.name}",
+                               f"{s.name} burned in year {s.fallen}; its people still sing about it.", 0.9, [
+                Fix("Raise new walls", "Vigor", Act("build", "walls", s.pos), [Need("Walls need hard stone and a mortar that sticks.", have(("hard", 6), ("sticky", 5)))]),
+                Fix("Roof the old hall first", "Agility", Act("build", "a roof", s.pos), [Need("A roof must shed the rain.", have(("waterproof", 6), ("fibrous", 4)))]),
+                Fix(f"Win back the right to it from the {f.name(s.fallen_to)}", "Presence", Act("talk", f"the {f.name(s.fallen_to)}"),
+                    [Need(f"The {f.name(s.fallen_to)} still hold it was theirs to burn.", ("trust", s.fallen_to))]),
+            ]))
+    return out
+
+
+# --- the engine --------------------------------------------------------------------
+class Engine:
+    def __init__(self, world: World, species: list[Species], event_seed: int) -> None:
+        self.world = world
+        self.f = Facts(world, species)
+        self.r = rng.stream(event_seed, "questgen")
+        self.reset()
+        self.lairs: dict[str, tuple[int, int] | None] = {}
+
+    def reset(self) -> None:
+        self.whats: dict[int, What] = {}
+        self.hows: dict[int, How] = {}
+        self.by_key: dict[tuple, int] = {}
+        self.crossed: set[tuple] = set()  # rivers, ranges and long roads already in the graph
+
+    def lair(self, s: Species) -> tuple[int, int] | None:
+        if s.id not in self.lairs:
+            tiles = sorted(p for p in self.f.reach if self.world.biome_at(*p) in s.biomes and p not in self.world.landmarks
+                           and 5 <= math.dist(p, self.world.start) <= 24)
+            self.lairs[s.id] = self.r.choice(tiles) if tiles else None
+        return self.lairs[s.id]
+
+    def way(self, pos) -> list[Need]:
+        """What lies on the real walking path to a place: each crossing once per quest."""
+        if pos is None or pos not in self.f.reach:
+            return []
+        w, out = self.world, []
+        path = self.f.path(pos)
+        river = next((w.river_at[t] for t in path if t in w.river_at and t not in w.roads), None)
+        if river is not None and ("cross", river.name) not in self.crossed:
+            self.crossed.add(("cross", river.name))
+            out.append(Need(f"The {river.name} runs across the way, and there is no bridge on it.", ("cross", river.name)))
+        high = [t for t in path if t in self.f.ranges]
+        if len(high) >= 3:
+            rid = self.f.ranges[high[0]]
+            if ("range", rid) not in self.crossed:
+                self.crossed.add(("range", rid))
+                out.append(Need("The only way there climbs over the mountains.", ("range", rid)))
+        if self.f.cost[pos] > 30 and ("journey",) not in self.crossed:
+            self.crossed.add(("journey",))
+            out.append(Need(f"It is {round(self.f.cost[pos] * 1.3 / 24 + 0.5)} days away, through land that feeds nobody.", ("journey",)))
+        return out
+
+    def what(self, key: tuple, depth: int, above: tuple, fixes: list[Fix] | None = None, text: str = "", why: str = "") -> int:
+        if key in self.by_key:
+            return self.by_key[key]
+        if fixes is None:
+            text, why, fixes = self.rule(key)
+        wid = len(self.whats) + 1
+        node = What(wid, key, text, why, depth)
+        self.whats[wid] = node
+        self.by_key[key] = wid
+        fixes = list(fixes)
+        self.r.shuffle(fixes)
+        for fix in fixes[:HOWS_PER_WHAT[min(depth, MAX_DEPTH)]]:
+            hid = len(self.hows) + 1
+            how = How(hid, fix.text, fix.stat.lower(), fix.stat, (4 if depth == 0 else 3) + self.r.randint(0, 2), fix.act)
+            self.hows[hid] = how
+            node.hows.append(hid)
+            needs = list(fix.needs) + (self.way(fix.act.pos) if depth <= 3 else [])
+            for need in needs:
+                if depth >= MAX_DEPTH:
+                    break
+                if need.key in above or need.key == key:
+                    how.buts.append(But(f"{need.text} But that is what you are trying to get: a circle.", circular=True,
+                                        stat=self.r.choice(["Presence", "Intellect", "Luck"]), dc=5))
+                    continue
+                how.buts.append(But(need.text, self.what(need.key, depth + 1, above + (key,))))
+        return wid
+
+    # generic rules -------------------------------------------------------------------
+    def rule(self, key: tuple) -> tuple[str, str, list[Fix]]:
+        return getattr(self, "rule_" + key[0])(*key[1:])
+
+    def rule_have(self, *reqs) -> tuple[str, str, list[Fix]]:
+        f = self.f
+        fixes: list[Fix] = []
+        ok = [m for m in f.materials if all(m.props.get(p, 0) >= n for p, n in reqs)]
+        self.r.shuffle(ok)
+        for m in ok[:3]:
+            fixes.append(self.source(m))
+        for c in f.peoples:
+            gives = CRAFT_GIVES.get(c.craft, [])
+            if all(p in gives for p, _n in reqs) and f.towns_of(c.index):
+                t = f.towns_of(c.index)[0]
+                fixes.append(Fix(f"Trade for {c.craft} in {t.name}", "Presence", Act("trade", c.craft, t.pos),
+                                 [Need(f"The {c.name} ask for something {f.values(c.index)} in return.", have((f.values(c.index), 4)))]))
+                break
+        if len(reqs) == 2:
+            fixes.append(Fix("Bind two materials into one", "Intellect", Act("craft", req_text(reqs)),
+                             [Need(f"First, something {reqs[0][0]}.", have(reqs[0])), Need(f"Then something {reqs[1][0]}.", have(reqs[1]))]))
+        if not fixes:
+            fixes.append(Fix(f"Search the wild for anything {req_text(reqs)}", "Luck", Act("search", "the wild")))
+        names = ", ".join(m.text() for m in ok[:3]) or "nothing on this planet alone"
+        return f"Get something {req_text(reqs)}", f"On this planet: {names}.", fixes
+
+    def source(self, m: Material) -> Fix:
+        f = self.f
+        if m.kind == "plant":
+            plant = next(p for p in f.flora if p.id == m.source)
+            spots = sorted(f.where[plant.id], key=lambda t: f.cost[t])
+            pos = spots[0] if spots else None
+            needs = []
+            if pos is None:
+                return Fix(f"Find where the {m.name} grow", "Luck", Act("search", "the wild"))
+            if m.props.get("toxic", 0) >= 6:
+                needs.append(Need(f"The {m.name} burn bare skin.", have(("waterproof", 4))))
+            for s in f.hunters_near(pos, 2)[:1]:
+                if ("past", s.id) in self.crossed:
+                    continue
+                self.crossed.add(("past", s.id))
+                needs.append(Need(f"A {s.short()} hunts where they grow.", ("past", s.id)))
+            biome = self.world.biome_at(*pos)
+            return Fix(f"Gather {m.name} in the {biome}", "Perception", Act("gather", m.name, pos, m.id), needs)
+        s = next(x for x in f.species if x.id == m.source)
+        needs = [Need(f"You must find a {s.short()} first.", ("lair", s.id))]
+        if s.size == "large" and "sharp" not in dict(m.props):
+            needs.append(Need(f"A {s.size} {s.short()} will not fall to a bare hand.", have(("sharp", 5))))
+        stat = "Vigor" if s.temperament == "aggressive" else "Agility"
+        return Fix(f"Take the {m.name.split(s.noun + ' ')[-1]} of a {s.short()}", stat, Act("defeat", f"a {s.short()}", self.lair(s), s.id), needs)
+
+    def rule_trust(self, p: int) -> tuple[str, str, list[Fix]]:
+        f = self.f
+        c = f.peoples[p]
+        t = (f.towns_of(p) or f.towns)[0]
+        fixes = [
+            Fix(f"Bring the {c.name} a gift", "Presence", Act("bring", "a gift", t.pos),
+                [Need(f"The {c.name} live in {c.homes}: they prize what is {f.values(p)}.", have((f.values(p), 6)))]),
+            Fix(f"Speak to the {c.name} in their tongue", "Intellect", Act("talk", t.name, t.pos), [Need("You do not know it.", ("know", f"tongue:{p}"))]),
+            Fix(f"Honour their custom: they {c.customs[0]}", "Presence", Act("talk", t.name, t.pos)),
+        ]
+        own = [k for k in (("well", t.name), ("fever", t.name), ("cold", t.name), ("bell", t.name)) if k in self.problem_keys]
+        if own:
+            k = own[0]
+            pr = self.problem_by[k]
+            fixes.append(Fix(f"Help {t.name} first", "Vigor", Act("talk", t.name, t.pos), [Need(pr.why, k)]))
+        return f"Win the trust of the {c.name}", f"{c.race.description()} They {c.customs[1]}.", fixes
+
+    def rule_know(self, what: str) -> tuple[str, str, list[Fix]]:
+        f = self.f
+        if what.startswith("tongue:"):
+            p = int(what.split(":")[1])
+            c = f.peoples[p]
+            t = (f.towns_of(p) or f.towns)[0]
+            fixes = [Fix(f"Listen in the market of {t.name} for days", "Attention", Act("wait", "in the market", t.pos), [Need("They fall silent when a stranger listens.", ("trust", p))])]
+            signs = [s for s in f.signs if s.culture == p]
+            if signs:
+                fixes.append(Fix("Puzzle out their signposts against the places you know", "Intellect", Act("read", "a signpost", signs[0].pos)))
+            fixes.append(Fix(f"Travel with a {c.name} caravan", "Presence", Act("reach", "the road")))
+            return f"Learn the {c.name} tongue", f"Their words: {', '.join(c.language.word_for(x) for x in ('friend', 'water', 'fire'))}...", fixes
+        if what == "the Ancient word":
+            fixes = [Fix(f"Read the stone {st.name}", "Intellect", Act("read", f"the stone {st.name}", st.pos)) for st in f.stones[:2]]
+            fixes.append(Fix("Listen to the hum of the ruin at night", "Attention", Act("wait", "a night in the ruin")))
+            return "Learn the word that opens the Ancients' doors", "It is carved on the standing stones, if anyone could read them.", fixes
+        if what == "safe food":
+            return "Find out which plants are safe", "Some look alike, and one kind kills.", [
+                Fix("Taste a little of each, and wait", "Luck", Act("eat", "a little of each")),
+                Fix("Watch what the grazers eat", "Perception", Act("wait", "near a herd")),
+            ]
+        return f"Find out about {what}", "Only the old ones remember.", [
+            Fix("Ask the oldest in the nearest town", "Presence", Act("talk", "the elders")),
+            Fix("Search the old maps of the signposts", "Intellect", Act("read", "the signposts")),
+        ]
+
+    def rule_lair(self, sid: str) -> tuple[str, str, list[Fix]]:
+        s = next(x for x in self.f.species if x.id == sid)
+        lair = self.lair(s)
+        biome = self.world.biome_at(*lair) if lair else s.biomes[0]
+        when = "after dark" if s.active == "night" else "at first light"
+        hours = "at any hour" if s.active == "any" else f"by {s.active}"
+        fixes = [
+            Fix(f"Follow its tracks through the {biome}", "Perception", Act("reach", f"the {biome}", lair)),
+            Fix(f"Wait for it {when} and follow it home", "Stealth", Act("wait", f"in the {biome}", lair)),
+        ]
+        if s.temperament == "aggressive":
+            fixes.append(Fix("Bait it with something it loves", "Intellect", Act("wait", "by the bait", lair),
+                             [Need("You need a strong smell.", have(("scented", 4)))]))
+        else:
+            fixes.append(Fix("Ask the herders where it beds down", "Presence", Act("talk", "the herders")))
+        return f"Find where the {s.short()} sleeps", f"It roams the {', '.join(s.biomes)} {hours}.", fixes
+
+    def rule_past(self, sid: str) -> tuple[str, str, list[Fix]]:
+        s = next(x for x in self.f.species if x.id == sid)
+        return f"Get past the {s.short()}", f"A {s.size}, {s.temperament} {s.short()} with {s.coat}.", [
+            Fix("Slip by while it hunts elsewhere", "Stealth", Act("wait", "for your moment")),
+            Fix("Fight your way through", "Vigor", Act("defeat", f"the {s.short()}"), [Need("You need a real weapon.", have(("sharp", 5)))]),
+            Fix("Mask your smell", "Intellect", Act("craft", "a mask of smells"), [Need("You need something that smells stronger than you.", have(("scented", 5)))]),
+        ]
+
+    def rule_cross(self, name: str) -> tuple[str, str, list[Fix]]:
+        river = next(r for r in self.world.rivers if r.name == name)
+        mid = river.path[len(river.path) // 2]
+        return f"Cross the {name}", "It is wide and fast.", [
+            Fix("Ford it where it runs shallow", "Vigor", Act("reach", f"the {name}", mid)),
+            Fix("Build a raft", "Intellect", Act("craft", "a raft"), [Need("A raft must float.", have(("buoyant", 5)))]),
+            Fix("Swing across on a line", "Agility", Act("craft", "a line"), [Need("The line must hold your weight.", have(("fibrous", 5), ("elastic", 3)))]),
+        ]
+
+    def rule_range(self, rid) -> tuple[str, str, list[Fix]]:
+        pl = self.world.planet
+        thin = pl is not None and pl.air == "thin"
+        return f"Get over the {pl.rock + ' ' if pl else ''}mountains", "The passes are high" + (" and the air is thin." if thin else "."), [
+            Fix("Climb straight over", "Vigor", Act("reach", "the ridge", rid), [Need("Your body is new and the cold is deep.", have(("warm", 5)))] if thin else []),
+            Fix("Find the pass the caravans use", "Perception", Act("reach", "the pass", rid)),
+            Fix("Rope up the cliff", "Agility", Act("craft", "a rope"), [Need("A rope must be strong and give a little.", have(("fibrous", 5), ("elastic", 4)))]),
+        ]
+
+    def rule_journey(self) -> tuple[str, str, list[Fix]]:
+        return "Get ready for a long road", "Food and strength run out on the way.", [
+            Fix("Carry food that keeps", "Perception", Act("gather", "food"), [Need("It must be filling.", have(("nutritious", 6)))]),
+            Fix("Go light and hunt on the way", "Agility", Act("wait", "on the way")),
+            Fix("Go by the roads, from village to village", "Presence", Act("reach", "the road")),
+        ]
+
+
+def generate(world: World, species: list[Species], event_seed: int) -> Quest:
+    """The run's one quest: a problem of the planet, drawn by weight, grown into a graph."""
+    e = Engine(world, species, event_seed)
+    probs = problems(e.f, e.r)
+    if not probs:
+        raise ValueError("this planet offers no problem to build a quest on")
+    e.problem_keys = {pr.key for pr in probs}
+    e.problem_by = {pr.key: pr for pr in probs}
+    kinds: dict[str, int] = {}
+    for pr in probs:
+        kinds[pr.key[0]] = kinds.get(pr.key[0], 0) + 1
+    best: Quest | None = None
+    options = list(probs)
+    while options:
+        i = e.r.choices(range(len(options)), weights=[pr.weight / kinds[pr.key[0]] for pr in options])[0]
+        pr = options.pop(i)
+        e.reset()
+        root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)
+        q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows)
+        if best is None or len(q.whats) > len(best.whats):
+            best = q
+        if len(q.whats) >= MIN_WHATS:
+            break
+    assert best is not None
+    return best
+
+
+def _problem_rule(e: Engine, key: tuple) -> tuple[str, str, list[Fix]]:
+    pr = e.problem_by[key]
+    return pr.text, pr.why, pr.fixes
+
+
+for _kind in ("well", "fever", "beast", "cold", "famine", "bell", "bridge", "flooded", "dark", "feud", "rebuild"):
+    setattr(Engine, "rule_" + _kind, lambda self, *args, _k=_kind: _problem_rule(self, (_k,) + args))
 
 
 # --- playing it through, for tests and examples -------------------------------------
@@ -792,7 +680,7 @@ def render(q: Quest) -> list[str]:
             out.append(f"{indent}     ({w.why})")
         for hid in w.hows:
             h = q.hows[hid]
-            out.append(f"{indent}   HOW [{h.approach}, {h.stat} {h.dc}] {h.text}  -> {h.act.text()}")
+            out.append(f"{indent}   HOW [{h.stat} {h.dc}] {h.text}  -> {h.act.text()}")
             for b in h.buts:
                 if b.circular:
                     out.append(f"{indent}      BUT {b.text}  -> dilemma: {b.stat} {b.dc}")
