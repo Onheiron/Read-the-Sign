@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from . import clock, features, grammar, items, pack, quest, rng, survival
+from . import clock, features, finds, grammar, items, pack, quest, rng, survival
 from .character import Character
 from .codex import Codex
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
@@ -329,14 +329,17 @@ class WorldScene(Scene):
             result = run()
             if self.survive and not self.state.over:
                 result = self._body(self.state.turn - before) or result
-            if result is None and (self.state.pending_rewards or self.state.ending == "pending"):
+            if result is None and (self.state.pending_rewards or self.state.pending_finds or self.state.ending == "pending"):
                 return self.resume()
             return result
 
         return wrapped
 
     def resume(self) -> Scene:
-        """Back in the world: hand over waiting rewards, or the ending."""
+        """Back in the world: hand over waiting finds and rewards, or the ending."""
+        if self.state.pending_finds and self.state.ending != "pending":
+            source, key, rarity, intro = self.state.pending_finds.pop(0)
+            return finds.FindScene(self.state, self.write, self, source, key, rarity, intro)
         if self.state.pending_rewards:
             source, key = self.state.pending_rewards.pop(0)
             return reward_scene(self.state, self.write, source, key, self)
@@ -510,9 +513,26 @@ class WorldScene(Scene):
         label = self._move_label(f)
         return "the " + label.split(" the ", 1)[1] if " the " in label else label.split(" ", 2)[-1]
 
+    def queue_find(self, source: str, key: str, intro: str) -> None:
+        """A find waits to be opened (once per key): its rarity is rolled now."""
+        if key in self.state.claimed:
+            return
+        self.state.claimed.append(key)
+        r = rng.stream(self.state.event_seed, "find-rarity", key)
+        far = math.dist(self.pos, self.world.start) / 12
+        rarity = finds.roll_rarity(source, r, self.character.mod("Luck"), far)
+        self.state.pending_finds.append([source, key, rarity, intro])
+
     def _arrival_loot(self) -> None:
-        """What a new place gives you as you reach it: rolled every time you move."""
+        """What a new place gives you as you reach it: a find, once a day for each place."""
         if not self.survive:
+            return
+        if self.loot:
+            day = clock.moment(self.state.turn).day
+            r = rng.stream(self.state.event_seed, "find-intro", str(self.state.turn))
+            intro = r.choice(["You look around the new place.", "Something here catches your eye.",
+                              "You take stock of what this place offers.", "You poke around before moving on."])
+            self.queue_find(finds.source_for(self.world, self.pos), f"find:{self.pos[0]},{self.pos[1]}:{day}", intro)
             return
         r = rng.stream(self.state.event_seed, "arrival", str(self.state.turn), f"{self.pos}")
         c = self.character
@@ -626,7 +646,11 @@ class WorldScene(Scene):
             if self.survive:
                 self.state.turn += 1
                 self.write("You spend an hour searching the area.")
-                self._find_food(0.5)
+                if self.loot:
+                    self.queue_find(finds.source_for(self.world, self.pos), f"search:{self.pos[0]},{self.pos[1]}:{self.state.roll_count}",
+                                    "Searching closely, you turn something up.")
+                else:
+                    self._find_food(0.5)
             else:
                 self.write("You take a slower look around.")
             self._new_roll()
@@ -791,8 +815,7 @@ class WorldScene(Scene):
             self._note(f"Reached the {lm.kind} {lm.name}.")
             self.state.hp = self.character.hp_max
             if self.loot:
-                self.state.claimed.append(f"village:{lm.pos}")
-                self._gift("village", f"village:{lm.pos}")
+                self.queue_find("village", f"village:{lm.pos}", "They bring out gifts for the stranger.")
                 return None
             return reward_scene(self.state, self.write, "village", f"village:{lm.pos}", self)
         return self._ambush()
@@ -886,8 +909,7 @@ class WorldScene(Scene):
                 self.write(f"They are {c.look()}. Like all the {c.name}, they {r.choice(c.customs)}.")
             if self.loot:
                 pack.teach(self, r, None, 1)
-                if t["kind"] == "caravan" or r.random() < 0.3:
-                    self._gift("traveller", f"meet:{tid}", food=False)
+                self.queue_find("traveller", f"meet:{tid}", "They open their packs and offer to trade.")
             else:
                 self._rumour(r)
             self.state.rolls, self.state.roll_ptr = [], 0
@@ -1171,9 +1193,7 @@ class WorldScene(Scene):
                     self.state.claimed.append(f"ruin:{lm.pos}")  # the quest reward replaces the ruin's
                     return None
                 if self.loot:
-                    if f"ruin:{lm.pos}" not in self.state.claimed:
-                        self.state.claimed.append(f"ruin:{lm.pos}")
-                        self._gift("ruin", f"ruin:{lm.pos}", food=False)
+                    self.queue_find("ruin", f"ruin:{lm.pos}", "Under the rubble lies a cache, untouched for years.")
                     return None
                 if self.life:
                     self.write("Behind the lintel, something old and humming is waiting for you.")

@@ -85,7 +85,17 @@ class Codex:
         name = self.plant_name(p)
         where = ", ".join(sorted(set(p.biomes)))
         self.add(p.id, cap(name), f"{cap(p.look())}; {p.trait}. Grows in: {where}.")
-        return f"Up close, these {p.look()} are like nothing you know: {p.trait}. The {self.race} word for them comes to you: {name}."
+        r = random.Random(f"{p.id}-{self.language.seed}")
+        look = r.choice([f"Up close, these {p.look()} are strange: {p.trait}.",
+                         f"You crouch by the {p.look()}. {cap(p.trait)}.",
+                         f"The {p.look()} here are new to you; {p.trait}.",
+                         f"You stop to look at the {p.look()}: {p.trait}.",
+                         f"Nothing at home looked like these {p.look()}. {cap(p.trait)}."])
+        naming = r.choice([f"The {self.race} word for them comes to you: {name}.",
+                           f"Your body knows their name in the {self.race} tongue: {name}.",
+                           f"A {self.race} word surfaces in your borrowed mind: {name}.",
+                           f"The {self.race} call them {name}."])
+        return f"{look} {naming}"
 
     def learn_eating(self, p: Plant, safe: bool) -> None:
         if not self.known(p.id):

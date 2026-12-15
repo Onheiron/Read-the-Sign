@@ -16,6 +16,7 @@ from .cards import RARITIES, SCALE
 
 QUALITY = ["worn", "plain", "sturdy", "fine", "masterwork", "fabled"]
 PACK_SIZE = 6
+FOOD_BAG = 6
 
 
 @dataclass(frozen=True)

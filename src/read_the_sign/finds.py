@@ -1,0 +1,275 @@
+"""Finds: loot opened like an egg in Birds vs Bats.
+
+Every place you reach (and every ruin you search, every creature you bring
+down, every people you meet) gives a find. A find has a rarity, rolled from
+how rich the place is, how far you are from the landing site and your
+Luck. Opening it stops the game and offers a few things to choose from:
+tools, food and discoveries. One option has the find's own rarity, the
+others roll theirs from the same table as Birds vs Bats, rarest first, no
+repeats. You take one. A run has a few rerolls (new options for the same
+find) and a few skips (leave it all).
+"""
+
+from __future__ import annotations
+
+import math
+import random
+
+from . import items, rng
+from .cards import OTHER_SLOTS, RARITIES, SCALE
+from .game import Action, Scene, Write
+from .state import RunState
+
+# How rich a place is: rarity weights, common .. mythical.
+TIERS = {
+    "open": [72, 21, 6, 1, 0, 0],  # grass, sand, tundra
+    "wild": [64, 24, 8.5, 3, 0.4, 0.04],  # woods, hills, rivers
+    "harsh": [50, 30, 14, 5, 1, 0.1],  # mountains, swamps, deserts, jungle
+    "road": [70, 22, 7, 1, 0, 0],
+    "village": [40, 42, 15, 3, 0, 0],
+    "ruin": [15, 38, 32, 12, 2.5, 0.3],
+    "traveller": [55, 32, 11, 2, 0, 0],
+    "small_creature": [72, 21, 6, 1, 0, 0],
+    "medium_creature": [55, 30, 12, 3, 0, 0],
+    "large_creature": [25, 40, 25, 8, 2, 0],
+}
+BIOME_TIER = {"grassland": "open", "beach": "open", "tundra": "open", "forest": "wild", "taiga": "wild", "hills": "wild",
+              "jungle": "harsh", "swamp": "harsh", "desert": "harsh", "mountain": "harsh", "peak": "harsh"}
+# What a find tends to hold, by where it comes from.
+KINDS = {
+    "open": {"food": 4, "tool": 1.5, "discovery": 2.5},
+    "wild": {"food": 4, "tool": 2, "discovery": 3},
+    "harsh": {"food": 3, "tool": 3, "discovery": 3},
+    "road": {"food": 2, "tool": 4, "discovery": 3},
+    "village": {"food": 3, "tool": 4, "discovery": 4},
+    "ruin": {"food": 1, "tool": 5, "discovery": 4},
+    "traveller": {"food": 3, "tool": 3, "discovery": 4},
+    "small_creature": {"food": 6, "tool": 1, "discovery": 2},
+    "medium_creature": {"food": 6, "tool": 1, "discovery": 2},
+    "large_creature": {"food": 6, "tool": 2, "discovery": 2},
+}
+TOOLS = {
+    "ruin": ["blade", "shield", "spyglass", "lantern", "satchel", "salve", "tonic"],
+    "village": ["rations", "salve", "rope", "lantern", "bedroll", "satchel", "snare", "tonic"],
+    "traveller": ["rations", "salve", "tonic", "rope", "snare", "lantern"],
+}
+DEFAULT_TOOLS = ["rope", "salve", "snare", "tonic", "blade", "bedroll", "lantern", "satchel", "shield"]
+MIN_DISCOVERY = {"lore": "common", "place": "common", "story": "uncommon", "trail": "rare"}
+FOOD_WORDS = ["handful", "bundle", "basket", "sack", "hoard", "feast"]
+
+
+def roll_rarity(source: str, r: random.Random, luck: int = 0, far: float = 0.0) -> str:
+    """A find's rarity: the tier's table, then luck and distance may make it one step rarer (never past legendary)."""
+    rarity = r.choices(RARITIES, weights=TIERS[source])[0]
+    bump = 0.04 * max(0, luck) + 0.05 * far
+    if rarity not in ("legendary", "mythical") and r.random() < bump:
+        rarity = RARITIES[RARITIES.index(rarity) + 1]
+    return rarity
+
+
+def source_for(world, pos: tuple[int, int]) -> str:
+    if pos in world.roads:
+        return "road"
+    return BIOME_TIER.get(world.biome_at(*pos), "wild")
+
+
+# --- options ------------------------------------------------------------------
+
+def _food(scene, source: str, rarity: str, r: random.Random) -> dict | None:
+    scale = SCALE[RARITIES.index(rarity)]
+    word = FOOD_WORDS[RARITIES.index(rarity)]
+    meat = getattr(scene, "_find_meat", None)
+    if source.endswith("_creature") and meat:
+        name, base = meat
+        return {"kind": "food", "rarity": rarity, "item": {"id": "food", "name": f"{word} of {name} meat",
+                                                          "food": round(base * scale), "safe": True, "uses": 1}}
+    if scene.pos in scene.world.river_at and r.random() < 0.4:
+        return {"kind": "food", "rarity": rarity, "item": {"id": "food", "name": f"{word} of river fish",
+                                                          "food": round(3 * scale), "safe": True, "uses": 1}}
+    from .flora import growing
+
+    plants = [p for p in growing(scene.world, scene.flora, scene.pos) if f"poison:{p.id}" not in scene.state.knowledge]
+    if not plants:
+        return None
+    p = r.choice(plants)
+    ref = scene.codex.ref(p) if scene.codex is not None else p.short()
+    safe = f"safe:{p.id}" in scene.state.knowledge
+    return {"kind": "food", "rarity": rarity, "item": {"id": "food", "plant": p.id, "name": f"{word} of {ref}",
+                                                      "food": round(p.food * scale), "safe": safe, "uses": 1}}
+
+
+def _tool(source: str, rarity: str, r: random.Random) -> dict:
+    item = items.make(r.choice(TOOLS.get(source, DEFAULT_TOOLS)), rarity)
+    return {"kind": "tool", "rarity": rarity, "item": item}
+
+
+def _discovery(scene, rarity: str, r: random.Random, taken: set[str]) -> dict | None:
+    """Something to learn: what is safe to eat, where a place lies, an old story, a trail toward your goal."""
+    level = RARITIES.index(rarity)
+    state, world = scene.state, scene.world
+    options = []
+    if level >= RARITIES.index("rare") and scene._pull_target() is None:
+        goal = _goal_target(scene)
+        if goal is not None and f"trail:{goal}" not in taken:
+            options.append(("trail", f"trail:{goal}", "a trail toward your goal"))
+    for p in getattr(scene, "flora", []):
+        if f"safe:{p.id}" in state.knowledge or f"poison:{p.id}" in state.knowledge or f"lore:{p.id}" in taken:
+            continue
+        ref = scene.codex.ref(p) if scene.codex is not None else p.short()
+        options.append(("lore", f"lore:{p.id}", f"whether the {ref} are safe to eat"))
+    for lm in world.landmarks.values():
+        key = f"gossip:{lm.pos[0]},{lm.pos[1]}"
+        if lm.kind in ("village", "town", "ruin") and key not in state.knowledge and key not in taken and lm.pos != scene.pos:
+            options.append(("place", key, "the way to a " + ("ruin" if lm.kind == "ruin" else lm.kind)))
+    if level >= 1:
+        for i, line in enumerate(world.chronicle):
+            if f"story:{i}" not in state.knowledge and f"story:{i}" not in taken:
+                options.append(("story", f"story:{i}", "an old story of this land"))
+                break
+    options = [o for o in options if RARITIES.index(MIN_DISCOVERY[o[0]]) <= level]
+    if not options:
+        return None
+    # rarer finds favour the bigger discoveries
+    weights = [{"lore": 3, "place": 3, "story": 2, "trail": 4}[o[0]] * (1 + level * (o[0] in ("trail", "story"))) for o in options]
+    kind, key, label = r.choices(options, weights=weights)[0]
+    return {"kind": "discovery", "rarity": rarity, "what": kind, "key": key, "label": label}
+
+
+def _goal_target(scene) -> str | None:
+    from . import quest
+
+    if scene.story is None:
+        return None
+    for step in quest.open_steps(scene.story, scene.state):
+        if step.main and step.target and "," in step.target:
+            return step.target
+    return None
+
+
+def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
+    """The options of a find: one of its rarity, the rest rolled from OTHER_SLOTS, rarest first, no repeats."""
+    c = scene.character
+    count = 3 + (c.mod("Perception") >= 2)
+    kinds = dict(KINDS[source])
+    kinds["discovery"] *= max(0.5, 1 + 0.25 * c.mod("Intellect"))
+    out: list[dict] = []
+    seen: set[str] = set()
+    rarities = [rarity] + [r.choices(RARITIES, weights=OTHER_SLOTS[rarity])[0] for _ in range(count - 1)]
+    for rar in rarities:
+        for _ in range(8):
+            kind = r.choices(list(kinds), weights=list(kinds.values()))[0]
+            if kind == "food":
+                opt = _food(scene, source, rar, r)
+            elif kind == "tool":
+                opt = _tool(source, rar, r)
+            else:
+                opt = _discovery(scene, rar, r, seen)
+            if opt is None:
+                continue
+            ident = opt.get("key") or describe(opt)
+            if ident in seen:
+                continue
+            seen.add(ident)
+            out.append(opt)
+            break
+    out.sort(key=lambda o: -RARITIES.index(o["rarity"]))
+    return out
+
+
+def describe(opt: dict) -> str:
+    if opt["kind"] == "food":
+        it = opt["item"]
+        return f"Food: {it['name']} (+{it['food']} food{'' if it['safe'] else ', unknown'})"
+    if opt["kind"] == "tool":
+        kind = "Tool" if items.BY_ID[opt["item"]["id"]].kind == "tool" else "Supply"
+        return f"{kind}: {items.describe(opt['item'])}"
+    return f"Discovery: {opt['label']}"
+
+
+# --- the scene ------------------------------------------------------------------
+
+class FindScene(Scene):
+    """Opening a find: choose one thing, reroll, or leave it."""
+
+    def __init__(self, state: RunState, write: Write, world_scene, source: str, key: str, rarity: str, intro: str) -> None:
+        super().__init__(state, write)
+        self.scene = world_scene
+        self.source = source
+        self.key = key
+        self.rarity = rarity
+        self.intro = intro
+        self.rerolls = 0
+        self.options = self._roll()
+
+    def _roll(self) -> list[dict]:
+        r = rng.stream(self.state.event_seed, "find", self.key, str(self.rerolls))
+        return build(self.scene, self.source, self.rarity, r)
+
+    def header(self) -> str:
+        return f"[Find: {self.rarity}]"
+
+    def describe(self) -> str:
+        return self.intro + " Choose one:"
+
+    def actions(self) -> list[Action]:
+        out = [Action(f"[{o['rarity']}] {describe(o)}", self._take(o)) for o in self.options]
+        if self.state.find_rerolls > 0:
+            out.append(Action(f"Roll again ({self.state.find_rerolls} left this run)", self._reroll))
+        if self.state.find_skips > 0 or not self.options:
+            out.append(Action(f"Leave it ({self.state.find_skips} skips left this run)", self._skip))
+        return out
+
+    def _reroll(self) -> None:
+        self.state.find_rerolls -= 1
+        self.rerolls += 1
+        self.options = self._roll()
+
+    def _skip(self):
+        if self.options:
+            self.state.find_skips -= 1
+        return self.scene.resume()
+
+    def _take(self, opt: dict):
+        def run():
+            take(self.scene, opt)
+            return self.scene.resume()
+
+        return run
+
+
+def take(scene, opt: dict) -> None:
+    from . import pack
+
+    write, state = scene.write, scene.state
+    if opt["kind"] in ("food", "tool"):
+        item = opt["item"]
+        if pack.add_item(state, write, item):
+            write(f"You take the {item['name'] if item['id'] == 'food' else items.name(item)}.")
+        return
+    what, key = opt["what"], opt["key"]
+    state.knowledge.append(key)
+    world = scene.world
+    if what == "lore":
+        plant = next(p for p in scene.flora if p.id == key[5:])
+        pack.learn_plant(state, plant, safe=plant.edible, codex=scene.codex)
+        ref = scene.codex.ref(plant) if scene.codex is not None else plant.short()
+        write(f"You learn that the {ref} are {'good to eat' if plant.edible else 'poison'}.")
+    elif what == "place":
+        x, y = map(int, key.split(":")[1].split(","))
+        lm = world.landmarks[(x, y)]
+        d = world.direction_to(scene.pos, lm.pos) or "here"
+        far = "a long way" if math.dist(scene.pos, lm.pos) > 12 else "not far"
+        what_place = f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the {lm.kind} of {lm.name}"
+        write(f"You learn of {what_place}: it lies {far} to the {d}.")
+        scene._note(f"Heard of {what_place}, to the {d}.")
+    elif what == "story":
+        line = world.chronicle[int(key.split(":")[1])]
+        write(f"You piece together an old story: {line}")
+        scene._note(f"History: {line}")
+    elif what == "trail":
+        x, y = map(int, key.split(":")[1].split(","))
+        d = world.direction_to(scene.pos, (x, y)) or "right here"
+        dist = math.dist(scene.pos, (x, y))
+        far = "close" if dist < 6 else "a day or two away" if dist < 16 else "far"
+        write(f"You find signs of the way: what you seek lies to the {d}, {far}.")
+        scene._note(f"A trail: your goal lies to the {d}, {far}.")

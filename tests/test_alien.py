@@ -70,10 +70,10 @@ def test_plants_are_described_once_then_named():
     land = [(x, y) for y in range(w.height) for x in range(w.width) if w.biome_at(x, y) in ("forest", "grassland", "jungle")]
     tile = land[0]
     first = " ".join(codex.here(tile, random.Random(0), False))
-    assert "word for them" in first
+    assert codex.plant_name(codex.cover(tile)[0]).split()[0] in first and "Grows" not in first
     codex.here(tile, random.Random(0), False)  # the plant beneath gets its own first look
     again = " ".join(codex.here(tile, random.Random(0), False))
-    assert "word for them" not in again
+    assert codex.cover(tile)[0].trait not in again
     main, _ = codex.cover(tile)
     assert codex.plant_name(main) in again.lower()
     assert codex.lines()

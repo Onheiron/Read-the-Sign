@@ -49,6 +49,9 @@ class RunState:
     inventory: list[dict[str, Any]] = field(default_factory=list)
     knowledge: list[str] = field(default_factory=list)  # keys of stories, gossip and lore already learned
     codex: dict[str, Any] = field(default_factory=dict)  # the encyclopedia: key -> {"title", "notes"}
+    pending_finds: list[list[str]] = field(default_factory=list)  # [source, key, rarity, intro]
+    find_rerolls: int = 3
+    find_skips: int = 3
     shown_roll: int = -1  # the last view described in full
     sky_seen: str = ""  # the last sky described, so it is only told again when it changes
     # Survival (feature flag "survival")
@@ -95,6 +98,9 @@ class RunState:
             codex=dict(data.get("codex", {})),
             sky_seen=str(data.get("sky_seen", "")),
             shown_roll=int(data.get("shown_roll", -1)),
+            pending_finds=[list(p) for p in data.get("pending_finds", [])],
+            find_rerolls=int(data.get("find_rerolls", 3)),
+            find_skips=int(data.get("find_skips", 3)),
             food=int(data.get("food", 10)),
             energy=int(data.get("energy", 10)),
             hunger_clock=int(data.get("hunger_clock", 0)),

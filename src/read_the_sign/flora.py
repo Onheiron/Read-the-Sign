@@ -43,11 +43,15 @@ LAYER_BIOMES = {
 TEXTURES = ["glassy", "waxy", "velvety", "brittle", "rubbery", "spongy", "scaled", "hairy", "slick", "papery", "knobbled"]
 COLOURS = ["violet", "rust-red", "bone-white", "teal", "amber", "black", "silver", "indigo", "ochre", "pale green",
            "scarlet", "blue", "grey-green", "gold", "copper", "pink"]
-TRAITS = ["they hum faintly when the wind drops", "they turn slowly to follow you", "their edges glow in the shade",
-          "they smell of hot metal", "they curl shut when touched", "they ooze a bright, sticky sap", "they rattle in the wind",
-          "they drip cold water even in the heat", "they pulse slowly, as if breathing", "tiny animals nest in their folds",
-          "they crackle with static when you brush them", "they release puffs of glittering spores", "they are warm to the touch",
-          "they sing a high note when you snap one", "their shadows are the wrong colour", "they twitch in time with your steps"]
+# A plant's one striking trait is built from a part and what it does, so no two plants of a planet share one.
+PARTS = ["leaves", "stems", "tips", "roots", "spines", "caps", "pods", "fronds", "seed-heads", "husks", "veins", "edges"]
+DOINGS = ["glow faintly in the shade", "curl away from your hand", "hum when the wind drops", "smell of hot metal",
+          "leak a bright, sticky sap", "turn slowly to follow you", "click softly against each other", "are warm to the touch",
+          "shed a glittering dust", "pulse slowly, as if breathing", "change colour as you pass", "are cold as ice",
+          "chime when they knock together", "crawl with tiny six-legged things", "split open to show seeds like eyes",
+          "steam faintly in the cold", "rattle like dry bones", "ooze a sweet-smelling resin", "shiver at loud sounds",
+          "are sticky with something that tastes of salt", "spark when you brush them", "fold up flat at your shadow",
+          "drip a slow, silver water", "whistle in the wind", "are covered in fine, stinging hairs", "taste of pepper on the air"]
 PATCH_CELL = 9
 
 
@@ -77,7 +81,7 @@ class Plant:
 def _generate(seed: int, biomes: tuple[str, ...]) -> tuple[Plant, ...]:
     r = rng.stream(seed, "flora2")
     out: list[Plant] = []
-    traits = list(TRAITS)
+    traits = [f"their {part} {doing}" for part in PARTS for doing in DOINGS]
     r.shuffle(traits)
     for layer, n in COUNTS.items():
         options = [b for b in LAYER_BIOMES[layer] if b in biomes] or LAYER_BIOMES[layer][:1]
@@ -87,7 +91,7 @@ def _generate(seed: int, biomes: tuple[str, ...]) -> tuple[Plant, ...]:
             edible = r.random() < 0.6
             out.append(Plant(
                 id=f"p{len(out)}", index=len(out), layer=layer, form=form, kind=kind,
-                texture=r.choice(TEXTURES), colour=r.choice(COLOURS), trait=traits[len(out) % len(traits)],
+                texture=r.choice(TEXTURES), colour=r.choice(COLOURS), trait=traits[len(out)],
                 biomes=tuple(r.sample(options, k=min(len(options), r.randint(1, 3)))),
                 edible=edible, food=r.randint(3, 5), harm=0 if edible else r.randint(2, 5),
             ))

@@ -100,3 +100,29 @@ def test_landing_gives_rations_and_talk_gives_knowledge_once_a_day(tmp_path):
     talk[0].run()
     assert len(st.knowledge) > known
     assert not [a for a in scene.actions() if a.label.startswith("Talk to the")]
+
+
+def test_a_find_offers_choices_like_an_egg(tmp_path):
+    from read_the_sign import finds
+    from read_the_sign.cards import RARITIES
+
+    st = RunState(build_seed=3, event_seed=7)
+    out = []
+    game = Game(st, tmp_path / "run.json", read=lambda _p: "1", write=out.append, scene=start_scene(st, out.append))
+    game.step()
+    game.step()
+    scene = game.scene
+    for rarity in ("common", "rare", "legendary"):
+        opts = finds.build(scene, "wild", rarity, random.Random(rarity))
+        assert len(opts) >= 2
+        assert opts[0]["rarity"] == rarity or RARITIES.index(opts[0]["rarity"]) > RARITIES.index(rarity)
+        assert [RARITIES.index(o["rarity"]) for o in opts] == sorted((RARITIES.index(o["rarity"]) for o in opts), reverse=True)
+        assert len({finds.describe(o) for o in opts}) == len(opts)
+    scene.queue_find("ruin", "test-find", "A test.")
+    find = scene.resume()
+    assert isinstance(find, finds.FindScene)
+    labels = [a.label for a in find.actions()]
+    assert any(label.startswith("Roll again") for label in labels) and any(label.startswith("Leave it") for label in labels)
+    before = len(st.inventory) + len(st.knowledge)
+    find.actions()[0].run()
+    assert len(st.inventory) + len(st.knowledge) > before

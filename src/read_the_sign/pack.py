@@ -11,8 +11,11 @@ from .state import RunState
 
 
 def add_item(state: RunState, write: Write, item: dict) -> bool:
-    """Put an item in the pack, if there is room."""
-    if len(state.inventory) >= items.capacity(state.inventory):
+    """Put an item in the pack, if there is room. Food has its own bag of six."""
+    is_food = item["id"] in ("food", "rations")
+    same = [i for i in state.inventory if (i["id"] in ("food", "rations")) == is_food]
+    room = items.FOOD_BAG if is_food else items.capacity(state.inventory)
+    if len(same) >= room:
         write(f"Your pack is full: you leave the {items.name(item)} behind.")
         return False
     state.inventory.append(item)

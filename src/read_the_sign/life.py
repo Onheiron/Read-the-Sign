@@ -137,12 +137,13 @@ class CombatScene(Scene):
             notify("defeat", self.species.id)
             notify("defeat", self.creature["id"])
         if features.enabled("loot"):
-            from . import pack
 
-            if self.species.id != "machine":
-                food = pack.meat(self.species.short(), self.species.size)
-                if pack.add_item(self.state, self.write, food):
-                    self.write(f"You cut some {food['name']} to take with you.")
+            queue = getattr(self.back, "queue_find", None)
+            if queue is not None:
+                base = {"small": 2, "medium": 4, "large": 6}[self.species.size]
+                self.back._find_meat = (self.species.short(), base) if self.species.id != "machine" else None
+                queue(SIZES[self.species.size]["reward"], f"fight:{self.state.roll_count}:{self.creature['id']}",
+                      "You search what is left of it.")
             return resume(self.back)
         source = SIZES[self.species.size]["reward"]
         return reward_scene(self.state, self.write, source, f"fight:{self.state.roll_count}:{self.creature['id']}", self.back)
