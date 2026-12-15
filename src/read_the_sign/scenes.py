@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import math
 
-from . import clock, features, grammar, quest, rng
+from . import clock, features, grammar, items, pack, quest, rng, survival
 from .character import Character
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
+from .flora import generate_flora, growing
 from .game import Action, Scene, Write
 from .life import CombatScene, reward_scene
 from .narration import describe, short_name
@@ -41,6 +42,11 @@ def land(state: RunState, write: Write, world: World) -> WorldScene:
     """Touch down: the world scene, the story's opening line, the first goals."""
     write(f"\nYour lander touches down. You step out onto {world.name}.")
     scene = WorldScene(state, write, world)
+    if (scene.loot or scene.survive) and not state.inventory:
+        state.inventory.append(items.make("rations", "uncommon"))
+        if scene.survive:
+            write("Your legs shake under the new body. Its weight, its reach, even its eyes feel borrowed. It will take days to feel at home.")
+        write("You carry a ration pack from the ship. It will not last long.")
     if scene.story:
         write(scene.story.intro)
     scene.notify("landed", "")
@@ -103,6 +109,10 @@ class WorldScene(Scene):
         self.life = features.enabled("life")
         self.species: dict[str, Species] = {s.id: s for s in generate_species(world)} if self.life else {}
         self.species[MACHINE.id] = MACHINE
+        self.loot = features.enabled("loot")
+        self.survive = features.enabled("survival")
+        self.flora = generate_flora(world) if (self.loot or self.survive) else []
+        self._slept = 0  # hours of the last action spent asleep
         self.story = (
             quest.generate(world, generate_species(world), state.event_seed, state.planet_history)
             if features.enabled("story")
@@ -116,8 +126,7 @@ class WorldScene(Scene):
     # --- state helpers ----------------------------------------------------
     @property
     def character(self) -> Character:
-        assert self.state.character is not None
-        return Character.from_dict(self.state.character)
+        return survival.current(self.state)
 
     @property
     def pos(self) -> tuple[int, int]:
@@ -129,6 +138,10 @@ class WorldScene(Scene):
         if features.enabled("time"):
             now = clock.moment(self.state.turn)
             radius -= clock.SIGHT_PENALTY[now.period] + clock.SIGHT_PENALTY[self._weather()]
+            if now.period in ("night", "dusk"):
+                radius += items.bonus(self.state.inventory, "lantern")
+            else:
+                radius += items.bonus(self.state.inventory, "spyglass")
         return max(1, radius)
 
     def _weather(self) -> str:
@@ -183,7 +196,8 @@ class WorldScene(Scene):
         if features.enabled("time") and self.world.civ:
             when += f", {clock.season(self.state.turn, self.state.event_seed)}"
         health = f" | Health {self.state.hp}/{c.hp_max}" if self.life else ""
-        return f"[{when} | {c.name}{health} | Attention {self.state.attention}/{c.attention_max}]"
+        body = f" | {survival.words(self.state)}" if self.survive else ""
+        return f"[{when} | {c.name}{health} | Attention {self.state.attention}/{c.attention_max}{body}]"
 
     def describe(self) -> str:
         entry = self.state.rolls[self.state.roll_ptr]
@@ -203,7 +217,10 @@ class WorldScene(Scene):
 
     def _then_resume(self, run):
         def wrapped() -> Scene | None:
+            before, self._slept = self.state.turn, 0
             result = run()
+            if self.survive and not self.state.over:
+                result = self._body(self.state.turn - before) or result
             if result is None and (self.state.pending_rewards or self.state.ending == "pending"):
                 return self.resume()
             return result
@@ -218,6 +235,18 @@ class WorldScene(Scene):
         if self.state.ending == "pending":
             return EndingScene(self.state, self.write, self.world, self)
         return self
+
+    def _body(self, hours: int) -> Scene | None:
+        """Hours went by: hunger and tiredness catch up with you."""
+        slept = min(self._slept, hours)
+        lines = survival.drain(self.state, slept, sleeping=True) + survival.drain(self.state, hours - slept)
+        for line in dict.fromkeys(lines):
+            self.write(line)
+        if self.state.hp <= 0:
+            self.state.hp, self.state.over = 0, True
+            self.write("Your legs give way. You lie down and do not get up again.")
+            self.state.journal.append("Starved to death.")
+        return None
 
     def notify(self, trigger: str, target: str) -> None:
         """A game event: complete the quest steps it matches."""
@@ -258,8 +287,9 @@ class WorldScene(Scene):
         if "landmark_here" in here:
             kind = here["landmark_here"].subject
             if kind in SETTLEMENTS:
-                out.append(Action(f"Talk to the {FOLK[kind]}", self._talk))
-                if self.world.chronicle and self._next_history() is not None:
+                if not self.loot or self._talk_key() not in self.state.claimed:
+                    out.append(Action(f"Talk to the {FOLK[kind]}", self._talk))
+                if not self.loot and self.world.chronicle and self._next_history() is not None:
                     out.append(Action("Ask about the old days", self._history))
                 out.append(Action("Sleep at the inn", self._inn))
             else:
@@ -277,6 +307,10 @@ class WorldScene(Scene):
                 out.append(Action(f"Approach the {name} to the {f.direction}", self._approach(f.data["creature"])))
             if not f.data["known"]:
                 out.append(Action(f"Observe the {name}", self._observe(f.data["creature"])))
+        if self.survive and self.world.biome_at(*self.pos) not in ("beach",) and growing(self.flora, self.world.biome_at(*self.pos)):
+            out.append(Action("Forage for food", self._forage))
+        if self.survive and "river_here" in here:
+            out.append(Action("Fish in the river", self._fish))
         if "river_here" in here:
             out.append(Action("Follow the river downstream", self._follow_river(+1)))
             out.append(Action("Follow the river upstream", self._follow_river(-1)))
@@ -309,8 +343,12 @@ class WorldScene(Scene):
             out.append(Action(f"Recall the previous view ({self._cost_word()})", self._back))
         if features.enabled("time") and clock.moment(self.state.turn).period in ("night", "dusk"):
             out.append(Action("Sleep until dawn", self._sleep))
+        elif self.survive and self.state.energy <= 3:
+            out.append(Action("Lie down and sleep", self._nap))
         else:
             out.append(Action("Rest", self._rest))
+        if self.loot or self.survive:
+            out.append(Action("Open your pack", lambda: pack.PackScene(self.state, self.write, self, self.flora)))
         out.append(Action("Check yourself and your journal", self._sheet))
         return out
 
@@ -362,24 +400,87 @@ class WorldScene(Scene):
 
     def _rest(self) -> None:
         self.state.turn += REST_TURNS
+        if self.survive:
+            self._slept = REST_TURNS
+            self.state.energy = min(survival.FULL, self.state.energy + 2)
         self.state.attention = self.character.attention_max
         if self.life:
             self.state.hp = min(self.character.hp_max, self.state.hp + 3)
         self.write("You rest for a while. Your mind feels clear again.")
 
     def _sleep(self) -> None:
-        self.state.turn += clock.hours_until(self.state.turn, 6)
+        hours = clock.hours_until(self.state.turn, 6)
+        self.state.turn += hours
         self.state.attention = self.character.attention_max
-        if self.life:
-            self.state.hp = self.character.hp_max
-        self.write("You find shelter and sleep until dawn.")
+        if self.survive:
+            self._slept = hours
+            self._sleep_outdoors(hours)
+        else:
+            if self.life:
+                self.state.hp = self.character.hp_max
+            self.write("You find shelter and sleep until dawn.")
         self.state.rolls = []
         self._new_roll()
+
+    def _sleep_outdoors(self, hours: int) -> None:
+        biome = self.world.biome_at(*self.pos)
+        lm = self.world.landmarks.get(self.pos)
+        sheltered = biome in ("forest", "jungle", "taiga", "swamp") or (lm is not None and lm.kind == "ruin")
+        gain = (4 if sheltered else 2) + items.bonus(self.state.inventory, "bedroll") + hours // 3
+        self.state.energy = min(survival.FULL, self.state.energy + gain)
+        heal = 2 + gain // 2
+        if self.life:
+            self.state.hp = min(self.character.hp_max, self.state.hp + heal)
+        where = "under cover" if sheltered else "on the open ground"
+        rest = "well" if gain >= 7 else "badly" if gain <= 4 else "fitfully"
+        self.write(f"You sleep {where}, and sleep {rest}.")
+
+    def _nap(self) -> None:
+        self.state.turn += 6
+        self._slept = 6
+        self._sleep_outdoors(6)
+        self.state.attention = self.character.attention_max
+        self.state.rolls, self.state.roll_ptr = [], 0
+        self._new_roll()
+
+    def _forage(self) -> None:
+        self.state.turn += 1
+        c = self.character
+        r = rng.stream(self.state.event_seed, "forage", str(self.state.turn), f"{self.pos}")
+        plants = [p for p in growing(self.flora, self.world.biome_at(*self.pos)) if f"poison:{p.id}" not in self.state.knowledge]
+        chance = 0.55 + 0.06 * c.mod("Perception") + 0.04 * c.mod("Luck") + items.bonus(self.state.inventory, "snare") / 100
+        if not plants:
+            self.write("Nothing grows here that you would dare to eat again.")
+            return
+        if r.random() > chance:
+            self.write("You search for an hour and find nothing you would dare to eat.")
+            return
+        p = r.choice(plants)
+        self.write(f"You gather some {p.look()}.")
+        pack.add_item(self.state, self.write, pack.food_from_plant(p, self.state))
+
+    def _fish(self) -> None:
+        self.state.turn += 2
+        c = self.character
+        r = rng.stream(self.state.event_seed, "fish", str(self.state.turn), f"{self.pos}")
+        if r.random() > 0.4 + 0.06 * c.mod("Agility") + 0.04 * c.mod("Luck") + items.bonus(self.state.inventory, "snare") / 100:
+            self.write("You crouch by the water for two hours. Nothing bites.")
+            return
+        self.write("Something with too many fins thrashes in your hands. You have a fish.")
+        pack.add_item(self.state, self.write, {"id": "food", "name": "river fish", "food": 4, "safe": True, "uses": 1})
+
+    def _talk_key(self) -> str:
+        return f"talk:{self.pos[0]},{self.pos[1]}:{clock.moment(self.state.turn).day}"
 
     def _sheet(self) -> None:
         c = self.character
         self.write(f"{c.name}, one of the {c.race}.")
         self.write("  " + "  ".join(f"{s} {v}" for s, v in c.stats.items()))
+        if self.survive:
+            pen = survival.penalties(self.state, 1 if self.state.reputation > 0 else len(survival.ADAPT))
+            if pen:
+                self.write("Your body still feels borrowed: " + ", ".join(f"{s} {v:+d}" for s, v in pen.items()) + ".")
+            self.write(f"You are {survival.words(self.state)} (food {self.state.food}/10, energy {self.state.energy}/10).")
         goals = self.objectives()
         if goals:
             self.write("Goals:")
@@ -420,9 +521,14 @@ class WorldScene(Scene):
                 self.write(f"{FOLK[lm.kind].capitalize()} run out to meet you: they remember {self.character.name}! "
                            f"Welcome back to {lm.name}.")
             else:
-                self.write(f"{FOLK[lm.kind].capitalize()} come out to meet you. This is {lm.name}. They give you food and a small gift.")
+                self.write(f"{FOLK[lm.kind].capitalize()} come out to meet you. This is {lm.name}."
+                           + ("" if self.loot else " They give you food and a small gift."))
             self._note(f"Reached the {lm.kind} {lm.name}.")
             self.state.hp = self.character.hp_max
+            if self.loot:
+                self.state.claimed.append(f"village:{lm.pos}")
+                self._gift("village", f"village:{lm.pos}")
+                return None
             return reward_scene(self.state, self.write, "village", f"village:{lm.pos}", self)
         return self._ambush()
 
@@ -506,10 +612,16 @@ class WorldScene(Scene):
             self.state.travellers.remove(t)
             if t["kind"] == "caravan" and self.life:
                 self.state.hp = min(self.character.hp_max, self.state.hp + 4)
+                self.state.food = min(survival.FULL, self.state.food + 3)
                 self.write(f"The {people} merchants share bread and water with you.")
             else:
                 self.write(f"The {people} travellers stop to talk.")
-            self._rumour(r)
+            if self.loot:
+                pack.teach(self, r, None, 1)
+                if t["kind"] == "caravan" or r.random() < 0.3:
+                    self._gift("traveller", f"meet:{tid}", food=False)
+            else:
+                self._rumour(r)
             self.state.rolls, self.state.roll_ptr = [], 0
             self._new_roll()
             return None
@@ -638,6 +750,12 @@ class WorldScene(Scene):
         if len(self.state.quest_done) > before:
             return
         r = rng.stream(self.state.event_seed, "talk", str(self.state.turn))
+        if self.loot:
+            self.state.claimed.append(self._talk_key())
+            count = 1 + (r.random() + 0.08 * self.character.mod("Presence") + 0.05 * self.state.reputation >= 0.6)
+            if not pack.teach(self, r, lm.name, count):
+                self.write("They have nothing to tell you that you do not already know.")
+            return
         if r.random() + 0.08 * self.character.mod("Presence") + 0.05 * self.state.reputation < 0.45:
             self.write(f"The {FOLK.get(lm.kind, 'locals')} answer politely, but tell you nothing of use.")
             return
@@ -655,7 +773,13 @@ class WorldScene(Scene):
         self.state.turn += hours
         self.state.attention = self.character.attention_max
         self.state.hp = self.character.hp_max
-        self.write("You sleep in a real bed for the first time since you landed.")
+        if self.survive:
+            self._slept = hours
+            self.state.energy = survival.FULL
+            self.state.food = survival.FULL
+            self.write("You eat a hot meal and sleep in a real bed for the first time since you landed.")
+        else:
+            self.write("You sleep in a real bed for the first time since you landed.")
         self.state.rolls, self.state.roll_ptr = [], 0
         self._new_roll()
 
@@ -665,7 +789,8 @@ class WorldScene(Scene):
         if biome not in STEEP:
             return True
         r = rng.stream(self.state.event_seed, "climb", str(self.state.turn), f"{tile}")
-        return r.random() + 0.07 * self.character.mod("Agility") >= STEEP[biome]
+        rope = items.bonus(self.state.inventory, "rope") / 100
+        return r.random() + 0.07 * self.character.mod("Agility") + rope >= STEEP[biome]
 
     def _walk(self, path: list[tuple[int, int]]) -> Scene | None:
         moved = 0
@@ -768,12 +893,32 @@ class WorldScene(Scene):
                 if len(self.state.quest_done) > before:
                     self.state.claimed.append(f"ruin:{lm.pos}")  # the quest reward replaces the ruin's
                     return None
+                if self.loot:
+                    if f"ruin:{lm.pos}" not in self.state.claimed:
+                        self.state.claimed.append(f"ruin:{lm.pos}")
+                        self._gift("ruin", f"ruin:{lm.pos}", food=False)
+                    return None
                 if self.life:
                     self.write("Behind the lintel, something old and humming is waiting for you.")
                     return reward_scene(self.state, self.write, "ruin", f"ruin:{lm.pos}", self)
             else:
                 self.write("You search the rubble but find only dust and broken stone.")
         return None
+
+    def _gift(self, source: str, key: str, food: bool = True) -> None:
+        """Loot from a place or people: a rolled item, and food from a settlement."""
+        r = rng.stream(self.state.event_seed, "loot", key)
+        item = items.roll_item(source, r, max(0, self.character.mod("Luck")))
+        got = [item]
+        if food and item["id"] != "rations":
+            got.insert(0, items.make("rations", "common"))
+        names = []
+        for it in got:
+            if pack.add_item(self.state, self.write, it):
+                names.append(items.with_article(it))
+        if names:
+            giver = {"village": "They give you", "ruin": "Among the rubble you find", "traveller": "They trade you"}[source]
+            self.write(f"{giver} {' and '.join(names)}.")
 
     def _target_name(self, lm) -> str:
         target = self.world.landmarks.get(lm.points_to) if lm.points_to else None

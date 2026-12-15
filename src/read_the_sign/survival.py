@@ -1,0 +1,93 @@
+"""Staying alive: food, energy and getting used to a new body.
+
+Food and energy run from 0 to 10 and drain as the hours pass. Sleeping
+drains food more slowly and gives energy back, more in a bed than on the
+ground. A new avatar is not yet at home in its body: for the first days on
+a planet its stats are lower, and they come back as it adapts.
+"""
+
+from __future__ import annotations
+
+from .character import Character
+from .state import RunState
+
+FULL = 10
+FOOD_HOURS = 3  # one point of food every this many waking hours
+ENERGY_HOURS = 2
+# Stat penalty while adapting, by day on the planet (day 1 = index 0).
+ADAPT = [{"Vigor": -2, "Agility": -2, "Perception": -1}, {"Vigor": -1, "Agility": -1, "Perception": -1},
+         {"Agility": -1}]
+HUNGRY = {"Vigor": -1, "Agility": -1}
+EXHAUSTED = {"Agility": -2, "Perception": -1, "Attention": -2}
+
+
+def day(turn: int) -> int:
+    from . import clock
+
+    return clock.moment(turn).day
+
+
+def penalties(state: RunState, adapt_days: int = len(ADAPT)) -> dict[str, int]:
+    out: dict[str, int] = {}
+    d = day(state.turn) - 1
+    if d < min(adapt_days, len(ADAPT)):
+        for s, v in ADAPT[d].items():
+            out[s] = out.get(s, 0) + v
+    if state.food <= 0:
+        for s, v in HUNGRY.items():
+            out[s] = out.get(s, 0) + v
+    if state.energy <= 0:
+        for s, v in EXHAUSTED.items():
+            out[s] = out.get(s, 0) + v
+    return out
+
+
+def effective(state: RunState, adapt_days: int = len(ADAPT)) -> Character:
+    """The character as it is right now, with what the body and the hunger take away."""
+    assert state.character is not None
+    c = Character.from_dict(state.character)
+    for s, v in penalties(state, adapt_days).items():
+        c.stats[s] = max(1, c.stats[s] + v)
+    return c
+
+
+def drain(state: RunState, hours: int, sleeping: bool = False) -> list[str]:
+    """Let hours pass; returns what the body says about it."""
+    out = []
+    before_food, before_energy = state.food, state.energy
+    state.hunger_clock += hours if not sleeping else hours // 2
+    lost = state.hunger_clock // FOOD_HOURS
+    state.hunger_clock %= FOOD_HOURS
+    starving = max(0, lost - state.food)  # food points you no longer have come out of your health
+    state.food = max(0, state.food - lost)
+    state.hp -= 2 * starving
+    if not sleeping:
+        state.tired_clock += hours
+        lost = state.tired_clock // ENERGY_HOURS
+        state.tired_clock %= ENERGY_HOURS
+        state.energy = max(0, state.energy - lost)
+    if state.food <= 0 and before_food > 0:
+        out.append("You are starving. Your strength is going.")
+    elif state.food <= 3 < before_food:
+        out.append("Your stomach growls. You need to eat soon.")
+    if state.energy <= 0 and before_energy > 0:
+        out.append("You are exhausted. Every step is an effort.")
+    elif state.energy <= 3 < before_energy:
+        out.append("You are getting tired.")
+    return out
+
+
+def words(state: RunState) -> str:
+    food = "starving" if state.food <= 0 else "hungry" if state.food <= 3 else "fed"
+    energy = "exhausted" if state.energy <= 0 else "tired" if state.energy <= 3 else "rested"
+    return f"{food}, {energy}"
+
+
+def current(state: RunState) -> Character:
+    """The character the rules should use: with adaptation and hunger when the survival flag is on."""
+    from . import features
+
+    if not features.enabled("survival"):
+        assert state.character is not None
+        return Character.from_dict(state.character)
+    return effective(state, 1 if state.reputation > 0 else len(ADAPT))

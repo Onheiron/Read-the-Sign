@@ -45,6 +45,14 @@ class RunState:
     avatar_id: str | None = None
     reputation: int = 0  # the avatar's standing on this planet when the run began
     planet_history: list[str] = field(default_factory=list)  # endings of earlier runs here
+    # Loot (feature flag "loot"): what you carry and what you have learned
+    inventory: list[dict[str, Any]] = field(default_factory=list)
+    knowledge: list[str] = field(default_factory=list)  # keys of stories, gossip and lore already learned
+    # Survival (feature flag "survival")
+    food: int = 10
+    energy: int = 10
+    hunger_clock: int = 0
+    tired_clock: int = 0
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -79,4 +87,10 @@ class RunState:
             avatar_id=data.get("avatar_id"),
             reputation=int(data.get("reputation", 0)),
             planet_history=list(data.get("planet_history", [])),
+            inventory=[dict(i) for i in data.get("inventory", [])],
+            knowledge=list(data.get("knowledge", [])),
+            food=int(data.get("food", 10)),
+            energy=int(data.get("energy", 10)),
+            hunger_clock=int(data.get("hunger_clock", 0)),
+            tired_clock=int(data.get("tired_clock", 0)),
         )

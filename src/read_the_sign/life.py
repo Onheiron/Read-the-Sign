@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from . import cards, rng
+from . import cards, features, items, rng
 from .character import Character
 from .fauna import SIZES, Species
 from .game import Action, Scene, Write
@@ -39,8 +39,9 @@ class CombatScene(Scene):
 
     @property
     def character(self) -> Character:
-        assert self.state.character is not None
-        return Character.from_dict(self.state.character)
+        from . import survival
+
+        return survival.current(self.state)
 
     def _r(self, what: str):
         return rng.stream(self.state.event_seed, "combat", str(self.state.roll_count), self.creature["id"], str(self.round), what)
@@ -72,7 +73,7 @@ class CombatScene(Scene):
         chance = 0.55 + 0.05 * c.mod("Agility") + self.edge
         self.edge = 0.0
         if r.random() < chance:
-            damage = max(1, r.randint(3, 6) + c.mod("Vigor"))
+            damage = max(1, r.randint(3, 6) + c.mod("Vigor") + items.bonus(self.state.inventory, "blade"))
             crit = r.random() < 0.05 + 0.03 * c.mod("Luck")
             if crit:
                 damage *= 2
@@ -109,6 +110,7 @@ class CombatScene(Scene):
             damage = r.randint(lo, hi)
             if self.guarding:
                 damage = max(0, damage // 2)
+            damage = max(0, damage - items.bonus(self.state.inventory, "shield"))
             self.state.hp -= damage
             self.write(f"The {self.species.short()} hits you{' (your guard takes the worst of it)' if self.guarding else ''}.")
         else:
@@ -134,6 +136,14 @@ class CombatScene(Scene):
         if notify:
             notify("defeat", self.species.id)
             notify("defeat", self.creature["id"])
+        if features.enabled("loot"):
+            from . import pack
+
+            if self.species.id != "machine":
+                food = pack.meat(self.species.short(), self.species.size)
+                if pack.add_item(self.state, self.write, food):
+                    self.write(f"You cut some {food['name']} to take with you.")
+            return resume(self.back)
         source = SIZES[self.species.size]["reward"]
         return reward_scene(self.state, self.write, source, f"fight:{self.state.roll_count}:{self.creature['id']}", self.back)
 
