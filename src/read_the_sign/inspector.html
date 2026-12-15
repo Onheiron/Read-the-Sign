@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read the Sign: run inspector</title>
+<style>
+:root { --bg:#14161b; --panel:#1d2027; --line:#2e323c; --text:#d8dbe2; --dim:#8a909c; --acc:#e0b35a; --good:#7fc47f; --bad:#e07a6a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, sans-serif; }
+header { display:flex; gap:16px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+header h1 { font-size:16px; margin:0; color:var(--acc); }
+header .meta { color:var(--dim); font-size:13px; }
+nav { display:flex; gap:2px; padding:0 12px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+nav button { background:none; border:0; color:var(--dim); padding:9px 12px; cursor:pointer; font:inherit; border-bottom:2px solid transparent; }
+nav button.on { color:var(--text); border-bottom-color:var(--acc); }
+main { padding:14px 16px; }
+section { display:none; } section.on { display:block; }
+h2 { font-size:15px; margin:18px 0 8px; color:var(--acc); } h2:first-child { margin-top:0; }
+h3 { font-size:14px; margin:12px 0 6px; }
+.cols { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px; }
+table { border-collapse:collapse; width:100%; }
+th, td { text-align:left; padding:4px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--dim); font-weight:600; position:sticky; top:0; background:var(--bg); cursor:pointer; }
+.dim { color:var(--dim); } .good { color:var(--good); } .bad { color:var(--bad); } .acc { color:var(--acc); }
+.tag { display:inline-block; padding:0 6px; border-radius:4px; background:#2a2e37; margin:1px 2px 1px 0; font-size:12px; }
+.r-common{color:#bbb}.r-uncommon{color:#7fc47f}.r-rare{color:#6aa8e0}.r-epic{color:#b78ae0}.r-legendary{color:#e0b35a}.r-mythical{color:#e07a6a}
+input, select { background:#262a32; color:var(--text); border:1px solid var(--line); border-radius:4px; padding:5px 7px; font:inherit; }
+canvas { image-rendering:pixelated; border:1px solid var(--line); cursor:crosshair; display:block; }
+#mapinfo { width:380px; max-width:100%; }
+#legend span { display:inline-flex; align-items:center; gap:4px; margin:0 8px 4px 0; font-size:12px; }
+#legend i { width:11px; height:11px; display:inline-block; border-radius:2px; }
+.controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+.controls label { font-size:13px; color:var(--dim); }
+.bar { height:8px; background:#2a2e37; border-radius:4px; overflow:hidden; width:140px; display:inline-block; vertical-align:middle; }
+.bar b { display:block; height:100%; background:var(--acc); }
+pre { white-space:pre-wrap; font:12px/1.4 ui-monospace, monospace; }
+.hours { display:flex; gap:1px; margin:6px 0; } .hours div { flex:1; min-width:14px; text-align:center; font-size:10px; padding:3px 0; border-radius:2px; }
+.err { color:var(--bad); padding:20px; }
+.scroll { max-height:70vh; overflow:auto; }
+</style>
+</head>
+<body>
+<header><h1>Read the Sign · inspector</h1><div class="meta" id="meta">loading…</div>
+  <button id="reload" title="Read the save again">↻ reload</button></header>
+<nav id="tabs"></nav>
+<main>
+  <section id="t-map">
+    <div class="controls">
+      <label>Layer <select id="layer">
+        <option value="biome">Biomes</option><option value="alt">Altitude</option><option value="temp">Temperature</option>
+        <option value="moist">Moisture</option><option value="people">Peoples (nearest settlement)</option>
+        <option value="plant">One plant (choose below)</option></select></label>
+      <label id="plantpick" style="display:none">Plant <select id="plantsel"></select></label>
+      <label><input type="checkbox" id="o-shade" checked> relief</label>
+      <label><input type="checkbox" id="o-rivers" checked> rivers</label>
+      <label><input type="checkbox" id="o-roads" checked> roads</label>
+      <label><input type="checkbox" id="o-places" checked> places</label>
+      <label><input type="checkbox" id="o-story" checked> quest</label>
+      <label><input type="checkbox" id="o-sight"> shade what you cannot see</label>
+      <label><input type="checkbox" id="o-grid"> grid</label>
+      <label>Zoom <input type="range" id="zoom" min="5" max="16" value="10"></label>
+    </div>
+    <div class="cols">
+      <div><canvas id="map"></canvas><div id="legend" style="margin-top:6px;max-width:660px"></div></div>
+      <div id="mapinfo" class="card">Click a tile.</div>
+    </div>
+  </section>
+  <section id="t-player"></section>
+  <section id="t-life"></section>
+  <section id="t-lang"></section>
+  <section id="t-peoples"></section>
+  <section id="t-sky"></section>
+  <section id="t-story"></section>
+  <section id="t-raw"></section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const api = async (path) => { const r = await fetch(path); const j = await r.json(); if (j && j.error) throw new Error(j.error); return j; };
+const TABS = [["map","Map"],["player","Player"],["life","Plants & animals"],["lang","Languages"],["peoples","Peoples & history"],
+              ["sky","Sky & seasons"],["story","Quest"],["raw","Raw save"]];
+const BIOME_COL = { ocean:"#1f3a5f", lake:"#2f6690", beach:"#d9c38a", tundra:"#a9b4a6", taiga:"#3f6b55", grassland:"#8db35a",
+  forest:"#3e7d3a", jungle:"#1f6b3a", desert:"#d6a85c", swamp:"#5a6b45", hills:"#9a8a5f", mountain:"#7d736b", peak:"#e8e8ee" };
+const PEOPLE_COL = ["#e0b35a", "#6aa8e0", "#d97ab0"];
+const KIND_MARK = { village:["#fff","▪"], town:["#fff","■"], ruin:["#e07a6a","✕"], stone:["#c9a0ff","◆"], signpost:["#ffd27a","†"] };
+let D = null, SKY = null, sel = null;
+
+// ---------- tabs ----------
+$("#tabs").innerHTML = TABS.map(([id, n]) => `<button data-t="${id}">${n}</button>`).join("");
+window.onhashchange = () => show((location.hash || "#map").slice(1));
+const show = id => { document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === id));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "t-" + id)); location.hash = id; };
+$("#tabs").onclick = e => e.target.dataset.t && show(e.target.dataset.t);
+
+// ---------- helpers ----------
+const at = (x, y) => y * D.map.w + x;
+const key = (x, y) => x + "," + y;
+const people = i => D.peoples[i]?.name ?? D.world.name;
+function lmAt(x, y) { return D.map.landmarks.find(l => l.pos[0] === x && l.pos[1] === y); }
+function lerp(a, b, t) { return a.map((v, i) => Math.round(v + (b[i] - v) * t)); }
+function ramp(t, stops) { t = Math.max(0, Math.min(1, t)); const n = stops.length - 1, i = Math.min(n - 1, Math.floor(t * n));
+  return lerp(stops[i], stops[i + 1], t * n - i); }
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+function sortable(tbl) {
+  tbl.querySelectorAll("th").forEach((th, col) => th.onclick = () => {
+    const rows = [...tbl.querySelectorAll("tbody tr")], dir = th.dataset.dir = th.dataset.dir === "1" ? "-1" : "1";
+    rows.sort((a, b) => a.cells[col].innerText.localeCompare(b.cells[col].innerText, undefined, {numeric:true}) * dir);
+    rows.forEach(r => tbl.tBodies[0].appendChild(r)); });
+}
+
+// ---------- map ----------
+let nearest = null;
+function computeNearest() {
+  const towns = D.map.landmarks.filter(l => (l.kind === "village" || l.kind === "town") && l.culture != null);
+  nearest = new Array(D.map.w * D.map.h).fill(null);
+  for (let y = 0; y < D.map.h; y++) for (let x = 0; x < D.map.w; x++) {
+    let best = null, bd = 1e9;
+    for (const t of towns) { const d = Math.hypot(t.pos[0] - x, t.pos[1] - y); if (d < bd) { bd = d; best = t; } }
+    nearest[at(x, y)] = best && bd < 12 ? best.culture : null;
+  }
+}
+function tileColour(x, y, layer) {
+  const i = at(x, y), b = D.map.biomes[D.map.biome[i]], water = b === "ocean" || b === "lake";
+  if (layer === "biome") return hex(BIOME_COL[b] || "#888");
+  if (layer === "alt") return water ? ramp(D.map.alt[i] / 0.42, [[10,20,50],[40,90,150]]) : ramp((D.map.alt[i] - 0.42) / 0.5, [[60,110,50],[200,180,110],[120,100,90],[250,250,255]]);
+  if (layer === "temp") return water ? [30,40,60] : ramp(D.map.temp[i], [[60,90,220],[90,200,200],[230,220,90],[220,70,50]]);
+  if (layer === "moist") return water ? [30,40,60] : ramp(D.map.moist[i], [[200,160,90],[120,180,90],[40,110,200]]);
+  if (layer === "people") { const c = nearest[i]; return water ? [30,40,60] : c == null ? [70,70,70] : hex(PEOPLE_COL[c]); }
+  if (layer === "plant") { const p = +$("#plantsel").value; const cov = D.map.cover[i];
+    if (water) return [30,40,60];
+    if (Object.values(cov).includes(p)) return [240,200,60];
+    if (D.map.plants[i].includes(p)) return [150,120,40];
+    return [60,60,60]; }
+}
+function drawMap() {
+  const z = +$("#zoom").value, W = D.map.w, H = D.map.h, cv = $("#map"), g = cv.getContext("2d");
+  cv.width = W * z; cv.height = H * z;
+  const layer = $("#layer").value, shade = $("#o-shade").checked;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let c = tileColour(x, y, layer);
+    if (shade && x > 0 && y > 0 && D.map.alt[at(x, y)] >= 0.42) { const d = (D.map.alt[at(x, y)] - D.map.alt[at(x - 1, y - 1)]) * 250; c = c.map(v => Math.max(0, Math.min(255, v + d))); }
+    g.fillStyle = rgb(c); g.fillRect(x * z, y * z, z, z);
+  }
+  if ($("#o-rivers").checked) { g.fillStyle = "#5fb0ff";
+    for (const r of D.map.rivers) for (const [x, y] of r.path) g.fillRect(x * z + z * .3, y * z + z * .3, z * .4, z * .4);
+    g.fillStyle = "#3d86c6"; for (const [x, y] of D.map.lakes) g.fillRect(x * z, y * z, z, z); }
+  if ($("#o-roads").checked) { g.fillStyle = "#c08a50"; for (const [x, y] of D.map.roads) g.fillRect(x * z + z * .35, y * z + z * .35, z * .3, z * .3); }
+  if ($("#o-sight").checked && D.player) {
+    const vis = new Set(D.player.visible.map(([x, y]) => key(x, y)));
+    g.fillStyle = "rgba(0,0,0,0.3)";
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!vis.has(key(x, y))) g.fillRect(x * z, y * z, z, z);
+  }
+  g.textAlign = "center"; g.textBaseline = "middle"; g.font = `bold ${Math.round(z * 1.5)}px sans-serif`;
+  if ($("#o-places").checked) for (const l of D.map.landmarks) { const [col, ch] = KIND_MARK[l.kind] || ["#fff", "?"];
+    const [x, y] = l.pos; g.fillStyle = "#000"; g.fillText(ch, x * z + z / 2 + 1, y * z + z / 2 + 1); g.fillStyle = l.culture != null && l.kind !== "signpost" && l.kind !== "ruin" ? PEOPLE_COL[l.culture] : col;
+    g.fillText(ch, x * z + z / 2, y * z + z / 2); }
+  if ($("#o-story").checked && D.story) {
+    const mark = (x, y, c) => { g.strokeStyle = c; g.lineWidth = 2; g.strokeRect(x * z + 1, y * z + 1, z - 2, z - 2); };
+    mark(...D.story.spire, "#ff5bd1");
+    for (const s of D.story.spawns) mark(...s.pos, "#ff8040");
+    for (const c of D.run.creatures || []) mark(...c.pos, "#ffe14d");
+    for (const t of D.run.travellers || []) if (t.pos) mark(...t.pos, "#9df");
+  }
+  g.fillStyle = "#fff"; g.strokeStyle = "#000"; g.lineWidth = 2;
+  const star = (x, y, ch, c) => { g.fillStyle = "#000"; g.fillText(ch, x * z + z / 2 + 1, y * z + z / 2 + 1); g.fillStyle = c; g.fillText(ch, x * z + z / 2, y * z + z / 2); };
+  star(...D.map.start, "⌂", "#aef");
+  if (D.player) star(...D.player.pos, "@", "#ff3b3b");
+  if ($("#o-grid").checked) { g.strokeStyle = "rgba(255,255,255,.12)"; g.lineWidth = 1;
+    for (let i = 0; i <= W; i += 8) { g.beginPath(); g.moveTo(i * z, 0); g.lineTo(i * z, H * z); g.stroke(); g.beginPath(); g.moveTo(0, i * z); g.lineTo(W * z, i * z); g.stroke(); } }
+  if (sel) { g.strokeStyle = "#fff"; g.lineWidth = 2; g.strokeRect(sel[0] * z, sel[1] * z, z, z); }
+  legend(layer);
+}
+function legend(layer) {
+  let h = "";
+  if (layer === "biome") h += D.map.biomes.map(b => `<span><i style="background:${BIOME_COL[b]}"></i>${b}</span>`).join("");
+  if (layer === "people") h += D.peoples.map((p, i) => `<span><i style="background:${PEOPLE_COL[i]}"></i>${esc(p.name)}</span>`).join("");
+  if (layer === "plant") h += `<span><i style="background:#f0c83c"></i>covers the tile</span><span><i style="background:#967828"></i>grows there</span>`;
+  h += `<br><span>@ you</span><span>⌂ landing</span><span>▪ village ■ town (people's colour)</span><span style="color:#e07a6a">✕ ruin</span>
+    <span style="color:#c9a0ff">◆ stone</span><span style="color:#ffd27a">† signpost</span><span style="color:#5fb0ff">· river</span><span style="color:#c08a50">· road</span>
+    <span style="color:#ff5bd1">□ spire</span><span style="color:#ff8040">□ quest creature</span><span style="color:#ffe14d">□ creature near you</span><span style="color:#9df">□ traveller</span>`;
+  $("#legend").innerHTML = h;
+}
+function plantName(i) { const p = D.plants[i], own = D.languages.find(l => l.avatar) || D.languages[0];
+  return `${esc(own.own[p.id])} ${p.kind} <span class="dim">(${esc(p.colour)} ${esc(p.form)})</span>`; }
+function tileInfo(x, y) {
+  const i = at(x, y), b = D.map.biomes[D.map.biome[i]], l = lmAt(x, y), out = [];
+  out.push(`<h3>Tile ${x}, ${y} · ${b}</h3>`);
+  out.push(`<div class="dim">altitude ${D.map.alt[i]} · temperature ${D.map.temp[i]} · moisture ${D.map.moist[i]}</div>`);
+  const tags = [];
+  if (D.player && D.player.pos[0] === x && D.player.pos[1] === y) tags.push("<b class='bad'>you are here</b>");
+  if (D.map.start[0] === x && D.map.start[1] === y) tags.push("landing site");
+  if (D.player && D.player.visible.some(p => p[0] === x && p[1] === y)) tags.push("in sight now");
+  const rv = D.map.river_at[key(x, y)]; if (rv != null) tags.push(`river ${esc(D.map.rivers[rv].name)}`);
+  if (D.map.lakes.some(p => p[0] === x && p[1] === y)) tags.push("lake");
+  if (D.map.roads.some(p => p[0] === x && p[1] === y)) tags.push("road");
+  if (D.run.codex && D.run.codex["place:" + key(x, y)]) tags.push("in your encyclopedia");
+  if (tags.length) out.push(`<p>${tags.join(" · ")}</p>`);
+  if (l) {
+    out.push(`<h3>${esc(cap(l.kind))}: ${esc(l.name)}</h3>`);
+    if (l.culture != null) out.push(`<div>built by the <b>${esc(people(l.culture))}</b>${l.ancient ? "" : ""}</div>`);
+    if (l.peoples?.length) out.push(`<div>lives there: ${l.peoples.map(people).map(esc).join(", ")}</div>`);
+    if (l.kind === "ruin") out.push(`<div class="dim">${l.ancient ? "ruin of the Ancients" : "a fallen town"}</div>`);
+    if (l.story) out.push(`<p>${esc(l.story)}</p>`);
+    if (l.written) out.push(`<p>Written: <b>${esc(l.written)}</b>${l.inscription.length ? `<br><span class="dim">means: ${esc(l.inscription.join(" "))}</span>` : ""}</p>`);
+    if (l.points_to) out.push(`<div class="dim">points to ${l.points_to.join(", ")}</div>`);
+  }
+  if (D.story) {
+    if (D.story.spire[0] === x && D.story.spire[1] === y) out.push(`<p class="acc">The spire: the story's last place.</p>`);
+    for (const s of D.story.spawns) if (s.pos[0] === x && s.pos[1] === y) out.push(`<p class="acc">Quest creature <b>${esc(s.id)}</b> (${esc(spName(s.species))}, ${s.hp} hp, after step ${esc(s.after)})</p>`);
+    for (const s of D.story.steps) if (s.target === key(x, y)) out.push(`<p>Quest step <b>${esc(s.id)}</b> (${s.trigger}, ${s.status})</p>`);
+  }
+  for (const c of D.run.creatures || []) if (c.pos[0] === x && c.pos[1] === y) out.push(`<p>Creature here: ${esc(spName(c.species))}, ${c.hp} hp</p>`);
+  const cov = D.map.cover[i];
+  if (Object.keys(cov).length) out.push(`<h3>Plants</h3><div>main by layer: ${Object.entries(cov).map(([layer, p]) => `<div>${layer}: ${plantName(p)}</div>`).join("")}</div>`);
+  if (D.map.plants[i].length) out.push(`<div class="dim" style="margin-top:4px">you can find: ${D.map.plants[i].map(p => plantName(p)).join(", ")}</div>`);
+  const fauna = D.species.filter(s => s.biomes.includes(b));
+  if (fauna.length) out.push(`<h3>Animals that live in ${b}</h3>` + fauna.map(s => `<div>${esc(spName(s.id))} <span class="dim">· ${s.size}, ${s.temperament}, ${s.active}</span></div>`).join(""));
+  return out.join("");
+}
+function spName(id) { const s = D.species.find(s => s.id === id); if (!s) return id; if (id === "machine") return s.name;
+  const own = D.languages.find(l => l.avatar) || D.languages[0]; return `${own.own["animal:" + id]} (${s.body} ${s.noun})`; }
+$("#map").onclick = e => { const z = +$("#zoom").value, r = e.target.getBoundingClientRect();
+  sel = [Math.floor((e.clientX - r.left) / z), Math.floor((e.clientY - r.top) / z)]; $("#mapinfo").innerHTML = tileInfo(...sel); drawMap(); };
+["#layer","#plantsel","#zoom","#o-shade","#o-rivers","#o-roads","#o-places","#o-story","#o-sight","#o-grid"].forEach(s => $(s).oninput = () => {
+  $("#plantpick").style.display = $("#layer").value === "plant" ? "" : "none"; drawMap(); });
+
+// ---------- player ----------
+function bar(v, max) { return `<span class="bar"><b style="width:${Math.max(0, Math.min(100, 100 * v / max))}%"></b></span> ${v}/${max}`; }
+function renderPlayer() {
+  const P = D.player, R = D.run, el = $("#t-player");
+  if (!P) { el.innerHTML = "<p>No avatar yet: the run has not started.</p>"; return; }
+  const c = P.character, h = [];
+  h.push(`<div class="cols"><div class="card" style="min-width:300px"><h2>${esc(c.name)}, one of the ${esc(c.race)}</h2>
+    <div>Health ${bar(P.hp, P.hp_max)}</div><div>Attention ${bar(P.attention, P.attention_max)}</div>
+    <div>Food ${bar(P.food, 10)}</div><div>Energy ${bar(P.energy, 10)}</div><div class="dim">${esc(P.body)} · sight radius ${P.radius} · weather ${esc(P.weather)}</div>
+    <div class="dim">position ${P.pos.join(", ")} · ${esc(D.time.label)}, ${esc(D.time.period)}, ${esc(D.time.season)}</div>
+    <div class="dim">body adapts in ${P.adapt_days} days · reputation ${R.reputation} · avatar ${esc(R.avatar_id ?? "—")}</div></div>`);
+  h.push(`<div class="card"><h2>Stats</h2><table><thead><tr><th>Stat</th><th>Base</th><th>Now</th><th>Why</th></tr></thead><tbody>` +
+    Object.keys(c.stats).map(s => { const d = P.effective[s] - c.stats[s];
+      return `<tr><td>${s}</td><td>${c.stats[s]}</td><td class="${d < 0 ? "bad" : d > 0 ? "good" : ""}">${P.effective[s]}</td><td class="dim">${P.penalties[s] ? P.penalties[s] + " body" : ""}</td></tr>`; }).join("") +
+    `</tbody></table><div class="dim">hp bonus ${c.hp_bonus} · sight bonus ${c.sight_bonus} · card choices ${c.choices}</div></div>`);
+  const tools = P.inventory.filter(i => !i.food), food = P.inventory.filter(i => i.food);
+  const list = xs => xs.map(i => `<div class="r-${i.rarity}">${esc(i.text)}</div>`).join("") || "<span class='dim'>empty</span>";
+  h.push(`<div class="card" style="min-width:300px"><h2>Pack (${tools.length}/${P.capacity})</h2>${list(tools)}` +
+    `<h3>Food bag (${food.length}/${P.food_bag})</h3>${list(food)}` +
+    `<h3>Cards</h3>` + (P.cards.map(cd => `<div class="r-${cd.rarity}">${esc(cd.text)}</div>`).join("") || "<span class='dim'>none</span>") +
+    `<h3>Finds</h3><div class="dim">rerolls left ${R.find_rerolls} · skips left ${R.find_skips} · card rerolls ${R.offer_rerolls}</div>` +
+    (R.pending_finds.length ? R.pending_finds.map(f => `<div>pending: ${esc(f.join(" · "))}</div>`).join("") : "") + `</div></div>`);
+  const entries = Object.entries(R.codex || {}).filter(([k]) => !k.startsWith("_")).sort((a, b) => a[1].title.localeCompare(b[1].title));
+  h.push(`<h2>Encyclopedia (${entries.length})</h2><div class="scroll card"><table><thead><tr><th>Entry</th><th>Key</th><th>Notes</th></tr></thead><tbody>` +
+    entries.map(([k, e]) => `<tr><td><b>${esc(e.title)}</b></td><td class="dim">${esc(k)}</td><td>${e.notes.map(esc).join("<br>")}</td></tr>`).join("") + `</tbody></table></div>`);
+  h.push(`<div class="cols"><div class="card" style="flex:1;min-width:320px"><h2>Journal</h2>${R.journal.map(j => `<div>${esc(j)}</div>`).join("")}</div>
+    <div class="card" style="flex:1;min-width:320px"><h2>Knowledge (${R.knowledge.length})</h2>${R.knowledge.map(k => `<span class="tag">${esc(k)}</span>`).join("")}
+    <h2>Run</h2><div class="dim">turn ${R.turn} · rolls ${R.roll_count} · species seen: ${R.known_species.map(spName).map(esc).join(", ") || "none"}</div>
+    <div class="dim">ending ${esc(R.ending ?? "—")} · title ${esc(R.title ?? "—")} · over ${R.over}</div>
+    <div class="dim">earlier runs here: ${esc(R.planet_history.join(", ") || "none")}</div></div></div>`);
+  if (D.profile) h.push(`<h2>Profile</h2><div class="card"><h3>Avatars</h3>` + D.profile.avatars.map(a =>
+      `<div><b>${esc(a.name)}</b> (${esc(a.race)}) · runs ${a.runs} · titles: ${esc(a.titles.join(", ") || "none")} · reputation ${esc(JSON.stringify(a.reputation))}</div>`).join("") +
+    `<h3>Planets</h3>` + D.profile.planets.map(p => `<div><b>${esc(p.name)}</b> (seed ${p.seed}) · visits ${p.visits} · endings ${esc(p.history.map(x => x.ending).filter(Boolean).join(", ") || "none")}</div>`).join("") + `</div>`);
+  el.innerHTML = h.join("");
+}
+
+// ---------- plants and animals ----------
+function renderLife() {
+  const L = D.languages, h = [];
+  const head = L.map(l => `<th>${esc(l.people)}${l.avatar ? " ★" : ""}</th>`).join("");
+  h.push(`<p class="dim">★ = your avatar's people (names they really gave you, in the order you met things). Small grey name = what locals of that people say when they tell you about it.</p>`);
+  h.push(`<h2>Plants (${D.plants.length})</h2><div class="scroll"><table id="tp"><thead><tr><th>Id</th><th>Layer</th><th>Look</th><th>Trait</th><th>Grows in</th><th>Eat</th>${head}<th>Known</th></tr></thead><tbody>` +
+    D.plants.map(p => `<tr><td>${p.id}</td><td>${p.layer}</td><td>${esc(p.look)}</td><td class="dim">${esc(p.trait)}</td><td>${p.biomes.join(", ")}</td>
+      <td class="${p.edible ? "good" : "bad"}">${p.edible ? "+" + p.food + " food" : "poison −" + p.harm}</td>` +
+      L.map(l => `<td><b>${esc(l.own[p.id])}</b> ${p.kind}${l.told[p.id] !== l.own[p.id] ? `<br><span class="dim">${esc(l.told[p.id])}</span>` : ""}</td>`).join("") +
+      `<td>${D.run.codex?.[p.id] ? "✓" : ""}</td></tr>`).join("") + `</tbody></table></div>`);
+  h.push(`<h2>Animals (${D.species.length})</h2><div class="scroll"><table id="ta"><thead><tr><th>Id</th><th>Look</th><th>Size</th><th>Temper</th><th>Active</th><th>Lives in</th><th>Fight</th><th>Planet name</th>${head}<th>Seen</th></tr></thead><tbody>` +
+    D.species.map(s => `<tr><td>${s.id}</td><td>${esc(s.look)}</td><td>${s.size}</td><td>${s.temperament}</td><td>${s.active}</td><td>${s.biomes.join(", ") || "—"}</td>
+      <td class="dim">${s.hp} hp, ${s.damage.join("–")} dmg</td><td>${esc(s.name)}</td>` +
+      L.map(l => `<td>${s.id === "machine" ? "—" : "<b>" + esc(l.own["animal:" + s.id]) + "</b>"}</td>`).join("") +
+      `<td>${D.run.known_species.includes(s.id) ? "✓" : ""}</td></tr>`).join("") + `</tbody></table></div>`);
+  $("#t-life").innerHTML = h.join("");
+  sortable($("#tp")); sortable($("#ta"));
+}
+
+// ---------- languages ----------
+function renderLang() {
+  const L = D.languages, h = [];
+  h.push(`<div class="card"><h2>Translator (English → language)</h2><div class="controls">
+    <select id="trp">${L.map((l, i) => `<option value="${i}">${esc(l.people)}</option>`).join("")}</select>
+    <input id="trt" size="50" placeholder="type English words" value="the ruin of the ancients is north">
+    <button id="trb">Translate</button></div><div id="tro"></div>
+    <div class="dim">Every word, real or not, gets a fixed word in each language: the same one the game writes on signs and stones.</div></div>`);
+  h.push(`<div class="cols">` + L.map(l => `<div class="card" style="flex:1;min-width:280px"><h2>${esc(l.people)}${l.avatar ? " ★" : ""}</h2>
+    <div class="dim">consonants: ${l.params.consonants.join(" ")}<br>vowels: ${l.params.vowels.join(" ")}<br>syllables: ${l.params.patterns.join(" ")}<br>
+    final consonants: ${l.params.finals.join(" ")}<br>seed ${l.params.seed}</div>
+    <h3>Places they named</h3>${l.places.map(esc).join(", ") || "<span class='dim'>none</span>"}</div>`).join("") + `</div>`);
+  const words = Object.keys(L[0].glossary);
+  h.push(`<h2>Glossary</h2><input id="gf" placeholder="filter"><div class="scroll"><table id="tg"><thead><tr><th>English</th>${L.map(l => `<th>${esc(l.people)}</th>`).join("")}</tr></thead><tbody>` +
+    words.map(w => `<tr><td>${esc(w)}</td>${L.map(l => `<td>${esc(l.glossary[w])}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`);
+  $("#t-lang").innerHTML = h.join("");
+  sortable($("#tg"));
+  $("#gf").oninput = e => { const q = e.target.value.toLowerCase(); $("#tg").querySelectorAll("tbody tr").forEach(r => r.style.display = r.innerText.toLowerCase().includes(q) ? "" : "none"); };
+  const go = async () => { const r = await api(`/api/translate?people=${$("#trp").value}&text=${encodeURIComponent($("#trt").value)}`);
+    $("#tro").innerHTML = `<p style="font-size:18px"><b>${r.map(w => esc(w.word)).join(" ")}</b></p><div class="dim">${r.map(w => `${esc(w.en)} = ${esc(w.word)}`).join(" · ")}</div>`; };
+  $("#trb").onclick = go; $("#trt").onkeydown = e => e.key === "Enter" && go(); go();
+}
+
+// ---------- peoples ----------
+function renderPeoples() {
+  const h = [`<div class="cols">`];
+  for (const [i, p] of D.peoples.entries()) {
+    const towns = D.map.landmarks.filter(l => l.culture === i && (l.kind === "village" || l.kind === "town"));
+    const ruins = D.map.landmarks.filter(l => l.culture === i && l.kind === "ruin");
+    h.push(`<div class="card" style="flex:1;min-width:300px"><h2 style="color:${PEOPLE_COL[i]}">${esc(p.name)}</h2><p>${esc(p.description)}</p>
+      <div>Look: ${esc(p.look)}</div><div>Homes: ${esc(p.homes)}</div><div>Dress: ${esc(p.dress)}</div><div>Craft: ${esc(p.craft)}</div>
+      <div>Customs: they ${p.customs.map(esc).join("; they ")}</div>
+      <div>Stats: ${Object.entries(p.modifiers).map(([s, v]) => `${s} ${v > 0 ? "+" : ""}${v}`).join(", ")}${p.sight_bonus ? ` · sight +${p.sight_bonus}` : ""}</div>
+      <h3>Settlements</h3>${towns.map(t => `<div>${esc(t.name)} <span class="dim">${t.kind} at ${t.pos.join(",")}${t.peoples.length > 1 ? " · with " + t.peoples.slice(1).map(people).map(esc).join(", ") : ""}</span></div>`).join("") || "<span class='dim'>none</span>"}
+      ${ruins.length ? `<h3>Fallen</h3>` + ruins.map(t => `<div>${esc(t.name)} <span class="dim">${esc(t.story)}</span></div>`).join("") : ""}</div>`);
+  }
+  h.push(`</div><div class="cols"><div class="card" style="flex:1;min-width:320px"><h2>Chronicle</h2>${D.world.chronicle.map(c => `<div>${esc(c)}</div>`).join("")}</div>`);
+  const others = D.map.landmarks.filter(l => l.kind === "stone" || (l.kind === "ruin" && l.ancient) || l.kind === "signpost");
+  h.push(`<div class="card" style="flex:1;min-width:320px"><h2>Ruins, stones and signposts</h2><table><tbody>` + others.map(l =>
+    `<tr><td>${l.kind}</td><td>${esc(l.name)}</td><td class="dim">${l.pos.join(",")}</td><td>${esc(l.written ?? "")}<br><span class="dim">${esc(l.inscription.join(" "))}</span></td></tr>`).join("") +
+    `</tbody></table><h2>Rivers</h2>${D.map.rivers.map(r => `<div>${esc(r.name)} <span class="dim">${r.path.length} tiles, from ${r.path[0].join(",")} to ${r.path.at(-1).join(",")}</span></div>`).join("")}</div></div>`);
+  $("#t-peoples").innerHTML = h.join("");
+}
+
+// ---------- sky ----------
+const STAR_COL = { red:"#ff6b4a", orange:"#ffa64a", yellow:"#ffe07a", white:"#f4f4ff", blue:"#9cc4ff" };
+const MOON_COL = { white:"#eee", red:"#e88", green:"#8e8", blue:"#8af", gold:"#ec6", pale:"#ccd" };
+function renderSkyShell() {
+  const S = D.sky, el = $("#t-sky");
+  if (!S) { el.innerHTML = "<p>This planet has no alien sky (flag 'alien' is off).</p>"; return; }
+  el.innerHTML = `<div class="cols"><div class="card" style="min-width:300px;max-width:420px"><h2>The system</h2>
+    ${S.summary.map(s => `<div>${esc(s)}</div>`).join("")}
+    <h3>Stars</h3>${S.stars.map(s => `<div><b style="color:${STAR_COL[s.colour]}">${esc(s.name)}</b> ${s.kind}, ${s.colour} (${s.light}), brightness ${s.brightness}${s.kind === "close" ? `, swing ${s.swing.toFixed(3)} day, pair orbit ${s.orbit_days.toFixed(1)} days` : ""}${s.kind === "wide" ? `, phase ${s.phase.toFixed(2)}` : ""}</div>`).join("")}
+    <h3>Moons</h3>${S.moons.map(m => `<div><b style="color:${MOON_COL[m.colour]}">${esc(m.name)}</b> ${m.colour}, month ${m.month_days.toFixed(1)} days</div>`).join("") || "<span class='dim'>none</span>"}
+    <h3>The land</h3><div>Day ${S.day_hours} h · year ${S.year_days} days · tilt ${S.tilt.toFixed(2)} · gravity ${S.gravity} · air ${S.air}</div>
+    <div>Sky ${esc(S.sky)} · smell ${esc(S.smell)} · sound ${esc(S.sound)}</div><div>Sand ${esc(S.sand)} · rock ${esc(S.rock)} · sea ${esc(S.sea)} · own weather ${esc(S.weather)}</div>
+    <div class="dim">landing hour ${S.start} · this visit starts at ${(S.offset * 100).toFixed(0)}% of the year</div></div>
+    <div class="card" style="flex:1;min-width:340px"><h2>At a moment</h2>
+      <div class="controls"><label>Turn <input type="range" id="skyturn" min="0" style="width:320px"></label><input type="number" id="skyn" style="width:80px">
+      <button id="skynow">now</button><button id="skyhour">+1 h</button><button id="skyday">+1 day</button></div>
+      <div id="skytext"></div><canvas id="orbit" width="420" height="420" style="cursor:default"></canvas>
+      <h3>The hours of this day</h3><div id="skyhours"></div>
+      <h3>The year (hours of light per day)</h3><canvas id="yearc" width="520" height="140" style="cursor:default"></canvas></div></div>`;
+  $("#skyturn").max = Math.max(D.time.turn + 1, 1) + 0;
+  const set = t => { t = Math.max(0, t); $("#skyturn").value = t; $("#skyn").value = t; loadSky(t); };
+  $("#skyturn").oninput = e => set(+e.target.value); $("#skyn").onchange = e => set(+e.target.value);
+  $("#skynow").onclick = () => set(D.time.turn); $("#skyhour").onclick = () => set(+$("#skyn").value + 1);
+  $("#skyday").onclick = () => set(+$("#skyn").value + S.day_hours);
+  set(D.time.turn);
+}
+let skyReq = 0;
+async function loadSky(t) {
+  const n = ++skyReq, s = await api(`/api/sky?turn=${t}`); if (n !== skyReq) return;
+  SKY = s; $("#skyturn").max = Math.max(+$("#skyturn").max, s.year_turns * 2);
+  $("#skytext").innerHTML = `<p><b>${esc(s.label)}</b> · ${s.period} · ${s.season} · ${(s.year_share * 100).toFixed(0)}% of the year · ${s.light_hours} h of light today${t === D.time.turn ? " · <span class='acc'>now</span>" : ""}</p>
+    <p>${esc(s.sentence)} ${s.changes.map(esc).join(" ")}</p>
+    <div>${s.stars.map(x => `<span class="tag" style="color:${STAR_COL[x.colour]}">${esc(x.name)} ${x.up ? "up" : "down"}</span>`).join("")}
+    ${s.moons.map(m => `<span class="tag" style="color:${MOON_COL[m.colour]}">${esc(m.name)} ${m.up ? "up" : "down"}, ${Math.round(m.lit * 100)}% lit</span>`).join("")}</div>`;
+  const PC = { day:"#d9b54a", dawn:"#c0704a", dusk:"#a0507a", night:"#202848" };
+  $("#skyhours").innerHTML = `<div class="hours">` + s.hours.map(h => `<div style="background:${PC[h.period]};${h.turn === t ? "outline:2px solid #fff" : ""}" title="hour ${h.hour}: ${h.period}; suns ${h.suns.join(", ") || "none"}; moons ${h.moons.join(", ") || "none"}">${h.hour}<br>${h.suns.map(n => n[0]).join("")}<br>${h.moons.map(n => n[0].toLowerCase()).join("")}</div>`).join("") +
+    `</div><div class="dim">Capitals: suns up · lower case: moons up</div>`;
+  drawOrbit(s); drawYear(s);
+}
+function drawOrbit(s) {
+  const g = $("#orbit").getContext("2d"), W = 420, c = W / 2, R = 140; g.clearRect(0, 0, W, W);
+  g.fillStyle = "#0c0e14"; g.fillRect(0, 0, W, W);
+  g.strokeStyle = "#333a48"; g.beginPath(); g.arc(c, c, R, 0, 7); g.stroke();
+  const main = D.sky.stars[0], dot = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const label = (t, x, y, col) => { g.fillStyle = col; g.font = "12px sans-serif"; g.fillText(t, x, y); };
+  dot(c, c, 13, STAR_COL[main.colour]); label(main.name, c + 16, c - 10, "#ddd");
+  const px = c + R * Math.cos(s.orbit), py = c + R * Math.sin(s.orbit);
+  s.stars.forEach((st, i) => { const def = D.sky.stars[i];
+    if (def.kind === "close") { const x = px + R * Math.cos(st.direction), y = py + R * Math.sin(st.direction);  // where you see it from the planet
+      dot(x, y, 7, STAR_COL[def.colour]); label(def.name, x + 9, y + 14, "#ddd"); }
+    if (def.kind === "wide") { const x = px + 190 * Math.cos(st.direction), y = py + 190 * Math.sin(st.direction);
+      const ex = Math.max(10, Math.min(W - 10, x)), ey = Math.max(10, Math.min(W - 10, y));
+      g.strokeStyle = STAR_COL[def.colour]; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(px, py); g.lineTo(ex, ey); g.stroke(); g.setLineDash([]);
+      dot(ex, ey, 6, STAR_COL[def.colour]); label(def.name + " (far)", ex - 30, ey - 9, "#ddd"); } });
+  // the planet, its night side and where you stand
+  const pr = 14, toSun = Math.atan2(c - py, c - px);
+  dot(px, py, pr, "#3a5f8a"); g.fillStyle = "rgba(0,0,0,.6)"; g.beginPath(); g.arc(px, py, pr, toSun + Math.PI / 2, toSun + 3 * Math.PI / 2); g.fill();
+  dot(px + pr * Math.cos(s.spin), py + pr * Math.sin(s.spin), 3.5, "#ff3b3b");
+  label(D.world.name, px + 18, py + 4, "#aef");
+  s.moons.forEach((m, i) => { const r = pr + 14 + i * 9; g.strokeStyle = "#2a3040"; g.beginPath(); g.arc(px, py, r, 0, 7); g.stroke();
+    dot(px + r * Math.cos(m.direction), py + r * Math.sin(m.direction), 3.5, MOON_COL[m.colour]); });
+  label("seen from above · red dot: you · dark half: night", 8, W - 10, "#778");
+}
+function drawYear(s) {
+  const g = $("#yearc").getContext("2d"), W = 520, H = 140, Y = s.year, n = Y.length; g.clearRect(0, 0, W, H);
+  const SC = { spring:"#2c4a2c", summer:"#5a4a1e", autumn:"#5a3420", winter:"#24304a" }, bw = W / n;
+  Y.forEach((d, i) => { g.fillStyle = SC[d.season]; g.fillRect(i * bw, 0, bw + 1, H);
+    const hgt = d.light_hours / D.sky.day_hours * (H - 20); g.fillStyle = "#e0b35a"; g.fillRect(i * bw + 1, H - hgt, Math.max(1, bw - 2), hgt); });
+  const lo = Math.min(...Y.map(d => d.light_hours)), hi = Math.max(...Y.map(d => d.light_hours));
+  g.fillStyle = "#fff"; g.font = "11px sans-serif"; g.fillText(`light ${lo}–${hi} h of a ${D.sky.day_hours} h day`, 4, 30);
+  const x = s.year_share * W; g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+  g.fillStyle = "#ccc"; g.font = "11px sans-serif"; ["spring","summer","autumn","winter"].forEach((ss, i) => { g.fillStyle = SC[ss]; g.fillRect(4 + i * 70, 4, 10, 10); g.fillStyle = "#ccc"; g.fillText(ss, 18 + i * 70, 13); });
+}
+
+// ---------- quest ----------
+function renderStory() {
+  const S = D.story, el = $("#t-story");
+  if (!S) { el.innerHTML = "<p>No story (flag 'story' is off).</p>"; return; }
+  const col = { done:"good", open:"acc", locked:"dim" };
+  el.innerHTML = `<div class="card"><h2>Arc: ${esc(S.arc)}</h2><p>${esc(S.intro)}</p><p class="dim">Finale: ${esc(S.finale)}</p>
+    <div class="dim">spire at ${S.spire.join(",")} · story ruins ${S.ruins.map(r => r.join(",")).join(" · ")}</div></div>
+    <h2>Steps</h2><table><thead><tr><th>Status</th><th>Tier</th><th>Id</th><th>Objective</th><th>Trigger → target</th><th>Needs</th><th>Reward</th></tr></thead><tbody>` +
+    S.steps.map(s => `<tr><td class="${col[s.status]}">${s.status}</td><td>${s.tier}</td><td>${esc(s.id)}${s.main ? "" : " <span class='dim'>(side)</span>"}</td>
+      <td>${esc(s.objective)}<br><span class="dim">${esc(s.done_text)}</span></td><td>${s.trigger} → ${esc(s.target)}</td>
+      <td class="dim">${s.requires.join(", ")}${s.any_of.length ? ` ${s.count} of: ${s.any_of.join(", ")}` : ""}</td><td>${esc(s.reward ?? "")}</td></tr>`).join("") +
+    `</tbody></table><h2>Endings</h2>` + S.choices.map(c => `<div class="card" style="margin-bottom:6px"><b>${esc(c.label)}</b>${c.needs ? ` <span class="dim">(needs ${c.needs[0]} ${c.needs[1]})</span>` : ""}<br>${esc(c.text)}</div>`).join("") +
+    `<h2>Quest creatures</h2>` + S.spawns.map(s => `<div>${esc(s.id)}: ${esc(spName(s.species))} at ${s.pos.join(",")}, ${s.hp} hp, after ${esc(s.after)}</div>`).join("");
+}
+
+// ---------- raw ----------
+function renderRaw() {
+  $("#t-raw").innerHTML = `<h2>Feature flags</h2>${Object.entries(D.features).map(([k, v]) => `<span class="tag ${v ? "good" : "bad"}">${k}</span>`).join("")}
+    <h2>Save (without the map)</h2><pre class="card">${esc(JSON.stringify(D.run, null, 1))}</pre>`;
+}
+
+// ---------- load ----------
+async function load() {
+  try { D = await api("/api/snapshot"); } catch (e) { document.querySelector("main").innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
+  $("#meta").textContent = `${D.world.name} · build seed ${D.world.build_seed} · event seed ${D.world.event_seed} · ${D.time.label} (turn ${D.time.turn}), ${D.time.period}, ${D.time.season} · land ${Math.round(D.world.land * 100)}%`;
+  $("#plantsel").innerHTML = D.plants.map((p, i) => `<option value="${i}">${p.id} · ${esc(p.colour)} ${esc(p.form)} (${p.layer})</option>`).join("");
+  computeNearest(); drawMap(); if (sel) $("#mapinfo").innerHTML = tileInfo(...sel);
+  else if (D.player) { sel = D.player.pos; $("#mapinfo").innerHTML = tileInfo(...sel); drawMap(); }
+  renderPlayer(); renderLife(); renderLang(); renderPeoples(); renderSkyShell(); renderStory(); renderRaw();
+}
+$("#reload").onclick = load;
+show((location.hash || "#map").slice(1));
+load();
+</script>
+</body>
+</html>

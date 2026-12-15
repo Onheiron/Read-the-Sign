@@ -15,6 +15,7 @@ dev = ["pytest>=8"]
 
 [project.scripts]
 read-the-sign = "read_the_sign.__main__:main"
+read-the-sign-inspect = "read_the_sign.inspector:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/read_the_sign"]

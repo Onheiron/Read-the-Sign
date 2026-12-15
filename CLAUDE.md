@@ -74,8 +74,9 @@ Decisions so far:
 | `quest.py` | Quest graph: arcs (signal, hunters, mourning) chosen from the planet's history, steps, endings. |
 | `ship.py`, `profile.py` | Ship hub, avatars, planet records, titles → bonuses. |
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
+| `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (69). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (73). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -86,6 +87,11 @@ and prints the transcript plus the encyclopedia at the end. Example with random 
 ```sh
 python tools/playtest_agent.py $((RANDOM%9000)) $((RANDOM%9000)) 4000 > /tmp/run.txt
 ```
+
+To see everything about a run (map, player, plants/animals with names in every language, languages and a
+translator, peoples, history, sky at any hour, quest): `python -m read_the_sign.inspector /tmp/playtest_agent.json`
+(or no argument for the ship's current run, or `--seed N`) and open http://127.0.0.1:8765. It rereads the save on
+every request.
 
 Transcripts sent to Carlo live in the project files (`playtests/`). Last result: the bot finishes the
 story on about 3 planets out of 8; it dies of poison, hunger or fights it should flee. Balance has not
@@ -103,3 +109,6 @@ Open points and likely next steps (ask Carlo before starting a milestone):
 - Check the new rhythm and the finds feel right to Carlo (he has not answered yet).
 - History lines ("Year 25: settlers from X founded Y") are still raw chronicle text.
 - First release tag (offered, no answer).
+- Plant names: a people's word for a plant differs between what your avatar calls it (`Codex.word`, stream
+  `codex/<id>/<i>`) and what locals of the same people tell you (`pack._local_name`, stream `codex/<id>`). Seen in the
+  inspector; not fixed yet.
