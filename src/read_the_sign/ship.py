@@ -1,0 +1,226 @@
+"""The ship between runs: choose a planet (new or visited) and an avatar (new or worn before).
+
+After a run ends, the ship records what happened: the avatar's title and
+standing on the planet, what the planet remembers, how much of it is done.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from pathlib import Path
+
+from . import rng
+from .character import Character
+from .fauna import generate_species
+from .game import Action, Scene, Write
+from .profile import Avatar, PlanetRecord, Profile, save_profile
+from .quest import ARCS, places
+from .save import load_run, save_run
+from .scenes import CreationScene, land, start_scene
+from .state import RunState
+from .world import World
+
+SIDE_QUESTS = ("bounty", "old_stone")
+ENDING_VERBS = {
+    "wake": "woke the signal", "silence": "silenced the signal", "rewrite": "rewrote the signal",
+    "shatter": "shattered the spire", "command": "set the silver hunters to guard the village",
+    "restore": "sang the spire back to life", "keep": "left the spire silent",
+}
+
+
+def completion(world: World, record: PlanetRecord | None) -> tuple[int, int]:
+    """Things to do on a planet: every story, every ruin, stone and species, the side quests."""
+    pl = places(world)
+    total = len(ARCS) + len(pl.ruins) + len(pl.stones) + len(generate_species(world)) + len(SIDE_QUESTS)
+    if record is None:
+        return 0, total
+    f = record.found
+    done = sum(min(len(f.get(k, [])), cap) for k, cap in (
+        ("arcs", len(ARCS)), ("ruins", len(pl.ruins)), ("stones", len(pl.stones)),
+        ("species", 10), ("sides", len(SIDE_QUESTS)),
+    ))
+    return done, total
+
+
+def record_run(profile: Profile, state: RunState, world: World, arc: str | None) -> None:
+    record = profile.planet(state.build_seed)
+    if record is None:
+        record = PlanetRecord(state.build_seed, world.name)
+        profile.planets.append(record)
+    record.visits += 1
+    record.history.append({
+        "avatar": state.avatar_id, "ending": state.ending, "arc": arc, "title": state.title,
+        "quests": list(state.quest_done), "days": state.turn // 24 + 1,
+    })
+    if state.ending and arc:
+        record.add_found("arcs", [arc])
+    record.add_found("ruins", [e.split("|")[1] for e in state.quest_events if e.startswith("search|")])
+    record.add_found("stones", [e.split("|")[1] for e in state.quest_events if e.startswith("decipher|")])
+    record.add_found("species", [s for s in state.known_species if s != "machine"])
+    record.add_found("sides", [q for q in state.quest_done if q in SIDE_QUESTS])
+    avatar = profile.avatar(state.avatar_id)
+    if avatar:
+        avatar.runs += 1
+        if state.title and state.title not in avatar.titles:
+            avatar.titles.append(state.title)
+        gain = sum(q in state.quest_done for q in ("elder", "bounty", "old_stone"))
+        key = str(state.build_seed)
+        avatar.reputation[key] = avatar.reputation.get(key, 0) + gain
+
+
+class ShipScene(Scene):
+    in_run = False
+
+    def __init__(
+        self, profile: Profile, profile_path: Path, run_path: Path, write: Write,
+        new_seed: Callable[[], int] = rng.new_seed,
+    ) -> None:
+        super().__init__(None, write)  # type: ignore[arg-type]
+        self.profile = profile
+        self.profile_path = profile_path
+        self.run_path = run_path
+        self.new_seed = new_seed
+        self.quit = False
+
+    def header(self) -> str:
+        return "[Aboard your ship]"
+
+    def _pending_run(self) -> RunState | None:
+        if not self.run_path.exists():
+            return None
+        state = load_run(self.run_path)
+        return None if state.over else state
+
+    def describe(self) -> str:
+        lines = ["Stars turn slowly past the viewport. The ship's log is open."]
+        if self.profile.planets:
+            lines.append("Planets visited:")
+            for p in self.profile.planets:
+                done, total = completion(World(p.seed), p)
+                lines.append(f"  {p.name}: {p.visits} visit(s), {100 * done // total}% explored")
+        else:
+            lines.append("No planet visited yet.")
+        if self.profile.avatars:
+            lines.append("Avatars in the cradle:")
+            for a in self.profile.avatars:
+                titles = ", ".join(a.titles) or "no titles"
+                lines.append(f"  {a.name}, one of the {a.race}: {titles} ({a.bonus_text()})")
+        pending = self._pending_run()
+        if pending:
+            lines.append(f"A landing is still in progress on {World(pending.build_seed).name}.")
+        return "\n".join(lines)
+
+    def actions(self) -> list[Action]:
+        out = []
+        pending = self._pending_run()
+        if pending:
+            out.append(Action(f"Resume the landing on {World(pending.build_seed).name}", self._resume(pending)))
+        out.append(Action("Set course for a new planet", self._go(None)))
+        for p in self.profile.planets[-6:]:
+            done, total = completion(World(p.seed), p)
+            out.append(Action(f"Return to {p.name} ({100 * done // total}% explored)", self._go(p.seed)))
+        out.append(Action("Leave the ship for now (quit)", self._leave))
+        return out
+
+    def _resume(self, state: RunState):
+        def run() -> Scene:
+            return start_scene(state, self.write)
+
+        return run
+
+    def _go(self, seed: int | None):
+        def run() -> Scene:
+            return AvatarScene(self, seed if seed is not None else self.new_seed())
+
+        return run
+
+    def _leave(self) -> None:
+        save_profile(self.profile, self.profile_path)
+        self.write("The ship drifts on. Until next time.")
+        self.quit = True
+
+
+class AvatarScene(Scene):
+    in_run = False
+
+    def __init__(self, ship: ShipScene, seed: int) -> None:
+        super().__init__(None, ship.write)  # type: ignore[arg-type]
+        self.ship = ship
+        self.seed = seed
+        self.world = World(seed)
+        self.record = ship.profile.planet(seed)
+
+    def header(self) -> str:
+        return f"[In orbit above {self.world.name}]"
+
+    def describe(self) -> str:
+        lines = [f"{self.world.name} turns below you, blue and green and grey."]
+        if self.record:
+            for h in self.record.history[-3:]:
+                who = self.ship.profile.avatar(h.get("avatar"))
+                name = who.name if who else "someone"
+                did = ENDING_VERBS.get(h.get("ending") or "", "did not come back")
+                lines.append(f"Log: {name} {did} here, after {h.get('days', '?')} days.")
+        else:
+            lines.append("Nobody from your ship has ever been down there.")
+        lines.append("Which avatar will you wear?")
+        return "\n".join(lines)
+
+    def actions(self) -> list[Action]:
+        out = [Action("Grow a new avatar", self._new)]
+        for a in self.ship.profile.avatars:
+            rep = a.reputation.get(str(self.seed), 0)
+            known = f", known here ({rep})" if rep else ""
+            out.append(Action(f"Wear {a.name} ({', '.join(a.titles) or 'no titles'}{known})", self._wear(a)))
+        out.append(Action("Back to the bridge", lambda: self.ship))
+        return out
+
+    def _state(self) -> RunState:
+        history = self.record.endings() if self.record else []
+        return RunState(build_seed=self.seed, event_seed=self.ship.new_seed(), planet_history=history)
+
+    def _new(self) -> Scene:
+        state = self._state()
+
+        def created(character: Character) -> None:
+            avatar = self.ship.profile.new_avatar(character)
+            state.avatar_id = avatar.id
+            save_profile(self.ship.profile, self.ship.profile_path)
+
+        save_run(state, self.ship.run_path)
+        return CreationScene(state, self.write, self.world, on_created=created)
+
+    def _wear(self, avatar: Avatar):
+        def run() -> Scene:
+            state = self._state()
+            c = avatar.character()
+            state.character = c.to_dict()
+            state.avatar_id = avatar.id
+            state.reputation = avatar.reputation.get(str(self.seed), 0)
+            state.pos = list(self.world.start)
+            state.attention = c.attention_max
+            state.journal.append(f"Landed on {self.world.name} wearing {avatar.name} again.")
+            save_run(state, self.ship.run_path)
+            return land(state, self.write, self.world)
+
+        return run
+
+
+def after_run(ship: ShipScene, state: RunState) -> Scene:
+    """Back aboard: record the run, clear the landing, show the bridge."""
+    world = World(state.build_seed)
+    arc = None
+    if state.ending:
+        from .quest import choose_arc
+
+        arc = choose_arc(state.planet_history, rng.stream(state.event_seed, "story"))
+    record_run(ship.profile, state, world, arc)
+    save_profile(ship.profile, ship.profile_path)
+    if ship.run_path.exists():
+        ship.run_path.unlink()
+    avatar = ship.profile.avatar(state.avatar_id)
+    if avatar and state.title:
+        ship.write(f"{avatar.name} wakes in the cradle, carrying a new title: {state.title} ({avatar.bonus_text()}).")
+    elif avatar:
+        ship.write(f"{avatar.name}'s body is lost, but the cradle remembers. {avatar.name} will walk again.")
+    return ship

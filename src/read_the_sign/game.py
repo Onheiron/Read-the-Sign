@@ -84,8 +84,10 @@ class Game:
         read: Callable[[str], str] = input,
         write: Write = print,
         scene: Scene | None = None,
+        after_run: Callable[[RunState], Scene] | None = None,
     ) -> None:
         self.state = state
+        self.after_run = after_run
         self.save_path = save_path
         self.read = read
         self.write = write
@@ -105,6 +107,8 @@ class Game:
         self.running = False
 
     def all_actions(self) -> list[Action]:
+        if not getattr(self.scene, "in_run", True):
+            return self.scene.actions()
         return self.scene.actions() + [Action("Save", self._save), Action("Save and quit", self._quit)]
 
     def step(self) -> None:
@@ -127,13 +131,22 @@ class Game:
         next_scene = options[int(choice) - 1].run()
         if next_scene is not None:
             self.scene = next_scene
-        if self.state.over:
+            if getattr(next_scene, "state", None) is not None:
+                self.state = next_scene.state
+        if getattr(self.scene, "quit", False):
+            self.running = False
+            return
+        if getattr(self.scene, "in_run", True) and self.state is not None and self.state.over:
             save_run(self.state, self.save_path)
             self.write("Your journey on this planet is over.")
-            self.running = False
+            if self.after_run is None:
+                self.running = False
+            else:
+                self.scene = self.after_run(self.state)
 
     def run(self) -> None:
         self.write("READ THE SIGN")
-        self.write(f"Planet seed {self.state.build_seed}, event seed {self.state.event_seed}.")
+        if getattr(self.scene, "in_run", True) and self.state is not None:
+            self.write(f"Planet seed {self.state.build_seed}, event seed {self.state.event_seed}.")
         while self.running:
             self.step()

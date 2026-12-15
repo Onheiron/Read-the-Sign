@@ -34,7 +34,15 @@ signal. The ending and your build give your avatar a title (Herald the
 Unseen, Keeper Beastbane...). The village also gives side quests. Steps
 open in tiers, and anything you did before a step opened still counts.
 
-Next: the ship between runs, persistent avatars and planets (M4).
+M4 adds the ship. You start aboard: set course for a new planet or return
+to one you visited, grow a new avatar or wear one you used before. Avatars
+keep their titles, and every word of a title is +1 to a stat when they
+land (Keeper the Unseen lands with +2 Stealth). They also keep their
+standing with each planet's village. Planets remember: the ending of a
+visit decides the story of the next one (wake the signal and silver
+hunters walk the planet; silence it and the village mourns), and the
+ship's log shows how much of each planet you have explored. Saves live in
+`~/.read-the-sign/saves/` (`profile.json` and the landing in progress).
 
 ## Run it
 
@@ -42,8 +50,8 @@ Python 3.11 or newer.
 
 ```sh
 pip install -e ".[dev]"
-read-the-sign                     # a new planet
-read-the-sign --seed 123          # a given planet (build seed)
+read-the-sign                     # aboard the ship
+read-the-sign --seed 123          # land straight on a given planet (build seed)
 read-the-sign --load path/to/save.json
 pytest
 ```

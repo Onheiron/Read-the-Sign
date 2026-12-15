@@ -6,7 +6,7 @@ import math
 
 from . import clock, features, grammar, quest, rng
 from .character import Character
-from .fauna import DOING, SIZES, Species, generate_species, spawn
+from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
 from .game import Action, Scene, Write
 from .life import CombatScene, reward_scene
 from .narration import describe, short_name
@@ -27,10 +27,21 @@ def start_scene(state: RunState, write: Write) -> Scene:
     return WorldScene(state, write, world)
 
 
+def land(state: RunState, write: Write, world: World) -> WorldScene:
+    """Touch down: the world scene, the story's opening line, the first goals."""
+    write(f"\nYour lander touches down. You step out onto {world.name}.")
+    scene = WorldScene(state, write, world)
+    if scene.story:
+        write(scene.story.intro)
+    scene.notify("landed", "")
+    return scene
+
+
 class CreationScene(Scene):
-    def __init__(self, state: RunState, write: Write, world: World) -> None:
+    def __init__(self, state: RunState, write: Write, world: World, on_created=None) -> None:
         super().__init__(state, write)
         self.world = world
+        self.on_created = on_created
         self.races = generate_races(rng.derive_seed(state.build_seed, "races"), world.language)
         self.race: Race | None = None
 
@@ -65,10 +76,9 @@ class CreationScene(Scene):
             self.state.pos = list(self.world.start)
             self.state.attention = character.attention_max
             self.state.journal.append(f"Landed on {self.world.name} as {name}, one of the {self.race.name}.")
-            self.write(f"\nYour lander touches down. You step out onto {self.world.name}.")
-            scene = WorldScene(self.state, self.write, self.world)
-            scene.notify("landed", "")
-            return scene
+            if self.on_created:
+                self.on_created(character)
+            return land(self.state, self.write, self.world)
 
         return run
 
@@ -79,8 +89,11 @@ class WorldScene(Scene):
         self.world = world
         self.life = features.enabled("life")
         self.species: dict[str, Species] = {s.id: s for s in generate_species(world)} if self.life else {}
+        self.species[MACHINE.id] = MACHINE
         self.story = (
-            quest.generate(world, generate_species(world), state.event_seed) if features.enabled("story") else None
+            quest.generate(world, generate_species(world), state.event_seed, state.planet_history)
+            if features.enabled("story")
+            else None
         )
         if state.hp < 0 and state.character is not None:
             state.hp = self.character.hp_max
@@ -357,7 +370,7 @@ class WorldScene(Scene):
         seen = visible_tiles(self.world, self.pos, self._radius())
         calm = self.state.turn < 24  # the first day is quiet: no hunters near the landing site
         self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r, calm)
-        self._spawn_guardian()
+        self._spawn_story_creatures()
         self._new_roll()
         lm = self.world.landmarks.get(self.pos)
         if lm:
@@ -367,27 +380,32 @@ class WorldScene(Scene):
             if self.state.ending == "pending":
                 return self.resume()
         if lm and lm.kind == "village" and f"village:{lm.pos}" not in self.state.claimed:
-            self.write(f"Villagers come out to meet you. This is {lm.name}. They give you food and a small gift.")
+            if self.state.reputation > 0:
+                self.write(f"Villagers run out to meet you: they remember {self.character.name}! Welcome back to {lm.name}.")
+            else:
+                self.write(f"Villagers come out to meet you. This is {lm.name}. They give you food and a small gift.")
             self._note(f"Reached the village {lm.name}.")
             self.state.hp = self.character.hp_max
             return reward_scene(self.state, self.write, "village", f"village:{lm.pos}", self)
         return self._ambush()
 
-    def _spawn_guardian(self) -> None:
-        story = self.story
-        if not story or not story.guardian_ruin or not story.guardian_species:
+    def _spawn_story_creatures(self) -> None:
+        """Story creatures (a guardian, silver hunters) appear when you come near their lair."""
+        if not self.story:
             return
-        if "elder" not in self.state.quest_done or "guardian" in self.state.quest_done:
-            return
-        if any(k["id"] == "guardian" for k in self.state.creatures):
-            return
-        if math.dist(self.pos, story.guardian_ruin) > 4:
-            return
-        gx, gy = story.guardian_ruin
-        spots = [t for t in self.world.neighbours(gx, gy) if self.world.walkable(*t) and t != self.pos] or [story.guardian_ruin]
-        self.state.creatures.append(
-            {"id": "guardian", "species": story.guardian_species, "pos": list(spots[0]), "hp": 30, "guardian": True}
-        )
+        done = set(self.state.quest_done)
+        for sp in self.story.spawns:
+            if sp["after"] not in done or f"defeat|{sp['id']}" in self.state.quest_events:
+                continue
+            if any(k["id"] == sp["id"] for k in self.state.creatures):
+                continue
+            if math.dist(self.pos, sp["pos"]) > 4:
+                continue
+            gx, gy = sp["pos"]
+            spots = [t for t in self.world.neighbours(gx, gy) if self.world.walkable(*t) and t != self.pos] or [(gx, gy)]
+            self.state.creatures.append(
+                {"id": sp["id"], "species": sp["species"], "pos": list(spots[0]), "hp": sp["hp"], "guardian": True}
+            )
 
     def _ambush(self) -> Scene | None:
         c = self.character
@@ -484,7 +502,7 @@ class WorldScene(Scene):
         if len(self.state.quest_done) > before:
             return
         r = rng.stream(self.state.event_seed, "talk", str(self.state.turn))
-        if r.random() + 0.08 * self.character.mod("Presence") < 0.45:
+        if r.random() + 0.08 * self.character.mod("Presence") + 0.05 * self.state.reputation < 0.45:
             self.write("The villagers answer politely, but tell you nothing of use.")
             return
         ruins = [x for x in self.world.landmarks.values() if x.kind == "ruin" and f"Found the ruin {x.name}." not in self.state.journal]
@@ -627,10 +645,9 @@ class WorldScene(Scene):
             self.state.journal.append(line)
 
 
-ENDINGS = {
-    "wake": ("Herald", "You wake the signal. Light pours from the spire into the sky, and far above, your ship answers."),
-    "silence": ("Keeper", "You silence the signal. The spire goes dark, and the planet keeps its secret a while longer."),
-    "rewrite": ("Archivist", "You rewrite the signal. It will tell the stars the story of this people, not of the Ancients."),
+ENDING_TITLES = {
+    "wake": "Herald", "silence": "Keeper", "rewrite": "Archivist",
+    "shatter": "Liberator", "command": "Envoy", "restore": "Reconciler", "keep": "Keeper",
 }
 EPITHETS = {
     "Vigor": "the Strong", "Agility": "the Swift", "Perception": "the Watchful", "Intellect": "the Learned",
@@ -652,7 +669,7 @@ def title_for(state: RunState, ending: str) -> str:
     else:
         best = max(c.stats, key=lambda k: (c.stats[k], k))
         epithet = EPITHETS[best]
-    return f"{ENDINGS[ending][0]} {epithet}"
+    return f"{ENDING_TITLES[ending]} {epithet}"
 
 
 class EndingScene(Scene):
@@ -665,23 +682,29 @@ class EndingScene(Scene):
         return "[The spire]"
 
     def describe(self) -> str:
-        return (
-            f"At the highest point of {self.world.name}, half buried in ice, a spire of black glass hums under your hand. "
-            "The fragments of the key click into place. The signal is yours to decide."
-        )
+        return self.story.finale
+
+    @property
+    def story(self) -> quest.Story:
+        story = getattr(self.back, "story", None)
+        assert story is not None
+        return story
 
     def actions(self) -> list[Action]:
-        out = [Action("Wake the signal", self._end("wake")), Action("Silence the signal", self._end("silence"))]
-        if self.back.character.stats["Intellect"] >= 6:
-            out.append(Action("Rewrite the signal (you understand enough of their language)", self._end("rewrite")))
-        return out
+        stats = self.back.character.stats
+        return [
+            Action(c.label, self._end(c))
+            for c in self.story.choices
+            if c.needs is None or stats[c.needs[0]] >= c.needs[1]
+        ]
 
-    def _end(self, ending: str):
+    def _end(self, choice: quest.Choice):
         def run() -> None:
+            ending = choice.key
             self.state.ending = ending
             self.state.title = title_for(self.state, ending)
             day = clock.moment(self.state.turn).day
-            self.write(ENDINGS[ending][1])
+            self.write(choice.text)
             self.write(f"After {day} days on {self.world.name}, your avatar earns a title: {self.state.title}.")
             self.state.journal.append(f"Ending: {ending}. Title: {self.state.title}.")
             self.state.over = True

@@ -21,6 +21,8 @@ DEFAULTS: dict[str, bool] = {
     "life": True,
     # M3: the quest graph, endings and titles
     "story": True,
+    # M4: the ship between runs, persistent avatars and planets
+    "ship": True,
 }
 
 _overrides: dict[str, bool] = {}

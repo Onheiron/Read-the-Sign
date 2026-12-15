@@ -22,9 +22,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return p.parse_args(argv)
 
 
+def ship_main() -> None:
+    from .profile import load_profile
+    from .ship import ShipScene, after_run
+
+    save_dir = default_save_dir()
+    ship = ShipScene(load_profile(save_dir / "profile.json"), save_dir / "profile.json", save_dir / "current.json", print)
+    Game(None, save_dir / "current.json", scene=ship, after_run=lambda state: after_run(ship, state)).run()
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     features.configure(args.features)
+    direct = args.load or args.seed is not None or args.event_seed is not None
+    if features.enabled("ship") and features.enabled("world") and not direct:
+        try:
+            ship_main()
+        except KeyboardInterrupt:
+            print()
+        return 0
     if args.load:
         state = load_run(args.load)
         save_path = args.save or args.load

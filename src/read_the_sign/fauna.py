@@ -47,6 +47,12 @@ class Species:
         return f"{self.body} {self.noun}"
 
 
+MACHINE = Species(
+    id="machine", name="silver hunter", size="medium", temperament="aggressive", body="tall", coat="silver plates and glowing seams",
+    noun="hunter", biomes=(), active="any",
+)
+
+
 def generate_species(world: World) -> list[Species]:
     r = rng.stream(world.seed, "fauna")
     land = sorted({b for row in world.biome for b in row} - WATER - {"peak"})

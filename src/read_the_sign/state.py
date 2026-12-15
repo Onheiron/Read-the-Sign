@@ -40,6 +40,10 @@ class RunState:
     pending_rewards: list[list[str]] = field(default_factory=list)  # [source, key]
     ending: str | None = None
     title: str | None = None
+    # Ship (feature flag "ship"): who is wearing which avatar, what the planet remembers
+    avatar_id: str | None = None
+    reputation: int = 0  # the avatar's standing on this planet when the run began
+    planet_history: list[str] = field(default_factory=list)  # endings of earlier runs here
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -70,4 +74,7 @@ class RunState:
             pending_rewards=[list(p) for p in data.get("pending_rewards", [])],
             ending=data.get("ending"),
             title=data.get("title"),
+            avatar_id=data.get("avatar_id"),
+            reputation=int(data.get("reputation", 0)),
+            planet_history=list(data.get("planet_history", [])),
         )
