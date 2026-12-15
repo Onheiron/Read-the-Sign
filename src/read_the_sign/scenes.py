@@ -40,6 +40,10 @@ def start_scene(state: RunState, write: Write) -> Scene:
 
 def land(state: RunState, write: Write, world: World) -> WorldScene:
     """Touch down: the world scene, the story's opening line, the first goals."""
+    if world.planet is not None and state.turn == 0:
+        write(f"\nThe ship's scanners sweep {world.name}:")
+        for line in world.planet.summary():
+            write(f"  {line}")
     write(f"\nYour lander touches down. You step out onto {world.name}.")
     scene = WorldScene(state, write, world)
     if (scene.loot or scene.survive) and not state.inventory:
@@ -106,6 +110,7 @@ class WorldScene(Scene):
     def __init__(self, state: RunState, write: Write, world: World) -> None:
         super().__init__(state, write)
         self.world = world
+        clock.use_planet(world.planet)
         self.life = features.enabled("life")
         self.species: dict[str, Species] = {s.id: s for s in generate_species(world)} if self.life else {}
         self.species[MACHINE.id] = MACHINE
@@ -137,7 +142,10 @@ class WorldScene(Scene):
         radius = sight_radius(self.world, self.pos, self.character)
         if features.enabled("time"):
             now = clock.moment(self.state.turn)
-            radius -= clock.SIGHT_PENALTY[now.period] + clock.SIGHT_PENALTY[self._weather()]
+            period = now.period
+            if period == "night" and self.world.planet and self.world.planet.second_light(self.state.turn):
+                period = "dusk"  # a lesser sun is still up
+            radius -= clock.SIGHT_PENALTY[period] + clock.SIGHT_PENALTY[self._weather()]
             if now.period in ("night", "dusk"):
                 radius += items.bonus(self.state.inventory, "lantern")
             else:
@@ -206,9 +214,18 @@ class WorldScene(Scene):
             extra, period = [], "day"
             if features.enabled("time"):
                 period = clock.moment(self.state.turn).period
-                extra.append(clock.sky_sentence(period, self._weather(), r))
+                planet = self.world.planet
+                if planet:
+                    extra.append(planet.sky_sentence(period, self._weather(), self.state.turn, r))
+                    if period == "night" and planet.second_light(self.state.turn):
+                        period = "dusk"
+                else:
+                    extra.append(clock.sky_sentence(period, self._weather(), r))
                 if self.world.civ and period == "day" and r.random() < 0.5:
-                    extra.append(r.choice(clock.SEASON_LINES[clock.season(self.state.turn, self.state.event_seed)]))
+                    season = clock.season(self.state.turn, self.state.event_seed)
+                    extra.append(planet.season_line(season, r) if planet else r.choice(clock.SEASON_LINES[season]))
+                if planet and r.random() < 0.35:
+                    extra.append(planet.air_sentence(r))
             return grammar.describe(self.current(), self.world, r, extra, period)
         return describe(self.current(), self.world, r)
 
@@ -477,7 +494,7 @@ class WorldScene(Scene):
         self.write(f"{c.name}, one of the {c.race}.")
         self.write("  " + "  ".join(f"{s} {v}" for s, v in c.stats.items()))
         if self.survive:
-            pen = survival.penalties(self.state, 1 if self.state.reputation > 0 else len(survival.ADAPT))
+            pen = survival.penalties(self.state, survival.adapt_days(self.state))
             if pen:
                 self.write("Your body still feels borrowed: " + ", ".join(f"{s} {v:+d}" for s, v in pen.items()) + ".")
             self.write(f"You are {survival.words(self.state)} (food {self.state.food}/10, energy {self.state.energy}/10).")
@@ -801,6 +818,12 @@ class WorldScene(Scene):
             if not self._step_ok(tile):
                 self.write("The slope is too steep here. You slip back and have to stop.")
                 slipped = True
+                if self.world.planet and self.world.planet.gravity > 1.25 and self.life:
+                    self.state.hp -= 2
+                    self.write("In this gravity the fall hurts.")
+                    if self.state.hp <= 0:
+                        self.state.hp, self.state.over = 0, True
+                        self.state.journal.append("Killed by a fall.")
                 break
             self.state.pos = list(tile)
             moved += 1

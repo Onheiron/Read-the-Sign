@@ -157,12 +157,15 @@ def join_dirs(dirs: list[str]) -> str:
     return "to " + ", ".join(names[:-1]) + " and " + names[-1]
 
 
-def _noun(g: Group, here: str, r: random.Random) -> tuple[str, bool]:
+def _noun(g: Group, here: str, world: World, r: random.Random) -> tuple[str, bool]:
     """The noun phrase and whether it is singular."""
+    planet = getattr(world, "planet", None)
     if g.kind == "land" and g.subject == here:
+        if planet and planet.same(here):
+            return planet.same(here), False
         return SAME_AS_HERE.get(here, "more of the same"), True
     key = (g.kind, "*" if g.kind == "river" else g.subject)
-    choice = r.choice(NOUNS.get(key, [g.subject]))
+    choice = (planet and planet.noun(g.kind, g.subject, r)) or r.choice(NOUNS.get(key, [g.subject]))
     return choice.rstrip("+"), not choice.endswith("+")
 
 
@@ -189,7 +192,7 @@ def _clause(g: Group, here: str, world: World, r: random.Random) -> str:
         return _creature_clause(g)
     if g.kind == "traveller":
         return _traveller_clause(g)
-    noun, singular = _noun(g, here, r)
+    noun, singular = _noun(g, here, world, r)
     verbs = VERBS[g.kind][0 if singular else 1]
     clause = f"{noun} {r.choice(verbs)} {join_dirs(g.dirs)}"
     if g.detailed:
@@ -235,15 +238,16 @@ def describe(
     facts: list[Fact], world: World, r: random.Random, extra: list[str] | None = None, period: str = "day"
 ) -> str:
     here_biome = next((f.subject for f in facts if f.kind == "here"), "")
+    planet = getattr(world, "planet", None)
     sentences: list[str] = []
     for f in facts:
         if f.kind == "here":
             if period == "night":
-                sentences.append(NIGHT_HERE[f.subject])
+                sentences.append((planet and planet.night(f.subject)) or NIGHT_HERE[f.subject])
                 continue
-            sentences.append(r.choice(HERE[f.subject]))
+            sentences.append((planet and planet.here(f.subject, r)) or r.choice(HERE[f.subject]))
             if f.detailed:
-                sentences.append(HERE_DETAIL[f.subject])
+                sentences.append((planet and planet.detail(f.subject)) or HERE_DETAIL[f.subject])
     sentences += extra or []
     for f in facts:
         if f.kind == "river_here":

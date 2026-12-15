@@ -27,6 +27,7 @@ DEFAULTS: dict[str, bool] = {
     "civ": True,
     "loot": False,  # M5: rolled tools and knowledge instead of cards from places and creatures
     "survival": False,  # M5: food, energy, adapting to a new body
+    "alien": False,  # M5: star systems, alien day and seasons, gravity, air, alien flora and fauna
 }
 
 _overrides: dict[str, bool] = {}

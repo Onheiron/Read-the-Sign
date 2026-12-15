@@ -66,6 +66,11 @@ class World:
         from . import features
 
         self.civ = features.enabled("civ")
+        self.planet = None
+        if features.enabled("alien"):
+            from . import alien
+
+            self.planet = alien.generate(seed, self.language)
         self.cultures: list = []
         self.chronicle: list[str] = []
         self.roads: set[tuple[int, int]] = set()

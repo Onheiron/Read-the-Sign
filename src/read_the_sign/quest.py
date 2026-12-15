@@ -122,7 +122,7 @@ def _opening(world: World, pl: Places, ask: str, told: str) -> tuple[list[Step],
     if pl.village:
         d = world.direction_to(world.start, pl.village.pos)
         steps.append(Step("arrive", 1, f"Your scans showed smoke to the {d}. Find the people of {world.name}.",
-                          f"You have found {pl.village.name}, a village of {world.name}.", "reach", key(pl.village.pos)))
+                          f"You have found {pl.village.name}, a {pl.village.kind} of {world.name}.", "reach", key(pl.village.pos)))
         steps.append(Step("elder", 1, ask.format(village=pl.village.name), told, "talk", key(pl.village.pos),
                           requires=["arrive"], reward="village"))
     else:
@@ -138,7 +138,7 @@ def _side_quests(world: World, pl: Places, species: list[Species], r, stone: boo
     out = []
     prey = [s for s in species if s.size == "medium" and s.id != "machine"] or species
     target = r.choice(prey)
-    out.append(Step("bounty", 2, f"The hunters of {pl.village.name} want a {target.short()} with {target.coat} brought down.",
+    out.append(Step("bounty", 2, f"The hunters of {pl.village.name} want {'an' if target.short()[0] in 'aeiou' else 'a'} {target.short()} with {target.coat} brought down.",
                     f"You bring word to {pl.village.name} that the {target.short()} is dead.", "defeat", target.id,
                     requires=["elder"], reward="medium_creature", main=False))
     if stone and len(pl.stones) > 1:

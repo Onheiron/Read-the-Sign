@@ -17,6 +17,13 @@ SIZES = {
 BODIES = ["six-legged", "long-necked", "armoured", "spiny", "many-eyed", "long-tailed", "hunched", "slender", "horned"]
 COATS = ["grey fur", "striped hide", "copper scales", "pale feathers", "black plates", "mottled skin", "green fur"]
 NOUNS = {"small": ["critter", "creature", "scuttler"], "medium": ["beast", "creature", "animal"], "large": ["beast", "brute", "giant"]}
+# Alien body plans (flag "alien")
+ALIEN_BODIES = ["eyeless", "translucent", "many-jointed", "ring-mouthed", "stilt-legged", "fan-crested", "glowing",
+                "two-headed", "tube-bodied", "jelly-skinned", "spiral-shelled", "floating"]
+ALIEN_COATS = ["glass scales", "shifting colours", "chitin plates", "a crown of feelers", "wet blue skin", "mirror-bright bristles",
+               "pulsing lights along its sides", "a coat of living moss", "bone-white spines"]
+ALIEN_NOUNS = {"small": ["skitterer", "crawler", "flitter"], "medium": ["strider", "grazer", "drifter"],
+               "large": ["colossus", "titan", "lurcher"]}
 TEMPERAMENTS = ["skittish", "skittish", "wary", "wary", "aggressive"]
 DOING = {
     "skittish": ["grazing", "nibbling at the ground", "sniffing the air"],
@@ -55,6 +62,8 @@ MACHINE = Species(
 
 def generate_species(world: World) -> list[Species]:
     r = rng.stream(world.seed, "fauna")
+    alien = getattr(world, "planet", None) is not None
+    bodies, coats, nouns = (ALIEN_BODIES, ALIEN_COATS, ALIEN_NOUNS) if alien else (BODIES, COATS, NOUNS)
     land = sorted({b for row in world.biome for b in row} - WATER - {"peak"})
     out = []
     for i in range(10):
@@ -69,9 +78,9 @@ def generate_species(world: World) -> list[Species]:
                 name=world.language.name(r, 2, 3),
                 size=size,
                 temperament=temperament,
-                body=r.choice(BODIES),
-                coat=r.choice(COATS),
-                noun=r.choice(NOUNS[size]),
+                body=r.choice(bodies),
+                coat=r.choice(coats),
+                noun=r.choice(nouns[size]),
                 biomes=biomes,
                 active=r.choice(["day", "day", "night", "any"]),
             )

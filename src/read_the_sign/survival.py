@@ -22,16 +22,15 @@ EXHAUSTED = {"Agility": -2, "Perception": -1, "Attention": -2}
 
 
 def day(turn: int) -> int:
-    from . import clock
-
-    return clock.moment(turn).day
+    """Days as the body counts them: 24 hours, whatever the planet's suns do."""
+    return turn // 24 + 1
 
 
 def penalties(state: RunState, adapt_days: int = len(ADAPT)) -> dict[str, int]:
     out: dict[str, int] = {}
     d = day(state.turn) - 1
-    if d < min(adapt_days, len(ADAPT)):
-        for s, v in ADAPT[d].items():
+    if d < adapt_days:
+        for s, v in ADAPT[min(d, len(ADAPT) - 1)].items():
             out[s] = out.get(s, 0) + v
     if state.food <= 0:
         for s, v in HUNGRY.items():
@@ -90,4 +89,25 @@ def current(state: RunState) -> Character:
     if not features.enabled("survival"):
         assert state.character is not None
         return Character.from_dict(state.character)
-    return effective(state, 1 if state.reputation > 0 else len(ADAPT))
+    from . import clock
+
+    planet = clock._planet
+    c = effective(state, adapt_days(state))
+    if planet is not None:
+        if planet.gravity > 1.25:
+            c.stats["Agility"] = max(1, c.stats["Agility"] - 1)
+        elif planet.gravity < 0.75:
+            c.stats["Agility"] += 1
+    return c
+
+
+def adapt_days(state: RunState) -> int:
+    """How long the body takes to settle: longer under strange gravity or air, short on a planet you know."""
+    from . import clock
+
+    if state.reputation > 0:
+        return 1
+    planet = clock._planet
+    if planet is not None and (abs(planet.gravity - 1) > 0.35 or planet.air != "normal"):
+        return len(ADAPT) + 1
+    return len(ADAPT)

@@ -15,33 +15,54 @@ START_HOUR = 8
 WEATHER_HOURS = 6
 
 
+_planet = None  # the alien planet whose day the clock follows (flag "alien"), or None for 24-hour days
+
+
+def use_planet(planet) -> None:
+    """Make the clock follow a planet's own day length (branch by abstraction for the "alien" flag)."""
+    global _planet
+    _planet = planet
+
+
+def day_length() -> int:
+    return _planet.day_hours if _planet is not None else 24
+
+
 @dataclass(frozen=True)
 class Moment:
     day: int
     hour: int
+    length: int = 24
 
     @property
     def period(self) -> str:
-        if 5 <= self.hour < 7:
+        f = self.hour / self.length * 24  # the same shape of day, stretched to the planet's length
+        if 5 <= f < 7:
             return "dawn"
-        if 7 <= self.hour < 18:
+        if 7 <= f < 18:
             return "day"
-        if 18 <= self.hour < 20:
+        if 18 <= f < 20:
             return "dusk"
         return "night"
 
     def label(self) -> str:
+        if self.length != 24:
+            return f"Day {self.day}, hour {self.hour} of {self.length}"
         return f"Day {self.day}, {self.hour:02d}:00"
 
 
 def moment(turn: int) -> Moment:
-    total = START_HOUR + turn
-    return Moment(total // 24 + 1, total % 24)
+    length = day_length()
+    total = round(START_HOUR * length / 24) + turn
+    return Moment(total // length + 1, total % length, length)
 
 
 def hours_until(turn: int, hour: int) -> int:
+    """Hours until a time of day, given on a 24-hour clock and stretched to the planet's day."""
+    length = day_length()
+    target = round(hour * length / 24)
     now = moment(turn).hour
-    return (hour - now) % 24 or 24
+    return (target - now) % length or length
 
 
 SEASONS = ["spring", "summer", "autumn", "winter"]
@@ -58,7 +79,9 @@ SEASON_LINES = {
 def season(turn: int, event_seed: int) -> str:
     """Each run lands in a season of its own; a season lasts ten days."""
     offset = rng.stream(event_seed, "season").randrange(4)
-    return SEASONS[((START_HOUR + turn) // 24 // SEASON_DAYS + offset) % 4]
+    m = moment(turn)
+    days = max(2, _planet.year_days // 4) if _planet is not None else SEASON_DAYS
+    return SEASONS[((m.day - 1) // days + offset) % 4]
 
 
 def weather(world: World, pos: tuple[int, int], event_seed: int, turn: int) -> str:
@@ -69,7 +92,7 @@ def weather(world: World, pos: tuple[int, int], event_seed: int, turn: int) -> s
     from . import features
 
     if features.enabled("civ"):
-        t += SEASON_TEMP[season(turn, event_seed)]
+        t += SEASON_TEMP[season(turn, event_seed)] * (0.3 + 1.4 * _planet.tilt if _planet is not None else 1)
     biome = world.biome_at(x, y)
     options = {"clear": 4.0, "cloudy": 2.5}
     if m > 0.45:
@@ -81,6 +104,10 @@ def weather(world: World, pos: tuple[int, int], event_seed: int, turn: int) -> s
         options.pop("rain", None)
     if t < 0.25:
         options["snow"] = options.get("snow", 0) + 1.5
+    if _planet is not None:
+        from .alien import ALIEN_WEATHER
+
+        options[_planet.weather] = ALIEN_WEATHER[_planet.weather][1] * 0.6
     names = list(options)
     return r.choices(names, weights=[options[n] for n in names])[0]
 
@@ -88,6 +115,7 @@ def weather(world: World, pos: tuple[int, int], event_seed: int, turn: int) -> s
 SIGHT_PENALTY = {
     "night": 3, "dusk": 1, "dawn": 1, "day": 0,
     "clear": 0, "cloudy": 0, "rain": 1, "snow": 2, "fog": 3, "sandstorm": 4,
+    "spores": 1, "static": 0, "ash": 2, "glassrain": 1, "mist": 2,
 }
 
 SKY = {
