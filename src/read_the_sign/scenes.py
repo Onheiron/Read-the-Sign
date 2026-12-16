@@ -449,15 +449,6 @@ class WorldScene(Scene):
             return self._cycle_actions()
         facts = self.current()
         out: list[Action] = []
-        if self.saga is not None and not self.state.over:
-            for node in self.saga.here(self.pos):
-                if not self.saga.can_try(node, self):
-                    continue
-                bonus, why = self.saga.bonus(node, self)
-                odds = cycle.odds(self.saga.stat_for(node, self.character.stats), bonus + cycle.DC - node.dc)
-                helped = f", {why}" if why else ""
-                out.append(Action(f"{self.saga.label(node)} [{node.stat}{helped}, {odds}]{self._h(self.quest_hours)}",
-                                  self._saga_try(node.id)))
         if self.play is not None and not self.state.over:
             for hid in self.play.here(self.pos):
                 h = self.play.q.hows[hid]
@@ -721,19 +712,6 @@ class WorldScene(Scene):
         self.state.attention -= 1
         return True
 
-    def _saga_try(self, nid: int):
-        def run() -> None:
-            assert self.saga is not None
-            self.state.turn += self.quest_hours
-            r = rng.stream(self.state.event_seed, "saga-try", str(nid), str(self.state.turn))
-            for line in self.saga.attempt(nid, self, r):
-                self.write(line)
-                self._note(line)
-            self._saga_check()
-            self._new_roll()
-
-        return run
-
     def _saga_check(self) -> None:
         """After an event of the saga: the goal reached, or no way left."""
         if self.saga is not None and not self.state.over:
@@ -808,7 +786,7 @@ class WorldScene(Scene):
         if self.saga is not None and not self.state.over:
             for n in self.saga.here(self.pos):
                 actions.insert(0, Action(f"Stay here, to {n.text[0].lower()}{n.text[1:]}",
-                                         lambda n=n: cycle.EncounterScene(self.state, self.write, self, cycle.saga_encounter(self, n))))
+                                         lambda n=n: cycle.EncounterScene(self.state, self.write, self, cycle.challenge(self, n))))
                 break
         if not actions:
             actions.append(Action("Wander", self._wander))

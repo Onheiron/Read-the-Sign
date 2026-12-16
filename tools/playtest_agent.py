@@ -25,7 +25,10 @@ def read(_p):
     elif isinstance(sc,CombatScene):
         pick = "Try to flee" if st.hp < sc.character.hp_max*0.3 else "Strike"
     elif isinstance(sc,PackScene):
-        eat=[l for l in labels if l.startswith("Eat") and ("meat" in l or "rations" in l)] or [l for l in labels if l.startswith("Eat")]
+        safe=[l[4:] for l in labels if l.startswith("Eat")]
+        recent="\n".join(out[-60:])
+        safe=[n for n in safe if f"{n} (" in recent and f"{n} (" in recent.split("unknown")[-1] or not any(n in x and "unknown" in x for x in recent.splitlines())]
+        eat=[l for l in labels if l.startswith("Eat") and ("meat" in l or "rations" in l)] or [l for l in labels if l.startswith("Eat") and l[4:] in safe]
         heal=has("Use the") if st.hp<0.5*g.scene.back.character.hp_max else None
         if st.energy<=2 and any("tonic" in l for l in labels): heal=next(l for l in labels if "tonic" in l and l.startswith("Use"))
         pick = (eat[0] if eat and st.food<=6 else None) or heal or "Close the pack"
@@ -37,7 +40,14 @@ def read(_p):
         rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
         rated=sorted((rank.get(l.rsplit(", ",1)[-1].rstrip("]"),9),l) for l in labels if l.endswith("]"))
         event = sc.enc.title.startswith("Step ")
-        if event and has("Wait here"): pick=has("Wait here")
+        step1 = sc.enc.text == "What do you do here?"
+        chal=[l for l in labels for n in (sc.back.saga.here(tuple(st.pos)) if getattr(sc.back,"saga",None) else []) if l==n.text]
+        if step1:
+            if st.food<=5 and has("Look for food"): pick=has("Look for food")
+            elif st.energy<=3: pick=has("Take a bed") or has("Make camp")
+            elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<1: tries[("chal",p0,st.turn//24)]=1; pick=chal[0]
+            else: pick=r.choice([l for l in labels if l not in ("Make camp and sleep","Look for food")] or labels)
+        elif event and has("Wait here"): pick=has("Wait here")
         elif st.food<=5 and (has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")):
             pick=has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")
         elif rated and (rated[0][0]<=2 or event): pick=rated[0][1]
@@ -60,11 +70,6 @@ def read(_p):
                 m=[l for l in labels if l.startswith(("Go ","Walk","Reach","Enter","Climb","Wander"))]
                 pick=r.choice(m) if m else labels[0]
             i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
-        if getattr(sc, "saga", None) is not None:
-            rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
-            qa=[l for l in labels for n in sc.saga.here(p) if l.startswith(sc.saga.label(n) + " [")]
-            qa.sort(key=lambda l: rank.get(l.rsplit(", ",1)[-1].split("]")[0], 4))
-            if qa: pick=qa[0]; i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if getattr(sc, "play", None) is not None:
             qa=[l for l in labels for hid in sc.play.here(p) if l.startswith(sc.play.q.hows[hid].text + " [")]
             rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}

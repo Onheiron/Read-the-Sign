@@ -185,3 +185,23 @@ def test_every_solve_ends_in_loot():
     enc = cycle.EncounterScene(ws.state, ws.write, ws, cycle.exhausted(ws))
     nxt = enc.actions()[0].run()  # just sleep: still something to take
     assert isinstance(nxt, FindScene)
+
+
+def test_solve_comes_in_two_steps():
+    ws = land(57, 12)
+    enc = cycle.place_encounter(ws)
+    labels = [o.label for o in enc.options]
+    assert "Look for food" in labels and ("Make camp and sleep" in labels or any("inn" in lab for lab in labels))
+    assert all(o.stat is None for o in enc.options)  # step 1 is a choice, not a roll
+    step2 = cycle.EncounterScene(ws.state, ws.write, ws, enc).actions()[labels.index("Look for food")].run()
+    assert isinstance(step2, cycle.EncounterScene) and any(o.stat for o in step2.enc.options)
+
+
+def test_the_story_is_found_not_told():
+    ws = land(57, 12)
+    lines = ws.saga.aim(ws)
+    assert not any(line.startswith("Lead:") for line in lines)
+    first = ws.saga.open_next()[0]
+    way = next(i for i in range(len(first.ways)))
+    out = ws.saga.resolve(first.id, way, 4, ws)
+    assert ws.state.saga_at == first.id and any("Now you know" in line for line in out)

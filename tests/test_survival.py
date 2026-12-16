@@ -97,8 +97,9 @@ def test_landing_gives_rations_and_talk_gives_knowledge_once_a_day(tmp_path):
     from read_the_sign import cycle
 
     def talk():
-        enc = cycle.town_encounter(scene, town)
-        return [o for o in enc.options if o.label.startswith("Ask the")]
+        enc = cycle.place_encounter(scene)
+        talk = [o for o in enc.options if o.label.startswith("Talk to the")]
+        return talk and [o for o in talk[0].resolve(0).enc.options if o.label.startswith("Ask for news")]
 
     assert talk()
     known = len(st.knowledge)

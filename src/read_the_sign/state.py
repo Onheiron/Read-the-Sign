@@ -45,6 +45,7 @@ class RunState:
     map_seen: list[int] = field(default_factory=list)  # tiles seen from where you stood
     saga_at: int = 0  # the saga node you stand on (0: none yet)
     saga_closed: list[int] = field(default_factory=list)
+    saga_closed_ways: list[str] = field(default_factory=list)  # "node:way" tried and failed
     saga_cleared: list[int] = field(default_factory=list)
     ending: str | None = None
     title: str | None = None
@@ -101,6 +102,7 @@ class RunState:
             map_seen=[int(x) for x in data.get("map_seen", [])],
             saga_at=int(data.get("saga_at", 0)),
             saga_closed=[int(x) for x in data.get("saga_closed", [])],
+            saga_closed_ways=[str(x) for x in data.get("saga_closed_ways", [])],
             saga_cleared=[int(x) for x in data.get("saga_cleared", [])],
             ending=data.get("ending"),
             title=data.get("title"),

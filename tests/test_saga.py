@@ -39,11 +39,12 @@ def test_saga_in_a_run():
     scene = scene.actions()[0].run() or scene
     ws = scene.actions()[0].run()
     assert isinstance(ws, WorldScene) and ws.saga is not None and ws.play is None
-    assert ws.objectives()[0].startswith("Cycle 1 of 7")
+    assert ws.objectives()[0].startswith("Stage 1 of 7")
     first = ws.saga.open_next()[0]
     r = __import__("random").Random(1)
     for _ in range(40):
-        if state.saga_at or first.id in state.saga_closed:
+        if state.saga_at or ws.saga.closed(first):
             break
-        ws.saga.attempt(first.id, ws, r)
-    assert state.saga_at == first.id or first.id in state.saga_closed
+        way = next(i for i in range(len(first.ways)) if not ws.saga.way_closed(first, i))
+        ws.saga.resolve(first.id, way, r.randint(0, 4), ws)
+    assert state.saga_at == first.id or ws.saga.closed(first)
