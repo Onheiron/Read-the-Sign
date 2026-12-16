@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from . import clock, features, finds, grammar, items, pack, quest, questplay, rng, survival
+from . import clock, cycle, features, finds, grammar, items, pack, quest, questplay, rng, survival
 from .character import Character
 from .codex import Codex
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
@@ -130,6 +130,9 @@ class WorldScene(Scene):
         self.flora = generate_flora(world) if (self.loot or self.survive) else []
         self.codex = Codex(state, world, self.flora) if world.planet is not None and self.flora else None
         self._slept = 0  # hours of the last action spent asleep
+        self.cycle = features.enabled("cycle") and self.life and self.survive
+        self.herds = cycle.place_fauna(world, list(self.species.values())) if self.cycle else []
+        self.events = cycle.Events(self)
         self.play = (
             questplay.Play(world, generate_species(world), state)
             if features.enabled("story") and features.enabled("questgen")
@@ -309,12 +312,16 @@ class WorldScene(Scene):
         return [Action(a.label, self._then_resume(a.run)) for a in self._actions()]
 
     def _hours(self, path: list[tuple[int, int]], road: bool = False) -> int:
+        if self.cycle and not road:
+            return cycle.hours(self.world, path)
         if not self.survive:
             return max(1, len(path))
         total = sum(ROAD_HOURS if (road or t in self.world.roads) else TILE_HOURS.get(self.world.biome_at(*t), 1.0) for t in path)
         return max(1, math.ceil(total))
 
     def _plan(self, target: tuple[int, int]) -> list[tuple[int, int]]:
+        if self.cycle:
+            return cycle.route(self.world, self.pos, target)
         path: list[tuple[int, int]] = []
         cur = self.pos
         for _ in range(2 if self.survive else TRAVEL_STEPS):  # short, direct moves
@@ -347,6 +354,10 @@ class WorldScene(Scene):
 
     def resume(self) -> Scene:
         """Back in the world: hand over waiting finds and rewards, or the ending."""
+        if self.play is not None and not self.state.pending_finds:
+            for line in self.play.check_pack():
+                self.write(line)
+                self._note(line)
         if self.state.pending_finds and self.state.ending != "pending":
             source, key, rarity, intro = self.state.pending_finds.pop(0)
             return finds.FindScene(self.state, self.write, self, source, key, rarity, intro)
@@ -472,6 +483,8 @@ class WorldScene(Scene):
                 verb = "Climb" if f.kind == "relief" and f.subject != "hills" else "Head"
                 label = f"{verb} {f.direction} toward the {self._place_name(f)}"
             out.append(Action(label + self._h(self._hours(self._plan(f.pos))), self._travel(f.pos)))
+        if self.cycle:
+            out.extend(self._far_moves(moves))
         if not moves:
             out.append(Action("Wander", self._wander))
         pull = self._pull_target()
@@ -530,14 +543,16 @@ class WorldScene(Scene):
         label = self._move_label(f)
         return "the " + label.split(" the ", 1)[1] if " the " in label else label.split(" ", 2)[-1]
 
-    def queue_find(self, source: str, key: str, intro: str) -> None:
-        """A find waits to be opened (once per key): its rarity is rolled now."""
+    def queue_find(self, source: str, key: str, intro: str, shift: int = 0) -> None:
+        """A find waits to be opened (once per key): its rarity is rolled now, moved by how well you did."""
         if key in self.state.claimed:
             return
         self.state.claimed.append(key)
         r = rng.stream(self.state.event_seed, "find-rarity", key)
         far = math.dist(self.pos, self.world.start) / 12
         rarity = finds.roll_rarity(source, r, self.character.mod("Luck"), far)
+        if shift:
+            rarity = finds.RARITIES[max(0, min(len(finds.RARITIES) - 2, finds.RARITIES.index(rarity) + shift))]
         self.state.pending_finds.append([source, key, rarity, intro])
 
     def _arrival_loot(self) -> None:
@@ -662,7 +677,14 @@ class WorldScene(Scene):
             assert self.play is not None
             self.state.turn += questplay.HOURS
             r = rng.stream(self.state.event_seed, "questplay", str(hid), str(self.state.turn))
+            ok_before = len(self.state.qg_solved)
             for line in self.play.attempt(hid, self.character.stats, r):
+                self.write(line)
+                self._note(line)
+            got = self.play.material_item(self.play.q.hows[hid])
+            if got is not None and len(self.state.qg_solved) > ok_before and pack.add_item(self.state, self.write, got):
+                self.write(f"You pack the {got['name']} ({items.describe(got).split('(', 1)[1]}.")
+            for line in self.play.check_pack():
                 self.write(line)
                 self._note(line)
             if self.play.won():
@@ -830,7 +852,13 @@ class WorldScene(Scene):
         r = rng.stream(self.state.event_seed, "spawn", str(self.state.roll_count))
         seen = visible_tiles(self.world, self.pos, self._radius())
         calm = self.state.turn < 36  # the first day and a half is quiet: no hunters near the landing site
-        self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r, calm)
+        if self.cycle:
+            self.state.creatures = [
+                {"id": h.id, "species": sp.id, "pos": list(p), "hp": SIZES[sp.size]["hp"]}
+                for h, sp, p in self.herds_near(self.pos, self._radius())
+                if p in seen and p != self.pos and not (calm and sp.temperament == "aggressive")]
+        else:
+            self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r, calm)
         self._arrival_loot()
         self._spawn_story_creatures()
         self._spawn_travellers()
@@ -842,7 +870,14 @@ class WorldScene(Scene):
             self.notify("reach", quest.key(self.story.spire))
             if self.state.ending == "pending":
                 return self.resume()
+        if self.cycle and lm and lm.kind == "stone" and f"riddle-asked:{lm.name}" not in self.state.claimed:
+            self.state.claimed.append(f"riddle-asked:{lm.name}")
+            enc = cycle.stone_riddle(self, lm)
+            if enc is not None:
+                return cycle.EncounterScene(self.state, self.write, self, enc)
         if lm and lm.kind in SETTLEMENTS and f"village:{lm.pos}" not in self.state.claimed:
+            if self.cycle and self.state.reputation <= 0:
+                return cycle.EncounterScene(self.state, self.write, self, cycle.village_greeting(self, lm))
             if self.state.reputation > 0:
                 self.write(f"{FOLK[lm.kind].capitalize()} run out to meet you: they remember {self.character.name}! "
                            f"Welcome back to {lm.name}.")
@@ -859,7 +894,139 @@ class WorldScene(Scene):
                 self.queue_find("village", f"village:{lm.pos}", "They bring out gifts for the stranger.")
                 return None
             return reward_scene(self.state, self.write, "village", f"village:{lm.pos}", self)
-        return self._ambush()
+        return None if self.cycle else self._ambush()
+
+    # --- the cycle's helpers (flag "cycle") ------------------------------------------
+    def herds_near(self, tile: tuple[int, int], radius: float):
+        period = clock.moment(self.state.turn).period
+        for h in self.herds:
+            if f"killed:{h.id}" in self.state.claimed:
+                continue
+            sp = self.species[h.species]
+            if not cycle.awake(sp, period):
+                continue
+            p = cycle.herd_pos(self.world, h, self.state.turn)
+            if math.dist(p, tile) <= radius:
+                yield h, sp, p
+
+    def creature_word(self, sp) -> str:
+        return self._creature_name(sp)
+
+    def place_words(self, pos) -> str:
+        d = self.world.direction_to(self.pos, pos)
+        biome = self.world.biome_at(*pos)
+        return f"the {biome}" + (f" to the {d}" if d else "")
+
+    def nearest_people(self, pos) -> int | None:
+        towns = [lm for lm in self.world.landmarks.values() if lm.kind in SETTLEMENTS and (lm.peoples or lm.culture is not None)]
+        if not towns or not self.world.cultures:
+            return None
+        lm = min(towns, key=lambda t: math.dist(t.pos, pos))
+        return lm.peoples[0] if lm.peoples else lm.culture
+
+    def knows_people(self, people: int) -> bool:
+        """You have been among them: you have walked into one of their towns."""
+        return any(f"place:{lm.pos[0]},{lm.pos[1]}" in self.state.codex and people in (lm.peoples or [lm.culture])
+                   for lm in self.world.landmarks.values() if lm.kind in SETTLEMENTS)
+
+    def rumour(self, r) -> None:
+        self._rumour(r)
+
+    def find_source(self) -> str:
+        return finds.source_for(self.world, self.pos)
+
+    def _journey(self, path: list[tuple[int, int]]) -> Scene | None:
+        """MOVE: walk the whole way, hour by hour; stop where something needs solving."""
+        start, total, prev = self.state.turn, 0.0, self.pos
+        walked: list[tuple[int, int]] = []
+        met: set[str] = set()
+        seen_herds: dict[str, str] = {}
+        seen_plants: dict[str, str] = {}
+        enc = None
+        tired = False
+        st = self.state
+        for i, tile in enumerate(path):
+            if not self.world.walkable(*tile):
+                break
+            # stop before the body gives out: energy goes 1 per 2h, food 1 per 3h
+            if walked and (st.energy - (st.tired_clock + total) / survival.ENERGY_HOURS <= 1
+                           or st.food - (st.hunger_clock + total) / survival.FOOD_HOURS <= 0):
+                tired = True
+                break
+            if not self._step_ok(tile):
+                self.write("The slope is too steep here. You slip back and have to stop.")
+                break
+            total += cycle.tile_hours(self.world, tile) * math.dist(prev, tile)
+            self.state.pos = list(tile)
+            self.state.turn = start + int(total)
+            walked.append(tile)
+            self._spot(tile, seen_herds, seen_plants)
+            enc = self.events.roll(tile, prev, i, met)
+            prev = tile
+            if enc is not None or self.state.over:
+                break
+        self.state.turn = start
+        if not walked:
+            self.write("You cannot find a way forward.")
+            self.state.turn += 1
+            return None
+        rough = sum(1 for t in walked if self.world.biome_at(*t) in ROUGH)
+        heavy = self.world.planet is not None and self.world.planet.gravity > 1.25
+        self.state.tired_clock += rough + (len(walked) // 2 if heavy else 0)
+        dest, self._dest_name = getattr(self, "_dest_name", ""), ""
+        h = max(1, math.ceil(total))
+        hrs = f"{h} hour{'s' if h > 1 else ''}"
+        if len(walked) == len(path):
+            self.write(f"You reach {dest} after {hrs}." if dest else f"You walk for {hrs}.")
+        elif tired:
+            self.write(f"You set out for {dest or 'your goal'}, but after {hrs} your body will not go further. You stop.")
+        else:
+            self.write(f"You set out for {dest or 'your goal'}; after {hrs} something stops you.")
+        seen = list(seen_herds.values())[:3] + list(seen_plants.values())[:2]
+        if seen:
+            self.write("On the way you saw " + ", ".join(seen) + ".")
+            self._note("On the way: " + ", ".join(seen) + ".")
+        result = self._arrive(h)
+        if enc is not None and not self.state.over:
+            return cycle.EncounterScene(self.state, self.write, self, enc)
+        return result
+
+    def _far_moves(self, moves: list[Fact]) -> list[Action]:
+        """CHOOSE: places you know of but cannot see, and the places your quest asks you to go."""
+        out: list[Action] = []
+        near = {f.pos for f in moves}
+        known = [lm for lm in self.world.landmarks.values()
+                 if lm.pos != self.pos and lm.pos not in near and lm.kind != "signpost"
+                 and (f"place:{lm.pos[0]},{lm.pos[1]}" in self.state.codex or f"gossip:{lm.pos[0]},{lm.pos[1]}" in self.state.knowledge)]
+        known.sort(key=lambda lm: math.dist(lm.pos, self.pos))
+        for lm in known[:4]:
+            path = self._plan(lm.pos)
+            if path:
+                name = f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the stone {lm.name}" if lm.kind == "stone" else lm.name
+                out.append(Action(f"Walk to {name}{self._h(self._hours(path))}", self._travel(lm.pos, name)))
+        if self.play is not None:
+            spots = []
+            for hid in self.play.ready():
+                h = self.play.q.hows[hid]
+                if h.act.pos and math.dist(h.act.pos, self.pos) > questplay.NEAR and h.act.pos not in near:
+                    spots.append(h)
+            spots.sort(key=lambda h: math.dist(h.act.pos, self.pos))
+            for h in spots[:2]:
+                path = self._plan(h.act.pos)
+                if path:
+                    out.append(Action(f"Set out to {h.text[0].lower()}{h.text[1:]}{self._h(self._hours(path))}",
+                                      self._travel(h.act.pos, "the place")))
+        return out
+
+    def _spot(self, tile, herds: dict, plants: dict) -> None:
+        """What you see as you pass: herds near the way, plants you walk through."""
+        for h, sp, p in self.herds_near(tile, 3):
+            if h.id not in herds and sp.temperament != "aggressive":
+                name = self._creature_name(sp) if sp.id in self.state.known_species else sp.short()
+                herds[h.id] = f"{h.count} {cycle.plural(name)} in the {self.world.biome_at(*p)}" if h.count > 1 else f"a {name} in the {self.world.biome_at(*p)}"
+        for pl in growing(self.world, self.flora, tile):
+            if pl.id not in plants and len(plants) < 4:
+                plants[pl.id] = f"{self.codex.ref(pl) if self.codex else pl.short()} growing in the {self.world.biome_at(*tile)}"
 
     def _spawn_story_creatures(self) -> None:
         """Story creatures (a guardian, silver hunters) appear when you come near their lair."""
@@ -1137,6 +1304,8 @@ class WorldScene(Scene):
         return r.random() + 0.07 * self.character.mod("Agility") + rope >= STEEP[biome]
 
     def _walk(self, path: list[tuple[int, int]]) -> Scene | None:
+        if self.cycle:
+            return self._journey(path)
         moved = 0
         slipped = False
         for tile in path:

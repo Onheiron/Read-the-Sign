@@ -241,6 +241,14 @@ def snapshot(state: RunState, profile=None) -> dict:
                       for s in st.steps],
         }
 
+    from . import cycle
+
+    period = now.period
+    by_id = {sp.id: sp for sp in species}
+    herds = [{"id": h.id, "species": h.species, "home": list(h.home), "count": h.count,
+              "pos": list(cycle.herd_pos(world, h, state.turn)), "awake": cycle.awake(by_id[h.species], period),
+              "killed": f"killed:{h.id}" in state.claimed}
+             for h in cycle.place_fauna(world, species)]
     run = state.to_dict()
     run.pop("character", None)
     return {
@@ -251,7 +259,7 @@ def snapshot(state: RunState, profile=None) -> dict:
         "features": {name: features.enabled(name) for name in features.DEFAULTS},
         "map": mapdata, "plants": [_plant_dict(p) for p in flora],
         "species": [_species_dict(s) for s in species] + [_species_dict(MACHINE)],
-        "languages": lang_list, "peoples": peoples, "sky": sky, "player": player, "story": story, "run": run,
+        "languages": lang_list, "peoples": peoples, "sky": sky, "player": player, "story": story, "run": run, "herds": herds,
         "profile": profile.to_dict() if profile is not None else None,
     }
 

@@ -142,6 +142,8 @@ class CombatScene(Scene):
             if queue is not None:
                 base = {"small": 2, "medium": 4, "large": 6}[self.species.size]
                 self.back._find_meat = (self.species.short(), base) if self.species.id != "machine" else None
+                self.back._find_beast = self.species if self.species.id != "machine" else None
+                self.state.claimed.append(f"killed:{self.creature['id']}")
                 queue(SIZES[self.species.size]["reward"], f"fight:{self.state.roll_count}:{self.creature['id']}",
                       "You search what is left of it.")
             return resume(self.back)

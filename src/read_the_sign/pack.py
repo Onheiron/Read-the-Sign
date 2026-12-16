@@ -54,6 +54,8 @@ class PackScene(Scene):
     def actions(self) -> list[Action]:
         out = []
         for n, item in enumerate(self.state.inventory):
+            if item["id"] == "material":
+                continue
             if item["id"] == "food" or items.BY_ID[item["id"]].kind == "food":
                 out.append(Action(f"Eat the {items.name(item)}", self._use(n)))
             elif items.BY_ID[item["id"]].kind == "use":

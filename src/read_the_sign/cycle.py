@@ -1,0 +1,654 @@
+"""The run's rhythm (feature flag "cycle"): MOVE -> SOLVE -> LOOT -> CHOOSE.
+
+MOVE: you pick a destination you can see or know, and walk the whole way. Every
+hour on the road rolls for an event, weighted by the tile (biome, road, towns
+near, night, weather) and by your stats. Events that ask for something stop the
+walk there; things only seen (a herd on a ridge, a stand of plants) are noted
+and told in the recap when you arrive.
+
+SOLVE: an event or a new place opens an encounter: a few ways to deal with it,
+each a stat (plus what you carry or know). The roll has five degrees: epic
+failure, failure, neutral, success, epic success.
+
+LOOT: the outcome may open a find, from the place and the event, one rarity up
+for an epic success and one down for a poor result.
+
+CHOOSE: back to the rolled description of where you stand and its moves.
+
+Animals live on the map: every species has a few homes (dens, herds) placed when
+the planet is built. At any hour a herd is near its home, if it is awake.
+"""
+
+from __future__ import annotations
+
+import heapq
+import math
+import random
+from collections.abc import Callable
+from dataclasses import dataclass, field
+
+from . import clock, items, rng
+from .fauna import SIZES, Species
+from .game import Action, Scene, Write
+from .state import RunState
+from .world import World
+
+DEGREES = ["epic failure", "failure", "neutral", "success", "epic success"]
+DC = 16
+HOMES = {"small": 6, "medium": 4, "large": 2}
+ROAD_HOURS = 0.6
+TILE_HOURS = {"mountain": 3.0, "peak": 4.0, "swamp": 2.0, "jungle": 2.0, "forest": 1.4, "taiga": 1.4, "hills": 1.3, "desert": 1.5}
+WOODS = ("forest", "jungle", "taiga", "swamp")
+
+
+def plural(name: str) -> str:
+    if name.endswith(("s", "x", "sh", "ch")):
+        return name + "es"
+    if name.endswith("y") and name[-2:-1] not in "aeiou":
+        return name[:-1] + "ies"
+    return name + "s"
+
+
+# --- animals on the map -------------------------------------------------------
+@dataclass
+class Herd:
+    id: str
+    species: str
+    home: tuple[int, int]
+    count: int
+
+
+def place_fauna(world: World, species: list[Species]) -> list[Herd]:
+    """Each species gets fixed homes in its biomes, chosen when the planet is built."""
+    out: list[Herd] = []
+    for s in species:
+        if s.id == "machine":
+            continue
+        r = rng.stream(world.seed, "herds", s.id)
+        tiles = sorted(t for t in ((x, y) for y in range(world.height) for x in range(world.width))
+                       if world.walkable(*t) and world.biome_at(*t) in s.biomes and math.dist(t, world.start) > 3)
+        r.shuffle(tiles)
+        homes: list[tuple[int, int]] = []
+        for t in tiles:
+            if len(homes) >= HOMES[s.size]:
+                break
+            if all(math.dist(t, h) > 6 for h in homes):
+                homes.append(t)
+        for i, h in enumerate(homes):
+            n = {"small": r.randint(3, 8), "medium": r.randint(1, 4), "large": 1}[s.size]
+            out.append(Herd(f"{s.id}-{i}", s.id, h, n))
+    return out
+
+
+def awake(s: Species, period: str) -> bool:
+    night = period in ("night", "dusk")
+    return s.active == "any" or (s.active == "night") == night
+
+
+def herd_pos(world: World, herd: Herd, turn: int) -> tuple[int, int]:
+    """Where a herd roams at this hour: near its home, moving every few hours."""
+    r = rng.stream(world.seed, "roam", herd.id, str(turn // 4))
+    x, y = herd.home
+    for _ in range(3):
+        nx, ny = x + r.randint(-1, 1), y + r.randint(-1, 1)
+        if world.inside(nx, ny) and world.walkable(nx, ny) and math.dist((nx, ny), herd.home) <= 2.5:
+            x, y = nx, ny
+    return (x, y)
+
+
+# --- the way --------------------------------------------------------------------
+def tile_hours(world: World, t: tuple[int, int]) -> float:
+    return ROAD_HOURS if t in world.roads else TILE_HOURS.get(world.biome_at(*t), 1.0)
+
+
+def route(world: World, start: tuple[int, int], goal: tuple[int, int]) -> list[tuple[int, int]]:
+    """The quickest walk (roads are fast, mountains slow), without the start tile."""
+    if start == goal:
+        return []
+    best = {start: 0.0}
+    prev: dict[tuple[int, int], tuple[int, int]] = {}
+    frontier = [(math.dist(start, goal) * ROAD_HOURS, 0.0, start)]
+    while frontier:
+        _f, c, cur = heapq.heappop(frontier)
+        if cur == goal:
+            break
+        if c > best[cur]:
+            continue
+        for n in world.neighbours(*cur):
+            if not world.walkable(*n):
+                continue
+            nc = c + tile_hours(world, n) * math.dist(cur, n)
+            if nc < best.get(n, 1e9):
+                best[n], prev[n] = nc, cur
+                heapq.heappush(frontier, (nc + math.dist(n, goal) * ROAD_HOURS, nc, n))
+    if goal not in prev:
+        return []
+    path = [goal]
+    while path[-1] in prev and prev[path[-1]] != start:
+        path.append(prev[path[-1]])
+    return path[::-1]
+
+
+def hours(world: World, path: list[tuple[int, int]]) -> int:
+    return max(1, math.ceil(sum(tile_hours(world, t) for t in path)))
+
+
+# --- solving -----------------------------------------------------------------------
+def degree(margin: int) -> int:
+    """0 epic failure .. 4 epic success."""
+    if margin <= -7:
+        return 0
+    if margin <= -2:
+        return 1
+    if margin <= 2:
+        return 2
+    if margin <= 7:
+        return 3
+    return 4
+
+
+def chance_of_success(stat: int, bonus: int) -> float:
+    """The chance of at least a success (margin >= 3) on d20 + 2*stat + bonus - DC."""
+    need = DC + 3 - 2 * stat - bonus
+    return min(1.0, max(0.0, (21 - need) / 20))
+
+
+def odds(stat: int, bonus: int) -> str:
+    c = chance_of_success(stat, bonus)
+    return "sure" if c >= 0.9 else "good odds" if c >= 0.6 else "even odds" if c >= 0.35 else "poor odds"
+
+
+@dataclass
+class Option:
+    label: str
+    stat: str | None  # None: no roll, the outcome is fixed
+    resolve: Callable[[int], Scene | None]  # gets the degree
+    bonus: int = 0
+    why: str = ""  # what helps (a tool, something you know)
+
+
+@dataclass
+class Encounter:
+    title: str
+    text: str
+    options: list[Option] = field(default_factory=list)
+
+
+class EncounterScene(Scene):
+    """SOLVE: one encounter, a few ways out, five degrees of outcome."""
+
+    def __init__(self, state: RunState, write: Write, back, enc: Encounter) -> None:
+        super().__init__(state, write)
+        self.back = back
+        self.enc = enc
+
+    def header(self) -> str:
+        return f"[{self.enc.title}]"
+
+    def describe(self) -> str:
+        return self.enc.text
+
+    def actions(self) -> list[Action]:
+        stats = self.back.character.stats
+        out = []
+        for o in self.enc.options:
+            if o.stat is None:
+                out.append(Action(o.label, self._pick(o)))
+            else:
+                helped = f", {o.why}" if o.why else ""
+                out.append(Action(f"{o.label} [{o.stat}{helped}, {odds(stats[o.stat], o.bonus)}]", self._pick(o)))
+        return out
+
+    def _pick(self, o: Option):
+        def run() -> Scene | None:
+            if o.stat is None:
+                nxt = o.resolve(2)
+            else:
+                r = rng.stream(self.state.event_seed, "solve", self.enc.title, o.label, str(self.state.turn))
+                roll = r.randint(1, 20)
+                d = degree(roll + 2 * self.back.character.stats[o.stat] + o.bonus - DC)
+                self.write(f"({o.stat} roll {roll}: {DEGREES[d]})")
+                nxt = o.resolve(d)
+            return nxt if nxt is not None else self.back.resume()
+
+        return run
+
+
+# --- events on the way ---------------------------------------------------------------
+class Events:
+    """Rolls and builds the events of a walk, for one WorldScene."""
+
+    def __init__(self, scene) -> None:
+        self.s = scene
+
+    @property
+    def world(self) -> World:
+        return self.s.world
+
+    def r(self, *names: str) -> random.Random:
+        return rng.stream(self.s.state.event_seed, "event", str(self.s.state.turn), *names)
+
+    def roll(self, tile: tuple[int, int], prev: tuple[int, int], step: int, met: set[str]) -> Encounter | None:
+        """One hour on the way: maybe an event that needs solving."""
+        w, st, c = self.world, self.s.state, self.s.character
+        if st.turn < 12:  # the first hours after landing are quiet
+            return None
+        r = self.r(f"{tile}", str(step))
+        period = clock.moment(st.turn).period
+        night = period in ("night", "dusk")
+        road = tile in w.roads
+        biome = w.biome_at(*tile)
+        # a hunter awake near the way
+        for herd, sp, pos in self.s.herds_near(tile, 2):
+            if sp.temperament == "aggressive" and herd.id not in met and r.random() < 0.45 - 0.05 * c.mod("Stealth"):
+                met.add(herd.id)
+                return self.beast(herd, sp, pos)
+        if tile in w.river_at and prev not in w.river_at and not road and "ford" not in met and r.random() < 0.6:
+            met.add("ford")
+            return self.ford(w.river_at[tile])
+        towns = [lm for lm in w.landmarks.values() if lm.kind in ("village", "town", "ruin")]
+        near_town = any(math.dist(tile, lm.pos) <= 3 for lm in towns)
+        table = [
+            ("robbers", (0.01 + 0.02 * night) if road else 0.0),
+            ("travellers", 0.025 if road and not night else 0.0),
+            ("trap", 0.03 if near_town and not road else 0.0),
+            ("lost", max(0.0, 0.05 - 0.012 * c.mod("Perception")) if biome in WOODS and not road else 0.0),
+            ("weather", 0.012),
+            ("sickness", 0.03 if (tile in w.river_at or biome == "swamp") else 0.004),
+            ("glint", 0.02 if not road else 0.0),
+        ]
+        day = clock.moment(st.turn).day
+        for kind, p in table:
+            once = f"event:{kind}:{day}"
+            if kind not in met and once not in st.claimed and r.random() < p:
+                met.add(kind)
+                st.claimed.append(once)
+                return getattr(self, kind)()
+        return None
+
+    # helpers -----------------------------------------------------------------------
+    def hurt(self, n: int, cause: str) -> None:
+        st = self.s.state
+        st.hp -= n
+        if st.hp <= 0:
+            st.hp, st.over = 0, True
+            self.s.write("It is too much. You fall and do not get up.")
+            st.journal.append(cause)
+
+    def lose_item(self, what: str) -> None:
+        st = self.s.state
+        goods = [i for i in st.inventory if i["id"] not in ("food",)] or list(st.inventory)
+        if not goods:
+            st.food = max(0, st.food - 2)
+            self.s.write(f"You have nothing to lose but your strength: {what}.")
+            return
+        item = self.r("lose").choice(goods)
+        st.inventory.remove(item)
+        self.s.write(f"You lose the {items.name(item)}: {what}.")
+
+    def wait(self, h: int) -> None:
+        self.s.state.turn += h
+
+    def find(self, source: str, key: str, intro: str, shift: int = 0) -> None:
+        self.s.queue_find(source, key, intro, shift)
+
+    def has(self, item_id: str) -> int:
+        return items.bonus(self.s.state.inventory, item_id)
+
+    def material(self, prop: str) -> int:
+        return max((i.get("props", {}).get(prop, 0) for i in self.s.state.inventory if i["id"] == "material"), default=0)
+
+    def key(self, kind: str) -> str:
+        return f"{kind}:{self.s.state.turn}"
+
+    # the events ----------------------------------------------------------------------
+    def beast(self, herd: Herd, sp: Species, pos) -> Encounter:
+        name = self.s.creature_word(sp)
+        creature = {"id": herd.id, "species": sp.id, "pos": list(pos), "hp": SIZES[sp.size]["hp"]}
+
+        def fight(ambush: bool):
+            from .life import CombatScene
+
+            self.s.state.creatures = [k for k in self.s.state.creatures if k["id"] != herd.id] + [creature]
+            return CombatScene(self.s.state, self.s.write, creature, sp, self.s, ambush=ambush)
+
+        def slip(d: int):
+            if d <= 1:
+                self.s.write(f"A stone turns under your foot. The {name} has you.")
+                return fight(True)
+            if d == 2:
+                self.s.write(f"The {name} watches you go a long way round.")
+                self.wait(2)
+            else:
+                self.s.write(f"You are gone before the {name} lifts its head.")
+            if d == 4:
+                self.s.write(f"From cover you mark where it beds down: its den is near {self.s.place_words(herd.home)}.")
+                self.s._note(f"The {name} has a den near {self.s.place_words(herd.home)}.")
+            return None
+
+        def scare(d: int):
+            if d <= 1:
+                self.s.write(f"Your shout only makes the {name} angry.")
+                return fight(d == 0)
+            self.s.write(f"The {name} {'backs off, then bolts' if d >= 3 else 'hesitates, then turns away'}.")
+            if d == 4:
+                self.find(f"{sp.size}_creature", self.key("scared"), "It leaves behind what it was eating.", 0)
+            return None
+
+        loud = self.has("lantern") + 2 * (self.material("resonant") >= 5)
+        d = self.world.direction_to(self.s.pos, tuple(pos))
+        where = f"to the {d}" if d else "right in front of you"
+        return Encounter(f"A {name}", f"A {sp.size} {name} with {sp.coat} stands {where}, "
+                                      "and it has seen something move. It is hungry and it is not afraid.", [
+            Option("Fight it", None, lambda d: fight(False)),
+            Option("Slip away through cover", "Stealth", slip),
+            Option("Stand tall and make noise", "Presence", scare, loud, "something loud" if loud else ""),
+        ])
+
+    def ford(self, river) -> Encounter:
+        def wade(d: int):
+            if d <= 1:
+                self.s.write(f"The {river.name} takes your legs. You come out far downstream, bruised.")
+                self.hurt(3 if d == 0 else 1, f"Drowned in the {river.name}.")
+                if d == 0:
+                    self.lose_item("the current tears it away")
+                self.wait(2)
+            else:
+                self.s.write(f"You cross the {river.name}{' easily' if d >= 3 else ', soaked to the chest'}.")
+                if d == 4:
+                    self.find("wild", self.key("ford"), "Something bright lies in the shallows.", 0)
+
+        def around(_d: int):
+            self.s.write(f"You walk the bank until the {river.name} narrows. It costs you three hours.")
+            self.wait(3)
+
+        rope = self.has("rope") + 2 * (self.material("fibrous") >= 5)
+        floats = 2 * (self.material("buoyant") >= 5)
+        opts = [Option("Wade across", "Vigor", wade),
+                Option("Look for stepping stones", "Perception", wade)]
+        if rope:
+            opts.append(Option("Tie a line and cross on it", "Agility", wade, rope + 2, "a line"))
+        if floats:
+            opts.append(Option("Float across on what you carry", "Agility", wade, floats + 2, "something that floats"))
+        opts.append(Option("Walk round (3h)", None, around))
+        return Encounter(f"The {river.name}", f"The {river.name} runs fast and deep across your way, and there is no bridge here.", opts)
+
+    def robbers(self) -> Encounter:
+        r = self.r("robbers")
+        people = self.s.nearest_people(self.s.pos)
+
+        def fight(d: int):
+            if d <= 1:
+                self.s.write("They are too many. They beat you and take what they want.")
+                self.hurt(4 if d == 0 else 2, "Killed by robbers on the road.")
+                self.lose_item("taken by the robbers")
+            elif d == 2:
+                self.s.write("Blows on both sides; they break off and vanish into the brush.")
+                self.hurt(1, "Killed by robbers on the road.")
+            else:
+                self.s.write("You drive them off." if d == 3 else "You knock the leader down; the rest run, leaving their bundles.")
+                if d == 4:
+                    self.find("road", self.key("robbers"), "The robbers dropped their bundles.", 1)
+
+        def talk(d: int):
+            if d <= 1:
+                self.s.write("They laugh at your words, and take their toll anyway.")
+                self.lose_item("their toll for the road")
+            elif d == 2:
+                self.s.write("They let you pass for a share of your food.")
+                self.s.state.food = max(0, self.s.state.food - 2)
+            else:
+                self.s.write("They let you pass." if d == 3 else "By the end they are telling you which roads are safe.")
+                if d == 4:
+                    self.find("traveller", self.key("robbers"), "They share news of the road.", 0)
+
+        def run_(d: int):
+            if d <= 1:
+                self.s.write("They catch you in a few strides.")
+                self.hurt(2, "Killed by robbers on the road.")
+                self.lose_item("taken by the robbers")
+            else:
+                self.s.write("You run until the road is empty behind you.")
+                self.wait(1)
+
+        tongue = 3 if people is not None and self.s.knows_people(people) else 0
+        who = f"{self.world.cultures[people].name} " if people is not None else ""
+        return Encounter("Robbers", f"{r.choice(['Three', 'Four', 'Five'])} {who}men step out on the road ahead, "
+                                    "blades out. One holds out an open hand.", [
+            Option("Fight them", "Vigor", fight, self.has("blade"), "a blade" if self.has("blade") else ""),
+            Option("Talk your way past", "Presence", talk, tongue, "you know their ways" if tongue else ""),
+            Option("Run", "Agility", run_),
+        ])
+
+    def travellers(self) -> Encounter:
+        people = self.s.nearest_people(self.s.pos)
+        c = self.world.cultures[people] if people is not None else None
+        who = f"{c.name} travellers in {c.dress}" if c else "travellers"
+
+        def trade(d: int):
+            if d == 0:
+                self.s.write("You misread their manners; they walk on, offended.")
+            elif d == 1:
+                self.s.write("They have nothing they will part with.")
+            else:
+                self.s.write("They open their packs.")
+                self.find("traveller", self.key("trade"), "They spread their goods by the road.", d - 3)
+
+        def news(d: int):
+            if d <= 1:
+                self.s.write("They have no time for a stranger.")
+            else:
+                self.s.write("They talk for a while.")
+                self.s.rumour(self.r("news"))
+
+        return Encounter("Travellers", f"A group of {who} comes along the road.", [
+            Option("Offer to trade", "Presence", trade),
+            Option("Ask for news", "Intellect", news),
+            Option("Walk on", None, lambda d: None),
+        ])
+
+    def trap(self) -> Encounter:
+        def spot(d: int):
+            if d <= 1:
+                self.s.write("A noose snaps tight round your ankle and hoists you off the ground.")
+                self.hurt(2 if d == 0 else 1, "Died hanging in a trap.")
+                self.wait(3 if d == 0 else 2)
+            else:
+                self.s.write("You step over the snare." if d < 4 else "You spring the snare with a stick and take it with you.")
+                if d == 4:
+                    from . import pack
+
+                    pack.add_item(self.s.state, self.s.write, items.make("snare", "common"))
+
+        return Encounter("A trap", "The grass ahead lies too flat, and a sapling is bent where no wind bends it.", [
+            Option("Look for the trigger", "Perception", spot),
+            Option("Jump clear of it", "Agility", spot),
+        ])
+
+    def lost(self) -> Encounter:
+        def find_way(d: int):
+            st = self.s.state
+            if d <= 1:
+                x, y = self.s.pos
+                r = self.r("lost")
+                spots = [(x + dx, y + dy) for dx in range(-3, 4) for dy in range(-3, 4)
+                         if self.world.inside(x + dx, y + dy) and self.world.walkable(x + dx, y + dy)]
+                st.pos = list(r.choice(spots))
+                self.wait(4 if d == 0 else 2)
+                self.s.write("You walk in circles for hours and come out somewhere you do not know.")
+            elif d == 2:
+                self.wait(1)
+                self.s.write("It takes you an hour to find your bearings.")
+            else:
+                self.s.write("You find the way again.")
+                if d == 4:
+                    self.find("wild", self.key("lost"), "On the way back you stumble on something.", 0)
+
+        sky = "the stars" if clock.moment(self.s.state.turn).period in ("night", "dusk") else "the light"
+        return Encounter("Lost", "The trees close in and every way looks the same. You are no longer sure where you are.", [
+            Option(f"Read {sky}", "Intellect", find_way),
+            Option("Find your own tracks", "Perception", find_way),
+            Option("Climb high and look", "Agility", find_way),
+        ])
+
+    def weather(self) -> Encounter:
+        w, pos = self.world, self.s.pos
+        biome = w.biome_at(*pos)
+        kind = "blizzard" if biome in ("tundra", "taiga", "mountain", "peak") else "heat" if biome in ("desert", "beach") \
+            else "fog" if biome == "swamp" else "storm"
+        text = {"blizzard": "The wind turns and snow comes in sideways. You cannot see your hands.",
+                "heat": "The air shimmers; the ground is too hot to touch and there is no shade.",
+                "fog": "A fog rises from the water, thick and sour. You cannot see two steps ahead.",
+                "storm": "The sky goes black and a storm breaks over you."}[kind]
+
+        def shelter(d: int):
+            st = self.s.state
+            if d <= 1:
+                self.s.write("You find no shelter. It wears you down.")
+                st.energy = max(0, st.energy - (3 if d == 0 else 2))
+                self.hurt(2 if d == 0 else 0, f"Killed by the {kind}.")
+                self.wait(2)
+            elif d == 2:
+                self.s.write("You wait it out, cold and miserable.")
+                self.wait(3)
+            else:
+                self.s.write("You find good shelter and rest while it passes." if d == 3 else "You shelter in a hollow where someone sheltered before you.")
+                st.energy = min(10, st.energy + 1)
+                self.wait(2)
+                if d == 4:
+                    self.find(self.s.find_source(), self.key("shelter"), "Whoever sheltered here left something.", 0)
+
+        def push(d: int):
+            if d <= 1:
+                self.s.write(f"The {kind} beats you back. You stagger on, spent.")
+                self.s.state.energy = max(0, self.s.state.energy - 3)
+                self.hurt(1, f"Killed by the {kind}.")
+            else:
+                self.s.write(f"You push on through the {kind}.")
+
+        warm = 2 * (self.material("warm") >= 5) + self.has("bedroll")
+        return Encounter(f"A {kind}", text, [
+            Option("Find shelter", "Intellect", shelter, warm, "you can keep warm" if warm else ""),
+            Option("Push on through it", "Vigor", push),
+            Option("Sit tight and wait", "Attention", shelter),
+        ])
+
+    def sickness(self) -> Encounter:
+        def endure(d: int):
+            st = self.s.state
+            if d <= 1:
+                self.s.write("Fever takes you. You lie shaking for half a day.")
+                self.hurt(3 if d == 0 else 2, "Died of a fever.")
+                st.energy = max(0, st.energy - 2)
+                self.wait(6 if d == 0 else 4)
+            elif d == 2:
+                self.s.write("Your stomach turns for an hour, then settles.")
+                self.wait(1)
+            else:
+                self.s.write("You shake it off.")
+
+        healing = self.has("salve") + 2 * (self.material("healing") >= 5)
+        return Encounter("Sick", "The water you drank sits wrong. Your skin goes cold and your guts cramp.", [
+            Option("Rest and let it pass", "Attention", endure),
+            Option("Walk it off", "Vigor", endure),
+            Option("Treat yourself", "Intellect", endure, healing, "something that heals" if healing else ""),
+        ])
+
+    def glint(self) -> Encounter:
+        def search(d: int):
+            if d <= 1:
+                self.s.write("Whatever it was, you cannot find it again." + (" You cut your hand on a thorn looking." if d == 0 else ""))
+                if d == 0:
+                    self.hurt(1, "Bled out in the wild.")
+            else:
+                self.find(self.s.find_source(), self.key("glint"), "You turn it up from under the leaves.", d - 3)
+            self.wait(1)
+
+        return Encounter("Something off the path", "Something catches the light a little way off the path.", [
+            Option("Search for it (1h)", "Perception", search),
+            Option("Leave it", None, lambda d: None),
+        ])
+
+
+# --- encounters at places ---------------------------------------------------------------
+def village_greeting(scene, lm) -> Encounter:
+    people = lm.peoples[0] if lm.peoples else lm.culture
+    c = scene.world.cultures[people] if people is not None and scene.world.cultures else None
+    who = f"{c.name} in {c.dress}" if c else "People"
+    key = f"village:{lm.pos}"
+
+    def greet(d: int):
+        st = scene.state
+        if d == 0:
+            scene.write("Your words come out as an insult. They close their doors on you.")
+            st.claimed.append(key)
+            return
+        if d == 1:
+            scene.write("They are polite, but no more.")
+        elif d == 2:
+            scene.write(f"They make you welcome in {lm.name}.")
+        else:
+            scene.write(f"They make you welcome in {lm.name}, and someone runs to fetch the elders.")
+            st.hp = scene.character.hp_max
+        scene._note(f"Reached the {lm.kind} {lm.name}.")
+        if d == 4:
+            scene.rumour(rng.stream(st.event_seed, "greet", lm.name))
+        scene.queue_find("village", key, "They bring out gifts for the stranger.", min(d - 2, 1))
+        return
+
+    known = 4 if people is not None and scene.knows_people(people) else 0
+    gift = bool([i for i in scene.state.inventory if i["id"] != "food"])
+    opts = [Option("Greet them in their own words", "Intellect", greet, known, "you know their tongue" if known else ""),
+            Option("Show open hands and wait", "Attention", greet)]
+    if gift:
+        def give(d: int):
+            if d >= 2:
+                goods = [i for i in scene.state.inventory if i["id"] != "food"]
+                item = min(goods, key=lambda i: items.RARITIES.index(i["rarity"]) if "rarity" in i else 0)
+                scene.state.inventory.remove(item)
+                scene.write(f"You give them the {items.name(item)}.")
+            return greet(min(4, d + 1) if d >= 2 else d)
+
+        opts.append(Option("Offer a gift from your pack", "Presence", give))
+    custom = f" Like all the {c.name}, they {c.customs[0]}." if c else ""
+    return Encounter(lm.name, f"{who} come out to meet you at the edge of {lm.name}.{custom}", opts)
+
+
+def stone_riddle(scene, lm) -> Encounter | None:
+    """A word to answer, in one of the peoples' tongues: you may remember it, if you have been among them."""
+    cultures = scene.world.cultures
+    if not cultures:
+        return None
+    r = rng.stream(scene.state.event_seed, "riddle", lm.name)
+    concept = r.choice(["water", "fire", "friend", "sun", "stone", "home", "death", "road"])
+    people = r.randrange(len(cultures))
+    c = cultures[people]
+    right = c.language.word_for(concept)
+    wrong = [o.language.word_for(concept) for o in cultures if o.index != people]
+    wrong += [c.language.word_for(x) for x in ("river", "night", "child") if x != concept]
+    words = [right] + [w for w in dict.fromkeys(wrong) if w != right][:2]
+    r.shuffle(words)
+    remember = scene.knows_people(people)
+
+    def answer(word: str):
+        def resolve(d: int):
+            if word != right:
+                scene.write(f"You say \"{word}\". Nothing happens, then a crack runs across the carving: it will not ask again.")
+                return
+            if d <= 1:
+                scene.write(f"You say \"{word}\", but you stumble over it. The stone stays silent.")
+                return
+            scene.write(f"You say \"{word}\". The carving answers with a deep hum; a slab slides aside.")
+            scene._note(f"The stone {lm.name} opened to the {c.name} word for {concept}, \"{word}\".")
+            scene.queue_find("ruin", f"riddle:{lm.name}", "Behind the slab lies an old hollow.", d - 2)
+            return
+
+        return resolve
+
+    opts = []
+    for wd in words:
+        hint = remember and wd == right
+        opts.append(Option(f"Say \"{wd}\"", "Intellect", answer(wd), 4 if hint else 0, "you have heard it" if hint else ""))
+    opts.append(Option("Leave the stone alone", None, lambda d: None))
+    return Encounter(f"The stone {lm.name}", f"Under the carving, in the {c.name} script, a single word is asked for: "
+                                             f"their word for \"{concept}\".", opts)

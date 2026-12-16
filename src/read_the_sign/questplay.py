@@ -114,6 +114,40 @@ class Play:
             out.append(f"{h.text} [{h.stat}{where}]  -> {self.q.whats[self.what_of(hid)].text}")
         return out
 
+    # --- the pack: materials you carry ------------------------------------------------
+    @staticmethod
+    def covers(inventory: list[dict], reqs) -> list[dict] | None:
+        """The materials in the pack that meet a "have" WHAT: one that has it all, or one for each property."""
+        mats = [i for i in inventory if i["id"] == "material"]
+        for m in mats:
+            if all(m["props"].get(p, 0) >= n for p, n in reqs):
+                return [m]
+        if len(reqs) == 2:
+            a = [m for m in mats if m["props"].get(reqs[0][0], 0) >= reqs[0][1]]
+            b = [m for m in mats if m["props"].get(reqs[1][0], 0) >= reqs[1][1] and m not in a[:1]]
+            if a and b:
+                return [a[0], b[0]]
+        return None
+
+    def check_pack(self) -> list[str]:
+        """Every open "have" WHAT that something in your pack already answers is solved."""
+        lines = []
+        for wid in self.open_whats():
+            w = self.q.whats[wid]
+            if w.key[0] != "have":
+                continue
+            used = self.covers(self.state.inventory, w.key[1:])
+            if used:
+                self.state.qg_solved.append(wid)
+                lines.append(f"The {' and the '.join(m['name'] for m in used)} in your pack will do: {w.text[0].lower()}{w.text[1:]}, done.")
+        return lines
+
+    def material_item(self, h) -> dict | None:
+        m = self.q.materials.get(h.act.ref)
+        if m is None:
+            return None
+        return {"id": "material", "mat": m.id, "name": m.name, "props": dict(m.props), "rarity": "uncommon", "uses": 1}
+
     # --- trying a HOW ------------------------------------------------------------------
     def attempt(self, hid: int, stats: dict[str, int], r: random.Random) -> list[str]:
         h = self.q.hows[hid]

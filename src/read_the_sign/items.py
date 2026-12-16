@@ -80,13 +80,16 @@ def roll_item(source: str, r: random.Random, luck: int = 0) -> dict:
 
 
 def name(item: dict) -> str:
-    if item["id"] == "food":
+    if item["id"] in ("food", "material"):
         return item["name"]
     d = BY_ID[item["id"]]
     return f"{QUALITY[RARITIES.index(item['rarity'])]} {d.name}"
 
 
 def describe(item: dict) -> str:
+    if item["id"] == "material":
+        props = ", ".join(f"{p} {v}" for p, v in item["props"].items())
+        return f"{item['name']} ({props})"
     if item["id"] == "food":
         return f"{item['name']} (+{item['food']} food{'' if item.get('safe') else ', unknown'})"
     d = BY_ID[item["id"]]
@@ -108,6 +111,8 @@ PLURAL = {"rations"}
 
 def with_article(item: dict) -> str:
     n = name(item)
+    if item["id"] == "material":
+        return f"some {n}"
     if item["id"] in PLURAL:
         return f"some {n}"
     return f"{'an' if n[0] in 'aeiou' else 'a'} {n}"

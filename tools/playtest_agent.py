@@ -12,6 +12,7 @@ from read_the_sign.life import CombatScene, CardOfferScene
 from read_the_sign.game import Game
 from read_the_sign.pack import PackScene
 from read_the_sign.finds import FindScene
+from read_the_sign.cycle import EncounterScene
 out=[]; st=RunState(build_seed=int(sys.argv[1]), event_seed=int(sys.argv[2]), planet_history=sys.argv[4].split(",") if len(sys.argv)>4 else []); r=random.Random(int(sys.argv[2]))
 steps=[0]; MAX=int(sys.argv[3]); tries={}
 def read(_p):
@@ -32,6 +33,10 @@ def read(_p):
         food=[l for l in labels if "Food:" in l]
         nfood=sum(1 for i in st.inventory if i["id"] in ("food","rations"))
         pick = food[0] if food and (st.food<=6 or nfood<2) else labels[0]
+    elif isinstance(sc,EncounterScene):
+        rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
+        rated=sorted((rank.get(l.rsplit(", ",1)[-1].rstrip("]"),9),l) for l in labels if l.endswith("]"))
+        pick = rated[0][1] if rated and rated[0][0]<=2 else next((l for l in labels if l.startswith(("Walk on","Leave","Walk round"))), rated[0][1] if rated else labels[0])
     elif not isinstance(sc,WorldScene): pick=labels[0]
     else:
         p=tuple(st.pos)
@@ -54,6 +59,8 @@ def read(_p):
         if not pick:
             m=[l for l in labels if l.startswith(("Walk to","Go to the")) and not l.startswith(("Go to the road","Go to the river")) and tries.get(("go",l,p),0)<1]
             if m: pick=r.choice(m); tries[("go",pick,p)]=1
+        if not pick and r.random()<0.7:
+            pick=has("Set out to")
         if not pick and getattr(sc, "play", None) is not None:
             spots=[sc.play.q.hows[h].act.pos for h in sc.play.ready() if sc.play.q.hows[h].act.pos]
             if spots and r.random()<0.8:

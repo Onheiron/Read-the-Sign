@@ -1,0 +1,85 @@
+import math
+
+import pytest
+
+from read_the_sign import clock, cycle, features
+from read_the_sign.fauna import generate_species
+from read_the_sign.scenes import WorldScene, start_scene
+from read_the_sign.state import RunState
+from read_the_sign.world import World
+
+
+@pytest.fixture(autouse=True)
+def flags(monkeypatch):
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "cycle")
+    features.configure(None)
+    yield
+    monkeypatch.delenv("READ_THE_SIGN_FEATURES")
+    features.configure(None)
+    clock.use_planet(None)
+
+
+def land(build: int, event: int) -> WorldScene:
+    state = RunState(build_seed=build, event_seed=event)
+    scene = start_scene(state, lambda _t: None)
+    scene = scene.actions()[0].run() or scene
+    ws = scene.actions()[0].run()
+    assert isinstance(ws, WorldScene) and ws.cycle
+    return ws
+
+
+def test_herds_live_in_their_biomes_and_stay_put():
+    world = World(31)
+    species = generate_species(world)
+    herds = cycle.place_fauna(world, species)
+    assert herds and herds == cycle.place_fauna(world, species)
+    by_id = {s.id: s for s in species}
+    for h in herds:
+        assert world.biome_at(*h.home) in by_id[h.species].biomes
+        assert math.dist(cycle.herd_pos(world, h, 50), h.home) <= 2.5
+
+
+def test_route_reaches_far_places():
+    world = World(31)
+    far = max((lm for lm in world.landmarks.values()), key=lambda lm: math.dist(lm.pos, world.start))
+    path = cycle.route(world, world.start, far.pos)
+    assert path and path[-1] == far.pos
+    assert all(world.walkable(*t) for t in path)
+    assert all(math.dist(a, b) < 1.5 for a, b in zip([world.start, *path], path))
+
+
+def test_degrees():
+    assert [cycle.degree(m) for m in (-9, -4, 0, 5, 9)] == [0, 1, 2, 3, 4]
+    assert cycle.chance_of_success(7, 4) > cycle.chance_of_success(2, 0)
+
+
+def test_one_move_walks_the_whole_way():
+    ws = land(31, 5)
+    st = ws.state
+    target = min((lm for lm in ws.world.landmarks.values() if math.dist(lm.pos, ws.pos) > 6),
+                 key=lambda lm: math.dist(lm.pos, ws.pos))
+    path = ws._plan(target.pos)
+    assert len(path) > 3
+    before = st.turn
+    ws._travel(target.pos, target.name)()
+    walked = st.turn - before
+    assert walked >= 1
+    if tuple(st.pos) == target.pos:
+        assert walked >= cycle.hours(ws.world, path) - 1
+    else:  # stopped on the way by an event or by tiredness, somewhere on the path
+        assert tuple(st.pos) in path
+
+
+def test_every_event_can_be_solved():
+    ws = land(31, 5)
+    ws.state.turn = 40
+    ev = ws.events
+    river = ws.world.rivers[0]
+    encs = [ev.robbers(), ev.travellers(), ev.trap(), ev.lost(), ev.weather(), ev.sickness(), ev.glint(), ev.ford(river)]
+    for enc in encs:
+        scene = cycle.EncounterScene(ws.state, lambda _t: None, ws, enc)
+        assert scene.actions()
+        for o in enc.options:
+            for d in range(5):
+                o.resolve(d)
+        ws.state.hp, ws.state.over = 10, False

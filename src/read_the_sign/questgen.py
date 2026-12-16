@@ -101,6 +101,7 @@ class Quest:
     root: int
     whats: dict[int, What]
     hows: dict[int, How]
+    materials: dict[str, Material] = field(default_factory=dict)
 
     def cost(self) -> int:
         """The fewest actions that solve the goal, if every check succeeds."""
@@ -203,6 +204,14 @@ class Facts:
     def towns_of(self, p: int) -> list:
         return sorted((t for t in self.towns if self.people_of(t) == p), key=lambda t: self.cost[t.pos])
 
+    def town_pos(self, p: int):
+        towns = self.towns_of(p) or self.towns
+        return towns[0].pos if towns else None
+
+    def road_near(self, pos):
+        roads = [t for t in self.world.roads if t in self.reach]
+        return min(roads, key=lambda t: math.dist(t, pos)) if roads else pos
+
     def values(self, p: int) -> str:
         return HOME_VALUES.get(self.peoples[p].homes, "glowing")
 
@@ -257,7 +266,8 @@ class Problem:
     fixes: list[Fix]
 
 
-def problems(f: Facts, r: random.Random) -> list[Problem]:
+def problems(f: Facts, r: random.Random, lair=None) -> list[Problem]:
+    lair = lair or (lambda s: None)
     out: list[Problem] = []
     w = f.world
     for t in f.towns:
@@ -284,9 +294,9 @@ def problems(f: Facts, r: random.Random) -> list[Problem]:
         for s in f.hunters_near(t.pos, 5)[:1]:
             out.append(Problem(("beast", s.id, t.name), f"Stop the {s.short()} that raids {t.name}",
                                f"A {s.size} {s.short()} with {s.coat} comes out {'at any hour' if s.active == 'any' else 'by ' + s.active} and takes the {P}'s herds.", 1.3, [
-                Fix("Catch it in a net", "Agility", Act("trap", f"the {s.short()}"), [Need("A net must be sticky and strong.", have(("sticky", 5), ("fibrous", 5))), Need("You must know where it passes.", ("lair", s.id))]),
-                Fix("Hunt it down", "Vigor", Act("defeat", f"the {s.short()}"), [Need("Its hide turns a common blade.", have(("sharp", 6))), Need("You must find where it sleeps.", ("lair", s.id))]),
-                Fix(f"Lure it away from {t.name} with a strong smell", "Stealth", Act("lure", f"the {s.short()}"), [Need("You need a smell it cannot resist.", have(("scented", 6)))]),
+                Fix("Catch it in a net", "Agility", Act("trap", f"the {s.short()}", lair(s)), [Need("A net must be sticky and strong.", have(("sticky", 5), ("fibrous", 5))), Need("You must know where it passes.", ("lair", s.id))]),
+                Fix("Hunt it down", "Vigor", Act("defeat", f"the {s.short()}", lair(s)), [Need("Its hide turns a common blade.", have(("sharp", 6))), Need("You must find where it sleeps.", ("lair", s.id))]),
+                Fix(f"Lure it away from {t.name} with a strong smell", "Stealth", Act("lure", f"the {s.short()}", t.pos), [Need("You need a smell it cannot resist.", have(("scented", 6)))]),
                 Fix("Scare it off with a terrible noise", "Presence", Act("scare", f"the {s.short()}", t.pos), [Need("You need something that rings loud.", have(("resonant", 6)))]),
             ]))
         if biome in COLD or (w.planet is not None and w.planet.tilt > 0.6):
@@ -303,7 +313,7 @@ def problems(f: Facts, r: random.Random) -> list[Problem]:
                 Fix("Bring in food", "Perception", Act("bring", "food", t.pos), [Need("Food must be filling.", have(("nutritious", 7)))]),
                 Fix(f"Teach them which {edible[0].kind if edible else 'plants'} are safe", "Intellect", Act("talk", t.name, t.pos),
                     [Need("You must be sure yourself.", ("know", "safe food"))]),
-                Fix("Open trade with a richer town", "Presence", Act("reach", "a richer town"),
+                Fix("Open trade with a richer town", "Presence", Act("trade", "a richer town", f.town_pos((p + 1) % len(f.peoples))),
                     [Need("The other peoples do not trade with the hungry.", ("trust", (p + 1) % len(f.peoples)))]),
             ]))
         out.append(Problem(("bell", t.name), f"Mend the great bell of {t.name}",
@@ -348,8 +358,8 @@ def problems(f: Facts, r: random.Random) -> list[Problem]:
         A, B = f.name(a), f.name(b)
         out.append(Problem(("feud", a, b), f"End the feud between the {A} and the {B}",
                            f"In year {fire.fallen} the {f.name(fire.fallen_to)} burned {fire.name}; the roads between them are still empty.", 1.5, [
-            Fix("Bring both elders to one fire", "Presence", Act("talk", "both elders"), [Need(f"The {A} must trust you.", ("trust", a)), Need(f"So must the {B}.", ("trust", b))]),
-            Fix("Seal the peace with gifts", "Presence", Act("bring", "gifts"), [Need(f"The {A} value what is {f.values(a)}.", have((f.values(a), 6))),
+            Fix("Bring both elders to one fire", "Presence", Act("talk", "both elders", f.town_pos(a)), [Need(f"The {A} must trust you.", ("trust", a)), Need(f"So must the {B}.", ("trust", b))]),
+            Fix("Seal the peace with gifts", "Presence", Act("bring", "gifts", f.town_pos(b)), [Need(f"The {A} value what is {f.values(a)}.", have((f.values(a), 6))),
                                                                            Need(f"The {B} value what is {f.values(b)}.", have((f.values(b), 6)))]),
             Fix(f"Show both what really burned {fire.name}", "Intellect", Act("search", fire.name, fire.pos),
                 [Need("The ashes are cold and the night is long.", have(("glowing", 4))), Need(f"The record is in the {f.name(fire.culture)} tongue.", ("know", f"tongue:{fire.culture}"))]),
@@ -360,7 +370,7 @@ def problems(f: Facts, r: random.Random) -> list[Problem]:
                                f"{s.name} burned in year {s.fallen}; its people still sing about it.", 0.9, [
                 Fix("Raise new walls", "Vigor", Act("build", "walls", s.pos), [Need("Walls need hard stone and a mortar that sticks.", have(("hard", 6), ("sticky", 5)))]),
                 Fix("Roof the old hall first", "Agility", Act("build", "a roof", s.pos), [Need("A roof must shed the rain.", have(("waterproof", 6), ("fibrous", 4)))]),
-                Fix(f"Win back the right to it from the {f.name(s.fallen_to)}", "Presence", Act("talk", f"the {f.name(s.fallen_to)}"),
+                Fix(f"Win back the right to it from the {f.name(s.fallen_to)}", "Presence", Act("talk", f"the {f.name(s.fallen_to)}", f.town_pos(s.fallen_to)),
                     [Need(f"The {f.name(s.fallen_to)} still hold it was theirs to burn.", ("trust", s.fallen_to))]),
             ]))
     return out
@@ -530,7 +540,7 @@ class Engine:
             signs = [s for s in f.signs if s.culture == p]
             if signs:
                 fixes.append(Fix("Puzzle out their signposts against the places you know", "Intellect", Act("read", "a signpost", signs[0].pos)))
-            fixes.append(Fix(f"Travel with a {c.name} caravan", "Presence", Act("reach", "the road"),
+            fixes.append(Fix(f"Travel with a {c.name} caravan", "Presence", Act("reach", "the caravan road", f.road_near(t.pos)),
                              [Need(f"The {c.name} caravans carry no passengers for free.|The caravan master wants a gift first.",
                                    have((f.values(p), 4)))]))
             return f"Learn the {c.name} tongue", f"Their words: {', '.join(c.language.word_for(x) for x in ('friend', 'water', 'fire'))}...", fixes
@@ -539,11 +549,12 @@ class Engine:
                          [Need("The carving is worn almost smooth: only a rubbing would bring it out.|"
                                "Wind has sanded the signs flat; you need something soft to take a rubbing.", have(("soft", 4)))])
                      for st in f.stones[:2]]
-            fixes.append(Fix("Listen to the hum of the ruin at night", "Attention", Act("wait", "a night in the ruin"),
+            fixes.append(Fix("Listen to the hum of the ruin at night", "Attention", Act("wait", "a night in the ruin", f.ancient[0].pos if f.ancient else None),
                              [Need("Nights in the ruin are black as pitch.|No fire burns long down there.", have(("glowing", 4)))]))
             if f.peoples:
-                fixes.append(Fix("Ask the people who still keep the old songs", "Presence", Act("talk", "the singers"),
-                                 [Need("The songs are not sung for strangers.", ("trust", self.r.randrange(len(f.peoples))))]))
+                singers = self.r.randrange(len(f.peoples))
+                fixes.append(Fix("Ask the people who still keep the old songs", "Presence", Act("talk", "the singers", f.town_pos(singers)),
+                                 [Need("The songs are not sung for strangers.", ("trust", singers))]))
             return "Learn the word that opens the Ancients' doors", "It is carved on the standing stones, if anyone could read them.", fixes
         if what == "safe food":
             return "Find out which plants are safe", "Some look alike, and one kind kills.", [
@@ -552,9 +563,9 @@ class Engine:
                 Fix("Watch what the grazers eat", "Perception", Act("wait", "near a herd")),
             ]
         return f"Find out about {what}", "Only the old ones remember.", [
-            Fix("Ask the oldest in the nearest town", "Presence", Act("talk", "the elders"),
+            Fix("Ask the oldest in the nearest town", "Presence", Act("talk", "the elders", f.town_pos(self.people_near())),
                 [Need("The elders talk only to friends.", ("trust", self.people_near()))]),
-            Fix("Search the old maps of the signposts", "Intellect", Act("read", "the signposts"),
+            Fix("Search the old maps of the signposts", "Intellect", Act("read", "the signposts", f.signs[0].pos if f.signs else None),
                 [Need("The maps are in a tongue you do not read.", ("know", f"tongue:{self.people_near()}"))]),
             Fix("Walk the banks until you find it", "Perception", Act("search", "the banks")),
         ]
@@ -578,7 +589,7 @@ class Engine:
                              [Need(f"The {s.short()} follows its nose before its eyes.|Bait needs a smell that carries.|"
                                   f"Meat alone will not draw a {s.short()}: it wants something sharper on the wind.", have(("scented", 4)))]))
         else:
-            fixes.append(Fix(f"Ask the herders where the {s.short()} beds down", "Presence", Act("talk", "the herders"),
+            fixes.append(Fix(f"Ask the herders where the {s.short()} beds down", "Presence", Act("talk", "the herders", self.f.town_pos(self.people_near())),
                              [Need(f"Herders keep the {s.short()} grounds to themselves.", ("trust", self.people_near()))]))
         return f"Find where the {s.short()} sleeps", f"It roams the {', '.join(s.biomes)} {hours}.", fixes
 
@@ -623,7 +634,7 @@ class Engine:
 def generate(world: World, species: list[Species], event_seed: int) -> Quest:
     """The run's one quest: a problem of the planet, drawn by weight, grown into a graph."""
     e = Engine(world, species, event_seed)
-    probs = problems(e.f, e.r)
+    probs = problems(e.f, e.r, e.lair)
     if not probs:
         raise ValueError("this planet offers no problem to build a quest on")
     e.problem_keys = {pr.key for pr in probs}
@@ -639,7 +650,7 @@ def generate(world: World, species: list[Species], event_seed: int) -> Quest:
         pr = options.pop(i)
         e.reset()
         root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)
-        q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows)
+        q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows, {m.id: m for m in e.f.materials})
         score = (q.cost() >= 3, len(q.whats) >= MIN_WHATS, len(q.whats))
         if best is None or score > best_score:
             best, best_score = q, score

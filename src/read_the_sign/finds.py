@@ -103,6 +103,27 @@ def _tool(source: str, rarity: str, r: random.Random) -> dict:
     return {"kind": "tool", "rarity": rarity, "item": item}
 
 
+def _material(scene, source: str, rarity: str, r: random.Random) -> dict | None:
+    """Something to make things with: from the beast you brought down, or what grows here."""
+    from . import materials
+
+    level = RARITIES.index(rarity)
+    beast = getattr(scene, "_find_beast", None)
+    pool = []
+    if source.endswith("_creature") and beast is not None:
+        pool = materials.of_species(scene.world.seed, beast)
+    else:
+        from .flora import growing
+
+        pool = [materials.of_plant(scene.world.seed, p) for p in growing(scene.world, scene.flora, scene.pos)]
+    if not pool:
+        return None
+    m = r.choice(pool)
+    props = {p: min(9, v + level // 2) for p, v in m.props.items()}
+    return {"kind": "material", "rarity": rarity,
+            "item": {"id": "material", "mat": m.id, "name": m.name, "props": props, "rarity": rarity, "uses": 1}}
+
+
 def _discovery(scene, rarity: str, r: random.Random, taken: set[str]) -> dict | None:
     """Something to learn: what is safe to eat, where a place lies, an old story, a trail toward your goal."""
     level = RARITIES.index(rarity)
@@ -151,6 +172,8 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
     c = scene.character
     count = 3 + (c.mod("Perception") >= 2)
     kinds = dict(KINDS[source])
+    if getattr(scene, "cycle", False):
+        kinds["material"] = {"village": 1, "road": 0.5, "traveller": 1.5}.get(source, 3)
     kinds["discovery"] *= max(0.5, 1 + 0.25 * c.mod("Intellect"))
     out: list[dict] = []
     seen: set[str] = set()
@@ -162,6 +185,8 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
                 opt = _food(scene, source, rar, r)
             elif kind == "tool":
                 opt = _tool(source, rar, r)
+            elif kind == "material":
+                opt = _material(scene, source, rar, r)
             else:
                 opt = _discovery(scene, rar, r, seen)
             if opt is None:
@@ -180,6 +205,8 @@ def describe(opt: dict) -> str:
     if opt["kind"] == "food":
         it = opt["item"]
         return f"Food: {it['name']} (+{it['food']} food{'' if it['safe'] else ', unknown'})"
+    if opt["kind"] == "material":
+        return f"Material: {items.describe(opt['item'])}"
     if opt["kind"] == "tool":
         kind = "Tool" if items.BY_ID[opt["item"]["id"]].kind == "tool" else "Supply"
         return f"{kind}: {items.describe(opt['item'])}"
@@ -241,10 +268,10 @@ def take(scene, opt: dict) -> None:
     from . import pack
 
     write, state = scene.write, scene.state
-    if opt["kind"] in ("food", "tool"):
+    if opt["kind"] in ("food", "tool", "material"):
         item = opt["item"]
         if pack.add_item(state, write, item):
-            write(f"You take the {item['name'] if item['id'] == 'food' else items.name(item)}.")
+            write(f"You take the {items.name(item)}.")
         return
     what, key = opt["what"], opt["key"]
     state.knowledge.append(key)

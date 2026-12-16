@@ -173,6 +173,8 @@ function drawMap() {
     const tag = (x, y, ch, col) => { g.fillStyle = "rgba(0,0,0,.75)"; g.fillRect(x * z, y * z, z, z); g.fillStyle = col; g.fillText(ch, x * z + z / 2, y * z + z / 2); };
     g.font = `bold ${Math.round(z * 1.1)}px sans-serif`;
     if (D.story && D.story.spawns) for (const sp of D.story.spawns) { const st = spawnState(sp); tag(...sp.pos, st === "dead" ? "✝" : "!", st === "dead" ? "#888" : "#ff8040"); }
+    for (const h of D.herds || []) { if (h.killed) continue; const sp = D.species.find(x => x.id === h.species);
+      g.globalAlpha = h.awake ? 0.9 : 0.35; tag(...h.pos, (spName(h.species)[0] || "?").toLowerCase(), TEMPER_COL[sp?.temperament] || "#fff"); g.globalAlpha = 1; }
     for (const c of D.run.creatures || []) { const sp = D.species.find(x => x.id === c.species);
       tag(...c.pos, (spName(c.species)[0] || "?").toUpperCase(), TEMPER_COL[sp?.temperament] || "#fff"); }
     for (const t of D.run.travellers || []) if (t.pos) tag(...t.pos, "T", "#9df");
@@ -229,6 +231,8 @@ function tileInfo(x, y) {
     if (l.written) out.push(`<p>Written: <b>${esc(l.written)}</b>${l.inscription.length ? `<br><span class="dim">means: ${esc(l.inscription.join(" "))}</span>` : ""}</p>`);
     if (l.points_to) out.push(`<div class="dim">points to ${l.points_to.join(", ")}</div>`);
   }
+  for (const h of D.herds || []) if (h.pos[0] === x && h.pos[1] === y)
+    out.push(`<p>Herd <b>${esc(spName(h.species))}</b> ×${h.count} (home ${h.home.join(",")}), ${h.killed ? "killed" : h.awake ? "awake" : "asleep"}</p>`);
   if (D.story && D.story.engine === "questgen") {
     for (const h of Object.values(D.story.hows)) if (h.pos && h.pos[0] === x && h.pos[1] === y)
       out.push(`<p>Quest: <b>${esc(h.text)}</b> [${h.stat} ${h.dc}] <span class="dim">${h.status}</span></p>`);
