@@ -44,7 +44,8 @@ def read(_p):
         chal=[l for l in labels for n in (sc.back.saga.here(tuple(st.pos)) if getattr(sc.back,"saga",None) else []) if l==n.text]
         if step1:
             if st.food<=5 and has("Look for food"): pick=has("Look for food")
-            elif st.energy<=3: pick=has("Take a bed") or has("Make camp")
+            elif st.energy<=3 or (st.hp<0.7*sc.back.character.hp_max and tries.get(("heal",st.turn//12),0)<1):
+                tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
             elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<1: tries[("chal",p0,st.turn//24)]=1; pick=chal[0]
             else: pick=r.choice([l for l in labels if l not in ("Make camp and sleep","Look for food")] or labels)
         elif event and has("Wait here"): pick=has("Wait here")

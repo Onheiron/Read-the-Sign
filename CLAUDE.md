@@ -82,7 +82,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (106). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (107). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -140,6 +140,7 @@ queues a find after every SOLVE that did not give one (rarity shifted by the deg
 `Option.idle`), and every MOVE ends in a SOLVE (`wild_encounter` always: look the place over / gather / hunt).
 `tests/conftest.py` turns `landing` off for tests that start on the ground.
 Carlo (2026-12-16): story found, not told (no "Lead:"), and SOLVE in two steps. Done: on arrival `cycle.place_encounter` is step 1, "What do you do here?": always food (`Look for food`) and sleep (camp, or the inn in towns), the quest's problem if one is here, and a roll of 2 (3 with Perception mod >= 2) of what the place offers: gather a named plant (packs a material with its properties), hunt a named animal, talk, market (a people's craft as material), search a ruin, study a stone, build from your materials (rope, lamp, snare, bedroll, salve). Step 2 is the chosen challenge with its stat roll (`cycle.challenge` for quest problems); the outcome feeds LOOT and CHOOSE. Village greeting and stone riddle stay first-time SOLVEs. Bot: 1-2 wins in 6; quest clues from questgen can still read oddly ("Find where X sleeps, to bring them a gift").
+Carlo (2026-12-16): "everything always ends well, an epic failure sleeping out should be able to kill you". Done: every SOLVE with an outcome is a roll (the landing's autopilot is Luck; sleeping in the open is Stealth, +2 under cover, -3 per hunter nearby). `cycle.epic(scene, heavy)` is what an epic failure costs: heavy (landing, river, robbers, storm, fever, a night found by a hunter, a ruin wall, a critical quest step) = half of max health or more, so it kills you if you were already hurt; light (gathering, foraging, building, small/big quest steps) = a fifth or more. `cycle.wound` takes health and ends the run at 0; `EncounterScene._pick` checks death after every SOLVE. Bot (rests when hurt before tests): 3 of 8 reached step 20, one died at step 21.
 Navigation knowledge (asked): first version done (mental map, see `cycle.py`); saga levels lean toward the last events but are
 not forced close. Bot after the place-only cycle: no wins in 6, best level 16; runs end by failed events or hunger.
 

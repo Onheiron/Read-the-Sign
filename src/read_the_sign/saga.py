@@ -379,9 +379,14 @@ class SagaPlay:
             lines.append(("It fails. " if d == 1 else "It goes badly wrong. ")
                          + "That way is closed now; " + ("there are other ways." if left else "there is no way left here."))
             if d == 0:
-                st.hp -= 2 + node.cycle // 2
+                from .cycle import epic
+
+                n = epic(scene, heavy=node.tier == "critical")
+                lines.append(f"You come out of it badly hurt. (-{n} health)")
+                st.hp -= n
                 if st.hp <= 0:
                     st.hp, st.over = 0, True
+                    lines.append("It is too much. You fall and do not get up.")
                     st.journal.append(f"Died trying to {node.text[0].lower()}{node.text[1:]}.")
         return lines
 

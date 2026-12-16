@@ -205,3 +205,17 @@ def test_the_story_is_found_not_told():
     way = next(i for i in range(len(first.ways)))
     out = ws.saga.resolve(first.id, way, 4, ws)
     assert ws.state.saga_at == first.id and any("Now you know" in line for line in out)
+
+
+def test_an_epic_failure_can_kill():
+    ws = land(57, 12)
+    enc = cycle.exhausted(ws)
+    sleep = next(o for o in enc.options if o.label.startswith("Lie down"))
+    assert sleep.stat is not None  # sleeping in the open is a roll too
+    ws.state.hp = ws.character.hp_max
+    sleep.resolve(0)
+    assert 0 < ws.state.hp < ws.character.hp_max - 3  # at full health you live, badly hurt
+    ws.state.hp = ws.character.hp_max // 2
+    sleep.resolve(0)
+    assert ws.state.over and ws.state.hp == 0  # hurt already, it kills you
+    assert all(o.stat for o in cycle.landing(ws).options)  # no safe landing either
