@@ -52,6 +52,8 @@ class Node:
     twist_text: str = ""
     malus: dict[str, int] = field(default_factory=dict)
     children: list[int] = field(default_factory=list)
+    purpose: str = ""  # what it serves: the step it helps, in the quest's own words
+    mat: dict | None = None  # what you carry away from it, for a later step
 
     @property
     def cycle(self) -> int:
@@ -83,21 +85,21 @@ def _filler(world: World, species: list[Species], r) -> list[tuple[str, str, tup
     out = []
     for lm in world.landmarks.values():
         if lm.kind in ("village", "town"):
-            out.append((f"Win a hearing in {lm.name}", "Presence", lm.pos, []))
-            out.append((f"Trade at the market of {lm.name}", "Intellect", lm.pos, []))
+            out.append((f"Win a hearing in {lm.name}", "Presence", lm.pos, [], "so its people will stand with you"))
+            out.append((f"Trade at the market of {lm.name}", "Intellect", lm.pos, [], "for what the road ahead will ask"))
         elif lm.kind == "ruin":
-            out.append((f"Search the halls of {lm.name}", "Perception", lm.pos, []))
+            out.append((f"Search the halls of {lm.name}", "Perception", lm.pos, [], "for what the old builders knew"))
         elif lm.kind == "stone":
-            out.append((f"Read the stone {lm.name}", "Intellect", lm.pos, []))
+            out.append((f"Read the stone {lm.name}", "Intellect", lm.pos, [], "for the old words carved on it"))
     for river in world.rivers:
         mid = river.path[len(river.path) // 2]
-        out.append((f"Cross the {river.name} where it runs wide", "Agility", mid, []))
+        out.append((f"Cross the {river.name} where it runs wide", "Agility", mid, [], "to reach the far bank"))
     from .cycle import place_fauna
 
     homes = {h.species: h.home for h in place_fauna(world, species)}
     for s in species[:6]:
         if s.id != "machine" and s.temperament != "aggressive" and s.id in homes:
-            out.append((f"Track the {s.short()} herds to their grounds", "Perception", homes[s.id], []))
+            out.append((f"Track the {s.short()} herds to their grounds", "Perception", homes[s.id], [], "to learn the land they graze"))
     r.shuffle(out)
     return out
 
@@ -128,8 +130,14 @@ def generate(world: World, species: list[Species], event_seed: int) -> Saga:
     goal_hows = [q.hows[h] for h in root.hows]
     final = max(goal_hows, key=lambda h: len(h.buts))
 
+    parent = {b.what: h for h in q.hows.values() for b in h.buts if b.what}  # the step a WHAT serves
+
     def entry(h):
-        return (h.text, h.stat, h.act.pos, [q.whats[b.what].key for b in h.buts if not b.circular and b.what])
+        up = parent.get(what_of[h.id].id)
+        purpose = f"to {up.text[0].lower()}{up.text[1:]}" if up is not None else f"to {root.text[0].lower()}{root.text[1:]}"
+        m = q.materials.get(h.act.ref)
+        mat = {"id": "material", "mat": m.id, "name": m.name, "props": dict(m.props), "rarity": "uncommon", "uses": 1} if m else None
+        return (h.text, h.stat, h.act.pos, [q.whats[b.what].key for b in h.buts if not b.circular and b.what], purpose, mat)
 
     # critical events: the strong steps (the goal's other ways, trust, lairs, beasts, crossings, the planet's problems)
     major = [entry(h) for h in goal_hows if h is not final]
@@ -151,7 +159,7 @@ def generate(world: World, species: list[Species], event_seed: int) -> Saga:
         ids = []
         tier = TIERS[lv % 3]
         if lv == CYCLES * 3 - 1:
-            entries = [(root.text,) + entry(final)[1:]]
+            entries = [(root.text,) + entry(final)[1:4] + ("", None)]
         else:
             entries = []
             for _ in range(WIDTH[tier]):
@@ -169,11 +177,12 @@ def generate(world: World, species: list[Species], event_seed: int) -> Saga:
 
                     near = sorted(range(len(src)), key=far_from)
                     entries.append(src.pop(r.choice(near[:3])))
-        for text, stat, pos, needs in entries:
+        for text, stat, pos, needs, *more in entries:
+            purpose, mat = (more[0] if more else ""), (more[1] if len(more) > 1 else None)
             if pos is None:
                 pos = _somewhere(world, anchor, needs, r, [nodes[i].pos for i in levels[-1]] if levels else [])  # every event happens at a place you walk to
             nid = len(nodes) + 1
-            node = Node(nid, lv, text, stat, pos, [k for k in needs if k])
+            node = Node(nid, lv, text, stat, pos, [k for k in needs if k], purpose=purpose, mat=mat)
             if node.tier == "critical":
                 tw = r.choice(TWISTS)
                 node.twist, node.twist_text, node.malus = tw[0], tw[1], dict(tw[2])
@@ -253,7 +262,29 @@ class SagaPlay:
 
     def intro(self) -> list[str]:
         return [self.saga.why, f"New goal: {self.saga.goal_text}.",
-                f"It will take {CYCLES} cycles of three events each: a small one, a big one, a critical one."]
+                f"The way there is long: {CYCLES * 3} steps, in {CYCLES} stages of three, each stage ending in a hard test."]
+
+    def progress(self) -> str:
+        """Where you are on the way: one mark a step, a bar between stages."""
+        done = len(self.state.saga_cleared)
+        marks = "".join("#" if i < done else "." for i in range(CYCLES * 3))
+        return "|".join(marks[i:i + 3] for i in range(0, len(marks), 3))
+
+    def aim(self, scene) -> list[str]:
+        """What you are doing and why: the goal, how far along you are, your leads."""
+        nxt = self.open_next()
+        if not nxt:
+            return []
+        lv = nxt[0].level
+        out = [f"GOAL: {self.saga.goal_text}. Step {lv + 1} of {CYCLES * 3} [{self.progress()}]"]
+        for n in nxt:
+            where = scene.place_label(n.pos) if n.pos else "anywhere"
+            d = scene.world.direction_to(scene.pos, n.pos) if n.pos else ""
+            where += f", to the {d}" if d else ", here"
+            hard = f" A hard test: {n.twist_text[0].lower()}{n.twist_text[1:]}" if n.twist else (" A hard test." if n.tier == "critical" else "")
+            why = f" {n.purpose}" if n.purpose and n.level < CYCLES * 3 - 1 else ""
+            out.append(f"  Lead: {n.text[0].lower()}{n.text[1:]}{why} ({where}).{hard}")
+        return out
 
     def goals(self, pos) -> list[str]:
         nxt = self.open_next()
@@ -286,6 +317,11 @@ class SagaPlay:
         if d >= 2:
             st.saga_at = nid
             st.saga_cleared.append(nid)
+            if node.mat is not None:
+                from . import pack
+
+                if pack.add_item(st, scene.write, dict(node.mat)):
+                    lines.append(f"You pack the {node.mat['name']}" + (f": you will need it {node.purpose}." if node.purpose else "."))
             if d == 2:
                 lines.append("You get through, but with nothing to show for it.")
             else:

@@ -228,6 +228,9 @@ class WorldScene(Scene):
 
     # --- scene ------------------------------------------------------------
     def header(self) -> str:
+        return ("== CHOOSE ==\n" if self.cycle and not self.state.over else "") + self.status()
+
+    def status(self) -> str:
         c = self.character
         when = clock.moment(self.state.turn).label() if features.enabled("time") else f"Turn {self.state.turn}"
         if features.enabled("time") and self.world.civ:
@@ -237,6 +240,12 @@ class WorldScene(Scene):
         return f"[{when} | {c.name}{health} | Attention {self.state.attention}/{c.attention_max}{body}]"
 
     def describe(self) -> str:
+        view = self.view()
+        if self.cycle and self.saga is not None and not self.state.over:
+            view += "\n" + "\n".join(self.saga.aim(self))
+        return view
+
+    def view(self) -> str:
         entry = self.state.rolls[self.state.roll_ptr]
         r = rng.stream(self.state.event_seed, "narrate", str(entry["n"]))
         if features.enabled("narration2"):
@@ -754,8 +763,7 @@ class WorldScene(Scene):
                 if n.pos is None or math.dist(n.pos, self.pos) <= 1.5:
                     continue
                 name = self.place_label(n.pos)
-                what = f"{n.tier} event: {n.text[0].lower()}{n.text[1:]}"
-                out.append((f"Go to {name} ({what})", n.pos, name))
+                out.append((f"Go to {name}", n.pos, name))  # why is told in the leads above
                 taken.add(n.pos)
         here = self.world.biome_at(*self.pos)
         sights = [f for f in self._move_targets(self.current())
@@ -770,6 +778,8 @@ class WorldScene(Scene):
         known.sort(key=lambda lm: math.dist(lm.pos, self.pos))
         for lm in known[:4]:
             out.append((f"Walk to {self.place_label(lm.pos)}", lm.pos, self.place_label(lm.pos)))
+        labels = [lab for lab, _t, _n in out]
+        out = [(lab + (f", to the {self.world.direction_to(self.pos, t)}" if labels.count(lab) > 1 else ""), t, n) for lab, t, n in out]
         actions = []
         for label, target, name in out:
             path = self._plan(target)
@@ -779,7 +789,7 @@ class WorldScene(Scene):
             actions.append(Action(f"{label}{way}{self._h(self._hours(path))}", self._travel(target, name)))
         if self.saga is not None and not self.state.over:
             for n in self.saga.here(self.pos):
-                actions.insert(0, Action(f"Face the {n.tier} event here: {n.text[0].lower()}{n.text[1:]}",
+                actions.insert(0, Action(f"Stay here, to {n.text[0].lower()}{n.text[1:]}",
                                          lambda n=n: cycle.EncounterScene(self.state, self.write, self, cycle.saga_encounter(self, n))))
                 break
         if not actions:
@@ -1109,6 +1119,7 @@ class WorldScene(Scene):
 
     def _journey(self, path: list[tuple[int, int]]) -> Scene | None:
         """MOVE: walk the whole way, hour by hour; stop where something needs solving."""
+        self.write("== MOVE ==")
         start, total, prev = self.state.turn, 0.0, self.pos
         walked: list[tuple[int, int]] = []
         met: set[str] = set()
@@ -1190,8 +1201,8 @@ class WorldScene(Scene):
             enc = cycle.place_encounter(self)
         if enc is not None and not self.state.over:
             # the place, as you see it now: only then what it asks of you, and what it gives
-            self.write(self.header())
-            self.write(self.describe())
+            self.write(self.status())
+            self.write(self.view())
             return cycle.EncounterScene(self.state, self.write, self, enc)
         return None
 

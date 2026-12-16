@@ -196,7 +196,7 @@ class EncounterScene(Scene):
         self.enc = enc
 
     def header(self) -> str:
-        return f"[{self.enc.title}]"
+        return f"== SOLVE ==\n[{self.enc.title}]"
 
     def describe(self) -> str:
         return self.enc.text
@@ -819,7 +819,7 @@ ALT = {"Vigor": "Agility", "Agility": "Vigor", "Perception": "Attention", "Atten
 APPROACH = {"Vigor": "Force your way through it", "Agility": "Do it quick and light", "Perception": "Watch and pick your moment",
             "Intellect": "Think it through first", "Presence": "Talk your way through it", "Luck": "Trust your luck",
             "Attention": "Take it slowly, step by step", "Stealth": "Do it unseen"}
-TIER_INTRO = {"small": "A small step on your way", "big": "A big event", "critical": "A critical moment"}
+TIER_INTRO = {"small": "On your way", "big": "A big step", "critical": "A hard test"}
 
 
 def saga_encounter(scene, node) -> Encounter:
@@ -848,8 +848,11 @@ def saga_encounter(scene, node) -> Encounter:
         return EncounterScene(st, scene.write, scene, saga_encounter(scene, node))
 
     lv = node.level
-    title = f"{node.tier.capitalize()} event {lv + 1} of {saga_mod.CYCLES * 3}"
-    text = f"{TIER_INTRO[node.tier]}: {node.text[0].lower()}{node.text[1:]}."
+    title = f"Step {lv + 1} of {saga_mod.CYCLES * 3}: {node.text}"
+    text = f"{TIER_INTRO[node.tier]}: {node.text[0].lower()}{node.text[1:]}"
+    text += f", {node.purpose}." if node.purpose and node.id != play.saga.goal else "."
+    if play.bonus(node, scene)[0] and any(k[0] == "have" for k in node.needs):
+        text += " What you carry will help."
     if node.twist:
         text += f" But {node.twist_text[0].lower()}{node.twist_text[1:].rstrip('.')}."
     leave = Option("Leave it for now and go elsewhere", None, lambda d: None)
@@ -897,8 +900,8 @@ def wild_encounter(scene) -> Encounter | None:
     st = scene.state
     day = clock.moment(st.turn).day
     key = f"find:{scene.pos[0]},{scene.pos[1]}:{day}"
-    if key in st.claimed:
-        return None
+    if key in st.claimed or st.food > 6:
+        return None  # out on the land you stop only to feed yourself
     plants = scene.described_plants()
     river = scene.pos in scene.world.river_at
     names = [scene.codex.ref(p) if scene.codex is not None else p.short() for p in plants]
@@ -944,7 +947,7 @@ def wild_encounter(scene) -> Encounter | None:
     if not opts:
         return None
     opts.append(Option("Move on", None, lambda d: None))
-    return Encounter(scene.place_title(), "What will you do here?", opts)
+    return Encounter(scene.place_title(), "Your stomach reminds you: there may be food here, if you can get it.", opts)
 
 
 def place_encounter(scene) -> Encounter | None:

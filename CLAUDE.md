@@ -128,6 +128,11 @@ on full arrival the description is printed, then `cycle.place_encounter` (saga e
 streets, inn / ruin or stone / wild: gather from the named plants, hunt a named animal), then the find, then CHOOSE.
 Every saga node has a place (`saga._somewhere`), never on the spot of the level before. Finds in the cycle use
 `described_plants()`; tools/places/stories only from people (village, traveller, ruin).
+Carlo (2026-12-16, "dispersive, disconnected"): no "small/big/critical event" in labels (how would you know?); show the
+phases (`== MOVE ==`, `== SOLVE ==`, `== LOOT ==`, `== CHOOSE ==` headers); more focus and progression. Done: CHOOSE shows
+GOAL + step N of 21 with a progress bar + "Lead:" lines (what, what for = `Node.purpose`, where), moves are just
+"Go to X"; a gathering step packs its material (`Node.mat`) "you will need it to ..."; on open land you stop only to feed
+yourself (wild SOLVE when food <= 6). Bot: no deaths, runs end at failed hard tests (levels 2-11).
 Navigation knowledge (asked): first version done (mental map, see `cycle.py`); saga levels lean toward the last events but are
 not forced close. Bot after the place-only cycle: no wins in 6, best level 16; runs end by failed events or hunger.
 

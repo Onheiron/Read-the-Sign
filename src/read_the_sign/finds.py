@@ -249,7 +249,8 @@ class FindScene(Scene):
         return build(self.scene, self.source, self.rarity, r)
 
     def header(self) -> str:
-        return f"[Find: {self.rarity}]"
+        loot = "== LOOT ==\n" if getattr(self.scene, "cycle", False) else ""
+        return f"{loot}[Find: {self.rarity}]"
 
     def describe(self) -> str:
         return self.intro + " Choose one:"

@@ -36,7 +36,7 @@ def read(_p):
     elif isinstance(sc,EncounterScene):
         rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
         rated=sorted((rank.get(l.rsplit(", ",1)[-1].rstrip("]"),9),l) for l in labels if l.endswith("]"))
-        event = " event " in sc.enc.title
+        event = sc.enc.title.startswith("Step ")
         if event and has("Wait here"): pick=has("Wait here")
         elif st.food<=5 and (has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")):
             pick=has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")
@@ -54,7 +54,7 @@ def read(_p):
         elif st.energy<=2: pick=has("Sleep at the inn") or has("Sleep until dawn") or has("Lie down")
         if pick: i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if sc.cycle:
-            ev=[l for l in labels if l.startswith("Face the") or (l.startswith("Go to") and " event: " in l)]
+            ev=[l for l in labels if l.startswith("Stay here") or any(l.startswith(f"Go to {sc.place_label(n.pos)}") for n in sc.saga.open_next() if n.pos)]
             if ev and r.random()<0.85: pick=ev[0]
             else:
                 m=[l for l in labels if l.startswith(("Go ","Walk","Reach","Enter","Climb","Wander"))]
