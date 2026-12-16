@@ -55,7 +55,7 @@ Decisions so far:
 
 | Module | What it does |
 |---|---|
-| `features.py` | Feature flags. All on now: world, narration2, time, life, story, ship, civ, loot, survival, peoples, alien, arcs, questgen. Override with `--features` or `READ_THE_SIGN_FEATURES` (`name` on, `-name` off). |
+| `features.py` | Feature flags. All on now: world, narration2, time, life, story, ship, civ, loot, survival, peoples, alien, arcs, questgen, cycle. Override with `--features` or `READ_THE_SIGN_FEATURES` (`name` on, `-name` off). |
 | `rng.py`, `noise.py`, `lang.py` | Named deterministic random streams (sha256), value noise, procedural languages + word filter. |
 | `world.py` | 64×64 island: altitude, climate, biomes, rivers, landmarks; `_civilise` adds settlements, roads, signposts; `world.planet` (alien). |
 | `civ.py` | Three peoples (language, race, homes, dress, customs, craft), 300 years of history (founding, growth, wars, conquests, migrations → mixed towns), roads (A*). |
@@ -73,13 +73,14 @@ Decisions so far:
 | `life.py` | Combat, card rewards (`CardOfferScene`). `cards.py`: the card table. |
 | `quest.py` | Quest graph: arcs, steps, endings. First visits (flag `arcs`) pick signal, feud (two peoples and a town burned in the generated history) or beast (a hunter's lair); a signal ending leads to hunters/mourning. `Story.spire` is where the ending plays, `Story.stage` its name. |
 | `questgen.py` | M6 quest engine (in the game with flag `questgen`, via `questplay.py`): one quest per run. The goal is a *problem* the planet produced (poisoned well from a toxic plant near a town, a beast raiding a town, feud from history, dark/flooded Ancient ruin, bridge down on a road, winter in a cold town, famine, fever, cracked bell, rebuilding a burned town). Each problem lists fixes = verb + stat check + needs; needs become WHATs solved by generic rules: `have` material properties (gather a plant, take an animal part, trade a people's craft, bind two materials), `trust`, `know` (tongue, Ancient word, safe food), `lair`, `past` a beast, `cross` a river / `range` / `journey` only on the real walking path and once per quest. Failed HOW = closed; same WHAT = one node; need leading back up = dilemma. `tools/quest_test.py` writes 10 quests to `quest-tests/`. |
-| `materials.py` | What plants and animals yield: materials with 18 properties (sticky, fibrous, hard, sharp, buoyant, waterproof, flammable, glowing, resonant, scented, toxic, healing, nutritious, warm, cold, soft, absorbent, elastic), values 1–9, from plant traits/texture and animal body/coat. Used by questgen as recipe ingredients; not shown in game yet. |
+| `materials.py` | What plants and animals yield: materials with 18 properties (sticky, fibrous, hard, sharp, buoyant, waterproof, flammable, glowing, resonant, scented, toxic, healing, nutritious, warm, cold, soft, absorbent, elastic), values 1–9, from plant traits/texture and animal body/coat. Used by questgen as recipe ingredients, and as loot: finds offer materials (from the beast killed or the plants of the tile), gathering a quest plant packs it, and a material in the pack solves the quest's "Get something" WHATs (`Play.check_pack`). |
 | `questplay.py` | Plays the questgen graph in a run: save keeps `qg_solved` (WHATs) and `qg_closed` (HOWs). A HOW is offered as an action ("… [Stat, odds] (2h)") when its needs are solved and you stand at its place (or anywhere if it has none); fail = closed (with every HOW of the same text and place). Goal solved → ending `mended` (title Mender); goal with no way left → ending `failed`. Goals list shows ready HOWs with distance and direction. |
+| `cycle.py` | M7 run rhythm (flag `cycle`): MOVE, SOLVE, LOOT, CHOOSE. `place_fauna` gives every species fixed homes (herds/dens) at build time, `herd_pos` roams them near home, `awake` by period. `route` = quickest walk (A*, roads fast). `WorldScene._journey` walks the whole path hour by hour, stops before exhaustion/starvation, notes herds and plants seen for the arrival recap, and `Events.roll` may stop it with an encounter (beast awake near the way, river ford, robbers, travellers, trap, lost, weather, sickness, something off the path; each kind once a day). `EncounterScene`: options = stat (+ bonus from tools/materials/knowledge), d20 + 2*stat + bonus - 16 gives 5 degrees (epic failure to epic success); outcomes change hp/food/energy/time/items and queue finds with a rarity shift. Arrival encounters: village greeting, stone riddle (a word in a people's tongue; "you have heard it" if you have been in their towns). `_far_moves`: walk to known places and "Set out to ..." quest places. |
 | `ship.py`, `profile.py` | Ship hub, avatars, planet records, titles → bonuses. |
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (87). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (92). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -100,7 +101,7 @@ Transcripts sent to Carlo live in the project files (`playtests/`). Last result:
 story on about 3 planets out of 8; it dies of poison, hunger or fights it should flee. Balance has not
 been tuned for a human player yet.
 
-## Where we are (2026-12-15)
+## Where we are (2026-12-16)
 
 Milestones M0–M5 are on `main`:
 - M1 world + perception rolls, M2 time/weather/fauna/combat/cards, M3 quest graph and endings,
@@ -111,6 +112,11 @@ M6 (approved): the quest engine. Carlo's rules: the whole graph is generated at 
 no side quests; every HOW is a check that can fail, you go on while alternatives remain, else the run is lost;
 the only ending is completing the graph (where you start, e.g. siding with X or Y, is just a different entry).
 Done: `questgen.py` (data-driven: problems + materials as recipes, after Carlo found the first version repetitive and full of river/mountain lines) + `materials.py` + `tools/quest_test.py`. Wired into the game (flag `questgen`, replaces `quest.py` arcs; old-story tests pin `-questgen`) and shown in the inspector (Quest tab = graph with status, map marks places of open HOWs). Smart simulated player wins ~68%; the bot won 2 of 8 (dies a lot of other causes).
+
+M7 (approved 2026-12-16): the cycle MOVE (whole trip, events per hour), SOLVE (encounters, 5 degrees), LOOT (finds from
+place + event + degree), CHOOSE (the rolled view + far moves). Carlo: only events that need solving stop you, sightings go in
+the arrival recap; combat stays as it is for now. First version on `main` behind flag `cycle` (on); quest acts now all have
+places (trade in towns, peace at a town, lairs), so quests cannot be won from the landing site. Bot: about 4-5 wins of 8.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).
