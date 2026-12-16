@@ -219,3 +219,24 @@ def test_an_epic_failure_can_kill():
     sleep.resolve(0)
     assert ws.state.over and ws.state.hp == 0  # hurt already, it kills you
     assert all(o.stat for o in cycle.landing(ws).options)  # no safe landing either
+
+
+def test_starving_with_nothing_gained_kills():
+    ws = land(41, 7)
+    ws.state.food = 0
+    ws.state.inventory = [i for i in ws.state.inventory if i["id"] not in ("food", "rations")]
+    enc = cycle.starving(ws)
+    forage = next(o for o in enc.options if o.label.startswith("Forage"))
+    forage.resolve(1)  # found nothing
+    assert ws.state.over and ws.state.hp == 0
+
+
+def test_camps_by_the_road_feed_and_rest_you():
+    ws = land(41, 7)
+    world = ws.world
+    assert all(p in world.roads and world.biome_at(*p) in ("grassland", "forest", "beach", "hills") for p in world.camps)
+    spot = next(iter(world.camps)) if world.camps else next(lm.pos for lm in world.landmarks.values() if lm.kind in ("village", "town"))
+    ws.state.food, ws.state.energy = 2, 2
+    line, hours = ws._wayside(spot)
+    assert ws.state.food == 10 and ws.state.energy == 10 and hours == 7 and "eat and sleep" in line
+    assert ws._wayside(spot) is None  # once a day

@@ -688,7 +688,7 @@ def starving(scene) -> Encounter:
         return resolve
 
     def forage(d: int):
-        return _forage(scene, d)
+        return _forage(scene, d, desperate=True)
 
     def hunt(d: int):
         st.turn += 3
@@ -705,17 +705,28 @@ def starving(scene) -> Encounter:
         scene.write(f"You bring down something small and eat it half raw. (+{gain} food)")
         return
 
+    def or_die(resolve):
+        """Carlo: starving with nothing to eat, if you cannot get food here you die here."""
+        def run(d: int):
+            resolve(d)
+            if st.food <= 0 and not st.over:
+                st.hp, st.over = 0, True
+                scene.write("There is nothing left in you. You lie down by the way and do not get up again.")
+                st.journal.append("Starved to death on the road.")
+        return run
+
     unknown = [i for i in st.inventory if i["id"] == "food" and not i.get("safe")]
-    opts = [Option(f"Taste the {i['name']}", "Smell", eat_unknown(i)) for i in unknown[:2]]
-    opts.append(Option("Forage along the way (2h)", "Smell", forage))
+    opts = [Option(f"Taste the {i['name']}", "Smell", or_die(eat_unknown(i))) for i in unknown[:2]]
+    opts.append(Option("Forage along the way (2h)", "Smell", or_die(forage)))
     if any(True for _ in scene.herds_near(scene.pos, 4)):
-        opts.append(Option("Hunt something (3h)", "Instinct", hunt, items.bonus(st.inventory, "snare"),
+        opts.append(Option("Hunt something (3h)", "Instinct", or_die(hunt), items.bonus(st.inventory, "snare"),
                            "a snare" if items.bonus(st.inventory, "snare") else ""))
     return Encounter("Starving", "Your stomach is a knot and your hands shake. You will not get much further without food.", opts, kind="food")
 
 
-def _forage(scene, d: int) -> None:
-    """Two hours looking for food among what grows where you stand."""
+def _forage(scene, d: int, desperate: bool = False) -> None:
+    """Two hours looking for food among what grows where you stand. Desperate (starving), you eat what you find
+    even when you cannot tell if it is safe."""
     from . import pack
 
     st = scene.state
@@ -734,6 +745,18 @@ def _forage(scene, d: int) -> None:
             wound(scene, n, "Bitten by something under the leaves, looking for food.")
         else:
             scene.write("You find nothing you dare to eat here.")
+        return
+    if (d == 2 or not good) and desperate:
+        p = plants[0]
+        if p.edible:
+            st.food = min(10, st.food + p.food)
+            scene.write(f"Too hungry to wait, you eat some {name_of(p)}. They stay down. (+{p.food} food)")
+            pack.learn_plant(st, p, safe=True, codex=scene.codex)
+        else:
+            st.food = min(10, st.food + 1)
+            scene.write(f"Too hungry to wait, you eat some {name_of(p)}. They burn in your throat. (-{p.harm} health)")
+            pack.learn_plant(st, p, safe=False, codex=scene.codex)
+            wound(scene, p.harm, f"Poisoned by {p.look()} on the road.")
         return
     if d == 2 or not good:
         p = plants[0]

@@ -1206,6 +1206,12 @@ class WorldScene(Scene):
                 body += survival.drain(st, int(total) - drained)
                 drained = int(total)
                 body += pack.auto_eat(st)
+                rest = self._wayside(tile)
+                if rest:
+                    body.append(rest[0])
+                    total += rest[1]
+                    drained += rest[1]
+                    self.state.turn = start + int(total)
                 if st.hp <= 0:
                     st.hp, st.over = 0, True
                     st.journal.append("Starved to death on the road.")
@@ -1254,6 +1260,28 @@ class WorldScene(Scene):
             self.write(self.view())
             return cycle.EncounterScene(self.state, self.write, self, enc)
         return None
+
+    def _wayside(self, tile) -> tuple[str, int] | None:
+        """A camp or a village on the way: when hungry or tired you stop there, eat and sleep, then go on."""
+        st = self.state
+        lm = self.world.landmarks.get(tuple(tile))
+        town = lm is not None and lm.kind in SETTLEMENTS
+        if not (town or tuple(tile) in self.world.camps):
+            return None
+        hungry, tired = st.food <= 6, st.energy <= survival.FULL // 2
+        key = f"wayside:{tile[0]},{tile[1]}:{clock.moment(st.turn).day}"
+        if not (hungry or tired) or key in st.claimed:
+            return None
+        st.claimed.append(key)
+        hours = 1 + (6 if tired else 0)
+        if hungry:
+            st.food = survival.FULL
+        st.hunger_clock = 0
+        if tired:
+            st.energy, st.tired_clock = survival.FULL, 0
+        where = f"in {lm.name}" if town else "at a camp by the road"
+        what = "eat and sleep" if hungry and tired else "eat" if hungry else "sleep"
+        return f"You stop {where} to {what}, then go on. ({hours}h)", hours
 
     def _far_moves(self, moves: list[Fact]) -> list[Action]:
         """CHOOSE: places you know of but cannot see, and the places your quest asks you to go."""

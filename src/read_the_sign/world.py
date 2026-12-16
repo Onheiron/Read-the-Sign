@@ -32,6 +32,7 @@ WATER = {"ocean", "lake"}
 SETTLEMENTS = {"village", "town"}
 TALL_COVER = {"forest", "jungle", "taiga"}
 RELIEF_BIOMES = {"mountain", "peak"}
+GENTLE = {"grassland", "forest", "beach", "hills"}  # where people camp by the road
 
 
 @dataclass
@@ -76,6 +77,7 @@ class World:
         self.chronicle: list[str] = []
         self.settlements: list = []  # every settlement history founded, the fallen ones included (civ.Settlement)
         self.roads: set[tuple[int, int]] = set()
+        self.camps: set[tuple[int, int]] = set()  # roadside camps, only on gentle ground: you eat and sleep there
         self._landmarks()
         if self.civ:
             self._civilise()
@@ -260,6 +262,20 @@ class World:
             inscription = ["ruin", target.name.lower(), self.direction_to(pos, target.pos) or "here"]
             self.landmarks[pos] = Landmark("signpost", "signpost", pos, inscription, target.pos, culture=0)
             signs += 1
+
+        self._camps(alive)
+
+    def _camps(self, alive: list) -> None:
+        """Camps along the roads, a day's walk or less apart, only where the land is gentle (Carlo: none in the wilds)."""
+        r = rng.stream(self.seed, "world", "camps")
+        stops = [s.pos for s in alive]
+        road = [p for p in sorted(self.roads) if p not in self.landmarks and self.biome_at(*p) in GENTLE]
+        r.shuffle(road)
+        for pos in road:
+            if any(math.dist(pos, p) < 6 for p in stops):
+                continue
+            self.camps.add(pos)
+            stops.append(pos)
 
     def language_of(self, lm: Landmark) -> Language:
         if self.cultures and lm.culture is not None:

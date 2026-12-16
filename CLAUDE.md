@@ -84,7 +84,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (114). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (116). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -154,6 +154,11 @@ tests (epic failures in weak stats).
 Carlo (2026-12-16): "It failed" says nothing; and no "Stay here": after a SOLVE you leave. Done: a failed quest step says what you tried and what happened (`saga.FAIL_TEXT`/`EPIC_TEXT` by stat). A failure is a setback: the way stays open and the problem moves to another place nearby of the same kind (same biome, further along the same river; `saga_moved`), towns/ruins/peoples/the goal stay put (come back another day). An epic failure closes that way for good and hurts. CHOOSE never offers to stay: every choice is a move (`_go_moves` lists quest places not on your tile).
 Navigation knowledge (asked): first version done (mental map, see `cycle.py`); saga levels lean toward the last events but are
 not forced close. Bot after the place-only cycle: no wins in 6, best level 16; runs end by failed events or hunger.
+
+Carlo (2026-12-16): starving kills. Safe food is eaten on the way by itself; the `Starving` SOLVE comes only at food 0 (unknown
+food in the pack counts: you may taste it); if that SOLVE gets you no food you die there (`cycle.starving` `or_die`; desperate
+foraging eats what it finds). Villages, towns and camps on the road (`World.camps`, only in grassland/forest/beach/hills, ≥ 6 tiles
+apart) feed you and let you sleep as you pass when hungry or tired, once a day (`WorldScene._wayside`). Bot: runs end in 9-60 days.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).
