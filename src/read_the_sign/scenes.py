@@ -962,9 +962,11 @@ class WorldScene(Scene):
             if walked:
                 if st.energy <= 1:
                     tired = "your legs will not carry you further"
+                    enc = cycle.exhausted(self)
                     break
                 if st.food <= 0:
                     tired = "you have nothing left to eat and no strength to go on"
+                    enc = cycle.starving(self)
                     break
             if not self._step_ok(tile):
                 self.write("The slope is too steep here. You slip back and have to stop.")

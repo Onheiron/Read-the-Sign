@@ -99,3 +99,16 @@ def test_auto_eat_wastes_little_and_skips_unknown_food():
     st.inventory = [{"id": "food", "name": "odd", "food": 7, "safe": False, "uses": 1}]
     pack.auto_eat(st)
     assert st.food == 1 and st.inventory
+
+
+def test_body_giving_out_is_an_event():
+    ws = land(31, 5)
+    st = ws.state
+    st.turn = 40
+    st.inventory = [{"id": "food", "name": "odd berries", "food": 4, "safe": False, "uses": 1}]
+    hungry = cycle.starving(ws)
+    assert any(o.label.startswith("Taste the odd berries") for o in hungry.options)
+    tired = cycle.exhausted(ws)
+    before = st.energy = 1
+    tired.options[0].resolve(2)
+    assert st.energy > before

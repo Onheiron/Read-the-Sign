@@ -203,17 +203,24 @@ class EncounterScene(Scene):
 
     def _pick(self, o: Option):
         def run() -> Scene | None:
-            if o.stat is None:
-                nxt = o.resolve(2)
-            else:
-                r = rng.stream(self.state.event_seed, "solve", self.enc.title, o.label, str(self.state.turn))
-                roll = r.randint(1, 20)
-                d = degree(roll + 2 * self.back.character.stats[o.stat] + o.bonus - DC)
-                self.write(f"({o.stat} roll {roll}: {DEGREES[d]})")
-                nxt = o.resolve(d)
+            before = self.state.turn
+            self.back._slept = 0
+            nxt = self._resolve(o)
+            body = getattr(self.back, "_body", None)
+            if body is not None and getattr(self.back, "survive", False) and not self.state.over:
+                nxt = body(max(0, self.state.turn - before)) or nxt  # hours spent solving cost food and energy too
             return nxt if nxt is not None else self.back.resume()
 
         return run
+
+    def _resolve(self, o: Option) -> Scene | None:
+        if o.stat is None:
+            return o.resolve(2)
+        r = rng.stream(self.state.event_seed, "solve", self.enc.title, o.label, str(self.state.turn))
+        roll = r.randint(1, 20)
+        d = degree(roll + 2 * self.back.character.stats[o.stat] + o.bonus - DC)
+        self.write(f"({o.stat} roll {roll}: {DEGREES[d]})")
+        return o.resolve(d)
 
 
 # --- events on the way ---------------------------------------------------------------
@@ -570,6 +577,129 @@ class Events:
             Option("Search for it (2h)", "Perception", search),
             Option("Leave it", None, lambda d: None),
         ])
+
+
+# --- the body gives out on the way -----------------------------------------------------
+def starving(scene) -> Encounter:
+    """Out of food on the road: gamble on what you carry, forage, or hunt."""
+    from . import pack
+    from .flora import growing
+
+    st = scene.state
+    flora = {p.id: p for p in scene.flora}
+
+    def name_of(p) -> str:
+        return scene.codex.ref(p) if scene.codex is not None else p.short()
+
+    def eat_unknown(item: dict):
+        def resolve(d: int):
+            plant = flora.get(item.get("plant", ""))
+            st.inventory.remove(item)
+            if plant is None or plant.edible:
+                st.food = min(10, st.food + item["food"])
+                scene.write(f"You eat the {item['name']}. It stays down. (+{item['food']} food)")
+                if plant is not None:
+                    pack.learn_plant(st, plant, safe=True, codex=scene.codex)
+                return
+            if d >= 3:
+                scene.write(f"The first bite of {item['name']} numbs your tongue. You spit it out in time.")
+            else:
+                harm = plant.harm if d <= 1 else max(1, plant.harm // 2)
+                st.hp -= harm
+                st.food = min(10, st.food + 1)
+                scene.write(f"The {item['name']} burn in your throat. You retch and shake. (-{harm} health)")
+                if st.hp <= 0:
+                    st.hp, st.over = 0, True
+                    st.journal.append(f"Poisoned by {plant.look()} on the road.")
+            pack.learn_plant(st, plant, safe=False, codex=scene.codex)
+            return
+
+        return resolve
+
+    def forage(d: int):
+        st.turn += 2
+        plants = [p for p in growing(scene.world, scene.flora, scene.pos) if f"poison:{p.id}" not in st.knowledge]
+        good = [p for p in plants if p.edible]
+        if d <= 1 or not plants:
+            scene.write("You find nothing you dare to eat here." if d == 1 or not plants else "You find nothing, and the search leaves you weaker.")
+            if d == 0:
+                st.energy = max(0, st.energy - 1)
+            return
+        if d == 2:
+            p = plants[0]
+            scene.write(f"You gather some {name_of(p)}. You cannot tell if they are safe.")
+            pack.add_item(st, scene.write, pack.food_from_plant(p, st, scene.codex))
+            return
+        if good:
+            p = good[0]
+            st.food = min(10, st.food + p.food + (2 if d == 4 else 0))
+            scene.write(f"You find {name_of(p)} and watch a small creature eat them first. Safe. You eat your fill.")
+            pack.learn_plant(st, p, safe=True, codex=scene.codex)
+        else:
+            scene.write("Everything here looks wrong to eat, and you know better than to try.")
+        return
+
+    def hunt(d: int):
+        st.turn += 3
+        if d <= 1:
+            scene.write("You chase shadows for hours and come back empty-handed.")
+            st.energy = max(0, st.energy - 1)
+            return
+        gain = {2: 2, 3: 4, 4: 6}[d]
+        st.food = min(10, st.food + gain)
+        scene.write(f"You bring down something small and eat it half raw. (+{gain} food)")
+        return
+
+    unknown = [i for i in st.inventory if i["id"] == "food" and not i.get("safe")]
+    opts = [Option(f"Taste the {i['name']}", "Perception", eat_unknown(i)) for i in unknown[:2]]
+    opts.append(Option("Forage along the way (2h)", "Perception", forage))
+    if any(True for _ in scene.herds_near(scene.pos, 4)):
+        opts.append(Option("Hunt something (3h)", "Agility", hunt, items.bonus(st.inventory, "snare"),
+                           "a snare" if items.bonus(st.inventory, "snare") else ""))
+    return Encounter("Starving", "Your stomach is a knot and your hands shake. You will not get much further without food.", opts)
+
+
+def exhausted(scene) -> Encounter:
+    """Out of strength on the road: rest where you are, look for a better place, or force yourself on."""
+    st = scene.state
+
+    def rest(d: int):
+        st.turn += 6
+        scene._slept = 6
+        scene._sleep_outdoors(6)
+
+    def shelter(d: int):
+        if d <= 1:
+            st.turn += 2
+            scene.write("You find no shelter, only wasted strength. You drop where you stand.")
+            if d == 0:
+                st.hp -= 1
+            return rest(d)
+        st.turn += 8
+        scene._slept = 8
+        gain = 5 if d == 2 else 7
+        st.energy = min(10, st.energy + gain + items.bonus(st.inventory, "bedroll"))
+        if scene.life:
+            st.hp = min(scene.character.hp_max, st.hp + 3)
+        scene.write("You find an overhang out of the wind and sleep deeply." if d < 4
+                    else "You find a dry hollow, and someone's old cache in the back of it.")
+        if d == 4:
+            scene.queue_find(scene.find_source(), f"cache:{st.turn}", "An old traveller's cache.", 0)
+        return None
+
+    def tonic(d: int):
+        it = next(i for i in st.inventory if i["id"] == "tonic")
+        st.energy = min(10, st.energy + items.amount("tonic", it["rarity"]))
+        it["uses"] -= 1
+        if it["uses"] <= 0:
+            st.inventory.remove(it)
+        scene.write("You drink the tonic. It tastes of rust, but you can stand again.")
+
+    opts = [Option("Lie down and sleep here (6h)", None, rest),
+            Option("Look for a sheltered place to sleep", "Perception", shelter)]
+    if any(i["id"] == "tonic" for i in st.inventory):
+        opts.append(Option("Drink a tonic", None, tonic))
+    return Encounter("Exhausted", "Your legs shake and the ground keeps tilting. You cannot walk another step like this.", opts)
 
 
 # --- encounters at places ---------------------------------------------------------------
