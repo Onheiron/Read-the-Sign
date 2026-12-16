@@ -407,7 +407,7 @@ class SagaPlay:
         for n in self.open_next():
             for w in n.ways:
                 for key in w.needs:
-                    if key[0] == "have" and Play.covers([item], key[1:]):
+                    if key[0] == "have" and Play.covers([item], key[1:]) and not Play.covers(self.state.inventory, key[1:]):
                         return n.purpose if n.key[0] == "have" else f"to {w.text[0].lower()}{w.text[1:]}"
         return ""
 
