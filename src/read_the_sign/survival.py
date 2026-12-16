@@ -62,9 +62,11 @@ def drain(state: RunState, hours: int, sleeping: bool = False) -> list[str]:
     state.food = max(0, state.food - lost)
     state.hp -= starving
     if not sleeping:
+        endurance = (state.character or {}).get("stats", {}).get("Endurance", 3)
+        per = ENERGY_HOURS + (endurance - 3) // 2  # tireless bodies last an hour longer per point, frail ones less
         state.tired_clock += hours
-        lost = state.tired_clock // ENERGY_HOURS
-        state.tired_clock %= ENERGY_HOURS
+        lost = state.tired_clock // per
+        state.tired_clock %= per
         state.energy = max(0, state.energy - lost)
     if state.food <= 0 and before_food > 0:
         out.append("You are starving. Your strength is going.")

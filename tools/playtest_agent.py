@@ -25,10 +25,10 @@ def read(_p):
     elif isinstance(sc,CombatScene):
         pick = "Try to flee" if st.hp < sc.character.hp_max*0.3 else "Strike"
     elif isinstance(sc,PackScene):
-        safe=[l[4:] for l in labels if l.startswith("Eat")]
-        recent="\n".join(out[-60:])
-        safe=[n for n in safe if f"{n} (" in recent and f"{n} (" in recent.split("unknown")[-1] or not any(n in x and "unknown" in x for x in recent.splitlines())]
-        eat=[l for l in labels if l.startswith("Eat") and ("meat" in l or "rations" in l)] or [l for l in labels if l.startswith("Eat") and l[4:] in safe]
+        recent=out[-60:]
+        unsafe={l.split("  - ",1)[1].split(" (")[0] for l in recent if l.startswith("  - ") and "unknown" in l}
+        safe=[l[8:] for l in labels if l.startswith("Eat the") and l[8:] not in unsafe]
+        eat=[l for l in labels if l.startswith("Eat") and ("meat" in l or "rations" in l)] or [l for l in labels if l.startswith("Eat the") and l[8:] in safe]
         heal=has("Use the") if st.hp<0.5*g.scene.back.character.hp_max else None
         if st.energy<=2 and any("tonic" in l for l in labels): heal=next(l for l in labels if "tonic" in l and l.startswith("Use"))
         pick = (eat[0] if eat and st.food<=6 else None) or heal or "Close the pack"
@@ -44,7 +44,7 @@ def read(_p):
         chal=[l for l in labels for n in (sc.back.saga.here(tuple(st.pos)) if getattr(sc.back,"saga",None) else []) if l==n.text]
         if step1:
             if st.food<=5 and has("Look for food"): pick=has("Look for food")
-            elif st.energy<=3 or (st.hp<0.7*sc.back.character.hp_max and tries.get(("heal",st.turn//12),0)<1):
+            elif st.energy<=3 or (st.hp<0.9*sc.back.character.hp_max and tries.get(("heal",st.turn//12),0)<1):
                 tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
             elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<1: tries[("chal",p0,st.turn//24)]=1; pick=chal[0]
             else: pick=r.choice([l for l in labels if l not in ("Make camp and sleep","Look for food")] or labels)

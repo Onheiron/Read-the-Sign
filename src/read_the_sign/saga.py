@@ -101,6 +101,7 @@ class Saga:
     nodes: dict[int, Node]
     first: list[int]  # the nodes open at landing (level 0)
     goal: int
+    problem: object = None  # questgen.Problem: the stake, the ending, the title
 
     def level(self, n: int) -> list[Node]:
         return [x for x in self.nodes.values() if x.level == n]
@@ -153,8 +154,8 @@ def _somewhere(world: World, anchor, r, prev=()) -> tuple[int, int]:
     return r.choice(ring) if ring else world.start
 
 
-def generate(world: World, species: list[Species], event_seed: int) -> Saga:
-    q = questgen.generate(world, species, event_seed)
+def generate(world: World, species: list[Species], event_seed: int, done: frozenset = frozenset()) -> Saga:
+    q = questgen.generate(world, species, event_seed, done)
     r = rng.stream(event_seed, "saga")
     root = q.whats[q.root]
     what_of = {hid: w for w in q.whats.values() for hid in w.hows}
@@ -245,7 +246,7 @@ def generate(world: World, species: list[Species], event_seed: int) -> Saga:
         for c in nxt:
             if not any(c in nodes[p].children for p in levels[lv]):
                 nodes[r.choice(levels[lv])].children.append(c)
-    return Saga(root.text, root.why, nodes, levels[0], levels[-1][0])
+    return Saga(root.text, root.why, nodes, levels[0], levels[-1][0], q.problem)
 
 
 # --- playing it ---------------------------------------------------------------------
@@ -255,7 +256,7 @@ class SagaPlay:
     def __init__(self, world: World, species: list[Species], state) -> None:
         self.world = world
         self.state = state
-        self.saga = generate(world, species, state.event_seed)
+        self.saga = generate(world, species, state.event_seed, frozenset(state.planet_done))
 
     @property
     def at(self) -> int | None:
@@ -325,7 +326,10 @@ class SagaPlay:
         return True, b - way.harder + 2 * node.malus.get(way.stat, 0), ", ".join(dict.fromkeys(why))
 
     def intro(self) -> list[str]:
-        return [self.saga.why, f"New goal: {self.saga.goal_text}.",
+        pr = self.saga.problem
+        news = ["Since the last landing here:"] + [f"  {n}" for n in self.state.planet_news[-3:]] if self.state.planet_news else []
+        stake = [pr.stake] if pr is not None and pr.stake else []
+        return news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}.",
                 f"The way there is long: {CYCLES * 3} steps, in {CYCLES} stages of three, each stage ending in a hard test.",
                 "What you know so far:"] + [f"  {n.clue}" for n in self.open_next()]
 
@@ -381,7 +385,7 @@ class SagaPlay:
             if d == 0:
                 from .cycle import epic
 
-                n = epic(scene, heavy=node.tier == "critical")
+                n = epic(scene, heavy=node.tier == "critical" and node.cycle >= 2)  # the first stage's test only bruises
                 lines.append(f"You come out of it badly hurt. (-{n} health)")
                 st.hp -= n
                 if st.hp <= 0:

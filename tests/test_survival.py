@@ -41,6 +41,7 @@ def test_new_body_is_weaker_for_the_first_days():
 
 def test_hunger_and_tiredness_drain_and_starving_hurts():
     st = state_with_character()
+    st.character["stats"]["Endurance"] = 3  # a middling body: 1 energy every 3 hours
     st.hp = 20
     lines = survival.drain(st, 24)
     assert st.food == 4 and st.energy == 2

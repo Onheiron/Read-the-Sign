@@ -56,8 +56,26 @@ def test_races():
     assert len(races) == 3
     assert len({r.name for r in races}) == 3
     for r in races:
-        assert sum(r.modifiers.values()) == 3  # two +2 traits, one -1 weakness
+        assert sum(r.modifiers.values()) == 2  # leanings: +2, +1, +1 up, -1, -1 down
         assert r.description().startswith(f"The {r.name} are")
+
+
+def test_avatars_are_balanced_and_told_by_their_stats():
+    from read_the_sign import rng
+    from read_the_sign.character import STATS, TOTAL, Character
+
+    race = generate_races(9, Language.generate(5))[0]
+    seen = set()
+    for i in range(200):
+        c = Character.create("A", race, rng.stream(i, "body"))
+        assert sum(c.stats.values()) == TOTAL and all(1 <= v <= 5 for v in c.stats.values())
+        assert len(c.stats) == len(STATS) == 18
+        seen.add(tuple(c.stats.values()))
+        assert c.looks()
+    assert len(seen) == 200  # no two bodies alike
+    top = max(race.modifiers, key=race.modifiers.get)
+    mean = sum(Character.create("A", race, rng.stream(i, "body")).stats[top] for i in range(200)) / 200
+    assert mean > 3.4  # the race leans the odds
 
 
 def test_peoples_do_not_share_traits():

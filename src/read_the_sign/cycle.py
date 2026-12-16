@@ -207,6 +207,8 @@ class Encounter:
     options: list[Option] = field(default_factory=list)
     source: str = ""  # where the LOOT after it comes from (default: the place)
     loot: str = ""  # how the LOOT is told
+    kind: str = ""  # what sort of trouble it is, for titles: beast, river, people, weather, sick, food, sleep, wild, ...
+    people: int | None = None  # whose people it is about, if anyone's
 
 
 LOOT_INTRO = {"village": "Before you go, they press something into your hands.", "traveller": "You go through what there is.",
@@ -229,6 +231,13 @@ class EncounterScene(Scene):
     def describe(self) -> str:
         return self.enc.text
 
+    def titled(self, o: Option) -> tuple[int, str]:
+        """What the avatar's titles add here."""
+        from . import titles
+
+        held = [titles.Title.from_dict(t) for t in self.state.titles]
+        return titles.bonus(held, o.stat, self.enc.kind, self.state.build_seed, self.enc.people) if held else (0, "")
+
     def actions(self) -> list[Action]:
         stats = self.back.character.stats
         out = []
@@ -236,8 +245,10 @@ class EncounterScene(Scene):
             if o.stat is None:
                 out.append(Action(o.label, self._pick(o)))
             else:
-                helped = f", {o.why}" if o.why else ""
-                out.append(Action(f"{o.label} [{o.stat}{helped}, {odds(stats[o.stat], o.bonus)}]", self._pick(o)))
+                extra, title = self.titled(o)
+                helped = ", ".join(w for w in (o.why, title) if w)
+                helped = f", {helped}" if helped else ""
+                out.append(Action(f"{o.label} [{o.stat}{helped}, {odds(stats[o.stat], o.bonus + extra)}]", self._pick(o)))
         return out
 
     def _pick(self, o: Option):
@@ -268,7 +279,7 @@ class EncounterScene(Scene):
             return o.resolve(2)
         r = rng.stream(self.state.event_seed, "solve", self.enc.title, o.label, str(self.state.turn))
         roll = r.randint(1, 20)
-        d = degree(roll + 2 * self.back.character.stats[o.stat] + o.bonus - DC)
+        d = degree(roll + 2 * self.back.character.stats[o.stat] + o.bonus + self.titled(o)[0] - DC)
         self._degree = d
         self.write(f"({o.stat} roll {roll}: {DEGREES[d]})")
         return o.resolve(d)
@@ -302,10 +313,14 @@ class Events:
         for herd, sp, pos in self.s.herds_near(tile, 2):
             if sp.temperament == "aggressive" and herd.id not in met and r.random() < 0.45 - 0.05 * c.mod("Stealth"):
                 met.add(herd.id)
-                return self.beast(herd, sp, pos)
+                enc = self.beast(herd, sp, pos)
+                enc.kind = "beast"
+                return enc
         if tile in w.river_at and prev not in w.river_at and not road and "ford" not in met and r.random() < 0.6:
             met.add("ford")
-            return self.ford(w.river_at[tile])
+            enc = self.ford(w.river_at[tile])
+            enc.kind = "river"
+            return enc
         towns = [lm for lm in w.landmarks.values() if lm.kind in ("village", "town", "ruin")]
         near_town = any(math.dist(tile, lm.pos) <= 3 for lm in towns)
         table = [
@@ -323,7 +338,10 @@ class Events:
             if kind not in met and once not in st.claimed and r.random() < p:
                 met.add(kind)
                 st.claimed.append(once)
-                return getattr(self, kind)()
+                enc = getattr(self, kind)()
+                enc.kind = {"robbers": "people", "travellers": "people", "trap": "wild", "lost": "wild", "weather": "weather",
+                            "sickness": "sick", "glint": "wild"}[kind]
+                return enc
         return None
 
     # helpers -----------------------------------------------------------------------
@@ -399,7 +417,7 @@ class Events:
                                       "and it has seen something move. It is hungry and it is not afraid.", [
             Option("Fight it", None, lambda d: fight(False)),
             Option("Slip away through cover", "Stealth", slip),
-            Option("Stand tall and make noise", "Presence", scare, loud, "something loud" if loud else ""),
+            Option("Stand tall and make noise", "Courage", scare, loud, "something loud" if loud else ""),
         ])
 
     def ford(self, river) -> Encounter:
@@ -422,7 +440,7 @@ class Events:
 
         rope = self.has("rope") + 2 * (self.material("fibrous") >= 5)
         floats = 2 * (self.material("buoyant") >= 5)
-        opts = [Option("Wade across", "Vigor", wade),
+        opts = [Option("Wade across", "Endurance", wade),
                 Option("Look for stepping stones", "Perception", wade)]
         if rope:
             opts.append(Option("Tie a line and cross on it", "Agility", wade, rope + 2, "a line"))
@@ -504,8 +522,8 @@ class Events:
                 self.s.rumour(self.r("news"))
 
         return Encounter("Travellers", f"A group of {who} comes along the road.", [
-            Option("Offer to trade", "Presence", trade),
-            Option("Ask for news", "Intellect", news),
+            Option("Offer to trade", "Empathy", trade),
+            Option("Ask for news", "Tongues", news),
             Option("Walk on", None, lambda d: None),
         ])
 
@@ -524,7 +542,7 @@ class Events:
                     pack.add_item(self.s.state, self.s.write, items.make("snare", "common"))
 
         return Encounter("A trap", "The grass ahead lies too flat, and a sapling is bent where no wind bends it.", [
-            Option("Look for the trigger", "Perception", spot),
+            Option("Look for the trigger", "Instinct", spot),
             Option("Jump clear of it", "Agility", spot),
         ])
 
@@ -553,7 +571,7 @@ class Events:
         sky = "the stars" if clock.moment(self.s.state.turn).period in ("night", "dusk") else "the light"
         return Encounter("Lost", "The trees close in and every way looks the same. You are no longer sure where you are.", [
             Option(f"Read {sky}", "Intellect", find_way),
-            Option("Find your own tracks", "Perception", find_way),
+            Option("Find your own tracks", "Memory", find_way),
             Option("Climb high and look", "Agility", find_way),
         ])
 
@@ -594,9 +612,9 @@ class Events:
 
         warm = 2 * (self.material("warm") >= 5) + self.has("bedroll")
         return Encounter(f"A {kind}", text, [
-            Option("Find shelter", "Intellect", shelter, warm, "you can keep warm" if warm else ""),
-            Option("Push on through it", "Vigor", push),
-            Option("Sit tight and wait", "Attention", shelter),
+            Option("Find shelter", "Instinct", shelter, warm, "you can keep warm" if warm else ""),
+            Option("Push on through it", "Endurance", push),
+            Option("Sit tight and wait", "Calm", shelter),
         ])
 
     def sickness(self) -> Encounter:
@@ -615,9 +633,9 @@ class Events:
 
         healing = self.has("salve") + 2 * (self.material("healing") >= 5)
         return Encounter("Sick", "The water you drank sits wrong. Your skin goes cold and your guts cramp.", [
-            Option("Rest and let it pass", "Attention", endure),
-            Option("Walk it off", "Vigor", endure),
-            Option("Treat yourself", "Intellect", endure, healing, "something that heals" if healing else ""),
+            Option("Rest and let it pass", "Calm", endure),
+            Option("Walk it off", "Endurance", endure),
+            Option("Treat yourself", "Craft", endure, healing, "something that heals" if healing else ""),
         ])
 
     def glint(self) -> Encounter:
@@ -688,12 +706,12 @@ def starving(scene) -> Encounter:
         return
 
     unknown = [i for i in st.inventory if i["id"] == "food" and not i.get("safe")]
-    opts = [Option(f"Taste the {i['name']}", "Perception", eat_unknown(i)) for i in unknown[:2]]
-    opts.append(Option("Forage along the way (2h)", "Perception", forage))
+    opts = [Option(f"Taste the {i['name']}", "Smell", eat_unknown(i)) for i in unknown[:2]]
+    opts.append(Option("Forage along the way (2h)", "Smell", forage))
     if any(True for _ in scene.herds_near(scene.pos, 4)):
-        opts.append(Option("Hunt something (3h)", "Agility", hunt, items.bonus(st.inventory, "snare"),
+        opts.append(Option("Hunt something (3h)", "Instinct", hunt, items.bonus(st.inventory, "snare"),
                            "a snare" if items.bonus(st.inventory, "snare") else ""))
-    return Encounter("Starving", "Your stomach is a knot and your hands shake. You will not get much further without food.", opts)
+    return Encounter("Starving", "Your stomach is a knot and your hands shake. You will not get much further without food.", opts, kind="food")
 
 
 def _forage(scene, d: int) -> None:
@@ -796,12 +814,12 @@ def exhausted(scene) -> Encounter:
     hunters = sum(1 for _h, sp, _p in scene.herds_near(scene.pos, 4) if sp.temperament == "aggressive")
     safe = cover - 3 * min(hunters, 2)
     why = "cover" if safe > 0 else "hunters about" if safe < 0 else ""
-    opts = [Option("Lie down and sleep here (8h)", "Stealth", rest, safe, why),
-            Option("Look for a sheltered place to sleep", "Perception", shelter),
-            Option("Look for food, then sleep here (10h)", "Perception", forage_then_rest)]
+    opts = [Option("Lie down and sleep here (8h)", "Hearing", rest, safe, why),
+            Option("Look for a sheltered place to sleep", "Instinct", shelter),
+            Option("Look for food, then sleep here (10h)", "Smell", forage_then_rest)]
     if any(i["id"] == "tonic" for i in st.inventory):
         opts.append(Option("Drink a tonic", None, tonic))
-    return Encounter("Exhausted", "Your legs shake and the ground keeps tilting. You cannot walk another step like this.", opts)
+    return Encounter("Exhausted", "Your legs shake and the ground keeps tilting. You cannot walk another step like this.", opts, kind="sleep")
 
 
 # --- encounters at places ---------------------------------------------------------------
@@ -832,8 +850,8 @@ def village_greeting(scene, lm) -> Encounter:
 
     known = 4 if people is not None and scene.knows_people(people) else 0
     gift = bool([i for i in scene.state.inventory if i["id"] != "food"])
-    opts = [Option("Greet them in their own words", "Intellect", greet, known, "you know their tongue" if known else ""),
-            Option("Show open hands and wait", "Attention", greet)]
+    opts = [Option("Greet them in their own words", "Tongues", greet, known, "you know their tongue" if known else ""),
+            Option("Show open hands and wait", "Calm", greet)]
     if gift:
         def give(d: int):
             if d >= 2:
@@ -843,9 +861,9 @@ def village_greeting(scene, lm) -> Encounter:
                 scene.write(f"You give them the {items.name(item)}.")
             return greet(min(4, d + 1) if d >= 2 else d)
 
-        opts.append(Option("Offer a gift from your pack", "Presence", give))
+        opts.append(Option("Offer a gift from your pack", "Empathy", give))
     custom = f" Like all the {c.name}, they {c.customs[0]}." if c else ""
-    return Encounter(lm.name, f"{who} come out to meet you at the edge of {lm.name}.{custom}", opts)
+    return Encounter(lm.name, f"{who} come out to meet you at the edge of {lm.name}.{custom}", opts, kind="people", people=people)
 
 
 def stone_riddle(scene, lm) -> Encounter | None:
@@ -882,10 +900,10 @@ def stone_riddle(scene, lm) -> Encounter | None:
     opts = []
     for wd in words:
         hint = remember and wd == right
-        opts.append(Option(f"Say \"{wd}\"", "Intellect", answer(wd), 4 if hint else 0, "you have heard it" if hint else ""))
+        opts.append(Option(f"Say \"{wd}\"", "Memory", answer(wd), 4 if hint else 0, "you have heard it" if hint else ""))
     opts.append(Option("Leave the stone alone", None, lambda d: None, idle=True))
     return Encounter(f"The stone {lm.name}", f"Under the carving, in the {c.name} script, a single word is asked for: "
-                                             f"their word for \"{concept}\".", opts)
+                                             f"their word for \"{concept}\".", opts, kind="lore")
 
 
 # --- SOLVE on arrival, in two steps ---------------------------------------------------------
@@ -896,6 +914,19 @@ def stone_riddle(scene, lm) -> Encounter | None:
 BUILD = [("rope", "fibrous", 4, "Twist a rope"), ("lantern", "flammable", 4, "Make a lamp"),
          ("snare", "elastic", 3, "Make a snare"), ("bedroll", "soft", 4, "Make a bedroll"), ("salve", "healing", 5, "Mix a salve")]
 TIER_INTRO = {"small": "", "big": "", "critical": "A hard test. "}
+
+
+def _k(kind: str, enc: Encounter, people: int | None = None) -> Encounter:
+    enc.kind, enc.people = kind, people if people is not None else enc.people
+    return enc
+
+
+NODE_KIND = {"trust": "people", "know": "lore", "lair": "beast", "past": "beast", "cross": "river", "range": "wild",
+             "journey": "wild", "filler": "wild", "beast": "beast", "nest": "beast", "well": "sick", "fever": "sick",
+             "herd": "sick", "cold": "weather", "eclipse": "weather", "famine": "food", "drought": "food", "bell": "build",
+             "bridge": "river", "rebuild": "build", "course": "build", "marsh": "build", "slide": "wild", "flooded": "ruin",
+             "dark": "ruin", "machine": "ruin", "map": "lore", "tomb": "lore", "tongue": "lore", "feud": "people",
+             "wedding": "people", "exile": "people", "last": "beast"}
 
 
 def _step2(scene, enc: Encounter):
@@ -910,6 +941,8 @@ def challenge(scene, node) -> Encounter:
     play = scene.saga
     st = scene.state
     title = f"Step {node.level + 1} of {saga_mod.CYCLES * 3}: {node.text}"
+    kind = NODE_KIND.get(str(node.key[0]), "")
+    people = node.key[1] if node.key[0] == "trust" and isinstance(node.key[1], int) else None
     text = f"{TIER_INTRO[node.tier]}{node.clue}"
     if node.twist:
         text += f" And: {node.twist_text[0].lower()}{node.twist_text[1:]}"
@@ -922,7 +955,7 @@ def challenge(scene, node) -> Encounter:
             scene.write("You wait for the dark.")
             return EncounterScene(st, scene.write, scene, challenge(scene, node))
 
-        return Encounter(title, text, [Option("Wait here for nightfall", None, wait_night),
+        return Encounter(title, text, kind=kind, people=people, options=[Option("Wait here for nightfall", None, wait_night),
                                        Option("Leave it for now", None, lambda d: None, idle=True)])
     opts = []
     for i, way in enumerate(node.ways):
@@ -945,7 +978,7 @@ def challenge(scene, node) -> Encounter:
     if not opts:
         text += " Nothing you have tried has worked, and nothing you carry would help yet."
     opts.append(Option("Leave it for now", None, lambda d: None, idle=True))
-    return Encounter(title, text, opts)
+    return Encounter(title, text, opts, kind=kind, people=people)
 
 
 def gather(scene, plant) -> Encounter:
@@ -976,7 +1009,7 @@ def gather(scene, plant) -> Encounter:
             if scene.codex is not None:
                 scene.codex.note(plant.id, f"Its {part}: {best}.")
 
-    return Encounter(f"The {name}", f"You look the {name} over: what could they be good for?",
+    return Encounter(f"The {name}", f"You look the {name} over: what could they be good for?", kind="wild", options=
                      [Option(f"Pick them with care ({ACT_HOURS}h)", "Perception", pick),
                       Option(f"Strip what you can, fast ({ACT_HOURS}h)", "Agility", pick, -2)])
 
@@ -1030,7 +1063,7 @@ def build(scene, item_id: str, prop: str, need: int, label: str) -> Encounter:
             scene.write(f"From the {mat['name']} you make {items.with_article(made)}.")
 
     return Encounter(label, f"The {mat['name']} ({prop} {mat['props'][prop]}) could become something useful.",
-                     [Option(f"{label} ({ACT_HOURS}h)", "Intellect", make), Option(f"Work it by feel ({ACT_HOURS}h)", "Agility", make, -2)])
+                     [Option(f"{label} ({ACT_HOURS}h)", "Craft", make), Option(f"Work it by feel ({ACT_HOURS}h)", "Agility", make, -2)])
 
 
 def trade(scene, lm) -> Encounter | None:
@@ -1058,19 +1091,19 @@ def trade(scene, lm) -> Encounter | None:
             scene.write(f"You come away with {c.craft}: " + ", ".join(f"{p} {v}" for p, v in props.items()) + ".")
 
     return Encounter(f"The market of {lm.name}", f"The {c.name} here sell {c.craft}.",
-                     [Option(f"Haggle ({ACT_HOURS}h)", "Presence", deal), Option(f"Trade on what they need ({ACT_HOURS}h)", "Intellect", deal)])
+                     [Option(f"Haggle ({ACT_HOURS}h)", "Presence", deal), Option(f"Trade on what they need ({ACT_HOURS}h)", "Empathy", deal)])
 
 
 def camp(scene) -> Encounter:
     """Sleeping anywhere: in the open, or somewhere sheltered if you can find it."""
     enc = exhausted(scene)
-    return Encounter("Camp", "You look for a place to sleep.", enc.options)
+    return Encounter("Camp", "You look for a place to sleep.", enc.options, kind="sleep")
 
 
 def food(scene) -> Encounter:
     """Eating anywhere: forage what grows here, or hunt something small."""
     enc = starving(scene)
-    return Encounter("Food", "You look for something to eat.", enc.options)
+    return Encounter("Food", "You look for something to eat.", enc.options, kind="food")
 
 
 def _inspect_or_fall(scene, lm, d: int) -> None:
@@ -1105,20 +1138,21 @@ def place_encounter(scene) -> Encounter | None:
             fixed.append(Option(node.text, None, _step2(scene, challenge(scene, node))))
     if lm is not None and lm.kind in ("village", "town"):
         folk = {"village": "villagers", "town": "townsfolk"}[lm.kind]
+        town_people = lm.peoples[0] if lm.peoples else lm.culture
         if scene._talk_key() not in st.claimed:
-            extra.append(Option(f"Talk to the {folk}", None, _step2(scene, Encounter(
+            extra.append(Option(f"Talk to the {folk}", None, _step2(scene, _k("people", Encounter(
                 lm.name, f"The {folk} of {lm.name} eye the stranger.",
                 [Option(f"Ask for news ({ACT_HOURS}h)", "Presence", lambda d: scene._talk() if d >= 2 else scene.write("Nobody has time for you.")),
-                 Option(f"Listen in the square ({ACT_HOURS}h)", "Attention",
-                        lambda d: scene._talk() if d >= 2 else scene.write("You hear nothing new."))]))))
+                 Option(f"Listen in the square ({ACT_HOURS}h)", "Hearing",
+                        lambda d: scene._talk() if d >= 2 else scene.write("You hear nothing new."))]), town_people))))
         market = trade(scene, lm)
         if market is not None:
-            extra.append(Option("Go to the market", None, _step2(scene, market)))
+            extra.append(Option("Go to the market", None, _step2(scene, _k("people", market, town_people))))
         fixed.append(Option("Take a bed at the inn until morning", None, lambda d: scene._inn()))
     elif lm is not None and lm.kind in ("ruin", "stone"):
         what, stat = ("Search the ruin", "Perception") if lm.kind == "ruin" else ("Study the stone", "Intellect")
-        extra.append(Option(what, None, _step2(scene, Encounter(lm.name, f"You stand before {lm.name}.", [
-            Option(f"{what} ({ACT_HOURS}h)", stat, lambda d: _inspect_or_fall(scene, lm, d))]))))
+        extra.append(Option(what, None, _step2(scene, _k("ruin" if lm.kind == "ruin" else "lore", Encounter(lm.name, f"You stand before {lm.name}.", [
+            Option(f"{what} ({ACT_HOURS}h)", stat, lambda d: _inspect_or_fall(scene, lm, d))])))))
     for p in scene.described_plants():
         name = scene.codex.ref(p) if scene.codex is not None else p.short()
         extra.append(Option(f"Gather {name}", None, _step2(scene, gather(scene, p))))
@@ -1127,10 +1161,10 @@ def place_encounter(scene) -> Encounter | None:
         c = next((k for k in st.creatures if k["id"] == f.data["creature"]), None)
         if c is not None and c["species"] in scene.species:
             extra.append(Option(f"Hunt the {f.data['short']}" if not f.data.get("named") else f"Hunt the {f.data['name']}",
-                                None, _step2(scene, hunt(scene, c, f.data["name"] if f.data.get("named") else f.data["short"]))))
+                                None, _step2(scene, _k("beast", hunt(scene, c, f.data["name"] if f.data.get("named") else f.data["short"])))))
     for item_id, prop, need, label in BUILD:
         if any(i["id"] == "material" and i["props"].get(prop, 0) >= need for i in st.inventory):
-            extra.append(Option(label, None, _step2(scene, build(scene, item_id, prop, need, label))))
+            extra.append(Option(label, None, _step2(scene, _k("build", build(scene, item_id, prop, need, label)))))
     if not (lm is not None and lm.kind in ("village", "town")):
         fixed.append(Option("Make camp and sleep", None, _step2(scene, camp(scene))))
     fixed.append(Option("Look for food", None, _step2(scene, food(scene))))
@@ -1158,10 +1192,12 @@ def landing(scene) -> Encounter:
         else:
             scene.write("You bring it down soft as a leaf." if d == 3 else "A perfect landing, and the hold opens without a scratch.")
 
+    steady = 2 if "stabilisers" in scene.state.unlocks else 0
+    why = "stabilisers" if steady else ""
     air = f" through the {planet.air_word()} air" if planet is not None and hasattr(planet, "air_word") else ""
-    sky = f" under a {planet.sky} sky" if planet is not None else ""
+    sky = f" under {'an' if planet.sky[:1] in 'aeiou' else 'a'} {planet.sky} sky" if planet is not None else ""
     return Encounter("Landing", f"The lander shakes{air}{sky}. The ground comes up fast. How do you bring it down?",
-                     [Option("Pick a clear patch and aim for it", "Perception", down),
-                      Option("Fly it down by hand", "Agility", down),
-                      Option("Leave it to the autopilot", "Luck", down)],
-                     source="traveller", loot="You go through the lander's stores before you set out.")
+                     [Option("Pick a clear patch and aim for it", "Perception", down, steady, why),
+                      Option("Fly it down by hand", "Agility", down, steady, why),
+                      Option("Leave it to the autopilot", "Luck", down, steady, why)],
+                     source="traveller", loot="You go through the lander's stores before you set out.", kind="landing")

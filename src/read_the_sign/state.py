@@ -46,6 +46,12 @@ class RunState:
     saga_at: int = 0  # the saga node you stand on (0: none yet)
     saga_closed: list[int] = field(default_factory=list)
     saga_closed_ways: list[str] = field(default_factory=list)  # "node:way" tried and failed
+    titles: list[dict] = field(default_factory=list)  # the avatar's title tags (titles.Title)
+    earned: dict = field(default_factory=dict)  # the title earned this run, if any
+    settled: dict = field(default_factory=dict)  # the quest's problem, once mended or lost: {"key", "news"}
+    unlocks: list[str] = field(default_factory=list)  # ship upgrades bought with credits
+    planet_done: list[str] = field(default_factory=list)  # problem keys mended or lost on this planet before
+    planet_news: list[str] = field(default_factory=list)  # what earlier runs changed here
     saga_cleared: list[int] = field(default_factory=list)
     ending: str | None = None
     title: str | None = None
@@ -103,6 +109,12 @@ class RunState:
             saga_at=int(data.get("saga_at", 0)),
             saga_closed=[int(x) for x in data.get("saga_closed", [])],
             saga_closed_ways=[str(x) for x in data.get("saga_closed_ways", [])],
+            titles=[dict(x) for x in data.get("titles", [])],
+            earned=dict(data.get("earned", {})),
+            settled=dict(data.get("settled", {})),
+            unlocks=[str(x) for x in data.get("unlocks", [])],
+            planet_done=[str(x) for x in data.get("planet_done", [])],
+            planet_news=[str(x) for x in data.get("planet_news", [])],
             saga_cleared=[int(x) for x in data.get("saga_cleared", [])],
             ending=data.get("ending"),
             title=data.get("title"),

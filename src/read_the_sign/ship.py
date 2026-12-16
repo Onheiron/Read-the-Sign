@@ -21,6 +21,36 @@ from .state import RunState
 from .world import World
 
 SIDE_QUESTS = ("bounty", "old_stone")
+# The workshop: what credits buy, for every landing after (id, name, cost, what it does)
+UNLOCKS = [
+    ("rations", "Ration locker", 4, "land with two more ration packs"),
+    ("scanner", "Town scanner", 6, "the ship marks the nearest town before you land"),
+    ("rerolls", "Second look", 8, "two more rerolls for finds each run"),
+    ("medbay", "Cradle medbay", 10, "every body you grow is a little tougher (+2 health)"),
+    ("stabilisers", "Lander stabilisers", 12, "landings are steadier (+2 on the landing roll)"),
+]
+
+
+def recap(state: RunState) -> list[tuple[str, int]]:
+    """Credits for a run, counted after it: never earned inside the story (Carlo, 2026-12-16)."""
+    out = []
+    steps = len(state.saga_cleared)
+    if steps:
+        out.append((f"Steps of the quest: {steps}", steps))
+    if state.ending == "mended":
+        out.append(("The quest done", 10))
+    elif state.ending == "failed":
+        out.append(("Seen through to the end", 2))
+    days = state.turn // 24
+    if days >= 5:
+        out.append((f"Days on the planet: {days}", days // 5))
+    species = len([s for s in state.known_species if s != "machine"])
+    if species >= 3:
+        out.append((f"Creatures known: {species}", species // 3))
+    places = len([k for k in state.codex if k.startswith("place:")])
+    if places >= 2:
+        out.append((f"Places reached: {places}", places // 2))
+    return out
 ENDING_VERBS = {
     "wake": "woke the signal", "silence": "silenced the signal", "rewrite": "rewrote the signal",
     "shatter": "shattered the spire", "command": "set the silver hunters to guard the village",
@@ -52,6 +82,10 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
         record = PlanetRecord(state.build_seed, world.name)
         profile.planets.append(record)
     record.visits += 1
+    if state.settled.get("key") and state.settled["key"] not in record.done:
+        record.done.append(state.settled["key"])
+        if state.settled.get("news"):
+            record.news.append(state.settled["news"])
     record.history.append({
         "avatar": state.avatar_id, "ending": state.ending, "arc": arc, "title": state.title,
         "quests": list(state.quest_done), "days": state.turn // 24 + 1,
@@ -67,6 +101,8 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
         avatar.runs += 1
         if state.title and state.title not in avatar.titles:
             avatar.titles.append(state.title)
+        if state.earned and all(t.get("name") != state.earned.get("name") for t in avatar.tags):
+            avatar.tags.append(dict(state.earned))
         gain = sum(q in state.quest_done for q in ("elder", "bounty", "old_stone"))
         key = str(state.build_seed)
         avatar.reputation[key] = avatar.reputation.get(key, 0) + gain
@@ -107,8 +143,10 @@ class ShipScene(Scene):
         if self.profile.avatars:
             lines.append("Avatars in the cradle:")
             for a in self.profile.avatars:
-                titles = ", ".join(a.titles) or "no titles"
-                lines.append(f"  {a.name}, one of the {a.race}: {titles} ({a.bonus_text()})")
+                titles = ", ".join(t["name"] for t in a.tags) or ", ".join(a.titles) or "no titles"
+                lines.append(f"  {a.name}, one of the {a.race}: {titles}")
+        lines.append(f"Credits: {self.profile.credits}." + (f" Fitted: {', '.join(u[1] for u in UNLOCKS if u[0] in self.profile.unlocks)}."
+                                                             if self.profile.unlocks else ""))
         pending = self._pending_run()
         if pending:
             lines.append(f"A landing is still in progress on {World(pending.build_seed).name}.")
@@ -123,6 +161,8 @@ class ShipScene(Scene):
         for p in self.profile.planets[-6:]:
             done, total = completion(World(p.seed), p)
             out.append(Action(f"Return to {p.name} ({100 * done // total}% explored)", self._go(p.seed)))
+        if any(u[0] not in self.profile.unlocks for u in UNLOCKS):
+            out.append(Action("Visit the workshop", lambda: WorkshopScene(self)))
         out.append(Action("Leave the ship for now (quit)", self._leave))
         return out
 
@@ -142,6 +182,44 @@ class ShipScene(Scene):
         save_profile(self.profile, self.profile_path)
         self.write("The ship drifts on. Until next time.")
         self.quit = True
+
+
+class WorkshopScene(Scene):
+    """Spend credits on things every later landing gets."""
+
+    in_run = False
+
+    def __init__(self, ship: ShipScene) -> None:
+        super().__init__(None, ship.write)  # type: ignore[arg-type]
+        self.ship = ship
+
+    def header(self) -> str:
+        return "[The workshop]"
+
+    def describe(self) -> str:
+        p = self.ship.profile
+        lines = [f"You have {p.credits} credits."]
+        for uid, name, cost, what in UNLOCKS:
+            lines.append(f"  {name} ({'fitted' if uid in p.unlocks else f'{cost} credits'}): {what}.")
+        return "\n".join(lines)
+
+    def actions(self) -> list[Action]:
+        p = self.ship.profile
+        out = [Action(f"Fit the {name} ({cost} credits)", self._buy(uid, cost))
+               for uid, name, cost, _ in UNLOCKS if uid not in p.unlocks and cost <= p.credits]
+        out.append(Action("Back to the bridge", lambda: self.ship))
+        return out
+
+    def _buy(self, uid: str, cost: int):
+        def run() -> Scene:
+            p = self.ship.profile
+            p.credits -= cost
+            p.unlocks.append(uid)
+            save_profile(p, self.ship.profile_path)
+            self.write("The work is done. It will be there at every landing.")
+            return self
+
+        return run
 
 
 class AvatarScene(Scene):
@@ -175,13 +253,17 @@ class AvatarScene(Scene):
         for a in self.ship.profile.avatars:
             rep = a.reputation.get(str(self.seed), 0)
             known = f", known here ({rep})" if rep else ""
-            out.append(Action(f"Wear {a.name} ({', '.join(a.titles) or 'no titles'}{known})", self._wear(a)))
+            titles = ", ".join(t["name"] for t in a.tags) or ", ".join(a.titles) or "no titles"
+            out.append(Action(f"Wear {a.name} ({titles}{known})", self._wear(a)))
         out.append(Action("Back to the bridge", lambda: self.ship))
         return out
 
     def _state(self) -> RunState:
         history = self.record.endings() if self.record else []
-        return RunState(build_seed=self.seed, event_seed=self.ship.new_seed(), planet_history=history)
+        return RunState(build_seed=self.seed, event_seed=self.ship.new_seed(), planet_history=history,
+                        planet_done=list(self.record.done) if self.record else [],
+                        planet_news=list(self.record.news) if self.record else [],
+                        unlocks=list(self.ship.profile.unlocks))
 
     def _new(self) -> Scene:
         state = self._state()
@@ -200,6 +282,7 @@ class AvatarScene(Scene):
             c = avatar.character()
             state.character = c.to_dict()
             state.avatar_id = avatar.id
+            state.titles = [dict(t) for t in avatar.tags]
             state.reputation = avatar.reputation.get(str(self.seed), 0)
             state.pos = list(self.world.start)
             state.attention = c.attention_max
@@ -222,9 +305,17 @@ def after_run(ship: ShipScene, state: RunState) -> Scene:
     save_profile(ship.profile, ship.profile_path)
     if ship.run_path.exists():
         ship.run_path.unlink()
+    ship.write("\n== RECAP ==")
+    gained = recap(state)
+    for line, n in gained:
+        ship.write(f"  {line}: +{n}")
+    total = sum(n for _, n in gained)
+    ship.profile.credits += total
+    ship.write(f"Credits earned: {total}. You have {ship.profile.credits}.")
+    save_profile(ship.profile, ship.profile_path)
     avatar = ship.profile.avatar(state.avatar_id)
     if avatar and state.title:
-        ship.write(f"{avatar.name} wakes in the cradle, carrying a new title: {state.title} ({avatar.bonus_text()}).")
+        ship.write(f"{avatar.name} wakes in the cradle, carrying a new title: {state.title}.")
     elif avatar:
         ship.write(f"{avatar.name}'s body is lost, but the cradle remembers. {avatar.name} will walk again.")
     return ship

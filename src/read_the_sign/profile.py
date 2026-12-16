@@ -40,6 +40,7 @@ class Avatar:
     titles: list[str] = field(default_factory=list)
     reputation: dict[str, int] = field(default_factory=dict)  # planet seed -> standing
     runs: int = 0
+    tags: list[dict] = field(default_factory=list)  # titles earned by mending problems (titles.Title)
 
     def character(self) -> Character:
         stats = dict(self.stats)
@@ -63,6 +64,8 @@ class PlanetRecord:
     visits: int = 0
     history: list[dict] = field(default_factory=list)  # one entry per run: avatar, ending, quests
     found: dict[str, list[str]] = field(default_factory=dict)  # things done, for completion
+    done: list[str] = field(default_factory=list)  # problem keys mended or lost: they do not come up again
+    news: list[str] = field(default_factory=list)  # what runs changed here, told at the next landing
 
     def endings(self) -> list[str]:
         return [h["ending"] for h in self.history if h.get("ending")]
@@ -79,6 +82,8 @@ class Profile:
     avatars: list[Avatar] = field(default_factory=list)
     planets: list[PlanetRecord] = field(default_factory=list)
     next_id: int = 1
+    credits: int = 0  # earned after each run, spent in the ship's workshop
+    unlocks: list[str] = field(default_factory=list)
 
     def avatar(self, aid: str | None) -> Avatar | None:
         return next((a for a in self.avatars if a.id == aid), None)
@@ -101,6 +106,8 @@ class Profile:
             avatars=[Avatar(**a) for a in data.get("avatars", [])],
             planets=[PlanetRecord(**p) for p in data.get("planets", [])],
             next_id=int(data.get("next_id", 1)),
+            credits=int(data.get("credits", 0)),
+            unlocks=[str(u) for u in data.get("unlocks", [])],
         )
 
 

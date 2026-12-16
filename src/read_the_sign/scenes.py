@@ -44,6 +44,27 @@ def start_scene(state: RunState, write: Write) -> Scene:
     return WorldScene(state, write, world)
 
 
+def _apply_unlocks(state: RunState, write: Write, world: World) -> None:
+    """What the ship's workshop gave this landing (bought with credits between runs)."""
+    if not state.unlocks or state.character is None:
+        return
+    if "medbay" in state.unlocks:
+        state.character["hp_bonus"] = state.character.get("hp_bonus", 0) + 2
+        if state.hp >= 0:
+            state.hp = Character.from_dict(state.character).hp_max
+    if "rations" in state.unlocks:
+        state.inventory += [items.make("rations", "uncommon"), items.make("rations", "common")]
+    if "rerolls" in state.unlocks:
+        state.find_rerolls += 2
+    if "scanner" in state.unlocks:
+        towns = sorted((lm for lm in world.landmarks.values() if lm.kind in ("village", "town")),
+                       key=lambda lm: math.dist(lm.pos, world.start))
+        if towns:
+            t = towns[0]
+            state.knowledge.append(f"gossip:{t.pos[0]},{t.pos[1]}")
+            write(f"The ship's scanner marks the nearest town for you: {t.name}.")
+
+
 def land(state: RunState, write: Write, world: World) -> Scene:
     """Touch down: the world scene, the story's opening line, the first goals."""
     if world.planet is not None and state.turn == 0:
@@ -61,6 +82,9 @@ def land(state: RunState, write: Write, world: World) -> Scene:
         if scene.survive:
             write("Your legs shake under the new body. Its weight, its reach, even its eyes feel borrowed. It will take days to feel at home.")
         write("You carry a ration pack from the ship. It will not last long.")
+    if state.turn == 0 and "unlocks-applied" not in state.claimed:
+        state.claimed.append("unlocks-applied")
+        _apply_unlocks(state, write, world)
     if scene.saga or scene.play:
         for line in (scene.saga or scene.play).intro():
             write(line)
@@ -94,14 +118,19 @@ class CreationScene(Scene):
             ]
             lines += [f"- {race.description()}" for race in self.races]
             return "\n".join(lines)
-        return f"You will walk among the {self.race.name}. What will they call you?"
+        return (f"You will walk among the {self.race.name}. The cradle grows three bodies; every one is different, "
+                "and none is stronger than another, only shaped otherwise. Which will you wear?")
 
     def actions(self) -> list[Action]:
         if self.race is None:
             return [Action(f"Become one of the {race.name}", self._pick_race(race)) for race in self.races]
         r = rng.stream(self.state.event_seed, "avatar-names", self.race.name)
         names = [self.world.language.name(r, 2, 2) for _ in range(3)]
-        return [Action(f"{name}", self._pick_name(name)) for name in names]
+        out = []
+        for name in names:
+            body = Character.create(name, self.race, rng.stream(self.state.event_seed, "avatar-body", self.race.name, name))
+            out.append(Action(f"{name}: {body.looks()}", self._pick_name(name, body)))
+        return out
 
     def _pick_race(self, race: Race):
         def run() -> None:
@@ -109,10 +138,9 @@ class CreationScene(Scene):
 
         return run
 
-    def _pick_name(self, name: str):
+    def _pick_name(self, name: str, character: Character):
         def run() -> Scene:
             assert self.race is not None
-            character = Character.create(name, self.race)
             self.state.character = character.to_dict()
             self.state.pos = list(self.world.start)
             self.state.attention = character.attention_max
@@ -715,18 +743,40 @@ class WorldScene(Scene):
     def _saga_check(self) -> None:
         """After an event of the saga: the goal reached, or no way left."""
         if self.saga is not None and not self.state.over:
+            pr = self.saga.saga.problem
             if self.saga.won():
-                self.write(f"{self.saga.saga.goal_text}: it is done. Word of it will travel further than you ever will.")
+                self.write("")
+                self.write("== THE END ==")
+                self.write(pr.win if pr is not None and pr.win else f"{self.saga.saga.goal_text}: it is done.")
                 self.state.ending = "mended"
-                self.state.title = title_for(self.state, "mended")
-                self.write(f"Your avatar earns a title: {self.state.title}.")
+                if pr is not None and pr.tag:
+                    from . import titles
+
+                    t = titles.make(pr.tag, pr.place or self.world.name, self.state.build_seed, pr.people)
+                    self.state.earned = t.to_dict()
+                    self.state.title = t.name
+                    self.write(f"They will call you {t.name} from now on. The title stays with this body: it helps with "
+                               f"{titles.TAGS[t.tag][3]}, more on this planet, most among the people who gave it.")
+                else:
+                    self.state.title = title_for(self.state, "mended")
                 self.state.journal.append(f"Ending: mended. Title: {self.state.title}.")
+                self._settle(pr, pr.win if pr is not None else "")
                 self.state.over = True
             elif self.saga.lost():
-                self.write("No way on is left open to you. Your lander waits; there is nothing more to do here.")
+                self.write("")
+                self.write("== THE END ==")
+                self.write("No way on is left open to you.")
+                if pr is not None and pr.lose:
+                    self.write(pr.lose)
                 self.state.ending = "failed"
                 self.state.journal.append("Ending: failed. No way left.")
+                self._settle(pr, pr.lose if pr is not None else "")
                 self.state.over = True
+
+    def _settle(self, pr, news: str) -> None:
+        """What the planet will remember of this quest: it will not come up again, and the next landing hears of it."""
+        if pr is not None:
+            self.state.settled = {"key": "|".join(map(str, pr.key)), "news": news}
 
     # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------
     def _cycle_actions(self) -> list[Action]:
@@ -791,6 +841,11 @@ class WorldScene(Scene):
         if not actions:
             actions.append(Action("Wander", self._wander))
         return actions
+
+    def titles(self) -> list:
+        from . import titles
+
+        return [titles.Title.from_dict(t) for t in self.state.titles]
 
     def described_plants(self) -> list:
         """The plants the description of this place names: only those can be gathered or learned about here."""
@@ -952,8 +1007,11 @@ class WorldScene(Scene):
 
     def _sheet(self) -> None:
         c = self.character
-        self.write(f"{c.name}, one of the {c.race}.")
-        self.write("  " + "  ".join(f"{s} {v}" for s, v in c.stats.items()))
+        self.write(f"{c.name}, one of the {c.race}: {c.looks()}.")
+        for line in c.sheet():
+            self.write(f"  {line}")
+        if self.titles():
+            self.write("Titles: " + "; ".join(t.label() for t in self.titles()))
         if self.survive:
             pen = survival.penalties(self.state, survival.adapt_days(self.state))
             if pen:
@@ -1675,6 +1733,9 @@ ENDING_TITLES = {
 EPITHETS = {
     "Vigor": "the Strong", "Agility": "the Swift", "Perception": "the Watchful", "Intellect": "the Learned",
     "Presence": "the Beloved", "Luck": "the Lucky", "Attention": "the Patient", "Stealth": "the Unseen",
+    "Endurance": "the Tireless", "Hearing": "the Listener", "Smell": "the Keen-Nosed", "Instinct": "the Wary",
+    "Memory": "the Rememberer", "Tongues": "of Many Tongues", "Craft": "the Maker", "Empathy": "the Kind",
+    "Courage": "the Bold", "Calm": "the Still",
 }
 
 

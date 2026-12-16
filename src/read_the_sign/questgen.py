@@ -29,12 +29,12 @@ import random
 from dataclasses import dataclass, field
 
 from . import rng
+from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
 from .materials import Material, planet_materials
 from .world import World
 
-STATS = ["Vigor", "Agility", "Perception", "Intellect", "Presence", "Luck", "Attention", "Stealth"]
 APPROACH = {s.lower(): s for s in STATS}  # kept for callers that list the stats
 MAX_DEPTH = 4
 HOWS_PER_WHAT = [4, 3, 3, 2, 2]
@@ -102,6 +102,7 @@ class Quest:
     whats: dict[int, What]
     hows: dict[int, How]
     materials: dict[str, Material] = field(default_factory=dict)
+    problem: Problem | None = None
 
     def cost(self) -> int:
         """The fewest actions that solve the goal, if every check succeeds."""
@@ -225,6 +226,11 @@ class Facts:
         b = self.near(pos, radius)
         return [s for s in self.hunters if set(s.biomes) & b]
 
+    def near_tiles(self, pos, radius: int):
+        x, y = pos
+        return [(x + dx, y + dy) for dx in range(-radius, radius + 1) for dy in range(-radius, radius + 1)
+                if self.world.inside(x + dx, y + dy)]
+
     def plants_near(self, pos, radius: float = 3) -> list:
         seen = []
         for p in self.flora:
@@ -264,89 +270,279 @@ class Problem:
     why: str
     weight: float
     fixes: list[Fix]
+    tag: str = ""  # the title it earns (titles.TAGS)
+    place: str = ""  # where the title is earned: "Healer of <place>"
+    stake: str = ""  # who asks, and what happens if nobody does anything
+    win: str = ""  # what happens once it is done
+    lose: str = ""  # what happens if every way is closed
+    people: int | None = None  # whose title it is
 
 
-def problems(f: Facts, r: random.Random, lair=None) -> list[Problem]:
+# Why a problem matters and how it ends: tag, the stake, the end when it is done, the end when it fails.
+STORIES = {
+    "well": ("healer", "The elders of {place} meet you at the well: the children drink, and sicken. If nothing changes, {place} will be empty by the next season.",
+             "The water of {place} runs clear again. The sick get up one by one; the children carry the first clean buckets home, singing.",
+             "The {P} leave {place} with their sick on litters. The well is boarded up; its name will be a warning."),
+    "fever": ("healer", "The household of the elder of {place} begs you: with the elder go the memory and the law of the {P}.",
+              "The fever breaks at dawn. The elder of {place} sits up and asks for water, then for your name, and names you before the whole town.",
+              "The elder of {place} dies in the night. The {P} burn the bed and look at you as if you had brought the fever."),
+    "beast": ("beastbane", "Herders of {place} show you torn pens. Every night it comes, the {P} lose more; soon they will lose people.",
+              "The {thing} troubles {place} no more. The herds go out to graze again, and the herders tell the story with you in it.",
+              "The {thing} keeps coming. The {P} abandon their outer pens and pull back behind their walls."),
+    "cold": ("warden", "The old of {place} count who will not see the spring. They ask you for the one thing they cannot make: time.",
+             "{place} comes through the winter whole. On the first warm day they light a fire in your name.",
+             "Winter takes the old and the young of {place}. In spring the {P} bury them and do not speak of you."),
+    "famine": ("provider", "The stores of {place} are empty and the harvest is far. The {P} have started eating seed-grain.",
+               "{place} eats until the harvest. The first loaf of the new grain is brought to you, still hot.",
+               "{place} empties as the {P} walk away to find food elsewhere."),
+    "bell": ("bellwright", "Without its bell {place} cannot call the seasons; the {P} will not sow until it rings.",
+             "The bell of {place} rings again over the fields. The {P} sow that same day.",
+             "The bell of {place} stays cracked. The {P} sow late, and badly."),
+    "bridge": ("bridgewright", "{place} is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.",
+               "The road over the {thing} is open again. The first cart across carries your name carved on a beam.",
+               "The {thing} stays unbridged. {place} turns its back on the road and grows poor."),
+    "flooded": ("delver", "Your ship's signal comes from under the water in {place}. Whatever calls down there is older than every people here.",
+                "In the drowned halls of {place} you find what was calling: a cell of the Ancients' power, still warm. Your ship drinks from it.",
+                "The water of {place} keeps its secret. The signal fades a little more each night."),
+    "dark": ("delver", "Something under {place} calls in a pattern your ship cannot read. The {P} say the dead talk down there.",
+             "At the bottom of {place} you find the Ancients' voice: a machine that sings the map of the stars. Your ship listens and learns.",
+             "The dark under {place} stays shut. The calling stops one night, and does not come back."),
+    "feud": ("peacemaker", "The roads between the {P} and the {Q} are empty. Every year of the feud the young go armed.",
+             "The elders of the {P} and the {Q} share a fire. Traders take the old roads again; they call it your peace.",
+             "The feud between the {P} and the {Q} flares. Someone burns a granary; each side blames the other."),
+    "rebuild": ("builder", "The {P} still sing about {place}. If nobody rebuilds it, the song will be all that is left.",
+                "Smoke rises from the hearths of {place} for the first time in generations.",
+                "{place} stays a ruin. The {P} stop singing about it."),
+    "eclipse": ("lightbringer", "The {P} of {place} say the moons will eat the sun, and the dark will not end. They are packing to flee.",
+                "When the moons cross the sun, {place} is ringed with light. The dark passes; the {P} cheer, and remember who lit it.",
+                "The dark comes and {place} panics. People flee into the night and not all come back."),
+    "herd": ("provider", "The herds of {place} are sick, and the {P} live on them. Without them, {place} will starve before winter.",
+             "The herds of {place} stand and graze again. The {P} mark your door with the herd-sign.",
+             "The herds of {place} die. The {P} burn the carcasses and go hungry."),
+    "last": ("warden", "Only a few {thing} are left. The {P} of {place} say the land dies with them.",
+             "The last {thing} raise young again, far from harm. The {P} of {place} count them every spring.",
+             "The last {thing} are gone. The land around {place} goes quiet."),
+    "nest": ("beastbane", "Something has nested under {place}. At night the floors scratch and children go missing.",
+             "The nest under {place} is gone. The {P} fill the holes with stones and sleep again.",
+             "The nest under {place} grows. The {P} leave their homes to it."),
+    "tongue": ("lorekeeper", "The last speakers of the {P} tongue are old. When they die, the {P} lose every song and every law they had.",
+               "The tongue of the {P} is carved where it will last. The young of {place} start learning it from your stones.",
+               "The last speaker of the {P} tongue dies, and the {P} start speaking other people's words."),
+    "exile": ("peacemaker", "A {P} was cast out of {place} for a crime nobody remembers. Their family asks you to bring them home.",
+              "The exile walks back into {place}. Their family holds a feast and keeps a seat for you.",
+              "The exile is never seen again. {place} remembers you as one more who could not help."),
+    "wedding": ("peacemaker", "A {P} and a {Q} want to marry. Both peoples forbid it; if it fails, it will be blood.",
+                "The wedding is held at {place}, both peoples at one table. Their first child is given your name.",
+                "The wedding is broken off with knives drawn. The {P} and the {Q} trust each other even less."),
+    "slide": ("pathfinder", "A landslide has buried the road to {place}. Nothing goes in or out.",
+              "The road to {place} is open again. The first traders through bring news, salt and gratitude.",
+              "The road to {place} stays buried. The town withers at the end of a dead road."),
+    "marsh": ("warden", "The marsh creeps closer to {place} every year. Fields turn to mud; houses sink.",
+              "The marsh is held back from {place}. New fields are dug where the mud stood.",
+              "The marsh takes the lower half of {place}. The {P} move uphill and grow poor."),
+    "course": ("builder", "The river that fed {place} has changed course in the night. The fields are drying.",
+               "Water runs back into the fields of {place}. The {P} dance in the channel.",
+               "The fields of {place} dry to dust, and the {P} follow the river away."),
+    "machine": ("delver", "Something old is waking under {place}. The ground hums, and the animals have fled.",
+                "The machine under {place} goes still and quiet. In its heart you find a part your ship can use.",
+                "The machine under {place} wakes fully. Nobody goes near {place} any more."),
+    "map": ("pathfinder", "The stone at {place} shows a map, but half of it is worn away. The {P} say it leads to the first home.",
+            "You read the stone of {place} whole. The map leads to the first home of the peoples; you are the first to know.",
+            "The stone of {place} keeps its other half. The way it showed is forgotten."),
+    "tomb": ("lorekeeper", "The tombs of {place} have been broken open and the dead lie in the open. The {P} say they walk at night.",
+             "The dead of {place} are laid to rest. The {P} sing for them, and sing your name at the end.",
+             "The dead of {place} lie unburied. The {P} curse the place and anyone who walks there."),
+    "drought": ("provider", "No rain has fallen on {place} since the far sun came. The cisterns are mud.",
+                "Water reaches {place} before the last cistern dries. The {P} drink, and then they wash.",
+                "The cisterns of {place} dry out. The {P} leave for the hills."),
+}
+
+
+def _tell(pr: Problem, kind: str, people: int | None = None, **ctx: str) -> Problem:
+    tag, stake, win, lose = STORIES[kind]
+    pr.tag, pr.place, pr.people = tag, ctx.get("place", ""), people
+    pr.stake, pr.win, pr.lose = (t.format(**{"place": "", "P": "", "Q": "", "thing": "", **ctx}) for t in (stake, win, lose))
+    return pr
+
+
+def plural(name: str) -> str:
+    if name.endswith(("s", "x", "sh", "ch")):
+        return name + "es"
+    if name.endswith("y") and name[-2:-1] not in "aeiou":
+        return name[:-1] + "ies"
+    return name + "s"
+
+
+def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset()) -> list[Problem]:
+    """Everything wrong on this planet that a quest can grow from. `done`: keys already mended or lost in past runs."""
     lair = lair or (lambda s: None)
     out: list[Problem] = []
     w = f.world
+    planet = w.planet
+    n = len(f.peoples)
+
+    def add(pr: Problem, kind: str, people: int | None = None, **ctx) -> None:
+        if "|".join(map(str, pr.key)) not in done:
+            out.append(_tell(pr, kind, people, **ctx))
+
     for t in f.towns:
         p = f.people_of(t)
         P = f.name(p)
+        Q = f.name((p + 1) % n) if n else "strangers"
         biome = w.biome_at(*t.pos)
         toxic = [pl for pl in f.plants_near(t.pos, 3) if not pl.edible]
         if toxic:
             pl = toxic[0]
             m = f.material(f"m:{pl.id}")
-            out.append(Problem(("well", t.name), f"Clean the poisoned well of {t.name}",
-                               f"The {m.name} that grow around {t.name} have seeped into its water; the {P} are falling sick.", 1.2, [
-                Fix(f"Filter the water of {t.name}", "Intellect", Act("bring", "a filter to the well", t.pos), [Need("A filter needs something that soaks up the poison.", have(("absorbent", 5)))]),
+            add(Problem(("well", t.name), f"Clean the poisoned well of {t.name}",
+                        f"The {m.name} that grow around {t.name} have seeped into its water; the {P} are falling sick.", 1.2, [
+                Fix(f"Filter the water of {t.name}", "Craft", Act("bring", "a filter to the well", t.pos), [Need("A filter needs something that soaks up the poison.", have(("absorbent", 5)))]),
                 Fix(f"Burn the {m.name} out around the well", "Vigor", Act("burn", f"the {m.name}", t.pos), [Need("They will not burn without fuel.", have(("flammable", 6)))]),
                 Fix(f"Brew a cure for the sick of {t.name}", "Intellect", Act("bring", "the cure", t.pos), [Need("A cure needs a healing herb.", have(("healing", 5)))]),
-                Fix("Dig a new well upstream", "Vigor", Act("dig", "a well", t.pos), [Need("The ground is stone; you need a hard tool.", have(("hard", 6), ("sharp", 3)))]),
-            ]))
-        out.append(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
+                Fix("Dig a new well upstream", "Endurance", Act("dig", "a well", t.pos), [Need("The ground is stone; you need a hard tool.", have(("hard", 6), ("sharp", 3)))]),
+            ]), "well", p, place=t.name, P=P)
+        add(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
             Fix("Make a healing draught", "Intellect", Act("bring", "the draught", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
-            Fix("Keep the elder warm through the crisis", "Attention", Act("wait", "by the bed", t.pos), [Need("A blanket must be warm and soft.", have(("warm", 5), ("soft", 4)))]),
-            Fix("Fetch healers of another people", "Presence", Act("talk", "the healers", t.pos),
-                [Need("The healers of the other peoples will not come for a stranger.", ("trust", (p + 1) % len(f.peoples)))]),
-        ]))
-        for s in f.hunters_near(t.pos, 5)[:1]:
-            out.append(Problem(("beast", s.id, t.name), f"Stop the {s.short()} that raids {t.name}",
-                               f"A {s.size} {s.short()} with {s.coat} comes out {'at any hour' if s.active == 'any' else 'by ' + s.active} and takes the {P}'s herds.", 1.3, [
-                Fix("Catch it in a net", "Agility", Act("trap", f"the {s.short()}", lair(s)), [Need("A net must be sticky and strong.", have(("sticky", 5), ("fibrous", 5))), Need("You must know where it passes.", ("lair", s.id))]),
-                Fix("Hunt it down", "Vigor", Act("defeat", f"the {s.short()}", lair(s)), [Need("Its hide turns a common blade.", have(("sharp", 6))), Need("You must find where it sleeps.", ("lair", s.id))]),
-                Fix(f"Lure it away from {t.name} with a strong smell", "Stealth", Act("lure", f"the {s.short()}", t.pos), [Need("You need a smell it cannot resist.", have(("scented", 6)))]),
-                Fix("Scare it off with a terrible noise", "Presence", Act("scare", f"the {s.short()}", t.pos), [Need("You need something that rings loud.", have(("resonant", 6)))]),
-            ]))
-        if biome in COLD or (w.planet is not None and w.planet.tilt > 0.6):
-            out.append(Problem(("cold", t.name), f"Get {t.name} through the coming winter",
-                               f"{t.name} stands in the {biome}; the last winter killed the old and the young.", 1.0, [
-                Fix("Lay in fuel for the winter", "Vigor", Act("bring", "fuel", t.pos), [Need("You need something that burns long.", have(("flammable", 6)))]),
-                Fix("Make warm clothes for the children", "Intellect", Act("bring", "clothes", t.pos), [Need("Clothes must be warm and soft.", have(("warm", 5), ("soft", 5)))]),
+            Fix("Keep the elder warm through the crisis", "Calm", Act("wait", "by the bed", t.pos), [Need("A blanket must be warm and soft.", have(("warm", 5), ("soft", 4)))]),
+            Fix("Fetch healers of another people", "Empathy", Act("talk", "the healers", t.pos),
+                [Need("The healers of the other peoples will not come for a stranger.", ("trust", (p + 1) % n))]),
+        ]), "fever", p, place=t.name, P=P)
+        for sp in f.hunters_near(t.pos, 5)[:1]:
+            add(Problem(("beast", sp.id, t.name), f"Stop the {sp.short()} that raids {t.name}",
+                        f"A {sp.size} {sp.short()} with {sp.coat} comes out {'at any hour' if sp.active == 'any' else 'by ' + sp.active} and takes the {P}'s herds.", 1.3, [
+                Fix("Catch it in a net", "Agility", Act("trap", f"the {sp.short()}", lair(sp)), [Need("A net must be sticky and strong.", have(("sticky", 5), ("fibrous", 5))), Need("You must know where it passes.", ("lair", sp.id))]),
+                Fix("Hunt it down", "Courage", Act("defeat", f"the {sp.short()}", lair(sp)), [Need("Its hide turns a common blade.", have(("sharp", 6))), Need("You must find where it sleeps.", ("lair", sp.id))]),
+                Fix(f"Lure it away from {t.name} with a strong smell", "Stealth", Act("lure", f"the {sp.short()}", t.pos), [Need("You need a smell it cannot resist.", have(("scented", 6)))]),
+                Fix("Scare it off with a terrible noise", "Presence", Act("scare", f"the {sp.short()}", t.pos), [Need("You need something that rings loud.", have(("resonant", 6)))]),
+            ]), "beast", p, place=t.name, P=P, thing=sp.short())
+            add(Problem(("nest", sp.id, t.name), f"Clear the nest under {t.name}",
+                        f"{plural(sp.short()).capitalize()} have dug a nest in the old cellars under {t.name}.", 0.6, [
+                Fix("Smoke them out", "Courage", Act("burn", "the nest", t.pos), [Need("You need something that burns and stinks.", have(("flammable", 5), ("scented", 4)))]),
+                Fix("Go down and fight them in the dark", "Vigor", Act("defeat", "the nest", t.pos), [Need("Down there you need light.", have(("glowing", 5))), Need("And a sharp edge.", have(("sharp", 6)))]),
+                Fix("Listen for the way they come and go, and seal it", "Hearing", Act("seal", "the nest", t.pos), [Need("The seal must set hard.", have(("hard", 5), ("sticky", 5)))]),
+            ]), "nest", p, place=t.name, P=P, thing=sp.short())
+        if biome in COLD or (planet is not None and planet.tilt > 0.6):
+            add(Problem(("cold", t.name), f"Get {t.name} through the coming winter",
+                        f"{t.name} stands in the {biome}; the last winter killed the old and the young.", 1.0, [
+                Fix("Lay in fuel for the winter", "Endurance", Act("bring", "fuel", t.pos), [Need("You need something that burns long.", have(("flammable", 6)))]),
+                Fix("Make warm clothes for the children", "Craft", Act("bring", "clothes", t.pos), [Need("Clothes must be warm and soft.", have(("warm", 5), ("soft", 5)))]),
                 Fix("Seal the houses against the wind", "Attention", Act("seal", "the houses", t.pos), [Need("The seal must keep the wet out and stick.", have(("waterproof", 5), ("sticky", 4)))]),
-            ]))
+            ]), "cold", p, place=t.name, P=P)
         if biome in ("desert", "tundra", "beach", "hills"):
             edible = [pl for pl in f.plants_near(t.pos, 6) if pl.edible]
-            out.append(Problem(("famine", t.name), f"Feed {t.name} until the harvest",
-                               f"The {biome} gives little, and the stores of {t.name} are empty.", 1.0, [
-                Fix("Bring in food", "Perception", Act("bring", "food", t.pos), [Need("Food must be filling.", have(("nutritious", 7)))]),
+            add(Problem(("famine", t.name), f"Feed {t.name} until the harvest",
+                        f"The {biome} gives little, and the stores of {t.name} are empty.", 1.0, [
+                Fix("Bring in food", "Smell", Act("bring", "food", t.pos), [Need("Food must be filling.", have(("nutritious", 7)))]),
                 Fix(f"Teach them which {edible[0].kind if edible else 'plants'} are safe", "Intellect", Act("talk", t.name, t.pos),
                     [Need("You must be sure yourself.", ("know", "safe food"))]),
-                Fix("Open trade with a richer town", "Presence", Act("trade", "a richer town", f.town_pos((p + 1) % len(f.peoples))),
-                    [Need("The other peoples do not trade with the hungry.", ("trust", (p + 1) % len(f.peoples)))]),
-            ]))
-        out.append(Problem(("bell", t.name), f"Mend the great bell of {t.name}",
-                           f"The {P} call the seasons with a bell; it cracked in the last frost, and they will not sow without it.", 0.45, [
-            Fix("Cast a new voice for the bell", "Intellect", Act("bring", "a new bell", t.pos), [Need("A bell needs something that rings.", have(("resonant", 7)))]),
+                Fix("Open trade with a richer town", "Presence", Act("trade", "a richer town", f.town_pos((p + 1) % n)),
+                    [Need("The other peoples do not trade with the hungry.", ("trust", (p + 1) % n))]),
+            ]), "famine", p, place=t.name, P=P)
+        if biome in ("desert", "grassland", "beach") and planet is not None and any(s.kind == "wide" for s in planet.stars[1:]):
+            add(Problem(("drought", t.name), f"Bring water to {t.name} through the dry season",
+                        f"The far sun has come round again, and {t.name} has had no rain since.", 1.0, [
+                Fix("Carry water in from the hills", "Endurance", Act("bring", "water", t.pos), [Need("You need skins that hold water.", have(("waterproof", 6)))]),
+                Fix("Dig a deep well", "Vigor", Act("dig", "a well", t.pos), [Need("The rock needs a hard, sharp tool.", have(("hard", 6), ("sharp", 4)))]),
+                Fix("Find the springs the animals know", "Instinct", Act("reach", "the springs", t.pos), [Need("The animals' ways are hidden.", ("know", "safe food"))]),
+            ]), "drought", p, place=t.name, P=P)
+        if biome in ("swamp", "grassland") and any(w.biome_at(*q) == "swamp" for q in f.near_tiles(t.pos, 3)):
+            add(Problem(("marsh", t.name), f"Hold back the marsh from {t.name}", f"The marsh creeps up on {t.name}; the low fields are already mud.", 0.8, [
+                Fix("Soak up the worst of it", "Attention", Act("drain", "the fields", t.pos), [Need("You need something that drinks water.", have(("absorbent", 7)))]),
+                Fix("Dig channels to drain it", "Endurance", Act("dig", "channels", t.pos), [Need("The roots are tough; you need a sharp, hard tool.", have(("hard", 5), ("sharp", 5)))]),
+                Fix("Plant a hedge of reeds against it", "Craft", Act("plant", "a reed hedge", t.pos), [Need("The reeds must be tough and fibrous.", have(("fibrous", 6)))]),
+            ]), "marsh", p, place=t.name, P=P)
+        if any(math.dist(t.pos, q) <= 3 for q in w.river_at):
+            add(Problem(("course", t.name), f"Bring the water back to {t.name}", f"The river that fed {t.name} has jumped its bed in a flood.", 0.6, [
+                Fix("Dig the old bed open again", "Vigor", Act("dig", "the old bed", t.pos), [Need("You need a hard, sharp tool.", have(("hard", 6), ("sharp", 4)))]),
+                Fix("Dam the new course", "Craft", Act("build", "a dam", t.pos), [Need("A dam must be hard and keep water out.", have(("hard", 5), ("waterproof", 5)))]),
+            ]), "course", p, place=t.name, P=P)
+        grazers = [sp for sp in f.species if sp.temperament != "aggressive" and any(b in sp.biomes for b in (biome,))]
+        if grazers:
+            g = grazers[0]
+            add(Problem(("herd", t.name), f"Cure the herds of {t.name}", f"The {plural(g.short())} the {P} keep are coughing and falling.", 0.8, [
+                Fix("Treat the sick animals", "Empathy", Act("tend", "the herds", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
+                Fix("Fence the healthy ones away", "Craft", Act("build", "a fence", t.pos), [Need("A fence needs hard posts and lashings.", have(("hard", 5), ("fibrous", 4)))]),
+                Fix("Smell out what made them sick", "Smell", Act("search", "the pastures", t.pos), [Need("You must know which plants are safe.", ("know", "safe food"))]),
+            ]), "herd", p, place=t.name, P=P)
+            if g.size != "small":
+                add(Problem(("last", g.id), f"Save the last {plural(g.short())}", f"Hunters have taken all but a handful of the {plural(g.short())} near {t.name}.", 0.5, [
+                    Fix("Lead them to a safe valley", "Instinct", Act("lead", "the herd", lair(g) or t.pos), [Need("You must find where they shelter.", ("lair", g.id))]),
+                    Fix("Feed them through the hard months", "Endurance", Act("bring", "fodder", t.pos), [Need("The fodder must be filling.", have(("nutritious", 6)))]),
+                    Fix(f"Make the {P} swear to stop the hunt", "Presence", Act("talk", t.name, t.pos), [Need(f"The {P} must trust you.", ("trust", p))]),
+                ]), "last", p, place=t.name, P=P, thing=plural(g.short()))
+        if planet is not None and len(planet.moons) >= 2:
+            add(Problem(("eclipse", t.name), f"Keep {t.name} from panic in the great eclipse",
+                        f"The moons of this world will cross the sun soon; the {P} of {t.name} remember the last time.", 0.7, [
+                Fix("Light the town through the dark", "Craft", Act("bring", "lamps", t.pos), [Need("Lamps that will not go out: a cold light.", have(("glowing", 6)))]),
+                Fix("Keep bonfires burning all through it", "Endurance", Act("bring", "fuel", t.pos), [Need("You need something that burns long.", have(("flammable", 6)))]),
+                Fix("Tell them what the Ancients knew of the sky", "Memory", Act("talk", t.name, t.pos), [Need("Only the Ancients' word for it would calm them.", ("know", "the Ancient word"))]),
+            ]), "eclipse", p, place=t.name, P=P)
+        add(Problem(("bell", t.name), f"Mend the great bell of {t.name}",
+                    f"The {P} call the seasons with a bell; it cracked in the last frost, and they will not sow without it.", 0.45, [
+            Fix("Cast a new voice for the bell", "Craft", Act("bring", "a new bell", t.pos), [Need("A bell needs something that rings.", have(("resonant", 7)))]),
             Fix("Glue the crack shut", "Agility", Act("mend", "the bell", t.pos), [Need("The glue must be strong and hard when set.", have(("sticky", 6), ("hard", 4)))]),
-        ]))
+            Fix("Tune it by ear, crack and all", "Hearing", Act("mend", "the bell", t.pos), [Need("You need something soft to damp the crack.", have(("soft", 6)))]),
+        ]), "bell", p, place=t.name, P=P)
+        if n >= 2 and len(f.towns_of(p)) <= 2:
+            add(Problem(("tongue", p), f"Save the tongue of the {P}", f"The {P} are few now, and their young speak the {Q} tongue.", 0.6, [
+                Fix("Learn it from the last old speakers", "Tongues", Act("talk", "the old speakers", t.pos), [Need("They speak only to those they trust.", ("trust", p))]),
+                Fix("Carve its words in stone", "Craft", Act("carve", "the words", t.pos), [Need("You must know the tongue first.", ("know", f"tongue:{p}")), Need("You need a hard, sharp tool.", have(("hard", 5), ("sharp", 5)))]),
+                Fix("Teach the children their songs", "Presence", Act("talk", "the children", t.pos), [Need("You must know the tongue first.", ("know", f"tongue:{p}"))]),
+            ]), "tongue", p, place=t.name, P=P, Q=Q)
+        if n >= 2:
+            add(Problem(("exile", t.name), f"Bring the exile home to {t.name}", f"A {P} was cast out of {t.name} years ago and lives among the {Q}.", 0.4, [
+                Fix(f"Plead for the exile before the {P}", "Empathy", Act("talk", t.name, t.pos), [Need(f"The {P} must trust you.", ("trust", p))]),
+                Fix(f"Talk the {Q} into letting them go", "Tongues", Act("talk", f"the {Q}", f.town_pos((p + 1) % n)), [Need(f"You need the {Q} tongue.", ("know", f"tongue:{(p + 1) % n}"))]),
+                Fix("Bring a gift to buy the old crime back", "Presence", Act("bring", "a gift", t.pos), [Need(f"The {P} value what is {f.values(p)}.", have((f.values(p), 6)))]),
+            ]), "exile", p, place=t.name, P=P, Q=Q)
+        road = [q for q in f.path(t.pos)[-6:] if q in w.roads and w.biome_at(*q) in ("hills", "mountain")]
+        if road:
+            add(Problem(("slide", t.name), f"Clear the road to {t.name}", f"A landslide has buried the road to {t.name} in the {w.biome_at(*road[0])}.", 0.9, [
+                Fix("Dig the road clear", "Vigor", Act("dig", "the road", road[0]), [Need("The rocks need a hard tool.", have(("hard", 6)))]),
+                Fix("Rope a path across the slide", "Agility", Act("build", "a rope path", road[0]), [Need("The rope must be strong and stretch.", have(("fibrous", 5), ("elastic", 4)))]),
+                Fix("Find another way through the slopes", "Instinct", Act("reach", t.name, road[0]), [Need("Only the old ones remember the high paths.", ("know", "the ford"))]),
+            ]), "slide", p, place=t.name, P=P)
     for river in w.rivers:
-        bridges = [p for p in river.path if p in w.roads and p in f.reach]
+        bridges = [q for q in river.path if q in w.roads and q in f.reach]
         if bridges:
             b = bridges[0]
             t = f.nearest(f.towns, b)
-            out.append(Problem(("bridge", river.name), f"Rebuild the bridge over the {river.name}",
-                               f"The bridge near {t.name if t else 'the road'} fell in the spring flood; {t.name if t else 'the town'} is cut off.", 1.1, [
-                Fix("Rebuild it with beams and lashings", "Vigor", Act("build", "the bridge", b), [Need("Beams must be hard, lashings strong.", have(("hard", 5), ("fibrous", 5)))]),
+            add(Problem(("bridge", river.name), f"Rebuild the bridge over the {river.name}",
+                        f"The bridge near {t.name if t else 'the road'} fell in the spring flood; {t.name if t else 'the town'} is cut off.", 1.1, [
+                Fix("Rebuild it with beams and lashings", "Craft", Act("build", "the bridge", b), [Need("Beams must be hard, lashings strong.", have(("hard", 5), ("fibrous", 5)))]),
                 Fix("Run a ferry until it is rebuilt", "Intellect", Act("build", "a ferry", b), [Need("A ferry must float.", have(("buoyant", 6)))]),
-                Fix("Find the old ford the elders speak of", "Perception", Act("reach", "the ford", b), [Need("Only the old ones remember where it was.", ("know", "the ford"))]),
-            ]))
+                Fix("Find the old ford the elders speak of", "Memory", Act("reach", "the ford", b), [Need("Only the old ones remember where it was.", ("know", "the ford"))]),
+            ]), "bridge", f.people_of(t) if t else None, place=t.name if t else river.name, thing=river.name)
     for rn in f.ancient:
-        wet = any(math.dist(rn.pos, p) <= 3 for p in w.river_at) or w.biome_at(*rn.pos) in WET
+        wet = any(math.dist(rn.pos, q) <= 3 for q in w.river_at) or w.biome_at(*rn.pos) in WET
         if wet:
-            out.append(Problem(("flooded", rn.name), f"Reach the drowned halls of {rn.name}",
-                               "Your ship picked up a signal from under the water that fills the ruin.", 1.0, [
+            add(Problem(("flooded", rn.name), f"Reach the drowned halls of {rn.name}",
+                        "Your ship picked up a signal from under the water that fills the ruin.", 1.0, [
                 Fix("Float down through the halls", "Agility", Act("search", rn.name, rn.pos), [Need("You need something that floats you.", have(("buoyant", 7)))]),
-                Fix("Dig a channel and drain them", "Vigor", Act("dig", "a channel", rn.pos), [Need("The rock needs a hard, sharp tool.", have(("hard", 6), ("sharp", 4)))]),
-                Fix("Seal a pocket of air and dive", "Stealth", Act("search", rn.name, rn.pos), [Need("The seal must keep water out.", have(("waterproof", 7)))]),
-            ]))
-        out.append(Problem(("dark", rn.name), f"Find what calls from the depths of {rn.name}",
-                           "Your ship picked up a faint, patterned signal from the dark under the ruin.", 1.0, [
+                Fix("Dig a channel and drain them", "Endurance", Act("dig", "a channel", rn.pos), [Need("The rock needs a hard, sharp tool.", have(("hard", 6), ("sharp", 4)))]),
+                Fix("Seal a pocket of air and dive", "Courage", Act("search", rn.name, rn.pos), [Need("The seal must keep water out.", have(("waterproof", 7)))]),
+            ]), "flooded", place=rn.name)
+        P = f.name(f.people_of(f.nearest(f.towns, rn.pos))) if f.towns else "locals"
+        add(Problem(("dark", rn.name), f"Find what calls from the depths of {rn.name}",
+                    "Your ship picked up a faint, patterned signal from the dark under the ruin.", 1.0, [
             Fix("Light your way down", "Perception", Act("search", rn.name, rn.pos), [Need("Fire dies down there: you need a cold light.", have(("glowing", 6)))]),
-            Fix("Feel your way by the echoes", "Attention", Act("search", rn.name, rn.pos), [Need("You need something that rings true.", have(("resonant", 5)))]),
-            Fix("Open the singing door at the bottom", "Intellect", Act("read", "the door", rn.pos), [Need("The door answers only to the Ancients' word.", ("know", "the Ancient word"))]),
-        ]))
+            Fix("Feel your way by the echoes", "Hearing", Act("search", rn.name, rn.pos), [Need("You need something that rings true.", have(("resonant", 5)))]),
+            Fix("Open the singing door at the bottom", "Memory", Act("read", "the door", rn.pos), [Need("The door answers only to the Ancients' word.", ("know", "the Ancient word"))]),
+        ]), "dark", place=rn.name, P=P)
+        add(Problem(("machine", rn.name), f"Quiet the machine waking under {rn.name}", "The ground hums around the ruin, louder every night.", 0.7, [
+            Fix("Find its heart by the hum", "Hearing", Act("search", rn.name, rn.pos), [Need("Down there you need a light that does not burn the air.", have(("glowing", 5)))]),
+            Fix("Speak the word that puts it to sleep", "Memory", Act("read", "the machine", rn.pos), [Need("Only the Ancients' word would reach it.", ("know", "the Ancient word"))]),
+            Fix("Jam its works", "Craft", Act("jam", "the machine", rn.pos), [Need("You need something hard and something sticky.", have(("hard", 6), ("sticky", 5)))]),
+        ]), "machine", place=rn.name, P=P)
+    for st in f.stones:
+        t = f.nearest(f.towns, st.pos)
+        if t is not None:
+            p = f.people_of(t)
+            add(Problem(("map", st.name), f"Read the map on {st.name}", f"The stone {st.name} shows a map, half worn away.", 0.6, [
+                Fix("Read what is left", "Intellect", Act("read", st.name, st.pos), [Need("It is written in the Ancients' signs.", ("know", "the Ancient word"))]),
+                Fix("Rub the worn half onto cloth", "Craft", Act("copy", st.name, st.pos), [Need("You need soft cloth and something that stains.", have(("soft", 5), ("absorbent", 4)))]),
+                Fix(f"Ask the {f.name(p)} what their grandmothers said", "Memory", Act("talk", t.name, t.pos), [Need(f"The {f.name(p)} must trust you.", ("trust", p))]),
+            ]), "map", p, place=st.name, P=f.name(p))
     pairs: dict[tuple[int, int], list] = {}
     for s in w.settlements:
         if s.fallen is not None and s.fallen_to is not None and s.fallen_to != s.culture:
@@ -356,23 +552,34 @@ def problems(f: Facts, r: random.Random, lair=None) -> list[Problem]:
             continue
         fire = max(fires, key=lambda s: s.fallen)
         A, B = f.name(a), f.name(b)
-        out.append(Problem(("feud", a, b), f"End the feud between the {A} and the {B}",
-                           f"In year {fire.fallen} the {f.name(fire.fallen_to)} burned {fire.name}; the roads between them are still empty.", 1.5, [
+        add(Problem(("feud", a, b), f"End the feud between the {A} and the {B}",
+                    f"In year {fire.fallen} the {f.name(fire.fallen_to)} burned {fire.name}; the roads between them are still empty.", 1.5, [
             Fix("Bring both elders to one fire", "Presence", Act("talk", "both elders", f.town_pos(a)), [Need(f"The {A} must trust you.", ("trust", a)), Need(f"So must the {B}.", ("trust", b))]),
-            Fix("Seal the peace with gifts", "Presence", Act("bring", "gifts", f.town_pos(b)), [Need(f"The {A} value what is {f.values(a)}.", have((f.values(a), 6))),
-                                                                           Need(f"The {B} value what is {f.values(b)}.", have((f.values(b), 6)))]),
+            Fix("Seal the peace with gifts", "Empathy", Act("bring", "gifts", f.town_pos(b)), [Need(f"The {A} value what is {f.values(a)}.", have((f.values(a), 6))),
+                                                                       Need(f"The {B} value what is {f.values(b)}.", have((f.values(b), 6)))]),
             Fix(f"Show both what really burned {fire.name}", "Intellect", Act("search", fire.name, fire.pos),
                 [Need("The ashes are cold and the night is long.", have(("glowing", 4))), Need(f"The record is in the {f.name(fire.culture)} tongue.", ("know", f"tongue:{fire.culture}"))]),
-        ]))
+        ]), "feud", a, place=f.towns_of(a)[0].name, P=A, Q=B)
+        add(Problem(("wedding", a, b), f"See a {A} and a {B} married", f"A {A} and a {B} want to marry; their peoples still remember {fire.name}.", 0.6, [
+            Fix("Speak for them before both elders", "Presence", Act("talk", "both elders", f.town_pos(a)), [Need(f"The {A} must trust you.", ("trust", a)), Need(f"So must the {B}.", ("trust", b))]),
+            Fix("Bring the bride-gifts both peoples demand", "Empathy", Act("bring", "gifts", f.town_pos(b)), [Need(f"The {B} value what is {f.values(b)}.", have((f.values(b), 6)))]),
+            Fix("Keep the peace at the feast", "Calm", Act("talk", "the guests", f.town_pos(a)), [Need(f"You must speak the {B} tongue.", ("know", f"tongue:{b}"))]),
+        ]), "wedding", a, place=f.towns_of(a)[0].name, P=A, Q=B)
     for s in f.fallen:
         if f.towns_of(s.culture):
-            out.append(Problem(("rebuild", s.name), f"Help the {f.name(s.culture)} rebuild {s.name}",
-                               f"{s.name} burned in year {s.fallen}; its people still sing about it.", 0.9, [
+            P = f.name(s.culture)
+            add(Problem(("rebuild", s.name), f"Help the {P} rebuild {s.name}",
+                        f"{s.name} burned in year {s.fallen}; its people still sing about it.", 0.9, [
                 Fix("Raise new walls", "Vigor", Act("build", "walls", s.pos), [Need("Walls need hard stone and a mortar that sticks.", have(("hard", 6), ("sticky", 5)))]),
-                Fix("Roof the old hall first", "Agility", Act("build", "a roof", s.pos), [Need("A roof must shed the rain.", have(("waterproof", 6), ("fibrous", 4)))]),
+                Fix("Roof the old hall first", "Craft", Act("build", "a roof", s.pos), [Need("A roof must shed the rain.", have(("waterproof", 6), ("fibrous", 4)))]),
                 Fix(f"Win back the right to it from the {f.name(s.fallen_to)}", "Presence", Act("talk", f"the {f.name(s.fallen_to)}", f.town_pos(s.fallen_to)),
                     [Need(f"The {f.name(s.fallen_to)} still hold it was theirs to burn.", ("trust", s.fallen_to))]),
-            ]))
+            ]), "rebuild", s.culture, place=s.name, P=P)
+            add(Problem(("tomb", s.name), f"Lay the dead of {s.name} to rest", f"Robbers broke the tombs of {s.name}; the bones lie in the open.", 0.6, [
+                Fix("Gather the bones and burn sweet herbs", "Calm", Act("tend", "the tombs", s.pos), [Need("The rites need something sweet-smelling.", have(("scented", 6)))]),
+                Fix("Seal the tombs again", "Craft", Act("seal", "the tombs", s.pos), [Need("The seal must set hard.", have(("hard", 5), ("sticky", 5)))]),
+                Fix(f"Sing the {P} dead-songs over them", "Tongues", Act("talk", "the dead", s.pos), [Need(f"You need the {P} tongue.", ("know", f"tongue:{s.culture}"))]),
+            ]), "tomb", s.culture, place=s.name, P=P)
     return out
 
 
@@ -446,7 +653,7 @@ class Engine:
                     break
                 if need.key in above or need.key == key:
                     how.buts.append(But(f"{self.say(need.text)} But that is what you are trying to get: a circle.", circular=True,
-                                        stat=self.r.choice(["Presence", "Intellect", "Luck"]), dc=5))
+                                        stat=self.r.choice(["Presence", "Intellect", "Luck", "Calm", "Courage"]), dc=5))
                     continue
                 how.buts.append(But(self.say(need.text), self.what(need.key, depth + 1, above + (key,))))
         return wid
@@ -478,12 +685,12 @@ class Engine:
                 break
         if len(reqs) == 2:
             (p1, n1), (p2, _n2) = reqs
-            fixes.append(Fix(f"Bind something {p1} to something {p2}", "Intellect", Act("craft", req_text(reqs)),
+            fixes.append(Fix(f"Bind something {p1} to something {p2}", "Craft", Act("craft", req_text(reqs)),
                              [Need(f"The {p1} part must be {p1} {n1} at least.|You still need a {p1} base.|Start with something {p1}.", have(reqs[0])),
                               Need(f"Then it wants something {p2}.|It is no good without something {p2} to hold it.|"
                                    f"The other half: something {p2}.", have(reqs[1]))]))
         if not fixes:
-            fixes.append(Fix(f"Search the wild for anything {req_text(reqs)}", "Luck", Act("search", "the wild")))
+            fixes.append(Fix(f"Search the wild for anything {req_text(reqs)}", "Instinct", Act("search", "the wild")))
         names = ", ".join(m.text() for m in ok[:3]) or "nothing on this planet alone"
         return f"Get something {req_text(reqs)}", f"On this planet: {names}.", fixes
 
@@ -495,7 +702,7 @@ class Engine:
             pos = spots[0] if spots else None
             needs = []
             if pos is None:
-                return Fix(f"Find where the {m.name} grow", "Luck", Act("search", "the wild"))
+                return Fix(f"Find where the {m.name} grow", "Smell", Act("search", "the wild"))
             if m.props.get("toxic", 0) >= 6:
                 needs.append(Need(f"The {m.name} burn bare skin.", have(("waterproof", 4))))
             for s in f.hunters_near(pos, 2)[:1]:
@@ -517,16 +724,16 @@ class Engine:
         c = f.peoples[p]
         t = (f.towns_of(p) or f.towns)[0]
         fixes = [
-            Fix(f"Bring the {c.name} a gift", "Presence", Act("bring", "a gift", t.pos),
+            Fix(f"Bring the {c.name} a gift", "Empathy", Act("bring", "a gift", t.pos),
                 [Need(f"The {c.name} live in {c.homes}: they prize what is {f.values(p)}.", have((f.values(p), 6)))]),
-            Fix(f"Speak to the {c.name} in their tongue", "Intellect", Act("talk", t.name, t.pos), [Need("You do not know it.|Their words still sound like birds to you.|Signs and smiles go only so far.", ("know", f"tongue:{p}"))]),
-            Fix(f"Honour their custom: they {c.customs[0]}", "Presence", Act("talk", t.name, t.pos)),
+            Fix(f"Speak to the {c.name} in their tongue", "Tongues", Act("talk", t.name, t.pos), [Need("You do not know it.|Their words still sound like birds to you.|Signs and smiles go only so far.", ("know", f"tongue:{p}"))]),
+            Fix(f"Honour their custom: they {c.customs[0]}", "Empathy", Act("talk", t.name, t.pos)),
         ]
         own = [k for k in (("well", t.name), ("fever", t.name), ("cold", t.name), ("bell", t.name)) if k in self.problem_keys]
         if own:
             k = own[0]
             pr = self.problem_by[k]
-            fixes.append(Fix(f"Help {t.name} first", "Vigor", Act("talk", t.name, t.pos), [Need(pr.why, k)]))
+            fixes.append(Fix(f"Help {t.name} first", "Endurance", Act("talk", t.name, t.pos), [Need(pr.why, k)]))
         return f"Win the trust of the {c.name}", f"{c.race.description()} They {c.customs[1]}.", fixes
 
     def rule_know(self, what: str) -> tuple[str, str, list[Fix]]:
@@ -535,11 +742,11 @@ class Engine:
             p = int(what.split(":")[1])
             c = f.peoples[p]
             t = (f.towns_of(p) or f.towns)[0]
-            fixes = [Fix(f"Listen in the market of {t.name} for days", "Attention", Act("wait", "in the market", t.pos), [Need("They fall silent when a stranger listens.|"
+            fixes = [Fix(f"Listen in the market of {t.name} for days", "Hearing", Act("wait", "in the market", t.pos), [Need("They fall silent when a stranger listens.|"
                                                                                                                                "Nobody speaks freely in front of an off-worlder.", ("trust", p))])]
             signs = [s for s in f.signs if s.culture == p]
             if signs:
-                fixes.append(Fix("Puzzle out their signposts against the places you know", "Intellect", Act("read", "a signpost", signs[0].pos)))
+                fixes.append(Fix("Puzzle out their signposts against the places you know", "Memory", Act("read", "a signpost", signs[0].pos)))
             fixes.append(Fix(f"Travel with a {c.name} caravan", "Presence", Act("reach", "the caravan road", f.road_near(t.pos)),
                              [Need(f"The {c.name} caravans carry no passengers for free.|The caravan master wants a gift first.",
                                    have((f.values(p), 4)))]))
@@ -549,23 +756,23 @@ class Engine:
                          [Need("The carving is worn almost smooth: only a rubbing would bring it out.|"
                                "Wind has sanded the signs flat; you need something soft to take a rubbing.", have(("soft", 4)))])
                      for st in f.stones[:2]]
-            fixes.append(Fix("Listen to the hum of the ruin at night", "Attention", Act("wait", "a night in the ruin", f.ancient[0].pos if f.ancient else None),
+            fixes.append(Fix("Listen to the hum of the ruin at night", "Hearing", Act("wait", "a night in the ruin", f.ancient[0].pos if f.ancient else None),
                              [Need("Nights in the ruin are black as pitch.|No fire burns long down there.", have(("glowing", 4)))]))
             if f.peoples:
                 singers = self.r.randrange(len(f.peoples))
-                fixes.append(Fix("Ask the people who still keep the old songs", "Presence", Act("talk", "the singers", f.town_pos(singers)),
+                fixes.append(Fix("Ask the people who still keep the old songs", "Memory", Act("talk", "the singers", f.town_pos(singers)),
                                  [Need("The songs are not sung for strangers.", ("trust", singers))]))
             return "Learn the word that opens the Ancients' doors", "It is carved on the standing stones, if anyone could read them.", fixes
         if what == "safe food":
             return "Find out which plants are safe", "Some look alike, and one kind kills.", [
-                Fix("Taste a little of each, and wait", "Luck", Act("eat", "a little of each"),
+                Fix("Taste a little of each, and wait", "Smell", Act("eat", "a little of each"),
                     [Need("One of them might kill you: keep a remedy at hand.", have(("healing", 4)))]),
                 Fix("Watch what the grazers eat", "Perception", Act("wait", "near a herd")),
             ]
         return f"Find out about {what}", "Only the old ones remember.", [
-            Fix("Ask the oldest in the nearest town", "Presence", Act("talk", "the elders", f.town_pos(self.people_near())),
+            Fix("Ask the oldest in the nearest town", "Empathy", Act("talk", "the elders", f.town_pos(self.people_near())),
                 [Need("The elders talk only to friends.", ("trust", self.people_near()))]),
-            Fix("Search the old maps of the signposts", "Intellect", Act("read", "the signposts", f.signs[0].pos if f.signs else None),
+            Fix("Search the old maps of the signposts", "Memory", Act("read", "the signposts", f.signs[0].pos if f.signs else None),
                 [Need("The maps are in a tongue you do not read.", ("know", f"tongue:{self.people_near()}"))]),
             Fix("Walk the banks until you find it", "Perception", Act("search", "the banks")),
         ]
@@ -581,11 +788,11 @@ class Engine:
         when = "after dark" if s.active == "night" else "at first light"
         hours = "at any hour" if s.active == "any" else f"by {s.active}"
         fixes = [
-            Fix(f"Follow the {s.short()} tracks through the {biome}", "Perception", Act("reach", f"the {biome}", lair)),
+            Fix(f"Follow the {s.short()} tracks through the {biome}", "Smell", Act("reach", f"the {biome}", lair)),
             Fix(f"Wait for the {s.short()} {when} and follow it home", "Stealth", Act("wait", f"in the {biome}", lair)),
         ]
         if s.temperament == "aggressive":
-            fixes.append(Fix(f"Bait the {s.short()} with something it loves", "Intellect", Act("wait", "by the bait", lair),
+            fixes.append(Fix(f"Bait the {s.short()} with something it loves", "Instinct", Act("wait", "by the bait", lair),
                              [Need(f"The {s.short()} follows its nose before its eyes.|Bait needs a smell that carries.|"
                                   f"Meat alone will not draw a {s.short()}: it wants something sharper on the wind.", have(("scented", 4)))]))
         else:
@@ -597,9 +804,9 @@ class Engine:
         s = next(x for x in self.f.species if x.id == sid)
         return f"Get past the {s.short()}", f"A {s.size}, {s.temperament} {s.short()} with {s.coat}.", [
             Fix(f"Slip past the {s.short()} while it hunts elsewhere", "Stealth", Act("wait", "for your moment")),
-            Fix(f"Fight your way past the {s.short()}", "Vigor", Act("defeat", f"the {s.short()}"), [Need(f"Its {s.coat} turns a knife.|Bare hands will not do against a {s.size} {s.short()}.|"
+            Fix(f"Fight your way past the {s.short()}", "Courage", Act("defeat", f"the {s.short()}"), [Need(f"Its {s.coat} turns a knife.|Bare hands will not do against a {s.size} {s.short()}.|"
                                                                       "You need an edge that bites.", have(("sharp", 5)))]),
-            Fix(f"Mask your smell from the {s.short()}", "Intellect", Act("craft", "a mask of smells"), [Need(f"The {s.short()} knows your smell by now.|Your own smell must be buried under a stronger one.|"
+            Fix(f"Mask your smell from the {s.short()}", "Stealth", Act("craft", "a mask of smells"), [Need(f"The {s.short()} knows your smell by now.|Your own smell must be buried under a stronger one.|"
                       "Off-world skin smells like nothing here, and that alone gives you away.", have(("scented", 5)))]),
         ]
 
@@ -607,8 +814,8 @@ class Engine:
         river = next(r for r in self.world.rivers if r.name == name)
         mid = river.path[len(river.path) // 2]
         return f"Cross the {name}", "It is wide and fast.", [
-            Fix(f"Ford the {name} where it runs shallow", "Vigor", Act("reach", f"the {name}", mid)),
-            Fix(f"Build a raft for the {name}", "Intellect", Act("craft", "a raft"), [Need(f"The {name} would swallow plain wood.|A raft wants something that floats high.|"
+            Fix(f"Ford the {name} where it runs shallow", "Endurance", Act("reach", f"the {name}", mid)),
+            Fix(f"Build a raft for the {name}", "Craft", Act("craft", "a raft"), [Need(f"The {name} would swallow plain wood.|A raft wants something that floats high.|"
                                                                             "Whatever you lash together must ride the current.", have(("buoyant", 5)))]),
             Fix(f"Swing across the {name} on a line", "Agility", Act("craft", "a line"), [Need("The line must hold your weight.|A line across that water must stretch, not snap.|"
                                                                                        "Rope of grass would snap at the first swing.", have(("fibrous", 5), ("elastic", 3)))]),
@@ -618,23 +825,23 @@ class Engine:
         pl = self.world.planet
         thin = pl is not None and pl.air == "thin"
         return f"Get over the {pl.rock + ' ' if pl else ''}mountains", "The passes are high" + (" and the air is thin." if thin else "."), [
-            Fix("Climb straight over", "Vigor", Act("reach", "the ridge", rid), [Need("Your body is new and the cold is deep.", have(("warm", 5)))] if thin else []),
-            Fix("Find the pass the caravans use", "Perception", Act("reach", "the pass", rid)),
+            Fix("Climb straight over", "Endurance", Act("reach", "the ridge", rid), [Need("Your body is new and the cold is deep.", have(("warm", 5)))] if thin else []),
+            Fix("Find the pass the caravans use", "Instinct", Act("reach", "the pass", rid)),
             Fix("Rope up the cliff", "Agility", Act("craft", "a rope"), [Need("A rope must be strong and give a little.", have(("fibrous", 5), ("elastic", 4)))]),
         ]
 
     def rule_journey(self) -> tuple[str, str, list[Fix]]:
         return "Get ready for a long road", "Food and strength run out on the way.", [
             Fix("Carry food that keeps", "Perception", Act("gather", "food"), [Need("It must be filling.", have(("nutritious", 6)))]),
-            Fix("Go light and hunt on the way", "Agility", Act("wait", "on the way")),
+            Fix("Go light and hunt on the way", "Instinct", Act("wait", "on the way")),
             Fix("Go by the roads, from village to village", "Presence", Act("reach", "the road")),
         ]
 
 
-def generate(world: World, species: list[Species], event_seed: int) -> Quest:
-    """The run's one quest: a problem of the planet, drawn by weight, grown into a graph."""
+def generate(world: World, species: list[Species], event_seed: int, done: frozenset = frozenset()) -> Quest:
+    """The run's one quest: a problem of the planet, drawn by weight, grown into a graph. `done`: keys settled before."""
     e = Engine(world, species, event_seed)
-    probs = problems(e.f, e.r, e.lair)
+    probs = problems(e.f, e.r, e.lair, done) or problems(e.f, e.r, e.lair)
     if not probs:
         raise ValueError("this planet offers no problem to build a quest on")
     e.problem_keys = {pr.key for pr in probs}
@@ -650,7 +857,7 @@ def generate(world: World, species: list[Species], event_seed: int) -> Quest:
         pr = options.pop(i)
         e.reset()
         root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)
-        q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows, {m.id: m for m in e.f.materials})
+        q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows, {m.id: m for m in e.f.materials}, pr)
         score = (q.cost() >= 3, len(q.whats) >= MIN_WHATS, len(q.whats))
         if best is None or score > best_score:
             best, best_score = q, score
