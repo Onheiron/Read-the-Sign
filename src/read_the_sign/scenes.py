@@ -211,10 +211,12 @@ class WorldScene(Scene):
                 if sp is None or tile not in seen or tile == self.pos:
                     continue
                 r = rng.stream(self.state.event_seed, "doing", k["id"], str(self.state.roll_count))
+                if self.cycle and self.codex is not None:
+                    self.know_species(sp)
                 data = {
                     "vague": sp.vague(), "look": sp.look(), "short": sp.short(), "name": self._creature_name(sp),
                     "doing": r.choice(DOING[sp.temperament]), "known": sp.id in self.state.known_species,
-                    "creature": k["id"],
+                    "creature": k["id"], "named": self.cycle and self.codex is not None,
                 }
                 facts.append(
                     Fact(f"creature:{k['id']}", "creature", sp.id, self.world.direction_to(self.pos, tile),
@@ -551,6 +553,15 @@ class WorldScene(Scene):
             out.append(Action("Read your encyclopedia", self._encyclopedia))
         out.append(Action("Check yourself and your journal", self._sheet))
         return out
+
+    def know_species(self, sp) -> None:
+        """Seeing an animal is enough to know its name; its look and ways go into the encyclopedia."""
+        if sp.id in self.state.known_species or sp.id == "machine":
+            return
+        self.state.known_species.append(sp.id)
+        when = sp.active if sp.active != "any" else "day and night"
+        self.codex.add(f"animal:{sp.id}", self._creature_name(sp).capitalize(),
+                       f"{sp.look().capitalize()}; {sp.temperament}; active by {when}.")
 
     def _creature_name(self, sp) -> str:
         if self.codex is not None and sp.id != "machine":

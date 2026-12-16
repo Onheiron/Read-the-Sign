@@ -175,7 +175,9 @@ def _creature_clause(g: Group) -> str:
     f = g.facts[0]
     known = f.data.get("known")
     noun = f.data["look"] if (g.detailed or known) else f.data["vague"]
-    if known:
+    if f.data.get("named"):
+        noun = f"a {f.data['name']}"  # you know what it is: its look is in the encyclopedia
+    elif known:
         noun = f"{noun} (a {f.data['name']})"
     doing = f.data["doing"] if (g.detailed or known) else "moves"
     verb = f"is {doing}" if doing != "moves" else "moves"

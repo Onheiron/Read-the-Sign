@@ -62,21 +62,17 @@ def test_a_far_sun_drifts_into_the_night_over_the_year():
     assert lit and dark  # some nights are lit, some are dark: it depends on the time of year
 
 
-def test_plants_are_described_once_then_named():
+def test_plants_are_named_on_sight_and_kept_in_the_encyclopedia():
     w = World(4)
     st = RunState(build_seed=4, event_seed=1, character={"race": w.cultures[0].name})
     codex = Codex(st, w, generate_flora(w))
     assert len(codex.flora) >= 30
     land = [(x, y) for y in range(w.height) for x in range(w.width) if w.biome_at(x, y) in ("forest", "grassland", "jungle")]
     tile = land[0]
-    first = " ".join(codex.here(tile, random.Random(0), False))
-    assert codex.plant_name(codex.cover(tile)[0]).split()[0] in first and "Grows" not in first
-    codex.here(tile, random.Random(0), False)  # the plant beneath gets its own first look
-    again = " ".join(codex.here(tile, random.Random(0), False))
-    assert codex.cover(tile)[0].trait not in again
     main, _ = codex.cover(tile)
-    assert codex.plant_name(main) in again.lower()
-    assert codex.lines()
+    first = " ".join(codex.here(tile, random.Random(0), False))
+    assert codex.plant_name(main) in first.lower() and main.trait not in first  # named, not described
+    assert any(main.trait in line for line in codex.lines())  # the look is in the encyclopedia
 
 
 def test_woods_differ_across_the_planet():

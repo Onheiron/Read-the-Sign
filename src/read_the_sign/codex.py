@@ -75,16 +75,20 @@ class Codex:
         return f"{self.word(p.id)} {p.kind}"
 
     def ref(self, p: Plant) -> str:
-        """How a plant is called: by name once you know it, by its look until then."""
-        return self.plant_name(p) if self.known(p.id) else p.short()
+        """How a plant is called: by its name, which your body knows the moment you see it (Carlo: no naming scenes).
+
+        Seeing it is enough to put it in the encyclopedia, with its look and what it does."""
+        self.meet(p)
+        return self.plant_name(p)
 
     def meet(self, p: Plant) -> str | None:
-        """First close look at a plant: describe it in full and name it. None if already known."""
+        """The first sight of a plant goes into the encyclopedia. Nothing is said: you know what it is."""
         if self.known(p.id):
             return None
         name = self.plant_name(p)
         where = ", ".join(sorted(set(p.biomes)))
         self.add(p.id, cap(name), f"{cap(p.look())}; {p.trait}. Grows in: {where}.")
+        return None
         r = random.Random(f"{p.id}-{self.language.seed}")
         look = r.choice([f"Up close, these {p.look()} are strange: {p.trait}.",
                          f"You crouch by the {p.look()}. {cap(p.trait)}.",

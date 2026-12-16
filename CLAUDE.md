@@ -41,8 +41,9 @@ Decisions so far:
   Moves are short (≤ 2 tiles) and concise ("Walk to the village", "Reach the hills", "Enter the od
   trees"), every action shows its cost in hours. Compass directions belong in descriptions, not labels.
   No standing "forage here": staying put means searching (1h + 1 attention), which also opens a find.
-- **Never repeat descriptions**: a plant or animal is described in full once, then called by the name
-  your avatar's people give it; the encyclopedia keeps observations and other peoples' names. Sky,
+- **Names on sight** (Carlo, 2026-12-16, replaces "described once, then named"): you know what things are called the
+  moment you see them; descriptions only name them, the encyclopedia keeps their looks, traits and other peoples' names
+  (`Codex.ref` registers a plant on sight, `WorldScene.know_species` an animal; combat uses the same name). Sky,
   season and air are told only when they change; an unchanged view says "nothing has changed".
 - Suns follow real geometry: day and night from rotation and the main sun; a close companion rises and
   sets just ahead of/behind it; a far companion drifts round the clock once a year and can light the

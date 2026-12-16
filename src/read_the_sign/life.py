@@ -33,8 +33,11 @@ class CombatScene(Scene):
         self.round = 0
         self.guarding = False
         self.edge = 0.0  # bonus to the next strike
+        named = getattr(back, "cycle", False) and getattr(back, "codex", None) is not None and species.id != "machine"
+        self.name = back._creature_name(species) if named else species.short()
+        self.full = f"a {species.size} {self.name}" if named else species.look()
         if ambush:
-            self.write(f"The {species.short()} lunges at you!")
+            self.write(f"The {self.name} lunges at you!")
             self._creature_turn()
 
     @property
@@ -58,7 +61,7 @@ class CombatScene(Scene):
             state = f"It looks {health_words(self.creature['hp'], hp_max)}."
         else:
             state = "You cannot tell how hurt it is."
-        return f"You face {s.look()}. {state} You are {health_words(self.state.hp, c.hp_max)}."
+        return f"You face {self.full}. {state} You are {health_words(self.state.hp, c.hp_max)}."
 
     def actions(self) -> list[Action]:
         return [
@@ -78,7 +81,7 @@ class CombatScene(Scene):
             if crit:
                 damage *= 2
             self.creature["hp"] -= damage
-            self.write(("A perfect blow! " if crit else "") + f"You hit the {self.species.short()}.")
+            self.write(("A perfect blow! " if crit else "") + f"You hit the {self.name}.")
         else:
             self.write("You miss.")
         if self.creature["hp"] <= 0:
@@ -112,15 +115,15 @@ class CombatScene(Scene):
                 damage = max(0, damage // 2)
             damage = max(0, damage - items.bonus(self.state.inventory, "shield"))
             self.state.hp -= damage
-            self.write(f"The {self.species.short()} hits you{' (your guard takes the worst of it)' if self.guarding else ''}.")
+            self.write(f"The {self.name} hits you{' (your guard takes the worst of it)' if self.guarding else ''}.")
         else:
-            self.write(f"The {self.species.short()} misses.")
+            self.write(f"The {self.name} misses.")
         self.guarding = False
         if self.state.hp <= 0:
             self.state.hp = 0
-            self.write(f"You fall. The last thing you see is {self.species.look()} standing over you.")
+            self.write(f"You fall. The last thing you see is {self.full} standing over you.")
             self.state.over = True
-            self.state.journal.append(f"Killed by {self.species.look()}.")
+            self.state.journal.append(f"Killed by {self.full}.")
         return None
 
     def _remove_creature(self) -> None:
@@ -129,8 +132,8 @@ class CombatScene(Scene):
     def _win(self) -> Scene:
         self._remove_creature()
         self.state.turn += 1
-        self.write(f"The {self.species.short()} falls still.")
-        line = f"Defeated {self.species.look()}."
+        self.write(f"The {self.name} falls still.")
+        line = f"Defeated {self.full}."
         self.state.journal.append(line)
         notify = getattr(self.back, "notify", None)
         if notify:
@@ -141,7 +144,7 @@ class CombatScene(Scene):
             queue = getattr(self.back, "queue_find", None)
             if queue is not None:
                 base = {"small": 2, "medium": 4, "large": 6}[self.species.size]
-                self.back._find_meat = (self.species.short(), base) if self.species.id != "machine" else None
+                self.back._find_meat = (self.name, base) if self.species.id != "machine" else None
                 self.back._find_beast = self.species if self.species.id != "machine" else None
                 self.state.claimed.append(f"killed:{self.creature['id']}")
                 queue(SIZES[self.species.size]["reward"], f"fight:{self.state.roll_count}:{self.creature['id']}",
