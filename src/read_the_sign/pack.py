@@ -22,6 +22,36 @@ def add_item(state: RunState, write: Write, item: dict) -> bool:
     return True
 
 
+def auto_eat(state: RunState, hungry_at: int = 3) -> list[str]:
+    """On the move you eat when you get hungry, never food you are not sure of, and wasting as little as you can:
+    the biggest meal that still fits in your stomach, or else the smallest you have."""
+    out = []
+    while state.food <= hungry_at:
+        room = survival.FULL - state.food
+        meals = []
+        for it in state.inventory:
+            if it["id"] == "food" and it.get("safe"):
+                meals.append((it["food"], it))
+            elif it["id"] == "rations":
+                meals.append((items.amount("rations", it["rarity"]), it))
+        if not meals:
+            if any(it["id"] == "food" for it in state.inventory) and "Hungry, but" not in " ".join(out):
+                out.append("Hungry, but all the food you carry is food you are not sure of. You leave it be.")
+            break
+        fits = [m for m in meals if m[0] <= room]
+        amount, it = max(fits, key=lambda m: m[0]) if fits else min(meals, key=lambda m: m[0])
+        state.food = min(survival.FULL, state.food + amount)
+        if it["id"] == "rations":
+            it["uses"] -= 1
+            if it["uses"] <= 0:
+                state.inventory.remove(it)
+            out.append(f"On the way you eat some of your rations (+{amount} food).")
+        else:
+            state.inventory.remove(it)
+            out.append(f"On the way you eat the {it['name']} (+{amount} food).")
+    return out
+
+
 def food_from_plant(p: Plant, state: RunState, codex=None) -> dict:
     known = f"safe:{p.id}" in state.knowledge
     label = codex.ref(p) if codex is not None else p.short()

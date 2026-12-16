@@ -36,8 +36,10 @@ from .world import World
 DEGREES = ["epic failure", "failure", "neutral", "success", "epic success"]
 DC = 16
 HOMES = {"small": 6, "medium": 4, "large": 2}
-ROAD_HOURS = 0.6
-TILE_HOURS = {"mountain": 3.0, "peak": 4.0, "swamp": 2.0, "jungle": 2.0, "forest": 1.4, "taiga": 1.4, "hills": 1.3, "desert": 1.5}
+ROAD_HOURS = 1.2  # hours per tile: twice the old pace, so a trip eats food and daylight
+TILE_HOURS = {"mountain": 6.0, "peak": 8.0, "swamp": 4.0, "jungle": 4.0, "forest": 2.8, "taiga": 2.8, "hills": 2.6, "desert": 3.0}
+OPEN_HOURS = 2.0
+ACT_HOURS = 3  # talking, searching, reading a stone
 WOODS = ("forest", "jungle", "taiga", "swamp")
 
 
@@ -98,7 +100,7 @@ def herd_pos(world: World, herd: Herd, turn: int) -> tuple[int, int]:
 
 # --- the way --------------------------------------------------------------------
 def tile_hours(world: World, t: tuple[int, int]) -> float:
-    return ROAD_HOURS if t in world.roads else TILE_HOURS.get(world.biome_at(*t), 1.0)
+    return ROAD_HOURS if t in world.roads else TILE_HOURS.get(world.biome_at(*t), OPEN_HOURS)
 
 
 def route(world: World, start: tuple[int, int], goal: tuple[int, int]) -> list[tuple[int, int]]:
@@ -287,7 +289,7 @@ class Events:
         self.s.write(f"You lose the {items.name(item)}: {what}.")
 
     def wait(self, h: int) -> None:
-        self.s.state.turn += h
+        self.s.state.turn += 2 * h
 
     def find(self, source: str, key: str, intro: str, shift: int = 0) -> None:
         self.s.queue_find(source, key, intro, shift)
@@ -359,7 +361,7 @@ class Events:
                     self.find("wild", self.key("ford"), "Something bright lies in the shallows.", 0)
 
         def around(_d: int):
-            self.s.write(f"You walk the bank until the {river.name} narrows. It costs you three hours.")
+            self.s.write(f"You walk the bank until the {river.name} narrows. It costs you six hours.")
             self.wait(3)
 
         rope = self.has("rope") + 2 * (self.material("fibrous") >= 5)
@@ -370,7 +372,7 @@ class Events:
             opts.append(Option("Tie a line and cross on it", "Agility", wade, rope + 2, "a line"))
         if floats:
             opts.append(Option("Float across on what you carry", "Agility", wade, floats + 2, "something that floats"))
-        opts.append(Option("Walk round (3h)", None, around))
+        opts.append(Option("Walk round (6h)", None, around))
         return Encounter(f"The {river.name}", f"The {river.name} runs fast and deep across your way, and there is no bridge here.", opts)
 
     def robbers(self) -> Encounter:
@@ -478,7 +480,7 @@ class Events:
                 self.s.write("You walk in circles for hours and come out somewhere you do not know.")
             elif d == 2:
                 self.wait(1)
-                self.s.write("It takes you an hour to find your bearings.")
+                self.s.write("It takes you two hours to find your bearings.")
             else:
                 self.s.write("You find the way again.")
                 if d == 4:
@@ -542,7 +544,7 @@ class Events:
                 st.energy = max(0, st.energy - 2)
                 self.wait(6 if d == 0 else 4)
             elif d == 2:
-                self.s.write("Your stomach turns for an hour, then settles.")
+                self.s.write("Your stomach turns for two hours, then settles.")
                 self.wait(1)
             else:
                 self.s.write("You shake it off.")
@@ -565,7 +567,7 @@ class Events:
             self.wait(1)
 
         return Encounter("Something off the path", "Something catches the light a little way off the path.", [
-            Option("Search for it (1h)", "Perception", search),
+            Option("Search for it (2h)", "Perception", search),
             Option("Leave it", None, lambda d: None),
         ])
 

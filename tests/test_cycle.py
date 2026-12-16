@@ -83,3 +83,19 @@ def test_every_event_can_be_solved():
             for d in range(5):
                 o.resolve(d)
         ws.state.hp, ws.state.over = 10, False
+
+
+def test_auto_eat_wastes_little_and_skips_unknown_food():
+    from read_the_sign import pack
+
+    st = RunState(build_seed=1, event_seed=1)
+    st.food = 3
+    st.inventory = [{"id": "food", "name": "big", "food": 9, "safe": True, "uses": 1},
+                    {"id": "food", "name": "fits", "food": 6, "safe": True, "uses": 1},
+                    {"id": "food", "name": "odd", "food": 7, "safe": False, "uses": 1}]
+    lines = pack.auto_eat(st)
+    assert st.food == 9 and [i["name"] for i in st.inventory] == ["big", "odd"] and lines
+    st.food = 1
+    st.inventory = [{"id": "food", "name": "odd", "food": 7, "safe": False, "uses": 1}]
+    pack.auto_eat(st)
+    assert st.food == 1 and st.inventory

@@ -342,10 +342,10 @@ class WorldScene(Scene):
 
     def _then_resume(self, run):
         def wrapped() -> Scene | None:
-            before, self._slept = self.state.turn, 0
+            before, self._slept, self._predrained = self.state.turn, 0, 0
             result = run()
             if self.survive and not self.state.over:
-                result = self._body(self.state.turn - before) or result
+                result = self._body(max(0, self.state.turn - before - self._predrained)) or result
             if result is None and (self.state.pending_rewards or self.state.pending_finds or self.state.ending == "pending"):
                 return self.resume()
             return result
@@ -422,16 +422,16 @@ class WorldScene(Scene):
             for hid in self.play.here(self.pos):
                 h = self.play.q.hows[hid]
                 odds = questplay.Play.odds(self.character.stats[h.stat], h.dc)
-                out.append(Action(f"{h.text} [{h.stat}, {odds}]{self._h(questplay.HOURS)}", self._quest_try(hid)))
+                out.append(Action(f"{h.text} [{h.stat}, {odds}]{self._h(self.quest_hours)}", self._quest_try(hid)))
         here = {f.kind: f for f in facts if f.distance == 0}
         if "landmark_here" in here:
             kind = here["landmark_here"].subject
             if kind in SETTLEMENTS:
                 if not self.loot or self._talk_key() not in self.state.claimed:
-                    out.append(Action(f"Talk to the {FOLK[kind]}{self._h(1)}", self._talk))
+                    out.append(Action(f"Talk to the {FOLK[kind]}{self._h(self.act_hours)}", self._talk))
                 lm_here = self.world.landmarks.get(self.pos)
                 if lm_here is not None and lm_here.peoples and self._streets_key() not in self.state.claimed:
-                    out.append(Action(f"Walk the streets{self._h(1)}", self._streets))
+                    out.append(Action(f"Walk the streets{self._h(self.act_hours)}", self._streets))
                 if not self.loot and self.world.chronicle and self._next_history() is not None:
                     out.append(Action("Ask about the old days", self._history))
                 night = features.enabled("time") and clock.moment(self.state.turn).period in ("night", "dusk")
@@ -440,7 +440,7 @@ class WorldScene(Scene):
                     out.append(Action(f"Sleep at the inn{self._h(inn)}", self._inn))
             else:
                 label = {"ruin": "Search the ruin", "stone": "Examine the standing stone", "signpost": "Read the signpost"}[kind]
-                out.append(Action(label + self._h(1), self._inspect))
+                out.append(Action(label + self._h(self.act_hours), self._inspect))
         for f in facts:
             if f.kind != "creature":
                 continue
@@ -454,7 +454,7 @@ class WorldScene(Scene):
                 out.append(Action(f"Approach the {name}{where}{self._h(self._hours(self._plan(f.pos)))}",
                                   self._approach(f.data["creature"])))
             if not f.data["known"]:
-                out.append(Action(f"Observe the {name}{self._h(1)}", self._observe(f.data["creature"])))
+                out.append(Action(f"Observe the {name}{self._h(self.act_hours)}", self._observe(f.data["creature"])))
         if "river_here" in here:
             for label, direction in (("downstream", +1), ("upstream", -1)):
                 steps = self._river_steps(direction)
@@ -466,7 +466,7 @@ class WorldScene(Scene):
         for f in facts:
             if f.kind == "traveller" and f.distance <= 6:
                 where = "" if self.survive else f" to the {f.direction}"
-                out.append(Action(f"Meet the {f.data['short']}{where}{self._h(1)}", self._meet(f.data["tid"])))
+                out.append(Action(f"Meet the {f.data['short']}{where}{self._h(self.act_hours)}", self._meet(f.data["tid"])))
 
         moves = self._move_targets(facts)
         if self.survive:
@@ -495,7 +495,7 @@ class WorldScene(Scene):
                 out.append(Action(f"{label}{self._h(self._hours(self._plan(pull)))}", self._travel(pull)))
 
         if self.survive:
-            out.append(Action(f"Search around here more closely (1h, {self._cost_word()})", self._reroll))
+            out.append(Action(f"Search around here more closely ({self.act_hours}h, {self._cost_word()})", self._reroll))
         else:
             out.append(Action(f"Look around again ({self._cost_word()})", self._reroll))
         if self.state.roll_ptr > 0:
@@ -675,7 +675,7 @@ class WorldScene(Scene):
     def _quest_try(self, hid: int):
         def run() -> None:
             assert self.play is not None
-            self.state.turn += questplay.HOURS
+            self.state.turn += self.quest_hours
             r = rng.stream(self.state.event_seed, "questplay", str(hid), str(self.state.turn))
             ok_before = len(self.state.qg_solved)
             for line in self.play.attempt(hid, self.character.stats, r):
@@ -707,8 +707,8 @@ class WorldScene(Scene):
         if self._spend_attention():
             self.state.rerolls_used += 1
             if self.survive:
-                self.state.turn += 1
-                self.write("You spend an hour searching the area.")
+                self.state.turn += self.act_hours
+                self.write("You spend an hour searching the area." if self.act_hours == 1 else f"You spend {self.act_hours} hours searching the area.")
                 if self.loot:
                     self.queue_find(finds.source_for(self.world, self.pos), f"search:{self.pos[0]},{self.pos[1]}:{self.state.roll_count}",
                                     "Searching closely, you turn something up.")
@@ -791,7 +791,7 @@ class WorldScene(Scene):
         lm = self.world.landmarks.get(self.pos)
         if lm is None or not lm.peoples:
             return
-        self.state.turn += 1
+        self.state.turn += self.act_hours
         self.state.claimed.append(self._streets_key())
         r = rng.stream(self.state.event_seed, "streets", self._streets_key())
         c = self.character
@@ -897,6 +897,14 @@ class WorldScene(Scene):
         return None if self.cycle else self._ambush()
 
     # --- the cycle's helpers (flag "cycle") ------------------------------------------
+    @property
+    def act_hours(self) -> int:
+        """Hours an ordinary action takes: longer in the cycle, so food and daylight matter."""
+        return cycle.ACT_HOURS if self.cycle else 1
+
+    @property
+    def quest_hours(self) -> int:
+        return questplay.HOURS * (2 if self.cycle else 1)
     def herds_near(self, tile: tuple[int, int], radius: float):
         period = clock.moment(self.state.turn).period
         for h in self.herds:
@@ -943,16 +951,21 @@ class WorldScene(Scene):
         seen_herds: dict[str, str] = {}
         seen_plants: dict[str, str] = {}
         enc = None
-        tired = False
+        tired = ""
         st = self.state
+        body: list[str] = []
+        drained = 0
         for i, tile in enumerate(path):
             if not self.world.walkable(*tile):
                 break
-            # stop before the body gives out: energy goes 1 per 2h, food 1 per 3h
-            if walked and (st.energy - (st.tired_clock + total) / survival.ENERGY_HOURS <= 1
-                           or st.food - (st.hunger_clock + total) / survival.FOOD_HOURS <= 0):
-                tired = True
-                break
+            # the body pays as you go: eat when hungry, stop before you drop
+            if walked:
+                if st.energy <= 1:
+                    tired = "your legs will not carry you further"
+                    break
+                if st.food <= 0:
+                    tired = "you have nothing left to eat and no strength to go on"
+                    break
             if not self._step_ok(tile):
                 self.write("The slope is too steep here. You slip back and have to stop.")
                 break
@@ -960,6 +973,13 @@ class WorldScene(Scene):
             self.state.pos = list(tile)
             self.state.turn = start + int(total)
             walked.append(tile)
+            if int(total) > drained:
+                body += survival.drain(st, int(total) - drained)
+                drained = int(total)
+                body += pack.auto_eat(st)
+                if st.hp <= 0:
+                    st.hp, st.over = 0, True
+                    st.journal.append("Starved to death on the road.")
             self._spot(tile, seen_herds, seen_plants)
             enc = self.events.roll(tile, prev, i, met)
             prev = tile
@@ -976,12 +996,20 @@ class WorldScene(Scene):
         dest, self._dest_name = getattr(self, "_dest_name", ""), ""
         h = max(1, math.ceil(total))
         hrs = f"{h} hour{'s' if h > 1 else ''}"
+        if st.over:
+            for line in dict.fromkeys(body):
+                self.write(line)
+            self.write(f"After {hrs} on the way, with nothing left to eat, you fall by the way and do not get up again.")
+            return None
         if len(walked) == len(path):
             self.write(f"You reach {dest} after {hrs}." if dest else f"You walk for {hrs}.")
         elif tired:
-            self.write(f"You set out for {dest or 'your goal'}, but after {hrs} your body will not go further. You stop.")
+            self.write(f"You set out for {dest or 'your goal'}, but after {hrs} {tired}. You stop.")
         else:
             self.write(f"You set out for {dest or 'your goal'}; after {hrs} something stops you.")
+        for line in dict.fromkeys(body):
+            self.write(line)
+        self._predrained = drained
         seen = list(seen_herds.values())[:3] + list(seen_plants.values())[:2]
         if seen:
             self.write("On the way you saw " + ", ".join(seen) + ".")
@@ -1101,7 +1129,7 @@ class WorldScene(Scene):
             t = next((t for t in self.state.travellers if t["id"] == tid), None)
             if t is None:
                 return None
-            self.state.turn += 1
+            self.state.turn += self.act_hours
             self.state.pos = list(t["pos"])
             people = self.world.cultures[t["culture"]].name
             r = rng.stream(self.state.event_seed, "meet", tid)
@@ -1147,7 +1175,7 @@ class WorldScene(Scene):
         return next((line for line in self.world.chronicle if f"History: {line}" not in self.state.journal), None)
 
     def _history(self) -> None:
-        self.state.turn += 1
+        self.state.turn += self.act_hours
         line = self._next_history()
         if line:
             self.write(f"An old man remembers: {line}")
@@ -1174,7 +1202,7 @@ class WorldScene(Scene):
             if k is None:
                 return
             sp = self.species[k["species"]]
-            self.state.turn += 1
+            self.state.turn += self.act_hours
             r = rng.stream(self.state.event_seed, "observe", cid, str(self.state.roll_count))
             if r.random() + 0.07 * self.character.mod("Perception") >= 0.4:
                 self.state.known_species.append(sp.id)
@@ -1254,7 +1282,7 @@ class WorldScene(Scene):
         lm = self.world.landmarks.get(self.pos)
         if lm is None:
             return
-        self.state.turn += 1
+        self.state.turn += self.act_hours
         before = len(self.state.quest_done)
         self.notify("talk", quest.key(self.pos))
         if len(self.state.quest_done) > before:
@@ -1371,7 +1399,7 @@ class WorldScene(Scene):
             return None
         c = self.character
         r = rng.stream(self.state.event_seed, "inspect", f"{lm.pos}", str(self.state.turn))
-        self.state.turn += 1
+        self.state.turn += self.act_hours
         lang = self.world.language_of(lm)
         if lm.kind == "signpost":
             text = lang.translate(lm.inscription)
