@@ -1180,11 +1180,16 @@ def place_encounter(scene) -> Encounter | None:
         name = scene.codex.ref(p) if scene.codex is not None else p.short()
         extra.append(Option(f"Gather {name}", None, _step2(scene, gather(scene, p))))
     told = [f for f in scene.current() if f.kind == "creature" and (f.detailed or f.data["known"])]
+    wanted = scene.saga.wanted() if scene.saga is not None else {}
+    # a beast your quest needs is always worth a hunt (Carlo: met on the way, not searched for in its den)
+    told.sort(key=lambda f: 0 if next((k["species"] for k in st.creatures if k["id"] == f.data["creature"]), "") in wanted else 1)
     for f in told[:1]:
         c = next((k for k in st.creatures if k["id"] == f.data["creature"]), None)
         if c is not None and c["species"] in scene.species:
-            extra.append(Option(f"Hunt the {f.data['short']}" if not f.data.get("named") else f"Hunt the {f.data['name']}",
-                                None, _step2(scene, _k("beast", hunt(scene, c, f.data["name"] if f.data.get("named") else f.data["short"])))))
+            name = f.data["name"] if f.data.get("named") else f.data["short"]
+            step = wanted.get(c["species"])
+            label = f"Hunt the {name}" + (f": its body could help {step.purpose}" if step is not None else "")
+            (fixed if step is not None else extra).append(Option(label, None, _step2(scene, _k("beast", hunt(scene, c, name)))))
     for item_id, prop, need, label in BUILD:
         if any(i["id"] == "material" and i["props"].get(prop, 0) >= need for i in st.inventory):
             extra.append(Option(label, None, _step2(scene, _k("build", build(scene, item_id, prop, need, label)))))

@@ -59,7 +59,7 @@ def test_a_failure_says_what_happened_and_moves_the_problem():
     ws = scene.actions()[0].run()
     if not features.enabled("saga"):
         return
-    wild = [n for n in ws.saga.saga.nodes.values() if n.key[0] != "trust" and n.pos not in ws.world.landmarks and n.level < 20]
+    wild = [n for n in ws.saga.saga.nodes.values() if n.key[0] not in ("trust", "have") and n.pos not in ws.world.landmarks and n.level < 20]
     node = wild[0]
     ws.state.pos = list(node.pos)
     before = node.pos
@@ -69,3 +69,16 @@ def test_a_failure_says_what_happened_and_moves_the_problem():
     assert "You could try again at" in out[-1]
     out = ws.saga.resolve(node.id, 0, 0, ws)
     assert ws.saga.way_closed(node, 0) and any(line.startswith("You will not try that again") for line in out)
+
+
+def test_anything_that_fits_solves_a_material_step():
+    state = RunState(build_seed=1157, event_seed=1012)
+    scene = start_scene(state, lambda _t: None)
+    scene = scene.actions()[0].run() or scene
+    ws = scene.actions()[0].run()
+    node = next(n for n in ws.saga.open_next() if n.key[0] == "have")
+    assert node.pos is None and node.text.startswith("Find something")
+    props = {p: n + 1 for p, n in node.key[1:]}
+    ws.state.inventory.append({"id": "material", "name": "odd stuff", "props": props, "uses": 1})
+    lines = ws.saga.check_pack(ws)
+    assert node.id in ws.state.saga_cleared and any("odd stuff" in line and "done" in line for line in lines)

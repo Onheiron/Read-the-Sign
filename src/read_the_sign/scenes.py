@@ -279,6 +279,9 @@ class WorldScene(Scene):
     def describe(self) -> str:
         view = self.view()
         if self.cycle and self.saga is not None and not self.state.over:
+            found = self.saga.check_pack(self)
+            if found:
+                view = "\n".join(found) + "\n" + view
             view += "\n" + "\n".join(self.saga.aim(self))
         return view
 

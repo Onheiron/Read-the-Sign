@@ -20,6 +20,7 @@ that need them.
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
 
 from . import questgen, rng
@@ -47,7 +48,11 @@ PROP_WORD = {"sticky": "something sticky", "fibrous": "strong fibres", "hard": "
              "scented": "something strong-smelling", "toxic": "poison", "healing": "something that heals",
              "nutritious": "good food", "warm": "something warm", "cold": "something cold", "soft": "something soft",
              "absorbent": "something that soaks up water", "elastic": "something that stretches"}
-KIND_TIER = {"past": "critical", "trust": "critical", "well": "critical", "cross": "big", "lair": "big", "know": "small",
+ADJ = {"sticky": "sticky", "fibrous": "tough-fibred", "hard": "hard", "sharp": "sharp", "buoyant": "light enough to float",
+       "waterproof": "proof against water", "flammable": "quick to burn", "glowing": "glowing", "resonant": "ringing",
+       "scented": "strong-smelling", "toxic": "poisonous", "healing": "healing", "nutritious": "nourishing", "warm": "warm",
+       "cold": "cold", "soft": "soft", "absorbent": "able to soak up water", "elastic": "stretchy"}
+KIND_TIER = {"have": "small", "past": "critical", "trust": "critical", "well": "critical", "cross": "big", "lair": "big", "know": "small",
              "range": "big", "journey": "big"}
 _ALT_TEXT = {"Vigor": "Force your way through", "Agility": "Do it quick and light", "Perception": "Watch and pick your moment",
              "Intellect": "Think it through first", "Presence": "Talk your way through", "Luck": "Trust your luck",
@@ -76,6 +81,7 @@ class Node:
     twist_text: str = ""
     malus: dict[str, int] = field(default_factory=dict)
     children: list[int] = field(default_factory=list)
+    beasts: list[str] = field(default_factory=list)  # a material step: species whose bodies would do
 
     @property
     def cycle(self) -> int:
@@ -112,6 +118,21 @@ def _helps(ways: list[Way]) -> str:
     props = [p for w in ways for k in w.needs if k and k[0] == "have" for p, _n in k[1:]]
     words = [PROP_WORD[p] for p in dict.fromkeys(props) if p in PROP_WORD][:2]
     return f" Word is that {' or '.join(words)} would help." if words else ""
+
+
+def need_text(key: tuple) -> str:
+    """A material need in words: "Find something hard and sharp"."""
+    adj = [ADJ.get(p, p) for p, _n in key[1:]]
+    return "Find something " + " and ".join(adj)
+
+
+def _sources(q, w) -> str:
+    """Where such a thing might come from, as people tell it (any other thing that fits will do as well)."""
+    texts = [q.hows[h].text for h in w.hows if not q.hows[h].text.startswith("Bind")][:2]
+    if not texts:
+        return ""
+    said = " Word is that you could " + ", or ".join(t[0].lower() + t[1:] for t in texts) + "; anything like it will do."
+    return re.sub(r"\ba ([aeiou])", r"an \1", said)
 
 
 def _filler(world: World, species: list[Species], r) -> list[dict]:
@@ -202,7 +223,10 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             seen.add(w.id)
             up = parent[w.id]
             if what_of[up.id].key[0] != "have":
-                return f"to {up.text[0].lower()}{up.text[1:]}"
+                text = up.text
+                if up.act.target and re.match(r"\w+ it\b", text):  # "Hunt it down": say what "it" is
+                    text = re.sub(r"\bit\b", up.act.target, text, count=1)
+                return f"to {text[0].lower()}{text[1:]}"
             w = what_of[up.id]
         return f"to {root.text[0].lower()}{root.text[1:]}"
 
@@ -218,12 +242,28 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
     def pos_of(w):
         return next((q.hows[h].act.pos for h in w.hows if q.hows[h].act.pos), None)
 
+    def for_material(w) -> bool:
+        """Only there to get a material (a beast's lair for its hide): the material is the step, not this."""
+        seen = set()
+        while w.id in parent and w.id not in seen:
+            seen.add(w.id)
+            w = what_of[parent[w.id].id]
+            if w.key[0] == "have":
+                return True
+        return False
+
     problems: dict[str, list[dict]] = {"small": [], "big": [], "critical": []}
     for w in sorted(q.whats.values(), key=lambda w: (-w.depth, w.id)):
-        if w.id == q.root or w.key[0] == "have":
+        if w.id == q.root or for_material(w):
+            continue
+        purpose = purpose_of(w)
+        if w.key[0] == "have":
+            text = need_text(w.key)
+            beasts = [q.hows[h].act.ref for h in w.hows if q.hows[h].act.verb == "defeat" and q.hows[h].act.ref]
+            problems["small"].append({"text": text, "ways": [Way(text, "Craft", [w.key])], "pos": None, "key": w.key,
+                                      "purpose": purpose, "clue": f"{text}, {purpose}.{_sources(q, w)}", "beasts": beasts})
             continue
         ways = ways_of(w)
-        purpose = purpose_of(w)
         problems[KIND_TIER.get(w.key[0], "big")].append(
             {"text": w.text, "ways": ways, "pos": pos_of(w), "key": w.key, "purpose": purpose,
              "clue": f"{w.text}, {purpose}.{_helps(ways)}"})
@@ -261,10 +301,11 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         ids = []
         for e in entries:
             first = e["ways"][0]
-            anyway = Way(f"Try it anyway: {first.text[0].lower()}{first.text[1:]}", first.stat, harder=ANYWAY)
+            have = e["key"][0] == "have"  # solved by what you carry, wherever you are
+            anyway = [] if have else [Way(f"Try it anyway: {first.text[0].lower()}{first.text[1:]}", first.stat, harder=ANYWAY)]
             nid = len(nodes) + 1
-            node = Node(nid, lv, e["text"], e["pos"] or _somewhere(world, anchor, r, prev), e["ways"] + [anyway],
-                        e["key"], e["purpose"], e["clue"])
+            node = Node(nid, lv, e["text"], None if have else e["pos"] or _somewhere(world, anchor, r, prev), e["ways"] + anyway,
+                        e["key"], e["purpose"], e["clue"], beasts=e.get("beasts", []))
             if node.tier == "critical":
                 tw = r.choice(TWISTS)
                 node.twist, node.twist_text, node.malus = tw[0], tw[1], dict(tw[2])
@@ -323,8 +364,59 @@ class SagaPlay:
     def lost(self) -> bool:
         return not self.won() and not self.open_next()
 
+    def check_pack(self, scene) -> list[str]:
+        """A material step is done the moment you carry something that fits, however you came by it;
+        and anything you carry that some way ahead could use is pointed out once (Carlo)."""
+        from .questplay import Play
+
+        st = scene.state
+        lines: list[str] = []
+        for _ in range(3):  # one step done can open another you already hold the answer to
+            done = False
+            for n in self.open_next():
+                if n.key[0] != "have":
+                    continue
+                mats = Play.covers(st.inventory, n.key[1:])
+                if mats:
+                    names = " and the ".join(m["name"] for m in mats)
+                    lines.append(f"The {names} in your pack will do {n.purpose or 'what you need'}."
+                                 f" (step {n.level + 1} of {CYCLES * 3} done)")
+                    st.saga_at = n.id
+                    st.saga_cleared.append(n.id)
+                    done = True
+                    break
+            if not done:
+                break
+        for n in self.open_next():
+            for w in n.ways:
+                for key in w.needs:
+                    if key[0] != "have" or n.key[0] == "have":
+                        continue
+                    mats = Play.covers(st.inventory, key[1:])
+                    tag = f"useful:{n.id}:{w.text}"
+                    if mats and tag not in st.claimed:
+                        st.claimed.append(tag)
+                        names = " and the ".join(m["name"] for m in mats)
+                        lines.append(f"The {names} you carry could help: {w.text[0].lower()}{w.text[1:]}.")
+        return lines
+
+    def use_of(self, item: dict) -> str:
+        """What a material could do for your quest, in words ("to dig a new well upstream"), or ""."""
+        from .questplay import Play
+
+        for n in self.open_next():
+            for w in n.ways:
+                for key in w.needs:
+                    if key[0] == "have" and Play.covers([item], key[1:]):
+                        return n.purpose if n.key[0] == "have" else f"to {w.text[0].lower()}{w.text[1:]}"
+        return ""
+
+    def wanted(self) -> dict[str, Node]:
+        """Beasts whose bodies would answer a material step ahead: species id -> the step."""
+        return {b: n for n in self.open_next() if n.key[0] == "have" for b in n.beasts}
+
     def here(self, pos) -> list[Node]:
-        near = [n for n in self.open_next() if n.pos is None or math.dist(n.pos, pos) <= 1.5]
+        near = [n for n in self.open_next() if n.key[0] != "have" and (n.pos is None or math.dist(n.pos, pos) <= 1.5)]
         return sorted(near, key=lambda n: (math.dist(n.pos, pos) if n.pos else 0, n.id))
 
     def cleared_keys(self) -> set:
@@ -386,7 +478,7 @@ class SagaPlay:
         for n in nxt:
             d = scene.world.direction_to(scene.pos, n.pos) if n.pos else ""
             where = f"{scene.place_label(n.pos)}, to the {d}" if d else "right here"
-            out.append(f"  {n.clue} ({where})")
+            out.append(f"  {n.clue}" + ("" if n.key[0] == "have" else f" ({where})"))
         return out
 
     def goals(self, pos) -> list[str]:

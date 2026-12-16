@@ -84,7 +84,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (116). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (117). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -159,6 +159,13 @@ Carlo (2026-12-16): starving kills. Safe food is eaten on the way by itself; the
 food in the pack counts: you may taste it); if that SOLVE gets you no food you die there (`cycle.starving` `or_die`; desperate
 foraging eats what it finds). Villages, towns and camps on the road (`World.camps`, only in grassland/forest/beach/hills, ≥ 6 tiles
 apart) feed you and let you sleep as you pass when hungry or tired, once a day (`WorldScene._wayside`). Bot: runs end in 9-60 days.
+
+Carlo (2026-12-16, "why do I need the eyeless thing to dig a well?"): a material need is a step of its own, solved by anything
+that fits. The saga drops WHATs that only served a material (a beast's lair for its hide) and makes the "have" WHAT a step with no
+place: "Find something hard and sharp, to dig a new well upstream. Word is that you could take the chitin of a ...; anything like it
+will do." (`saga.need_text`, `_sources`). `SagaPlay.check_pack` (at every CHOOSE) clears it the moment the pack covers it and says so;
+it also points out once anything you carry that a way ahead could use. Finds label materials "- could help to ..." (`use_of`); a beast
+whose body a step needs is always offered as a hunt ("its body could help ...", `SagaPlay.wanted`) and its find gives that part.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).

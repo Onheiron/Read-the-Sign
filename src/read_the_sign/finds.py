@@ -126,7 +126,9 @@ def _material(scene, source: str, rarity: str, r: random.Random) -> dict | None:
         pool = [materials.of_plant(scene.world.seed, p) for p in _plants(scene)]
     if not pool:
         return None
-    m = r.choice(pool)
+    saga = getattr(scene, "saga", None)
+    useful = [x for x in pool if saga is not None and saga.use_of({"id": "material", "props": x.props})]
+    m = r.choice(useful) if useful and source.endswith("_creature") else r.choice(pool)  # the part you hunted it for
     props = {p: min(9, v + level // 2) for p, v in m.props.items()}
     name = m.name
     plant = next((p for p in scene.flora if p.id == m.source), None) if m.kind == "plant" else None
@@ -256,7 +258,13 @@ class FindScene(Scene):
         return self.intro + " Choose one:"
 
     def actions(self) -> list[Action]:
-        out = [Action(f"[{o['rarity']}] {describe(o)}", self._take(o)) for o in self.options]
+        saga = getattr(self.scene, "saga", None)
+
+        def use(o) -> str:  # Carlo: say so when something you find could answer a step of your quest
+            u = saga.use_of(o["item"]) if saga is not None and o["kind"] == "material" else ""
+            return f" - could help {u}" if u else ""
+
+        out = [Action(f"[{o['rarity']}] {describe(o)}{use(o)}", self._take(o)) for o in self.options]
         if self.state.find_rerolls > 0:
             out.append(Action(f"Roll again ({self.state.find_rerolls} left this run)", self._reroll))
         if self.state.find_skips > 0 or not self.options:
