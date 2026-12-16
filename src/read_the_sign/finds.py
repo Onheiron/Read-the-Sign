@@ -86,16 +86,26 @@ def _food(scene, source: str, rarity: str, r: random.Random) -> dict | None:
     if scene.pos in scene.world.river_at and r.random() < 0.4:
         return {"kind": "food", "rarity": rarity, "item": {"id": "food", "name": f"{word} of river fish",
                                                           "food": round(3 * scale), "safe": True, "uses": 1}}
-    from .flora import growing
-
-    plants = [p for p in growing(scene.world, scene.flora, scene.pos) if f"poison:{p.id}" not in scene.state.knowledge]
-    if not plants:
+    plants = [p for p in _plants(scene) if f"poison:{p.id}" not in scene.state.knowledge]
+    if not plants or (source in PEOPLE and getattr(scene, "cycle", False)):
         return None
     p = r.choice(plants)
     ref = scene.codex.ref(p) if scene.codex is not None else p.short()
     safe = f"safe:{p.id}" in scene.state.knowledge
     return {"kind": "food", "rarity": rarity, "item": {"id": "food", "plant": p.id, "name": f"{word} of {ref}",
                                                       "food": round(p.food * scale), "safe": safe, "uses": 1}}
+
+
+PEOPLE = ("village", "traveller", "ruin")  # where things made by hands, and news, can be found
+
+
+def _plants(scene) -> list:
+    """The plants you can take from here: in the cycle, only those the description named."""
+    if getattr(scene, "cycle", False):
+        return scene.described_plants()
+    from .flora import growing
+
+    return growing(scene.world, scene.flora, scene.pos)
 
 
 def _tool(source: str, rarity: str, r: random.Random) -> dict:
@@ -112,19 +122,21 @@ def _material(scene, source: str, rarity: str, r: random.Random) -> dict | None:
     pool = []
     if source.endswith("_creature") and beast is not None:
         pool = materials.of_species(scene.world.seed, beast)
-    else:
-        from .flora import growing
-
-        pool = [materials.of_plant(scene.world.seed, p) for p in growing(scene.world, scene.flora, scene.pos)]
+    elif source not in PEOPLE:
+        pool = [materials.of_plant(scene.world.seed, p) for p in _plants(scene)]
     if not pool:
         return None
     m = r.choice(pool)
     props = {p: min(9, v + level // 2) for p, v in m.props.items()}
+    name = m.name
+    plant = next((p for p in scene.flora if p.id == m.source), None) if m.kind == "plant" else None
+    if plant is not None and scene.codex is not None:
+        name = f"{scene.codex.ref(plant)} {m.name.split()[-1]}"  # called as the description calls the plant
     return {"kind": "material", "rarity": rarity,
-            "item": {"id": "material", "mat": m.id, "name": m.name, "props": props, "rarity": rarity, "uses": 1}}
+            "item": {"id": "material", "mat": m.id, "name": name, "props": props, "rarity": rarity, "uses": 1}}
 
 
-def _discovery(scene, rarity: str, r: random.Random, taken: set[str]) -> dict | None:
+def _discovery(scene, rarity: str, r: random.Random, taken: set[str], source: str = "") -> dict | None:
     """Something to learn: what is safe to eat, where a place lies, an old story, a trail toward your goal."""
     level = RARITIES.index(rarity)
     state, world = scene.state, scene.world
@@ -133,16 +145,18 @@ def _discovery(scene, rarity: str, r: random.Random, taken: set[str]) -> dict | 
         goal = _goal_target(scene)
         if goal is not None and f"trail:{goal}" not in taken:
             options.append(("trail", f"trail:{goal}", "a trail toward your goal"))
-    for p in getattr(scene, "flora", []):
+    cyc = getattr(scene, "cycle", False)
+    for p in (_plants(scene) if cyc else getattr(scene, "flora", [])):
         if f"safe:{p.id}" in state.knowledge or f"poison:{p.id}" in state.knowledge or f"lore:{p.id}" in taken:
             continue
         ref = scene.codex.ref(p) if scene.codex is not None else p.short()
         options.append(("lore", f"lore:{p.id}", f"whether the {ref} are safe to eat"))
-    for lm in world.landmarks.values():
+    for lm in world.landmarks.values() if (not cyc or source in PEOPLE) else []:
         key = f"gossip:{lm.pos[0]},{lm.pos[1]}"
         if lm.kind in ("village", "town", "ruin") and key not in state.knowledge and key not in taken and lm.pos != scene.pos:
-            options.append(("place", key, "the way to a " + ("ruin" if lm.kind == "ruin" else lm.kind)))
-    if level >= 1:
+            d = world.direction_to(scene.pos, lm.pos) or "here"
+            options.append(("place", key, "the way to a " + ("ruin" if lm.kind == "ruin" else lm.kind) + f", to the {d}"))
+    if level >= 1 and (not cyc or source in PEOPLE):
         for i, line in enumerate(world.chronicle):
             if f"story:{i}" not in state.knowledge and f"story:{i}" not in taken:
                 options.append(("story", f"story:{i}", "an old story of this land"))
@@ -174,6 +188,8 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
     kinds = dict(KINDS[source])
     if getattr(scene, "cycle", False):
         kinds["material"] = {"village": 1, "road": 0.5, "traveller": 1.5}.get(source, 3)
+        if source not in PEOPLE:
+            kinds["tool"] = 0  # nobody left tools out in the wild for you
     kinds["discovery"] *= max(0.5, 1 + 0.25 * c.mod("Intellect"))
     out: list[dict] = []
     seen: set[str] = set()
@@ -188,7 +204,7 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
             elif kind == "material":
                 opt = _material(scene, source, rar, r)
             else:
-                opt = _discovery(scene, rar, r, seen)
+                opt = _discovery(scene, rar, r, seen, source)
             if opt is None:
                 continue
             ident = opt.get("key") or describe(opt)

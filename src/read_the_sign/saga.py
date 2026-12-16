@@ -92,11 +92,24 @@ def _filler(world: World, species: list[Species], r) -> list[tuple[str, str, tup
     for river in world.rivers:
         mid = river.path[len(river.path) // 2]
         out.append((f"Cross the {river.name} where it runs wide", "Agility", mid, []))
+    from .cycle import place_fauna
+
+    homes = {h.species: h.home for h in place_fauna(world, species)}
     for s in species[:6]:
-        if s.id != "machine" and s.temperament != "aggressive":
-            out.append((f"Track the {s.short()} herds to their grounds", "Perception", None, []))
+        if s.id != "machine" and s.temperament != "aggressive" and s.id in homes:
+            out.append((f"Track the {s.short()} herds to their grounds", "Perception", homes[s.id], []))
     r.shuffle(out)
     return out
+
+
+def _somewhere(world: World, anchor, needs, r, prev=()) -> tuple[int, int]:
+    """A place for an event the quest left placeless: making things in a town, the rest out on the land."""
+    towns = [lm.pos for lm in world.landmarks.values() if lm.kind in ("village", "town") and lm.pos not in prev]
+    if towns and any(k and k[0] == "have" for k in needs):
+        return min(towns, key=lambda t: (math.dist(t, anchor), t))
+    ring = [(x, y) for y in range(world.height) for x in range(world.width)
+            if world.walkable(x, y) and 4 <= math.dist((x, y), anchor) <= 9]
+    return r.choice(ring) if ring else world.start
 
 
 def generate(world: World, species: list[Species], event_seed: int) -> Saga:
@@ -146,9 +159,19 @@ def generate(world: World, species: list[Species], event_seed: int) -> Saga:
                 if src is not None:
                     # the saga moves across the map: take what lies nearest to where the last events were
                     # lean toward what lies near the last events, without forcing it: one of the three nearest
-                    near = sorted(range(len(src)), key=lambda i: (math.dist(src[i][2], anchor) if src[i][2] else 4.0) + 0.01 * i)
+                    # and never on the spot of the last events: every event is a place to go to
+                    prev = [nodes[i].pos for i in levels[-1] if nodes[i].pos] if levels else [world.start]
+
+                    def far_from(i, src=src, prev=prev, anchor=anchor):
+                        pos = src[i][2]
+                        same = pos is not None and any(math.dist(pos, q) <= 1.5 for q in prev)
+                        return (math.dist(pos, anchor) if pos else 4.0) + 0.01 * i + (100 if same else 0)
+
+                    near = sorted(range(len(src)), key=far_from)
                     entries.append(src.pop(r.choice(near[:3])))
         for text, stat, pos, needs in entries:
+            if pos is None:
+                pos = _somewhere(world, anchor, needs, r, [nodes[i].pos for i in levels[-1]] if levels else [])  # every event happens at a place you walk to
             nid = len(nodes) + 1
             node = Node(nid, lv, text, stat, pos, [k for k in needs if k])
             if node.tier == "critical":
@@ -194,7 +217,8 @@ class SagaPlay:
         return not self.won() and not self.open_next()
 
     def here(self, pos) -> list[Node]:
-        return [n for n in self.open_next() if n.pos is None or math.dist(n.pos, pos) <= 1.5]
+        near = [n for n in self.open_next() if n.pos is None or math.dist(n.pos, pos) <= 1.5]
+        return sorted(near, key=lambda n: (math.dist(n.pos, pos) if n.pos else 0, n.id))  # the one right here first
 
     def bonus(self, node: Node, scene) -> tuple[int, str]:
         """What helps: materials that answer the node's needs, people you know, a fitting tool."""
@@ -249,11 +273,16 @@ class SagaPlay:
         from . import cycle
 
         node = self.saga.nodes[nid]
-        st = scene.state
         bonus, _why = self.bonus(node, scene)
         roll = r.randint(1, 20)
         d = cycle.degree(roll + 2 * self.stat_for(node, scene.character.stats) + bonus - node.dc)
-        lines = [f"{self.label(node)} ({node.stat} roll {roll}: {cycle.DEGREES[d]})"]
+        return [f"{self.label(node)} ({node.stat} roll {roll}: {cycle.DEGREES[d]})"] + self.resolve(nid, d, scene)
+
+    def resolve(self, nid: int, d: int, scene) -> list[str]:
+        """The outcome of an event, from its degree (0 epic failure .. 4 epic success)."""
+        node = self.saga.nodes[nid]
+        st = scene.state
+        lines: list[str] = []
         if d >= 2:
             st.saga_at = nid
             st.saga_cleared.append(nid)

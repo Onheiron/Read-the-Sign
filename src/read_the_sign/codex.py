@@ -162,7 +162,7 @@ class Codex:
                     out.append(intro)
                     break
         else:
-            if under and r.random() < 0.4:
+            if under:
                 out.append(r.choice([f"Between them grow {self.ref(under)}.", f"Here and there you see {self.ref(under)}."]))
         return out
 

@@ -594,7 +594,6 @@ class Events:
 def starving(scene) -> Encounter:
     """Out of food on the road: gamble on what you carry, forage, or hunt."""
     from . import pack
-    from .flora import growing
 
     st = scene.state
     flora = {p.id: p for p in scene.flora}
@@ -628,27 +627,7 @@ def starving(scene) -> Encounter:
         return resolve
 
     def forage(d: int):
-        st.turn += 2
-        plants = [p for p in growing(scene.world, scene.flora, scene.pos) if f"poison:{p.id}" not in st.knowledge]
-        good = [p for p in plants if p.edible]
-        if d <= 1 or not plants:
-            scene.write("You find nothing you dare to eat here." if d == 1 or not plants else "You find nothing, and the search leaves you weaker.")
-            if d == 0:
-                st.energy = max(0, st.energy - 1)
-            return
-        if d == 2:
-            p = plants[0]
-            scene.write(f"You gather some {name_of(p)}. You cannot tell if they are safe.")
-            pack.add_item(st, scene.write, pack.food_from_plant(p, st, scene.codex))
-            return
-        if good:
-            p = good[0]
-            st.food = min(10, st.food + p.food + (2 if d == 4 else 0))
-            scene.write(f"You find {name_of(p)} and watch a small creature eat them first. Safe. You eat your fill.")
-            pack.learn_plant(st, p, safe=True, codex=scene.codex)
-        else:
-            scene.write("Everything here looks wrong to eat, and you know better than to try.")
-        return
+        return _forage(scene, d)
 
     def hunt(d: int):
         st.turn += 3
@@ -670,14 +649,46 @@ def starving(scene) -> Encounter:
     return Encounter("Starving", "Your stomach is a knot and your hands shake. You will not get much further without food.", opts)
 
 
+def _forage(scene, d: int) -> None:
+    """Two hours looking for food among what grows where you stand."""
+    from . import pack
+
+    st = scene.state
+
+    def name_of(p) -> str:
+        return scene.codex.ref(p) if scene.codex is not None else p.short()
+
+    st.turn += 2
+    plants = [p for p in scene.described_plants() if f"poison:{p.id}" not in st.knowledge]
+    good = [p for p in plants if p.edible]
+    if d <= 1 or not plants:
+        scene.write("You find nothing you dare to eat here." if d == 1 or not plants else "You find nothing, and the search leaves you weaker.")
+        if d == 0:
+            st.energy = max(0, st.energy - 1)
+        return
+    if d == 2 or not good:
+        p = plants[0]
+        scene.write(f"You gather some {name_of(p)}. You cannot tell if they are safe.")
+        pack.add_item(st, scene.write, pack.food_from_plant(p, st, scene.codex))
+        return
+    if good:
+        p = good[0]
+        st.food = min(10, st.food + p.food + (2 if d == 4 else 0))
+        scene.write(f"You find {name_of(p)} and watch a small creature eat them first. Safe. You eat your fill.")
+        pack.learn_plant(st, p, safe=True, codex=scene.codex)
+    else:
+        scene.write("Everything here looks wrong to eat, and you know better than to try.")
+    return
+
+
 def exhausted(scene) -> Encounter:
     """Out of strength on the road: rest where you are, look for a better place, or force yourself on."""
     st = scene.state
 
     def rest(d: int):
-        st.turn += 6
-        scene._slept = 6
-        scene._sleep_outdoors(6)
+        st.turn += 8
+        scene._slept = 8
+        scene._sleep_outdoors(8)
 
     def shelter(d: int):
         if d <= 1:
@@ -706,8 +717,13 @@ def exhausted(scene) -> Encounter:
             st.inventory.remove(it)
         scene.write("You drink the tonic. It tastes of rust, but you can stand again.")
 
-    opts = [Option("Lie down and sleep here (6h)", None, rest),
-            Option("Look for a sheltered place to sleep", "Perception", shelter)]
+    def forage_then_rest(d: int):
+        _forage(scene, d)
+        return rest(d)
+
+    opts = [Option("Lie down and sleep here (8h)", None, rest),
+            Option("Look for a sheltered place to sleep", "Perception", shelter),
+            Option("Look for food, then sleep here (10h)", "Perception", forage_then_rest)]
     if any(i["id"] == "tonic" for i in st.inventory):
         opts.append(Option("Drink a tonic", None, tonic))
     return Encounter("Exhausted", "Your legs shake and the ground keeps tilting. You cannot walk another step like this.", opts)
@@ -795,3 +811,163 @@ def stone_riddle(scene, lm) -> Encounter | None:
     opts.append(Option("Leave the stone alone", None, lambda d: None))
     return Encounter(f"The stone {lm.name}", f"Under the carving, in the {c.name} script, a single word is asked for: "
                                              f"their word for \"{concept}\".", opts)
+
+
+# --- SOLVE on arrival: every place you walk to asks something of you -----------------------
+ALT = {"Vigor": "Agility", "Agility": "Vigor", "Perception": "Attention", "Attention": "Perception",
+       "Intellect": "Perception", "Presence": "Intellect", "Luck": "Perception", "Stealth": "Agility"}
+APPROACH = {"Vigor": "Force your way through it", "Agility": "Do it quick and light", "Perception": "Watch and pick your moment",
+            "Intellect": "Think it through first", "Presence": "Talk your way through it", "Luck": "Trust your luck",
+            "Attention": "Take it slowly, step by step", "Stealth": "Do it unseen"}
+TIER_INTRO = {"small": "A small step on your way", "big": "A big event", "critical": "A critical moment"}
+
+
+def saga_encounter(scene, node) -> Encounter:
+    """An event of the saga, met where it happens: its own way, a harder other way, or leave it for now."""
+    from . import saga as saga_mod
+
+    play = scene.saga
+    st = scene.state
+    bonus, why = play.bonus(node, scene)
+    base = bonus + DC - node.dc
+    mal = node.malus
+
+    def attempt(d: int):
+        st.turn += scene.quest_hours
+        for line in play.resolve(node.id, d, scene):
+            scene.write(line)
+            scene._note(line)
+        scene._saga_check()
+
+    def wait_night(d: int):
+        for _ in range(48):
+            if clock.moment(st.turn).period in ("night", "dusk"):
+                break
+            st.turn += 1
+        scene.write("You wait for the dark.")
+        return EncounterScene(st, scene.write, scene, saga_encounter(scene, node))
+
+    lv = node.level
+    title = f"{node.tier.capitalize()} event {lv + 1} of {saga_mod.CYCLES * 3}"
+    text = f"{TIER_INTRO[node.tier]}: {node.text[0].lower()}{node.text[1:]}."
+    if node.twist:
+        text += f" But {node.twist_text[0].lower()}{node.twist_text[1:].rstrip('.')}."
+    leave = Option("Leave it for now and go elsewhere", None, lambda d: None)
+    if not play.can_try(node, scene):
+        return Encounter(title, text, [Option("Wait here for nightfall", None, wait_night), leave])
+    alt = ALT.get(node.stat, "Luck")
+    opts = [Option(f"{node.text} ({scene.quest_hours}h)", node.stat, attempt, base + 2 * mal.get(node.stat, 0), why),
+            Option(f"{APPROACH[alt]} ({scene.quest_hours}h)", alt, attempt, base - 3 + 2 * mal.get(alt, 0),
+                   ", ".join(x for x in (why, "the harder way") if x)),
+            leave]
+    return Encounter(title, text, opts)
+
+
+def town_encounter(scene, lm) -> Encounter | None:
+    """Back in a town you know: news, the streets, a bed."""
+    folk = {"village": "villagers", "town": "townsfolk"}.get(lm.kind, "locals")
+    opts = []
+    if scene._talk_key() not in scene.state.claimed:
+        opts.append(Option(f"Ask the {folk} for news ({ACT_HOURS}h)", None, lambda d: scene._talk()))
+    if lm.peoples and scene._streets_key() not in scene.state.claimed:
+        opts.append(Option(f"Walk the streets ({ACT_HOURS}h)", None, lambda d: scene._streets()))
+    opts.append(Option("Take a bed at the inn until morning", None, lambda d: scene._inn()))
+    opts.append(Option("Just pass through", None, lambda d: None))
+    return Encounter(lm.name, f"You are in {lm.name} again.", opts)
+
+
+def ruin_encounter(scene, lm) -> Encounter | None:
+    key = f"searched:{lm.pos}:{clock.moment(scene.state.turn).day}"
+    if f"ruin:{lm.pos}" in scene.state.claimed or key in scene.state.claimed:
+        return None
+    what = "the ruin" if lm.kind == "ruin" else "the stone"
+    label = "Search the rubble" if lm.kind == "ruin" else "Study the carvings"
+
+    def look(d: int):
+        scene.state.claimed.append(key)
+        return scene._inspect()
+
+    return Encounter(lm.name, f"You stand at {what} of {lm.name}.",
+                     [Option(f"{label} ({ACT_HOURS}h)", None, look),
+                      Option("Leave it be", None, lambda d: None)])
+
+
+def wild_encounter(scene) -> Encounter | None:
+    """Open land: what you can do with what you were just told is here. Once a day for each place."""
+    st = scene.state
+    day = clock.moment(st.turn).day
+    key = f"find:{scene.pos[0]},{scene.pos[1]}:{day}"
+    if key in st.claimed:
+        return None
+    plants = scene.described_plants()
+    river = scene.pos in scene.world.river_at
+    names = [scene.codex.ref(p) if scene.codex is not None else p.short() for p in plants]
+    source = scene.find_source()
+
+    def search(d: int):
+        st.turn += ACT_HOURS
+        if d == 0:
+            st.hp -= 1
+            scene.write("You cut your hands on something sharp and find nothing worth keeping. (-1 health)")
+            st.claimed.append(key)
+            return
+        where = " and ".join(names) if names else "the ground"
+        scene.queue_find(source, key, f"You go through the {where}" + (" and the shallows" if river else "") + ".", d - 2)
+
+    opts = []
+    if plants or river:
+        what = names[0] if names else "the river"
+        opts.append(Option(f"Gather from the {what} ({ACT_HOURS}h)" if plants else f"Fish the shallows ({ACT_HOURS}h)",
+                           "Perception", search))
+    # only an animal the description told you of, by the name it gave
+    told = [f for f in scene.current() if f.kind == "creature" and (f.detailed or f.data["known"])]
+    beasts = [c for f in told for c in st.creatures if c["id"] == f.data["creature"] and c["species"] in scene.species]
+    if beasts:
+        c = beasts[0]
+        sp = scene.species[c["species"]]
+        name = next(f.data["short"] for f in told if f.data["creature"] == c["id"])
+
+        def hunt(d: int):
+            st.turn += ACT_HOURS
+            if d <= 1:
+                scene.write(f"The {name} is gone before you get close." if d else f"The {name} turns on you. (-2 health)")
+                if d == 0:
+                    st.hp -= 2
+                st.claimed.append(key)
+                return
+            scene._find_meat = (sp.short(), SIZES[sp.size]["hp"] // 2 + 1)
+            scene._find_beast = sp
+            scene.queue_find(f"{sp.size}_creature", key, f"You bring down the {name}.", d - 2)
+
+        snare = items.bonus(st.inventory, "snare")
+        opts.append(Option(f"Hunt the {name} ({ACT_HOURS}h)", "Agility", hunt, snare, "a snare" if snare else ""))
+    if not opts:
+        return None
+    opts.append(Option("Move on", None, lambda d: None))
+    return Encounter(scene.place_title(), "What will you do here?", opts)
+
+
+def place_encounter(scene) -> Encounter | None:
+    """SOLVE: the event of the place you reached, if it has one."""
+    lm = scene.world.landmarks.get(scene.pos)
+    if scene.saga is not None and not scene.state.over:
+        here = scene.saga.here(scene.pos)
+        if here:
+            return saga_encounter(scene, here[0])
+    if lm is not None:
+        if lm.kind in ("village", "town"):
+            if f"village:{lm.pos}" not in scene.state.claimed and scene.state.reputation <= 0:
+                return village_greeting(scene, lm)
+            return town_encounter(scene, lm)
+        if lm.kind == "stone" and f"riddle-asked:{lm.name}" not in scene.state.claimed:
+            scene.state.claimed.append(f"riddle-asked:{lm.name}")
+            enc = stone_riddle(scene, lm)
+            if enc is not None:
+                return enc
+        if lm.kind in ("ruin", "stone"):
+            enc = ruin_encounter(scene, lm)
+            if enc is not None:
+                return enc
+        if lm.kind == "signpost":
+            scene._inspect()
+    return wild_encounter(scene)

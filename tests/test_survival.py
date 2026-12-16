@@ -43,9 +43,9 @@ def test_hunger_and_tiredness_drain_and_starving_hurts():
     st = state_with_character()
     st.hp = 20
     lines = survival.drain(st, 24)
-    assert st.food == 2 and st.energy == 0
+    assert st.food == 4 and st.energy == 2
     assert any("tired" in line or "exhausted" in line for line in lines)
-    survival.drain(st, 12)
+    survival.drain(st, 24)
     assert st.food == 0 and st.hp < 20
     slept = state_with_character()
     survival.drain(slept, 8, sleeping=True)
@@ -94,12 +94,17 @@ def test_landing_gives_rations_and_talk_gives_knowledge_once_a_day(tmp_path):
     st.claimed.append(f"village:{town.pos}")
     st.rolls = []
     scene._new_roll()
-    talk = [a for a in scene.actions() if a.label.startswith("Talk to the")]
-    assert talk
+    from read_the_sign import cycle
+
+    def talk():
+        enc = cycle.town_encounter(scene, town)
+        return [o for o in enc.options if o.label.startswith("Ask the")]
+
+    assert talk()
     known = len(st.knowledge)
-    talk[0].run()
+    talk()[0].resolve(2)
     assert len(st.knowledge) > known
-    assert not [a for a in scene.actions() if a.label.startswith("Talk to the")]
+    assert not talk()
 
 
 def test_a_find_offers_choices_like_an_egg(tmp_path):

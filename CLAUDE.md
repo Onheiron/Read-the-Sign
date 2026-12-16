@@ -47,7 +47,7 @@ Decisions so far:
 - Suns follow real geometry: day and night from rotation and the main sun; a close companion rises and
   sets just ahead of/behind it; a far companion drifts round the clock once a year and can light the
   night. Tilt changes day length and seasons.
-- Survival: food and energy drain with time (food 1 per 3h awake, energy 1 per 2h, rough ground and
+- Survival: food and energy drain with time (food 1 per 4h awake, energy 1 per 3h since the cycle's longer hours; rough ground and
   heavy gravity tire more); hunger and tiredness lower stats; the new body is weaker for the first days.
 - Generated words go through a blocklist (`lang.py`) after a race came out as "Pedo".
 
@@ -81,7 +81,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (100). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (102). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -120,8 +120,16 @@ the arrival recap; combat stays as it is for now. First version on `main` behind
 places (trade in towns, peace at a town, lairs), so quests cannot be won from the landing site. Bot: about 4-5 wins of 8.
 
 Carlo (2026-12-16): quests as 21 events, small/big/critical x 7, directional graph; losing is part of a roguelite.
+Carlo (2026-12-16, angry after a transcript): in the cycle EVERY choice is a place to go ("Go to ...", "Walk to ...");
+gathering, binding, talking, searching, hunting are SOLVE at the place you reach, never menu actions; loot and knowledge
+come only from what the description named (no undescribed plants, no tools in the wild, no "way to a ruin" from a bush).
+Done: CHOOSE = `_go_moves` (next saga events by place, places in sight, places you know) + pack/encyclopedia/journal;
+on full arrival the description is printed, then `cycle.place_encounter` (saga event / village greeting / town: news,
+streets, inn / ruin or stone / wild: gather from the named plants, hunt a named animal), then the find, then CHOOSE.
+Every saga node has a place (`saga._somewhere`), never on the spot of the level before. Finds in the cycle use
+`described_plants()`; tools/places/stories only from people (village, traveller, ruin).
 Navigation knowledge (asked): first version done (mental map, see `cycle.py`); saga levels lean toward the last events but are
-not forced close. Bot with fresh seeds: 1 win of 4, one lost at level 20, one early loss at level 1 (two failed rolls).
+not forced close. Bot after the place-only cycle: no wins in 6, best level 16; runs end by failed events or hunger.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).

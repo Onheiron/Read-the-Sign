@@ -136,3 +136,27 @@ def test_a_signpost_teaches_its_road():
         pytest.skip("no signpost on this planet")
     assert ws.learn_road(sign.pos, sign.points_to) > 0
     assert ws.knows_tile(sign.points_to) == "walked"
+
+
+def test_every_turn_is_a_place_to_go():
+    ws = land(57, 12)
+    menus = ("Open your pack", "Read your encyclopedia", "Check yourself")
+    for a in ws.actions():
+        assert a.label.startswith(("Go to", "Walk", "Reach", "Climb", "Enter", "Face the", "Wander") + menus), a.label
+    assert all(n.pos is not None for n in ws.saga.saga.nodes.values())
+
+
+def test_finds_hold_only_what_was_described():
+    from read_the_sign import finds, rng
+
+    ws = land(57, 12)
+    named = {p.id for p in ws.described_plants()}
+    for i in range(30):
+        for opt in finds.build(ws, ws.find_source(), "rare", rng.stream(1, "t", str(i))):
+            assert opt["kind"] != "tool"  # nobody leaves tools out in the wild
+            if opt["kind"] == "food" and "plant" in opt["item"]:
+                assert opt["item"]["plant"] in named
+            if opt["kind"] == "material":
+                assert opt["item"]["mat"].split(":")[1] in named
+            if opt["kind"] == "discovery":
+                assert opt["what"] == "lore" and opt["key"][5:] in named

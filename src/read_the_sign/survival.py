@@ -12,8 +12,8 @@ from .character import Character
 from .state import RunState
 
 FULL = 10
-FOOD_HOURS = 3  # one point of food every this many waking hours
-ENERGY_HOURS = 2
+FOOD_HOURS = 4  # one point of food every this many waking hours
+ENERGY_HOURS = 3
 # Stat penalty while adapting, by day on the planet (day 1 = index 0).
 ADAPT = [{"Vigor": -2, "Agility": -2, "Perception": -1}, {"Vigor": -1, "Agility": -1, "Perception": -1},
          {"Agility": -1}]
@@ -60,7 +60,7 @@ def drain(state: RunState, hours: int, sleeping: bool = False) -> list[str]:
     state.hunger_clock %= FOOD_HOURS
     starving = max(0, lost - state.food)  # food points you no longer have come out of your health
     state.food = max(0, state.food - lost)
-    state.hp -= 2 * starving
+    state.hp -= starving
     if not sleeping:
         state.tired_clock += hours
         lost = state.tired_clock // ENERGY_HOURS

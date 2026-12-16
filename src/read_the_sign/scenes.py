@@ -427,6 +427,8 @@ class WorldScene(Scene):
         return [("" if s.main else "(side) ") + s.objective for s in quest.open_steps(self.story, self.state)]
 
     def _actions(self) -> list[Action]:
+        if self.cycle:
+            return self._cycle_actions()
         facts = self.current()
         out: list[Action] = []
         if self.saga is not None and not self.state.over:
@@ -700,8 +702,14 @@ class WorldScene(Scene):
             for line in self.saga.attempt(nid, self, r):
                 self.write(line)
                 self._note(line)
-            if self.state.over:
-                return
+            self._saga_check()
+            self._new_roll()
+
+        return run
+
+    def _saga_check(self) -> None:
+        """After an event of the saga: the goal reached, or no way left."""
+        if self.saga is not None and not self.state.over:
             if self.saga.won():
                 self.write(f"{self.saga.saga.goal_text}: it is done. Word of it will travel further than you ever will.")
                 self.state.ending = "mended"
@@ -714,9 +722,80 @@ class WorldScene(Scene):
                 self.state.ending = "failed"
                 self.state.journal.append("Ending: failed. No way left.")
                 self.state.over = True
-            self._new_roll()
 
-        return run
+    # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------
+    def _cycle_actions(self) -> list[Action]:
+        out: list[Action] = [] if self.state.over else self._go_moves()
+        out.append(Action("Open your pack", lambda: pack.PackScene(self.state, self.write, self, self.flora, self.codex)))
+        if self.codex is not None:
+            out.append(Action("Read your encyclopedia", self._encyclopedia))
+        out.append(Action("Check yourself and your journal", self._sheet))
+        return out
+
+    def place_label(self, pos) -> str:
+        lm = self.world.landmarks.get(pos)
+        if lm is not None and lm.kind != "signpost":
+            if f"place:{pos[0]},{pos[1]}" in self.state.codex or f"gossip:{pos[0]},{pos[1]}" in self.state.knowledge:
+                return f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the stone {lm.name}" if lm.kind == "stone" else lm.name
+            return f"the {lm.kind}"
+        biome = self.world.biome_at(*pos)
+        if self.codex is not None and biome in ("forest", "jungle", "taiga", "grassland", "tundra", "swamp"):
+            main, _ = self.codex.cover(pos)
+            if main is not None:
+                return f"the {self.codex.ref(main)}"
+        return f"the {biome}"
+
+    def _go_moves(self) -> list[Action]:
+        """Where you can go: the next events of your quest, the places you see, the places you know."""
+        out: list[tuple[str, tuple[int, int], str]] = []  # label, target, name
+        taken: set[tuple[int, int]] = {self.pos}
+        if self.saga is not None:
+            for n in sorted(self.saga.open_next(), key=lambda n: math.dist(n.pos, self.pos) if n.pos else 0):
+                if n.pos is None or math.dist(n.pos, self.pos) <= 1.5:
+                    continue
+                name = self.place_label(n.pos)
+                what = f"{n.tier} event: {n.text[0].lower()}{n.text[1:]}"
+                out.append((f"Go to {name} ({what})", n.pos, name))
+                taken.add(n.pos)
+        here = self.world.biome_at(*self.pos)
+        sights = [f for f in self._move_targets(self.current())
+                  if f.kind in ("landmark", "relief", "river", "land") and f.pos not in taken
+                  and not (f.kind == "land" and f.subject == here)]
+        for f in sights[:4]:
+            out.append((self._move_label(f), f.pos, self._dest(f)))
+            taken.add(f.pos)
+        known = [lm for lm in self.world.landmarks.values()
+                 if lm.pos not in taken and lm.kind != "signpost"
+                 and (f"place:{lm.pos[0]},{lm.pos[1]}" in self.state.codex or f"gossip:{lm.pos[0]},{lm.pos[1]}" in self.state.knowledge)]
+        known.sort(key=lambda lm: math.dist(lm.pos, self.pos))
+        for lm in known[:4]:
+            out.append((f"Walk to {self.place_label(lm.pos)}", lm.pos, self.place_label(lm.pos)))
+        actions = []
+        for label, target, name in out:
+            path = self._plan(target)
+            if not path:
+                continue
+            way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) else ""
+            actions.append(Action(f"{label}{way}{self._h(self._hours(path))}", self._travel(target, name)))
+        if self.saga is not None and not self.state.over:
+            for n in self.saga.here(self.pos):
+                actions.insert(0, Action(f"Face the {n.tier} event here: {n.text[0].lower()}{n.text[1:]}",
+                                         lambda n=n: cycle.EncounterScene(self.state, self.write, self, cycle.saga_encounter(self, n))))
+                break
+        if not actions:
+            actions.append(Action("Wander", self._wander))
+        return actions
+
+    def described_plants(self) -> list:
+        """The plants the description of this place names: only those can be gathered or learned about here."""
+        if self.codex is None:
+            return growing(self.world, self.flora, self.pos)[:2]
+        main, under = self.codex.cover(self.pos)
+        night = features.enabled("time") and clock.moment(self.state.turn).period == "night"
+        return [p for p in ((main,) if night else (main, under)) if p is not None]
+
+    def place_title(self) -> str:
+        return self.place_label(self.pos)[4:].capitalize() if self.place_label(self.pos).startswith("the ") else self.place_label(self.pos)
 
     def _quest_try(self, hid: int):
         def run() -> None:
@@ -797,7 +876,7 @@ class WorldScene(Scene):
         biome = self.world.biome_at(*self.pos)
         lm = self.world.landmarks.get(self.pos)
         sheltered = biome in ("forest", "jungle", "taiga", "swamp") or (lm is not None and lm.kind == "ruin")
-        gain = (4 if sheltered else 2) + items.bonus(self.state.inventory, "bedroll") + hours // 3
+        gain = (3 if sheltered else 1) + items.bonus(self.state.inventory, "bedroll") + hours  # a night's sleep sets you up for a day
         self.state.energy = min(survival.FULL, self.state.energy + gain)
         heal = 2 + gain // 2
         if self.life:
@@ -907,7 +986,8 @@ class WorldScene(Scene):
                 if p in seen and p != self.pos and not (calm and sp.temperament == "aggressive")]
         else:
             self.state.creatures = spawn(self.world, list(self.species.values()), self.pos, seen - {self.pos}, period, r, calm)
-        self._arrival_loot()
+        if not self.cycle:
+            self._arrival_loot()
         self._spawn_story_creatures()
         self._spawn_travellers()
         self._new_roll()
@@ -918,14 +998,14 @@ class WorldScene(Scene):
             self.notify("reach", quest.key(self.story.spire))
             if self.state.ending == "pending":
                 return self.resume()
-        if self.cycle and lm and lm.kind == "stone" and f"riddle-asked:{lm.name}" not in self.state.claimed:
-            self.state.claimed.append(f"riddle-asked:{lm.name}")
-            enc = cycle.stone_riddle(self, lm)
-            if enc is not None:
-                return cycle.EncounterScene(self.state, self.write, self, enc)
+        if self.cycle:
+            if lm and lm.kind in SETTLEMENTS and f"village:{lm.pos}" not in self.state.claimed and self.state.reputation > 0:
+                self.write(f"{FOLK[lm.kind].capitalize()} run out to meet you: they remember {self.character.name}! "
+                           f"Welcome back to {lm.name}.")
+                self._note(f"Reached the {lm.kind} {lm.name}.")
+                self.queue_find("village", f"village:{lm.pos}", "They bring out gifts for the stranger.")
+            return None
         if lm and lm.kind in SETTLEMENTS and f"village:{lm.pos}" not in self.state.claimed:
-            if self.cycle and self.state.reputation <= 0:
-                return cycle.EncounterScene(self.state, self.write, self, cycle.village_greeting(self, lm))
             if self.state.reputation > 0:
                 self.write(f"{FOLK[lm.kind].capitalize()} run out to meet you: they remember {self.character.name}! "
                            f"Welcome back to {lm.name}.")
@@ -1048,7 +1128,9 @@ class WorldScene(Scene):
                     tired = "your legs will not carry you further"
                     enc = cycle.exhausted(self)
                     break
-                if st.food <= 0:
+                hunger_key = f"starving:{clock.moment(st.turn).day}"
+                if st.food <= 0 and hunger_key not in st.claimed:  # once a day: then you push on, weaker
+                    st.claimed.append(hunger_key)
                     tired = "you have nothing left to eat and no strength to go on"
                     enc = cycle.starving(self)
                     break
@@ -1101,10 +1183,17 @@ class WorldScene(Scene):
         if seen:
             self.write("On the way you saw " + ", ".join(seen) + ".")
             self._note("On the way: " + ", ".join(seen) + ".")
-        result = self._arrive(h)
+        self._arrive(h)
+        if self.state.over:
+            return None
+        if enc is None and len(walked) == len(path):
+            enc = cycle.place_encounter(self)
         if enc is not None and not self.state.over:
+            # the place, as you see it now: only then what it asks of you, and what it gives
+            self.write(self.header())
+            self.write(self.describe())
             return cycle.EncounterScene(self.state, self.write, self, enc)
-        return result
+        return None
 
     def _far_moves(self, moves: list[Fact]) -> list[Action]:
         """CHOOSE: places you know of but cannot see, and the places your quest asks you to go."""

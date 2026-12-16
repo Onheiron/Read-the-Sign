@@ -36,7 +36,13 @@ def read(_p):
     elif isinstance(sc,EncounterScene):
         rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
         rated=sorted((rank.get(l.rsplit(", ",1)[-1].rstrip("]"),9),l) for l in labels if l.endswith("]"))
-        pick = rated[0][1] if rated and rated[0][0]<=2 else next((l for l in labels if l.startswith(("Walk on","Leave","Walk round"))), rated[0][1] if rated else labels[0])
+        event = " event " in sc.enc.title
+        if event and has("Wait here"): pick=has("Wait here")
+        elif st.food<=5 and (has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")):
+            pick=has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")
+        elif rated and (rated[0][0]<=2 or event): pick=rated[0][1]
+        elif st.energy<=3 and has("Take a bed"): pick=has("Take a bed")
+        else: pick=next((l for l in labels if l.startswith(("Ask the","Walk the streets","Search the","Study","Walk on","Leave","Walk round","Just pass","Move on"))), rated[0][1] if rated else labels[0])
     elif not isinstance(sc,WorldScene): pick=labels[0]
     else:
         p=tuple(st.pos)
@@ -47,6 +53,13 @@ def read(_p):
         elif st.food<=4 and not packfood and has("Forage") and tries.get(("forage",p),0)<3: tries[("forage",p)]=tries.get(("forage",p),0)+1; pick=has("Forage")
         elif st.energy<=2: pick=has("Sleep at the inn") or has("Sleep until dawn") or has("Lie down")
         if pick: i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
+        if sc.cycle:
+            ev=[l for l in labels if l.startswith("Face the") or (l.startswith("Go to") and " event: " in l)]
+            if ev and r.random()<0.85: pick=ev[0]
+            else:
+                m=[l for l in labels if l.startswith(("Go ","Walk","Reach","Enter","Climb","Wander"))]
+                pick=r.choice(m) if m else labels[0]
+            i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if getattr(sc, "saga", None) is not None:
             rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
             qa=[l for l in labels for n in sc.saga.here(p) if l.startswith(sc.saga.label(n) + " [")]
