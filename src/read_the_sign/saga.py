@@ -453,8 +453,9 @@ class SagaPlay:
             return ""  # towns, ruins, peoples and the goal stay where they are: come back another day
         near = [(x, y) for y in range(w.height) for x in range(w.width)
                 if w.walkable(x, y) and 3 <= math.dist((x, y), scene.pos) <= 8 and (x, y) != node.pos]
-        if node.pos in w.river_at:  # a crossing: further along the same river
-            same = [p for p in near if p in w.river_at and w.river_at[p].name == w.river_at[node.pos].name]
+        river = node.key[1] if node.key[0] == "cross" else w.river_at[node.pos].name if node.pos in w.river_at else None
+        if river is not None:  # a crossing: further along the same river
+            same = [p for p in near if p in w.river_at and w.river_at[p].name == river]
         else:  # the same kind of land: other trees, other herds
             same = [p for p in near if w.biome_at(*p) == w.biome_at(*node.pos) and p not in w.river_at]
         if not same:
@@ -463,7 +464,8 @@ class SagaPlay:
         node.pos = pos
         st.saga_moved = [m for m in st.saga_moved if not m.startswith(f"{node.id}:")] + [f"{node.id}:{pos[0]}:{pos[1]}"]
         d = self.world.direction_to(scene.pos, pos)
-        return f"{scene.place_label(pos)}, to the {d}" if d else scene.place_label(pos)
+        where = f"a spot further along the {river}" if river is not None else scene.place_label(pos)
+        return f"{where}, to the {d}" if d else where
 
     def can_try(self, node: Node, scene) -> bool:
         if node.twist == "night":
