@@ -160,3 +160,28 @@ def test_finds_hold_only_what_was_described():
                 assert opt["item"]["mat"].split(":")[1] in named
             if opt["kind"] == "discovery":
                 assert opt["what"] == "lore" and opt["key"][5:] in named
+
+
+def test_the_landing_is_a_whole_cycle(monkeypatch):
+    from read_the_sign.finds import FindScene
+
+    monkeypatch.setitem(features.DEFAULTS, "landing", True)
+    out: list[str] = []
+    state = RunState(build_seed=44, event_seed=9)
+    scene = start_scene(state, out.append)
+    scene = scene.actions()[0].run() or scene
+    enc = scene.actions()[0].run()
+    assert isinstance(enc, cycle.EncounterScene) and "\n== MOVE ==" in out and "SOLVE" in enc.header()
+    loot = enc.actions()[0].run()
+    assert isinstance(loot, FindScene) and "LOOT" in loot.header()
+    ws = loot.actions()[0].run()
+    assert isinstance(ws, WorldScene) and "CHOOSE" in ws.header()
+
+
+def test_every_solve_ends_in_loot():
+    from read_the_sign.finds import FindScene
+
+    ws = land(57, 12)
+    enc = cycle.EncounterScene(ws.state, ws.write, ws, cycle.exhausted(ws))
+    nxt = enc.actions()[0].run()  # just sleep: still something to take
+    assert isinstance(nxt, FindScene)

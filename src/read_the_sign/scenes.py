@@ -44,14 +44,18 @@ def start_scene(state: RunState, write: Write) -> Scene:
     return WorldScene(state, write, world)
 
 
-def land(state: RunState, write: Write, world: World) -> WorldScene:
+def land(state: RunState, write: Write, world: World) -> Scene:
     """Touch down: the world scene, the story's opening line, the first goals."""
     if world.planet is not None and state.turn == 0:
         write(f"\nThe ship's scanners sweep {world.name}:")
         for line in world.planet.summary():
             write(f"  {line}")
-    write(f"\nYour lander touches down. You step out onto {world.name}.")
     scene = WorldScene(state, write, world)
+    if scene.cycle and state.turn == 0:
+        write("\n== MOVE ==")
+        write(f"The lander drops out of orbit toward {world.name}.")
+    else:
+        write(f"\nYour lander touches down. You step out onto {world.name}.")
     if (scene.loot or scene.survive) and not state.inventory:
         state.inventory.append(items.make("rations", "uncommon"))
         if scene.survive:
@@ -65,6 +69,9 @@ def land(state: RunState, write: Write, world: World) -> WorldScene:
     elif scene.story:
         write(scene.story.intro)
     scene.notify("landed", "")
+    if scene.cycle and features.enabled("landing") and "landed" not in state.claimed:
+        state.claimed.append("landed")
+        return cycle.EncounterScene(state, write, scene, cycle.landing(scene))
     return scene
 
 
@@ -1197,8 +1204,8 @@ class WorldScene(Scene):
         self._arrive(h)
         if self.state.over:
             return None
-        if enc is None and len(walked) == len(path):
-            enc = cycle.place_encounter(self)
+        if enc is None:
+            enc = cycle.place_encounter(self)  # every MOVE ends in a SOLVE, wherever you stopped
         if enc is not None and not self.state.over:
             # the place, as you see it now: only then what it asks of you, and what it gives
             self.write(self.status())

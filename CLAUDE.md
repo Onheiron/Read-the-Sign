@@ -55,7 +55,7 @@ Decisions so far:
 
 | Module | What it does |
 |---|---|
-| `features.py` | Feature flags. All on now: world, narration2, time, life, story, ship, civ, loot, survival, peoples, alien, arcs, questgen, cycle, saga. Override with `--features` or `READ_THE_SIGN_FEATURES` (`name` on, `-name` off). |
+| `features.py` | Feature flags. All on now: world, narration2, time, life, story, ship, civ, loot, survival, peoples, alien, arcs, questgen, cycle, saga, landing. Override with `--features` or `READ_THE_SIGN_FEATURES` (`name` on, `-name` off). |
 | `rng.py`, `noise.py`, `lang.py` | Named deterministic random streams (sha256), value noise, procedural languages + word filter. |
 | `world.py` | 64×64 island: altitude, climate, biomes, rivers, landmarks; `_civilise` adds settlements, roads, signposts; `world.planet` (alien). |
 | `civ.py` | Three peoples (language, race, homes, dress, customs, craft), 300 years of history (founding, growth, wars, conquests, migrations → mixed towns), roads (A*). |
@@ -81,7 +81,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (102). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (104). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -133,6 +133,11 @@ phases (`== MOVE ==`, `== SOLVE ==`, `== LOOT ==`, `== CHOOSE ==` headers); more
 GOAL + step N of 21 with a progress bar + "Lead:" lines (what, what for = `Node.purpose`, where), moves are just
 "Go to X"; a gathering step packs its material (`Node.mat`) "you will need it to ..."; on open land you stop only to feed
 yourself (wild SOLVE when food <= 6). Bot: no deaths, runs end at failed hard tests (levels 2-11).
+Carlo (2026-12-16): "LOOT must ALWAYS be there", the first cycle too. Done: the landing is a whole cycle (flag `landing`:
+MOVE = the descent, SOLVE = `cycle.landing` setting the lander down, LOOT = the lander's stores); `EncounterScene._pick`
+queues a find after every SOLVE that did not give one (rarity shifted by the degree, poorer for walking away:
+`Option.idle`), and every MOVE ends in a SOLVE (`wild_encounter` always: look the place over / gather / hunt).
+`tests/conftest.py` turns `landing` off for tests that start on the ground.
 Navigation knowledge (asked): first version done (mental map, see `cycle.py`); saga levels lean toward the last events but are
 not forced close. Bot after the place-only cycle: no wins in 6, best level 16; runs end by failed events or hunger.
 

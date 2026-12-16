@@ -178,6 +178,7 @@ class Option:
     resolve: Callable[[int], Scene | None]  # gets the degree
     bonus: int = 0
     why: str = ""  # what helps (a tool, something you know)
+    idle: bool = False  # walking away: the loot is poorer
 
 
 @dataclass
@@ -185,6 +186,14 @@ class Encounter:
     title: str
     text: str
     options: list[Option] = field(default_factory=list)
+    source: str = ""  # where the LOOT after it comes from (default: the place)
+    loot: str = ""  # how the LOOT is told
+
+
+LOOT_INTRO = {"village": "Before you go, they press something into your hands.", "traveller": "You go through what there is.",
+              "ruin": "Among the stones something is left.", "road": "By the side of the way lies something.",
+              "small_creature": "What the hunt leaves you.", "medium_creature": "What the hunt leaves you.",
+              "large_creature": "What the hunt leaves you."}
 
 
 class EncounterScene(Scene):
@@ -215,8 +224,17 @@ class EncounterScene(Scene):
     def _pick(self, o: Option):
         def run() -> Scene | None:
             before = self.state.turn
+            finds_before = len(self.state.pending_finds)
             self.back._slept = 0
+            self._degree = 2
             nxt = self._resolve(o)
+            if (len(self.state.pending_finds) == finds_before and not self.state.over
+                    and nxt is None and hasattr(self.back, "queue_find")):
+                # every SOLVE ends in a LOOT: richer for a good outcome, poorer for a bad one or for walking away
+                d = 1 if o.idle else self._degree
+                source = self.enc.source or self.back.find_source()
+                intro = self.enc.loot or LOOT_INTRO.get(source, "You look over what the place offers.")
+                self.back.queue_find(source, f"solve:{self.state.turn}:{self.enc.title}:{o.label}", intro, d - 2)
             body = getattr(self.back, "_body", None)
             if body is not None and getattr(self.back, "survive", False) and not self.state.over:
                 nxt = body(max(0, self.state.turn - before)) or nxt  # hours spent solving cost food and energy too
@@ -230,6 +248,7 @@ class EncounterScene(Scene):
         r = rng.stream(self.state.event_seed, "solve", self.enc.title, o.label, str(self.state.turn))
         roll = r.randint(1, 20)
         d = degree(roll + 2 * self.back.character.stats[o.stat] + o.bonus - DC)
+        self._degree = d
         self.write(f"({o.stat} roll {roll}: {DEGREES[d]})")
         return o.resolve(d)
 
@@ -808,7 +827,7 @@ def stone_riddle(scene, lm) -> Encounter | None:
     for wd in words:
         hint = remember and wd == right
         opts.append(Option(f"Say \"{wd}\"", "Intellect", answer(wd), 4 if hint else 0, "you have heard it" if hint else ""))
-    opts.append(Option("Leave the stone alone", None, lambda d: None))
+    opts.append(Option("Leave the stone alone", None, lambda d: None, idle=True))
     return Encounter(f"The stone {lm.name}", f"Under the carving, in the {c.name} script, a single word is asked for: "
                                              f"their word for \"{concept}\".", opts)
 
@@ -855,7 +874,7 @@ def saga_encounter(scene, node) -> Encounter:
         text += " What you carry will help."
     if node.twist:
         text += f" But {node.twist_text[0].lower()}{node.twist_text[1:].rstrip('.')}."
-    leave = Option("Leave it for now and go elsewhere", None, lambda d: None)
+    leave = Option("Leave it for now and go elsewhere", None, lambda d: None, idle=True)
     if not play.can_try(node, scene):
         return Encounter(title, text, [Option("Wait here for nightfall", None, wait_night), leave])
     alt = ALT.get(node.stat, "Luck")
@@ -875,7 +894,7 @@ def town_encounter(scene, lm) -> Encounter | None:
     if lm.peoples and scene._streets_key() not in scene.state.claimed:
         opts.append(Option(f"Walk the streets ({ACT_HOURS}h)", None, lambda d: scene._streets()))
     opts.append(Option("Take a bed at the inn until morning", None, lambda d: scene._inn()))
-    opts.append(Option("Just pass through", None, lambda d: None))
+    opts.append(Option("Just pass through", None, lambda d: None, idle=True))
     return Encounter(lm.name, f"You are in {lm.name} again.", opts)
 
 
@@ -892,7 +911,7 @@ def ruin_encounter(scene, lm) -> Encounter | None:
 
     return Encounter(lm.name, f"You stand at {what} of {lm.name}.",
                      [Option(f"{label} ({ACT_HOURS}h)", None, look),
-                      Option("Leave it be", None, lambda d: None)])
+                      Option("Leave it be", None, lambda d: None, idle=True)])
 
 
 def wild_encounter(scene) -> Encounter | None:
@@ -900,8 +919,8 @@ def wild_encounter(scene) -> Encounter | None:
     st = scene.state
     day = clock.moment(st.turn).day
     key = f"find:{scene.pos[0]},{scene.pos[1]}:{day}"
-    if key in st.claimed or st.food > 6:
-        return None  # out on the land you stop only to feed yourself
+    if key in st.claimed:
+        key = f"find:{scene.pos[0]},{scene.pos[1]}:{st.turn}"
     plants = scene.described_plants()
     river = scene.pos in scene.world.river_at
     names = [scene.codex.ref(p) if scene.codex is not None else p.short() for p in plants]
@@ -944,10 +963,10 @@ def wild_encounter(scene) -> Encounter | None:
 
         snare = items.bonus(st.inventory, "snare")
         opts.append(Option(f"Hunt the {name} ({ACT_HOURS}h)", "Agility", hunt, snare, "a snare" if snare else ""))
-    if not opts:
-        return None
-    opts.append(Option("Move on", None, lambda d: None))
-    return Encounter(scene.place_title(), "Your stomach reminds you: there may be food here, if you can get it.", opts)
+    if not plants and not river:
+        opts.insert(0, Option(f"Look the place over ({ACT_HOURS}h)", "Perception", search))
+    hungry = " Your stomach reminds you that food is never far from your mind." if st.food <= 6 else ""
+    return Encounter(scene.place_title(), f"You take stock of the place.{hungry}", opts)
 
 
 def place_encounter(scene) -> Encounter | None:
@@ -974,3 +993,29 @@ def place_encounter(scene) -> Encounter | None:
         if lm.kind == "signpost":
             scene._inspect()
     return wild_encounter(scene)
+
+
+def landing(scene) -> Encounter:
+    """The first SOLVE: bringing the lander down. Its stores are the first LOOT."""
+    st = scene.state
+    planet = scene.world.planet
+
+    def down(d: int):
+        if d == 0:
+            st.hp -= 3
+            scene.write("The lander hits hard and skids. You crawl out bruised; half the stores are crushed. (-3 health)")
+        elif d == 1:
+            st.hp -= 1
+            scene.write("A rough landing: the hull groans, a crate splits open. (-1 health)")
+        elif d == 2:
+            scene.write("The lander settles with a lurch. Nothing broken.")
+        else:
+            scene.write("You bring it down soft as a leaf." if d == 3 else "A perfect landing, and the hold opens without a scratch.")
+
+    air = f" through the {planet.air_word()} air" if planet is not None and hasattr(planet, "air_word") else ""
+    sky = f" under a {planet.sky} sky" if planet is not None else ""
+    return Encounter("Landing", f"The lander shakes{air}{sky}. The ground comes up fast. How do you bring it down?",
+                     [Option("Pick a clear patch and aim for it", "Perception", down),
+                      Option("Fly it down by hand", "Agility", down),
+                      Option("Leave it to the autopilot", None, down)],
+                     source="traveller", loot="You go through the lander's stores before you set out.")
