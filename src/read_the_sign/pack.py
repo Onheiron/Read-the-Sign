@@ -74,7 +74,10 @@ class PackScene(Scene):
 
     def header(self) -> str:
         cap = items.capacity(self.state.inventory)
-        return f"[Pack {len(self.state.inventory)}/{cap} | {survival.words(self.state)} | Health {self.state.hp}]"
+        food = sum(1 for i in self.state.inventory if i["id"] in ("food", "rations"))
+        gear = len(self.state.inventory) - food
+        return (f"[Pack {gear}/{cap}, food bag {food}/{items.FOOD_BAG} | {survival.words(self.state)} | "
+                f"Health {self.state.hp}]")
 
     def describe(self) -> str:
         if not self.state.inventory:

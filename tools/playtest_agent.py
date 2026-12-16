@@ -33,9 +33,13 @@ def read(_p):
         if st.energy<=2 and any("tonic" in l for l in labels): heal=next(l for l in labels if "tonic" in l and l.startswith("Use"))
         pick = (eat[0] if eat and st.food<=6 else None) or heal or "Close the pack"
     elif isinstance(sc,FindScene):
-        food=[l for l in labels if "Food:" in l]
+        # a careful player: food known to be safe first; learning which food is safe when the bag holds unknown food
         nfood=sum(1 for i in st.inventory if i["id"] in ("food","rations"))
-        pick = food[0] if food and (st.food<=6 or nfood<2) else labels[0]
+        unknown_food={i["name"].split(" of ",1)[-1] for i in st.inventory if i["id"]=="food" and not i.get("safe")}
+        food=[l for l in labels if "Food:" in l and "unknown" not in l and nfood<6]
+        learn=[l for l in labels if "safe to eat" in l and any(n in l for n in unknown_food)]
+        pick = (learn[0] if learn else None) or (food[0] if food and (st.food<=6 or nfood<3) else None) or \
+            next((l for l in labels if "Food:" not in l and "Discovery: whether" not in l and not l.startswith("Save")), labels[0])
     elif isinstance(sc,EncounterScene):
         rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
         rated=sorted((rank.get(l.rsplit(", ",1)[-1].rstrip("]"),9),l) for l in labels if l.endswith("]"))
@@ -47,7 +51,7 @@ def read(_p):
             elif st.energy<=3 or (st.hp<0.9*sc.back.character.hp_max and tries.get(("heal",st.turn//12),0)<1):
                 tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
             elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<1: tries[("chal",p0,st.turn//24)]=1; pick=chal[0]
-            else: pick=r.choice([l for l in labels if l not in ("Make camp and sleep","Look for food")] or labels)
+            else: pick=r.choice([l for l in labels if l not in ("Make camp and sleep","Look for food") and not l.startswith("Save")] or labels)
         elif event and has("Wait here"): pick=has("Wait here")
         elif st.food<=5 and (has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")):
             pick=has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")
