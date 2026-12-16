@@ -112,3 +112,27 @@ def test_body_giving_out_is_an_event():
     before = st.energy = 1
     tired.options[0].resolve(2)
     assert st.energy > before
+
+
+def test_ways_you_know_are_faster():
+    ws = land(31, 5)
+    st = ws.state
+    target = min((lm for lm in ws.world.landmarks.values() if math.dist(lm.pos, ws.pos) > 8),
+                 key=lambda lm: math.dist(lm.pos, ws.pos))
+    path = ws._plan(target.pos)
+    first = ws._hours(path)
+    ws.learn_tiles(path, walked=True)
+    again = ws._hours(ws._plan(target.pos))
+    assert again < first
+    st.inventory.append({"id": "boots", "rarity": "rare", "uses": 0})
+    assert ws._hours(ws._plan(target.pos)) < again
+    assert st.map_walked and ws.knows_tile(path[-1]) == "walked"
+
+
+def test_a_signpost_teaches_its_road():
+    ws = land(31, 5)
+    sign = next((lm for lm in ws.world.landmarks.values() if lm.kind == "signpost" and lm.points_to), None)
+    if sign is None:
+        pytest.skip("no signpost on this planet")
+    assert ws.learn_road(sign.pos, sign.points_to) > 0
+    assert ws.knows_tile(sign.points_to) == "walked"

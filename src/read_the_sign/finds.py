@@ -50,10 +50,10 @@ KINDS = {
 }
 TOOLS = {
     "ruin": ["blade", "shield", "spyglass", "lantern", "satchel", "salve", "tonic"],
-    "village": ["rations", "salve", "rope", "lantern", "bedroll", "satchel", "snare", "tonic"],
-    "traveller": ["rations", "salve", "tonic", "rope", "snare", "lantern"],
+    "village": ["rations", "salve", "rope", "lantern", "bedroll", "satchel", "snare", "tonic", "boots"],
+    "traveller": ["rations", "salve", "tonic", "rope", "snare", "lantern", "boots"],
 }
-DEFAULT_TOOLS = ["rope", "salve", "snare", "tonic", "blade", "bedroll", "lantern", "satchel", "shield"]
+DEFAULT_TOOLS = ["rope", "salve", "snare", "tonic", "blade", "bedroll", "lantern", "satchel", "shield", "boots"]
 MIN_DISCOVERY = {"lore": "common", "place": "common", "story": "uncommon", "trail": "rare"}
 FOOD_WORDS = ["handful", "bundle", "basket", "sack", "hoard", "feast"]
 

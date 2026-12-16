@@ -103,13 +103,18 @@ def tile_hours(world: World, t: tuple[int, int]) -> float:
     return ROAD_HOURS if t in world.roads else TILE_HOURS.get(world.biome_at(*t), OPEN_HOURS)
 
 
-def route(world: World, start: tuple[int, int], goal: tuple[int, int]) -> list[tuple[int, int]]:
-    """The quickest walk (roads are fast, mountains slow), without the start tile."""
+KNOWN, SEEN, UNKNOWN = 0.7, 0.9, 1.25  # a way you have walked, ground you have seen, ground you only guess at
+
+
+def route(world: World, start: tuple[int, int], goal: tuple[int, int], factor=None) -> list[tuple[int, int]]:
+    """The quickest walk as you know the land (roads fast, mountains slow, known ways faster), without the start tile."""
     if start == goal:
         return []
+    factor = factor or (lambda _t: 1.0)
+    floor = ROAD_HOURS * KNOWN * 0.5
     best = {start: 0.0}
     prev: dict[tuple[int, int], tuple[int, int]] = {}
-    frontier = [(math.dist(start, goal) * ROAD_HOURS, 0.0, start)]
+    frontier = [(math.dist(start, goal) * floor, 0.0, start)]
     while frontier:
         _f, c, cur = heapq.heappop(frontier)
         if cur == goal:
@@ -119,10 +124,10 @@ def route(world: World, start: tuple[int, int], goal: tuple[int, int]) -> list[t
         for n in world.neighbours(*cur):
             if not world.walkable(*n):
                 continue
-            nc = c + tile_hours(world, n) * math.dist(cur, n)
+            nc = c + tile_hours(world, n) * factor(n) * math.dist(cur, n)
             if nc < best.get(n, 1e9):
                 best[n], prev[n] = nc, cur
-                heapq.heappush(frontier, (nc + math.dist(n, goal) * ROAD_HOURS, nc, n))
+                heapq.heappush(frontier, (nc + math.dist(n, goal) * floor, nc, n))
     if goal not in prev:
         return []
     path = [goal]
@@ -131,8 +136,14 @@ def route(world: World, start: tuple[int, int], goal: tuple[int, int]) -> list[t
     return path[::-1]
 
 
-def hours(world: World, path: list[tuple[int, int]]) -> int:
-    return max(1, math.ceil(sum(tile_hours(world, t) for t in path)))
+def hours(world: World, path: list[tuple[int, int]], factor=None, start: tuple[int, int] | None = None) -> int:
+    factor = factor or (lambda _t: 1.0)
+    prev = start or (path[0] if path else None)
+    total = 0.0
+    for t in path:
+        total += tile_hours(world, t) * factor(t) * (math.dist(prev, t) if prev and prev != t else 1.0)
+        prev = t
+    return max(1, math.ceil(total))
 
 
 # --- solving -----------------------------------------------------------------------
@@ -261,7 +272,7 @@ class Events:
             ("robbers", (0.01 + 0.02 * night) if road else 0.0),
             ("travellers", 0.025 if road and not night else 0.0),
             ("trap", 0.03 if near_town and not road else 0.0),
-            ("lost", max(0.0, 0.05 - 0.012 * c.mod("Perception")) if biome in WOODS and not road else 0.0),
+            ("lost", max(0.0, 0.05 - 0.012 * c.mod("Perception")) * self.s.lost_factor(tile) if biome in WOODS and not road else 0.0),
             ("weather", 0.012),
             ("sickness", 0.03 if (tile in w.river_at or biome == "swamp") else 0.004),
             ("glint", 0.02 if not road else 0.0),

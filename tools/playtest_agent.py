@@ -4,7 +4,7 @@ Usage: python tools/playtest_agent.py BUILD_SEED EVENT_SEED MAX_STEPS
 Use fresh random seeds every time.
 """
 import tempfile
-import sys, random, pathlib, math; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+import os, sys, random, pathlib, math; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 from read_the_sign import features, quest
 from read_the_sign.state import RunState
 from read_the_sign.scenes import start_scene, WorldScene, EndingScene
@@ -61,11 +61,12 @@ def read(_p):
             if has(key) and tries.get((key,p),0)<6: pick=has(key); tries[(key,p)]=tries.get((key,p),0)+1; break
         if not pick and st.hp<0.4*sc.character.hp_max: pick=has("Sleep") or has("Rest")
         if not pick and has("Follow the fragments"): pick=has("Follow the fragments")
-        if not pick:
-            m=[l for l in labels if l.startswith(("Walk to","Go to the")) and not l.startswith(("Go to the road","Go to the river")) and tries.get(("go",l,p),0)<1]
-            if m: pick=r.choice(m); tries[("go",pick,p)]=1
-        if not pick and r.random()<0.7:
+        if not pick and r.random()<0.8:
             pick=has("Set out to")
+        if not pick:
+            m=[l for l in labels if l.startswith(("Walk to","Go to the")) and not l.startswith(("Go to the road","Go to the river"))
+               and "by the way you know" not in l and tries.get(("go",l,p),0)<1]
+            if m: pick=r.choice(m); tries[("go",pick,p)]=1
         if not pick and getattr(sc, "play", None) is not None:
             spots=[sc.play.q.hows[h].act.pos for h in sc.play.ready() if sc.play.q.hows[h].act.pos]
             if spots and r.random()<0.8:
@@ -90,7 +91,7 @@ def read(_p):
             moves=[l for l in labels if l.startswith(("Head","Walk","Climb","Follow","Wander","Go ","Reach","Enter"))]
             pick=r.choice(moves)
     i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
-g=Game(st,pathlib.Path(tempfile.gettempdir()) / "playtest_agent.json",read=read,write=out.append,scene=start_scene(st,out.append))
+g=Game(st,pathlib.Path(tempfile.gettempdir()) / os.environ.get("PLAYTEST_SAVE", "playtest_agent.json"),read=read,write=out.append,scene=start_scene(st,out.append))
 g.run()
 print("\n".join(out))
 print("DONE", "saga level", (max([0]+st.saga_cleared) and len(st.saga_cleared)), "closed", st.saga_closed, "ending", st.ending, "title", st.title, "over", st.over, "day", __import__("read_the_sign.clock",fromlist=['x']).moment(st.turn).day)

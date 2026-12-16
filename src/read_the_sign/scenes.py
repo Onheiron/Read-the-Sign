@@ -132,6 +132,10 @@ class WorldScene(Scene):
         self._slept = 0  # hours of the last action spent asleep
         self.cycle = features.enabled("cycle") and self.life and self.survive
         self.herds = cycle.place_fauna(world, list(self.species.values())) if self.cycle else []
+        self._walked = set(state.map_walked)
+        self._seen = set(state.map_seen)
+        if self.cycle and not self._seen and state.pos is not None and state.character is not None:
+            self.learn_tiles(visible_tiles(world, self.pos, self._radius()))
         self.events = cycle.Events(self)
         self.saga = (
             saga.SagaPlay(world, generate_species(world), state)
@@ -318,7 +322,7 @@ class WorldScene(Scene):
 
     def _hours(self, path: list[tuple[int, int]], road: bool = False) -> int:
         if self.cycle and not road:
-            return cycle.hours(self.world, path)
+            return cycle.hours(self.world, path, self.tile_factor, self.pos)
         if not self.survive:
             return max(1, len(path))
         total = sum(ROAD_HOURS if (road or t in self.world.roads) else TILE_HOURS.get(self.world.biome_at(*t), 1.0) for t in path)
@@ -326,7 +330,7 @@ class WorldScene(Scene):
 
     def _plan(self, target: tuple[int, int]) -> list[tuple[int, int]]:
         if self.cycle:
-            return cycle.route(self.world, self.pos, target)
+            return cycle.route(self.world, self.pos, target, self.tile_factor)
         path: list[tuple[int, int]] = []
         cur = self.pos
         for _ in range(2 if self.survive else TRAVEL_STEPS):  # short, direct moves
@@ -893,6 +897,8 @@ class WorldScene(Scene):
         period = clock.moment(self.state.turn).period if features.enabled("time") else "day"
         r = rng.stream(self.state.event_seed, "spawn", str(self.state.roll_count))
         seen = visible_tiles(self.world, self.pos, self._radius())
+        if self.cycle:
+            self.learn_tiles(seen)
         calm = self.state.turn < 36  # the first day and a half is quiet: no hunters near the landing site
         if self.cycle:
             self.state.creatures = [
@@ -959,6 +965,42 @@ class WorldScene(Scene):
             if math.dist(p, tile) <= radius:
                 yield h, sp, p
 
+    # --- the mental map: ways you know are faster ----------------------------------
+    def _tid(self, t) -> int:
+        return t[1] * self.world.width + t[0]
+
+    def knows_tile(self, t) -> str:
+        i = self._tid(t)
+        return "walked" if i in self._walked else "seen" if i in self._seen else ""
+
+    def tile_factor(self, t) -> float:
+        k = self.knows_tile(t)
+        base = cycle.KNOWN if k == "walked" else cycle.SEEN if k == "seen" else cycle.UNKNOWN
+        return base * (1 - items.bonus(self.state.inventory, "boots") / 100)
+
+    def lost_factor(self, t) -> float:
+        return {"walked": 0.2, "seen": 0.8}.get(self.knows_tile(t), 1.5)
+
+    def learn_tiles(self, tiles, walked: bool = False) -> None:
+        for t in tiles:
+            i = self._tid(t)
+            if walked and i not in self._walked:
+                self._walked.add(i)
+                self.state.map_walked.append(i)
+            if i not in self._seen:
+                self._seen.add(i)
+                self.state.map_seen.append(i)
+
+    def learn_road(self, a, b) -> int:
+        """A sign or a local tells you the road from a to b: you know it as if you had walked it."""
+        def on_road(t):
+            return 1.0 if t in self.world.roads else 6.0
+
+        path = cycle.route(self.world, a, b, on_road)
+        new = [t for t in path if self.knows_tile(t) != "walked"]
+        self.learn_tiles(path, walked=True)
+        return len(new)
+
     def creature_word(self, sp) -> str:
         return self._creature_name(sp)
 
@@ -1013,7 +1055,8 @@ class WorldScene(Scene):
             if not self._step_ok(tile):
                 self.write("The slope is too steep here. You slip back and have to stop.")
                 break
-            total += cycle.tile_hours(self.world, tile) * math.dist(prev, tile)
+            total += cycle.tile_hours(self.world, tile) * self.tile_factor(tile) * math.dist(prev, tile)
+            self.learn_tiles([tile], walked=True)
             self.state.pos = list(tile)
             self.state.turn = start + int(total)
             walked.append(tile)
@@ -1071,11 +1114,12 @@ class WorldScene(Scene):
                  if lm.pos != self.pos and lm.pos not in near and lm.kind != "signpost"
                  and (f"place:{lm.pos[0]},{lm.pos[1]}" in self.state.codex or f"gossip:{lm.pos[0]},{lm.pos[1]}" in self.state.knowledge)]
         known.sort(key=lambda lm: math.dist(lm.pos, self.pos))
-        for lm in known[:4]:
+        for lm in known[:6]:
             path = self._plan(lm.pos)
             if path:
                 name = f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the stone {lm.name}" if lm.kind == "stone" else lm.name
-                out.append(Action(f"Walk to {name}{self._h(self._hours(path))}", self._travel(lm.pos, name)))
+                way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) else ""
+                out.append(Action(f"Walk to {name}{way}{self._h(self._hours(path))}", self._travel(lm.pos, name)))
         if self.saga is not None:
             nxt = [n for n in self.saga.open_next() if n.pos and math.dist(n.pos, self.pos) > 1.5 and n.pos not in near]
             for n in sorted(nxt, key=lambda n: math.dist(n.pos, self.pos))[:3]:
@@ -1462,6 +1506,12 @@ class WorldScene(Scene):
                 kind = lm.inscription[0] if lm.inscription else "ruin"
                 self.write(f"You puzzle it out: it points {d}, toward a {kind} called {name}.")
                 self._note(f"A signpost points {d} toward the {kind} {name}.")
+                if self.cycle and lm.points_to:
+                    x, y = lm.points_to
+                    if f"gossip:{x},{y}" not in self.state.knowledge:
+                        self.state.knowledge.append(f"gossip:{x},{y}")
+                    if self.learn_road(lm.pos, lm.points_to):
+                        self.write(f"Scratched under the letters is the way there: you will know the road to {name}.")
                 self.notify("read", quest.key(lm.pos))
             else:
                 self.write("The letters mean nothing to you yet.")

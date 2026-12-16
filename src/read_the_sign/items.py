@@ -38,6 +38,7 @@ ITEMS = [
     ItemDef("bedroll", "bedroll", "tool", "+{n} energy when sleeping outdoors", 2.0),
     ItemDef("satchel", "satchel", "tool", "+{n} pack slots", 2.0),
     ItemDef("snare", "snare", "tool", "+{n}% to find food when foraging", 10),
+    ItemDef("boots", "pair of walking boots", "tool", "-{n}% time on the way", 6),
     ItemDef("salve", "healing salve", "use", "heals {n} health", 4, uses=1),
     ItemDef("rations", "travel rations", "food", "+{n} food", 4, uses=2),
     ItemDef("tonic", "bitter tonic", "use", "+{n} energy", 3, uses=1),

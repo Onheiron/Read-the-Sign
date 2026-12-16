@@ -41,6 +41,8 @@ class RunState:
     pending_rewards: list[list[str]] = field(default_factory=list)  # [source, key]
     qg_solved: list[int] = field(default_factory=list)  # questgen WHATs solved
     qg_closed: list[int] = field(default_factory=list)  # questgen HOWs failed, closed for good
+    map_walked: list[int] = field(default_factory=list)  # tiles walked (y*W+x): the ways you know
+    map_seen: list[int] = field(default_factory=list)  # tiles seen from where you stood
     saga_at: int = 0  # the saga node you stand on (0: none yet)
     saga_closed: list[int] = field(default_factory=list)
     saga_cleared: list[int] = field(default_factory=list)
@@ -95,6 +97,8 @@ class RunState:
             pending_rewards=[list(p) for p in data.get("pending_rewards", [])],
             qg_solved=[int(x) for x in data.get("qg_solved", [])],
             qg_closed=[int(x) for x in data.get("qg_closed", [])],
+            map_walked=[int(x) for x in data.get("map_walked", [])],
+            map_seen=[int(x) for x in data.get("map_seen", [])],
             saga_at=int(data.get("saga_at", 0)),
             saga_closed=[int(x) for x in data.get("saga_closed", [])],
             saga_cleared=[int(x) for x in data.get("saga_cleared", [])],
