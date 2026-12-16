@@ -25,7 +25,7 @@ def read(_p):
     elif isinstance(sc,CombatScene):
         pick = "Try to flee" if st.hp < sc.character.hp_max*0.3 else "Strike"
     elif isinstance(sc,PackScene):
-        recent=out[-60:]
+        recent=[x for o in out[-60:] for x in str(o).splitlines()]
         unsafe={l.split("  - ",1)[1].split(" (")[0] for l in recent if l.startswith("  - ") and "unknown" in l}
         safe=[l[8:] for l in labels if l.startswith("Eat the") and l[8:] not in unsafe]
         eat=[l for l in labels if l.startswith("Eat") and ("meat" in l or "rations" in l)] or [l for l in labels if l.startswith("Eat the") and l[8:] in safe]
@@ -65,7 +65,7 @@ def read(_p):
         elif st.energy<=2: pick=has("Sleep at the inn") or has("Sleep until dawn") or has("Lie down")
         if pick: i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if sc.cycle:
-            ev=[l for l in labels if l.startswith("Stay here") or any(l.startswith(f"Go to {sc.place_label(n.pos)}") for n in sc.saga.open_next() if n.pos)]
+            ev=[l for l in labels if any(l.startswith(f"Go to {sc.place_label(n.pos)}") for n in sc.saga.open_next() if n.pos)]
             if ev and r.random()<0.85: pick=ev[0]
             else:
                 m=[l for l in labels if l.startswith(("Go ","Walk","Reach","Enter","Climb","Wander"))]

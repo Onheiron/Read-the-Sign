@@ -147,6 +147,40 @@ def _filler(world: World, species: list[Species], r) -> list[dict]:
     return out
 
 
+# What a failed attempt looks like, by the stat it tested (Carlo: "It failed" says nothing)
+FAIL_TEXT = {
+    "Vigor": "You throw your strength at it until your arms shake, and it does not give.",
+    "Endurance": "You keep at it for hours, but your body gives out before the task does.",
+    "Agility": "You slip at the wrong moment and have to start over, and then the light goes.",
+    "Stealth": "Something hears you, and the chance is gone.",
+    "Perception": "You look and look, and see nothing that helps.",
+    "Hearing": "The noise of the place drowns out what you were listening for.",
+    "Smell": "Everything smells of the same bitter green; by the end you cannot tell one thing from another.",
+    "Instinct": "Your gut tells you nothing, or tells you wrong.",
+    "Intellect": "You turn it over and over, and it does not come together.",
+    "Memory": "What you need is on the tip of your tongue, and stays there.",
+    "Tongues": "Your words come out wrong, and they stop listening.",
+    "Craft": "It falls apart in your hands.",
+    "Presence": "They hear you out, then turn away.",
+    "Empathy": "You misread them, and they close up.",
+    "Courage": "At the last moment your nerve goes.",
+    "Calm": "You lose your temper, and the moment with it.",
+    "Luck": "Luck is not with you today.",
+    "Attention": "Your mind wanders at the wrong moment.",
+}
+EPIC_TEXT = {
+    "Vigor": "Something tears in your back.", "Endurance": "You push past the last of your strength and collapse.",
+    "Agility": "You fall, badly.", "Stealth": "It hears you, and it comes for you.",
+    "Perception": "You never see what hits you.", "Hearing": "You never hear it coming.",
+    "Smell": "One of them was poison. You vomit until you see stars.", "Instinct": "You walk straight into the danger.",
+    "Intellect": "You get it badly wrong, and it goes off in your face.", "Memory": "You say the wrong word, and it is the worst one.",
+    "Tongues": "Your words are an insult in their tongue. They answer with fists.", "Craft": "It breaks and lays your arm open.",
+    "Presence": "They take you for a threat.", "Empathy": "You read them so wrong that they turn on you.",
+    "Courage": "You freeze, and it is on you.", "Calm": "You lash out, and they lash back harder.",
+    "Luck": "Everything that could go wrong does.", "Attention": "Your mind slips, and so does your footing.",
+}
+
+
 def _somewhere(world: World, anchor, r, prev=()) -> tuple[int, int]:
     """A place for a problem the quest left placeless, out on the land near where things are happening."""
     ring = [(x, y) for y in range(world.height) for x in range(world.width)
@@ -257,6 +291,10 @@ class SagaPlay:
         self.world = world
         self.state = state
         self.saga = generate(world, species, state.event_seed, frozenset(state.planet_done))
+        for moved in state.saga_moved:  # problems that moved after a failed try: "you could try again there"
+            nid, x, y = (int(v) for v in moved.split(":"))
+            if nid in self.saga.nodes:
+                self.saga.nodes[nid].pos = (x, y)
 
     @property
     def at(self) -> int | None:
@@ -378,10 +416,22 @@ class SagaPlay:
                 lines.append("Now you know:")
                 lines += [f"  {n.clue}" for n in nxt]
         else:
+            w = node.ways[way]
+            tried = w.text[0].lower() + w.text[1:]
+            tried = tried.removeprefix("try it anyway: ")
+            if d == 1:
+                # a failure is a setback, not the end: nothing more to learn here, but the problem can be met elsewhere
+                lines.append(f"You try to {tried}. {FAIL_TEXT.get(w.stat, 'It does not work.')}")
+                there = self._move(node, scene)
+                lines.append(f"Nothing more will come of it here. You could try again at {there}." if there
+                             else "Nothing more will come of it here today.")
+                return lines
             st.saga_closed_ways.append(f"{nid}:{way}")
-            left = sum(1 for i in range(len(node.ways)) if not self.way_closed(node, i))
-            lines.append(("It fails. " if d == 1 else "It goes badly wrong. ")
-                         + "That way is closed now; " + ("there are other ways." if left else "there is no way left here."))
+            left = [i for i in range(len(node.ways)) if not self.way_closed(node, i)]
+            lines.append(f"You try to {tried}. {EPIC_TEXT.get(w.stat, 'It goes badly wrong.')}")
+            lines.append("You will not try that again. " + ("You will have to find another way to "
+                         f"{node.text[0].lower()}{node.text[1:]}." if left else "There is no other way to "
+                         f"{node.text[0].lower()}{node.text[1:]} left to you."))
             if d == 0:
                 from .cycle import epic
 
@@ -393,6 +443,27 @@ class SagaPlay:
                     lines.append("It is too much. You fall and do not get up.")
                     st.journal.append(f"Died trying to {node.text[0].lower()}{node.text[1:]}.")
         return lines
+
+    def _move(self, node: Node, scene) -> str:
+        """After a failure the problem can be met again somewhere else nearby: other trees, another herd, another door."""
+        st = scene.state
+        r = rng.stream(st.event_seed, "saga-move", str(node.id), str(st.turn))
+        w = self.world
+        if node.pos is None or node.pos in w.landmarks or node.key[0] == "trust" or node.level == CYCLES * 3 - 1:
+            return ""  # towns, ruins, peoples and the goal stay where they are: come back another day
+        near = [(x, y) for y in range(w.height) for x in range(w.width)
+                if w.walkable(x, y) and 3 <= math.dist((x, y), scene.pos) <= 8 and (x, y) != node.pos]
+        if node.pos in w.river_at:  # a crossing: further along the same river
+            same = [p for p in near if p in w.river_at and w.river_at[p].name == w.river_at[node.pos].name]
+        else:  # the same kind of land: other trees, other herds
+            same = [p for p in near if w.biome_at(*p) == w.biome_at(*node.pos) and p not in w.river_at]
+        if not same:
+            return ""
+        pos = r.choice(same)
+        node.pos = pos
+        st.saga_moved = [m for m in st.saga_moved if not m.startswith(f"{node.id}:")] + [f"{node.id}:{pos[0]}:{pos[1]}"]
+        d = self.world.direction_to(scene.pos, pos)
+        return f"{scene.place_label(pos)}, to the {d}" if d else scene.place_label(pos)
 
     def can_try(self, node: Node, scene) -> bool:
         if node.twist == "night":

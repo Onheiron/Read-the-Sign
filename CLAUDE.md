@@ -84,7 +84,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (113). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (114). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -151,6 +151,7 @@ course, herd, last, eclipse, bell, tongue, exile, slide, bridge, flooded, dark, 
 with `stake` (told at landing), `win`/`lose` (told at `== THE END ==`), `tag`/`place`/`people` (the title). A settled problem is kept
 in the planet record and never comes up again; its outcome is told at the next landing. Bot: about 1 win in 8, most die at hard
 tests (epic failures in weak stats).
+Carlo (2026-12-16): "It failed" says nothing; and no "Stay here": after a SOLVE you leave. Done: a failed quest step says what you tried and what happened (`saga.FAIL_TEXT`/`EPIC_TEXT` by stat). A failure is a setback: the way stays open and the problem moves to another place nearby of the same kind (same biome, further along the same river; `saga_moved`), towns/ruins/peoples/the goal stay put (come back another day). An epic failure closes that way for good and hurts. CHOOSE never offers to stay: every choice is a move (`_go_moves` lists quest places not on your tile).
 Navigation knowledge (asked): first version done (mental map, see `cycle.py`); saga levels lean toward the last events but are
 not forced close. Bot after the place-only cycle: no wins in 6, best level 16; runs end by failed events or hunger.
 

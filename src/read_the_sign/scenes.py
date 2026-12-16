@@ -806,8 +806,8 @@ class WorldScene(Scene):
         taken: set[tuple[int, int]] = {self.pos}
         if self.saga is not None:
             for n in sorted(self.saga.open_next(), key=lambda n: math.dist(n.pos, self.pos) if n.pos else 0):
-                if n.pos is None or math.dist(n.pos, self.pos) <= 1.5:
-                    continue
+                if n.pos is None or n.pos == self.pos:
+                    continue  # you leave after a SOLVE: to meet a problem again, go somewhere and come back
                 name = self.place_label(n.pos)
                 out.append((f"Go to {name}", n.pos, name))  # why is told in the leads above
                 taken.add(n.pos)
@@ -833,11 +833,6 @@ class WorldScene(Scene):
                 continue
             way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) else ""
             actions.append(Action(f"{label}{way}{self._h(self._hours(path))}", self._travel(target, name)))
-        if self.saga is not None and not self.state.over:
-            for n in self.saga.here(self.pos):
-                actions.insert(0, Action(f"Stay here, to {n.text[0].lower()}{n.text[1:]}",
-                                         lambda n=n: cycle.EncounterScene(self.state, self.write, self, cycle.challenge(self, n))))
-                break
         if not actions:
             actions.append(Action("Wander", self._wander))
         return actions

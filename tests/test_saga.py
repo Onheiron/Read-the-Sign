@@ -48,3 +48,24 @@ def test_saga_in_a_run():
         way = next(i for i in range(len(first.ways)) if not ws.saga.way_closed(first, i))
         ws.saga.resolve(first.id, way, r.randint(0, 4), ws)
     assert state.saga_at == first.id or ws.saga.closed(first)
+
+
+def test_a_failure_says_what_happened_and_moves_the_problem():
+    from read_the_sign import features
+
+    state = RunState(build_seed=17, event_seed=4)
+    scene = start_scene(state, lambda _t: None)
+    scene = scene.actions()[0].run() or scene
+    ws = scene.actions()[0].run()
+    if not features.enabled("saga"):
+        return
+    wild = [n for n in ws.saga.saga.nodes.values() if n.key[0] != "trust" and n.pos not in ws.world.landmarks and n.level < 20]
+    node = wild[0]
+    ws.state.pos = list(node.pos)
+    before = node.pos
+    out = ws.saga.resolve(node.id, 0, 1, ws)
+    assert out[0].startswith("You try to") and "It fails" not in " ".join(out)
+    assert node.pos != before and state.saga_moved and not ws.saga.way_closed(node, 0)  # a setback, not the end
+    assert "You could try again at" in out[-1]
+    out = ws.saga.resolve(node.id, 0, 0, ws)
+    assert ws.saga.way_closed(node, 0) and any(line.startswith("You will not try that again") for line in out)

@@ -46,6 +46,7 @@ class RunState:
     saga_at: int = 0  # the saga node you stand on (0: none yet)
     saga_closed: list[int] = field(default_factory=list)
     saga_closed_ways: list[str] = field(default_factory=list)  # "node:way" tried and failed
+    saga_moved: list[str] = field(default_factory=list)  # "node:x:y" problems met again elsewhere after a failure
     titles: list[dict] = field(default_factory=list)  # the avatar's title tags (titles.Title)
     earned: dict = field(default_factory=dict)  # the title earned this run, if any
     settled: dict = field(default_factory=dict)  # the quest's problem, once mended or lost: {"key", "news"}
@@ -109,6 +110,7 @@ class RunState:
             saga_at=int(data.get("saga_at", 0)),
             saga_closed=[int(x) for x in data.get("saga_closed", [])],
             saga_closed_ways=[str(x) for x in data.get("saga_closed_ways", [])],
+            saga_moved=[str(x) for x in data.get("saga_moved", [])],
             titles=[dict(x) for x in data.get("titles", [])],
             earned=dict(data.get("earned", {})),
             settled=dict(data.get("settled", {})),
