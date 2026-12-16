@@ -47,6 +47,11 @@ def read(_p):
         elif st.food<=4 and not packfood and has("Forage") and tries.get(("forage",p),0)<3: tries[("forage",p)]=tries.get(("forage",p),0)+1; pick=has("Forage")
         elif st.energy<=2: pick=has("Sleep at the inn") or has("Sleep until dawn") or has("Lie down")
         if pick: i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
+        if getattr(sc, "saga", None) is not None:
+            rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
+            qa=[l for l in labels for n in sc.saga.here(p) if l.startswith(sc.saga.label(n) + " [")]
+            qa.sort(key=lambda l: rank.get(l.rsplit(", ",1)[-1].split("]")[0], 4))
+            if qa: pick=qa[0]; i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if getattr(sc, "play", None) is not None:
             qa=[l for l in labels for hid in sc.play.here(p) if l.startswith(sc.play.q.hows[hid].text + " [")]
             rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
@@ -88,7 +93,7 @@ def read(_p):
 g=Game(st,pathlib.Path(tempfile.gettempdir()) / "playtest_agent.json",read=read,write=out.append,scene=start_scene(st,out.append))
 g.run()
 print("\n".join(out))
-print("DONE", st.quest_done, "quest solved", st.qg_solved, "closed", st.qg_closed, "ending", st.ending, "title", st.title, "over", st.over, "day", __import__("read_the_sign.clock",fromlist=['x']).moment(st.turn).day)
+print("DONE", "saga level", (max([0]+st.saga_cleared) and len(st.saga_cleared)), "closed", st.saga_closed, "ending", st.ending, "title", st.title, "over", st.over, "day", __import__("read_the_sign.clock",fromlist=['x']).moment(st.turn).day)
 print("\n=== Encyclopedia at the end of the run ===")
 for e in sorted((v for k,v in st.codex.items() if not k.startswith("_")), key=lambda e: e["title"]):
     print(f"* {e['title']}: " + " ".join(e["notes"]))

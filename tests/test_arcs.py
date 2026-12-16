@@ -10,7 +10,7 @@ from read_the_sign.world import World
 
 @pytest.fixture(autouse=True)
 def flags(monkeypatch):
-    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "story,life,arcs,-questgen")
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "story,life,arcs,-questgen,-saga")
     features.configure(None)
     yield
     monkeypatch.delenv("READ_THE_SIGN_FEATURES")
@@ -38,7 +38,7 @@ def test_first_visits_tell_different_stories():
 
 
 def test_without_the_flag_the_first_visit_is_the_signal(monkeypatch):
-    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "story,life,-arcs,-questgen")
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "story,life,-arcs,-questgen,-saga")
     features.configure(None)
     w = World(3)
     assert {quest.generate(w, generate_species(w), e).arc for e in range(6)} == {"signal"}

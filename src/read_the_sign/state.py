@@ -41,6 +41,9 @@ class RunState:
     pending_rewards: list[list[str]] = field(default_factory=list)  # [source, key]
     qg_solved: list[int] = field(default_factory=list)  # questgen WHATs solved
     qg_closed: list[int] = field(default_factory=list)  # questgen HOWs failed, closed for good
+    saga_at: int = 0  # the saga node you stand on (0: none yet)
+    saga_closed: list[int] = field(default_factory=list)
+    saga_cleared: list[int] = field(default_factory=list)
     ending: str | None = None
     title: str | None = None
     # Ship (feature flag "ship"): who is wearing which avatar, what the planet remembers
@@ -92,6 +95,9 @@ class RunState:
             pending_rewards=[list(p) for p in data.get("pending_rewards", [])],
             qg_solved=[int(x) for x in data.get("qg_solved", [])],
             qg_closed=[int(x) for x in data.get("qg_closed", [])],
+            saga_at=int(data.get("saga_at", 0)),
+            saga_closed=[int(x) for x in data.get("saga_closed", [])],
+            saga_cleared=[int(x) for x in data.get("saga_cleared", [])],
             ending=data.get("ending"),
             title=data.get("title"),
             avatar_id=data.get("avatar_id"),

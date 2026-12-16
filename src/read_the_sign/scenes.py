@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from . import clock, cycle, features, finds, grammar, items, pack, quest, questplay, rng, survival
+from . import clock, cycle, features, finds, grammar, items, pack, quest, questplay, rng, saga, survival
 from .character import Character
 from .codex import Codex
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
@@ -57,8 +57,8 @@ def land(state: RunState, write: Write, world: World) -> WorldScene:
         if scene.survive:
             write("Your legs shake under the new body. Its weight, its reach, even its eyes feel borrowed. It will take days to feel at home.")
         write("You carry a ration pack from the ship. It will not last long.")
-    if scene.play:
-        for line in scene.play.intro():
+    if scene.saga or scene.play:
+        for line in (scene.saga or scene.play).intro():
             write(line)
             if line.startswith("New goal:"):
                 state.journal.append("Goal: " + line[len("New goal: "):].rstrip("."))
@@ -133,14 +133,19 @@ class WorldScene(Scene):
         self.cycle = features.enabled("cycle") and self.life and self.survive
         self.herds = cycle.place_fauna(world, list(self.species.values())) if self.cycle else []
         self.events = cycle.Events(self)
+        self.saga = (
+            saga.SagaPlay(world, generate_species(world), state)
+            if features.enabled("story") and features.enabled("saga") and self.cycle
+            else None
+        )
         self.play = (
             questplay.Play(world, generate_species(world), state)
-            if features.enabled("story") and features.enabled("questgen")
+            if features.enabled("story") and features.enabled("questgen") and self.saga is None
             else None
         )
         self.story = (
             quest.generate(world, generate_species(world), state.event_seed, state.planet_history)
-            if features.enabled("story") and self.play is None
+            if features.enabled("story") and self.play is None and self.saga is None
             else None
         )
         if state.hp < 0 and state.character is not None:
@@ -409,6 +414,8 @@ class WorldScene(Scene):
         return None
 
     def objectives(self) -> list[str]:
+        if self.saga is not None:
+            return self.saga.goals(self.pos)
         if self.play is not None:
             return self.play.goals(self.pos)
         if self.story is None:
@@ -418,6 +425,15 @@ class WorldScene(Scene):
     def _actions(self) -> list[Action]:
         facts = self.current()
         out: list[Action] = []
+        if self.saga is not None and not self.state.over:
+            for node in self.saga.here(self.pos):
+                if not self.saga.can_try(node, self):
+                    continue
+                bonus, why = self.saga.bonus(node, self)
+                odds = cycle.odds(self.saga.stat_for(node, self.character.stats), bonus + cycle.DC - node.dc)
+                helped = f", {why}" if why else ""
+                out.append(Action(f"{self.saga.label(node)} [{node.stat}{helped}, {odds}]{self._h(self.quest_hours)}",
+                                  self._saga_try(node.id)))
         if self.play is not None and not self.state.over:
             for hid in self.play.here(self.pos):
                 h = self.play.q.hows[hid]
@@ -671,6 +687,32 @@ class WorldScene(Scene):
             return False
         self.state.attention -= 1
         return True
+
+    def _saga_try(self, nid: int):
+        def run() -> None:
+            assert self.saga is not None
+            self.state.turn += self.quest_hours
+            r = rng.stream(self.state.event_seed, "saga-try", str(nid), str(self.state.turn))
+            for line in self.saga.attempt(nid, self, r):
+                self.write(line)
+                self._note(line)
+            if self.state.over:
+                return
+            if self.saga.won():
+                self.write(f"{self.saga.saga.goal_text}: it is done. Word of it will travel further than you ever will.")
+                self.state.ending = "mended"
+                self.state.title = title_for(self.state, "mended")
+                self.write(f"Your avatar earns a title: {self.state.title}.")
+                self.state.journal.append(f"Ending: mended. Title: {self.state.title}.")
+                self.state.over = True
+            elif self.saga.lost():
+                self.write("No way on is left open to you. Your lander waits; there is nothing more to do here.")
+                self.state.ending = "failed"
+                self.state.journal.append("Ending: failed. No way left.")
+                self.state.over = True
+            self._new_roll()
+
+        return run
 
     def _quest_try(self, hid: int):
         def run() -> None:
@@ -1034,6 +1076,13 @@ class WorldScene(Scene):
             if path:
                 name = f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the stone {lm.name}" if lm.kind == "stone" else lm.name
                 out.append(Action(f"Walk to {name}{self._h(self._hours(path))}", self._travel(lm.pos, name)))
+        if self.saga is not None:
+            nxt = [n for n in self.saga.open_next() if n.pos and math.dist(n.pos, self.pos) > 1.5 and n.pos not in near]
+            for n in sorted(nxt, key=lambda n: math.dist(n.pos, self.pos))[:3]:
+                path = self._plan(n.pos)
+                if path:
+                    out.append(Action(f"Set out to {n.text[0].lower()}{n.text[1:]}{self._h(self._hours(path))}",
+                                      self._travel(n.pos, "the place")))
         if self.play is not None:
             spots = []
             for hid in self.play.ready():

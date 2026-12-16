@@ -29,7 +29,7 @@ DEFAULTS: dict[str, bool] = {
     "survival": True,  # M5: food, energy, adapting to a new body
     "peoples": True,  # M5: who lives where, what they look like, their ways; deeper descriptions
     "alien": True,  # M5: star systems, alien day and seasons, gravity, air, alien flora and fauna
-    "arcs": True, "questgen": True, "cycle": True,  # first visits draw their story from the planet: the signal, a feud between peoples, a beast
+    "arcs": True, "questgen": True, "cycle": True, "saga": True,  # first visits draw their story from the planet: the signal, a feud between peoples, a beast
 }
 
 _overrides: dict[str, bool] = {}
