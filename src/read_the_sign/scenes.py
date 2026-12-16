@@ -274,9 +274,23 @@ class WorldScene(Scene):
             when += f", {clock.season(self.state.turn, self.state.event_seed)}"
         health = f" | Health {self.state.hp}/{c.hp_max}" if self.life else ""
         body = f" | {survival.words(self.state)}" if self.survive else ""
-        return f"[{when} | {c.name}{health} | Attention {self.state.attention}/{c.attention_max}{body}]"
+        left = f" | {survival.days_left(self.state)} days left" if self.cycle else ""
+        return f"[{when} | {c.name}{health} | Attention {self.state.attention}/{c.attention_max}{body}{left}]"
+
+    def _fade(self) -> str:
+        """Carlo: a body lasts so many days on a planet; then it fades, and is lost for good."""
+        st = self.state
+        if not self.cycle or st.over or survival.days_left(st) > 0:
+            return ""
+        st.over, st.ending = True, "faded"
+        st.journal.append("Faded away: the body's days on the planet ran out.")
+        return ("== THE END ==\nYour hands grow thin as mist. The link to the ship frays, then breaks: this body has "
+                "spent its days here. Its last steps fade from the land, and nobody grows it again.")
 
     def describe(self) -> str:
+        gone = self._fade()
+        if gone:
+            return gone
         view = self.view()
         if self.cycle and self.saga is not None and not self.state.over:
             found = self.saga.check_pack(self)
@@ -574,6 +588,8 @@ class WorldScene(Scene):
         if self.codex is not None:
             out.append(Action("Read your encyclopedia", self._encyclopedia))
         out.append(Action("Check yourself and your journal", self._sheet))
+        if features.enabled("ship"):
+            out.append(Action("Call the ship to beam you up", lambda: BeamScene(self)))
         return out
 
     def know_species(self, sp) -> None:
@@ -1118,6 +1134,8 @@ class WorldScene(Scene):
     def tile_factor(self, t) -> float:
         k = self.knows_tile(t)
         base = cycle.KNOWN if k == "walked" else cycle.SEEN if k == "seen" else cycle.UNKNOWN
+        if f"{t[0]},{t[1]}" in self.state.blocked:
+            base *= 30  # a slope you could not climb: go round it
         return base * (1 - items.bonus(self.state.inventory, "boots") / 100)
 
     def lost_factor(self, t) -> float:
@@ -1182,15 +1200,26 @@ class WorldScene(Scene):
         st = self.state
         body: list[str] = []
         drained = 0
+        # hours from the start to each tile of the way: what is left decides how long you rest
+        cost, acc, p0 = [], 0.0, self.pos
+        for t in path:
+            acc += cycle.tile_hours(self.world, t) * self.tile_factor(t) * math.dist(p0, t)
+            cost.append(acc)
+            p0 = t
         for i, tile in enumerate(path):
             if not self.world.walkable(*tile):
                 break
-            # the body pays as you go: eat when hungry, stop before you drop
+            # the body pays as you go: eat when hungry, sleep when spent
             if walked:
                 if st.energy <= 1:
-                    tired = "your legs will not carry you further"
-                    enc = cycle.exhausted(self)
-                    break
+                    slept, enc = self._sleep_out()
+                    body.append(slept[0])
+                    total += slept[1]
+                    drained += slept[1]
+                    self.state.turn = start + int(total)
+                    if enc is not None or st.over:
+                        tired = "your legs would not carry you further, and you lay down where you were"
+                        break
                 hunger_key = f"starving:{clock.moment(st.turn).day}"
                 if st.food <= 0 and hunger_key not in st.claimed:  # once a day: then you push on, weaker
                     st.claimed.append(hunger_key)
@@ -1198,7 +1227,8 @@ class WorldScene(Scene):
                     enc = cycle.starving(self)
                     break
             if not self._step_ok(tile):
-                self.write("The slope is too steep here. You slip back and have to stop.")
+                tired = "the ground ahead rises too steeply to walk"
+                enc = cycle.slope(self, tile)
                 break
             total += cycle.tile_hours(self.world, tile) * self.tile_factor(tile) * math.dist(prev, tile)
             self.learn_tiles([tile], walked=True)
@@ -1209,25 +1239,35 @@ class WorldScene(Scene):
                 body += survival.drain(st, int(total) - drained)
                 drained = int(total)
                 body += pack.auto_eat(st)
-                rest = self._wayside(tile)
-                if rest:
-                    body.append(rest[0])
-                    total += rest[1]
-                    drained += rest[1]
-                    self.state.turn = start + int(total)
-                if st.hp <= 0:
-                    st.hp, st.over = 0, True
-                    st.journal.append("Starved to death on the road.")
+            rest = self._wayside(tile, path, cost, i)
+            if rest:
+                body.append(rest[0])
+                total += rest[1]
+                drained += rest[1]
+                self.state.turn = start + int(total)
+            if st.hp <= 0:
+                st.hp, st.over = 0, True
+                st.journal.append("Starved to death on the road.")
             self._spot(tile, seen_herds, seen_plants)
+            if i == len(path) - 1:
+                break  # arrived: the place itself is the SOLVE
             enc = self.events.roll(tile, prev, i, met)
             prev = tile
             if enc is not None or self.state.over:
                 break
         self.state.turn = start
         if not walked:
-            self.write("You cannot find a way forward.")
-            self.state.turn += 1
-            return None
+            if enc is None or st.over:
+                self.write("You cannot find a way forward.")
+                self.state.turn += 1
+                return None
+            self.state.turn = start + int(total)
+            dest, self._dest_name = getattr(self, "_dest_name", ""), ""
+            self.write(f"You set out for {dest or 'your goal'}, but {tired}.")
+            for line in dict.fromkeys(body):
+                self.write(line)
+            self.write(self.status())
+            return cycle.EncounterScene(self.state, self.write, self, enc)
         rough = sum(1 for t in walked if self.world.biome_at(*t) in ROUGH)
         heavy = self.world.planet is not None and self.world.planet.gravity > 1.25
         self.state.tired_clock += rough + (len(walked) // 2 if heavy else 0)
@@ -1264,27 +1304,73 @@ class WorldScene(Scene):
             return cycle.EncounterScene(self.state, self.write, self, enc)
         return None
 
-    def _wayside(self, tile) -> tuple[str, int] | None:
-        """A camp or a village on the way: when hungry or tired you stop there, eat and sleep, then go on."""
+    def _rest_spot(self, tile, known_only: bool = False) -> str:
+        """A place to eat and sleep safely: a village or town, or a camp by the road ("" if none)."""
+        t = tuple(tile)
+        lm = self.world.landmarks.get(t)
+        if lm is not None and lm.kind in SETTLEMENTS:
+            return lm.name
+        if t in self.world.camps and (not known_only or self.knows_tile(t)):
+            return "a camp by the road"
+        return ""
+
+    def _wayside(self, tile, path, cost, i) -> tuple[str, int] | None:
+        """A village or a camp on the way (Carlo): eat if hungry, and sleep just as long as the rest of the way needs.
+        If the way ends in a village you sleep only what gets you there; if not (or you do not know), you sleep until
+        rested, unless a rest spot you know further on is within reach."""
         st = self.state
-        lm = self.world.landmarks.get(tuple(tile))
-        town = lm is not None and lm.kind in SETTLEMENTS
-        if not (town or tuple(tile) in self.world.camps):
+        where = self._rest_spot(tile)
+        if not where:
             return None
-        hungry, tired = st.food <= 6, st.energy <= survival.FULL // 2
-        key = f"wayside:{tile[0]},{tile[1]}:{clock.moment(st.turn).day}"
-        if not (hungry or tired) or key in st.claimed:
+        if i == len(path) - 1:  # the way ends here: rest in full
+            need = survival.FULL
+        else:
+            per = survival.energy_hours(st)
+            left = cost[-1] - cost[i]
+            reach = st.energy * per
+            ahead = [cost[j] - cost[i] for j in range(i + 1, len(path) - 1) if self._rest_spot(path[j], known_only=True)]
+            if reach >= left * 1.2 or any(h <= reach for h in ahead):
+                need = st.energy  # enough for the way, or for the next rest you know of
+            elif self._rest_spot(path[-1]):
+                need = min(survival.FULL, math.ceil(left * 1.2 / per) + 1)
+            else:
+                need = survival.FULL
+        sleep = max(0, need - st.energy)
+        hungry = st.food <= 6
+        if not sleep and not hungry:
             return None
-        st.claimed.append(key)
-        hours = 1 + (6 if tired else 0)
-        if hungry:
-            st.food = survival.FULL
-        st.hunger_clock = 0
-        if tired:
-            st.energy, st.tired_clock = survival.FULL, 0
-        where = f"in {lm.name}" if town else "at a camp by the road"
-        what = "eat and sleep" if hungry and tired else "eat" if hungry else "sleep"
-        return f"You stop {where} to {what}, then go on. ({hours}h)", hours
+        hours = (1 if hungry else 0) + sleep
+        if sleep:
+            survival.drain(st, sleep, sleeping=True)
+            st.energy, st.tired_clock = min(survival.FULL, st.energy + sleep), 0
+        if hungry:  # a meal when you wake
+            st.food, st.hunger_clock = survival.FULL, 0
+        where = f"in {where}" if where[0].isupper() else f"at {where}"
+        what = "eat and sleep" if hungry and sleep else "eat" if hungry else "sleep"
+        then = "" if i == len(path) - 1 else ", then go on"
+        return f"You stop {where} to {what}{then}. ({hours}h)", hours
+
+    def _sleep_out(self) -> tuple[tuple[str, int], cycle.Encounter | None]:
+        """Spent far from any rest: you sleep where it is safest, with what your pack holds; the hours asleep
+        draw what prowls (more with hunters about, at night, in the open; less under cover or in a bedroll)."""
+        st = self.state
+        biome = self.world.biome_at(*self.pos)
+        cover = biome in ("forest", "jungle", "taiga", "swamp")
+        bedroll = items.bonus(st.inventory, "bedroll")
+        hunters = sum(1 for _h, sp, _p in self.herds_near(self.pos, 4) if sp.temperament == "aggressive")
+        hours = survival.FULL - st.energy
+        risk = 0.08 + 0.18 * min(hunters, 2) + 0.01 * hours - (0.06 if cover else 0) - (0.06 if bedroll else 0)
+        r = rng.stream(st.event_seed, "sleep-out", str(st.turn), f"{self.pos}")
+        how = "under the trees" if cover else "in the lee of a rock" if biome in ("hills", "mountain", "peak") else "in the open"
+        if bedroll:
+            how += ", rolled in your bedroll"
+        survival.drain(st, hours, sleeping=True)
+        if r.random() < max(0.03, risk):
+            woke = r.randint(1, max(1, hours - 1))
+            st.energy, st.tired_clock = min(survival.FULL, st.energy + woke), 0
+            return (f"Spent, you lie down {how}.", woke), cycle.woken(self, f"You sleep {woke} hours.")
+        st.energy, st.tired_clock = survival.FULL, 0
+        return (f"Spent, you lie down {how}{',' if bedroll else ''} and sleep {hours} hours. ({hours}h)", hours), None
 
     def _far_moves(self, moves: list[Fact]) -> list[Action]:
         """CHOOSE: places you know of but cannot see, and the places your quest asks you to go."""
@@ -1820,3 +1906,28 @@ class EndingScene(Scene):
             self.state.over = True
 
         return run
+
+
+class BeamScene(Scene):
+    """Giving up a landing: the body goes back to the ship and keeps what it had, but nothing of this landing."""
+
+    def __init__(self, back: WorldScene) -> None:
+        super().__init__(back.state, back.write)
+        self.back = back
+
+    def header(self) -> str:
+        return "[Calling the ship]"
+
+    def describe(self) -> str:
+        return ("The ship can lift you out now. This body goes back to the cradle as it was when it landed, with its "
+                "titles; everything this landing gave you, and all you did here, is lost.")
+
+    def actions(self) -> list[Action]:
+        return [Action("Beam up and give up this landing", self._beam), Action("Stay on the planet", lambda: self.back)]
+
+    def _beam(self) -> Scene:
+        st = self.state
+        self.write("A column of light comes down around you, and the planet falls away.")
+        st.over, st.ending = True, "recalled"
+        st.journal.append("Called the ship and gave up the landing.")
+        return self.back

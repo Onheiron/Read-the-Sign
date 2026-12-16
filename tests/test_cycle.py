@@ -236,7 +236,36 @@ def test_camps_by_the_road_feed_and_rest_you():
     world = ws.world
     assert all(p in world.roads and world.biome_at(*p) in ("grassland", "forest", "beach", "hills") for p in world.camps)
     spot = next(iter(world.camps)) if world.camps else next(lm.pos for lm in world.landmarks.values() if lm.kind in ("village", "town"))
+    wild = next((x, y) for y in range(world.height) for x in range(world.width)
+                if world.walkable(x, y) and not ws._rest_spot((x, y)))
+    town = next(lm.pos for lm in world.landmarks.values() if lm.kind in ("village", "town"))
+    ws.state.character["stats"]["Endurance"] = 3
+    # the way ends in the wild: you sleep until rested
     ws.state.food, ws.state.energy = 2, 2
-    line, hours = ws._wayside(spot)
-    assert ws.state.food == 10 and ws.state.energy == 10 and hours == 7 and "eat and sleep" in line
-    assert ws._wayside(spot) is None  # once a day
+    line, hours = ws._wayside(spot, [spot, wild], [2.0, 40.0], 0)
+    assert ws.state.food == 10 and ws.state.energy == 10 and hours == 9 and "eat and sleep" in line
+    # the way ends in a village close by: you sleep only what gets you there
+    ws.state.food, ws.state.energy = 10, 1
+    line, hours = ws._wayside(spot, [spot, town], [2.0, 8.0], 0)
+    assert hours == 3 and ws.state.energy == 4 and "sleep, then go on" in line
+    # enough strength for the rest of the way: no stop
+    ws.state.energy = 10
+    assert ws._wayside(spot, [spot, town], [2.0, 8.0], 0) is None
+
+
+def test_a_steep_slope_is_a_solve():
+    ws = land(41, 7)
+    tile = ws.pos
+    enc = cycle.slope(ws, tile)
+    assert [o.stat for o in enc.options] == ["Agility", "Perception"]
+    enc.options[1].resolve(2)
+    assert f"{tile[0]},{tile[1]}" in ws.state.blocked and ws.tile_factor(tile) > 10
+
+
+def test_the_body_fades_after_its_days():
+    from read_the_sign import survival
+
+    ws = land(41, 7)
+    ws.state.turn = survival.LIFESPAN * 24
+    ws.describe()
+    assert ws.state.over and ws.state.ending == "faded"

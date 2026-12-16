@@ -34,6 +34,8 @@ UNLOCKS = [
 def recap(state: RunState) -> list[tuple[str, int]]:
     """Credits for a run, counted after it: never earned inside the story (Carlo, 2026-12-16)."""
     out = []
+    if state.ending == "recalled":
+        return out  # giving up a landing loses all it gave you
     steps = len(state.saga_cleared)
     if steps:
         out.append((f"Steps of the quest: {steps}", steps))
@@ -59,6 +61,7 @@ ENDING_VERBS = {
     "side": "took a side in an old feud", "trophy": "hung a beast's skull over a gate",
     "feast": "fed a village with the beast that hunted it", "rites": "buried a beast with the rites of its hunters",
     "mended": "mended what was broken", "failed": "found no way left",
+    "recalled": "called the ship and gave up", "faded": "faded away when its days ran out",
 }
 
 
@@ -97,6 +100,11 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
     record.add_found("species", [s for s in state.known_species if s != "machine"])
     record.add_found("sides", [q for q in state.quest_done if q in SIDE_QUESTS])
     avatar = profile.avatar(state.avatar_id)
+    if avatar and state.ending == "faded":
+        avatar.lost = True  # gone for good: never worn or grown again
+    if avatar and state.ending == "recalled":
+        avatar.runs += 1
+        return  # back in the cradle as it landed: nothing of this landing stays
     if avatar:
         avatar.runs += 1
         if state.title and state.title not in avatar.titles:
@@ -140,9 +148,9 @@ class ShipScene(Scene):
                 lines.append(f"  {p.name}: {p.visits} visit(s), {100 * done // total}% explored")
         else:
             lines.append("No planet visited yet.")
-        if self.profile.avatars:
+        if any(not a.lost for a in self.profile.avatars):
             lines.append("Avatars in the cradle:")
-            for a in self.profile.avatars:
+            for a in [a for a in self.profile.avatars if not a.lost]:
                 titles = ", ".join(t["name"] for t in a.tags) or ", ".join(a.titles) or "no titles"
                 lines.append(f"  {a.name}, one of the {a.race}: {titles}")
         lines.append(f"Credits: {self.profile.credits}." + (f" Fitted: {', '.join(u[1] for u in UNLOCKS if u[0] in self.profile.unlocks)}."
@@ -250,7 +258,7 @@ class AvatarScene(Scene):
 
     def actions(self) -> list[Action]:
         out = [Action("Grow a new avatar", self._new)]
-        for a in self.ship.profile.avatars:
+        for a in [a for a in self.ship.profile.avatars if not a.lost]:
             rep = a.reputation.get(str(self.seed), 0)
             known = f", known here ({rep})" if rep else ""
             titles = ", ".join(t["name"] for t in a.tags) or ", ".join(a.titles) or "no titles"
@@ -314,7 +322,11 @@ def after_run(ship: ShipScene, state: RunState) -> Scene:
     ship.write(f"Credits earned: {total}. You have {ship.profile.credits}.")
     save_profile(ship.profile, ship.profile_path)
     avatar = ship.profile.avatar(state.avatar_id)
-    if avatar and state.title:
+    if avatar and state.ending == "faded":
+        ship.write(f"{avatar.name}'s place in the cradle is empty. That body is gone for good.")
+    elif avatar and state.ending == "recalled":
+        ship.write(f"{avatar.name} sleeps in the cradle again, as it was before the landing.")
+    elif avatar and state.title:
         ship.write(f"{avatar.name} wakes in the cradle, carrying a new title: {state.title}.")
     elif avatar:
         ship.write(f"{avatar.name}'s body is lost, but the cradle remembers. {avatar.name} will walk again.")

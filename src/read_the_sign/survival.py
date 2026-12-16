@@ -14,6 +14,7 @@ from .state import RunState
 FULL = 10
 FOOD_HOURS = 4  # one point of food every this many waking hours
 ENERGY_HOURS = 3
+LIFESPAN = 60  # days (of 24 hours) a body lasts on a planet before it fades for good (Carlo)
 # Stat penalty while adapting, by day on the planet (day 1 = index 0).
 ADAPT = [{"Vigor": -2, "Agility": -2, "Perception": -1}, {"Vigor": -1, "Agility": -1, "Perception": -1},
          {"Agility": -1}]
@@ -51,6 +52,16 @@ def effective(state: RunState, adapt_days: int = len(ADAPT)) -> Character:
     return c
 
 
+def energy_hours(state: RunState) -> int:
+    """Waking hours per point of energy: tireless bodies last longer."""
+    endurance = (state.character or {}).get("stats", {}).get("Endurance", 3)
+    return max(1, ENERGY_HOURS + (endurance - 3) // 2)
+
+
+def days_left(state: RunState) -> int:
+    return max(0, LIFESPAN - state.turn // 24)
+
+
 def drain(state: RunState, hours: int, sleeping: bool = False) -> list[str]:
     """Let hours pass; returns what the body says about it."""
     out = []
@@ -62,8 +73,7 @@ def drain(state: RunState, hours: int, sleeping: bool = False) -> list[str]:
     state.food = max(0, state.food - lost)
     state.hp -= starving
     if not sleeping:
-        endurance = (state.character or {}).get("stats", {}).get("Endurance", 3)
-        per = ENERGY_HOURS + (endurance - 3) // 2  # tireless bodies last an hour longer per point, frail ones less
+        per = energy_hours(state)  # tireless bodies last an hour longer per point, frail ones less
         state.tired_clock += hours
         lost = state.tired_clock // per
         state.tired_clock %= per

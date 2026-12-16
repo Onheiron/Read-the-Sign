@@ -773,6 +773,70 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
     return
 
 
+def slope(scene, tile) -> Encounter:
+    """Ground too steep to walk up: climb it, or look for a way round (Carlo: no silent slip and back to CHOOSE)."""
+    st = scene.state
+    peak = scene.world.biome_at(*tile) == "peak"
+
+    def block():
+        key = f"{tile[0]},{tile[1]}"
+        if key not in st.blocked:
+            st.blocked.append(key)
+
+    def climb(d: int):
+        st.turn += 2
+        if d >= 2:
+            st.pos = list(tile)
+            scene.learn_tiles([tile], walked=True)
+            scene.write("You find holds in the rock and pull yourself up." if d < 4 else
+                        "You go up the rock as if you had always lived on it, and see far from the top.")
+            return
+        block()
+        if d == 1:
+            scene.write("Halfway up the stones give under your feet and you slide back down. Not this way.")
+            return
+        n = epic(scene, heavy=peak)
+        scene.write(f"A hold breaks. You fall, and hit every rock on the way down. (-{n} health)")
+        wound(scene, n, "Fell from a cliff.")
+
+    def round_it(d: int):
+        block()
+        st.turn += 1 if d >= 2 else 3
+        scene.write("You find a longer way round, between the rocks." if d >= 2 else
+                    "You lose hours along the foot of the rock. There is no easy way up here: you will have to go round.")
+        if d == 0:
+            n = epic(scene, heavy=False)
+            scene.write(f"Loose stones come down on you while you search. (-{n} health)")
+            wound(scene, n, "Crushed by falling stones.")
+
+    rope = items.bonus(st.inventory, "rope")
+    return Encounter("A steep slope", "The ground ahead rises too steeply to walk.", [
+        Option("Climb it (2h)", "Agility", climb, rope // 10 if rope else 0, "a rope" if rope else ""),
+        Option("Look for a way round", "Perception", round_it),
+    ], kind="climb")
+
+
+def woken(scene, why: str) -> Encounter:
+    """Something finds you while you sleep in the open."""
+    hunters = [sp for _h, sp, _p in scene.herds_near(scene.pos, 4) if sp.temperament == "aggressive"]
+    what = f"a {scene.creature_word(hunters[0])}" if hunters else "something"
+
+    def outcome(d: int):
+        if d >= 2:
+            scene.write(f"You drive {what} off into the dark, and sleep no more that night." if d < 4 else
+                        f"{what[0].upper()}{what[1:]} goes, and leaves its tracks behind: you learn its ways.")
+            return
+        n = epic(scene, heavy=bool(hunters)) if d == 0 else 2 + len(hunters)
+        scene.write(f"{what[0].upper()}{what[1:]} is on you before you are fully awake. (-{n} health)")
+        wound(scene, n, f"Killed in your sleep by {what}.")
+
+    return Encounter("Woken", f"{why} You wake: {what} is moving close.", [
+        Option("Stand and fight it off", "Courage", outcome),
+        Option("Slip away", "Stealth", outcome),
+        Option("Lie still and wait", "Calm", outcome),
+    ], kind="sleep")
+
+
 def exhausted(scene) -> Encounter:
     """Out of strength on the road: rest where you are, look for a better place, or force yourself on."""
     st = scene.state

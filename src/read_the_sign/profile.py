@@ -41,6 +41,7 @@ class Avatar:
     reputation: dict[str, int] = field(default_factory=dict)  # planet seed -> standing
     runs: int = 0
     tags: list[dict] = field(default_factory=list)  # titles earned by mending problems (titles.Title)
+    lost: bool = False  # faded when its days on a planet ran out: never worn again
 
     def character(self) -> Character:
         stats = dict(self.stats)

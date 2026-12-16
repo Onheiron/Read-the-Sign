@@ -84,7 +84,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (117). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (119). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -166,6 +166,17 @@ place: "Find something hard and sharp, to dig a new well upstream. Word is that 
 will do." (`saga.need_text`, `_sources`). `SagaPlay.check_pack` (at every CHOOSE) clears it the moment the pack covers it and says so;
 it also points out once anything you carry that a way ahead could use. Finds label materials "- could help to ..." (`use_of`); a beast
 whose body a step needs is always offered as a hunt ("its body could help ...", `SagaPlay.wanted`) and its find gives that part.
+
+Carlo (2026-12-16): no silent "you slip back" loops, sleep is automatic, a body has 60 days. Done: steep ground that the
+`_step_ok` roll refuses is a SOLVE (`cycle.slope`: climb [Agility, rope] or look for a way round [Perception]); a slope you could
+not climb goes in `state.blocked` and routes go round it (`tile_factor` ×30). Sleep (`WorldScene._wayside`, `_sleep_out`): a
+village at the end of the way rests you in full; a camp or village on the way rests you just enough for the rest of the way if
+it ends in a village, not at all if the way or the next known rest spot is within reach, else in full (1 energy per hour, eat
+when you wake); spent far from any rest you sleep where you are (cover, bedroll) and the hours asleep may bring `cycle.woken`
+(more with hunters about). `cycle.exhausted` is no longer used in the journey. `survival.LIFESPAN` = 60 days of 24h, shown as
+"N days left"; at 0 the run ends `faded` and the avatar is `lost` for good (`Profile`/ship lists skip it). CHOOSE has "Call the
+ship to beam you up" (`BeamScene`): ending `recalled`, the avatar keeps its base stats and titles, the run gives nothing (no
+credits, no record of what was done). Winning brings the avatar back with its new title. Death still keeps the avatar.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).
