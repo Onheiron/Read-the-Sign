@@ -75,3 +75,51 @@ def plants(thing: str, lit: float, t: float) -> str:
 
 def frosty(t: float) -> bool:
     return t < 0
+
+
+# --- the air around you (the journal's Now tab; nothing else reads them yet) ---------------------------
+AIR_PRESSURE = {"thin": 0.6, "normal": 1.0, "thick": 1.6}  # at the sea, against the air your old body knew
+WET_AIR = {"rain": 0.3, "fog": 0.35, "snow": 0.2, "mist": 0.3, "cloudy": 0.1, "glassrain": 0.2, "sandstorm": -0.25}
+WINDS = ["calm", "light air", "light breeze", "breeze", "fresh wind", "strong wind", "gale", "storm"]
+STORMY = {"sandstorm": 4, "rain": 1, "snow": 1, "static": 1, "ash": 1, "glassrain": 2}
+EXPOSED = {"peak": 3, "mountain": 2, "hills": 1, "beach": 1, "ocean": 2, "lake": 1, "tundra": 1, "desert": 1,
+           "forest": -1, "jungle": -2, "taiga": -1, "swamp": -1}
+
+
+def height(world, pos: tuple[int, int]) -> int:
+    """Metres above the sea, as the encyclopedia tells them."""
+    from .world import SEA_LEVEL
+
+    x, y = pos
+    return max(0, round((world.alt[y][x] - SEA_LEVEL) * 3000 / 10) * 10)
+
+
+def humidity(world, pos: tuple[int, int], weather: str) -> float:
+    """0 (bone dry) .. 1 (the air drips): the land's own wetness and what the sky is doing."""
+    x, y = pos
+    wet = 0.15 + 0.7 * world.moist[y][x] + WET_AIR.get(weather, 0.0)
+    if world.biome_at(x, y) in ("swamp", "lake", "beach", "jungle"):
+        wet += 0.1
+    return max(0.02, min(1.0, wet))
+
+
+def pressure(world, pos: tuple[int, int]) -> float:
+    """The weight of the air, against the sea air of your old world (1.0): the planet's air, thinner as you climb."""
+    planet = world.planet
+    base = AIR_PRESSURE.get(planet.air, 1.0) if planet is not None else 1.0
+    return base * math.exp(-height(world, pos) / 8000)
+
+
+def wind(world, pos: tuple[int, int], turn: int, event_seed: int, weather: str) -> tuple[int, str]:
+    """(force 0..7, where it blows from): one wind per stretch of weather and stretch of land, stronger up high
+    and in the open, in storms, weaker under trees; fog only forms in still air."""
+    from . import rng
+    from .world import DIRS
+
+    x, y = pos
+    block = (clock.START_HOUR + turn) // clock.WEATHER_HOURS
+    r = rng.stream(event_seed, "wind", str(block), str(x // 16), str(y // 16))
+    force = r.randint(0, 3) + EXPOSED.get(world.biome_at(x, y), 0) + STORMY.get(weather, 0)
+    if weather in ("fog", "mist"):
+        force = min(force, 1)
+    return max(0, min(len(WINDS) - 1, force)), r.choice(list(DIRS))

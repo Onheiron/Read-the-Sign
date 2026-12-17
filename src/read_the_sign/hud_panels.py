@@ -6,13 +6,11 @@ the quest from the saga, the avatar from the character sheet, the log from what 
 
 from __future__ import annotations
 
-import math
-
 from . import climate, items, marks, mind
 from .hud import Panel
 from .ui.frame import Frame, Line, fit, wrap
 
-TABS = ["Places", "Map", "Encyclopedia", "Quest", "Avatar", "Log"]
+TABS = ["Now", "Map", "Encyclopedia", "Quest", "Avatar", "Log"]
 
 
 def _area(f: Frame) -> tuple[int, int, int, int]:
@@ -92,32 +90,6 @@ class ListView(Panel):
 
 
 # --- the journal ----------------------------------------------------------------------------------
-def places(ws) -> list[tuple[str, str]]:
-    """Places you know, nearest first, with the time you think it takes from here, and what you saw there."""
-    if ws is None:
-        return []
-    world, st = ws.world, ws.state
-    known = [lm for lm in world.landmarks.values() if lm.kind != "signpost" and mind.knows_place(st, lm.pos)]
-    known.sort(key=lambda lm: math.dist(lm.pos, ws.pos))
-    out = [(f"Here: {ws.place_title()}", place_detail(ws, ws.pos))]
-    for lm in known[:30]:
-        if lm.pos == ws.pos:
-            continue
-        path = ws._plan(lm.pos)
-        when = mind.say(*mind.guess(ws, path)) if path and mind.on() else (f"{ws._hours(path)}h" if path else "no way you know")
-        d = world.bearing(ws.pos, lm.pos)
-        out.append((f"{ws.place_label(lm.pos)} — {when}, to the {d}", place_detail(ws, lm.pos)))
-    for k in st.knowledge:  # places you were only told of: which way, not where (Carlo)
-        if not k.startswith("heard:"):
-            continue
-        x, y = map(int, k.split(":")[1].split(","))
-        if ws.located((x, y)):
-            continue
-        out.append((f"{ws.kind_of((x, y))} — {ws.where_text((x, y))}",
-                    "You were told it exists and which way it lies, nothing more. Head that way and look for it."))
-    return out
-
-
 def place_detail(ws, pos) -> str:
     world, st = ws.world, ws.state
     from .world import SEA_LEVEL
@@ -475,10 +447,6 @@ class Journal(ListView):
     def name(self) -> str:
         return TABS[self.tab]
 
-    def entries(self, hud) -> list[tuple[str, str]]:
-        ws = hud.world()
-        return places(ws) if self.name == "Places" else []
-
     def text(self, hud) -> str:
         return "\n".join(hud.log[-1500:])
 
@@ -493,10 +461,7 @@ class Journal(ListView):
             cx = f.put(cx, y + 1, label + ("✦" if news else ""), "r" if i == self.tab else ("a" if news else "")) + 1
         f.put(x + 1, y + 2, "─" * (w - 2), "d")
         body_y, body_h = y + 3, h - 4
-        if self.name == "Places":
-            self.draw_list(f, x + 2, body_y, w - 4, body_h, hud)
-            hint = " ←→ tabs · ↑↓ choose · Enter open · Esc back "
-        elif self.name == "Encyclopedia":
+        if self.name == "Encyclopedia":
             self.codex.draw(f, x + 2, body_y, w - 4, body_h, hud.world())
             hint = " ←→ tabs · ↑↓ choose · Enter open/close · + open all · - close all · Esc back "
         elif self.name == "Map":
@@ -505,8 +470,10 @@ class Journal(ListView):
         else:
             if self.name == "Quest":
                 hud.journal_seen = hud.quest_signature()
-            lines = quest_rows(hud.world(), w - 4) if self.name == "Quest" else avatar_rows(hud.world(), w - 4) \
-                if self.name == "Avatar" else wrap(self.text(hud), w - 4)
+            from .hud_env import now_rows
+
+            rows = {"Now": now_rows, "Quest": quest_rows, "Avatar": avatar_rows}.get(self.name)
+            lines = rows(hud.world(), w - 4) if rows else wrap(self.text(hud), w - 4)
             if self.name == "Log" and self.scroll < 0:
                 self.scroll = max(0, len(lines) - body_h)
             self.scroll = max(0, min(self.scroll, max(0, len(lines) - body_h)))
@@ -541,8 +508,6 @@ class Journal(ListView):
             self.turn(1)
         elif k == "LEFT":
             self.turn(-1)
-        elif self.name == "Places":
-            self.list_key(k, hud, self.name)
         elif self.name == "Encyclopedia":
             self.codex.key(k, hud.world(), hud.w - 4)
         elif k == "DOWN":

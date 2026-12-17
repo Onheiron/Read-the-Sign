@@ -55,8 +55,8 @@ def test_screen_has_a_frame_a_title_and_choices(tmp_path):
 def test_the_way_is_told_in_pages_by_phase(tmp_path):
     hud, g = start(tmp_path)
     to_ground(hud, g)
-    first = hud.draw().text().splitlines()[0]
-    assert "CHOOSE" in first
+    head = "\n".join(hud.draw().text().splitlines()[:3])  # the header: the phase stands next to the title
+    assert "CHOOSE" in head
     assert "Save" not in hud.draw().text()  # saving lives in the pause menu
     hud.key("ENTER")  # where
     hud.key("ENTER")  # how
@@ -315,3 +315,48 @@ def test_the_encyclopedia_is_split_by_topic_and_entries_open_in_place(tmp_path, 
     assert "Plants" in j.codex.shut and "▸ Plants" in hud.draw().text()
     for line in hud.draw().text().splitlines():  # nothing runs over the border
         assert len(line) <= size[0] and (not line.startswith("│") or line.endswith("│"))
+
+
+@pytest.mark.parametrize("size", [(110, 34), (60, 20)])
+def test_the_now_tab_shows_the_world_around_you_and_what_it_does(tmp_path, size):
+    hud, g = start(tmp_path)
+    hud.w, hud.h = size
+    to_ground(hud, g)
+    hud.key("J")
+    j = hud.panels[-1]
+    assert isinstance(j, Journal) and j.name in ("Now", "Quest")
+    j.tab = 0
+    screen = hud.draw().text()
+    assert "Light" in screen and "Warmth" in screen
+    for line in screen.splitlines():
+        assert len(line) <= size[0]
+    from read_the_sign.hud_env import now_rows
+
+    text = "\n".join("".join(marks.plain(str(t)) for t, _ in row) for row in now_rows(hud.world(), size[0] - 4))
+    for part in ("Air and weather", "Time and season", "What it does to you", "Wind", "Humidity", "Pressure"):
+        assert part in text
+
+
+def test_the_screen_carries_the_title_and_the_light_when_big(tmp_path):
+    hud, g = start(tmp_path)
+    hud.w, hud.h = 110, 34
+    to_ground(hud, g)
+    screen = hud.draw().text().splitlines()
+    assert "Light" in "\n".join(screen[:5]) and "Health" in "\n".join(screen[:5])
+    hud.w, hud.h = 60, 20
+    assert "READ THE SIGN" in hud.draw().text().splitlines()[0]
+
+
+def test_wind_humidity_and_pressure_stay_in_range(tmp_path):
+    from read_the_sign import climate
+
+    hud, g = start(tmp_path)
+    to_ground(hud, g)
+    world = hud.world().world
+    for x in range(0, world.width, 9):
+        for y in range(0, world.height, 9):
+            for weather in ("clear", "rain", "storm", "fog"):
+                force, frm = climate.wind(world, (x, y), 30, 7203, weather)
+                assert 0 <= force <= 7 and frm
+                assert 0 <= climate.humidity(world, (x, y), weather) <= 100
+                assert 0.1 < climate.pressure(world, (x, y)) < 4

@@ -21,9 +21,21 @@ from . import marks
 from .game import Action, Game
 from .ui.frame import Frame, Line, Mark, fit, wrap
 
+Row = list[tuple[str, str]]
+
 PHASE = re.compile(r"^== (\w+) ==$")
 STATUS = re.compile(r"^\[(Day|Turn) .*\|.*\]$")
 HINTS = "↑↓ choose · Enter confirm · E explain · J journal · M map · B backpack · P pause"
+# the title in a small block font (two rows), for windows big enough to spare them
+LETTERS = {"R": ("█▀█", "█▀▄"), "E": ("█▀▀", "██▄"), "A": ("▄▀█", "█▀█"), "D": ("█▀▄", "█▄▀"), "T": ("▀█▀", " █ "),
+           "H": ("█ █", "█▀█"), "S": ("█▀", "▄█"), "I": ("█", "█"), "G": ("█▀▀", "█▄█"), "N": ("█▄ █", "█ ▀█"), " ": (" ", " ")}
+
+
+def banner(text: str = "READ THE SIGN") -> tuple[str, str]:
+    return tuple(" ".join(LETTERS[c][i] for c in text) for i in (0, 1))  # type: ignore[return-value]
+
+
+BIG_W, BIG_H = 96, 26  # from this size up the header has the title in big letters
 
 
 @dataclass
@@ -291,7 +303,7 @@ class Hud:
         elif k in ("j", "J") and self.world() is not None:
             from .hud_panels import Journal
 
-            self.open(Journal("Quest" if self.journal_news() else "Places"))
+            self.open(Journal("Quest" if self.journal_news() else "Now"))
         elif k in ("m", "M") and self.world() is not None:
             from .hud_panels import Journal
 
@@ -352,8 +364,15 @@ class Hud:
     def _choice_rows(self) -> int:
         return min(len(self.choices()), max(3, self.h // 3))
 
+    def big(self) -> bool:
+        return self.w >= BIG_W and self.h >= BIG_H
+
+    def _head_rows(self) -> int:
+        """Rows under the top border before the text: the header (3 when big, 2 else) and its rule."""
+        return 4 if self.big() else 3
+
     def _text_rows(self) -> int:
-        return self.h - 5 - self._choice_rows()
+        return self.h - 3 - self._head_rows() - self._choice_rows()
 
     def status(self) -> str:
         ws = self.world()
@@ -364,13 +383,13 @@ class Hud:
     def draw(self) -> Frame:
         f = Frame(self.w, self.h)
         p = self.page()
-        title = " · ".join(x for x in (p.phase, p.title) if x) or "READ THE SIGN"
-        f.box(0, 0, self.w, self.h, title, "d")
-        f.line(2, 1, fit(self.status(), self.w - 4), "d")
-        if self.journal_news():  # on the top border, out of the way of the status line
+        f.box(0, 0, self.w, self.h, "", "d")
+        top = 1 + self._header(f, p)
+        if self.journal_news():  # on the top border, out of the way of the header
             news = " ✦ Journal updated (J) "
             f.put(self.w - 2 - len(news), 0, news, "a")
-        f.rule(0, 2, self.w)
+        f.rule(0, top, self.w)
+        top += 1
         rows = self._text_rows()
         lines = self._lines()
         self.scroll = max(0, min(self.scroll, max(0, len(lines) - rows)))
@@ -383,12 +402,12 @@ class Hud:
             for n, (li, m) in enumerate(chosen):  # >the chosen word<, even when it is cut over two lines
                 lines[li] = _bracket(lines[li], m, n == 0, n == len(chosen) - 1)
         for i, line in enumerate(lines[self.scroll: self.scroll + rows]):
-            f.line(2, 3 + i, line, words=styles)
+            f.line(2, top + i, line, words=styles)
         if self.scroll > 0:
-            f.put(self.w - 3, 3, "▲", "a")
+            f.put(self.w - 3, top, "▲", "a")
         if self.scroll + rows < len(lines):
-            f.put(self.w - 12, 2 + rows, " ▼ PgDn ", "a")
-        cy = 3 + rows
+            f.put(self.w - 12, top - 1 + rows, " ▼ PgDn ", "a")
+        cy = top + rows
         f.rule(0, cy, self.w)
         ch = self.choices()
         n = self._choice_rows()
@@ -402,6 +421,35 @@ class Hud:
         for panel in self.panels:
             panel.draw(f, self)
         return f
+
+    def _header(self, f: Frame, p: Page) -> int:
+        """The top of the screen: the title (in big letters when there is room), the phase, the place, the time, the
+        season, the warmth, the weather and the sky, and your gauges with the light (hud_env.py). Returns its rows."""
+        from .hud_env import header
+        from .hud_panels import _draw_row
+
+        ws = self.world()
+        phase: Row = ([(f" {p.phase} ", "x"), (" ", "")] if p.phase else []) + ([(p.title, "b")] if p.title else [])
+        place, top, gauges, days = header(ws, self.w >= 100) if ws is not None else ([], [], [], [])
+        right = days if p.title or not days else place  # the page's title already names the place
+        width = sum(len(t) for t, _ in right)
+        if self.big():
+            b1, b2 = banner()
+            f.put(2, 1, b1, "t")
+            f.put(2, 2, b2, "t")
+            x = 2 + len(b1) + 3
+            _draw_row(f, x, 1, phase, self.w - x - 4 - width)
+            _draw_row(f, self.w - 2 - width, 1, right, width)
+            _draw_row(f, x, 2, top, self.w - x - 2)
+            _draw_row(f, 2, 3, gauges, self.w - 4)
+            return 3
+        f.put(2, 0, " READ THE SIGN ", "t")
+        if phase:
+            _draw_row(f, 18, 0, [(" ", "")] + phase + [(" ", "")], self.w - 22)
+        here = [] if p.title else place + [(" · ", "d")]  # the page's title already names the place
+        _draw_row(f, 2, 1, here + top if ws is not None else [(self.status(), "d")], self.w - 4)
+        _draw_row(f, 2, 2, gauges + days, self.w - 4)
+        return 2
 
     # --- running ------------------------------------------------------------------------------
     def run(self, g: Game) -> None:
