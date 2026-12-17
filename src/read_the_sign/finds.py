@@ -165,7 +165,9 @@ def _discovery(scene, rarity: str, r: random.Random, taken: set[str], source: st
             if lm.kind in ("village", "town", "ruin") and not mind.knows_place(state, lm.pos) \
                     and mind.heard_from(state, lm.pos) is None and key not in taken:
                 d = world.direction_to(scene.pos, lm.pos) or "here"
-                options.append(("heard", key, f"which way a {lm.kind} lies: to the {d} (not how far, nor the way)"))
+                from .scenes import named
+
+                options.append(("heard", key, f"the charts mark {named(lm)} to the {d} (not how far, nor the way)"))
         options = [o for o in options if RARITIES.index(MIN_DISCOVERY[o[0]]) <= level]
         if not options:
             return None
@@ -238,8 +240,8 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
             if opt is None:
                 continue
             ident = opt.get("key") or describe(opt)
-            if ident in seen:
-                continue
+            if ident in seen or (opt.get("what") == "heard" and any(o.get("what") == "heard" for o in out)):
+                continue  # one chart a find: two towns that differ only by direction are not a choice (Carlo)
             seen.add(ident)
             out.append(opt)
             break
@@ -346,8 +348,8 @@ def take(scene, opt: dict) -> None:
         x, y = map(int, key.split(":")[1].split(","))
         lm = world.landmarks[(x, y)]
         d = world.direction_to(scene.pos, lm.pos) or "here"
-        write(f"The lander's charts show {scene.kind_of(lm.pos)} to the {d}. They say nothing of how far, nor of the way.")
-        scene._note(f"The charts show {scene.kind_of(lm.pos)} to the {d}.")
+        write(f"The lander's charts mark {scene.kind_of(lm.pos)} to the {d}. They say nothing of how far, nor of the way.")
+        scene._note(f"The charts mark {scene.kind_of(lm.pos)} to the {d}.")
     elif what == "story":
         line = world.chronicle[int(key.split(":")[1])]
         write(f"You piece together an old story: {line}")

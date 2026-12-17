@@ -260,7 +260,7 @@ def lexicon(ws) -> dict[str, tuple[str, str, str]]:
         lines += [f"{x[0].upper()}{x[1:]}." for x in c.customs]
         out[c.name.lower()] = (f"The {c.name}", "\n".join(x for x in lines if x), "people")
     for lm in world.landmarks.values():
-        if lm.kind != "signpost" and lm.name and mind.knows_place(ws.state, lm.pos):
+        if lm.kind != "signpost" and lm.name and (mind.knows_place(ws.state, lm.pos) or mind.heard_from(ws.state, lm.pos)):
             out[lm.name.lower()] = (ws.place_label(lm.pos), place_detail(ws, lm.pos), "place")
     planet = getattr(world, "planet", None)
     if planet is not None:  # the suns and moons of the sky

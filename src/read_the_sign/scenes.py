@@ -19,6 +19,14 @@ from .races import Race, generate_races
 from .state import RunState
 from .world import DIRS, SETTLEMENTS, World
 
+
+def named(lm) -> str:
+    """A place by its kind and name: "the town of X", "the ruin of X", "the standing stone X"."""
+    if lm.kind == "stone":
+        return f"the standing stone {lm.name}"
+    return f"the {lm.kind} of {lm.name}"
+
+
 ARROWS = {"north": "↑", "northeast": "↗", "east": "→", "southeast": "↘", "south": "↓", "southwest": "↙", "west": "←",
           "northwest": "↖"}
 
@@ -876,7 +884,7 @@ class WorldScene(Scene):
     def place_label(self, pos) -> str:
         lm = self.world.landmarks.get(pos)
         if lm is not None and lm.kind != "signpost":
-            if mind.knows_place(self.state, pos):
+            if mind.knows_place(self.state, pos) or mind.heard_from(self.state, pos) is not None:
                 return f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the stone {lm.name}" if lm.kind == "stone" else lm.name
             return f"the {lm.kind}"
         biome = self.world.biome_at(*pos)
@@ -895,9 +903,11 @@ class WorldScene(Scene):
         return mind.knows_place(self.state, pos) or bool(self.knows_tile(pos))
 
     def kind_of(self, pos) -> str:
-        """What a place is, said without its name (for places you have only heard of)."""
+        """What a place is, with its name once you were told of it (Carlo: who tells you which way names it too)."""
         lm = self.world.landmarks.get(tuple(pos))
         if lm is not None and lm.kind != "signpost":
+            if lm.name and (mind.knows_place(self.state, lm.pos) or mind.heard_from(self.state, lm.pos) is not None):
+                return named(lm)
             return {"stone": "a standing stone", "ruin": "a ruin"}.get(lm.kind, f"a {lm.kind}")
         return f"a place in the {self.world.biome_at(*pos)}"
 
