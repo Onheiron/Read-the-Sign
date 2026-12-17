@@ -239,7 +239,6 @@ class AvatarScene(Scene):
         self.seed = seed
         self.world = World(seed)
         self.record = ship.profile.planet(seed)
-        self._looked: set[str] = set()  # avatars whose people were looked for on known planets
 
     def header(self) -> str:
         return f"[In orbit above {self.world.name}]"
@@ -254,33 +253,8 @@ class AvatarScene(Scene):
                 lines.append(f"Log: {name} {did} here, after {h.get('days', '?')} days.")
         else:
             lines.append("Nobody from your ship has ever been down there.")
-        alive = [a for a in self.ship.profile.avatars if not a.lost]
-        if alive:
-            lines += ["", "Bodies waiting in the cradle:"]
-            for a in alive:
-                lines.append(f"- {a.name}, one of the {a.race}: {a.character().looks()}.")
-                if self._race_text(a):
-                    lines.append(f"  {self._race_text(a)}")
-                titles = ", ".join(t["name"] for t in a.tags) or ", ".join(a.titles)
-                if titles:
-                    lines.append(f"  Titles: {titles}.")
-            lines.append("")
-            lines.append("Or grow a new body: you will choose among the peoples of this planet, then among three bodies.")
         lines.append("Which avatar will you wear?")
         return "\n".join(lines)
-
-    def _race_text(self, a: Avatar) -> str:
-        """What the avatar's people are like: kept since it was grown, or found again on a planet the ship knows."""
-        if not a.race_text and a.id not in self._looked:
-            self._looked.add(a.id)
-            worlds = [self.world] + [World(p.seed) for p in self.ship.profile.planets if p.seed != self.seed]
-            for w in worlds:
-                race = next((c.race for c in w.cultures if c.race.name == a.race), None)
-                if race is not None:
-                    a.race_text = race.description()
-                    save_profile(self.ship.profile, self.ship.profile_path)
-                    break
-        return a.race_text
 
     def actions(self) -> list[Action]:
         out = [Action("Grow a new avatar", self._new)]
@@ -304,8 +278,6 @@ class AvatarScene(Scene):
 
         def created(character: Character) -> None:
             avatar = self.ship.profile.new_avatar(character)
-            race = next((c.race for c in self.world.cultures if c.race.name == character.race), None)
-            avatar.race_text = race.description() if race is not None else ""
             state.avatar_id = avatar.id
             save_profile(self.ship.profile, self.ship.profile_path)
 

@@ -119,18 +119,3 @@ def test_a_dead_body_is_lost_for_good(tmp_path):
     plain = CreationScene(state, lambda _t: None, world)
     plain.race = again.race
     assert [a.label for a in again.actions()] != [a.label for a in plain.actions()]
-
-
-def test_the_avatar_screen_tells_each_body_and_its_people(tmp_path):
-    out: list[str] = []
-    ship, game = make_ship(tmp_path, out)
-    choose(game, "Set course")
-    choose(game, "Grow a new avatar")
-    choose(game, "Become")
-    choose(game, "")
-    avatar = ship.profile.avatars[0]
-    assert avatar.race_text.startswith(f"The {avatar.race} are")
-    avatar.race_text = ""  # a body grown before the people's words were kept: found again on its planet
-    text = AvatarScene(ship, game.state.build_seed).describe()
-    assert f"{avatar.name}, one of the {avatar.race}: {avatar.character().looks()}" in text
-    assert f"The {avatar.race} are" in text
