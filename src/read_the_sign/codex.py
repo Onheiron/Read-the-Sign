@@ -137,6 +137,11 @@ class Codex:
             return dominant(self.world, self.flora, tile, "rock"), dominant(self.world, self.flora, tile, "rock", 1)
         return None, None
 
+    def land_name(self, tile: tuple[int, int]) -> str:
+        """What a stretch of land is told as: the id of the plant that covers it ("" if none)."""
+        main, _ = self.cover(tile)
+        return main.id if main is not None else ""
+
     def here(self, tile: tuple[int, int], r: random.Random, night: bool) -> list[str]:
         """Sentences for the ground you stand on."""
         biome = self.world.biome_at(*tile)

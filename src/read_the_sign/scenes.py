@@ -700,7 +700,7 @@ class WorldScene(Scene):
             return f"Go to the {f.subject}" if f.subject else f"Go to the {name}"
         if f.kind == "road":
             return f"Go to the {name}"
-        if f.subject == here:
+        if f.subject == here and (self.codex is None or self.codex.land_name(f.pos) == self.codex.land_name(self.pos)):
             return f"Go deeper into the {name}"
         if f.subject in ("forest", "jungle", "taiga"):
             return f"Enter the {name}"
@@ -970,8 +970,8 @@ class WorldScene(Scene):
                 out.append((f"Go to {name}", n.pos, name))
                 taken.add(n.pos)
         here = self.world.biome_at(*self.pos)
-        detail = {f.id: f for f in self.current()}
-        sights = [detail.get(f.id, f) for f in self._move_targets(self._facts())
+        told = self.current()  # what the description told you: you can only head for what you were told of
+        sights = [f for f in self._move_targets(told)
                   if f.kind in ("landmark", "relief", "river", "road", "land") and f.pos not in taken
                   and not (f.kind == "land" and f.subject == here)]
         for f in sights:
@@ -984,14 +984,23 @@ class WorldScene(Scene):
         for lm in known[:4]:
             out.append((f"Walk to {self.place_label(lm.pos)}", lm.pos, self.place_label(lm.pos)))
             taken.add(lm.pos)
-        for dx, dy in DIRS.values():  # a short walk every way you can set foot
-            t = (self.pos[0] + 2 * dx, self.pos[1] + 2 * dy)
-            if t in taken or not self.world.inside(*t) or not self.world.walkable(*t):
+        # Every way you can set foot (Carlo): toward what the description told of that way, by the name it told;
+        # where it told nothing, you can still walk on that way, toward nothing named.
+        told = [f for f in told if f.direction and f.pos and f.kind in ("land", "relief", "road", "river", "landmark")]
+        ways = {self._arrow(target) for _label, target, _name in out}
+        for d, (dx, dy) in DIRS.items():
+            if ARROWS[d] in ways:
                 continue
-            name = self.place_label(t)
-            same = self.world.biome_at(*t) == here
-            out.append((f"Walk on through {name}" if same else f"Walk into {name}", t, name))
-            taken.add(t)
+            there = sorted((f for f in told if f.direction == d and f.pos not in taken), key=lambda f: f.distance)
+            if there:
+                f = there[0]
+                out.append((self._move_label(f) + self._detail(f), f.pos, self._dest(f)))
+                taken.add(f.pos)
+                continue
+            t = (self.pos[0] + 2 * dx, self.pos[1] + 2 * dy)
+            if t not in taken and self.world.inside(*t) and self.world.walkable(*t):
+                out.append(("Walk on that way", t, f"the land to the {marks.direction(d)}"))
+                taken.add(t)
         same: set[tuple[str, str]] = set()  # one move per arrow and destination: no "Reach the hills" and "Walk into the hills" both
         kept = []
         for label, target, name in out:

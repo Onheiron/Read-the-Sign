@@ -146,6 +146,7 @@ class Group:
     salience: float = 0.0
     detailed: bool = False
     facts: list[Fact] = field(default_factory=list)
+    name: str = ""  # what the land is told as (the plant that covers it), when that is not its biome
 
 
 def join_dirs(dirs: list[str]) -> str:
@@ -158,9 +159,9 @@ def join_dirs(dirs: list[str]) -> str:
     return "to " + ", ".join(names[:-1]) + " and " + names[-1]
 
 
-def _noun(g: Group, here: str, world: World, r: random.Random, codex=None) -> tuple[str, bool]:
-    """The noun phrase and whether it is singular."""
-    same = g.kind == "land" and g.subject == here
+def _noun(g: Group, here: str, world: World, r: random.Random, codex=None, here_name: str = "") -> tuple[str, bool]:
+    """The noun phrase and whether it is singular ("more ..." only for the very land you stand in)."""
+    same = g.kind == "land" and g.subject == here and g.name == here_name
     if codex is not None:
         alien = codex.far(g.kind, g.subject, g.facts[0].pos, same, r)
         if alien:
@@ -199,12 +200,12 @@ def _traveller_clause(g: Group) -> str:
     return f"{noun} {verb} {f.data['doing']} {join_dirs(g.dirs)}"
 
 
-def _clause(g: Group, here: str, world: World, r: random.Random, codex=None) -> str:
+def _clause(g: Group, here: str, world: World, r: random.Random, codex=None, here_name: str = "") -> str:
     if g.kind == "creature":
         return _creature_clause(g)
     if g.kind == "traveller":
         return _traveller_clause(g)
-    noun, singular = _noun(g, here, world, r, codex)
+    noun, singular = _noun(g, here, world, r, codex, here_name)
     lm = world.landmarks.get(g.facts[0].pos) if g.kind == "landmark" and g.facts[0].pos else None
     if lm is not None and lm.peoples:
         noun, singular = settlement_noun(lm, world, g.detailed), True
@@ -249,15 +250,19 @@ def settlement_here(lm, world: World, r: random.Random) -> str:
     return text
 
 
-def group_facts(facts: list[Fact]) -> list[Group]:
-    groups: dict[tuple[str, str], Group] = {}
+def group_facts(facts: list[Fact], name_of=None) -> list[Group]:
+    """Facts told together: the same thing in several directions. `name_of(fact)` says what a fact is called when
+    that is more than its kind and subject (land told by the plant that covers it): only facts told by the same name
+    share a clause, so "woogaa reeds to the north and the west" is true of both."""
+    groups: dict[tuple[str, str, str], Group] = {}
     for f in facts:
         if not f.direction:
             continue
-        key = (f.kind, f.subject if f.kind not in ("landmark", "creature", "traveller") else f"{f.subject}:{f.id}")
+        name = name_of(f) if name_of is not None else ""
+        key = (f.kind, f.subject if f.kind not in ("landmark", "creature", "traveller") else f"{f.subject}:{f.id}", name)
         if f.kind == "river":
-            key = ("river", f.subject)
-        g = groups.setdefault(key, Group(f.kind, f.subject))
+            key = ("river", f.subject, "")
+        g = groups.setdefault(key, Group(f.kind, f.subject, name=name))
         g.dirs.append(f.direction)
         g.distance = min(g.distance, f.distance)
         g.salience = max(g.salience, f.salience)
@@ -308,7 +313,9 @@ def describe(
         elif f.kind == "road_here":
             sentences.append(r.choice(["You stand on a road of packed earth.", "A road runs under your feet.", "You are on a worn road."]))
 
-    groups = group_facts(facts)
+    name_of = (lambda f: codex.land_name(f.pos) if f.kind == "land" and f.pos else "") if codex is not None else None
+    here_name = codex.land_name(pos) if codex is not None and pos is not None else ""
+    groups = group_facts(facts, name_of)
     if not groups:
         sentences.append(r.choice(EMPTY))
         return " ".join(sentences)
@@ -319,7 +326,7 @@ def describe(
         if not band:
             continue
         band.sort(key=lambda g: -g.salience)
-        clauses = [_clause(g, here_biome, world, r, codex) for g in band]
+        clauses = [_clause(g, here_biome, world, r, codex, here_name) for g in band]
         opener = r.choice(openers)
         # at most three clauses a sentence, so it stays readable
         for i in range(0, len(clauses), 3):

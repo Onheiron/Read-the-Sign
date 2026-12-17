@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from read_the_sign import clock, features, grammar
+from read_the_sign import clock, features, grammar, marks
 from read_the_sign.codex import Codex
 from read_the_sign.flora import generate_flora
 from read_the_sign.perception import gather_facts
@@ -88,4 +88,6 @@ def test_descriptions_use_the_alien_land():
     codex = Codex(st, w, generate_flora(w))
     facts = gather_facts(w, w.start, 6)
     text = grammar.describe(facts, w, random.Random(1), codex=codex, pos=w.start)
-    assert "blue flowers" not in text and "pines" not in text and "grassland" not in text
+    text = marks.plain(text)
+    earth = [n.rstrip("+") for (kind, _s), nouns in grammar.NOUNS.items() if kind == "land" for n in nouns]
+    assert "blue flowers" not in text and not any(e in text for e in earth)  # alien plants may be called "pines"

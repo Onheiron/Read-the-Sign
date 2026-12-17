@@ -88,8 +88,15 @@ def cap(text: str) -> str:
     return _first(text, str.upper)
 
 
+PROPER = ("people", "place", "river", "sky")  # kinds whose words are names: they keep their capital
+
+
 def uncap(text: str) -> str:
-    """The first character you read made lower case ("Clean the well" -> "to clean the well")."""
+    """The first character you read made lower case ("Clean the well" -> "to clean the well"); a name stays a name
+    ("Menifem stands in the grassland")."""
+    m = _MARK.match(text)
+    if m is not None and m.group(1).lower() in PROPER:
+        return text
     return _first(text, str.lower)
 
 

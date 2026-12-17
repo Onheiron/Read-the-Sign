@@ -90,7 +90,7 @@ animals magenta, peoples cyan, places/rivers/land words yellow, suns/moons bold 
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (138). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (141). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -230,6 +230,11 @@ the way), everything in sight, places you know, and a short walk in each of the 
 step (`tell_steps`), and by the lander's charts as loot (find source `lander`: tools and charts, no food, no materials, no
 "way to"); the journal (Quest, Places) says "somewhere to the north; you do not know where". "The way to X" (people, signs) is
 `gossip` and lets you go there.
+Carlo (2026-12-17, "where did the thuogou vines come from?"): a move names only what the description told. CHOOSE heads for
+the facts of the roll that was described (`current()`, never all facts in range); for each of the 8 arrows with no move yet it
+heads for the nearest told fact that way, by the name it was told; a way told nothing of is "Walk on that way" (2 tiles, "the land
+to the southwest"). The description groups land by the plant it is told as (`grammar.group_facts(name_of)`, `Codex.land_name`), so
+"X to the north and the west" is true of both, and "more X" only for the very land you stand in.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).

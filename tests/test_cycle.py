@@ -8,7 +8,7 @@ from read_the_sign import clock, cycle, features
 from read_the_sign.fauna import generate_species
 from read_the_sign.scenes import WorldScene, start_scene
 from read_the_sign.state import RunState
-from read_the_sign.world import World
+from read_the_sign.world import DIRS, World
 
 
 @pytest.fixture(autouse=True)
@@ -318,3 +318,25 @@ def test_what_is_in_sight_is_always_seen_and_every_move_has_its_arrow():
             mind.hear(ws.state, n.pos, ws.pos)
             assert "you do not know where" in ws.where_text(n.pos)
             assert not any(f"Go to {ws.place_label(n.pos)}" in m for m in moves)
+
+
+@pytest.mark.parametrize("build,event", [(57, 12), (4332, 7910), (6524, 1763)])
+def test_moves_name_only_what_the_description_told(build, event):
+    """Carlo: "where did those vines come from?". A move toward a direction goes where the description told of that way,
+    by the name it told; a way it told nothing of is walked without naming anything."""
+    from read_the_sign import marks
+    from read_the_sign.scenes import ARROWS
+
+    ws = land(build, event)
+    told_text = ws.view()
+    told = {key for _a, _b, kind, key in marks.spans(told_text)[1] if kind == "plant"}
+    moves = ws._go_moves()
+    for a in moves:
+        named = [key for _a, _b, kind, key in marks.spans(a.label)[1] if kind == "plant"]
+        assert set(named) <= told, (a.plain, marks.plain(told_text))
+    arrows = {a.plain[:1] for a in moves}
+    for d, arrow in ARROWS.items():
+        dx, dy = DIRS[d]
+        t = (ws.pos[0] + 2 * dx, ws.pos[1] + 2 * dy)
+        if ws.world.inside(*t) and ws.world.walkable(*t):
+            assert arrow in arrows, d
