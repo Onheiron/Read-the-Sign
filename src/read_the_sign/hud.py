@@ -27,11 +27,22 @@ PHASE = re.compile(r"^== (\w+) ==$")
 STATUS = re.compile(r"^\[(Day|Turn) .*\|.*\]$")
 HINTS = "↑↓ choose · Enter confirm · E explain · J journal · M map · B backpack · P pause"
 # the title in a small block font (two rows), for windows big enough to spare them
-LETTERS = {"R": ("█▀█", "█▀▄"), "E": ("█▀▀", "██▄"), "A": ("▄▀█", "█▀█"), "D": ("█▀▄", "█▄▀"), "T": ("▀█▀", " █ "),
-           "H": ("█ █", "█▀█"), "S": ("█▀", "▄█"), "I": ("█", "█"), "G": ("█▀▀", "█▄█"), "N": ("█▄ █", "█ ▀█"), " ": (" ", " ")}
+# A block font two rows high, for the title of the page (where you are, what you face) when the screen is big enough.
+LETTERS = {
+    "A": ("▄▀█", "█▀█"), "B": ("█▄▄", "█▄█"), "C": ("█▀▀", "█▄▄"), "D": ("█▀▄", "█▄▀"), "E": ("█▀▀", "██▄"),
+    "F": ("█▀▀", "█▀ "), "G": ("█▀▀", "█▄█"), "H": ("█ █", "█▀█"), "I": ("█", "█"), "J": ("  █", "█▄█"),
+    "K": ("█▄▀", "█ █"), "L": ("█  ", "█▄▄"), "M": ("█▀▄▀█", "█ ▀ █"), "N": ("█▄ █", "█ ▀█"), "O": ("█▀█", "█▄█"),
+    "P": ("█▀█", "█▀▀"), "Q": ("█▀█", "▀▀█"), "R": ("█▀█", "█▀▄"), "S": ("█▀", "▄█"), "T": ("▀█▀", " █ "),
+    "U": ("█ █", "█▄█"), "V": ("█ █", "▀▄▀"), "W": ("█ █ █", "▀▄▀▄▀"), "X": ("▀▄▀", "█ █"), "Y": ("█ █", " █ "),
+    "Z": ("▀▀█", "█▄▄"), "0": ("█▀█", "█▄█"), "1": ("▄█", " █"), "2": ("▀█", "█▄"), "3": ("▀▀█", "▄██"),
+    "4": ("█ █", "▀▀█"), "5": ("█▀", "▄█"), "6": ("█▄▄", "█▄█"), "7": ("▀▀█", "  █"), "8": ("▄▀▄", "▀▄▀"),
+    "9": ("█▀█", "▀▀█"), "'": ("▀", " "), "-": ("▄▄", "  "), ".": (" ", "▄"), ",": (" ", "▄"), " ": (" ", " "),
+}
 
 
-def banner(text: str = "READ THE SIGN") -> tuple[str, str]:
+def banner(text: str) -> tuple[str, str]:
+    """`text` in the block font (letters it has no shape for are left out)."""
+    text = "".join(c for c in text.upper() if c in LETTERS)
     return tuple(" ".join(LETTERS[c][i] for c in text) for i in (0, 1))  # type: ignore[return-value]
 
 
@@ -368,8 +379,8 @@ class Hud:
         return self.w >= BIG_W and self.h >= BIG_H
 
     def _head_rows(self) -> int:
-        """Rows under the top border before the text: the header (3 when big, 2 else) and its rule."""
-        return 4 if self.big() else 3
+        """Rows under the top border before the text: the header (4 when big, 2 else) and its rule."""
+        return 5 if self.big() else 3
 
     def _text_rows(self) -> int:
         return self.h - 3 - self._head_rows() - self._choice_rows()
@@ -433,16 +444,26 @@ class Hud:
         place, top, gauges, days = header(ws, self.w >= 100) if ws is not None else ([], [], [], [])
         right = days if p.title or not days else place  # the page's title already names the place
         width = sum(len(t) for t, _ in right)
-        if self.big():
-            b1, b2 = banner()
-            f.put(2, 1, b1, "t")
-            f.put(2, 2, b2, "t")
-            x = 2 + len(b1) + 3
-            _draw_row(f, x, 1, phase, self.w - x - 4 - width)
+        if self.big():  # the phase as a badge, the page's title in big letters, the days left at the right
+            title = marks.plain(p.title or (place[0][0] if place else ""))
+            x = 2
+            if p.phase:
+                f.put(x, 1, f" {p.phase} ", "x")
+                f.put(x, 2, " " * (len(p.phase) + 2), "x")
+                x += len(p.phase) + 4
+            room = self.w - x - 4 - width
+            for words in (title, title.removeprefix("the ").removeprefix("The ")):
+                b1, b2 = banner(words)
+                if len(b1) <= room:
+                    f.put(x, 1, b1, "t")
+                    f.put(x, 2, b2, "t")
+                    break
+            else:  # too long for the big letters
+                _draw_row(f, x, 1, [(title, "b")], room)
             _draw_row(f, self.w - 2 - width, 1, right, width)
-            _draw_row(f, x, 2, top, self.w - x - 2)
-            _draw_row(f, 2, 3, gauges, self.w - 4)
-            return 3
+            _draw_row(f, 2, 3, top, self.w - 4)
+            _draw_row(f, 2, 4, gauges, self.w - 4)
+            return 4
         f.put(2, 0, " READ THE SIGN ", "t")
         if phase:
             _draw_row(f, 18, 0, [(" ", "")] + phase + [(" ", "")], self.w - 22)
