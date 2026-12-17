@@ -211,6 +211,8 @@ def snapshot(state: RunState, profile=None) -> dict:
             "cards": [{**cd, "text": describe_card(cd["id"], cd["rarity"])} for cd in state.character.get("cards", [])],
             "weather": clock.weather(world, pos, state.event_seed, state.turn),
             "last_path": state.last_path,
+            "unsure": state.unsure,  # mind.py: how many tiles the explorer may be off
+            "legs": state.legs,
             "routes": _routes(scene),
         }
     story = None

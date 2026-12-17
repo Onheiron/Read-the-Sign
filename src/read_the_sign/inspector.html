@@ -62,7 +62,7 @@ pre { white-space:pre-wrap; font:12px/1.4 ui-monospace, monospace; }
       <label><input type="checkbox" id="o-life" checked> creatures</label>
       <label><input type="checkbox" id="o-sight"> shade what you cannot see</label>
       <label><input type="checkbox" id="o-grid"> grid</label>
-      <label><input type="checkbox" id="o-ways" checked> last way walked and ways from here</label>
+      <label><input type="checkbox" id="o-ways" checked> last way walked, ways from here, where you might be</label>
       <label>Zoom <input type="range" id="zoom" min="5" max="16" value="10"></label>
     </div>
     <div class="cols">
@@ -188,6 +188,8 @@ function drawMap() {
     (D.player.routes || []).forEach((r, i) => { line(r.path, cols[i % cols.length], Math.max(1, z / 4), [z / 2, z / 3]);
       const [x, y] = r.path[r.path.length - 1]; g.fillStyle = cols[i % cols.length]; g.font = `bold ${Math.round(z * 1.2)}px sans-serif`; g.fillText(String(i + 1), x * z + z / 2, y * z - z / 2); });
     line(D.player.last_path, "#ff3b3b", Math.max(2, z / 3), []);
+    if (D.player.unsure) { const [x, y] = D.player.pos; g.strokeStyle = "#ff3b3b"; g.lineWidth = 2; g.setLineDash([z / 3, z / 3]);
+      g.beginPath(); g.arc(x * z + z / 2, y * z + z / 2, D.player.unsure * z, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]); }
     g.font = `bold ${Math.round(z * 1.5)}px sans-serif`;
   }
   g.fillStyle = "#fff"; g.strokeStyle = "#000"; g.lineWidth = 2;

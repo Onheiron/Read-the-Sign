@@ -581,6 +581,7 @@ class Events:
                 spots = [(x + dx, y + dy) for dx in range(-3, 4) for dy in range(-3, 4)
                          if self.world.inside(x + dx, y + dy) and self.world.walkable(x + dx, y + dy)]
                 st.pos = list(r.choice(spots))
+                st.unsure = max(st.unsure, 3)  # mind.py: you do not know where you came out
                 self.wait(4 if d == 0 else 2)
                 self.s.write("You walk in circles for hours and come out somewhere you do not know.")
                 if d == 0:
@@ -591,6 +592,7 @@ class Events:
                 self.s.write("It takes you two hours to find your bearings.")
             else:
                 self.s.write("You find the way again.")
+                st.unsure = 0
                 if d == 4:
                     self.find("wild", self.key("lost"), "On the way back you stumble on something.", 0)
 

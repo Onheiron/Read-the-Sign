@@ -61,6 +61,7 @@ Decisions so far:
 | `rng.py`, `noise.py`, `lang.py` | Named deterministic random streams (sha256), value noise, procedural languages + word filter. |
 | `world.py` | 64×64 island: altitude, climate, biomes, rivers, landmarks; `_civilise` adds settlements, roads, signposts; `world.planet` (alien). |
 | `civ.py` | Three peoples (language, race, homes, dress, customs, craft), 300 years of history (founding, growth, wars, conquests, migrations → mixed towns), roads (A*). |
+| `mind.py` | M9 mental map (flag `mind`): guessed times (walked = exact, seen = judged by eye with Perception, unseen = taken as open land), legs measured per trip (`state.legs`, journal "Ways you know"), lost bearings under trees/at night/in fog (`state.unsure` vs Instinct, found again on a road, a known place or a walked way; unsure tiles are not learnt as walked), places noted on the way (`noted:x,y`) and signs read in passing (road time). |
 | `climate.py` | Warmth and light at a tile and hour (frost, plants answering to light, the status line's feel). |
 | `alien.py` | Planet: suns (`primary`/`close`/`wide`), moons, day/year length, tilt, gravity, air, sky, weather, scanner summary. |
 | `clock.py` | Turn = 1 hour. Moment/period/season/weather; follows the planet via `clock.use_planet` (module global). |
@@ -86,7 +87,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (122). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (126). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -206,6 +207,12 @@ Saga clues say the whole chain up to the goal ("Why: that would let you clean th
 to ...": `saga.generate.chain_of`). `climate.py`: warmth (°C from the world's climate map incl. altitude, season by tilt, sun
 up/down, cloud, wet) and light (suns up, far sun at night, weather); frost only below 0, plants open/half-open/fold/curl/hang
 limp by light and warmth (told when it changes); the status line shows how warm it feels.
+
+M9 (approved 2026-12-17, Carlo: "the character cannot know where things are unless seen, read on a sign or told; times are
+estimates from a stat until walked; walking builds segments; in a wood you may not know where you come out"). Done: `mind.py`;
+CHOOSE and the pace menu say "about 6h" unless every tile was walked and you know where you are; the trip's last line says what
+you had thought; legs go in the journal; "You are not sure where you are: ..., the last place you were sure of was X" in CHOOSE;
+the `Lost` event sets `unsure`; the inspector map circles where you might be.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).

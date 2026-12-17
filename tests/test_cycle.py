@@ -1,4 +1,5 @@
 import math
+import re
 
 import pytest
 
@@ -283,7 +284,8 @@ def test_how_you_go_changes_the_trip():
                      key=lambda lm: math.dist(lm.pos, ws.pos))
         how = ws._travel(target.pos, target.name)()
         label = next(a.label for a in how.actions() if a.label.lower().startswith(pace))
-        times[pace] = int(label.split("(")[1].split("h")[0])
+        num, unit = re.search(r"([\d.]+) ?(h|days)", label.split("(")[1]).groups()  # "14h" or "about 14h" (mind.py guesses)
+        times[pace] = float(num) * (100 if unit == "days" else 1)
     assert times["rush"] < times["walk"] < times["crawl"]
 
 

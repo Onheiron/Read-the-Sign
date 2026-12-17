@@ -50,6 +50,9 @@ class RunState:
     blocked: list[str] = field(default_factory=list)  # "x,y" slopes you could not climb: routes go round them
     pace: str = "walk"  # how you go on the current trip (cycle.PACES)
     last_path: list[list[int]] = field(default_factory=list)  # the last way walked, for the map
+    legs: list[dict] = field(default_factory=list)  # ways you measured or were told: {"a", "b", "hours", "how"} (mind.py)
+    unsure: int = 0  # how many tiles you may be off from where you think you are (0: you know where you are)
+    last_sure: str = ""  # the last place you knew for certain
     titles: list[dict] = field(default_factory=list)  # the avatar's title tags (titles.Title)
     earned: dict = field(default_factory=dict)  # the title earned this run, if any
     settled: dict = field(default_factory=dict)  # the quest's problem, once mended or lost: {"key", "news"}
@@ -117,6 +120,9 @@ class RunState:
             blocked=[str(x) for x in data.get("blocked", [])],
             pace=str(data.get("pace", "walk")),
             last_path=[list(map(int, t)) for t in data.get("last_path", [])],
+            legs=[dict(x) for x in data.get("legs", [])],
+            unsure=int(data.get("unsure", 0)),
+            last_sure=str(data.get("last_sure", "")),
             titles=[dict(x) for x in data.get("titles", [])],
             earned=dict(data.get("earned", {})),
             settled=dict(data.get("settled", {})),

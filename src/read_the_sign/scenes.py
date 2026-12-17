@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from . import climate, clock, cycle, features, finds, grammar, items, pack, quest, questplay, rng, saga, survival
+from . import climate, clock, cycle, features, finds, grammar, items, mind, pack, quest, questplay, rng, saga, survival
 from .character import Character
 from .codex import Codex
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
@@ -333,6 +333,8 @@ class WorldScene(Scene):
             if found:
                 view = "\n".join(found) + "\n" + view
             view += "\n" + "\n".join(self.saga.aim(self))
+        if self.cycle and mind.on() and self.state.unsure and not self.state.over:
+            view += "\n" + mind.where(self, self.place_label(self.pos))
         return view
 
     def view(self) -> str:
@@ -451,6 +453,12 @@ class WorldScene(Scene):
 
     def _h(self, hours: int) -> str:
         return f" ({hours}h)" if self.survive else ""
+
+    def _time_label(self, path) -> str:
+        """What CHOOSE says a way takes: what you believe (mind.py), or the true time without the mental map."""
+        if self.cycle and mind.on():
+            return mind.label(self, path)
+        return self._h(self._hours(path))
 
     def _then_resume(self, run):
         def wrapped() -> Scene | None:
@@ -851,7 +859,7 @@ class WorldScene(Scene):
     def place_label(self, pos) -> str:
         lm = self.world.landmarks.get(pos)
         if lm is not None and lm.kind != "signpost":
-            if f"place:{pos[0]},{pos[1]}" in self.state.codex or f"gossip:{pos[0]},{pos[1]}" in self.state.knowledge:
+            if mind.knows_place(self.state, pos):
                 return f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the stone {lm.name}" if lm.kind == "stone" else lm.name
             return f"the {lm.kind}"
         biome = self.world.biome_at(*pos)
@@ -881,7 +889,7 @@ class WorldScene(Scene):
             taken.add(f.pos)
         known = [lm for lm in self.world.landmarks.values()
                  if lm.pos not in taken and lm.kind != "signpost"
-                 and (f"place:{lm.pos[0]},{lm.pos[1]}" in self.state.codex or f"gossip:{lm.pos[0]},{lm.pos[1]}" in self.state.knowledge)]
+                 and mind.knows_place(self.state, lm.pos)]
         known.sort(key=lambda lm: math.dist(lm.pos, self.pos))
         for lm in known[:4]:
             out.append((f"Walk to {self.place_label(lm.pos)}", lm.pos, self.place_label(lm.pos)))
@@ -893,8 +901,8 @@ class WorldScene(Scene):
             path = self._plan(target)
             if not path:
                 continue
-            way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) else ""
-            actions.append(Action(f"{label}{way}{self._h(self._hours(path))}", self._travel(target, name)))
+            way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) and not self.state.unsure else ""
+            actions.append(Action(f"{label}{way}{self._time_label(path)}", self._travel(target, name)))
             self.routes.append({"label": actions[-1].label, "path": [list(self.pos)] + [list(t) for t in path]})
         if not actions:
             actions.append(Action("Wander", self._wander))
@@ -1084,6 +1092,10 @@ class WorldScene(Scene):
             names = [c["id"] for c in self.character.cards]
             if names:
                 self.write("Cards: " + ", ".join(names))
+        if mind.on() and self.state.legs:
+            self.write("Ways you know:")
+            for line in mind.legs_text(self.state):
+                self.write(f"  - {line}")
         self.write("Journal:")
         for line in self.state.journal[-8:]:
             self.write(f"  - {line}")
@@ -1257,6 +1269,11 @@ class WorldScene(Scene):
             m = round(hours * 60)
             return f"  {m // 60:>3}:{m % 60:02d}  "
 
+        thinking = self.cycle and mind.on()
+        before = set(self._walked)  # the ways you knew before this trip: walking one again tells you where you are
+        guessed = mind.guess(self, path, slow) if thinking else (0.0, True)
+        sure_at_start = st.unsure == 0
+        from_name = self._leg_name(origin) if sure_at_start else (f"somewhere near {st.last_sure}" if st.last_sure else "")
         # hours from the start to each tile of the way: what is left decides how long you rest
         cost, acc, p0 = [], 0.0, self.pos
         for t in path:
@@ -1291,11 +1308,13 @@ class WorldScene(Scene):
             step = cycle.tile_hours(self.world, tile) * self.tile_factor(tile) * math.dist(prev, tile) * slow
             when = total
             total += step
-            self.learn_tiles([tile], walked=True)
             self.state.pos = list(tile)
+            here: list[str] = []
+            if thinking:
+                here += self._bearings(tile, before, i)
+            self.learn_tiles([tile], walked=not st.unsure)  # lost, you do not learn the way you take
             self.state.turn = start + int(total)
             walked.append(tile)
-            here: list[str] = []
             if int(total) > drained:
                 if pace == "rush":  # rushing tires you half as much again
                     st.tired_clock += (int(total) - drained) // 2
@@ -1310,6 +1329,8 @@ class WorldScene(Scene):
                 saw = [seen_herds[k] for k in seen_herds if k not in before_h] + [seen_plants[k] for k in seen_plants if k not in before_p]
                 if saw:
                     here.append("You see " + ", ".join(x.split(" growing in ")[0].split(" in the ")[0] for x in saw) + ".")
+                if thinking:
+                    here += self._notice(tile)
             log.append(at(when) + f"{self._step_words(tile, prev)} ({_span(step)})." + ("" if not here else " " + " ".join(dict.fromkeys(here))))
             rest = self._wayside(tile, path, cost, i, eager)
             if rest:
@@ -1359,8 +1380,14 @@ class WorldScene(Scene):
         if st.over:
             self.write(at(total) + "With nothing left to eat, you fall by the way and do not get up again.")
             return None
+        thought = f" You had thought it would take {mind.say(*guessed)}." if thinking and not guessed[1] else ""
         if len(walked) == len(path) and enc is None:
-            self.write(at(total) + (f"You reach {dest}. In all, {hrs}." if dest else f"You stop. In all, {hrs}."))
+            self.write(at(total) + (f"You reach {dest}. In all, {hrs}.{thought}" if dest else f"You stop. In all, {hrs}."))
+            if thinking:
+                to_name = self._leg_name(self.pos)
+                mind.note_leg(st, from_name, to_name, total - rested, sure_at_start and not st.unsure)
+                if not st.unsure and to_name:
+                    st.last_sure = to_name
         else:
             self.write(at(total) + f"You stop: {tired or 'something is in the way'}. In all, {hrs}.")
         self._predrained = drained
@@ -1408,6 +1435,77 @@ class WorldScene(Scene):
         if t in self.world.camps and (not known_only or self.knows_tile(t)):
             return "a camp by the road"
         return ""
+
+    def _leg_name(self, pos) -> str:
+        """A place a leg can start or end at: a place with a name, or ground you can tell apart."""
+        if tuple(pos) == tuple(self.world.start):
+            return "your lander"
+        lm = self.world.landmarks.get(tuple(pos))
+        if lm is not None and lm.kind != "signpost":
+            return self.place_label(tuple(pos))
+        if tuple(pos) in self.world.camps:
+            return "a camp by the road"
+        name = self.place_label(tuple(pos))
+        return f"{name} ({self.world.direction_to(self.world.start, tuple(pos))} of your lander)" if name else ""
+
+    def _bearings(self, tile, before: set[int], i: int) -> list[str]:
+        """mind.py: on each step you may lose your bearings (trees, night, fog) or find them again."""
+        st = self.state
+        known = mind.recognised(self, tile, before)
+        if known:
+            if st.unsure:
+                st.unsure = 0
+                st.last_sure = self._leg_name(tile) or st.last_sure
+                return [f"You know where you are again: {known}."]
+            return []
+        if mind.confusing(self, tile) and mind.drift(self, tile, i):
+            st.unsure += 1
+            if st.unsure == 1:
+                return ["You lose sight of anything you know: you are no longer sure where you are."]
+        return []
+
+    def _notice(self, tile) -> list[str]:
+        """mind.py: what you note on the way, to find it again: places in sight, and the signs you pass."""
+        st = self.state
+        out = []
+        reach = 1 if self.world.biome_at(*tile) in mind.CANOPY else 3
+        for lm in self.world.landmarks.values():
+            if math.dist(lm.pos, tile) > reach or lm.pos == tuple(tile):
+                continue
+            if lm.kind == "signpost":
+                if math.dist(lm.pos, tile) <= 1.5 and lm.points_to and f"sign-read:{lm.pos}" not in st.claimed:
+                    st.claimed.append(f"sign-read:{lm.pos}")
+                    out.append(self._sign_on_way(lm))
+                continue
+            if mind.knows_place(st, lm.pos):
+                continue
+            st.knowledge.append(f"noted:{lm.pos[0]},{lm.pos[1]}")
+            what = {"village": "a village", "town": "a town", "ruin": "a ruin", "stone": "a standing stone"}.get(lm.kind, f"a {lm.kind}")
+            out.append(f"You note {what} to the {self.world.direction_to(tile, lm.pos)}.")
+        lm = self.world.landmarks.get(tuple(tile))
+        if lm is not None and lm.kind == "signpost" and lm.points_to and f"sign-read:{lm.pos}" not in st.claimed:
+            st.claimed.append(f"sign-read:{lm.pos}")
+            out.append(self._sign_on_way(lm))
+        return out
+
+    def _sign_on_way(self, lm) -> str:
+        """A sign by the way: where it points, and the usual time by the road (if you can read it)."""
+        st = self.state
+        r = rng.stream(st.event_seed, "sign-way", f"{lm.pos}")
+        if r.random() + 0.08 * self.character.mod("Intellect") < 0.45:
+            return "You pass a signpost, but its letters mean nothing to you."
+        name = self._target_name(lm)
+        d = self.world.direction_to(lm.pos, lm.points_to)
+        x, y = lm.points_to
+        if f"gossip:{x},{y}" not in st.knowledge:
+            st.knowledge.append(f"gossip:{x},{y}")
+        self.learn_road(lm.pos, lm.points_to)
+        road = cycle.route(self.world, lm.pos, lm.points_to, lambda t: 1.0 if t in self.world.roads else 6.0)
+        hours = sum(cycle.tile_hours(self.world, t) for t in road) if road else 0.0
+        if hours:
+            mind.note_leg(st, self._leg_name(lm.pos) or "a signpost", name, hours, True, "sign")
+            return f"A signpost points {d} to {name}: {mind.say(hours, True)} by the road."
+        return f"A signpost points {d} to {name}."
 
     def _wayside(self, tile, path, cost, i, eager: bool = False) -> tuple[str, int] | None:
         """A village or a camp on the way (Carlo): eat if hungry, and sleep just as long as the rest of the way needs.
@@ -1514,20 +1612,20 @@ class WorldScene(Scene):
         near = {f.pos for f in moves}
         known = [lm for lm in self.world.landmarks.values()
                  if lm.pos != self.pos and lm.pos not in near and lm.kind != "signpost"
-                 and (f"place:{lm.pos[0]},{lm.pos[1]}" in self.state.codex or f"gossip:{lm.pos[0]},{lm.pos[1]}" in self.state.knowledge)]
+                 and mind.knows_place(self.state, lm.pos)]
         known.sort(key=lambda lm: math.dist(lm.pos, self.pos))
         for lm in known[:6]:
             path = self._plan(lm.pos)
             if path:
                 name = f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the stone {lm.name}" if lm.kind == "stone" else lm.name
-                way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) else ""
-                out.append(Action(f"Walk to {name}{way}{self._h(self._hours(path))}", self._travel(lm.pos, name)))
+                way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) and not self.state.unsure else ""
+                out.append(Action(f"Walk to {name}{way}{self._time_label(path)}", self._travel(lm.pos, name)))
         if self.saga is not None:
             nxt = [n for n in self.saga.open_next() if n.pos and math.dist(n.pos, self.pos) > 1.5 and n.pos not in near]
             for n in sorted(nxt, key=lambda n: math.dist(n.pos, self.pos))[:3]:
                 path = self._plan(n.pos)
                 if path:
-                    out.append(Action(f"Set out to {n.text[0].lower()}{n.text[1:]}{self._h(self._hours(path))}",
+                    out.append(Action(f"Set out to {n.text[0].lower()}{n.text[1:]}{self._time_label(path)}",
                                       self._travel(n.pos, "the place")))
         if self.play is not None:
             spots = []
@@ -2090,7 +2188,8 @@ class PaceScene(Scene):
         base = self.back._hours(self.path)
         out = []
         for pid, (name, slow, what) in cycle.PACES.items():
-            out.append(Action(f"{name} ({max(1, math.ceil(base * slow))}h): {what}", self._go(pid)))
+            when = mind.say(*mind.guess(self.back, self.path, slow)) if mind.on() else f"{max(1, math.ceil(base * slow))}h"
+            out.append(Action(f"{name} ({when}): {what}", self._go(pid)))
         out.append(Action("Choose another place", lambda: self.back))
         return out
 
