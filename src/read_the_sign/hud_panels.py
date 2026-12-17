@@ -243,27 +243,34 @@ def avatar(ws) -> str:
     return "\n".join(keep)
 
 
-def lexicon(ws) -> dict[str, tuple[str, str]]:
-    """The special words a text can hold, lowercase -> (title, what you know): plants, animals, peoples, places, rivers."""
+def lexicon(ws) -> dict[str, tuple[str, str, str]]:
+    """The special words a text can hold, lowercase -> (title, what you know, kind): plants, animals, materials, peoples,
+    places, rivers. The kind gives the word its colour on screen."""
     if ws is None:
         return {}
-    out: dict[str, tuple[str, str]] = {}
+    out: dict[str, tuple[str, str, str]] = {}
     for label, detail in encyclopedia(ws):
-        title = label.split(": ", 1)[1]
+        kind, title = label.split(": ", 1)
         if title and not title.lower().startswith("the air"):
-            out[title.lower()] = (title, detail)
+            out[title.lower()] = (title, detail, kind.lower())
     world = ws.world
     for c in getattr(world, "cultures", []) or []:
         lines = [f"{c.race.body}." if c.race.body else "", f"They live in {c.homes}." if c.homes else "",
                  f"They dress in {c.dress}." if c.dress else "", f"Their craft: {c.craft}." if c.craft else ""]
         lines += [f"{x[0].upper()}{x[1:]}." for x in c.customs]
-        out[c.name.lower()] = (f"The {c.name}", "\n".join(x for x in lines if x))
+        out[c.name.lower()] = (f"The {c.name}", "\n".join(x for x in lines if x), "people")
     for lm in world.landmarks.values():
         if lm.kind != "signpost" and lm.name and mind.knows_place(ws.state, lm.pos):
-            out[lm.name.lower()] = (ws.place_label(lm.pos), place_detail(ws, lm.pos))
+            out[lm.name.lower()] = (ws.place_label(lm.pos), place_detail(ws, lm.pos), "place")
+    planet = getattr(world, "planet", None)
+    if planet is not None:  # the suns and moons of the sky
+        for star in planet.stars:
+            out.setdefault(star.name.lower(), (star.name, "A sun of this world.", "sky"))
+        for moon in planet.moons:
+            out.setdefault(moon.name.lower(), (moon.name, f"A {moon.colour} moon of this world.", "sky"))
     for river in {r.name for r in getattr(world, "river_at", {}).values()}:
         if river:
-            out.setdefault(river.lower(), (f"The {river}", "A river. Where you met it, you crossed it or walked its banks."))
+            out.setdefault(river.lower(), (f"The {river}", "A river. Where you met it, you crossed it or walked its banks.", "place"))
     return out
 
 

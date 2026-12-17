@@ -100,3 +100,10 @@ def test_quest_text_moves_to_the_journal(tmp_path):
 def test_enter_sent_as_cr_lf_is_one_key():
     assert parse("\r\n") == ["ENTER"]
     assert parse("\r\r") == ["ENTER", "ENTER"]
+
+
+def test_words_of_the_text_are_coloured_by_kind(tmp_path):
+    hud, _g = start(tmp_path)
+    lines = ["Hills rise to the north, 3h away."]
+    styles = {lines[0][a:b].lower(): st for a, b, st in hud._marks(lines)[0]}
+    assert styles["north"] == "D" and styles["hills"] == "L" and styles["3h"] == "T"

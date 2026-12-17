@@ -297,6 +297,34 @@ class Hud:
                         found.append((li, m.start(), m.end(), name))
         self.words = sorted(found)
 
+    def _marks(self, lines: list[str]) -> dict[int, list[tuple[int, int, str]]]:
+        """The words to colour (Carlo: names, places, directions, times stand out): from the lexicon by kind, then
+        directions, land words and times. Kept until the page or the width changes."""
+        key = (id(self.page()), self.w, len(lines))
+        if getattr(self, "_mark_key", None) == key:
+            return self._mark_cache
+        from .hud_panels import lexicon
+
+        lex = lexicon(self.world())
+        names = sorted(lex, key=len, reverse=True)
+        out: dict[int, list[tuple[int, int, str]]] = {}
+        for li, line in enumerate(lines):
+            low, taken = line.lower(), []
+
+            def add(a: int, b: int, style: str, taken=taken, li=li) -> None:
+                if all(b <= x or a >= y for x, y in taken):
+                    taken.append((a, b))
+                    out.setdefault(li, []).append((a, b, style))
+
+            for name in names:
+                for m in re.finditer(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", low):
+                    add(m.start(), m.end(), KIND_STYLE.get(lex[name][2], "L"))
+            for rx, style in WORD_MARKS:
+                for m in rx.finditer(line):
+                    add(m.start(), m.end(), style)
+        self._mark_key, self._mark_cache = key, out
+        return out
+
     def _show_word(self) -> None:
         li = self.words[self.explain][0]
         rows = self._text_rows()
@@ -316,7 +344,7 @@ class Hud:
         elif k == "ENTER":
             from .hud_panels import TextView
 
-            title, detail = self.lex[self.words[self.explain][3]]
+            title, detail, _kind = self.lex[self.words[self.explain][3]]
             self.open(TextView(title, detail or "You know nothing more about it yet."))
 
     # --- drawing ------------------------------------------------------------------------------
@@ -353,15 +381,21 @@ class Hud:
         if self.explain is not None:
             for j, (li, a, b, _key) in enumerate(self.words):
                 marks.setdefault(li, []).append((a, b, j == self.explain))
+        colours = self._marks(lines) if self.explain is None else {}
         for i, line in enumerate(lines[self.scroll: self.scroll + rows]):
             li = self.scroll + i
-            if li not in marks:
-                f.put(2, 3 + i, line)
+            if li in marks:  # explaining: the words you can ask about, the chosen one marked
+                x, pos = 2, 0
+                for a, b, chosen in sorted(marks[li]):
+                    x = f.put(x, 3 + i, line[pos:a])
+                    x = f.put(x, 3 + i, f">{line[a:b]}<" if chosen else line[a:b], "x" if chosen else "w")
+                    pos = b
+                f.put(x, 3 + i, line[pos:])
                 continue
             x, pos = 2, 0
-            for a, b, chosen in sorted(marks[li]):
+            for a, b, style in sorted(colours.get(li, [])):
                 x = f.put(x, 3 + i, line[pos:a])
-                x = f.put(x, 3 + i, f">{line[a:b]}<" if chosen else line[a:b], "x" if chosen else "w")
+                x = f.put(x, 3 + i, line[a:b], style)
                 pos = b
             f.put(x, 3 + i, line[pos:])
         if self.scroll > 0:
@@ -409,6 +443,14 @@ class Hud:
 
 
 MIN_W, MIN_H = 60, 20
+KIND_STYLE = {"plant": "P", "material": "P", "animal": "A", "people": "U", "place": "L", "other": "L", "sky": "a"}
+WORD_MARKS = [  # what else stands out in a text: directions, the land's features, times and spans
+    (re.compile(r"\b(?:north|south)(?:-?(?:east|west))?\b|\b(?:east|west)\b", re.IGNORECASE), "D"),
+    (re.compile(r"\b(?:hills?|mountains?|peaks?|ridges?|sea|ocean|lake|coast|shore|beach|river|stream|ford|road|"
+                r"plains?|grassland|forests?|woods?|swamps?|marsh|desert|dunes|sand|tundra|taiga|jungle|ruins?|villages?|towns?|"
+                r"signposts?|standing stone|camp)\b", re.IGNORECASE), "L"),
+    (re.compile(r"\b(?:about )?\d+(?:\.\d+)?h(?: \d+m)?\b|\b\d+m\b|\b\d+:\d\d\b|\b\d+ days?\b"), "T"),
+]
 
 
 def _too_small(w: int, h: int) -> str:

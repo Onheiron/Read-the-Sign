@@ -11,10 +11,14 @@ import re
 import textwrap
 
 ANSI = {"": "\033[0m", "b": "\033[0;1m", "d": "\033[0;2m", "r": "\033[0;7m", "t": "\033[0;1;36m", "k": "\033[0;2;37m",
-        "w": "\033[0;4;33m", "x": "\033[0;1;7;33m", "g": "\033[0;32m", "a": "\033[0;1;33m"}
+        "w": "\033[0;4;33m", "x": "\033[0;1;7;33m", "g": "\033[0;32m", "a": "\033[0;1;33m",
+        # words of the text by kind (Carlo: highlighted to ease reading): plants, animals, peoples, places, directions, times
+        "P": "\033[0;32m", "A": "\033[0;35m", "U": "\033[0;36m", "L": "\033[0;33m", "D": "\033[0;1;34m", "T": "\033[0;1m"}
 CSS = {"b": "font-weight:bold", "d": "opacity:.6", "r": "background:#d8d8d8;color:#111", "t": "color:#5fd7d7;font-weight:bold",
        "k": "color:#888", "w": "color:#e5c07b;text-decoration:underline", "x": "background:#e5c07b;color:#111;font-weight:bold",
-       "g": "color:#8fd18f", "a": "color:#e5c07b;font-weight:bold"}
+       "g": "color:#8fd18f", "a": "color:#e5c07b;font-weight:bold",
+       "P": "color:#8fd18f", "A": "color:#d79be0", "U": "color:#6fd0d8", "L": "color:#e5c07b", "D": "color:#7fa8ff;font-weight:bold",
+       "T": "font-weight:bold;color:#fff"}
 
 
 class Frame:
