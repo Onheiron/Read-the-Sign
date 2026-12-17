@@ -46,6 +46,7 @@ class Avatar:
     runs: int = 0
     tags: list[dict] = field(default_factory=list)  # titles earned by mending problems (titles.Title)
     lost: bool = False  # faded when its days on a planet ran out: never worn again
+    race_text: str = ""  # what its people are like ("The X are ..."), told when you choose whom to wear
 
     def character(self) -> Character:
         stats = dict(self.stats)
