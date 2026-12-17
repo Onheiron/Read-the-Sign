@@ -18,6 +18,22 @@ def default_save_dir() -> Path:
     return Path.home() / ".read-the-sign" / "saves"
 
 
+def erase_all(folder: Path, also: Path | None = None) -> int:
+    """A full reset: remove every file the game writes in its save folder (the ship's profile, the run in progress,
+    planet runs), and `also` (a run saved elsewhere). Nothing else is touched. Returns how many files went."""
+    gone = 0
+    paths = []
+    if folder.is_dir():
+        paths += [p for p in folder.iterdir() if p.is_file() and (p.name in ("profile.json", "current.json")
+                  or (p.name.startswith("planet-") and p.suffix == ".json") or p.name.endswith(".json.tmp"))]
+    if also is not None and also.is_file() and also not in paths:
+        paths.append(also)
+    for p in paths:
+        p.unlink()
+        gone += 1
+    return gone
+
+
 def save_run(state: RunState, path: Path) -> None:
     """Write the run atomically: a crash mid-write never leaves half a save."""
     path.parent.mkdir(parents=True, exist_ok=True)

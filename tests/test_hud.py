@@ -115,3 +115,20 @@ def test_a_name_cut_over_two_lines_is_one_word():
     lines = ["more grass to the north, zeguu", "  trees to the southeast."]
     (parts, tag), = _locate(lines, [(_name_rx("zeguu trees"), "plant")])
     assert tag == "plant" and parts == [(0, 25, 30), (1, 2, 7)]
+
+
+def test_full_reset_erases_every_save_and_closes(tmp_path, monkeypatch):
+    monkeypatch.setenv("READ_THE_SIGN_SAVE_DIR", str(tmp_path / "saves"))
+    saves = tmp_path / "saves"
+    saves.mkdir()
+    for name in ("profile.json", "current.json", "planet-12.json", "notes.txt"):
+        (saves / name).write_text("{}")
+    hud, g = start(tmp_path)
+    hud.key("P")
+    erase = next(i for i, (lab, _r) in enumerate(hud.panels[-1].items) if lab.startswith("Erase"))
+    hud.panels[-1].sel = erase
+    hud.key("ENTER")
+    assert hud.panels[-1].items[0][0] == "No, go back"  # asks first, and "no" is where the cursor stands
+    hud.key("DOWN")
+    hud.key("ENTER")
+    assert not g.running and sorted(p.name for p in saves.iterdir()) == ["notes.txt"]

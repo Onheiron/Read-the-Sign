@@ -94,6 +94,7 @@ class Hud:
         self.sel = 0
         self.scroll = 0
         self.panels: list[Panel] = []
+        self.farewell = ""  # said in the plain terminal once the HUD closes
         self.phase = ""  # the phase of the page last shown
         self.journal_seen = ""  # what the quest said when you last looked (for "Journal updated")
         self.explain: int | None = None  # E: which special word of the text is selected (None: the choices have the focus)
@@ -226,7 +227,20 @@ class Hud:
         else:
             items.append(("Quit", lambda: self._stop()))
         items.append(("Settings", lambda: self.open(Note("Settings", "Nothing to set yet: sound, music and video come later."))))
+        items.append(("Erase all saves (full reset)", lambda: self.open(Menu("Erase all saves?", [
+            ("No, go back", lambda: self.close()),
+            ("Yes, erase everything: ship, avatars, planets, this run", self._erase)],
+            "Every avatar, every planet, the credits and the run in progress are gone for good. The game closes; "
+            "the next time you start, everything begins anew."))))
         return Menu("Pause", items)
+
+    def _erase(self) -> None:
+        """Full reset: every save goes, and the game closes without saving again."""
+        from .save import default_save_dir, erase_all
+
+        n = erase_all(default_save_dir(), self.game.save_path)
+        self.farewell = f"All saves erased ({n} files). Start again for a new ship."
+        self.game.running = False
 
     def _stop(self) -> None:
         self.game.running = False
@@ -427,6 +441,8 @@ class Hud:
                     self.key(k)
                     if not g.running or self.screen_id() != before:
                         break  # keys typed ahead never act on a screen you have not seen
+        if self.farewell:
+            print(self.farewell)
 
 
 def _name_rx(name: str) -> re.Pattern:
