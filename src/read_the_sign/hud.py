@@ -27,26 +27,7 @@ PHASE = re.compile(r"^== (\w+) ==$")
 STATUS = re.compile(r"^\[(Day|Turn) .*\|.*\]$")
 HINTS = "↑↓ choose · Enter confirm · E explain · J journal · M map · B backpack · P pause"
 # the title in a small block font (two rows), for windows big enough to spare them
-# A block font two rows high, for the title of the page (where you are, what you face) when the screen is big enough.
-LETTERS = {
-    "A": ("▄▀█", "█▀█"), "B": ("█▄▄", "█▄█"), "C": ("█▀▀", "█▄▄"), "D": ("█▀▄", "█▄▀"), "E": ("█▀▀", "██▄"),
-    "F": ("█▀▀", "█▀ "), "G": ("█▀▀", "█▄█"), "H": ("█ █", "█▀█"), "I": ("█", "█"), "J": ("  █", "█▄█"),
-    "K": ("█▄▀", "█ █"), "L": ("█  ", "█▄▄"), "M": ("█▀▄▀█", "█ ▀ █"), "N": ("█▄ █", "█ ▀█"), "O": ("█▀█", "█▄█"),
-    "P": ("█▀█", "█▀▀"), "Q": ("█▀█", "▀▀█"), "R": ("█▀█", "█▀▄"), "S": ("█▀", "▄█"), "T": ("▀█▀", " █ "),
-    "U": ("█ █", "█▄█"), "V": ("█ █", "▀▄▀"), "W": ("█ █ █", "▀▄▀▄▀"), "X": ("▀▄▀", "█ █"), "Y": ("█ █", " █ "),
-    "Z": ("▀▀█", "█▄▄"), "0": ("█▀█", "█▄█"), "1": ("▄█", " █"), "2": ("▀█", "█▄"), "3": ("▀▀█", "▄██"),
-    "4": ("█ █", "▀▀█"), "5": ("█▀", "▄█"), "6": ("█▄▄", "█▄█"), "7": ("▀▀█", "  █"), "8": ("▄▀▄", "▀▄▀"),
-    "9": ("█▀█", "▀▀█"), "'": ("▀", " "), "-": ("▄▄", "  "), ".": (" ", "▄"), ",": (" ", "▄"), " ": (" ", " "),
-}
-
-
-def banner(text: str) -> tuple[str, str]:
-    """`text` in the block font (letters it has no shape for are left out)."""
-    text = "".join(c for c in text.upper() if c in LETTERS)
-    return tuple(" ".join(LETTERS[c][i] for c in text) for i in (0, 1))  # type: ignore[return-value]
-
-
-BIG_W, BIG_H = 96, 26  # from this size up the header has the title in big letters
+MEASURE = 84  # the widest the text runs, so that a short page sits in the middle of its box and reads easily
 
 
 @dataclass
@@ -328,7 +309,7 @@ class Hud:
     def _lines(self, explaining: bool | None = None) -> list[Line]:
         """The page laid out; explaining, two columns narrower, so the brackets round the chosen word still fit."""
         explaining = self.explain is not None if explaining is None else explaining
-        return wrap("\n".join(self.page().lines).strip("\n"), self.w - 4 - 2 * explaining)
+        return wrap("\n".join(self.page().lines).strip("\n"), min(self.w - 4, MEASURE) - 2 * explaining)
 
     def _find_words(self) -> None:
         """The words of the text you can ask about: every marked word of an explained kind (a name cut over two lines
@@ -375,12 +356,9 @@ class Hud:
     def _choice_rows(self) -> int:
         return min(len(self.choices()), max(3, self.h // 3))
 
-    def big(self) -> bool:
-        return self.w >= BIG_W and self.h >= BIG_H
-
     def _head_rows(self) -> int:
-        """Rows under the top border before the text: the header (4 when big, 2 else) and its rule."""
-        return 5 if self.big() else 3
+        """Rows under the top border before the text: the header (3) and its rule."""
+        return 4
 
     def _text_rows(self) -> int:
         return self.h - 3 - self._head_rows() - self._choice_rows()
@@ -412,8 +390,12 @@ class Hud:
             lines = list(lines)
             for n, (li, m) in enumerate(chosen):  # >the chosen word<, even when it is cut over two lines
                 lines[li] = _bracket(lines[li], m, n == 0, n == len(chosen) - 1)
-        for i, line in enumerate(lines[self.scroll: self.scroll + rows]):
-            f.line(2, top + i, line, words=styles)
+        shown = lines[self.scroll: self.scroll + rows]
+        # the text sits in the middle of its box: across by its widest line, down when it is shorter than the box
+        x = 2 + max(0, (self.w - 4 - max((len(li.text) for li in lines), default=0)) // 2)
+        y = top + max(0, (rows - len(shown)) // 2)
+        for i, line in enumerate(shown):
+            f.line(x, y + i, line, words=styles)
         if self.scroll > 0:
             f.put(self.w - 3, top, "▲", "a")
         if self.scroll + rows < len(lines):
@@ -434,43 +416,24 @@ class Hud:
         return f
 
     def _header(self, f: Frame, p: Page) -> int:
-        """The top of the screen: the title (in big letters when there is room), the phase, the place, the time, the
-        season, the warmth, the weather and the sky, and your gauges with the light (hud_env.py). Returns its rows."""
+        """The top of the screen: the phase, the page's title in capitals, the days left, the time, the season, the warmth, the weather and the sky, and your gauges with the light (hud_env.py). Returns its rows."""
         from .hud_env import header
         from .hud_panels import _draw_row
 
         ws = self.world()
-        phase: Row = ([(f" {p.phase} ", "x"), (" ", "")] if p.phase else []) + ([(p.title, "b")] if p.title else [])
         place, top, gauges, days = header(ws, self.w >= 100) if ws is not None else ([], [], [], [])
-        right = days if p.title or not days else place  # the page's title already names the place
+        right = days if self.w >= 100 else []  # on a narrow screen the days left go with the gauges
         width = sum(len(t) for t, _ in right)
-        if self.big():  # the phase as a badge, the page's title in big letters, the days left at the right
-            title = marks.plain(p.title or (place[0][0] if place else ""))
-            x = 2
-            if p.phase:
-                f.put(x, 1, f" {p.phase} ", "x")
-                f.put(x, 2, " " * (len(p.phase) + 2), "x")
-                x += len(p.phase) + 4
-            room = self.w - x - 4 - width
-            for words in (title, title.removeprefix("the ").removeprefix("The ")):
-                b1, b2 = banner(words)
-                if len(b1) <= room:
-                    f.put(x, 1, b1, "t")
-                    f.put(x, 2, b2, "t")
-                    break
-            else:  # too long for the big letters
-                _draw_row(f, x, 1, [(title, "b")], room)
-            _draw_row(f, self.w - 2 - width, 1, right, width)
-            _draw_row(f, 2, 3, top, self.w - 4)
-            _draw_row(f, 2, 4, gauges, self.w - 4)
-            return 4
-        f.put(2, 0, " READ THE SIGN ", "t")
-        if phase:
-            _draw_row(f, 18, 0, [(" ", "")] + phase + [(" ", "")], self.w - 22)
-        here = [] if p.title else place + [(" · ", "d")]  # the page's title already names the place
-        _draw_row(f, 2, 1, here + top if ws is not None else [(self.status(), "d")], self.w - 4)
-        _draw_row(f, 2, 2, gauges + days, self.w - 4)
-        return 2
+        # row 1: the phase as a badge and the page's title (where you are, what you face), the days left at the right
+        title = marks.plain(p.title or (place[0][0] if place else ""))
+        x = 2
+        if p.phase:
+            x = f.put(x, 1, f" {p.phase} ", "x") + 2
+        _draw_row(f, x, 1, [(title.upper(), "t")], self.w - x - 4 - width)
+        _draw_row(f, self.w - 2 - width, 1, right, width)
+        _draw_row(f, 2, 2, top if ws is not None else [(self.status(), "d")], self.w - 4)
+        _draw_row(f, 2, 3, gauges + ([] if self.w >= 100 else days), self.w - 4)
+        return 3
 
     # --- running ------------------------------------------------------------------------------
     def run(self, g: Game) -> None:

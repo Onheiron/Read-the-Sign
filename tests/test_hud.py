@@ -337,14 +337,22 @@ def test_the_now_tab_shows_the_world_around_you_and_what_it_does(tmp_path, size)
         assert part in text
 
 
-def test_the_screen_carries_the_title_and_the_light_when_big(tmp_path):
+@pytest.mark.parametrize("size", [(110, 34), (60, 20)])
+def test_the_header_names_the_page_and_the_text_sits_in_the_middle(tmp_path, size):
     hud, g = start(tmp_path)
-    hud.w, hud.h = 110, 34
+    hud.w, hud.h = size
     to_ground(hud, g)
+    p = hud.page()
     screen = hud.draw().text().splitlines()
-    assert "Light" in "\n".join(screen[:5]) and "Health" in "\n".join(screen[:5])
-    hud.w, hud.h = 60, 20
-    assert "READ THE SIGN" in hud.draw().text().splitlines()[0]
+    assert p.phase in screen[1] and marks.plain(p.title).upper() in screen[1]
+    assert "Light" in screen[3] or "☀" in screen[3]
+    body = [line[1:-1] for line in screen[5: 5 + hud._text_rows()]]
+    filled = [i for i, line in enumerate(body) if line.strip()]
+    if len(filled) < len(body):  # a short page: as much room above it as below, give or take a row
+        assert abs(filled[0] - (len(body) - 1 - filled[-1])) <= 1
+    left = min(len(line) - len(line.lstrip()) for line in body if line.strip())
+    right = min(len(line) - len(line.rstrip()) for line in body if line.strip())
+    assert abs(left - right) <= 2
 
 
 def test_wind_humidity_and_pressure_stay_in_range(tmp_path):
