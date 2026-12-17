@@ -29,6 +29,7 @@ from dataclasses import dataclass, field
 
 from . import clock, items, rng
 from .fauna import SIZES, Species
+from .flora import growing
 from .game import Action, Scene, Write
 from .state import RunState
 from .world import World
@@ -286,6 +287,24 @@ class EncounterScene(Scene):
 
 
 # --- events on the way ---------------------------------------------------------------
+# How you go (Carlo, 2026-12-17): name, time factor, what it means
+PACES = {
+    "rush": ("Rush", 0.7, "faster, but you tire sooner, notice nothing on the way, and may get lost or hurt"),
+    "walk": ("Walk", 1.0, "as you always do"),
+    "stroll": ("Stroll", 1.3, "slower; you pick food as you go, eat to stay fed, and rest whenever you can"),
+    "forage": ("Forage", 1.4, "slower; you take one of every plant you pass and eat what you can spare; thorns and sap"),
+    "hunt": ("Hunt", 1.0, "you go after every creature you see: it takes hours, and it can hurt you"),
+    "crawl": ("Crawl", 1.8, "much slower, but little ever finds you"),
+}
+# Which events each pace draws more (or less) of
+PACE_EVENTS = {
+    "rush": {"lost": 3.0, "stumble": 4.0},
+    "forage": {"stumble": 3.0, "sap": 1.0, "sickness": 2.0},
+    "hunt": {"stumble": 3.0},
+    "crawl": {"*": 0.25},
+}
+
+
 class Events:
     """Rolls and builds the events of a walk, for one WorldScene."""
 
@@ -299,9 +318,11 @@ class Events:
     def r(self, *names: str) -> random.Random:
         return rng.stream(self.s.state.event_seed, "event", str(self.s.state.turn), *names)
 
-    def roll(self, tile: tuple[int, int], prev: tuple[int, int], step: int, met: set[str]) -> Encounter | None:
-        """One hour on the way: maybe an event that needs solving."""
+    def roll(self, tile: tuple[int, int], prev: tuple[int, int], step: int, met: set[str], pace: str = "walk") -> Encounter | None:
+        """One hour on the way: maybe an event that needs solving. How you go draws some events and keeps others off."""
         w, st, c = self.world, self.s.state, self.s.character
+        weight = PACE_EVENTS.get(pace, {})
+        quiet = weight.get("*", 1.0)
         if st.turn < 12:  # the first hours after landing are quiet
             return None
         r = self.r(f"{tile}", str(step))
@@ -311,12 +332,12 @@ class Events:
         biome = w.biome_at(*tile)
         # a hunter awake near the way
         for herd, sp, pos in self.s.herds_near(tile, 2):
-            if sp.temperament == "aggressive" and herd.id not in met and r.random() < 0.45 - 0.05 * c.mod("Stealth"):
+            if sp.temperament == "aggressive" and herd.id not in met and r.random() < (0.45 - 0.05 * c.mod("Stealth")) * quiet:
                 met.add(herd.id)
                 enc = self.beast(herd, sp, pos)
                 enc.kind = "beast"
                 return enc
-        if tile in w.river_at and prev not in w.river_at and not road and "ford" not in met and r.random() < 0.6:
+        if tile in w.river_at and prev not in w.river_at and not road and "ford" not in met and r.random() < 0.6 * max(quiet, 0.5):
             met.add("ford")
             enc = self.ford(w.river_at[tile])
             enc.kind = "river"
@@ -331,7 +352,12 @@ class Events:
             ("weather", 0.012),
             ("sickness", 0.03 if (tile in w.river_at or biome == "swamp") else 0.004),
             ("glint", 0.02 if not road else 0.0),
+            ("stumble", 0.006 if not road else 0.002),
+            ("sap", 0.03 if not road and growing(w, self.s.flora, tile) else 0.0),
         ]
+        if pace == "rush" and biome not in WOODS and not road:  # rushing, you can lose your way anywhere
+            table[3] = ("lost", 0.015 * self.s.lost_factor(tile))
+        table = [(k, p * weight.get(k, 0.0 if k == "sap" else 1.0) * quiet) for k, p in table]
         day = clock.moment(st.turn).day
         for kind, p in table:
             once = f"event:{kind}:{day}"
@@ -340,7 +366,7 @@ class Events:
                 st.claimed.append(once)
                 enc = getattr(self, kind)()
                 enc.kind = {"robbers": "people", "travellers": "people", "trap": "wild", "lost": "wild", "weather": "weather",
-                            "sickness": "sick", "glint": "wild"}[kind]
+                            "sickness": "sick", "glint": "wild", "stumble": "wild", "sap": "sick"}[kind]
                 return enc
         return None
 
@@ -636,6 +662,42 @@ class Events:
             Option("Rest and let it pass", "Calm", endure),
             Option("Walk it off", "Endurance", endure),
             Option("Treat yourself", "Craft", endure, healing, "something that heals" if healing else ""),
+        ])
+
+    def stumble(self) -> Encounter:
+        def catch(d: int):
+            if d <= 1:
+                n = epic(self.s, heavy=False) if d == 0 else 2
+                self.s.write("Your foot goes into a hole and something in your ankle gives." if d else
+                             "You go down hard on the rocks, and lie there a long while before you can stand.")
+                self.hurt(n, "Broke on the rocks by the way.")
+                self.wait(1 if d else 3)
+            else:
+                self.s.write("You catch yourself in time." if d < 4 else "You roll with the fall and come up on your feet.")
+
+        return Encounter("A bad step", "The ground gives way under your foot.", [
+            Option("Throw yourself clear", "Agility", catch),
+            Option("Grab for a hold", "Instinct", catch),
+        ])
+
+    def sap(self) -> Encounter:
+        plants = growing(self.world, self.s.flora, tuple(self.s.pos))
+        name = (self.s.codex.ref(plants[0]) if self.s.codex is not None else plants[0].short()) if plants else "the leaves"
+
+        def wash(d: int):
+            if d <= 1:
+                n = epic(self.s, heavy=False) if d == 0 else 3
+                self.s.write(f"The sap of the {name} burns into your skin and the burning climbs your arm." if d else
+                             f"The {name} were poison to the touch. Your throat swells and the world goes grey.")
+                self.hurt(n, f"Poisoned by the {name}.")
+                self.wait(2)
+            else:
+                self.s.write("You get it off before it bites deep." if d < 4 else "You know this burn: you scrub it out with mud.")
+
+        return Encounter("Sap on your hands", f"Your hands sting where you picked the {name}. The skin is going white.", [
+            Option("Wash it off at once", "Instinct", wash),
+            Option("Treat it", "Craft", wash, self.has("salve"), "a salve" if self.has("salve") else ""),
+            Option("Bear it", "Calm", wash),
         ])
 
     def glint(self) -> Encounter:
@@ -1251,7 +1313,13 @@ def place_encounter(scene) -> Encounter | None:
             Option(f"{what} ({ACT_HOURS}h)", stat, lambda d: _inspect_or_fall(scene, lm, d))])))))
     for p in scene.described_plants():
         name = scene.codex.ref(p) if scene.codex is not None else p.short()
-        extra.append(Option(f"Gather {name}", None, _step2(scene, gather(scene, p))))
+        from . import materials
+
+        use = scene.saga.use_of({"id": "material", "props": materials.of_plant(scene.world.seed, p).props}) if scene.saga else ""
+        if use:  # what your quest needs grows here: always worth gathering, and you are told why
+            fixed.append(Option(f"Gather {name}: they could help {use}", None, _step2(scene, gather(scene, p))))
+        else:
+            extra.append(Option(f"Gather {name}", None, _step2(scene, gather(scene, p))))
     told = [f for f in scene.current() if f.kind == "creature" and (f.detailed or f.data["known"])]
     wanted = scene.saga.wanted() if scene.saga is not None else {}
     # a beast your quest needs is always worth a hunt (Carlo: met on the way, not searched for in its den)

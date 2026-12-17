@@ -61,7 +61,9 @@ def test_one_move_walks_the_whole_way():
     path = ws._plan(target.pos)
     assert len(path) > 3
     before = st.turn
-    ws._travel(target.pos, target.name)()
+    how = ws._travel(target.pos, target.name)()
+    assert [a.label.split(" ")[0] for a in how.actions()][:6] == ["Rush", "Walk", "Stroll", "Forage", "Hunt", "Crawl"]
+    how.actions()[1].run()  # walk
     walked = st.turn - before
     assert walked >= 1
     if tuple(st.pos) == target.pos:
@@ -269,3 +271,28 @@ def test_the_body_fades_after_its_days():
     ws.state.turn = survival.LIFESPAN * 24
     ws.describe()
     assert ws.state.over and ws.state.ending == "faded"
+
+
+def test_how_you_go_changes_the_trip():
+    times = {}
+    for pace in ("rush", "walk", "crawl"):
+        ws = land(31, 5)
+        target = min((lm for lm in ws.world.landmarks.values() if math.dist(lm.pos, ws.pos) > 6),
+                     key=lambda lm: math.dist(lm.pos, ws.pos))
+        how = ws._travel(target.pos, target.name)()
+        label = next(a.label for a in how.actions() if a.label.lower().startswith(pace))
+        times[pace] = int(label.split("(")[1].split("h")[0])
+    assert times["rush"] < times["walk"] < times["crawl"]
+
+
+def test_foraging_takes_one_of_each_plant():
+    ws = land(31, 5)
+    st = ws.state
+    tile = next((x, y) for y in range(ws.world.height) for x in range(ws.world.width)
+                if len(cycle.growing(ws.world, ws.flora, (x, y))) >= 2)
+    st.inventory = []
+    picked: set[str] = set()
+    ws._pick_food(tile, "forage", picked)
+    ws._pick_food(tile, "forage", picked)
+    plants = [i["plant"] for i in st.inventory if i["id"] == "food"]
+    assert len(plants) >= 2 and len(plants) == len(set(plants))

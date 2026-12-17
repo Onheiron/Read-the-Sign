@@ -32,6 +32,13 @@ def read(_p):
         heal=has("Use the") if st.hp<0.5*g.scene.back.character.hp_max else None
         if st.energy<=2 and any("tonic" in l for l in labels): heal=next(l for l in labels if "tonic" in l and l.startswith("Use"))
         pick = (eat[0] if eat and st.food<=6 else None) or heal or "Close the pack"
+    elif type(sc).__name__=="PaceScene":
+        hpmax=sc.back.character.hp_max
+        safe_food=any(i["id"] in ("food","rations") and (i.get("safe") or i["id"]=="rations") for i in st.inventory)
+        if st.hp<0.5*hpmax: want="Crawl"
+        elif st.food<=5 and not safe_food: want="Forage"
+        else: want=r.choice(["Walk","Walk","Walk","Rush","Stroll","Hunt"])
+        pick=next(l for l in labels if l.startswith(want))
     elif isinstance(sc,FindScene):
         # a careful player: food known to be safe first; learning which food is safe when the bag holds unknown food
         nfood=sum(1 for i in st.inventory if i["id"] in ("food","rations"))
@@ -51,7 +58,7 @@ def read(_p):
             if st.food<=5 and has("Look for food"): pick=has("Look for food")
             elif st.energy<=3 or (st.hp<0.9*sc.back.character.hp_max and tries.get(("heal",st.turn//12),0)<1):
                 tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
-            elif any("its body could help" in l for l in labels): pick=next(l for l in labels if "its body could help" in l)
+            elif any("could help" in l for l in labels): pick=next(l for l in labels if "could help" in l)
             elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<1: tries[("chal",p0,st.turn//24)]=1; pick=chal[0]
             else: pick=r.choice([l for l in labels if l not in ("Make camp and sleep","Look for food") and not l.startswith("Save")] or labels)
         elif event and has("Wait here"): pick=has("Wait here")

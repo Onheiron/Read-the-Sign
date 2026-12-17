@@ -14,8 +14,9 @@ last. Keep it up to date when something important changes.
 - Verify facts instead of guessing (e.g. read Birds vs Bats docs before copying a mechanic). Don't waste tokens.
 - He often has no PC: play the game with the scripted agent (`tools/playtest_agent.py`) and send him a
   transcript. **Use fresh random seeds every time**: he noticed the same seeds and phrases over and over.
-- Before every commit: `ruff check --line-length 130 src tests` and `python -m pytest -q`, both green.
-  CI (GitHub Actions) runs pytest on Python 3.11 and 3.13.
+- Do not make Carlo wait for lint and tests (2026-12-17): push, and GitHub Actions runs `ruff check --line-length 130 src tests`
+  and `pytest -q` on Python 3.11 and 3.13. Check the run afterwards (`gh api repos/Onheiron/Read-the-Sign/actions/runs?per_page=1`)
+  and fix it if it is red. Run a single test file locally only when you need it to work something out.
 
 ## The game (Carlo's vision)
 
@@ -84,7 +85,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (120). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (122). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -179,6 +180,18 @@ ship to beam you up" (`BeamScene`): ending `recalled`, the avatar keeps its base
 credits, no record of what was done). Winning brings the avatar back with its new title. Carlo (2026-12-17): death loses the
 avatar for good too (`Profile.lose`); the stats of every lost body stay in `Profile.lost_bodies` (`body_signature`) and
 `CreationScene(forbidden=...)` rerolls any body that matches, so nothing with the same stats ever comes back.
+
+Carlo (2026-12-17): how you go. A move in CHOOSE opens `PaceScene` ("How do you go to X?"): `cycle.PACES` rush (×0.7 time,
+tires half as much again, no sightings, more `lost`/`stumble`), walk, stroll (×1.3, eats safe plants it passes, rests at every rest
+spot and sleeps out at energy 3), forage (×1.4, as stroll + takes one of every plant it passes into the food bag, eats from the bag
+only what it has two of or what grows here; more `stumble`, `sap`, `sickness`), hunt (stops to hunt any non-aggressive creature
+near the way: `WorldScene._quarry`), crawl (×1.8, every event ×0.25). `Events.roll(..., pace)` weights by `PACE_EVENTS`; new
+events `stumble` (a bad step) and `sap` (poison from plants). `state.pace` keeps the choice. Trip text tells walking from resting
+hours ("15 hours (6 on foot, 9 resting)"). Materials needed carry their reason ("Wind has sanded the signs flat; you need
+something soft to take a rubbing"): in the clue of a material step and on the spot (`cycle.challenge` lists the reasons of ways you
+cannot try yet); other steps no longer say "Word is that something soft would help". A plant whose material a step needs is always
+offered as "Gather X: they could help ...". With a full pack you just leave what you find (Carlo: no question, no
+interruption); a satchel always fits.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).

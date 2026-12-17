@@ -1207,10 +1207,14 @@ class WorldScene(Scene):
         body: list[str] = []
         drained = 0
         rested = 0  # hours of the trip spent asleep or eating, told apart from the walking
+        pace = st.pace if st.pace in cycle.PACES else "walk"
+        slow = cycle.PACES[pace][1]
+        eager = pace in ("stroll", "forage")  # rest as soon and as long as you can
+        picked: set[str] = set()
         # hours from the start to each tile of the way: what is left decides how long you rest
         cost, acc, p0 = [], 0.0, self.pos
         for t in path:
-            acc += cycle.tile_hours(self.world, t) * self.tile_factor(t) * math.dist(p0, t)
+            acc += cycle.tile_hours(self.world, t) * self.tile_factor(t) * math.dist(p0, t) * slow
             cost.append(acc)
             p0 = t
         for i, tile in enumerate(path):
@@ -1218,7 +1222,7 @@ class WorldScene(Scene):
                 break
             # the body pays as you go: eat when hungry, sleep when spent
             if walked:
-                if st.energy <= 1:
+                if st.energy <= (3 if eager else 1):
                     slept, enc = self._sleep_out()
                     body.append(slept[0])
                     total += slept[1]
@@ -1238,16 +1242,20 @@ class WorldScene(Scene):
                 tired = "the ground ahead rises too steeply to walk"
                 enc = cycle.slope(self, tile)
                 break
-            total += cycle.tile_hours(self.world, tile) * self.tile_factor(tile) * math.dist(prev, tile)
+            total += cycle.tile_hours(self.world, tile) * self.tile_factor(tile) * math.dist(prev, tile) * slow
             self.learn_tiles([tile], walked=True)
             self.state.pos = list(tile)
             self.state.turn = start + int(total)
             walked.append(tile)
             if int(total) > drained:
+                if pace == "rush":  # rushing tires you half as much again
+                    st.tired_clock += (int(total) - drained) // 2
                 body += survival.drain(st, int(total) - drained)
                 drained = int(total)
                 body += pack.auto_eat(st)
-            rest = self._wayside(tile, path, cost, i)
+            if eager:
+                body += self._pick_food(tile, pace, picked)
+            rest = self._wayside(tile, path, cost, i, eager)
             if rest:
                 body.append(rest[0])
                 total += rest[1]
@@ -1257,10 +1265,16 @@ class WorldScene(Scene):
             if st.hp <= 0:
                 st.hp, st.over = 0, True
                 st.journal.append("Starved to death on the road.")
-            self._spot(tile, seen_herds, seen_plants)
+            if pace != "rush":  # rushing, you notice nothing on the way
+                self._spot(tile, seen_herds, seen_plants)
             if i == len(path) - 1:
                 break  # arrived: the place itself is the SOLVE
-            enc = self.events.roll(tile, prev, i, met)
+            if pace == "hunt":
+                enc = self._quarry(tile)
+                if enc is not None:
+                    tired = "you see game near the way and go after it"
+                    break
+            enc = self.events.roll(tile, prev, i, met, pace)
             prev = tile
             if enc is not None or self.state.over:
                 break
@@ -1325,7 +1339,7 @@ class WorldScene(Scene):
             return "a camp by the road"
         return ""
 
-    def _wayside(self, tile, path, cost, i) -> tuple[str, int] | None:
+    def _wayside(self, tile, path, cost, i, eager: bool = False) -> tuple[str, int] | None:
         """A village or a camp on the way (Carlo): eat if hungry, and sleep just as long as the rest of the way needs.
         If the way ends in a village you sleep only what gets you there; if not (or you do not know), you sleep until
         rested, unless a rest spot you know further on is within reach."""
@@ -1333,7 +1347,7 @@ class WorldScene(Scene):
         where = self._rest_spot(tile)
         if not where:
             return None
-        if i == len(path) - 1:  # the way ends here: rest in full
+        if i == len(path) - 1 or eager:  # the way ends here (or you take every rest you find): rest in full
             need = survival.FULL
         else:
             per = survival.energy_hours(st)
@@ -1360,6 +1374,47 @@ class WorldScene(Scene):
         what = "eat and sleep" if hungry and sleep else "eat" if hungry else "sleep"
         then = "" if i == len(path) - 1 else ", then go on"
         return f"You stop {where} to {what}{then}. ({hours}h)", hours
+
+    def _pick_food(self, tile, pace: str, picked: set[str]) -> list[str]:
+        """Strolling you pick food as you go and eat to stay fed; foraging you also take one of every plant you pass,
+        and eat from your pack only what you have more of, or what grows right here."""
+        st = self.state
+        out: list[str] = []
+        here = growing(self.world, self.flora, tuple(tile))
+        for p in here:
+            name = self.codex.ref(p) if self.codex is not None else p.short()
+            safe = f"safe:{p.id}" in st.knowledge and p.edible
+            if safe and st.food < survival.FULL:
+                st.food = min(survival.FULL, st.food + p.food)
+                st.hunger_clock = 0
+                out.append(f"You pick {name} as you go, and eat.")
+            if (pace == "forage" and p.id not in picked and not any(i.get("plant") == p.id for i in st.inventory)
+                    and pack.add_item(st, lambda _t: None, pack.food_from_plant(p, st, self.codex), ask=False)):
+                picked.add(p.id)
+                out.append(f"You take some {name} along.")
+        if pace == "forage" and st.food <= 6:
+            grows = {p.id for p in here}
+            for item in [i for i in st.inventory if i["id"] == "food" and i.get("safe")]:
+                same = sum(1 for i in st.inventory if i.get("plant") == item.get("plant") and item.get("plant"))
+                if st.food <= 6 and (same > 1 or item.get("plant") in grows):
+                    st.inventory.remove(item)
+                    st.food = min(survival.FULL, st.food + item["food"])
+                    out.append(f"You eat the {item['name']}, knowing where to find more.")
+        return out
+
+    def _quarry(self, tile) -> cycle.Encounter | None:
+        """Hunting as you go: any creature near the way is worth a try (hours, and it can hurt you)."""
+        st = self.state
+        day = clock.moment(st.turn).day
+        for herd, sp, _p in self.herds_near(tile, 2):
+            key = f"hunted:{herd.id}:{day}"
+            if sp.temperament == "aggressive" or sp.id == "machine" or key in st.claimed or sp.id not in self.species:
+                continue
+            st.claimed.append(key)
+            self.know_species(sp)
+            name = self._creature_name(sp)
+            return cycle._k("beast", cycle.hunt(self, {"id": f"herd{herd.id}", "species": sp.id}, name))
+        return None
 
     def _sleep_out(self) -> tuple[tuple[str, int], cycle.Encounter | None]:
         """Spent far from any rest: you sleep where it is safest, with what your pack holds; the hours asleep
@@ -1745,6 +1800,10 @@ class WorldScene(Scene):
     def _travel(self, target: tuple[int, int], dest: str = ""):
         def run() -> Scene | None:
             self._dest_name = dest
+            if self.cycle:
+                path = self._plan(target)
+                if path:
+                    return PaceScene(self, path, dest)  # CHOOSE: where, then how (Carlo)
             return self._walk(self._plan(target))
 
         return run
@@ -1942,3 +2001,33 @@ class BeamScene(Scene):
         st.over, st.ending = True, "recalled"
         st.journal.append("Called the ship and gave up the landing.")
         return self.back
+
+
+class PaceScene(Scene):
+    """CHOOSE, second half: how you go there (cycle.PACES)."""
+
+    def __init__(self, back: WorldScene, path: list[tuple[int, int]], dest: str) -> None:
+        super().__init__(back.state, back.write)
+        self.back, self.path, self.dest = back, path, dest
+
+    def header(self) -> str:
+        return ""
+
+    def describe(self) -> str:
+        return f"How do you go to {self.dest or 'the place'}?"
+
+    def actions(self) -> list[Action]:
+        base = self.back._hours(self.path)
+        out = []
+        for pid, (name, slow, what) in cycle.PACES.items():
+            out.append(Action(f"{name} ({max(1, math.ceil(base * slow))}h): {what}", self._go(pid)))
+        out.append(Action("Choose another place", lambda: self.back))
+        return out
+
+    def _go(self, pace: str):
+        def run() -> Scene:
+            self.state.pace = pace
+            self.back._dest_name = self.dest
+            return self.back._then_resume(lambda: self.back._walk(self.path))() or self.back
+
+        return run

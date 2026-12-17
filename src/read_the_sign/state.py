@@ -48,6 +48,7 @@ class RunState:
     saga_closed_ways: list[str] = field(default_factory=list)  # "node:way" tried and failed
     saga_moved: list[str] = field(default_factory=list)  # "node:x:y" problems met again elsewhere after a failure
     blocked: list[str] = field(default_factory=list)  # "x,y" slopes you could not climb: routes go round them
+    pace: str = "walk"  # how you go on the current trip (cycle.PACES)
     titles: list[dict] = field(default_factory=list)  # the avatar's title tags (titles.Title)
     earned: dict = field(default_factory=dict)  # the title earned this run, if any
     settled: dict = field(default_factory=dict)  # the quest's problem, once mended or lost: {"key", "news"}
@@ -113,6 +114,7 @@ class RunState:
             saga_closed_ways=[str(x) for x in data.get("saga_closed_ways", [])],
             saga_moved=[str(x) for x in data.get("saga_moved", [])],
             blocked=[str(x) for x in data.get("blocked", [])],
+            pace=str(data.get("pace", "walk")),
             titles=[dict(x) for x in data.get("titles", [])],
             earned=dict(data.get("earned", {})),
             settled=dict(data.get("settled", {})),
