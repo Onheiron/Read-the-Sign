@@ -320,7 +320,7 @@ COLUMN = 35  # width of one group of stats: three side by side in the usual wind
 
 def avatar_rows(ws, width: int) -> list[Row]:
     """The body as a sheet (Carlo: "my stats with a bar, all in order, a real layout"): who it is, how it is now,
-    its stats by group with a bar each (what hunger, tiredness or a new body take away for now in amber), its titles."""
+    its stats by group with a bar each (what hunger or tiredness take away for now in amber), its titles."""
     if ws is None:
         return [[("No body yet.", "d")]]
     from . import survival
@@ -362,7 +362,7 @@ def avatar_rows(ws, width: int) -> list[Row]:
                 row += cell + [(" " * (COLUMN - sum(len(t) for t, _ in cell)), "")]
             rows.append(row)
         rows.append([])
-    why = survival.causes(st, survival.adapt_days(st))
+    why = survival.causes(st)
     if why:  # what the amber squares are
         rows.append([("■ ", "a"), ("taken away for now, it comes back:", "d")])
         rows += [[(f"  {w:<11}", "a"), (", ".join(f"{s} {v:+d}" for s, v in t.items()), "d")] for w, t in why]

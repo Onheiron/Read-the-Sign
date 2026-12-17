@@ -26,7 +26,7 @@ DEFAULTS: dict[str, bool] = {
     # M4: peoples with their own languages, simulated history, towns, roads, travellers, seasons
     "civ": True,
     "loot": True,  # M5: rolled tools and knowledge instead of cards from places and creatures
-    "survival": True,  # M5: food, energy, adapting to a new body
+    "survival": True,  # M5: food and energy
     "peoples": True,  # M5: who lives where, what they look like, their ways; deeper descriptions
     "alien": True,  # M5: star systems, alien day and seasons, gravity, air, alien flora and fauna
     "landing": True,  # the cycle starts at the landing: MOVE (the descent), SOLVE (setting down), LOOT (the lander's stores)

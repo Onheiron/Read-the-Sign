@@ -204,7 +204,7 @@ def snapshot(state: RunState, profile=None) -> dict:
             "character": state.character, "effective": c.stats, "hp": state.hp if state.hp >= 0 else c.hp_max,
             "hp_max": c.hp_max, "attention": state.attention, "attention_max": c.attention_max,
             "food": state.food, "energy": state.energy, "body": survival.words(state),
-            "penalties": survival.penalties(state, survival.adapt_days(state)), "adapt_days": survival.adapt_days(state),
+            "penalties": survival.penalties(state),
             "pos": list(pos), "radius": radius, "visible": [list(t) for t in sorted(visible_tiles(world, pos, radius))],
             "inventory": [{**i, "text": describe(i), "food": i["id"] in ("food", "rations")} for i in state.inventory],
             "capacity": capacity(state.inventory), "food_bag": FOOD_BAG,

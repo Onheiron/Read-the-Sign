@@ -27,16 +27,13 @@ def state_with_character():
     return RunState(build_seed=3, event_seed=7, character=Character.create("Tess", race).to_dict(), pos=list(w.start))
 
 
-def test_new_body_is_weaker_for_the_first_days():
+def test_a_body_lands_with_its_stats_whole():
+    """Carlo (2026-12-17): no days of getting used to a new body; only hunger and tiredness take stats away."""
     st = state_with_character()
     base = Character.from_dict(st.character)
-    assert survival.effective(st).stats["Vigor"] == max(1, base.stats["Vigor"] - 2)
-    st.turn = 24 * 5
-    assert survival.effective(st).stats == base.stats
-    st.turn = 0
-    st.reputation = 1  # back on a planet you know: the body settles in a day
-    st.turn = 24
-    assert survival.effective(st, 1).stats == base.stats
+    assert survival.effective(st).stats == base.stats and survival.causes(st) == []
+    st.food = 2
+    assert [why for why, _t in survival.causes(st)] == ["hungry"]
 
 
 def test_hunger_and_tiredness_drain_and_starving_hurts():

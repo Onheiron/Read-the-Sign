@@ -1,9 +1,9 @@
-"""Staying alive: food, energy and getting used to a new body.
+"""Staying alive: food and energy.
 
 Food and energy run from 0 to 10 and drain as the hours pass. Sleeping
 drains food more slowly and gives energy back, more in a bed than on the
-ground. A new avatar is not yet at home in its body: for the first days on
-a planet its stats are lower, and they come back as it adapts.
+ground. Hunger and tiredness take stats away while they last; a body lands
+with its stats whole (Carlo, 2026-12-17: no days of getting used to it).
 """
 
 from __future__ import annotations
@@ -15,9 +15,6 @@ FULL = 10
 FOOD_HOURS = 4  # one point of food every this many waking hours
 ENERGY_HOURS = 3
 LIFESPAN = 60  # days (of 24 hours) a body lasts on a planet before it fades for good (Carlo)
-# Stat penalty while adapting, by day on the planet (day 1 = index 0).
-ADAPT = [{"Vigor": -2, "Agility": -2, "Perception": -1}, {"Vigor": -1, "Agility": -1, "Perception": -1},
-         {"Agility": -1}]
 HUNGRY = {"Vigor": -1}
 STARVING = {"Vigor": -2, "Agility": -1, "Perception": -1}
 TIRED = {"Agility": -1, "Perception": -1}
@@ -29,12 +26,9 @@ def day(turn: int) -> int:
     return turn // 24 + 1
 
 
-def causes(state: RunState, adapt_days: int = len(ADAPT)) -> list[tuple[str, dict[str, int]]]:
-    """What the body takes away right now, and why: ("new body", {...}), ("hungry", {...}), ("tired", {...})."""
+def causes(state: RunState) -> list[tuple[str, dict[str, int]]]:
+    """What the body takes away right now, and why: ("hungry", {...}), ("tired", {...})."""
     out: list[tuple[str, dict[str, int]]] = []
-    d = day(state.turn) - 1
-    if d < adapt_days:
-        out.append(("new body", ADAPT[min(d, len(ADAPT) - 1)]))
     if state.food <= 3:
         out.append(("starving", STARVING) if state.food <= 0 else ("hungry", HUNGRY))
     if state.energy <= 3:
@@ -42,19 +36,19 @@ def causes(state: RunState, adapt_days: int = len(ADAPT)) -> list[tuple[str, dic
     return out
 
 
-def penalties(state: RunState, adapt_days: int = len(ADAPT)) -> dict[str, int]:
+def penalties(state: RunState) -> dict[str, int]:
     out: dict[str, int] = {}
-    for _why, table in causes(state, adapt_days):
+    for _why, table in causes(state):
         for s, v in table.items():
             out[s] = out.get(s, 0) + v
     return out
 
 
-def effective(state: RunState, adapt_days: int = len(ADAPT)) -> Character:
+def effective(state: RunState) -> Character:
     """The character as it is right now, with what the body and the hunger take away."""
     assert state.character is not None
     c = Character.from_dict(state.character)
-    for s, v in penalties(state, adapt_days).items():
+    for s, v in penalties(state).items():
         c.stats[s] = max(1, c.stats[s] + v)
     return c
 
@@ -103,7 +97,7 @@ def words(state: RunState) -> str:
 
 
 def current(state: RunState) -> Character:
-    """The character the rules should use: with adaptation and hunger when the survival flag is on."""
+    """The character the rules should use: with hunger and tiredness when the survival flag is on."""
     from . import features
 
     if not features.enabled("survival"):
@@ -112,22 +106,10 @@ def current(state: RunState) -> Character:
     from . import clock
 
     planet = clock._planet
-    c = effective(state, adapt_days(state))
+    c = effective(state)
     if planet is not None:
         if planet.gravity > 1.25:
             c.stats["Agility"] = max(1, c.stats["Agility"] - 1)
         elif planet.gravity < 0.75:
             c.stats["Agility"] += 1
     return c
-
-
-def adapt_days(state: RunState) -> int:
-    """How long the body takes to settle: longer under strange gravity or air, short on a planet you know."""
-    from . import clock
-
-    if state.reputation > 0:
-        return 1
-    planet = clock._planet
-    if planet is not None and (abs(planet.gravity - 1) > 0.35 or planet.air != "normal"):
-        return len(ADAPT) + 1
-    return len(ADAPT)

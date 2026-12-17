@@ -94,8 +94,6 @@ def land(state: RunState, write: Write, world: World) -> Scene:
         write(f"\nYour lander touches down. You step out onto {world.name}.")
     if (scene.loot or scene.survive) and not state.inventory:
         state.inventory.append(items.make("rations", "uncommon"))
-        if scene.survive:
-            write("Your legs shake under the new body. Its weight, its reach, even its eyes feel borrowed. It will take days to feel at home.")
         write("You carry a ration pack from the ship. It will not last long.")
     if state.turn == 0 and "unlocks-applied" not in state.claimed:
         state.claimed.append("unlocks-applied")
@@ -1200,9 +1198,9 @@ class WorldScene(Scene):
         if self.titles():
             self.write("Titles: " + "; ".join(t.label() for t in self.titles()))
         if self.survive:
-            pen = survival.penalties(self.state, survival.adapt_days(self.state))
+            pen = survival.penalties(self.state)
             if pen:
-                self.write("Your body still feels borrowed: " + ", ".join(f"{s} {v:+d}" for s, v in pen.items()) + ".")
+                self.write("Hunger and tiredness hold you back: " + ", ".join(f"{s} {v:+d}" for s, v in pen.items()) + ".")
             self.write(f"You are {survival.words(self.state)} (food {self.state.food}/10, energy {self.state.energy}/10).")
         goals = self.objectives()
         if goals:

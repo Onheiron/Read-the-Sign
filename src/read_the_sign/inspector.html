@@ -281,10 +281,10 @@ function renderPlayer() {
     <div>Health ${bar(P.hp, P.hp_max)}</div><div>Attention ${bar(P.attention, P.attention_max)}</div>
     <div>Food ${bar(P.food, 10)}</div><div>Energy ${bar(P.energy, 10)}</div><div class="dim">${esc(P.body)} · sight radius ${P.radius} · weather ${esc(P.weather)}</div>
     <div class="dim">position ${P.pos.join(", ")} · ${esc(D.time.label)}, ${esc(D.time.period)}, ${esc(D.time.season)}</div>
-    <div class="dim">body adapts in ${P.adapt_days} days · reputation ${R.reputation} · avatar ${esc(R.avatar_id ?? "—")}</div></div>`);
+    <div class="dim">reputation ${R.reputation} · avatar ${esc(R.avatar_id ?? "—")}</div></div>`);
   h.push(`<div class="card"><h2>Stats</h2><table><thead><tr><th>Stat</th><th>Base</th><th>Now</th><th>Why</th></tr></thead><tbody>` +
     Object.keys(c.stats).map(s => { const d = P.effective[s] - c.stats[s];
-      return `<tr><td>${s}</td><td>${c.stats[s]}</td><td class="${d < 0 ? "bad" : d > 0 ? "good" : ""}">${P.effective[s]}</td><td class="dim">${P.penalties[s] ? P.penalties[s] + " body" : ""}</td></tr>`; }).join("") +
+      return `<tr><td>${s}</td><td>${c.stats[s]}</td><td class="${d < 0 ? "bad" : d > 0 ? "good" : ""}">${P.effective[s]}</td><td class="dim">${P.penalties[s] ? P.penalties[s] + " hunger/tiredness" : ""}</td></tr>`; }).join("") +
     `</tbody></table><div class="dim">hp bonus ${c.hp_bonus} · sight bonus ${c.sight_bonus} · card choices ${c.choices}</div></div>`);
   const tools = P.inventory.filter(i => !i.food), food = P.inventory.filter(i => i.food);
   const list = xs => xs.map(i => `<div class="r-${i.rarity}">${esc(i.text)}</div>`).join("") || "<span class='dim'>empty</span>";
