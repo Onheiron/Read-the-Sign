@@ -420,7 +420,7 @@ def explain(ws, kind: str, key: str) -> tuple[str, str]:
         return "", "You no longer carry it."
     if kind == "people":
         c = world.cultures[int(key)]
-        lines = [f"{c.race.body}." if c.race.body else "", f"They live in {c.homes}." if c.homes else "",
+        lines = [f"{marks.cap(c.race.body)}." if c.race.body else "", f"They live in {c.homes}." if c.homes else "",
                  f"They dress in {c.dress}." if c.dress else "", f"Their craft: {c.craft}." if c.craft else ""]
         lines += [marks.cap(x) + "." for x in c.customs]
         return f"The {c.name}", "\n".join(x for x in lines if x)

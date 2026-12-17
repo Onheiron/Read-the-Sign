@@ -79,8 +79,12 @@ def entries(ws) -> dict[str, list[Entry]]:
             kind = lm.kind if lm else ""
             icons = [(PLACE.get(kind, "·"), "Mq"), ("!", "Mk") if pos in quest else (" ", "")]
             who = ", ".join(str(world.cultures[i].name) for i in (lm.peoples or [])) if lm and getattr(world, "cultures", None) else ""
-            name = marks.plain(ws.place_label(pos)) if kind in PLACE else title  # a signpost has no name of its own
-            out["Places"].append(Entry(key, "Places", marks.cap(name), icons, who or kind, place_detail(ws, pos)))
+            if kind == "signpost":  # a signpost has no name of its own: it is known by where it points
+                to = world.landmarks.get(tuple(lm.points_to)) if lm.points_to else None
+                name, side = "A signpost", f"points to {to.name!s}" if to else ""
+            else:
+                name, side = marks.plain(ws.place_label(pos)), who or kind
+            out["Places"].append(Entry(key, "Places", marks.cap(name), icons, side, place_detail(ws, pos)))
         elif key == "air":
             out["Sky and air"].append(Entry(key, "Sky and air", title, [("≋", "Mr")], "", codex_detail(ws, key)))
     for i, c in enumerate(getattr(world, "cultures", None) or []):
