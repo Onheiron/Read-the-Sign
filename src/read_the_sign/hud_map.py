@@ -214,13 +214,10 @@ class MapView:
             sx = x + w - side
             for k in range(rows):
                 f.put(sx - 2, y + k, "│", "d")
+            from .hud_panels import _draw_row
+
             for k, row in enumerate(legend_rows(ws, side)[:h - 2]):
-                cx2 = sx
-                for text, style in row:
-                    room = sx + side - cx2
-                    if room <= 0:
-                        break
-                    cx2 = f.line(cx2, y + k, fit(text, room), style) if marks.OPEN in text else f.put(cx2, y + k, text[:room], style)
+                _draw_row(f, sx, y + k, row, side)
 
     def key(self, k: str, ws) -> bool:
         """Move the cursor; True if the key was the map's."""

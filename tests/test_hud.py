@@ -252,6 +252,8 @@ def test_the_map_draws_only_what_you_know_and_moves_with_the_arrows(tmp_path, si
     hud, g = start(tmp_path)
     hud.w, hud.h = size
     to_ground(hud, g)
+    far = max(hud.world().world.landmarks, key=lambda p: abs(p[0] - g.state.pos[0]) + abs(p[1] - g.state.pos[1]))
+    g.state.knowledge.append(f"heard:{far[0]},{far[1]}:{g.state.pos[0]},{g.state.pos[1]}")  # a place you were only told of
     hud.key("M")
     j = hud.panels[-1]
     assert isinstance(j, Journal) and j.name == "Map"
