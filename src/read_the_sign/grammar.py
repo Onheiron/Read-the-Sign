@@ -287,7 +287,10 @@ def describe(
     sentences += extra or []
     for f in facts:
         if f.kind == "river_here":
-            sentences.append(r.choice(["A river runs past your feet.", "You stand on the bank of a river.", "A river murmurs beside you."]))
+            n = f.subject or "a river"
+            sentences.append(r.choice([f"The {n} runs past your feet." if f.subject else "A river runs past your feet.",
+                                       f"You stand on the bank of the {n}." if f.subject else "You stand on the bank of a river.",
+                                       f"The {n} murmurs beside you." if f.subject else "A river murmurs beside you."]))
         elif f.kind == "landmark_here":
             lm = world.landmarks.get(f.pos) if f.pos else None
             if settlement is not None and lm is not None:

@@ -61,6 +61,7 @@ Decisions so far:
 | `rng.py`, `noise.py`, `lang.py` | Named deterministic random streams (sha256), value noise, procedural languages + word filter. |
 | `world.py` | 64×64 island: altitude, climate, biomes, rivers, landmarks; `_civilise` adds settlements, roads, signposts; `world.planet` (alien). |
 | `civ.py` | Three peoples (language, race, homes, dress, customs, craft), 300 years of history (founding, growth, wars, conquests, migrations → mixed towns), roads (A*). |
+| `climate.py` | Warmth and light at a tile and hour (frost, plants answering to light, the status line's feel). |
 | `alien.py` | Planet: suns (`primary`/`close`/`wide`), moons, day/year length, tilt, gravity, air, sky, weather, scanner summary. |
 | `clock.py` | Turn = 1 hour. Moment/period/season/weather; follows the planet via `clock.use_planet` (module global). |
 | `flora.py` | 38 plants per planet in layers (canopy, ground, shrub, rock, water), patchy by noise; traits = part × doing. |
@@ -197,6 +198,14 @@ Carlo (2026-12-17): a trip is told as an event log, one line per tile in order (
 with the totals (`WorldScene._journey`, `_step_words`). `state.last_path` keeps the last way walked; `_go_moves` fills
 `scene.routes`; the inspector map draws the last way (solid red) and the ways from here (dashed, numbered). Map scale: 1 pixel =
 1 tile; no metres in the code, only hours per tile (road 1.2, open 2, forest 2.8, mountain 6): about 6 km, island about 380 km.
+Carlo (2026-12-17, after a transcript): log lines carry the exact time into the trip (h:mm) and each step's span ("1h 30m");
+why a trip stops agrees ("robbers stop you", "you lose your way": `scenes._stops`). SOLVE never offers sleep, the inn or a camp:
+villages/towns/camps feed and rest you by themselves (`_wayside`) and you sleep out when spent; "Look for food" only in the wild
+when hungry. No Earth fish on alien worlds: a river find gives the planet's water plant. Rivers are named in moves and on arrival.
+Saga clues say the whole chain up to the goal ("Why: that would let you clean the poisoned well of X (cause); then you could ...,
+to ...": `saga.generate.chain_of`). `climate.py`: warmth (°C from the world's climate map incl. altitude, season by tilt, sun
+up/down, cloud, wet) and light (suns up, far sun at night, weather); frost only below 0, plants open/half-open/fold/curl/hang
+limp by light and warmth (told when it changes); the status line shows how warm it feels.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).

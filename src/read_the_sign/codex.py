@@ -34,6 +34,7 @@ class Codex:
         culture = next((c for c in getattr(world, "cultures", []) if c.name == race), None)
         self.race = race or "your"
         self.language = culture.language if culture else world.language
+        self.temp_at = None  # how warm a tile is now (set by the scene; climate.py)
 
     # --- entries -----------------------------------------------------------
     def known(self, key: str) -> bool:
@@ -138,12 +139,14 @@ class Codex:
             if main:
                 out.append(r.choice([f"The {self.ref(main)} are dark shapes around you.", f"You feel your way through {self.ref(main)} in the dark."]))
             return out
+        warmth = self.temp_at(tile) if self.temp_at is not None else None
+        frost = ", stiff with frost" if warmth is not None and warmth < 0 else ""
         if biome in CANOPY and main:
-            mood = {"forest": "", "jungle": ", hot and dripping", "taiga": ", stiff with frost"}[biome]
+            mood = ", hot and dripping" if biome == "jungle" and (warmth is None or warmth > 24) else frost
             out.append(r.choice([f"You stand among {self.ref(main)}{mood}.", f"{cap(self.ref(main))} crowd around you{mood}.",
                                  f"You walk under a roof of {self.ref(main)}{mood}."]))
         elif biome in GROUND and main:
-            mood = {"grassland": "", "tundra": ", stiff with frost", "swamp": ", floating on black water"}[biome]
+            mood = ", floating on black water" if biome == "swamp" else frost
             out.append(r.choice([f"{cap(self.ref(main))} cover the ground around you{mood}.", f"You wade through {self.ref(main)}{mood}.",
                                  f"A plain of {self.ref(main)} stretches around you{mood}."]))
         elif biome in SANDY:

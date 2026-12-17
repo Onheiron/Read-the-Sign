@@ -191,9 +191,11 @@ def test_every_solve_ends_in_loot():
 
 def test_solve_comes_in_two_steps():
     ws = land(57, 12)
+    ws.state.food = 4  # hungry out in the wild: you may look for food
     enc = cycle.place_encounter(ws)
     labels = [o.label for o in enc.options]
-    assert "Look for food" in labels and ("Make camp and sleep" in labels or any("inn" in lab for lab in labels))
+    assert "Look for food" in labels
+    assert not any("sleep" in lab.lower() or "inn" in lab for lab in labels)  # Carlo: sleeping and eating are never choices
     assert all(o.stat is None for o in enc.options)  # step 1 is a choice, not a roll
     step2 = cycle.EncounterScene(ws.state, ws.write, ws, enc).actions()[labels.index("Look for food")].run()
     assert isinstance(step2, cycle.EncounterScene) and any(o.stat for o in step2.enc.options)

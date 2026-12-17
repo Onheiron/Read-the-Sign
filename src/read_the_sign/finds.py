@@ -84,8 +84,18 @@ def _food(scene, source: str, rarity: str, r: random.Random) -> dict | None:
         return {"kind": "food", "rarity": rarity, "item": {"id": "food", "name": f"{word} of {name} meat",
                                                           "food": round(base * scale), "safe": True, "uses": 1}}
     if scene.pos in scene.world.river_at and r.random() < 0.4:
-        return {"kind": "food", "rarity": rarity, "item": {"id": "food", "name": f"{word} of river fish",
-                                                          "food": round(3 * scale), "safe": True, "uses": 1}}
+        if scene.world.planet is None:
+            return {"kind": "food", "rarity": rarity, "item": {"id": "food", "name": f"{word} of river fish",
+                                                              "food": round(3 * scale), "safe": True, "uses": 1}}
+        # Carlo: no Earth fish on an alien world; the river gives what grows in it
+        from .flora import dominant
+
+        weed = dominant(scene.world, scene.flora, scene.pos, "water") if scene.flora else None
+        if weed is not None and f"poison:{weed.id}" not in scene.state.knowledge:
+            ref = scene.codex.ref(weed) if scene.codex is not None else weed.short()
+            return {"kind": "food", "rarity": rarity, "item": {"id": "food", "plant": weed.id, "name": f"{word} of {ref} from the river",
+                                                              "food": round(weed.food * scale), "safe": f"safe:{weed.id}" in scene.state.knowledge,
+                                                              "uses": 1}}
     plants = [p for p in _plants(scene) if f"poison:{p.id}" not in scene.state.knowledge]
     if not plants or (source in PEOPLE and getattr(scene, "cycle", False)):
         return None

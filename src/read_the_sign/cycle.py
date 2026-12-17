@@ -1306,7 +1306,6 @@ def place_encounter(scene) -> Encounter | None:
         market = trade(scene, lm)
         if market is not None:
             extra.append(Option("Go to the market", None, _step2(scene, _k("people", market, town_people))))
-        fixed.append(Option("Take a bed at the inn until morning", None, lambda d: scene._inn()))
     elif lm is not None and lm.kind in ("ruin", "stone"):
         what, stat = ("Search the ruin", "Perception") if lm.kind == "ruin" else ("Study the stone", "Intellect")
         extra.append(Option(what, None, _step2(scene, _k("ruin" if lm.kind == "ruin" else "lore", Encounter(lm.name, f"You stand before {lm.name}.", [
@@ -1334,9 +1333,11 @@ def place_encounter(scene) -> Encounter | None:
     for item_id, prop, need, label in BUILD:
         if any(i["id"] == "material" and i["props"].get(prop, 0) >= need for i in st.inventory):
             extra.append(Option(label, None, _step2(scene, _k("build", build(scene, item_id, prop, need, label)))))
-    if not (lm is not None and lm.kind in ("village", "town")):
-        fixed.append(Option("Make camp and sleep", None, _step2(scene, camp(scene))))
-    fixed.append(Option("Look for food", None, _step2(scene, food(scene))))
+    # Carlo: eating and sleeping are never choices: villages, towns and camps feed you and let you sleep by themselves
+    # (WorldScene._wayside), and you sleep out when you are spent. Out in the wild you may look for food when hungry.
+    settled = lm is not None and lm.kind in ("village", "town")
+    if not settled and (st.food <= 6 or not (fixed or extra)):
+        fixed.append(Option("Look for food", None, _step2(scene, food(scene))))
     # the roll: what the place offers you this time (one more with a keen eye)
     r = rng.stream(st.event_seed, "solve-roll", str(st.turn), f"{scene.pos}")
     k = 2 + (scene.character.mod("Perception") >= 2)

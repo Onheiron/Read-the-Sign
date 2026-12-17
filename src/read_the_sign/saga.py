@@ -215,6 +215,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
     root = q.whats[q.root]
     what_of = {hid: w for w in q.whats.values() for hid in w.hows}
     parent = {b.what: h for h in q.hows.values() for b in h.buts if b.what}  # the HOW a WHAT serves
+    place = getattr(q.problem, "place", "") or ""  # the goal's place: what "it" means in its ways
 
     def purpose_of(w) -> str:
         """What a problem is for: the first step up the graph that is not just getting a material."""
@@ -224,11 +225,41 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             up = parent[w.id]
             if what_of[up.id].key[0] != "have":
                 text = up.text
-                if up.act.target and re.match(r"\w+ it\b", text):  # "Hunt it down": say what "it" is
+                if what_of[up.id].id == q.root and place:
+                    text = re.sub(r"\bit\b", place, text, count=1)
+                elif up.act.target and re.match(r"\w+ it\b", text):  # "Hunt it down": say what "it" is
                     text = re.sub(r"\bit\b", up.act.target, text, count=1)
                 return f"to {text[0].lower()}{text[1:]}"
             w = what_of[up.id]
         return f"to {root.text[0].lower()}{root.text[1:]}"
+
+    def low(text: str) -> str:
+        return text[0].lower() + text[1:]
+
+    def chain_of(w) -> str:
+        """Carlo: say why a step matters, all the way up to the goal. "Why: dig a new well upstream, to clean the poisoned
+        well of Naaduereb (the violet web-tree edges ... seeped into its water); that wins the trust of the Sheyyay; ..."."""
+        links, seen = [], set()
+        while w.id in parent and w.id not in seen:
+            seen.add(w.id)
+            up = parent[w.id]
+            w = what_of[up.id]
+            if w.key[0] == "have":
+                continue
+            how = up.text
+            if w.id == q.root and place:
+                how = re.sub(r"\bit\b", place, how, count=1)
+            elif up.act.target and re.match(r"\w+ it\b", how):
+                how = re.sub(r"\bit\b", up.act.target, how, count=1)
+            cause = f" ({low(w.why.rstrip('.'))})" if w.key[0] in ("well", "fever", "beast", "cold", "famine", "bell", "bridge",
+                                                                   "flooded", "dark") and w.why else ""
+            links.append((low(how), f"{low(w.text)}{cause}"))
+        if not links:
+            return ""
+        out = f" Why: that would let you {links[0][1]}"
+        for how, what in links[1:]:
+            out += f"; then you could {how}, to {what}"
+        return out + "."
 
     def ways_of(w) -> list[Way]:
         out, seen = [], set()
@@ -264,13 +295,13 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             reason = next((_first(b.text) for b in (up.buts if up else []) if b.what == w.id), "")
             beasts = [q.hows[h].act.ref for h in w.hows if q.hows[h].act.verb == "defeat" and q.hows[h].act.ref]
             problems["small"].append({"text": text, "ways": [Way(text, "Craft", [w.key])], "pos": None, "key": w.key,
-                                      "purpose": purpose, "clue": f"{text}, {purpose}.{' ' + reason if reason else ''}{_sources(q, w)}",
+                                      "purpose": purpose, "clue": f"{text}, {purpose}.{' ' + reason if reason else ''}{chain_of(w)}{_sources(q, w)}",
                                       "beasts": beasts})
             continue
         ways = ways_of(w)
         problems[KIND_TIER.get(w.key[0], "big")].append(
             {"text": w.text, "ways": ways, "pos": pos_of(w), "key": w.key, "purpose": purpose,
-             "clue": f"{w.text}, {purpose}."})  # what it takes is seen on the spot (cycle.challenge)
+             "clue": f"{w.text}, {purpose}.{chain_of(w)}"})  # what it takes is seen on the spot (cycle.challenge)
     filler = _filler(world, species, r)
     backup = {"small": ["big", "critical"], "big": ["small", "critical"], "critical": ["big", "small"]}
     nodes: dict[int, Node] = {}

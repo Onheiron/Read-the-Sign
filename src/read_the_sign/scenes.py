@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from . import clock, cycle, features, finds, grammar, items, pack, quest, questplay, rng, saga, survival
+from . import climate, clock, cycle, features, finds, grammar, items, pack, quest, questplay, rng, saga, survival
 from .character import Character
 from .codex import Codex
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
@@ -158,6 +158,29 @@ class CreationScene(Scene):
         return run
 
 
+def _span(hours: float) -> str:
+    """A stretch of time as the log tells it: "1h 30m", "45m", "3h"."""
+    m = max(1, round(hours * 60))
+    h, m = divmod(m, 60)
+    return f"{h}h {m:02d}m" if h and m else f"{h}h" if h else f"{m}m"
+
+
+STOPS = {"Lost": "you lose your way", "Sick": "you fall sick", "Exhausted": "you are too tired to go on",
+         "Starving": "you have nothing left to eat", "Woken": "something wakes you", "Sap on your hands": "sap burns your hands",
+         "Something off the path": "something off the path catches your eye", "Camp": "you come to a camp",
+         "Food": "you stop for food"}
+
+
+def _stops(title: str) -> str:
+    """Why a trip stops, in words that agree: "robbers stop you", "the Lebud stops you", "you lose your way"."""
+    if title in STOPS:
+        return STOPS[title]
+    words = title.split()
+    plural = words[-1].endswith("s") and not words[-1].endswith("ss") and words[0].lower() not in ("a", "an")
+    name = title if title[:1].isupper() and words[0] not in ("A", "An", "The") and len(words) == 1 and not plural else title[0].lower() + title[1:]
+    return f"{name} {'stop' if plural else 'stops'} you"
+
+
 class WorldScene(Scene):
     def __init__(self, state: RunState, write: Write, world: World) -> None:
         super().__init__(state, write)
@@ -170,6 +193,8 @@ class WorldScene(Scene):
         self.survive = features.enabled("survival")
         self.flora = generate_flora(world) if (self.loot or self.survive) else []
         self.codex = Codex(state, world, self.flora) if world.planet is not None and self.flora else None
+        if self.codex is not None and features.enabled("time"):
+            self.codex.temp_at = self.temp_at
         self._slept = 0  # hours of the last action spent asleep
         self.cycle = features.enabled("cycle") and self.life and self.survive
         self.herds = cycle.place_fauna(world, list(self.species.values())) if self.cycle else []
@@ -225,6 +250,11 @@ class WorldScene(Scene):
     def _weather(self) -> str:
         return clock.weather(self.world, self.pos, self.state.event_seed, self.state.turn)
 
+    def temp_at(self, tile: tuple[int, int]) -> float:
+        """How warm it is at a tile now (climate.py)."""
+        weather = clock.weather(self.world, tile, self.state.event_seed, self.state.turn)
+        return climate.temperature(self.world, tile, self.state.turn, weather, self.state.event_seed)
+
     def _facts(self) -> list[Fact]:
         facts = gather_facts(self.world, self.pos, self._radius())
         if self.state.travellers:
@@ -277,7 +307,7 @@ class WorldScene(Scene):
         c = self.character
         when = clock.moment(self.state.turn).label() if features.enabled("time") else f"Turn {self.state.turn}"
         if features.enabled("time") and self.world.civ:
-            when += f", {clock.season(self.state.turn, self.state.event_seed)}"
+            when += f", {clock.season(self.state.turn, self.state.event_seed)}, {climate.feel(self.temp_at(self.pos))}"
         health = f" | Health {self.state.hp}/{c.hp_max}" if self.life else ""
         body = f" | {survival.words(self.state)}" if self.survive else ""
         left = f" | {survival.days_left(self.state)} days left" if self.cycle else ""
@@ -331,19 +361,24 @@ class WorldScene(Scene):
         return describe(self.current(), self.world, r)
 
     def _alien_sky(self, planet, period: str, r) -> list[str]:
-        """The sky, the season and the air: told when they change, not at every step."""
+        """The sky, the season and the air: told when they change, not at every step. The plants answer to the light
+        and the warmth (climate.py), and that too is told when it changes."""
         weather = self._weather()
         season = clock.season(self.state.turn, self.state.event_seed)
         lit = period == "night" and planet.second_light(self.state.turn, clock._offset) is not None
         suns = ",".join(st.name for st in planet.suns_up(self.state.turn, clock._offset))
-        key = f"{period}|{weather}|{suns}|{lit}|{season}"
+        plants = self._plants_line()
+        key = f"{period}|{weather}|{suns}|{lit}|{plants}|{season}"
         out = []
         changes = planet.changes(self.state.turn, clock._offset)
         if key != self.state.sky_seen or changes:
-            old_season = self.state.sky_seen.rsplit("|", 1)[-1] if self.state.sky_seen else ""
+            old = self.state.sky_seen.split("|") if self.state.sky_seen else []
+            old_season, old_plants = (old[-1], old[-2]) if len(old) >= 6 else ("", "")
             out.append(planet.sky_sentence(period, weather, self.state.turn, r, clock._offset))
-            if season != old_season and self.codex is not None:
-                out.append(self._season_line(season, r))
+            if season != old_season:
+                out.append(f"It is {season}.")
+            if plants and plants != old_plants:
+                out.append(plants)
             self.state.sky_seen = key
         if self.codex is not None and not self.codex.known("air"):
             self.codex.add("air", "The air of " + self.world.name, f"It smells of {planet.smell}; there is {planet.sound}.")
@@ -354,16 +389,15 @@ class WorldScene(Scene):
                 out.append("Each step lifts you a little too far, as if the ground does not want you.")
         return out
 
-    def _season_line(self, season: str, r) -> str:
+    def _plants_line(self) -> str:
+        """How the plants here answer to the light and the warmth right now."""
+        if self.codex is None:
+            return ""
         main, _ = self.codex.cover(self.pos)
-        thing = self.codex.ref(main) if main else "plants"
-        lines = {
-            "spring": f"It is spring: new {thing} are uncurling everywhere.",
-            "summer": f"It is summer, and the {thing} have opened wide to the light.",
-            "autumn": f"It is autumn: the {thing} are shedding husks that crunch underfoot.",
-            "winter": f"It is winter. The {thing} have curled tight against the cold.",
-        }
-        return lines[season]
+        if main is None:
+            return ""
+        lit = climate.light(self.state.turn, self._weather())
+        return climate.plants(self.codex.ref(main), lit, self.temp_at(self.pos))
 
     def _place_here(self, lm, r) -> str:
         """Standing at a landmark: in full the first time, briefly after that."""
@@ -624,8 +658,10 @@ class WorldScene(Scene):
             return f"Go to the {name}"
         if f.kind == "relief":
             return "Reach the hills" if f.subject == "hills" else f"Climb the {name}"
-        if f.kind in ("river", "road"):
-            return f"Go to the {f.kind}"
+        if f.kind == "river":
+            return f"Go to the {f.subject}" if f.subject else "Go to the river"
+        if f.kind == "road":
+            return "Go to the road"
         if f.subject == here:
             return f"Go deeper into the {name}"
         if f.subject in ("forest", "jungle", "taiga"):
@@ -662,7 +698,7 @@ class WorldScene(Scene):
         r = rng.stream(self.state.event_seed, "arrival", str(self.state.turn), f"{self.pos}")
         c = self.character
         luck = 0.05 * c.mod("Perception") + 0.04 * c.mod("Luck") + items.bonus(self.state.inventory, "snare") / 100
-        if self.pos in self.world.river_at and r.random() < 0.3 + 0.04 * c.mod("Agility"):
+        if self.world.planet is None and self.pos in self.world.river_at and r.random() < 0.3 + 0.04 * c.mod("Agility"):
             fish = {"id": "food", "name": "river fish", "food": 4, "safe": True, "uses": 1}
             if pack.add_item(self.state, self.write, fish):
                 self.write("Loot: a river fish, caught in the shallows.")
@@ -717,7 +753,7 @@ class WorldScene(Scene):
             return
         r = rng.stream(self.state.event_seed, "find", str(self.state.turn), f"{self.pos}")
         c = self.character
-        if self.pos in self.world.river_at and r.random() < 0.25 + 0.04 * c.mod("Agility"):
+        if self.world.planet is None and self.pos in self.world.river_at and r.random() < 0.25 + 0.04 * c.mod("Agility"):
             self.write("In the shallows something with too many fins thrashes; you catch it. A fish.")
             pack.add_item(self.state, self.write, {"id": "food", "name": "river fish", "food": 4, "safe": True, "uses": 1})
             return
@@ -1217,8 +1253,9 @@ class WorldScene(Scene):
         picked: set[str] = set()
         dest, self._dest_name = getattr(self, "_dest_name", ""), ""
 
-        def at(hours: float) -> str:
-            return f"  {round(hours):>3}h  "
+        def at(hours: float) -> str:  # the exact time into the trip, as h:mm: each line starts where the last one ended
+            m = round(hours * 60)
+            return f"  {m // 60:>3}:{m % 60:02d}  "
 
         # hours from the start to each tile of the way: what is left decides how long you rest
         cost, acc, p0 = [], 0.0, self.pos
@@ -1273,7 +1310,7 @@ class WorldScene(Scene):
                 saw = [seen_herds[k] for k in seen_herds if k not in before_h] + [seen_plants[k] for k in seen_plants if k not in before_p]
                 if saw:
                     here.append("You see " + ", ".join(x.split(" growing in ")[0].split(" in the ")[0] for x in saw) + ".")
-            log.append(at(when) + f"{self._step_words(tile, prev)} ({step:.1f}h)." + ("" if not here else " " + " ".join(dict.fromkeys(here))))
+            log.append(at(when) + f"{self._step_words(tile, prev)} ({_span(step)})." + ("" if not here else " " + " ".join(dict.fromkeys(here))))
             rest = self._wayside(tile, path, cost, i, eager)
             if rest:
                 log.append(at(total) + rest[0])
@@ -1295,7 +1332,7 @@ class WorldScene(Scene):
             prev = tile
             if enc is not None or self.state.over:
                 if enc is not None and not tired:
-                    tired = f"{enc.title[0].lower()}{enc.title[1:]} stops you"
+                    tired = _stops(enc.title)
                 break
         st.last_path = [list(origin)] + [list(t) for t in walked]  # for the map
         self.state.turn = start
@@ -1316,9 +1353,9 @@ class WorldScene(Scene):
         heavy = self.world.planet is not None and self.world.planet.gravity > 1.25
         self.state.tired_clock += rough + (len(walked) // 2 if heavy else 0)
         h = max(1, round(total))
-        hrs = f"{h} hour{'s' if h > 1 else ''}"
+        hrs = _span(total)
         if rested:
-            hrs += f" ({max(1, h - rested)} on foot, {rested} resting)"
+            hrs += f" ({_span(total - rested)} on foot, {rested}h resting)"
         if st.over:
             self.write(at(total) + "With nothing left to eat, you fall by the way and do not get up again.")
             return None
