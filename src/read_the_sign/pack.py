@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import math
 
-from . import items, survival
+from . import items, marks, survival
+from .codex import plant_ref
 from .flora import Plant
 from .game import Action, Scene, Write
 from .state import RunState
@@ -21,6 +22,8 @@ def has_room(state: RunState, item: dict) -> bool:
 def add_item(state: RunState, write: Write, item: dict, ask: bool = True) -> bool:
     """Put an item in the pack, if there is room; if not, you leave it (Carlo: no questions). Food has its own bag of six.
     With ask off (things picked up in passing) nothing is said."""
+    if "name" in item:
+        item["name"] = marks.plain(item["name"])  # an item's name is data: never marked
     if not has_room(state, item):
         if ask:
             write(f"Your pack is full: you leave the {items.name(item)} behind.")
@@ -55,14 +58,14 @@ def auto_eat(state: RunState, hungry_at: int = 3) -> list[str]:
             out.append(f"On the way you eat some of your rations (+{amount} food).")
         else:
             state.inventory.remove(it)
-            out.append(f"On the way you eat the {it['name']} (+{amount} food).")
+            out.append(f"On the way you eat the {items.name(it)} (+{amount} food).")
     return out
 
 
 def food_from_plant(p: Plant, state: RunState, codex=None) -> dict:
     known = f"safe:{p.id}" in state.knowledge
-    label = codex.ref(p) if codex is not None else p.short()
-    return {"id": "food", "plant": p.id, "name": f"handful of {label}", "food": p.food or 2, "safe": known, "uses": 1}
+    label = plant_ref(codex, p)
+    return {"id": "food", "plant": p.id, "name": marks.plain(f"handful of {label}"), "food": p.food or 2, "safe": known, "uses": 1}
 
 
 def meat(species_short: str, size: str) -> dict:
@@ -129,7 +132,7 @@ class PackScene(Scene):
                         s.journal.append(f"Poisoned by {plant.look()}.")
                 else:
                     s.food = min(survival.FULL, s.food + item["food"])
-                    self.write(f"You eat the {item['name']}.")
+                    self.write(f"You eat the {items.name(item)}.")
                     if plant is not None:
                         learn_plant(s, plant, safe=True, codex=self.codex)
                 item["uses"] = 0
@@ -183,7 +186,7 @@ def knowledge_options(scene, here_name: str | None) -> list[tuple[str, str, str,
         key = f"gossip:{lm.pos[0]},{lm.pos[1]}"
         if key in state.knowledge or lm.pos == scene.pos:
             continue
-        d = world.direction_to(scene.pos, lm.pos) or "here"
+        d = world.bearing(scene.pos, lm.pos) or "here"
         far = "a day's walk" if math.dist(scene.pos, lm.pos) > 12 else "not far"
         what = "the ruin of" if lm.kind == "ruin" else f"the {lm.kind} of"
         gossip = _gossip(scene, lm)
@@ -193,7 +196,7 @@ def knowledge_options(scene, here_name: str | None) -> list[tuple[str, str, str,
     for p in getattr(scene, "flora", []):
         if f"safe:{p.id}" in state.knowledge or f"poison:{p.id}" in state.knowledge:
             continue
-        thing = codex.ref(p) if codex is not None else p.look()
+        thing = codex.ref(p) if codex is not None else marks.tag("plant", p.id, p.look())
         local = _local_name(scene, p, here_name)
         if p.edible:
             text = f"something about plants|The {thing} are good to eat. Here they call them {local}."
@@ -240,7 +243,7 @@ def teach(scene, r, here_name: str | None, count: int = 1, speaker: str = "") ->
         if speaker and learned == 0:
             scene.write(f"{speaker} tells you {label}: {body}")
         else:
-            scene.write(f"{label[0].upper() + label[1:]}: {body}")
+            scene.write(f"{marks.cap(label)}: {body}")
         if key.startswith("lore:"):
             plant = next(p for p in scene.flora if p.id == key[5:])
             scene.state.knowledge.append(f"name:{plant.id}")

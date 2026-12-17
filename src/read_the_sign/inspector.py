@@ -23,7 +23,7 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import clock, features, rng, survival
+from . import clock, features, marks, rng, survival
 from .cards import describe_card
 from .civ import ROAD_COST
 from .fauna import MACHINE, SIZES, generate_species
@@ -372,7 +372,8 @@ def handler(inspector: Inspector):
                     body, kind = TEMPLATE.read_bytes(), "text/html; charset=utf-8"
                 else:
                     data = inspector.answer(url.path, urllib.parse.parse_qs(url.query))
-                    body, kind = json.dumps(data).encode(), "application/json"
+                    # the page shows the text as it reads: the marks of the game's prose (marks.py) are taken out
+                    body, kind = marks.plain(json.dumps(data, ensure_ascii=False)).encode(), "application/json; charset=utf-8"
                 code = 200
             except KeyError:
                 body, kind, code = b"not found", "text/plain", 404

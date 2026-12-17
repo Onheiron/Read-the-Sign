@@ -101,7 +101,7 @@ def places(world: World) -> Places:
     signs = sorted((lm for lm in lms if lm.kind == "signpost"), key=lambda lm: math.dist(world.start, lm.pos))
     peaks = [p for p in reach if world.biome_at(*p) in ("peak", "mountain")]
     spire = max(peaks or reach, key=lambda p: world.alt[p[1]][p[0]])
-    return Places(village, hub, ruins, stones, signs, spire, world.direction_to(hub, spire) or "here")
+    return Places(village, hub, ruins, stones, signs, spire, world.bearing(hub, spire) or "here")
 
 
 FIRST_VISIT = ("signal", "feud", "beast")
@@ -127,7 +127,7 @@ def choose_arc(history: list[str], r) -> str:
 def _opening(world: World, pl: Places, ask: str, told: str) -> tuple[list[Step], str]:
     steps: list[Step] = []
     if pl.village:
-        d = world.direction_to(world.start, pl.village.pos)
+        d = world.bearing(world.start, pl.village.pos)
         steps.append(Step("arrive", 1, f"Your scans showed smoke to the {d}. Find the people of {world.name}.",
                           f"You have found {pl.village.name}, a {pl.village.kind} of {world.name}.", "reach", key(pl.village.pos)))
         steps.append(Step("elder", 1, ask.format(village=pl.village.name), told, "talk", key(pl.village.pos),
@@ -150,7 +150,7 @@ def _side_quests(world: World, pl: Places, species: list[Species], r, stone: boo
                     requires=["elder"], reward="medium_creature", main=False))
     if stone and len(pl.stones) > 1:
         st = pl.stones[1]
-        d = world.direction_to(pl.village.pos, st.pos)
+        d = world.bearing(pl.village.pos, st.pos)
         out.append(Step("old_stone", 2, f"A child in {pl.village.name} dares you to read the old stone to the {d}.",
                         "You read the old stone. The child will not believe you.", "decipher", key(st.pos),
                         requires=["elder"], reward="village", main=False))
@@ -164,7 +164,7 @@ def _signal(world: World, pl: Places, species: list[Species], r) -> Story:
     fragments, spawns = [], []
     where = "the village" if pl.village else "your landing site"
     for i, lm in enumerate(pl.ruins[:3]):
-        d = world.direction_to(pl.hub, lm.pos)
+        d = world.bearing(pl.hub, lm.pos)
         fragments.append(f"fragment{i}")
         steps.append(Step(f"fragment{i}", 2, f"Search the ruin of {lm.name}, to the {d} of {where}, for a fragment of the key.",
                           f"Among the stones of {lm.name} you find a fragment of the key.", "search", key(lm.pos),
@@ -181,7 +181,7 @@ def _signal(world: World, pl: Places, species: list[Species], r) -> Story:
     need = min(2, len(fragments))
     if pl.stones:
         stone = pl.stones[0]
-        d = world.direction_to(pl.hub, stone.pos)
+        d = world.bearing(pl.hub, stone.pos)
         steps.append(Step("decipher", 3, f"With two fragments, read the standing stone to the {d}: it should show the way.",
                           f"The fragments fit the marks on the stone. They point to the highest place on {world.name}, to the {pl.d_spire}.",
                           "decipher", key(stone.pos), any_of=fragments, count=need, reward="ruin", replay=False))
@@ -212,7 +212,7 @@ def _hunters(world: World, pl: Places, species: list[Species], r) -> Story:
         "The elder's voice shakes: since the signal woke, silver hunters walk out of the old ruins at night.")
     hunts, spawns = [], []
     for i, lm in enumerate(pl.ruins[:3]):
-        d = world.direction_to(pl.hub, lm.pos)
+        d = world.bearing(pl.hub, lm.pos)
         hunts.append(f"hunter{i}")
         spawns.append({"id": f"hunter{i}", "species": "machine", "pos": lm.pos, "hp": 16, "after": opener})
         steps.append(Step(f"hunter{i}", 2, f"Destroy the silver hunter that walks out of the ruin of {lm.name}, to the {d}.",
@@ -241,7 +241,7 @@ def _mourning(world: World, pl: Places, species: list[Species], r) -> Story:
         "The elder will not look at you: without the signal their crops fail, and some blame the sky-folk.")
     reads = []
     for i, st in enumerate(pl.stones[:3]):
-        d = world.direction_to(pl.hub, st.pos)
+        d = world.bearing(pl.hub, st.pos)
         reads.append(f"verse{i}")
         steps.append(Step(f"verse{i}", 2, f"Read the verse carved on the standing stone to the {d}: the old songs may hold an answer.",
                           "You copy the verse. It is part of a song for the spire.", "decipher", key(st.pos),
@@ -291,8 +291,8 @@ def _feud(world: World, pl: Places, species: list[Species], r) -> Story | None:
         world, pl, "Ask the people of {village} why nobody walks the road to " + rival.name + ".",
         f"The elder lowers his voice: the {them} of {rival.name} are arming. Everyone remembers the fire at {scar.name}, "
         "and nobody agrees who lit it.")
-    d_scar = world.direction_to(home.pos, scar.pos) or "here"
-    d_rival = world.direction_to(home.pos, rival.pos) or "here"
+    d_scar = world.bearing(home.pos, scar.pos) or "here"
+    d_rival = world.bearing(home.pos, rival.pos) or "here"
     steps.append(Step("ashes", 2, f"Search the ashes of {scar.name}, to the {d_scar}: what really happened there?",
                       f"Under a burnt beam you find what the fire left: {scar.story}", "search", key(scar.pos),
                       requires=[opener], reward="ruin"))
@@ -334,7 +334,7 @@ def _beast(world: World, pl: Places, species: list[Species], r) -> Story | None:
     if not lairs:
         return None
     lair = r.choice(sorted(lairs))
-    d_lair = world.direction_to(home.pos, lair) or "here"
+    d_lair = world.bearing(home.pos, lair) or "here"
     biome = world.biome_at(*lair)
     a = "an" if beast.short()[0] in "aeiou" else "a"
     steps, opener = _opening(
@@ -344,7 +344,7 @@ def _beast(world: World, pl: Places, species: list[Species], r) -> Story | None:
     others = [lm for lm in _settlements(world, reach) if lm.pos != home.pos]
     if others:
         town = min(others, key=lambda lm: math.dist(lm.pos, lair))
-        d_town = world.direction_to(home.pos, town.pos) or "here"
+        d_town = world.bearing(home.pos, town.pos) or "here"
         steps.append(Step("tracks", 2, f"In {town.name}, to the {d_town}, they say someone has seen where the beast sleeps.",
                           f"In {town.name} a hunter draws its trail in the dust: it lairs in the {biome} to the {d_lair} of {home.name}.",
                           "talk", key(town.pos), requires=[opener], reward="village"))

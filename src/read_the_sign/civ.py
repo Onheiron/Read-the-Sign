@@ -13,7 +13,7 @@ import heapq
 import math
 from dataclasses import dataclass
 
-from . import features, rng
+from . import features, marks, rng
 from .lang import Language
 from .races import Race, generate_races
 
@@ -48,8 +48,8 @@ class Culture:
     craft: str = ""
 
     @property
-    def name(self) -> str:
-        return self.race.name
+    def name(self) -> marks.Name:
+        return marks.Name(self.race.name, "people", str(self.index))
 
     def look(self) -> str:
         """How one of them looks at a glance."""
@@ -67,6 +67,9 @@ class Settlement:
     fallen: int | None = None  # year it fell
     fallen_to: int | None = None
     peoples: list[int] | None = None  # who lives there, the biggest group first (flag "peoples")
+
+    def __post_init__(self) -> None:
+        self.name = marks.Name(self.name, "place", f"{self.pos[0]},{self.pos[1]}")
 
     @property
     def kind(self) -> str:

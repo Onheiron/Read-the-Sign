@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import random
 
+from . import marks
 from .perception import Fact
 from .world import World
 
@@ -52,13 +53,19 @@ LANDMARK = {
     "village": "the roofs of a village",
     "town": "the walls of a town",
 }
-LANDMARK_HERE = {
-    "ruin": "Broken walls rise around you: you stand inside an old ruin.",
-    "stone": "A standing stone towers beside you, carved with worn marks.",
-    "signpost": "A weathered signpost stands here, its arm carved with strange letters.",
-    "village": "You stand among the houses of a village. Faces turn toward you.",
-    "town": "You stand in the busy streets of a town. Nobody pays you much attention.",
+LANDMARK_HERE = {  # {} is the place itself, marked (marks.py)
+    "ruin": ("Broken walls rise around you: you stand inside an old {}.", "ruin"),
+    "stone": ("A {} towers beside you, carved with worn marks.", "standing stone"),
+    "signpost": ("A weathered {} stands here, its arm carved with strange letters.", "signpost"),
+    "village": ("You stand among the houses of a {}. Faces turn toward you.", "village"),
+    "town": ("You stand in the busy streets of a {}. Nobody pays you much attention.", "town"),
 }
+
+
+def landmark_here(kind: str, pos) -> str:
+    """Standing at a landmark: the sentence, its noun marked as the place it is."""
+    text, word = LANDMARK_HERE[kind]
+    return text.format(marks.tag("place", f"{pos[0]},{pos[1]}", word) if pos is not None else word)
 
 
 def distance_words(d: float) -> str:
@@ -72,7 +79,20 @@ def distance_words(d: float) -> str:
 
 
 def short_name(f: Fact) -> str:
-    """How an action refers to a fact."""
+    """How an action refers to a fact, marked as what it is (marks.py)."""
+    word = _short_word(f)
+    if f.kind == "landmark" and f.pos is not None:
+        return marks.tag("place", f"{f.pos[0]},{f.pos[1]}", word)
+    if f.kind == "river":
+        return marks.tag("river", f.subject, word) if f.subject else word
+    if f.kind == "creature":
+        return marks.tag("animal", f.subject, word)
+    if f.kind in ("relief", "water", "land", "road"):
+        return marks.tag("land", f.subject, word)
+    return word
+
+
+def _short_word(f: Fact) -> str:
     if f.kind == "relief":
         return {"hills": "hills", "mountain": "mountains", "peak": "peak"}[f.subject]
     if f.kind == "water":
@@ -110,7 +130,7 @@ def _phrase(f: Fact, world: World) -> str:
         if f.detailed and f.subject == "signpost":
             lm = world.landmarks.get(f.pos) if f.pos else None
             if lm and lm.points_to:
-                thing += f", its arm pointing {world.direction_to(lm.pos, lm.points_to)}"
+                thing += f", its arm pointing {world.bearing(lm.pos, lm.points_to)}"
     if f.detailed and f.kind in ("relief", "land", "river"):
         thing = {"relief": "", "land": "", "river": "the bright line of "}[f.kind] + thing
     return thing
@@ -131,7 +151,7 @@ def describe(facts: list[Fact], world: World, r: random.Random) -> str:
         if f.kind == "river_here":
             sentences.append("A river runs past your feet." if not f.detailed else "A cold, quick river runs past your feet.")
         elif f.kind == "landmark_here":
-            sentences.append(LANDMARK_HERE[f.subject])
+            sentences.append(landmark_here(f.subject, f.pos))
 
     far = [f for f in facts if f.direction]
     r.shuffle(far)
@@ -140,13 +160,13 @@ def describe(facts: list[Fact], world: World, r: random.Random) -> str:
         dist = distance_words(f.distance)
         form = r.randrange(3)
         if form == 0:
-            sentences.append(f"To the {f.direction}, {dist}, you see {thing}.")
+            sentences.append(f"To the {marks.direction(f.direction)}, {dist}, you see {thing}.")
         elif form == 1:
             verb = "lie" if _plural(f) else "lies"
-            sentences.append(f"{thing[0].upper()}{thing[1:]} {verb} {dist} to the {f.direction}.")
+            sentences.append(marks.cap(thing) + f" {verb} {dist} to the {marks.direction(f.direction)}.")
         else:
             be = "are" if _plural(f) else "is"
-            sentences.append(f"{dist.capitalize()}, toward the {f.direction}, there {be} {thing}.")
+            sentences.append(f"{dist.capitalize()}, toward the {marks.direction(f.direction)}, there {be} {thing}.")
     if not far:
         sentences.append("You can make out nothing further from here.")
     return " ".join(sentences)

@@ -3,11 +3,13 @@
 import pytest
 
 from read_the_sign import game as game_mod
+from read_the_sign import marks
 from read_the_sign.game import Game
 from read_the_sign.hud import Hud
 from read_the_sign.hud_panels import Backpack, Journal
 from read_the_sign.scenes import start_scene
 from read_the_sign.state import RunState
+from read_the_sign.ui.frame import Frame, wrap
 from read_the_sign.ui.term import parse
 
 
@@ -102,19 +104,71 @@ def test_enter_sent_as_cr_lf_is_one_key():
     assert parse("\r\r") == ["ENTER", "ENTER"]
 
 
-def test_words_of_the_text_are_coloured_by_kind(tmp_path):
-    hud, _g = start(tmp_path)
-    lines = ["Hills rise to the north, 3h away."]
-    styles = {lines[0][a:b].lower(): st for a, b, st in hud._marks(lines)[0]}
-    assert styles["north"] == "D" and styles["hills"] == "L" and styles["3h"] == "T"
+def _styles(line):
+    """What each word of a drawn line looks like: word -> style."""
+    f = Frame(60, 1)
+    f.line(0, 0, line)
+    out, cur = {}, ""
+    for ch, st in zip(f.chars[0], f.styles[0], strict=True):
+        if ch == " ":
+            if cur:
+                out.setdefault(cur[0], cur[1])
+            cur = ""
+        elif ch.isalnum():
+            cur = (cur[0] + ch, st) if cur else (ch, st)
+    return out
+
+
+def test_words_are_coloured_by_what_they_stand_for_not_by_how_they_look():
+    sun = marks.Name("A", "sky", "A")  # a sun can be called "A": the article "a" is still just a word
+    text = f"You see a stone. {sun} rises to the {marks.direction('north')}, {marks.tag('time', '3h', '3h')} away. "
+    (line,) = wrap(text, 80)
+    st = _styles(line)
+    assert st["a"] == "" and st["A"] == "S" and st["north"] == "D" and st["3h"] == "T"
+    assert st["You"] == st["see"] == st["rises"] == ""
+    assert _styles(wrap("North of here, a sun and 3h of walking.", 80)[0]) == dict.fromkeys(
+        ["North", "of", "here", "a", "sun", "and", "3h", "walking"], "")  # nothing marked, nothing coloured
 
 
 def test_a_name_cut_over_two_lines_is_one_word():
-    from read_the_sign.hud import _locate, _name_rx
+    text = "more grass to the north, " + marks.tag("plant", "p1", "zeguu trees") + " to the southeast."
+    lines = wrap(text, 30)
+    pieces = [(i, ln.text[m.start:m.end], m.word) for i, ln in enumerate(lines) for m in ln.marks]
+    assert [p[:2] for p in pieces] == [(0, "zeguu"), (1, "trees")] and pieces[0][2] == pieces[1][2]
 
-    lines = ["more grass to the north, zeguu", "  trees to the southeast."]
-    (parts, tag), = _locate(lines, [(_name_rx("zeguu trees"), "plant")])
-    assert tag == "plant" and parts == [(0, 25, 30), (1, 2, 7)]
+
+def test_no_mark_reaches_a_plain_writer_or_a_save(tmp_path):
+    from read_the_sign import save
+
+    said: list[str] = []
+    state = RunState(build_seed=6917, event_seed=2381)
+    g = Game(state, tmp_path / "run.json", scene=start_scene(state, said.append), write=said.append)
+    for _ in range(60):
+        if g.state.over or not g.running:
+            break
+        acts = [a for a in g.scene.actions() if "beam" not in a.plain]
+        g.choose(acts[len(acts) // 2])  # somewhere along the menu: moves, finds, the place's challenges
+    text = "\n".join(said)
+    assert text and not any(ch in text for ch in (marks.OPEN, marks.SEP, marks.CLOSE))
+    save.save_run(g.state, tmp_path / "run.json")
+    data = (tmp_path / "run.json").read_text()
+    keys = [*g.state.claimed, *g.state.knowledge, *(e["title"] for e in g.state.codex.values())]
+    assert keys and not any(marks.OPEN in k for k in keys)
+    assert '"name": "\\ue000' not in data  # item names are data
+
+
+def test_explain_tells_what_a_marked_word_stands_for(tmp_path):
+    hud, g = start(tmp_path)
+    to_ground(hud, g)
+    hud.key("E")
+    assert hud.words, "the place you stand in names something"
+    for _ in range(len(hud.words)):
+        assert ">" in hud.draw().text()
+        hud.key("ENTER")
+        view = hud.panels[-1]
+        assert view.title.strip() and marks.OPEN not in view.text
+        hud.key("ESC")
+        hud.key("DOWN")
 
 
 def test_full_reset_erases_every_save_and_closes(tmp_path, monkeypatch):

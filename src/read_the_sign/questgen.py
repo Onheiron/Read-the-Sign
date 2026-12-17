@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import rng
+from . import marks, rng
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -365,12 +365,7 @@ def _tell(pr: Problem, kind: str, people: int | None = None, **ctx: str) -> Prob
     return pr
 
 
-def plural(name: str) -> str:
-    if name.endswith(("s", "x", "sh", "ch")):
-        return name + "es"
-    if name.endswith("y") and name[-2:-1] not in "aeiou":
-        return name[:-1] + "ies"
-    return name + "s"
+plural = marks.plural
 
 
 def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset()) -> list[Problem]:

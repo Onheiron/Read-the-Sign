@@ -6,6 +6,9 @@ into pages by phase ("== MOVE ==", "== SOLVE ==" ...), shown one after the other
 Keys: arrows choose, Enter confirms, PgUp/PgDn scroll the text, P pause (save, quit, beam up, settings),
 J journal, B backpack, E explain the special words of the text, Esc goes back.
 The text loop (game.Game.step) stays for the playtest bot and the tests.
+
+The HUD is the one writer that takes marked text (marks.py): it colours words by what they stand for and E explains
+them by their key. It never looks for names in the words.
 """
 
 from __future__ import annotations
@@ -14,8 +17,9 @@ import re
 from dataclasses import dataclass, field
 
 from . import game as game_mod
+from . import marks
 from .game import Action, Game
-from .ui.frame import Frame, wrap
+from .ui.frame import Frame, Line, Mark, fit, wrap
 
 PHASE = re.compile(r"^== (\w+) ==$")
 STATUS = re.compile(r"^\[(Day|Turn) .*\|.*\]$")
@@ -46,7 +50,7 @@ class Menu(Panel):
         self.title, self.items, self.text, self.sel = title, items, text, 0
 
     def draw(self, f: Frame, hud: Hud) -> None:
-        w = min(f.w - 8, max(40, max((len(lab) for lab, _ in self.items), default=10) + 10))
+        w = min(f.w - 8, max(40, max((len(marks.plain(lab)) for lab, _ in self.items), default=10) + 10))
         body = wrap(self.text, w - 4) if self.text else []
         gap = len(body) + 1 if body else 0
         h = gap + len(self.items) + 2
@@ -54,11 +58,10 @@ class Menu(Panel):
         f.fill(x, y, w, h)
         f.box(x, y, w, h, self.title, "b")
         for i, line in enumerate(body):
-            f.put(x + 2, y + 1 + i, line)
+            f.line(x + 2, y + 1 + i, line)
         top = y + 1 + gap
         for i, (lab, _run) in enumerate(self.items):
-            mark = "▸ " if i == self.sel else "  "
-            f.put(x + 2, top + i, (mark + lab).ljust(w - 4)[: w - 4], "r" if i == self.sel else "")
+            f.line(x + 2, top + i, fit(("▸ " if i == self.sel else "  ") + lab, w - 4), "r" if i == self.sel else "", w - 4)
         f.put(x + 2, y + h - 1, " Enter choose · Esc back ", "k")
 
     def key(self, k: str, hud: Hud) -> None:
@@ -98,17 +101,18 @@ class Hud:
         self.phase = ""  # the phase of the page last shown
         self.journal_seen = ""  # what the quest said when you last looked (for "Journal updated")
         self.explain: int | None = None  # E: which special word of the text is selected (None: the choices have the focus)
-        self.words: list[tuple[int, int, int, str]] = []  # (line, start, end, key) of the special words on screen
-        self.word_parts: list[list[tuple[int, int, int]]] = []  # every piece of each word, when it is cut over lines
+        self.words: list[list[tuple[int, Mark]]] = []  # E: the words you can ask about, each as its pieces (line, mark)
 
     # --- wiring -------------------------------------------------------------------------------
     def write(self, text: str) -> None:
-        """Scenes write here instead of printing: kept for the next pages and for the log."""
+        """Scenes write here instead of printing: kept, marks and all, for the next pages and for the log."""
         for line in str(text).split("\n"):
             self.feed.append(line)
-            if line.strip() and not STATUS.match(line.strip()):
+            if line.strip() and not _status(line):
                 self.log.append(line)
         del self.log[:-3000]
+
+    write.marks = True  # type: ignore[attr-defined]  # the HUD reads marked text (marks.wants)
 
     def start(self, g: Game) -> None:
         self.game = g
@@ -140,17 +144,17 @@ class Hud:
         ws = self.world()
         if not title and ws is not None and s is ws:
             title = ws.place_title()
-        lines = [x for x in s.describe().split("\n") if not STATUS.match(x.strip())]
-        return Page(phase, title, lines)
+        lines = [x for x in s.describe().split("\n") if not _status(x)]
+        return Page(phase, marks.plain(title), lines)
 
     def _paginate(self) -> None:
         """Cut what was written into pages by phase; text with no phase of its own joins the page it belongs to."""
         segs: list[Page] = []
         cur = Page("", "")
         for line in self.feed:
-            if STATUS.match(line.strip()):
+            if _status(line):
                 continue  # the status line is always on screen
-            m = PHASE.match(line.strip())
+            m = PHASE.match(marks.plain(line).strip())
             if m:
                 if any(x.strip() for x in cur.lines):
                     segs.append(cur)
@@ -168,7 +172,8 @@ class Hud:
             if not sg.phase:
                 sg.phase = self.phase
             if sg.phase == "MOVE":
-                sg.title = next((ln.split("for ", 1)[1].rsplit(" (", 1)[0] for ln in sg.lines if ln.startswith("You set out for")), "")
+                said = [marks.plain(ln) for ln in sg.lines]
+                sg.title = next((ln.split("for ", 1)[1].rsplit(" (", 1)[0] for ln in said if ln.startswith("You set out for")), "")
         self.pages = [sg for sg in segs if any(x.strip() for x in sg.lines)] + [page]
         self.sel, self.scroll, self.explain = 0, 0, None
 
@@ -293,40 +298,25 @@ class Hud:
             self.open(Backpack())
 
     # --- explain (E) ----------------------------------------------------------------------------
-    def _lines(self) -> list[str]:
-        return wrap("\n".join(self.page().lines).strip("\n"), self.w - 4)
+    def _lines(self, explaining: bool | None = None) -> list[Line]:
+        """The page laid out; explaining, two columns narrower, so the brackets round the chosen word still fit."""
+        explaining = self.explain is not None if explaining is None else explaining
+        return wrap("\n".join(self.page().lines).strip("\n"), self.w - 4 - 2 * explaining)
 
     def _find_words(self) -> None:
-        """Where the special words are in the text as it is wrapped now (longest names first, no overlaps). A name cut
-        over two lines ("zeguu" at the end of one, "trees" at the start of the next) is still one word."""
-        from .hud_panels import lexicon
+        """The words of the text you can ask about: every marked word of an explained kind (a name cut over two lines
+        is one word, `Mark.word`), in the order you read them."""
+        from .hud_panels import EXPLAINED
 
-        self.lex = lexicon(self.world())
-        lines = self._lines()
-        found = [(parts, key) for parts, key in _locate(lines, [(_name_rx(n), n) for n in sorted(self.lex, key=len, reverse=True)])]
-        found.sort(key=lambda w: w[0][0])
-        self.words = [(*parts[0], key) for parts, key in found]
-        self.word_parts = [parts for parts, _key in found]
-
-    def _marks(self, lines: list[str]) -> dict[int, list[tuple[int, int, str]]]:
-        """The words to colour (Carlo: names, places, directions, times stand out): from the lexicon by kind, then
-        directions, land words and times. Kept until the page or the width changes."""
-        key = (id(self.page()), self.w, len(lines))
-        if getattr(self, "_mark_key", None) == key:
-            return self._mark_cache
-        from .hud_panels import lexicon
-
-        lex = lexicon(self.world())
-        rules = [(_name_rx(n), KIND_STYLE.get(lex[n][2], "L")) for n in sorted(lex, key=len, reverse=True)] + WORD_MARKS
-        out: dict[int, list[tuple[int, int, str]]] = {}
-        for parts, style in _locate(lines, rules):
-            for li, a, b in parts:
-                out.setdefault(li, []).append((a, b, style))
-        self._mark_key, self._mark_cache = key, out
-        return out
+        words: dict[int, list[tuple[int, Mark]]] = {}
+        for li, line in enumerate(self._lines(explaining=True)):
+            for m in line.marks:
+                if m.kind in EXPLAINED:
+                    words.setdefault(m.word, []).append((li, m))
+        self.words = list(words.values())
 
     def _show_word(self) -> None:
-        li = self.words[self.explain][0]
+        li = self.words[self.explain][0][0]
         rows = self._text_rows()
         if li < self.scroll or li >= self.scroll + rows:
             self.scroll = max(0, li - rows // 2)
@@ -342,10 +332,13 @@ class Hud:
             self.explain = (self.explain - 1) % n
             self._show_word()
         elif k == "ENTER":
-            from .hud_panels import TextView
+            from .hud_panels import TextView, explain
 
-            title, detail, _kind = self.lex[self.words[self.explain][3]]
-            self.open(TextView(title, detail or "You know nothing more about it yet."))
+            pieces = self.words[self.explain]
+            m = pieces[0][1]
+            title, detail = explain(self.world(), m.kind, m.key)
+            said = " ".join(self._lines()[li].text[p.start:p.end] for li, p in pieces)
+            self.open(TextView(title or marks.cap(said), detail or "You know nothing more about it yet."))
 
     # --- drawing ------------------------------------------------------------------------------
     def screen_id(self) -> tuple:
@@ -369,7 +362,7 @@ class Hud:
         p = self.page()
         title = " · ".join(x for x in (p.phase, p.title) if x) or "READ THE SIGN"
         f.box(0, 0, self.w, self.h, title, "d")
-        f.put(2, 1, self.status()[: self.w - 4], "d")
+        f.line(2, 1, fit(self.status(), self.w - 4), "d")
         if self.journal_news():  # on the top border, out of the way of the status line
             news = " ✦ Journal updated (J) "
             f.put(self.w - 2 - len(news), 0, news, "a")
@@ -377,28 +370,16 @@ class Hud:
         rows = self._text_rows()
         lines = self._lines()
         self.scroll = max(0, min(self.scroll, max(0, len(lines) - rows)))
-        marks: dict[int, list[tuple[int, int, bool]]] = {}
+        styles: dict[int, str] = {}  # explaining: the words you can ask about stand out, the chosen one most
         if self.explain is not None:
-            for j, parts in enumerate(self.word_parts):
-                for li, a, b in parts:
-                    marks.setdefault(li, []).append((a, b, j == self.explain))
-        colours = self._marks(lines) if self.explain is None else {}
+            styles = {ps[0][1].word: "w" for ps in self.words}
+            chosen = self.words[self.explain]
+            styles[chosen[0][1].word] = "x"
+            lines = list(lines)
+            for n, (li, m) in enumerate(chosen):  # >the chosen word<, even when it is cut over two lines
+                lines[li] = _bracket(lines[li], m, n == 0, n == len(chosen) - 1)
         for i, line in enumerate(lines[self.scroll: self.scroll + rows]):
-            li = self.scroll + i
-            if li in marks:  # explaining: the words you can ask about, the chosen one marked
-                x, pos = 2, 0
-                for a, b, chosen in sorted(marks[li]):
-                    x = f.put(x, 3 + i, line[pos:a])
-                    x = f.put(x, 3 + i, f">{line[a:b]}<" if chosen else line[a:b], "x" if chosen else "w")
-                    pos = b
-                f.put(x, 3 + i, line[pos:])
-                continue
-            x, pos = 2, 0
-            for a, b, style in sorted(colours.get(li, [])):
-                x = f.put(x, 3 + i, line[pos:a])
-                x = f.put(x, 3 + i, line[a:b], style)
-                pos = b
-            f.put(x, 3 + i, line[pos:])
+            f.line(2, 3 + i, line, words=styles)
         if self.scroll > 0:
             f.put(self.w - 3, 3, "▲", "a")
         if self.scroll + rows < len(lines):
@@ -411,11 +392,7 @@ class Hud:
         first = max(0, min(self.sel - n + 1, len(ch) - n)) if self.sel >= n else 0
         for i, (lab, _run) in enumerate(ch[first: first + n]):
             j = first + i
-            mark = "▸ " if j == self.sel else "  "
-            text = mark + lab
-            if len(text) > self.w - 4:
-                text = text[: self.w - 5] + "…"
-            f.put(2, cy + 1 + i, text.ljust(self.w - 4), "r" if j == self.sel else "")
+            f.line(2, cy + 1 + i, fit(("▸ " if j == self.sel else "  ") + lab, self.w - 4), "r" if j == self.sel else "", self.w - 4)
         hint = "↑↓ next word · Enter what you know · Esc back" if self.explain is not None else HINTS
         f.put(2, self.h - 1, f" {hint} ", "k")
         for panel in self.panels:
@@ -445,50 +422,21 @@ class Hud:
             print(self.farewell)
 
 
-def _name_rx(name: str) -> re.Pattern:
-    """A name as it may stand in wrapped text: any run of spaces or a line break between its words."""
-    return re.compile(r"(?<![\w-])" + r"\s+".join(re.escape(w) for w in name.split()) + r"(?![\w-])", re.IGNORECASE)
+def _status(line: str) -> bool:
+    return bool(STATUS.match(marks.plain(line).strip()))
 
 
-def _locate(lines: list[str], rules: list[tuple[re.Pattern, object]]) -> list[tuple[list[tuple[int, int, int]], object]]:
-    """Find each rule's matches in the wrapped text as a whole (first rules win, no overlaps); every match comes back as
-    its pieces, one per line it touches: (line, start, end)."""
-    text = "\n".join(lines)
-    starts, pos = [], 0
-    for line in lines:
-        starts.append(pos)
-        pos += len(line) + 1
-    taken: list[tuple[int, int]] = []
-    out = []
-    for rx, tag in rules:
-        for m in rx.finditer(text):
-            a, b = m.start(), m.end()
-            if any(not (b <= x or a >= y) for x, y in taken):
-                continue
-            taken.append((a, b))
-            parts = []
-            for li, st in enumerate(starts):
-                end = st + len(lines[li])
-                lo, hi = max(a, st), min(b, end)
-                if lo < hi:
-                    seg = lines[li][lo - st:hi - st]
-                    lead = len(seg) - len(seg.lstrip())
-                    parts.append((li, lo - st + lead, hi - st))
-            out.append((parts, tag))
-    return out
+def _bracket(line: Line, m: Mark, first: bool, last: bool) -> Line:
+    """The line with ">" before the chosen word and "<" after it, the brackets in the word's own style (`first`, `last`:
+    whether the word starts, ends on this line)."""
+    grow = int(first) + int(last)
+    text = line.text[:m.start] + ">" * first + line.text[m.start:m.end] + "<" * last + line.text[m.end:]
+    ms = [Mark(m.start, m.end + grow, m.kind, m.key, m.word) if k == m else
+          k if k.end <= m.start else Mark(k.start + grow, k.end + grow, k.kind, k.key, k.word) for k in line.marks]
+    return Line(text, ms)
 
 
 MIN_W, MIN_H = 60, 20
-KIND_STYLE = {"plant": "P", "material": "P", "animal": "A", "people": "U", "place": "L", "other": "L", "sky": "a"}
-WORD_MARKS = [  # what else stands out in a text: directions, the land's features, times and spans
-    (re.compile(r"\b(?:north|south)(?:-?(?:east|west))?\b|\b(?:east|west)\b", re.IGNORECASE), "D"),
-    (re.compile(r"\b(?:hills?|mountains?|peaks?|ridges?|sea|ocean|lake|coast|shore|beach|river|stream|ford|road|"
-                r"plains?|grassland|forests?|woods?|swamps?|marsh|desert|dunes|sand|tundra|taiga|jungle|ruins?|villages?|towns?|"
-                r"signposts?|standing\s+stones?|camp)\b", re.IGNORECASE), "L"),
-    (re.compile(r"\b(?:about )?\d+(?:\.\d+)?h(?: \d+m)?\b|\b\d+m\b|\b\d+:\d\d\b|\b\d+ days?\b"), "T"),
-]
-
-
 def _too_small(w: int, h: int) -> str:
     """What a window too small for the HUD shows instead of a broken frame."""
     msg = [f"The window is {w}x{h}.", f"Make it at least {MIN_W}x{MIN_H}", "then press a key (Ctrl+C quits)."]

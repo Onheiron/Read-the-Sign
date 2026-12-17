@@ -15,8 +15,9 @@ from __future__ import annotations
 import math
 import random
 
-from . import items, rng
+from . import items, marks, rng
 from .cards import OTHER_SLOTS, RARITIES, SCALE
+from .codex import plant_ref
 from .game import Action, Scene, Write
 from .state import RunState
 
@@ -95,17 +96,17 @@ def _food(scene, source: str, rarity: str, r: random.Random) -> dict | None:
 
         weed = dominant(scene.world, scene.flora, scene.pos, "water") if scene.flora else None
         if weed is not None and f"poison:{weed.id}" not in scene.state.knowledge:
-            ref = scene.codex.ref(weed) if scene.codex is not None else weed.short()
-            return {"kind": "food", "rarity": rarity, "item": {"id": "food", "plant": weed.id, "name": f"{word} of {ref} from the river",
+            ref = plant_ref(scene.codex, weed)
+            return {"kind": "food", "rarity": rarity, "item": {"id": "food", "plant": weed.id, "name": marks.plain(f"{word} of {ref} from the river"),
                                                               "food": round(weed.food * scale), "safe": f"safe:{weed.id}" in scene.state.knowledge,
                                                               "uses": 1}}
     plants = [p for p in _plants(scene) if f"poison:{p.id}" not in scene.state.knowledge]
     if not plants or (source in PEOPLE and getattr(scene, "cycle", False)):
         return None
     p = r.choice(plants)
-    ref = scene.codex.ref(p) if scene.codex is not None else p.short()
+    ref = plant_ref(scene.codex, p)
     safe = f"safe:{p.id}" in scene.state.knowledge
-    return {"kind": "food", "rarity": rarity, "item": {"id": "food", "plant": p.id, "name": f"{word} of {ref}",
+    return {"kind": "food", "rarity": rarity, "item": {"id": "food", "plant": p.id, "name": marks.plain(f"{word} of {ref}"),
                                                       "food": round(p.food * scale), "safe": safe, "uses": 1}}
 
 
@@ -146,7 +147,7 @@ def _material(scene, source: str, rarity: str, r: random.Random) -> dict | None:
     name = m.name
     plant = next((p for p in scene.flora if p.id == m.source), None) if m.kind == "plant" else None
     if plant is not None and scene.codex is not None:
-        name = f"{scene.codex.ref(plant)} {m.name.split()[-1]}"  # called as the description calls the plant
+        name = marks.plain(f"{scene.codex.ref(plant)} {m.name.split()[-1]}")  # as the description calls the plant (data: plain)
     return {"kind": "material", "rarity": rarity,
             "item": {"id": "material", "mat": m.id, "name": name, "props": props, "rarity": rarity, "uses": 1}}
 
@@ -164,7 +165,7 @@ def _discovery(scene, rarity: str, r: random.Random, taken: set[str], source: st
             key = f"heard:{x},{y}:{scene.pos[0]},{scene.pos[1]}"
             if lm.kind in ("village", "town", "ruin") and not mind.knows_place(state, lm.pos) \
                     and mind.heard_from(state, lm.pos) is None and key not in taken:
-                d = world.direction_to(scene.pos, lm.pos) or "here"
+                d = world.bearing(scene.pos, lm.pos) or "here"
                 from .scenes import named
 
                 options.append(("heard", key, f"the charts mark {named(lm)} to the {d} (not how far, nor the way)"))
@@ -181,12 +182,12 @@ def _discovery(scene, rarity: str, r: random.Random, taken: set[str], source: st
     for p in (_plants(scene) if cyc else getattr(scene, "flora", [])):
         if f"safe:{p.id}" in state.knowledge or f"poison:{p.id}" in state.knowledge or f"lore:{p.id}" in taken:
             continue
-        ref = scene.codex.ref(p) if scene.codex is not None else p.short()
+        ref = plant_ref(scene.codex, p)
         options.append(("lore", f"lore:{p.id}", f"whether the {ref} are safe to eat"))
     for lm in world.landmarks.values() if (not cyc or source in PEOPLE) else []:
         key = f"gossip:{lm.pos[0]},{lm.pos[1]}"
         if lm.kind in ("village", "town", "ruin") and key not in state.knowledge and key not in taken and lm.pos != scene.pos:
-            d = world.direction_to(scene.pos, lm.pos) or "here"
+            d = world.bearing(scene.pos, lm.pos) or "here"
             options.append(("place", key, "the way to a " + ("ruin" if lm.kind == "ruin" else lm.kind) + f", to the {d}"))
     if level >= 1 and (not cyc or source in PEOPLE):
         for i, line in enumerate(world.chronicle):
@@ -252,7 +253,7 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
 def describe(opt: dict) -> str:
     if opt["kind"] == "food":
         it = opt["item"]
-        return f"Food: {it['name']} (+{it['food']} food{'' if it['safe'] else ', unknown'})"
+        return f"Food: {items.name(it)} (+{it['food']} food{'' if it['safe'] else ', unknown'})"
     if opt["kind"] == "material":
         return f"Material: {items.describe(opt['item'])}"
     if opt["kind"] == "tool":
@@ -334,12 +335,12 @@ def take(scene, opt: dict) -> None:
     if what == "lore":
         plant = next(p for p in scene.flora if p.id == key[5:])
         pack.learn_plant(state, plant, safe=plant.edible, codex=scene.codex)
-        ref = scene.codex.ref(plant) if scene.codex is not None else plant.short()
+        ref = plant_ref(scene.codex, plant)
         write(f"You learn that the {ref} are {'good to eat' if plant.edible else 'poison'}.")
     elif what == "place":
         x, y = map(int, key.split(":")[1].split(","))
         lm = world.landmarks[(x, y)]
-        d = world.direction_to(scene.pos, lm.pos) or "here"
+        d = world.bearing(scene.pos, lm.pos) or "here"
         far = "a long way" if math.dist(scene.pos, lm.pos) > 12 else "not far"
         what_place = f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the {lm.kind} of {lm.name}"
         write(f"You learn of {what_place}: it lies {far} to the {d}.")
@@ -347,7 +348,7 @@ def take(scene, opt: dict) -> None:
     elif what == "heard":
         x, y = map(int, key.split(":")[1].split(","))
         lm = world.landmarks[(x, y)]
-        d = world.direction_to(scene.pos, lm.pos) or "here"
+        d = world.bearing(scene.pos, lm.pos) or "here"
         write(f"The lander's charts mark {scene.kind_of(lm.pos)} to the {d}. They say nothing of how far, nor of the way.")
         scene._note(f"The charts mark {scene.kind_of(lm.pos)} to the {d}.")
     elif what == "story":
@@ -356,7 +357,7 @@ def take(scene, opt: dict) -> None:
         scene._note(f"History: {line}")
     elif what == "trail":
         x, y = map(int, key.split(":")[1].split(","))
-        d = world.direction_to(scene.pos, (x, y)) or "right here"
+        d = world.bearing(scene.pos, (x, y)) or "right here"
         dist = math.dist(scene.pos, (x, y))
         far = "close" if dist < 6 else "a day or two away" if dist < 16 else "far"
         write(f"You find signs of the way: what you seek lies to the {d}, {far}.")

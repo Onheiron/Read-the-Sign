@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import random
 
-from . import rng
+from . import marks, rng
 from .flora import Plant, dominant
 from .state import RunState
 
@@ -20,8 +20,15 @@ GROUND = ("grassland", "tundra", "swamp")
 SANDY = ("desert", "beach")
 
 
-def cap(text: str) -> str:
-    return text[0].upper() + text[1:] if text else text
+cap = marks.cap  # capitalise what you read, marks or not
+
+
+def plant_ref(codex, p: Plant) -> str:
+    """A plant as the text names it, marked as that plant: by its name once you have a body that knows it, else by its
+    look. The one place a plant's name is written in prose."""
+    if codex is not None:
+        return codex.ref(p)
+    return marks.tag("plant", p.id, p.short())
 
 
 class Codex:
@@ -55,7 +62,8 @@ class Codex:
         return w
 
     def add(self, key: str, title: str, line: str) -> None:
-        entry = self.state.codex.setdefault(key, {"title": title, "notes": []})
+        """An entry: its title is data (plain, it names the entry); its notes are prose and may carry marks."""
+        entry = self.state.codex.setdefault(key, {"title": marks.plain(title), "notes": []})
         if line and line not in entry["notes"]:
             entry["notes"].append(line)
 
@@ -80,7 +88,7 @@ class Codex:
 
         Seeing it is enough to put it in the encyclopedia, with its look and what it does."""
         self.meet(p)
-        return self.plant_name(p)
+        return marks.tag("plant", p.id, self.plant_name(p))
 
     def meet(self, p: Plant) -> str | None:
         """The first sight of a plant goes into the encyclopedia. Nothing is said: you know what it is."""
@@ -179,7 +187,7 @@ class Codex:
         if kind == "land" and tile is not None:
             main, _ = self.cover(tile)
             if subject in SANDY:
-                return (f"a stretch of {pl.sand}", True) if pl else None
+                return (f"a stretch of {marks.tag('land', subject, pl.sand)}", True) if pl else None
             if main is None:
                 return None
             if here:
@@ -187,8 +195,9 @@ class Codex:
             word = "wood" if subject in CANOPY else "plain" if subject in GROUND else "stretch"
             return r.choice([(f"a {word} of {self.ref(main)}", True), (self.ref(main), False)])
         if pl and kind == "water" and subject == "ocean":
-            return r.choice([f"the {pl.sea} sea", f"the {pl.sea} line of the sea"]), True
+            sea = marks.tag("land", "ocean", "sea")
+            return r.choice([f"the {pl.sea} {sea}", f"the {pl.sea} line of the {sea}"]), True
         if pl and kind == "relief":
-            return {"hills": (f"{pl.rock} hills", False), "mountain": (f"{pl.rock} mountains", False),
-                    "peak": (f"a lone {pl.rock} peak", True)}[subject]
+            word = {"hills": "hills", "mountain": "mountains", "peak": "peak"}[subject]
+            return (f"a lone {pl.rock} " if subject == "peak" else f"{pl.rock} ") + marks.tag("land", subject, word), subject == "peak"
         return None

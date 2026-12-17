@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import math
 
-from . import climate, items, mind
+from . import climate, items, marks, mind
 from .hud import Panel
-from .ui.frame import Frame, wrap
+from .ui.frame import Frame, fit, wrap
 
 TABS = ["Places", "Encyclopedia", "Quest", "Avatar", "Log"]
 
@@ -33,7 +33,7 @@ class TextView(Panel):
         rows = h - 2
         self.scroll = max(0, min(self.scroll, max(0, len(lines) - rows)))
         for i, line in enumerate(lines[self.scroll: self.scroll + rows]):
-            f.put(x + 2, y + 1 + i, line)
+            f.line(x + 2, y + 1 + i, line)
         if self.scroll + rows < len(lines):
             f.put(x + w - 12, y + h - 1, " ▼ more ", "a")
         f.put(x + 2, y + h - 1, " ↑↓ scroll · Esc back ", "k")
@@ -71,8 +71,7 @@ class ListView(Panel):
             self.top = self.sel - h + 1
         for i, (label, _d) in enumerate(es[self.top: self.top + h]):
             j = self.top + i
-            text = ("▸ " if j == self.sel else "  ") + label
-            f.put(x, y + i, (text[: w - 1] + "…" if len(text) > w else text).ljust(w), "r" if j == self.sel else "")
+            f.line(x, y + i, fit(("▸ " if j == self.sel else "  ") + label, w), "r" if j == self.sel else "", w)
 
     def list_key(self, k: str, hud, title: str) -> bool:
         es = self.entries(hud)
@@ -106,7 +105,7 @@ def places(ws) -> list[tuple[str, str]]:
             continue
         path = ws._plan(lm.pos)
         when = mind.say(*mind.guess(ws, path)) if path and mind.on() else (f"{ws._hours(path)}h" if path else "no way you know")
-        d = world.direction_to(ws.pos, lm.pos)
+        d = world.bearing(ws.pos, lm.pos)
         out.append((f"{ws.place_label(lm.pos)} — {when}, to the {d}", place_detail(ws, lm.pos)))
     for k in st.knowledge:  # places you were only told of: which way, not where (Carlo)
         if not k.startswith("heard:"):
@@ -159,7 +158,7 @@ def place_detail(ws, pos) -> str:
         path = ws._plan(tuple(pos))
         if path:
             hours, exact = mind.guess(ws, path) if mind.on() else (ws._hours(path), True)
-            lines.append(f"From here: {mind.say(hours, exact)} on foot, to the {world.direction_to(ws.pos, tuple(pos))}.")
+            lines.append(f"From here: {mind.say(hours, exact)} on foot, to the {world.bearing(ws.pos, tuple(pos))}.")
     name = ws.place_label(tuple(pos))
     legs = [g for g in st.legs if name in (g["a"], g["b"])]
     if legs:
@@ -180,25 +179,35 @@ def encyclopedia(ws) -> list[tuple[str, str]]:
     plant_ids = {p.id for p in ws.flora}
     for key, entry in st.codex.items():
         kind = "Plant" if key in plant_ids else "Animal" if key.startswith("animal:") else "Place" if key.startswith("place:") else "Other"
-        notes = list(entry["notes"])
-        if kind == "Plant":
-            if f"safe:{key}" in st.knowledge:
-                notes.append("Safe to eat.")
-            elif f"poison:{key}" in st.knowledge:
-                notes.append("Poison: do not eat.")
-            else:
-                notes.append("You do not know yet whether it is safe to eat.")
         if entry["title"].strip():
-            groups[kind].append((f"{kind}: {entry['title']}", "\n".join(notes)))
+            groups[kind].append((f"{kind}: {entry['title']}", codex_detail(ws, key)))
     mats = {}
     for it in st.inventory:
         if it["id"] == "material":
-            props = ", ".join(f"{p} {v}" for p, v in sorted(it["props"].items(), key=lambda kv: -kv[1]))
-            mats[it["name"]] = (f"Material: {it['name']}", f"{items.describe(it)}\nQualities: {props}.")
+            mats[it["name"]] = (f"Material: {it['name']}", material_detail(it))
     out = []
     for kind in ("Plant", "Animal", "Place", "Other"):
         out += sorted(groups[kind])
     return out + sorted(mats.values())
+
+
+def codex_detail(ws, key: str) -> str:
+    """An encyclopedia entry's notes, and for a plant whether you know it is safe to eat."""
+    st = ws.state
+    notes = list(st.codex[key]["notes"])
+    if key in {p.id for p in ws.flora}:
+        if f"safe:{key}" in st.knowledge:
+            notes.append("Safe to eat.")
+        elif f"poison:{key}" in st.knowledge:
+            notes.append("Poison: do not eat.")
+        else:
+            notes.append("You do not know yet whether it is safe to eat.")
+    return "\n".join(notes)
+
+
+def material_detail(it: dict) -> str:
+    props = ", ".join(f"{p} {v}" for p, v in sorted(it["props"].items(), key=lambda kv: -kv[1]))
+    return f"{items.describe(it)}\nQualities: {props}."
 
 
 def quest(ws) -> str:
@@ -243,35 +252,49 @@ def avatar(ws) -> str:
     return "\n".join(keep)
 
 
-def lexicon(ws) -> dict[str, tuple[str, str, str]]:
-    """The special words a text can hold, lowercase -> (title, what you know, kind): plants, animals, materials, peoples,
-    places, rivers. The kind gives the word its colour on screen."""
+def explain(ws, kind: str, key: str) -> tuple[str, str]:
+    """What you know of a marked word of the text (marks.py): its kind and key say what it is, nothing is guessed from
+    the word itself. (title, what you know)."""
     if ws is None:
-        return {}
-    out: dict[str, tuple[str, str, str]] = {}
-    for label, detail in encyclopedia(ws):
-        kind, title = label.split(": ", 1)
-        if title and not title.lower().startswith("the air"):
-            out[title.lower()] = (title, detail, kind.lower())
-    world = ws.world
-    for c in getattr(world, "cultures", []) or []:
+        return "", ""
+    world, st = ws.world, ws.state
+    if kind in ("plant", "animal"):
+        ck = key if kind == "plant" else f"animal:{key}"
+        entry = st.codex.get(ck)
+        if entry is None:
+            return "", "You know nothing more about it yet."
+        return entry["title"], codex_detail(ws, ck)
+    if kind == "material":
+        for it in st.inventory:
+            if it["id"] == "material" and (it.get("mat") or it["name"]) == key:
+                return items.name(it), material_detail(it)
+        return "", "You no longer carry it."
+    if kind == "people":
+        c = world.cultures[int(key)]
         lines = [f"{c.race.body}." if c.race.body else "", f"They live in {c.homes}." if c.homes else "",
                  f"They dress in {c.dress}." if c.dress else "", f"Their craft: {c.craft}." if c.craft else ""]
-        lines += [f"{x[0].upper()}{x[1:]}." for x in c.customs]
-        out[c.name.lower()] = (f"The {c.name}", "\n".join(x for x in lines if x), "people")
-    for lm in world.landmarks.values():
-        if lm.kind != "signpost" and lm.name and (mind.knows_place(ws.state, lm.pos) or mind.heard_from(ws.state, lm.pos)):
-            out[lm.name.lower()] = (ws.place_label(lm.pos), place_detail(ws, lm.pos), "place")
-    planet = getattr(world, "planet", None)
-    if planet is not None:  # the suns and moons of the sky
-        for star in planet.stars:
-            out.setdefault(star.name.lower(), (star.name, "A sun of this world.", "sky"))
-        for moon in planet.moons:
-            out.setdefault(moon.name.lower(), (moon.name, f"A {moon.colour} moon of this world.", "sky"))
-    for river in {r.name for r in getattr(world, "river_at", {}).values()}:
-        if river:
-            out.setdefault(river.lower(), (f"The {river}", "A river. Where you met it, you crossed it or walked its banks.", "place"))
-    return out
+        lines += [marks.cap(x) + "." for x in c.customs]
+        return f"The {c.name}", "\n".join(x for x in lines if x)
+    if kind == "place":
+        pos = tuple(map(int, key.split(",")))
+        return ws.place_label(pos), place_detail(ws, pos)
+    if kind == "river":
+        return f"The {key}", "A river. Where you met it, you crossed it or walked its banks."
+    if kind == "sky":
+        planet = world.planet
+        for star in planet.stars if planet else ():
+            if star.name == key:
+                return str(star.name), f"A sun of this world, its light {star.light}. {SUN_KIND[star.kind]}"
+        for moon in planet.moons if planet else ():
+            if moon.name == key:
+                return str(moon.name), f"A {moon.colour} moon of this world; it goes round in about {round(moon.month_days)} days."
+    return "", ""
+
+
+SUN_KIND = {"primary": "It is the sun this world circles: its noon is your noon.",
+            "close": "It is the other half of a close pair: it rises and sets a little before or after the main sun.",
+            "wide": "It is far: its rising drifts round the clock once a year, and for part of the year it lights the night."}
+EXPLAINED = ("plant", "animal", "material", "people", "place", "river", "sky")  # the kinds of word E can tell you about
 
 
 class Journal(ListView):
@@ -314,7 +337,7 @@ class Journal(ListView):
                 self.scroll = max(0, len(lines) - body_h)
             self.scroll = max(0, min(self.scroll, max(0, len(lines) - body_h)))
             for i, line in enumerate(lines[self.scroll: self.scroll + body_h]):
-                f.put(x + 2, body_y + i, line)
+                f.line(x + 2, body_y + i, line)
             hint = " ←→ tabs · ↑↓ scroll · Esc back "
         f.put(x + 2, y + h - 1, hint, "k")
 
@@ -436,11 +459,11 @@ class ItemView(TextView):
         f.box(x, y, w, h, self.title, "b")
         lines = wrap(self.text, w - 4)
         for i, line in enumerate(lines[: h - 6]):
-            f.put(x + 2, y + 1 + i, line)
+            f.line(x + 2, y + 1 + i, line)
         acts = self.acts(hud)
         top = y + h - 2 - len(acts)
         for i, (lab, _r) in enumerate(acts):
-            f.put(x + 2, top + i, (("▸ " if i == self.sel else "  ") + lab).ljust(w - 4), "r" if i == self.sel else "")
+            f.line(x + 2, top + i, fit(("▸ " if i == self.sel else "  ") + lab, w - 4), "r" if i == self.sel else "", w - 4)
         f.put(x + 2, y + h - 1, " ↑↓ choose · Enter do it · Esc back ", "k")
 
     def key(self, k: str, hud) -> None:

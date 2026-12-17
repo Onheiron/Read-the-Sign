@@ -12,7 +12,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import rng
+from . import marks, rng
 from .save import save_run
 from .state import RunState
 
@@ -22,8 +22,13 @@ UI = {"hud": False}  # True while the HUD (hud.py) runs: menus move to keys (P, 
 
 @dataclass
 class Action:
-    label: str
+    label: str  # prose: may carry marks (marks.py), the HUD colours them
     run: Callable[[], Scene | None]
+
+    @property
+    def plain(self) -> str:
+        """The label as it reads."""
+        return marks.plain(self.label)
 
 
 class Scene(ABC):
@@ -31,7 +36,7 @@ class Scene(ABC):
 
     def __init__(self, state: RunState, write: Write) -> None:
         self.state = state
-        self.write = write
+        self.write = marks.plain_writer(write)  # only a writer that asks for marks (the HUD) sees them
 
     def header(self) -> str | None:
         return None
@@ -91,7 +96,7 @@ class Game:
         self.after_run = after_run
         self.save_path = save_path
         self.read = read
-        self.write = write
+        self.write = marks.plain_writer(write)
         self.scene = scene or PlaceholderScene(state, write)
         self.running = True
 

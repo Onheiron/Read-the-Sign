@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import math
 
-from . import clock, cycle, features, rng
+from . import clock, cycle, features, marks, rng
 
 DARK = ("fog", "mist", "sandstorm", "snow", "ash")
 CANOPY = ("forest", "jungle", "taiga", "swamp")
@@ -80,7 +80,12 @@ def guess(scene, path, slow: float = 1.0) -> tuple[float, bool]:
 
 
 def say(hours: float, exact: bool) -> str:
-    """A time as you would say it: "9h" when you know it, "about 6h", "about 2 days" when you guess."""
+    """A time as you would say it: "9h" when you know it, "about 6h", "about 2 days" when you guess (marked as a time)."""
+    text = _say(hours, exact)
+    return marks.tag("time", text, text)
+
+
+def _say(hours: float, exact: bool) -> str:
     if exact:
         return f"{max(1, round(hours))}h"
     day = clock.day_length()
@@ -133,13 +138,15 @@ def where(scene, here: str) -> str:
     if not st.unsure:
         return ""
     hours = st.unsure * cycle.OPEN_HOURS
-    since = f", somewhere within {say(hours, False).removeprefix('about ')} of where you think" if hours >= 1 else ""
+    within = _say(hours, False).removeprefix("about ")
+    since = f", somewhere within {marks.tag('time', within, within)} of where you think" if hours >= 1 else ""
     last = f" The last place you were sure of was {st.last_sure}." if st.last_sure else ""
     return f"You are not sure where you are: {here}{since}.{last}"
 
 
 def note_leg(state, a: str, b: str, hours: float, sure: bool, how: str = "walked") -> None:
-    """A way you measured (or were told of): kept, newest first, one per pair of places."""
+    """A way you measured (or were told of): kept, newest first, one per pair of places (names kept plain: data)."""
+    a, b = marks.plain(a), marks.plain(b)
     if not a or not b or a == b:
         return
     state.legs = [g for g in state.legs if {g["a"], g["b"]} != {a, b}]

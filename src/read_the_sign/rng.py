@@ -11,6 +11,8 @@ import hashlib
 import random
 import secrets
 
+from . import marks
+
 MAX_SEED = 2**63 - 1
 
 
@@ -20,11 +22,12 @@ def new_seed() -> int:
 
 
 def derive_seed(seed: int, *names: str) -> int:
-    """A child seed for the stream at path `names` under `seed`."""
+    """A child seed for the stream at path `names` under `seed`. A path is data: the words in it count as they read,
+    without the marks of the prose they may come from (marks.py)."""
     h = hashlib.sha256(str(seed).encode())
     for name in names:
         h.update(b"/")
-        h.update(name.encode())
+        h.update(marks.plain(name).encode())
     return int.from_bytes(h.digest()[:8], "big") & MAX_SEED
 
 

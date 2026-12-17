@@ -2,7 +2,7 @@
 
 import math
 
-from read_the_sign import mind
+from read_the_sign import marks, mind
 from read_the_sign.scenes import WorldScene, start_scene
 from read_the_sign.state import RunState
 
@@ -22,10 +22,10 @@ def test_unknown_ground_is_a_guess_and_walked_ground_is_known():
                  key=lambda lm: math.dist(lm.pos, ws.pos))
     path = ws._plan(target.pos)
     hours, exact = mind.guess(ws, path)
-    assert not exact and hours > 0 and mind.say(hours, exact).startswith("about")
+    assert not exact and hours > 0 and marks.plain(mind.say(hours, exact)).startswith("about")
     ws.learn_tiles(path, walked=True)
     hours, exact = mind.guess(ws, path)
-    assert exact and not mind.say(hours, exact).startswith("about")
+    assert exact and not marks.plain(mind.say(hours, exact)).startswith("about")
 
 
 def test_lost_bearings_are_found_on_a_road_or_a_known_way():

@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 import random
 
-from . import questgen
+from . import marks, questgen
 from .fauna import Species
 from .state import RunState
 from .world import World
@@ -109,7 +109,7 @@ class Play:
             h = self.q.hows[hid]
             where = ""
             if h.act.pos is not None and math.dist(h.act.pos, pos) > NEAR:
-                d = World.direction_to(pos, h.act.pos)
+                d = World.bearing(pos, h.act.pos)
                 where = f", {round(math.dist(h.act.pos, pos))} leagues {d}"
             out.append(f"{h.text} [{h.stat}{where}]  -> {self.q.whats[self.what_of(hid)].text}")
         return out
@@ -139,7 +139,7 @@ class Play:
             used = self.covers(self.state.inventory, w.key[1:])
             if used:
                 self.state.qg_solved.append(wid)
-                lines.append(f"The {' and the '.join(m['name'] for m in used)} in your pack will do: {w.text[0].lower()}{w.text[1:]}, done.")
+                lines.append(f"The {' and the '.join(m['name'] for m in used)} in your pack will do: {marks.uncap(w.text)}, done.")
         return lines
 
     def material_item(self, h) -> dict | None:
@@ -171,5 +171,5 @@ class Play:
             lines.append(f"{h.text}: it fails, and there is no trying that again.")
             wid = self.what_of(hid)
             if self.what_lost(wid) and wid != self.q.root:
-                lines.append(f"There is no way left to {self.q.whats[wid].text[0].lower()}{self.q.whats[wid].text[1:]}.")
+                lines.append(f"There is no way left to {marks.uncap(self.q.whats[wid].text)}.")
         return lines

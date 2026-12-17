@@ -6,6 +6,7 @@ Use fresh random seeds every time.
 import tempfile
 import os, sys, random, pathlib, math; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 from read_the_sign import features, quest
+from read_the_sign.marks import plain as P
 from read_the_sign import mind as mind_mod
 from read_the_sign.state import RunState
 from read_the_sign.scenes import start_scene, WorldScene, EndingScene
@@ -17,7 +18,7 @@ from read_the_sign.cycle import EncounterScene
 out=[]; st=RunState(build_seed=int(sys.argv[1]), event_seed=int(sys.argv[2]), planet_history=sys.argv[4].split(",") if len(sys.argv)>4 else []); r=random.Random(int(sys.argv[2]))
 steps=[0]; MAX=int(sys.argv[3]); tries={}
 def read(_p):
-    sc=g.scene; labels=[a.label for a in g.all_actions()]; steps[0]+=1
+    sc=g.scene; labels=[a.plain for a in g.all_actions()]; steps[0]+=1
     def has(k): return next((l for l in labels if l.startswith(k)), None)
     pick=None
     if steps[0]>MAX: pick="Save and quit"
@@ -52,9 +53,9 @@ def read(_p):
     elif isinstance(sc,EncounterScene):
         rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
         rated=sorted((rank.get(l.rsplit(", ",1)[-1].rstrip("]"),9),l) for l in labels if l.endswith("]"))
-        event = sc.enc.title.startswith("Step ")
-        step1 = sc.enc.text == "What do you do here?"
-        chal=[l for l in labels for n in (sc.back.saga.here(tuple(st.pos)) if getattr(sc.back,"saga",None) else []) if l==n.text]
+        event = P(sc.enc.title).startswith("Step ")
+        step1 = P(sc.enc.text) == "What do you do here?"
+        chal=[l for l in labels for n in (sc.back.saga.here(tuple(st.pos)) if getattr(sc.back,"saga",None) else []) if l==P(n.text)]
         if step1:
             if st.food<=5 and has("Look for food"): pick=has("Look for food")
             elif st.energy<=3 or (st.hp<0.9*sc.back.character.hp_max and tries.get(("heal",st.turn//12),0)<1):
@@ -80,7 +81,7 @@ def read(_p):
         if pick: i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if sc.cycle:
             bare=lambda l: l.lstrip("↑↗→↘↓↙←↖· ")  # moves start with the arrow of their direction
-            ev=[l for l in labels if any(bare(l).startswith(f"Go to {sc.place_label(n.pos)}") for n in sc.saga.open_next() if n.pos)]
+            ev=[l for l in labels if any(bare(l).startswith(f"Go to {P(sc.place_label(n.pos))}") for n in sc.saga.open_next() if n.pos)]
             told=[n.pos for n in sc.saga.open_next() if n.pos and mind_mod.heard_from(st, n.pos) is not None]
             way=[l for l in labels if told and l[:1]==sc._arrow(told[0]) and not bare(l).startswith("Go back")]
             if ev and r.random()<0.85: pick=ev[0]
@@ -90,7 +91,7 @@ def read(_p):
                 pick=r.choice(m) if m else labels[0]
             i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if getattr(sc, "play", None) is not None:
-            qa=[l for l in labels for hid in sc.play.here(p) if l.startswith(sc.play.q.hows[hid].text + " [")]
+            qa=[l for l in labels for hid in sc.play.here(p) if l.startswith(P(sc.play.q.hows[hid].text) + " [")]
             rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
             qa.sort(key=lambda l: rank.get(l.split(", ")[-1].split("]")[0], 4))
             if qa: pick=qa[0]; i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
@@ -110,7 +111,7 @@ def read(_p):
                 tx,ty=min(spots, key=lambda t: math.dist(t,p))
                 best=min(sc._move_targets(sc.current()), key=lambda f: math.dist(f.pos,(tx,ty)), default=None)
                 if best is not None and math.dist(best.pos,(tx,ty)) < math.dist(p,(tx,ty)):
-                    m=[l for l in labels if l.startswith(sc._move_label(best))]
+                    m=[l for l in labels if l.startswith(P(sc._move_label(best)))]
                     if m: pick=m[0]
         if not pick and sc.story is not None:
             spawnpos={d["id"]:d["pos"] for d in sc.story.spawns}
@@ -120,7 +121,7 @@ def read(_p):
                 tx,ty=map(int,t.split(",")) if "," in t else spawnpos[t]
                 best=min(sc._move_targets(sc.current()), key=lambda f: math.dist(f.pos,(tx,ty)), default=None)
                 if best is not None and math.dist(best.pos,(tx,ty)) < math.dist(p,(tx,ty)):
-                    m=[l for l in labels if l.startswith(sc._move_label(best))]
+                    m=[l for l in labels if l.startswith(P(sc._move_label(best)))]
                     if m: pick=m[0]
         if not pick and st.attention>1 and len(st.rolls)<2 and r.random()<0.5: pick=has("Search around")
         if not pick and st.attention==0: pick=has("Sleep") or has("Rest")
@@ -134,4 +135,4 @@ print("\n".join(out))
 print("DONE", "saga level", (max([0]+st.saga_cleared) and len(st.saga_cleared)), "closed", st.saga_closed, "ending", st.ending, "title", st.title, "over", st.over, "day", __import__("read_the_sign.clock",fromlist=['x']).moment(st.turn).day)
 print("\n=== Encyclopedia at the end of the run ===")
 for e in sorted((v for k,v in st.codex.items() if not k.startswith("_")), key=lambda e: e["title"]):
-    print(f"* {e['title']}: " + " ".join(e["notes"]))
+    print(P(f"* {e['title']}: " + " ".join(e["notes"])))

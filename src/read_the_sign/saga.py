@@ -23,7 +23,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from . import questgen, rng
+from . import marks, questgen, rng
 from .fauna import Species
 from .world import World
 
@@ -137,7 +137,7 @@ def _sources(q, w) -> str:
     texts = [q.hows[h].text for h in w.hows if not q.hows[h].text.startswith("Bind")][:2]
     if not texts:
         return ""
-    said = " Word is that you could " + ", or ".join(t[0].lower() + t[1:] for t in texts) + "; anything like it will do."
+    said = " Word is that you could " + ", or ".join(marks.uncap(t) for t in texts) + "; anything like it will do."
     return re.sub(r"\ba ([aeiou])", r"an \1", said)
 
 
@@ -235,12 +235,12 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
                     text = re.sub(r"\bit\b", place, text, count=1)
                 elif up.act.target and re.match(r"\w+ it\b", text):  # "Hunt it down": say what "it" is
                     text = re.sub(r"\bit\b", up.act.target, text, count=1)
-                return f"to {text[0].lower()}{text[1:]}"
+                return f"to {marks.uncap(text)}"
             w = what_of[up.id]
-        return f"to {root.text[0].lower()}{root.text[1:]}"
+        return f"to {marks.uncap(root.text)}"
 
     def low(text: str) -> str:
-        return text[0].lower() + text[1:]
+        return marks.uncap(text)
 
     def chain_of(w) -> str:
         """Carlo: say why a step matters, all the way up to the goal. "Why: dig a new well upstream, to clean the poisoned
@@ -343,7 +343,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         for e in entries:
             first = e["ways"][0]
             have = e["key"][0] == "have"  # solved by what you carry, wherever you are
-            anyway = [] if have else [Way(f"Try it anyway: {first.text[0].lower()}{first.text[1:]}", first.stat, harder=ANYWAY)]
+            anyway = [] if have else [Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, harder=ANYWAY)]
             nid = len(nodes) + 1
             node = Node(nid, lv, e["text"], None if have else e["pos"] or _somewhere(world, anchor, r, prev), e["ways"] + anyway,
                         e["key"], e["purpose"], e["clue"], beasts=e.get("beasts", []))
@@ -434,11 +434,11 @@ class SagaPlay:
                     if key[0] != "have" or n.key[0] == "have":
                         continue
                     mats = Play.covers(st.inventory, key[1:])
-                    tag = f"useful:{n.id}:{w.text}"
+                    tag = marks.plain(f"useful:{n.id}:{w.text}")
                     if mats and tag not in st.claimed:
                         st.claimed.append(tag)
                         names = " and the ".join(m["name"] for m in mats)
-                        lines.append(f"The {names} you carry could help: {w.text[0].lower()}{w.text[1:]}.")
+                        lines.append(f"The {names} you carry could help: {marks.uncap(w.text)}.")
         return lines
 
     def use_of(self, item: dict) -> str:
@@ -449,7 +449,7 @@ class SagaPlay:
             for w in n.ways:
                 for key in w.needs:
                     if key[0] == "have" and Play.covers([item], key[1:]) and not Play.covers(self.state.inventory, key[1:]):
-                        return n.purpose if n.key[0] == "have" else f"to {w.text[0].lower()}{w.text[1:]}"
+                        return n.purpose if n.key[0] == "have" else f"to {marks.uncap(w.text)}"
         return ""
 
     def wanted(self) -> dict[str, Node]:
@@ -558,7 +558,7 @@ class SagaPlay:
                     lines += [f"  {n.clue}" for n in nxt] + [f"  {t}" for t in told]
         else:
             w = node.ways[way]
-            tried = w.text[0].lower() + w.text[1:]
+            tried = marks.uncap(w.text)
             tried = tried.removeprefix("try it anyway: ")
             if d == 1:
                 # a failure is a setback, not the end: nothing more to learn here, but the problem can be met elsewhere
@@ -571,8 +571,8 @@ class SagaPlay:
             left = [i for i in range(len(node.ways)) if not self.way_closed(node, i)]
             lines.append(f"You try to {tried}. {EPIC_TEXT.get(w.stat, 'It goes badly wrong.')}")
             lines.append("You will not try that again. " + ("You will have to find another way to "
-                         f"{node.text[0].lower()}{node.text[1:]}." if left else "There is no other way to "
-                         f"{node.text[0].lower()}{node.text[1:]} left to you."))
+                         f"{marks.uncap(node.text)}." if left else "There is no other way to "
+                         f"{marks.uncap(node.text)} left to you."))
             if d == 0:
                 from .cycle import epic
 
@@ -582,7 +582,7 @@ class SagaPlay:
                 if st.hp <= 0:
                     st.hp, st.over = 0, True
                     lines.append("It is too much. You fall and do not get up.")
-                    st.journal.append(f"Died trying to {node.text[0].lower()}{node.text[1:]}.")
+                    st.journal.append(f"Died trying to {marks.uncap(node.text)}.")
         return lines
 
     def _move(self, node: Node, scene) -> str:
@@ -604,7 +604,7 @@ class SagaPlay:
         pos = r.choice(same)
         node.pos = pos
         st.saga_moved = [m for m in st.saga_moved if not m.startswith(f"{node.id}:")] + [f"{node.id}:{pos[0]}:{pos[1]}"]
-        d = self.world.direction_to(scene.pos, pos)
+        d = self.world.bearing(scene.pos, pos)
         where = f"a spot further along the {river}" if river is not None else scene.place_label(pos)
         return f"{where}, to the {d}" if d else where
 

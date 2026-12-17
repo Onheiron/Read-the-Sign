@@ -27,7 +27,8 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, items, rng
+from . import clock, items, marks, rng
+from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
 from .game import Action, Scene, Write
@@ -44,12 +45,7 @@ ACT_HOURS = 3  # talking, searching, reading a stone
 WOODS = ("forest", "jungle", "taiga", "swamp")
 
 
-def plural(name: str) -> str:
-    if name.endswith(("s", "x", "sh", "ch")):
-        return name + "es"
-    if name.endswith("y") and name[-2:-1] not in "aeiou":
-        return name[:-1] + "ies"
-    return name + "s"
+plural = marks.plural
 
 
 # --- animals on the map -------------------------------------------------------
@@ -260,7 +256,7 @@ class EncounterScene(Scene):
             self._degree = 2
             nxt = self._resolve(o)
             if self.state.hp <= 0 and not self.state.over:
-                wound(self.back, 0, f"Died: {self.enc.title.lower()}.")
+                wound(self.back, 0, f"Died: {marks.lower(self.enc.title)}.")
             if (len(self.state.pending_finds) == finds_before and not self.state.over
                     and nxt is None and hasattr(self.back, "queue_find")):
                 # every SOLVE ends in a LOOT: richer for a good outcome, poorer for a bad one or for walking away
@@ -437,7 +433,7 @@ class Events:
             return None
 
         loud = self.has("lantern") + 2 * (self.material("resonant") >= 5)
-        d = self.world.direction_to(self.s.pos, tuple(pos))
+        d = self.world.bearing(self.s.pos, tuple(pos))
         where = f"to the {d}" if d else "right in front of you"
         return Encounter(f"A {name}", f"A {sp.size} {name} with {sp.coat} stands {where}, "
                                       "and it has seen something move. It is hungry and it is not afraid.", [
@@ -684,7 +680,7 @@ class Events:
 
     def sap(self) -> Encounter:
         plants = growing(self.world, self.s.flora, tuple(self.s.pos))
-        name = (self.s.codex.ref(plants[0]) if self.s.codex is not None else plants[0].short()) if plants else "the leaves"
+        name = plant_ref(self.s.codex, plants[0]) if plants else "the leaves"
 
         def wash(d: int):
             if d <= 1:
@@ -729,7 +725,7 @@ def starving(scene) -> Encounter:
     flora = {p.id: p for p in scene.flora}
 
     def name_of(p) -> str:
-        return scene.codex.ref(p) if scene.codex is not None else p.short()
+        return plant_ref(scene.codex, p)
 
     def eat_unknown(item: dict):
         def resolve(d: int):
@@ -737,16 +733,16 @@ def starving(scene) -> Encounter:
             st.inventory.remove(item)
             if plant is None or plant.edible:
                 st.food = min(10, st.food + item["food"])
-                scene.write(f"You eat the {item['name']}. It stays down. (+{item['food']} food)")
+                scene.write(f"You eat the {items.name(item)}. It stays down. (+{item['food']} food)")
                 if plant is not None:
                     pack.learn_plant(st, plant, safe=True, codex=scene.codex)
                 return
             if d >= 3:
-                scene.write(f"The first bite of {item['name']} numbs your tongue. You spit it out in time.")
+                scene.write(f"The first bite of {items.name(item)} numbs your tongue. You spit it out in time.")
             else:
                 harm = plant.harm + epic(scene, heavy=False) if d == 0 else plant.harm if d == 1 else max(1, plant.harm // 2)
                 st.food = min(10, st.food + 1)
-                scene.write(f"The {item['name']} burn in your throat. You retch and shake. (-{harm} health)")
+                scene.write(f"The {items.name(item)} burn in your throat. You retch and shake. (-{harm} health)")
                 wound(scene, harm, f"Poisoned by {plant.look()} on the road.")
             pack.learn_plant(st, plant, safe=False, codex=scene.codex)
             return
@@ -782,7 +778,7 @@ def starving(scene) -> Encounter:
         return run
 
     unknown = [i for i in st.inventory if i["id"] == "food" and not i.get("safe")]
-    opts = [Option(f"Taste the {i['name']}", "Smell", or_die(eat_unknown(i))) for i in unknown[:2]]
+    opts = [Option(f"Taste the {items.name(i)}", "Smell", or_die(eat_unknown(i))) for i in unknown[:2]]
     opts.append(Option("Forage along the way (2h)", "Smell", or_die(forage)))
     if any(True for _ in scene.herds_near(scene.pos, 4)):
         opts.append(Option("Hunt something (3h)", "Instinct", or_die(hunt), items.bonus(st.inventory, "snare"),
@@ -798,7 +794,7 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
     st = scene.state
 
     def name_of(p) -> str:
-        return scene.codex.ref(p) if scene.codex is not None else p.short()
+        return plant_ref(scene.codex, p)
 
     st.turn += 2
     plants = [p for p in scene.described_plants() if f"poison:{p.id}" not in st.knowledge]
@@ -890,10 +886,10 @@ def woken(scene, why: str) -> Encounter:
     def outcome(d: int):
         if d >= 2:
             scene.write(f"You drive {what} off into the dark, and sleep no more that night." if d < 4 else
-                        f"{what[0].upper()}{what[1:]} goes, and leaves its tracks behind: you learn its ways.")
+                        marks.cap(what) + " goes, and leaves its tracks behind: you learn its ways.")
             return
         n = epic(scene, heavy=bool(hunters)) if d == 0 else 2 + len(hunters)
-        scene.write(f"{what[0].upper()}{what[1:]} is on you before you are fully awake. (-{n} health)")
+        scene.write(marks.cap(what) + f" is on you before you are fully awake. (-{n} health)")
         wound(scene, n, f"Killed in your sleep by {what}.")
 
     return Encounter("Woken", f"{why} You wake: {what} is moving close.", [
@@ -915,7 +911,7 @@ def exhausted(scene) -> Encounter:
             what = f"A {scene.creature_word(hunters[0])}" if hunters else "Something"
             n = epic(scene)
             scene.write(f"{what} finds you in the dark. You wake under its weight, and fight it off half-blind. (-{n} health)")
-            wound(scene, n, f"Killed in your sleep by {what.lower()}.")
+            wound(scene, n, f"Killed in your sleep by {marks.lower(what)}.")
             if not st.over:
                 scene._sleep_outdoors(2)
             return
@@ -1045,7 +1041,7 @@ def stone_riddle(scene, lm) -> Encounter | None:
                 return
             scene.write(f"You say \"{word}\". The carving answers with a deep hum; a slab slides aside.")
             scene._note(f"The stone {lm.name} opened to the {c.name} word for {concept}, \"{word}\".")
-            scene.queue_find("ruin", f"riddle:{lm.name}", "Behind the slab lies an old hollow.", d - 2)
+            scene.queue_find("ruin", f"riddle:{lm.name!s}", "Behind the slab lies an old hollow.", d - 2)
             return
 
         return resolve
@@ -1098,7 +1094,7 @@ def challenge(scene, node) -> Encounter:
     people = node.key[1] if node.key[0] == "trust" and isinstance(node.key[1], int) else None
     text = f"{TIER_INTRO[node.tier]}{node.clue}"
     if node.twist:
-        text += f" And: {node.twist_text[0].lower()}{node.twist_text[1:]}"
+        text += f" And: {marks.uncap(node.twist_text)}"
     if not play.can_try(node, scene):
         def wait_night(d: int):
             for _ in range(48):
@@ -1145,7 +1141,7 @@ def gather(scene, plant) -> Encounter:
     from . import materials
 
     st = scene.state
-    name = scene.codex.ref(plant) if scene.codex is not None else plant.short()
+    name = plant_ref(scene.codex, plant)
 
     def pick(d: int):
         st.turn += ACT_HOURS
@@ -1165,7 +1161,7 @@ def gather(scene, plant) -> Encounter:
 
         if pack.add_item(st, scene.write, item):
             best = ", ".join(f"{p} {v}" for p, v in sorted(props.items(), key=lambda kv: -kv[1])[:3])
-            scene.write(f"You pack the {item['name']}: {best}.")
+            scene.write(f"You pack the {items.name(item)}: {best}.")
             if scene.codex is not None:
                 scene.codex.note(plant.id, f"Its {part}: {best}.")
 
@@ -1220,9 +1216,9 @@ def build(scene, item_id: str, prop: str, need: int, label: str) -> Encounter:
         rarity = "rare" if d == 4 else "uncommon" if d == 3 else "common"
         made = items.make(item_id, rarity)
         if pack.add_item(st, scene.write, made):
-            scene.write(f"From the {mat['name']} you make {items.with_article(made)}.")
+            scene.write(f"From the {items.name(mat)} you make {items.with_article(made)}.")
 
-    return Encounter(label, f"The {mat['name']} ({prop} {mat['props'][prop]}) could become something useful.",
+    return Encounter(label, f"The {items.name(mat)} ({prop} {mat['props'][prop]}) could become something useful.",
                      [Option(f"{label} ({ACT_HOURS}h)", "Craft", make), Option(f"Work it by feel ({ACT_HOURS}h)", "Agility", make, -2)])
 
 
@@ -1284,8 +1280,8 @@ def place_encounter(scene) -> Encounter | None:
     lm = scene.world.landmarks.get(scene.pos)
     if lm is not None and lm.kind in ("village", "town") and f"village:{lm.pos}" not in st.claimed and st.reputation <= 0:
         return village_greeting(scene, lm)
-    if lm is not None and lm.kind == "stone" and f"riddle-asked:{lm.name}" not in st.claimed:
-        st.claimed.append(f"riddle-asked:{lm.name}")
+    if lm is not None and lm.kind == "stone" and f"riddle-asked:{lm.name!s}" not in st.claimed:
+        st.claimed.append(f"riddle-asked:{lm.name!s}")
         enc = stone_riddle(scene, lm)
         if enc is not None:
             return enc
@@ -1313,7 +1309,7 @@ def place_encounter(scene) -> Encounter | None:
         extra.append(Option(what, None, _step2(scene, _k("ruin" if lm.kind == "ruin" else "lore", Encounter(lm.name, f"You stand before {lm.name}.", [
             Option(f"{what} ({ACT_HOURS}h)", stat, lambda d: _inspect_or_fall(scene, lm, d))])))))
     for p in scene.described_plants():
-        name = scene.codex.ref(p) if scene.codex is not None else p.short()
+        name = plant_ref(scene.codex, p)
         from . import materials
 
         use = scene.saga.use_of({"id": "material", "props": materials.of_plant(scene.world.seed, p).props}) if scene.saga else ""

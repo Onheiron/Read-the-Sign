@@ -12,6 +12,7 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 
+from . import marks
 from .cards import RARITIES, SCALE
 
 QUALITY = ["worn", "plain", "sturdy", "fine", "masterwork", "fabled"]
@@ -81,8 +82,10 @@ def roll_item(source: str, r: random.Random, luck: int = 0) -> dict:
 
 
 def name(item: dict) -> str:
-    if item["id"] in ("food", "material"):
-        return item["name"]
+    if item["id"] == "material":  # a material is something the text can tell you more of (its qualities)
+        return marks.Name(item["name"], "material", item.get("mat") or item["name"])
+    if item["id"] == "food":  # food picked from a plant is that plant
+        return marks.Name(item["name"], "plant", item["plant"]) if item.get("plant") else item["name"]
     d = BY_ID[item["id"]]
     return f"{QUALITY[RARITIES.index(item['rarity'])]} {d.name}"
 
@@ -90,9 +93,9 @@ def name(item: dict) -> str:
 def describe(item: dict) -> str:
     if item["id"] == "material":
         props = ", ".join(f"{p} {v}" for p, v in item["props"].items())
-        return f"{item['name']} ({props})"
+        return f"{name(item)} ({props})"
     if item["id"] == "food":
-        return f"{item['name']} (+{item['food']} food{'' if item.get('safe') else ', unknown'})"
+        return f"{name(item)} (+{item['food']} food{'' if item.get('safe') else ', unknown'})"
     d = BY_ID[item["id"]]
     left = f", {item['uses']} left" if d.uses else ""
     return f"{name(item)} ({d.text.format(n=amount(item['id'], item['rarity']))}{left})"

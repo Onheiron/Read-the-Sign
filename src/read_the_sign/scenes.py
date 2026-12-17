@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import math
 
-from . import climate, clock, cycle, features, finds, grammar, items, mind, pack, quest, questplay, rng, saga, survival
+from . import climate, clock, cycle, features, finds, grammar, items, marks, mind, pack, quest, questplay, rng, saga, survival
 from . import game as game_mod
 from .character import Character
-from .codex import Codex
+from .codex import Codex, plant_ref
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
 from .flora import generate_flora, growing
 from .game import Action, Scene, Write
@@ -26,6 +26,8 @@ def named(lm) -> str:
         return f"the standing stone {lm.name}"
     return f"the {lm.kind} of {lm.name}"
 
+
+NOUN = {"stone": "standing stone"}  # what a landmark is called before you know its name
 
 ARROWS = {"north": "↑", "northeast": "↗", "east": "→", "southeast": "↘", "south": "↓", "southwest": "↙", "west": "←",
           "northwest": "↖"}
@@ -182,7 +184,8 @@ def _span(hours: float) -> str:
     """A stretch of time as the log tells it: "1h 30m", "45m", "3h"."""
     m = max(1, round(hours * 60))
     h, m = divmod(m, 60)
-    return f"{h}h {m:02d}m" if h and m else f"{h}h" if h else f"{m}m"
+    text = f"{h}h {m:02d}m" if h and m else f"{h}h" if h else f"{m}m"
+    return marks.tag("time", text, text)
 
 
 STOPS = {"Lost": "you lose your way", "Sick": "you fall sick", "Exhausted": "you are too tired to go on",
@@ -195,9 +198,10 @@ def _stops(title: str) -> str:
     """Why a trip stops, in words that agree: "robbers stop you", "the Lebud stops you", "you lose your way"."""
     if title in STOPS:
         return STOPS[title]
-    words = title.split()
+    read = marks.plain(title)  # how it reads decides the grammar; the title keeps its marks
+    words = read.split()
     plural = words[-1].endswith("s") and not words[-1].endswith("ss") and words[0].lower() not in ("a", "an")
-    name = title if title[:1].isupper() and words[0] not in ("A", "An", "The") and len(words) == 1 and not plural else title[0].lower() + title[1:]
+    name = title if read[:1].isupper() and words[0] not in ("A", "An", "The") and len(words) == 1 and not plural else marks.uncap(title)
     return f"{name} {'stop' if plural else 'stops'} you"
 
 
@@ -395,7 +399,7 @@ class WorldScene(Scene):
         lit = period == "night" and planet.second_light(self.state.turn, clock._offset) is not None
         suns = ",".join(st.name for st in planet.suns_up(self.state.turn, clock._offset))
         plants = self._plants_line()
-        key = f"{period}|{weather}|{suns}|{lit}|{plants}|{season}"
+        key = marks.plain(f"{period}|{weather}|{suns}|{lit}|{plants}|{season}")  # data: what was seen, without marks
         out = []
         changes = planet.changes(self.state.turn, clock._offset)
         if key != self.state.sky_seen or changes:
@@ -404,7 +408,7 @@ class WorldScene(Scene):
             out.append(planet.sky_sentence(period, weather, self.state.turn, r, clock._offset))
             if season != old_season:
                 out.append(f"It is {season}.")
-            if plants and plants != old_plants:
+            if plants and marks.plain(plants) != old_plants:
                 out.append(plants)
             self.state.sky_seen = key
         if self.codex is not None and not self.codex.known("air"):
@@ -434,14 +438,14 @@ class WorldScene(Scene):
                 main = self.world.cultures[lm.peoples[0]] if lm.peoples else None
                 homes = f", among {main.homes}" if main else ""
                 return r.choice([f"You are in {lm.name}{homes}.", f"You are back in the {'streets' if lm.kind == 'town' else 'lanes'} of {lm.name}."])
-            what = {"ruin": f"the ruin of {lm.name}", "stone": "the standing stone", "signpost": "the signpost"}[lm.kind]
+            what = f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the {marks.tag('place', key.split(':', 1)[1], NOUN.get(lm.kind, lm.kind))}"
             return f"You are at {what}."
         if lm.kind in SETTLEMENTS and lm.peoples:
             text = grammar.settlement_here(lm, self.world, r)
         else:
-            from .narration import LANDMARK_HERE
+            from .narration import landmark_here
 
-            text = LANDMARK_HERE[lm.kind]
+            text = landmark_here(lm.kind, lm.pos)
         if self.codex is not None:
             title = lm.name if lm.kind in SETTLEMENTS or lm.kind == "ruin" else f"A {lm.kind}"
             self.codex.add(key, title, text if not lm.story else f"{text} {lm.story}")
@@ -477,7 +481,7 @@ class WorldScene(Scene):
         return path
 
     def _h(self, hours: int) -> str:
-        return f" ({hours}h)" if self.survive else ""
+        return f" ({marks.tag('time', f'{hours}h', f'{hours}h')})" if self.survive else ""
 
     def _time_label(self, path) -> str:
         """What CHOOSE says a way takes: what you believe (mind.py), or the true time without the mental map."""
@@ -599,7 +603,7 @@ class WorldScene(Scene):
             if f.distance <= 1.5:
                 out.append(Action(f"Attack the {name}", self._attack(f.data["creature"])))
             else:
-                where = "" if self.survive else f" to the {f.direction}"
+                where = "" if self.survive else f" to the {marks.direction(f.direction)}"
                 out.append(Action(f"Approach the {name}{where}{self._h(self._hours(self._plan(f.pos)))}",
                                   self._approach(f.data["creature"])))
             if not f.data["known"]:
@@ -614,7 +618,7 @@ class WorldScene(Scene):
                 out.append(Action(f"Follow the road {d}{self._h(self._hours([nxt] * ROAD_STEPS, road=True))}", self._follow_road(nxt)))
         for f in facts:
             if f.kind == "traveller" and f.distance <= 6:
-                where = "" if self.survive else f" to the {f.direction}"
+                where = "" if self.survive else f" to the {marks.direction(f.direction)}"
                 out.append(Action(f"Meet the {f.data['short']}{where}{self._h(self.act_hours)}", self._meet(f.data["tid"])))
 
         moves = self._move_targets(facts)
@@ -638,7 +642,7 @@ class WorldScene(Scene):
             out.append(Action("Wander", self._wander))
         pull = self._pull_target()
         if pull:
-            d = self.world.direction_to(self.pos, pull)
+            d = self.world.bearing(self.pos, pull)
             if d:
                 label = "Follow the fragments' pull" if self.survive else f"Follow the fragments' pull, {d}"
                 out.append(Action(f"{label}{self._h(self._hours(self._plan(pull)))}", self._travel(pull)))
@@ -671,13 +675,14 @@ class WorldScene(Scene):
             return
         self.state.known_species.append(sp.id)
         when = sp.active if sp.active != "any" else "day and night"
-        self.codex.add(f"animal:{sp.id}", self._creature_name(sp).capitalize(),
+        self.codex.add(f"animal:{sp.id}", marks.plain(self._creature_name(sp)).capitalize(),
                        f"{sp.look().capitalize()}; {sp.temperament}; active by {when}.")
 
     def _creature_name(self, sp) -> str:
+        """An animal as the text names it, marked as that animal: the one place its name is written in prose."""
         if self.codex is not None and sp.id != "machine":
-            return self.codex.word(f"animal:{sp.id}")
-        return sp.name
+            return marks.tag("animal", sp.id, self.codex.word(f"animal:{sp.id}"))
+        return marks.tag("animal", sp.id, sp.name)
 
     def _move_label(self, f: Fact) -> str:
         """A short, direct move: where you go, not which way."""
@@ -687,14 +692,14 @@ class WorldScene(Scene):
             lm = self.world.landmarks.get(f.pos)
             if lm is not None and lm.kind in SETTLEMENTS:
                 known = f"place:{lm.pos[0]},{lm.pos[1]}" in self.state.codex
-                return f"Walk to {lm.name}" if known else f"Walk to the {lm.kind}"
+                return f"Walk to {lm.name}" if known else f"Walk to the {name}"
             return f"Go to the {name}"
         if f.kind == "relief":
-            return "Reach the hills" if f.subject == "hills" else f"Climb the {name}"
+            return f"Reach the {name}" if f.subject == "hills" else f"Climb the {name}"
         if f.kind == "river":
-            return f"Go to the {f.subject}" if f.subject else "Go to the river"
+            return f"Go to the {f.subject}" if f.subject else f"Go to the {name}"
         if f.kind == "road":
-            return "Go to the road"
+            return f"Go to the {name}"
         if f.subject == here:
             return f"Go deeper into the {name}"
         if f.subject in ("forest", "jungle", "taiga"):
@@ -707,6 +712,7 @@ class WorldScene(Scene):
 
     def queue_find(self, source: str, key: str, intro: str, shift: int = 0) -> None:
         """A find waits to be opened (once per key): its rarity is rolled now, moved by how well you did."""
+        key = marks.plain(key)  # a key is data: the names in it are plain words
         if key in self.state.claimed:
             return
         self.state.claimed.append(key)
@@ -742,7 +748,7 @@ class WorldScene(Scene):
             food = pack.food_from_plant(p, self.state, self.codex)
             if pack.add_item(self.state, self.write, food):
                 tag = "" if food["safe"] else ", not sure it is safe"
-                self.write(f"Loot: {food['name']} (+{food['food']} food{tag}).")
+                self.write(f"Loot: {items.name(food)} (+{food['food']} food{tag}).")
             return
         near = self.pos in self.world.roads or any(math.dist(self.pos, p) <= 2 for p in self.world.landmarks)
         if self.loot and r.random() < (0.12 if near else 0.05) + luck / 2:
@@ -795,7 +801,7 @@ class WorldScene(Scene):
         if not plants or r.random() > chance + luck:
             return
         p = r.choice(plants)
-        name = self.codex.ref(p) if self.codex else p.short()
+        name = plant_ref(self.codex, p)
         self.write(f"As you go you pick some {name}: they look like they could be eaten.")
         pack.add_item(self.state, self.write, pack.food_from_plant(p, self.state, self.codex))
 
@@ -886,13 +892,13 @@ class WorldScene(Scene):
         if lm is not None and lm.kind != "signpost":
             if mind.knows_place(self.state, pos) or mind.heard_from(self.state, pos) is not None:
                 return f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the stone {lm.name}" if lm.kind == "stone" else lm.name
-            return f"the {lm.kind}"
+            return f"the {marks.tag('place', f'{pos[0]},{pos[1]}', NOUN.get(lm.kind, lm.kind))}"
         biome = self.world.biome_at(*pos)
         if self.codex is not None and biome in ("forest", "jungle", "taiga", "grassland", "tundra", "swamp"):
             main, _ = self.codex.cover(pos)
             if main is not None:
                 return f"the {self.codex.ref(main)}"
-        return f"the {biome}"
+        return f"the {marks.tag('land', biome, biome)}"
 
     def _arrow(self, target) -> str:
         """Which way a place lies, as an arrow (Carlo: on every move, all eight directions, no words)."""
@@ -908,18 +914,19 @@ class WorldScene(Scene):
         if lm is not None and lm.kind != "signpost":
             if lm.name and (mind.knows_place(self.state, lm.pos) or mind.heard_from(self.state, lm.pos) is not None):
                 return named(lm)
-            return {"stone": "a standing stone", "ruin": "a ruin"}.get(lm.kind, f"a {lm.kind}")
-        return f"a place in the {self.world.biome_at(*pos)}"
+            return f"a {marks.tag('place', f'{lm.pos[0]},{lm.pos[1]}', NOUN.get(lm.kind, lm.kind))}"
+        biome = self.world.biome_at(*pos)
+        return f"a place in the {marks.tag('land', biome, biome)}"
 
     def where_text(self, pos) -> str:
         """Where a place is, as far as you know: in sight or known, only which way, or nothing."""
         if self.located(pos):
-            d = self.world.direction_to(self.pos, tuple(pos))
+            d = self.world.bearing(self.pos, tuple(pos))
             return f"{self.place_label(tuple(pos))}, to the {d}" if d else "right here"
         origin = mind.heard_from(self.state, pos)
         if origin is None:
             return "you do not know where"
-        d = self.world.direction_to(origin, tuple(pos)) or "here"
+        d = self.world.bearing(origin, tuple(pos)) or "here"
         of = "" if origin == self.pos else f" of {self.place_label(origin)}"
         return f"somewhere to the {d}{of}; you do not know where"
 
@@ -931,8 +938,8 @@ class WorldScene(Scene):
         for n in self.saga.open_next():
             if n.pos is None or self.located(n.pos) or not mind.hear(self.state, n.pos, self.pos):
                 continue
-            d = self.world.direction_to(self.pos, n.pos) or "here"
-            out.append(f"{self.kind_of(n.pos)[0].upper()}{self.kind_of(n.pos)[1:]} to the {d} has to do with the way on; "
+            d = self.world.bearing(self.pos, n.pos) or "here"
+            out.append(marks.cap(self.kind_of(n.pos)) + f" to the {d} has to do with the way on; "
                        "you do not know how far.")
         return out
 
@@ -988,7 +995,7 @@ class WorldScene(Scene):
         same: set[tuple[str, str]] = set()  # one move per arrow and destination: no "Reach the hills" and "Walk into the hills" both
         kept = []
         for label, target, name in out:
-            key = (self._arrow(target), name.lower())
+            key = (self._arrow(target), marks.plain(name).lower())  # the destination as it reads
             if key in same and not label.startswith(("Go back", "Go to")):
                 continue
             same.add(key)
@@ -1020,7 +1027,8 @@ class WorldScene(Scene):
         return [p for p in ((main,) if night else (main, under)) if p is not None]
 
     def place_title(self) -> str:
-        return self.place_label(self.pos)[4:].capitalize() if self.place_label(self.pos).startswith("the ") else self.place_label(self.pos)
+        label = self.place_label(self.pos)
+        return marks.cap(label.removeprefix("the "))
 
     def _quest_try(self, hid: int):
         def run() -> None:
@@ -1033,7 +1041,7 @@ class WorldScene(Scene):
                 self._note(line)
             got = self.play.material_item(self.play.q.hows[hid])
             if got is not None and len(self.state.qg_solved) > ok_before and pack.add_item(self.state, self.write, got):
-                self.write(f"You pack the {got['name']} ({items.describe(got).split('(', 1)[1]}.")
+                self.write(f"You pack the {items.name(got)} ({items.describe(got).split('(', 1)[1]}.")
             for line in self.play.check_pack():
                 self.write(line)
                 self._note(line)
@@ -1319,7 +1327,7 @@ class WorldScene(Scene):
         return self._creature_name(sp)
 
     def place_words(self, pos) -> str:
-        d = self.world.direction_to(self.pos, pos)
+        d = self.world.bearing(self.pos, pos)
         biome = self.world.biome_at(*pos)
         return f"the {biome}" + (f" to the {d}" if d else "")
 
@@ -1365,7 +1373,8 @@ class WorldScene(Scene):
 
         def at(hours: float) -> str:  # the exact time into the trip, as h:mm: each line starts where the last one ended
             m = round(hours * 60)
-            return f"  {m // 60:>3}:{m % 60:02d}  "
+            text = f"{m // 60}:{m % 60:02d}"
+            return "  " + " " * (6 - len(text)) + marks.tag("time", text, text) + "  "
 
         thinking = self.cycle and mind.on()
         before = set(self._walked)  # the ways you knew before this trip: walking one again tells you where you are
@@ -1507,7 +1516,7 @@ class WorldScene(Scene):
     def _step_words(self, tile, prev) -> str:
         """One step of the way, in a few words: where you go and over what."""
         w = self.world
-        d = w.direction_to(tuple(prev), tuple(tile)) or "on"
+        d = w.bearing(tuple(prev), tuple(tile)) or "on"
         lm = w.landmarks.get(tuple(tile))
         if lm is not None and lm.kind in SETTLEMENTS:
             ground = f"through {lm.name}"
@@ -1516,13 +1525,13 @@ class WorldScene(Scene):
         elif tuple(tile) in w.camps:
             ground = "past a camp by the road"
         elif tuple(tile) in w.roads:
-            ground = f"along the road through the {w.biome_at(*tile)}"
+            ground = f"along the road through the {marks.tag('land', w.biome_at(*tile), w.biome_at(*tile))}"
         else:
-            ground = f"across the {w.biome_at(*tile)}"
+            ground = f"across the {marks.tag('land', w.biome_at(*tile), w.biome_at(*tile))}"
         river = w.river_at.get(tuple(tile))
         if river is not None and tuple(tile) not in w.roads:
             ground += f", wading the {river.name}"
-        return f"{d.capitalize()}, {ground}"
+        return marks.cap(f"{d}, {ground}")
 
     def _rest_spot(self, tile, known_only: bool = False) -> str:
         """A place to eat and sleep safely: a village or town, or a camp by the road ("" if none)."""
@@ -1544,7 +1553,7 @@ class WorldScene(Scene):
         if tuple(pos) in self.world.camps:
             return "a camp by the road"
         name = self.place_label(tuple(pos))
-        return f"{name} ({self.world.direction_to(self.world.start, tuple(pos))} of your lander)" if name else ""
+        return f"{name} ({self.world.bearing(self.world.start, tuple(pos))} of your lander)" if name else ""
 
     def _bearings(self, tile, before: set[int], i: int) -> list[str]:
         """mind.py: on each step you may lose your bearings (trees, night, fog) or find them again."""
@@ -1578,8 +1587,8 @@ class WorldScene(Scene):
             if mind.knows_place(st, lm.pos):
                 continue
             st.knowledge.append(f"noted:{lm.pos[0]},{lm.pos[1]}")
-            what = {"village": "a village", "town": "a town", "ruin": "a ruin", "stone": "a standing stone"}.get(lm.kind, f"a {lm.kind}")
-            out.append(f"You note {what} to the {self.world.direction_to(tile, lm.pos)}.")
+            what = marks.tag("place", f"{lm.pos[0]},{lm.pos[1]}", NOUN.get(lm.kind, lm.kind))
+            out.append(f"You note a {what} to the {self.world.bearing(tile, lm.pos)}.")
         lm = self.world.landmarks.get(tuple(tile))
         if lm is not None and lm.kind == "signpost" and lm.points_to and f"sign-read:{lm.pos}" not in st.claimed:
             st.claimed.append(f"sign-read:{lm.pos}")
@@ -1593,7 +1602,7 @@ class WorldScene(Scene):
         if r.random() + 0.08 * self.character.mod("Intellect") < 0.45:
             return "You pass a signpost, but its letters mean nothing to you."
         name = self._target_name(lm)
-        d = self.world.direction_to(lm.pos, lm.points_to)
+        d = self.world.bearing(lm.pos, lm.points_to)
         x, y = lm.points_to
         if f"gossip:{x},{y}" not in st.knowledge:
             st.knowledge.append(f"gossip:{x},{y}")
@@ -1648,7 +1657,7 @@ class WorldScene(Scene):
         out: list[str] = []
         here = growing(self.world, self.flora, tuple(tile))
         for p in here:
-            name = self.codex.ref(p) if self.codex is not None else p.short()
+            name = plant_ref(self.codex, p)
             safe = f"safe:{p.id}" in st.knowledge and p.edible
             if safe and st.food < survival.FULL:
                 st.food = min(survival.FULL, st.food + p.food)
@@ -1665,7 +1674,7 @@ class WorldScene(Scene):
                 if st.food <= 6 and (same > 1 or item.get("plant") in grows):
                     st.inventory.remove(item)
                     st.food = min(survival.FULL, st.food + item["food"])
-                    out.append(f"You eat the {item['name']}, knowing where to find more.")
+                    out.append(f"You eat the {items.name(item)}, knowing where to find more.")
         return out
 
     def _quarry(self, tile) -> cycle.Encounter | None:
@@ -1723,7 +1732,7 @@ class WorldScene(Scene):
             for n in sorted(nxt, key=lambda n: math.dist(n.pos, self.pos))[:3]:
                 path = self._plan(n.pos)
                 if path:
-                    out.append(Action(f"Set out to {n.text[0].lower()}{n.text[1:]}{self._time_label(path)}",
+                    out.append(Action(f"Set out to {marks.uncap(n.text)}{self._time_label(path)}",
                                       self._travel(n.pos, "the place")))
         if self.play is not None:
             spots = []
@@ -1735,7 +1744,7 @@ class WorldScene(Scene):
             for h in spots[:2]:
                 path = self._plan(h.act.pos)
                 if path:
-                    out.append(Action(f"Set out to {h.text[0].lower()}{h.text[1:]}{self._h(self._hours(path))}",
+                    out.append(Action(f"Set out to {marks.uncap(h.text)}{self._h(self._hours(path))}",
                                       self._travel(h.act.pos, "the place")))
         return out
 
@@ -1743,11 +1752,11 @@ class WorldScene(Scene):
         """What you see as you pass: herds near the way, plants you walk through."""
         for h, sp, p in self.herds_near(tile, 3):
             if h.id not in herds and sp.temperament != "aggressive":
-                name = self._creature_name(sp) if sp.id in self.state.known_species else sp.short()
+                name = self._creature_name(sp) if sp.id in self.state.known_species else marks.tag("animal", sp.id, sp.short())
                 herds[h.id] = f"{h.count} {cycle.plural(name)} in the {self.world.biome_at(*p)}" if h.count > 1 else f"a {name} in the {self.world.biome_at(*p)}"
         for pl in growing(self.world, self.flora, tile):
             if pl.id not in plants and len(plants) < 4:
-                plants[pl.id] = f"{self.codex.ref(pl) if self.codex else pl.short()} growing in the {self.world.biome_at(*tile)}"
+                plants[pl.id] = f"{plant_ref(self.codex, pl)} growing in the {self.world.biome_at(*tile)}"
 
     def _spawn_story_creatures(self) -> None:
         """Story creatures (a guardian, silver hunters) appear when you come near their lair."""
@@ -1789,7 +1798,7 @@ class WorldScene(Scene):
                 d = self.world.direction_to(self.pos, n)
                 if d and d not in seen_dirs:
                     seen_dirs.add(d)
-                    out.append((d, n))
+                    out.append((marks.direction(d), n))
         return out[:3]
 
     def _follow_road(self, first: tuple[int, int]):
@@ -1852,7 +1861,7 @@ class WorldScene(Scene):
                   if lm.kind in SETTLEMENTS | {"ruin"} and lm.name not in " ".join(self.state.journal)]
         if unseen and r.random() < 0.7:
             lm = r.choice(unseen)
-            d = self.world.direction_to(self.pos, lm.pos) or "here"
+            d = self.world.bearing(self.pos, lm.pos) or "here"
             what = "the ruin of" if lm.kind == "ruin" else f"the {lm.kind} of"
             self.write(f"They tell you of {what} {lm.name}, to the {d}.")
             self._note(f"Travellers spoke of {what} {lm.name}, to the {d}.")
@@ -1996,7 +2005,7 @@ class WorldScene(Scene):
             self.write("They have no more stories you have not heard.")
             return
         ruin = min(ruins, key=lambda x: math.dist(self.pos, x.pos))
-        d = self.world.direction_to(self.pos, ruin.pos)
+        d = self.world.bearing(self.pos, ruin.pos)
         self.write(f"An old woman tells you of the ruin of {ruin.name}, somewhere to the {d}. Nobody goes there anymore.")
         self._note(f"In {lm.name} they speak of the ruin {ruin.name}, to the {d}.")
 
@@ -2090,7 +2099,7 @@ class WorldScene(Scene):
         x, y = self.pos
         t = (x + dx, y + dy)
         if self.world.inside(*t):
-            self._dest_name = f"the {self.world.biome_at(*t)} to the {self.world.direction_to(self.pos, t)}"
+            self._dest_name = f"the {self.world.biome_at(*t)} to the {self.world.bearing(self.pos, t)}"
         return self._walk([t])
 
     def _inspect(self) -> Scene | None:
@@ -2104,9 +2113,10 @@ class WorldScene(Scene):
         if lm.kind == "signpost":
             text = lang.translate(lm.inscription)
             self.write(f'The arm reads: "{text}".')
-            known = any(line.startswith("A signpost points") and line.endswith(f"{self._target_name(lm)}.") for line in self.state.journal)
+            known = any(marks.plain(line).startswith("A signpost points") and marks.plain(line).endswith(f"{self._target_name(lm)!s}.")
+                        for line in self.state.journal)
             if known or r.random() + 0.08 * c.mod("Intellect") >= 0.5:
-                d = self.world.direction_to(lm.pos, lm.points_to) if lm.points_to else "nowhere"
+                d = self.world.bearing(lm.pos, lm.points_to) if lm.points_to else "nowhere"
                 name = self._target_name(lm)
                 kind = lm.inscription[0] if lm.inscription else "ruin"
                 self.write(f"You puzzle it out: it points {d}, toward a {kind} called {name}.")

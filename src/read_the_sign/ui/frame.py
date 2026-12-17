@@ -1,14 +1,20 @@
 """A frame of character cells with a style each; drawn whole, every time (no scrolling text).
 
 Styles: "" plain, "b" bold, "d" dim, "r" reversed (the selection), "t" title, "k" key hints, "w" a special word,
-"x" a special word under the cursor, "g" good news (green), "a" a warning (amber).
+"x" a special word under the cursor, "g" good news (green), "a" a warning (amber), and one per kind of marked word
+(`KIND_STYLE`, marks.py): the text is coloured by what its words stand for, never by what they look like.
+
+Text comes in marked (marks.py). `wrap` lays it out in `Line`s: what each line reads and where its marked words are,
+so a name cut over two lines is still one word (`Mark.word`). `Frame.line` draws a Line in its colours.
 """
 
 from __future__ import annotations
 
 import html
 import re
-import textwrap
+from dataclasses import dataclass, field
+
+from .. import marks
 
 ANSI = {"": "\033[0m", "b": "\033[0;1m", "d": "\033[0;2m", "r": "\033[0;7m", "t": "\033[0;1;36m", "k": "\033[0;2;37m",
         "w": "\033[0;4;33m", "x": "\033[0;1;7;33m", "g": "\033[0;32m", "a": "\033[0;1;33m",
@@ -19,6 +25,29 @@ CSS = {"b": "font-weight:bold", "d": "opacity:.6", "r": "background:#d8d8d8;colo
        "g": "color:#8fd18f", "a": "color:#e5c07b;font-weight:bold",
        "P": "color:#8fd18f", "A": "color:#d79be0", "U": "color:#6fd0d8", "L": "color:#e5c07b", "D": "color:#7fa8ff;font-weight:bold",
        "T": "font-weight:bold;color:#fff"}
+
+
+KIND_STYLE = {"plant": "P", "material": "P", "animal": "A", "people": "U", "place": "L", "river": "L", "sky": "S",
+              "land": "L", "direction": "D", "time": "T"}
+ANSI["S"], CSS["S"] = "\033[0;1;33m", "color:#f0d060;font-weight:bold"  # suns and moons
+
+
+@dataclass(frozen=True)
+class Mark:
+    """A marked word on a line: where it is (start, end), what it stands for (kind, key), and which marked word of the
+    whole text it is a piece of (`word`)."""
+
+    start: int
+    end: int
+    kind: str
+    key: str
+    word: int
+
+
+@dataclass
+class Line:
+    text: str  # as it reads
+    marks: list[Mark] = field(default_factory=list)
 
 
 class Frame:
@@ -48,7 +77,24 @@ class Frame:
             self.put(x + w - 1, yy, "│", style)
         self.put(x, y + h - 1, "╰" + "─" * (w - 2) + "╯", style)
         if title:
-            self.put(x + 2, y, f" {title} ", "t")
+            self.put(x + 2, y, f" {marks.plain(title)} ", "t")
+
+    def line(self, x: int, y: int, line: Line, style: str = "", width: int | None = None,
+             words: dict[int, str] | None = None) -> int:
+        """Draw a laid-out line: its marked words in the colour of their kind, unless the line has a style of its own
+        (a selected row) or `words` gives a word another style (explain). `width` pads the line (a row of a list)."""
+        text = line.text if width is None else line.text.ljust(width)[:width]
+        x0, pos = x, 0
+        for m in line.marks:
+            if m.start >= len(text):
+                break
+            x = self.put(x, y, text[pos:m.start], style)
+            ws = (words or {}).get(m.word)
+            st = ws if ws is not None else style or KIND_STYLE.get(m.kind, "")
+            x = self.put(x, y, text[m.start:m.end], st)
+            pos = m.end
+        self.put(x, y, text[pos:], style)
+        return x0 + len(text)
 
     def rule(self, x: int, y: int, w: int, style: str = "d") -> None:
         self.put(x, y, "├" + "─" * (w - 2) + "┤", style)
@@ -96,15 +142,62 @@ def _span(style: str | None, text: str) -> str:
     return f"<span style='{CSS[style]}'>{t}</span>" if style in CSS else t
 
 
-def wrap(text: str, width: int) -> list[str]:
-    """Paragraphs kept, long lines wrapped; an indented line (a log line, a list item) wraps under its own text."""
-    out: list[str] = []
-    for para in text.split("\n"):
+def wrap(text: str, width: int) -> list[Line]:
+    """Paragraphs kept, long lines wrapped at spaces; an indented line (a log line, a list item) wraps under its own text.
+    Marked words keep their marks on whatever line they land, a word cut over two lines in both pieces."""
+    plain, found = marks.spans(text)
+    out: list[Line] = []
+    pos = 0
+    for para in plain.split("\n"):
+        start, pos = pos, pos + len(para) + 1
         if not para.strip():
-            out.append("")
+            out.append(Line(""))
             continue
         indent = len(para) - len(para.lstrip(" "))
         hang = 8 if re.match(r"\s+\d+:\d\d ", para) else 2 if indent else 0
-        lines = textwrap.wrap(para.strip(), max(10, width - indent), subsequent_indent=" " * hang) or [""]
-        out += [" " * indent + line for line in lines]
+        room = max(10, width - indent)
+        for n, (a, b) in enumerate(_breaks(para, indent, room, hang)):
+            lead = indent + (hang if n else 0)
+            out.append(_cut(plain, found, start + a, start + b, lead))
     return out
+
+
+def fit(text: str, width: int) -> Line:
+    """One line of marked text, cut with "…" if it is too long (a choice, a list entry)."""
+    plain, found = marks.spans(text.replace("\n", " "))
+    if len(plain) > width:
+        line = _cut(plain, found, 0, max(0, width - 1), 0)
+        return Line(line.text + "…", line.marks)
+    return _cut(plain, found, 0, len(plain), 0)
+
+
+def _breaks(para: str, indent: int, room: int, hang: int) -> list[tuple[int, int]]:
+    """Where each line of a paragraph starts and ends: whole words while they fit, a word longer than a line cut."""
+    lines: list[tuple[int, int]] = []
+    a = b = None
+    for m in re.finditer(r"\S+", para):
+        ws, we = m.start(), m.end()
+        while True:
+            cap = room - (hang if lines else 0)
+            if a is None:
+                if we - ws <= cap:
+                    a, b = ws, we
+                    break
+                lines.append((ws, ws + cap))  # a word longer than the line
+                ws += cap
+                continue
+            if we - a <= cap:
+                b = we
+                break
+            lines.append((a, b))
+            a = b = None
+    if a is not None:
+        lines.append((a, b))
+    return lines
+
+
+def _cut(plain: str, found, a: int, b: int, lead: int) -> Line:
+    """The piece [a, b) of the text as a line, after `lead` spaces, with the marked words that fall in it."""
+    ms = [Mark(max(s, a) - a + lead, min(e, b) - a + lead, kind, key, i)
+          for i, (s, e, kind, key) in enumerate(found) if s < b and e > a]
+    return Line(" " * lead + plain[a:b], ms)

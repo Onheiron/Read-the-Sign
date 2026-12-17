@@ -137,7 +137,7 @@ def gather_facts(world: World, pos: tuple[int, int], radius: int) -> list[Fact]:
         if pos in world.river_at and world.river_at[pos].name == name:
             continue
         d = world.direction_to(pos, tile)
-        facts.append(Fact(f"river:{name}", "river", name, d, math.dist(pos, tile), 0.6, tile))
+        facts.append(Fact(f"river:{name!s}", "river", name, d, math.dist(pos, tile), 0.6, tile))
 
     for tile in seen:
         if tile != pos and tile in world.landmarks:

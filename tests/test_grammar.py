@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from read_the_sign import features, grammar
+from read_the_sign import features, grammar, marks
 from read_the_sign.perception import Fact
 from read_the_sign.world import World
 
@@ -28,8 +28,12 @@ def facts():
 
 
 def test_join_dirs():
-    assert grammar.join_dirs(["west", "north"]) == "to the north and the west"
-    assert grammar.join_dirs(["north"]) == "to the north"
+    text = grammar.join_dirs(["west", "north"])
+    assert marks.plain(text) == "to the north and the west"
+    plain, found = marks.spans(text)
+    assert [(plain[a:b], kind, key) for a, b, kind, key in found] == [
+        ("north", "direction", "north"), ("west", "direction", "west")]
+    assert marks.plain(grammar.join_dirs(["north"])) == "to the north"
     assert grammar.join_dirs(["north", "east", "south", "west", "northeast"]) == "all around"
 
 

@@ -12,7 +12,8 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass, field
 
-from .narration import HERE_DETAIL, LANDMARK_HERE
+from . import marks
+from .narration import HERE_DETAIL, landmark_here
 from .perception import Fact
 from .world import DIRS, World
 
@@ -151,7 +152,7 @@ def join_dirs(dirs: list[str]) -> str:
     dirs = sorted(set(dirs), key=ORDER.index)
     if len(dirs) >= 5:
         return "all around"
-    names = [f"the {d}" for d in dirs]
+    names = [f"the {marks.direction(d)}" for d in dirs]
     if len(names) == 1:
         return f"to {names[0]}"
     return "to " + ", ".join(names[:-1]) + " and " + names[-1]
@@ -168,7 +169,14 @@ def _noun(g: Group, here: str, world: World, r: random.Random, codex=None) -> tu
         return SAME_AS_HERE.get(here, "more of the same"), True
     key = (g.kind, "*" if g.kind == "river" else g.subject)
     choice = r.choice(NOUNS.get(key, [g.subject]))
-    return choice.rstrip("+"), not choice.endswith("+")
+    pos = g.facts[0].pos
+    if g.kind == "river":  # you know a river's name the moment you see it
+        word = marks.tag("river", g.subject, choice.rstrip("+"))
+    elif g.kind == "landmark" and pos is not None:
+        word = marks.tag("place", f"{pos[0]},{pos[1]}", choice.rstrip("+"))
+    else:
+        word = marks.tag("land", g.subject, choice.rstrip("+"))
+    return word, not choice.endswith("+")
 
 
 def _creature_clause(g: Group) -> str:
@@ -207,7 +215,7 @@ def _clause(g: Group, here: str, world: World, r: random.Random, codex=None) -> 
             for f in g.facts:
                 lm = world.landmarks.get(f.pos) if f.pos else None
                 if lm and lm.points_to:
-                    clause += f", its arm pointing {world.direction_to(lm.pos, lm.points_to)}"
+                    clause += f", its arm pointing {world.bearing(lm.pos, lm.points_to)}"
                     break
         elif g.kind == "relief" and g.subject != "hills":
             clause += ", streaked with snow" if g.subject == "peak" else (", their" if not singular else ", its") + " ridges sharp against the sky"
@@ -296,7 +304,7 @@ def describe(
             if settlement is not None and lm is not None:
                 sentences.append(settlement(lm, r))
             else:
-                sentences.append(settlement_here(lm, world, r) if lm is not None and lm.peoples else LANDMARK_HERE[f.subject])
+                sentences.append(settlement_here(lm, world, r) if lm is not None and lm.peoples else landmark_here(f.subject, f.pos))
         elif f.kind == "road_here":
             sentences.append(r.choice(["You stand on a road of packed earth.", "A road runs under your feet.", "You are on a worn road."]))
 
@@ -316,4 +324,4 @@ def describe(
         # at most three clauses a sentence, so it stays readable
         for i in range(0, len(clauses), 3):
             sentences.append(_sentence(opener if i == 0 else "Also", clauses[i : i + 3]))
-    return " ".join(s[0].upper() + s[1:] for s in sentences)
+    return " ".join(marks.cap(s) for s in sentences)

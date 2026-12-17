@@ -15,7 +15,7 @@ import math
 import random
 from dataclasses import dataclass
 
-from . import rng
+from . import marks, rng
 
 STAR_TYPES = [
     # colour, light word, brightness, weight
@@ -71,6 +71,9 @@ class Star:
     orbit_days: float = 1.0  # close pair: days for the two suns to circle each other
     phase: float = 0.0
 
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "name", marks.Name(self.name, "sky", str(self.name)))
+
     def noon_shift(self, days: float, year: float) -> float:
         if self.kind == "close":
             return self.swing * math.sin(2 * math.pi * (days / self.orbit_days + self.phase))
@@ -90,6 +93,9 @@ class Moon:
     colour: str
     month_days: float
     phase: float
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "name", marks.Name(self.name, "sky", str(self.name)))
 
 
 def _from_noon(f: float, shift: float) -> float:
@@ -242,8 +248,7 @@ class Planet:
         return lines
 
 
-def cap(text: str) -> str:
-    return text[0].upper() + text[1:]
+cap = marks.cap
 
 
 def generate(seed: int, language) -> Planet:

@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from . import rng
+from . import marks, rng
 from .lang import Language
 from .noise import fractal
 
@@ -47,11 +47,18 @@ class Landmark:
     story: str = ""  # what history says about it
     peoples: tuple[int, ...] = ()  # who lives there now, the biggest group first (flag "peoples")
 
+    def __post_init__(self) -> None:
+        if self.kind != "signpost":  # a signpost is not a place with a name of its own
+            self.name = marks.Name(self.name, "place", f"{self.pos[0]},{self.pos[1]}")
+
 
 @dataclass
 class River:
     name: str
     path: list[tuple[int, int]]  # source to mouth
+
+    def __post_init__(self) -> None:
+        self.name = marks.Name(self.name, "river", str(self.name))
 
 
 class World:
@@ -335,6 +342,12 @@ class World:
     def land_fraction(self) -> float:
         cells = [b for row in self.biome for b in row]
         return sum(b not in WATER for b in cells) / len(cells)
+
+    @staticmethod
+    def bearing(a: tuple[int, int], b: tuple[int, int]) -> marks.Name | None:
+        """The direction from a to b as the text says it (marked); `direction_to` is the same as data."""
+        d = World.direction_to(a, b)
+        return marks.direction(d) if d else None
 
     @staticmethod
     def direction_to(a: tuple[int, int], b: tuple[int, int]) -> str | None:
