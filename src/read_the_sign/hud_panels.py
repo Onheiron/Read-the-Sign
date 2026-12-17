@@ -171,31 +171,12 @@ class _Legs:
         self.legs = legs
 
 
-def encyclopedia(ws) -> list[tuple[str, str]]:
-    if ws is None:
-        return []
-    st = ws.state
-    groups = {"Plant": [], "Animal": [], "Place": [], "Other": []}
-    plant_ids = {p.id for p in ws.flora}
-    for key, entry in st.codex.items():
-        kind = "Plant" if key in plant_ids else "Animal" if key.startswith("animal:") else "Place" if key.startswith("place:") else "Other"
-        if entry["title"].strip():
-            groups[kind].append((f"{kind}: {entry['title']}", codex_detail(ws, key)))
-    mats = {}
-    for it in st.inventory:
-        if it["id"] == "material":
-            mats[it["name"]] = (f"Material: {it['name']}", material_detail(it))
-    out = []
-    for kind in ("Plant", "Animal", "Place", "Other"):
-        out += sorted(groups[kind])
-    return out + sorted(mats.values())
-
-
 def codex_detail(ws, key: str) -> str:
     """An encyclopedia entry's notes, and for a plant whether you know it is safe to eat."""
     st = ws.state
     notes = list(st.codex[key]["notes"])
-    if key in {p.id for p in ws.flora}:
+    told = any(n.startswith(("Poison", "Good to eat", "Safe")) for n in notes)  # what you learnt by eating it is noted already
+    if key in {p.id for p in ws.flora} and not told:
         if f"safe:{key}" in st.knowledge:
             notes.append("Safe to eat.")
         elif f"poison:{key}" in st.knowledge:
@@ -485,9 +466,10 @@ class Journal(ListView):
         super().__init__()
         self.tab = TABS.index(tab) if isinstance(tab, str) else tab
         self.scroll = -1 if self.name == "Log" else 0
+        from .hud_codex import CodexView
         from .hud_map import MapView
 
-        self.map = MapView()
+        self.map, self.codex = MapView(), CodexView()
 
     @property
     def name(self) -> str:
@@ -495,7 +477,7 @@ class Journal(ListView):
 
     def entries(self, hud) -> list[tuple[str, str]]:
         ws = hud.world()
-        return places(ws) if self.name == "Places" else encyclopedia(ws) if self.name == "Encyclopedia" else []
+        return places(ws) if self.name == "Places" else []
 
     def text(self, hud) -> str:
         return "\n".join(hud.log[-1500:])
@@ -511,9 +493,12 @@ class Journal(ListView):
             cx = f.put(cx, y + 1, label + ("✦" if news else ""), "r" if i == self.tab else ("a" if news else "")) + 1
         f.put(x + 1, y + 2, "─" * (w - 2), "d")
         body_y, body_h = y + 3, h - 4
-        if self.name in ("Places", "Encyclopedia"):
+        if self.name == "Places":
             self.draw_list(f, x + 2, body_y, w - 4, body_h, hud)
             hint = " ←→ tabs · ↑↓ choose · Enter open · Esc back "
+        elif self.name == "Encyclopedia":
+            self.codex.draw(f, x + 2, body_y, w - 4, body_h, hud.world())
+            hint = " ←→ tabs · ↑↓ choose · Enter open/close · + open all · - close all · Esc back "
         elif self.name == "Map":
             self.map.draw(f, x + 2, body_y, w - 4, body_h, hud.world())
             hint = " Tab tabs · arrows move · C you · Enter what is there · L legend · Esc back "
@@ -556,8 +541,10 @@ class Journal(ListView):
             self.turn(1)
         elif k == "LEFT":
             self.turn(-1)
-        elif self.name in ("Places", "Encyclopedia"):
+        elif self.name == "Places":
             self.list_key(k, hud, self.name)
+        elif self.name == "Encyclopedia":
+            self.codex.key(k, hud.world(), hud.w - 4)
         elif k == "DOWN":
             self.scroll += 1
         elif k == "UP":

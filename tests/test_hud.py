@@ -281,3 +281,37 @@ def test_the_map_draws_only_what_you_know_and_moves_with_the_arrows(tmp_path, si
         assert len(line) <= size[0] and (not line.startswith("│") or line.endswith("│"))
     hud.key("TAB")
     assert j.name == "Encyclopedia"
+
+
+@pytest.mark.parametrize("size", [(110, 34), (60, 20)])
+def test_the_encyclopedia_is_split_by_topic_and_entries_open_in_place(tmp_path, size):
+    from read_the_sign.hud_codex import TOPICS, entries
+
+    hud, g = start(tmp_path)
+    hud.w, hud.h = size
+    to_ground(hud, g)
+    ws = hud.world()
+    plant = next(p for p in ws.flora if p.id in g.state.codex)
+    g.state.knowledge.append(f"poison:{plant.id}")
+    hud.key("J")
+    while hud.panels[-1].name != "Encyclopedia":
+        hud.key("TAB")
+    j = hud.panels[-1]
+    screen = hud.draw().text()
+    assert "▾ Plants" in screen and "✗ poison" in screen
+    es = entries(ws)
+    assert list(es) == TOPICS
+    mine = next(e for e in es["Plants"] if e.key == plant.id)
+    assert mine.icons[0][0] == "✗"  # poison, told by its symbol
+    _rows, ids = j.codex.items(ws, size[0] - 4)
+    while ids[j.codex.sel] != plant.id:
+        hud.key("DOWN")
+    hud.key("ENTER")  # opens in place
+    assert plant.id in j.codex.open and "│ " in hud.draw().text()
+    hud.key("ENTER")
+    assert plant.id not in j.codex.open
+    hud.key("HOME")
+    hud.key("ENTER")  # a topic closes too
+    assert "Plants" in j.codex.shut and "▸ Plants" in hud.draw().text()
+    for line in hud.draw().text().splitlines():  # nothing runs over the border
+        assert len(line) <= size[0] and (not line.startswith("│") or line.endswith("│"))
