@@ -29,7 +29,8 @@ KEYS = {  # the key to each topic's symbols: (symbol, style, word)
                 ("☀", "S", "day"), ("☾", "t", "night"), ("◐", "", "day and night")],
     "Peoples": [("⌂", "Mq", "towns of theirs you have been to")],
     "Places": [("v", "Mq", "village"), ("T", "Mq", "town"), ("R", "Mq", "ruin"), ("I", "Mq", "standing stone"),
-               ("+", "Mq", "signpost"), ("✓", "g", "been there"), ("◌", "d", "seen or told the way"), ("!", "Mk", "the way on")],
+               ("+", "Mq", "signpost"), ("✓", "g", "been there"), ("◌", "d", "seen or shown the way"),
+               ("?", "a", "only heard of"), ("!", "Mk", "the way on")],
     "Sky and air": [("☀", "S", "sun"), ("☾", "t", "moon"), ("≋", "Mr", "air")],
     "Materials": [("◆", "g", "in your pack"), ("▮", "a", "its strongest qualities")],
 }
@@ -75,13 +76,18 @@ def entries(ws) -> dict[str, list[Entry]]:
             out["Animals"].append(Entry(key, "Animals", title, icons, ", ".join(sp.biomes) if sp else "", codex_detail(ws, key)))
         elif key.startswith("place:"):
             pos = tuple(map(int, key.split(":", 1)[1].split(",")))
-            out["Places"].append(_place(ws, pos, True, quest, place_detail))
+            out["Places"].append(_place(ws, pos, "been", quest, place_detail))
         elif key == "air":
             out["Sky and air"].append(Entry(key, "Sky and air", title, [("≋", "Mr")], "", codex_detail(ws, key)))
     been = {e.key for e in out["Places"]}
     for lm in world.landmarks.values():  # places you saw, noted or were told the way to, and have not been to yet
         if f"place:{lm.pos[0]},{lm.pos[1]}" not in been and lm.kind != "signpost" and mind.knows_place(st, lm.pos):
-            out["Places"].append(_place(ws, lm.pos, False, quest, place_detail))
+            out["Places"].append(_place(ws, lm.pos, "seen", quest, place_detail))
+    for k in st.knowledge:  # places you were only told of: which way, not where
+        if k.startswith("heard:"):
+            x, y = map(int, k.split(":")[1].split(","))
+            if f"place:{x},{y}" not in been and not mind.knows_place(st, (x, y)) and (x, y) in world.landmarks:
+                out["Places"].append(_place(ws, (x, y), "heard", quest, place_detail))
     for i, c in enumerate(getattr(world, "cultures", None) or []):
         if ws.knows_people(i):
             towns = sum(1 for lm in world.landmarks.values() if f"place:{lm.pos[0]},{lm.pos[1]}" in st.codex
@@ -124,12 +130,13 @@ def _words(text: str, width: int) -> str:
     return out + "…" if out else text[:max(0, width - 1)] + "…"
 
 
-def _place(ws, pos, been: bool, quest: set, place_detail) -> Entry:
-    """A place as the encyclopedia lists it: what it is, whether you have been there, the way on, who lives there."""
+def _place(ws, pos, how: str, quest: set, place_detail) -> Entry:
+    """A place as the encyclopedia lists it: what it is, whether you have been there ("been"), only seen it or been
+    shown the way ("seen") or only been told of it ("heard": which way, not where), the way on, who lives there."""
     world = ws.world
     lm = world.landmarks.get(pos)
     kind = lm.kind if lm else ""
-    icons = [(PLACE.get(kind, "·"), "Mq"), ("✓", "g") if been else ("◌", "d"), ("!", "Mk") if pos in quest else (" ", "")]
+    icons = [(PLACE.get(kind, "·"), "Mq"), {"been": ("✓", "g"), "seen": ("◌", "d")}.get(how, ("?", "a")), ("!", "Mk") if pos in quest else (" ", "")]
     who = ", ".join(str(world.cultures[i].name) for i in (lm.peoples or [])) if lm and getattr(world, "cultures", None) else ""
     d = world.bearing(ws.pos, pos)
     way = f"to the {marks.plain(d)}" if d else "here"
@@ -137,6 +144,8 @@ def _place(ws, pos, been: bool, quest: set, place_detail) -> Entry:
         to = world.landmarks.get(tuple(lm.points_to)) if lm.points_to else None
         name, side = "A signpost", f"points to {to.name!s}" if to else way
     else:
+        if how == "heard":  # "somewhere to the southeast of X", as you were told
+            way = marks.plain(ws.where_text(pos)).split(";")[0]
         name, side = marks.plain(ws.place_label(pos)), f"{who} · {way}" if who else way
     return Entry(f"place:{pos[0]},{pos[1]}", "Places", marks.cap(name), icons, side, place_detail(ws, pos))
 

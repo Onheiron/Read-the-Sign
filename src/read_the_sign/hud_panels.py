@@ -103,6 +103,9 @@ def place_detail(ws, pos) -> str:
         lines.append(f"{kind}: {ws.place_label(tuple(pos))}.")
         if lm.peoples and getattr(world, "cultures", None):
             lines.append("Who lives here: " + ", ".join(world.cultures[i].name for i in lm.peoples) + ".")
+    if not ws.located(tuple(pos)):  # only told of: which way, never where, so nothing of the land or the way there
+        lines.append(f"You have only heard of it: {ws.where_text(tuple(pos))}.")
+        return "\n".join(lines)
     if entry:
         lines += entry["notes"]
     elif lm is not None and tuple(pos) != ws.pos:
