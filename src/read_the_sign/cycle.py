@@ -645,7 +645,9 @@ class Events:
                 if d == 0:
                     self.hurt(epic(self.s, heavy=False), "Bled out in the wild.")
             else:
-                self.find(self.s.find_source(), self.key("glint"), "You turn it up from under the leaves.", d - 3)
+                self.s.write("It was nothing but a wet stone catching the sun; but looking for it you turn up something else."
+                             if d == 2 else "There it is, half buried under the leaves.")
+                self.find(self.s.find_source(), self.key("glint"), "What you turned up.", d - 3)
             self.wait(1)
 
         return Encounter("Something off the path", "Something catches the light a little way off the path.", [
@@ -1045,11 +1047,16 @@ def challenge(scene, node) -> Encounter:
         return Encounter(title, text, kind=kind, people=people, options=[Option("Wait here for nightfall", None, wait_night),
                                        Option("Leave it for now", None, lambda d: None, idle=True)])
     opts = []
+    seen_why: list[str] = []
     for i, way in enumerate(node.ways):
         if play.way_closed(node, i):
             continue
         ok, bonus, why = play.ready(node, way, scene)
         if not ok:
+            # what you see here tells you what it would take (Carlo: let the player follow the reasoning)
+            for reason in way.reasons:
+                if reason not in seen_why:
+                    seen_why.append(reason)
             continue
 
         def attempt(d: int, i=i):
@@ -1062,6 +1069,8 @@ def challenge(scene, node) -> Encounter:
         label = way.text + (f" {why}" if why.startswith("with the ") else "")
         opts.append(Option(f"{label} ({scene.quest_hours}h)", way.stat, attempt, bonus + DC - node.dc,
                            "" if why.startswith("with the ") else why))
+    if seen_why:
+        text += " " + " ".join(seen_why[:2])
     if not opts:
         text += " Nothing you have tried has worked, and nothing you carry would help yet."
     opts.append(Option("Leave it for now", None, lambda d: None, idle=True))

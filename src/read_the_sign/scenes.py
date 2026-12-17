@@ -1206,6 +1206,7 @@ class WorldScene(Scene):
         st = self.state
         body: list[str] = []
         drained = 0
+        rested = 0  # hours of the trip spent asleep or eating, told apart from the walking
         # hours from the start to each tile of the way: what is left decides how long you rest
         cost, acc, p0 = [], 0.0, self.pos
         for t in path:
@@ -1221,6 +1222,7 @@ class WorldScene(Scene):
                     slept, enc = self._sleep_out()
                     body.append(slept[0])
                     total += slept[1]
+                    rested += slept[1]
                     drained += slept[1]
                     self.state.turn = start + int(total)
                     if enc is not None or st.over:
@@ -1249,6 +1251,7 @@ class WorldScene(Scene):
             if rest:
                 body.append(rest[0])
                 total += rest[1]
+                rested += rest[1]
                 drained += rest[1]
                 self.state.turn = start + int(total)
             if st.hp <= 0:
@@ -1280,6 +1283,8 @@ class WorldScene(Scene):
         dest, self._dest_name = getattr(self, "_dest_name", ""), ""
         h = max(1, math.ceil(total))
         hrs = f"{h} hour{'s' if h > 1 else ''}"
+        if rested:
+            hrs += f" ({max(1, h - rested)} on foot, {rested} resting)"
         if st.over:
             for line in dict.fromkeys(body):
                 self.write(line)

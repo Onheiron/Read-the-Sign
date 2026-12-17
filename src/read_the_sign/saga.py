@@ -65,6 +65,7 @@ class Way:
     stat: str
     needs: list[tuple] = field(default_factory=list)  # questgen keys: ("have", (prop, n)...), ("trust", p), ...
     harder: int = 0
+    reasons: list[str] = field(default_factory=list)  # why a material is needed, as you would see it on the spot
 
 
 @dataclass
@@ -113,11 +114,10 @@ class Saga:
         return [x for x in self.nodes.values() if x.level == n]
 
 
-def _helps(ways: list[Way]) -> str:
-    """Word of what would help, from the materials the ways need."""
-    props = [p for w in ways for k in w.needs if k and k[0] == "have" for p, _n in k[1:]]
-    words = [PROP_WORD[p] for p in dict.fromkeys(props) if p in PROP_WORD][:2]
-    return f" Word is that {' or '.join(words)} would help." if words else ""
+def _first(text: str) -> str:
+    """Need texts may hold variants ("a|b|c"): the first, as a sentence."""
+    t = text.split("|")[0].strip()
+    return t if t.endswith((".", "!", "?")) else t + "."
 
 
 def need_text(key: tuple) -> str:
@@ -236,7 +236,8 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             h = q.hows[hid]
             if h.text not in seen:
                 seen.add(h.text)
-                out.append(Way(h.text, h.stat, [q.whats[b.what].key for b in h.buts if b.what and not b.circular]))
+                reasons = [_first(b.text) for b in h.buts if b.what and q.whats[b.what].key[0] == "have"]
+                out.append(Way(h.text, h.stat, [q.whats[b.what].key for b in h.buts if b.what and not b.circular], reasons=reasons))
         return out
 
     def pos_of(w):
@@ -259,14 +260,17 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         purpose = purpose_of(w)
         if w.key[0] == "have":
             text = need_text(w.key)
+            up = parent.get(w.id)
+            reason = next((_first(b.text) for b in (up.buts if up else []) if b.what == w.id), "")
             beasts = [q.hows[h].act.ref for h in w.hows if q.hows[h].act.verb == "defeat" and q.hows[h].act.ref]
             problems["small"].append({"text": text, "ways": [Way(text, "Craft", [w.key])], "pos": None, "key": w.key,
-                                      "purpose": purpose, "clue": f"{text}, {purpose}.{_sources(q, w)}", "beasts": beasts})
+                                      "purpose": purpose, "clue": f"{text}, {purpose}.{' ' + reason if reason else ''}{_sources(q, w)}",
+                                      "beasts": beasts})
             continue
         ways = ways_of(w)
         problems[KIND_TIER.get(w.key[0], "big")].append(
             {"text": w.text, "ways": ways, "pos": pos_of(w), "key": w.key, "purpose": purpose,
-             "clue": f"{w.text}, {purpose}.{_helps(ways)}"})
+             "clue": f"{w.text}, {purpose}."})  # what it takes is seen on the spot (cycle.challenge)
     filler = _filler(world, species, r)
     backup = {"small": ["big", "critical"], "big": ["small", "critical"], "critical": ["big", "small"]}
     nodes: dict[int, Node] = {}
@@ -280,7 +284,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         if lv == CYCLES * 3 - 1:
             ways = ways_of(root)
             entries = [{"text": root.text, "ways": ways, "pos": pos_of(root), "key": root.key, "purpose": "",
-                        "clue": f"{root.text}: {root.why}{_helps(ways)}"}]
+                        "clue": f"{root.text}: {root.why}"}]
         else:
             entries = []
             for _ in range(WIDTH[tier]):
