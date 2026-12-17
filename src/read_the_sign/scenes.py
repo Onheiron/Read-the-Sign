@@ -852,12 +852,14 @@ class WorldScene(Scene):
         labels = [lab for lab, _t, _n in out]
         out = [(lab + (f", to the {self.world.direction_to(self.pos, t)}" if labels.count(lab) > 1 else ""), t, n) for lab, t, n in out]
         actions = []
+        self.routes = []  # for the map: every way CHOOSE offers from here
         for label, target, name in out:
             path = self._plan(target)
             if not path:
                 continue
             way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) else ""
             actions.append(Action(f"{label}{way}{self._h(self._hours(path))}", self._travel(target, name)))
+            self.routes.append({"label": actions[-1].label, "path": [list(self.pos)] + [list(t) for t in path]})
         if not actions:
             actions.append(Action("Wander", self._wander))
         return actions
@@ -1194,9 +1196,11 @@ class WorldScene(Scene):
         return finds.source_for(self.world, self.pos)
 
     def _journey(self, path: list[tuple[int, int]]) -> Scene | None:
-        """MOVE: walk the whole way, hour by hour; stop where something needs solving."""
+        """MOVE: walk the whole way, tile by tile, hour by hour; stop where something needs solving. Every step is told
+        in order (Carlo: an event log of the way), and the way walked is kept for the map (`state.last_path`)."""
         self.write("== MOVE ==")
         start, total, prev = self.state.turn, 0.0, self.pos
+        origin = self.pos
         walked: list[tuple[int, int]] = []
         met: set[str] = set()
         seen_herds: dict[str, str] = {}
@@ -1204,13 +1208,18 @@ class WorldScene(Scene):
         enc = None
         tired = ""
         st = self.state
-        body: list[str] = []
+        log: list[str] = []
         drained = 0
         rested = 0  # hours of the trip spent asleep or eating, told apart from the walking
         pace = st.pace if st.pace in cycle.PACES else "walk"
         slow = cycle.PACES[pace][1]
         eager = pace in ("stroll", "forage")  # rest as soon and as long as you can
         picked: set[str] = set()
+        dest, self._dest_name = getattr(self, "_dest_name", ""), ""
+
+        def at(hours: float) -> str:
+            return f"  {round(hours):>3}h  "
+
         # hours from the start to each tile of the way: what is left decides how long you rest
         cost, acc, p0 = [], 0.0, self.pos
         for t in path:
@@ -1224,13 +1233,13 @@ class WorldScene(Scene):
             if walked:
                 if st.energy <= (3 if eager else 1):
                     slept, enc = self._sleep_out()
-                    body.append(slept[0])
+                    log.append(at(total) + slept[0])
                     total += slept[1]
                     rested += slept[1]
                     drained += slept[1]
                     self.state.turn = start + int(total)
                     if enc is not None or st.over:
-                        tired = "your legs would not carry you further, and you lay down where you were"
+                        tired = "while you slept, something came"
                         break
                 hunger_key = f"starving:{clock.moment(st.turn).day}"
                 if st.food <= 0 and hunger_key not in st.claimed:  # once a day: then you push on, weaker
@@ -1239,25 +1248,35 @@ class WorldScene(Scene):
                     enc = cycle.starving(self)
                     break
             if not self._step_ok(tile):
-                tired = "the ground ahead rises too steeply to walk"
+                tired = f"the {self.world.biome_at(*tile)} ahead rises too steeply to walk"
                 enc = cycle.slope(self, tile)
                 break
-            total += cycle.tile_hours(self.world, tile) * self.tile_factor(tile) * math.dist(prev, tile) * slow
+            step = cycle.tile_hours(self.world, tile) * self.tile_factor(tile) * math.dist(prev, tile) * slow
+            when = total
+            total += step
             self.learn_tiles([tile], walked=True)
             self.state.pos = list(tile)
             self.state.turn = start + int(total)
             walked.append(tile)
+            here: list[str] = []
             if int(total) > drained:
                 if pace == "rush":  # rushing tires you half as much again
                     st.tired_clock += (int(total) - drained) // 2
-                body += survival.drain(st, int(total) - drained)
+                here += survival.drain(st, int(total) - drained)
                 drained = int(total)
-                body += pack.auto_eat(st)
+                here += pack.auto_eat(st)
             if eager:
-                body += self._pick_food(tile, pace, picked)
+                here += self._pick_food(tile, pace, picked)
+            if pace != "rush":  # rushing, you notice nothing on the way
+                before_h, before_p = set(seen_herds), set(seen_plants)
+                self._spot(tile, seen_herds, seen_plants)
+                saw = [seen_herds[k] for k in seen_herds if k not in before_h] + [seen_plants[k] for k in seen_plants if k not in before_p]
+                if saw:
+                    here.append("You see " + ", ".join(x.split(" growing in ")[0].split(" in the ")[0] for x in saw) + ".")
+            log.append(at(when) + f"{self._step_words(tile, prev)} ({step:.1f}h)." + ("" if not here else " " + " ".join(dict.fromkeys(here))))
             rest = self._wayside(tile, path, cost, i, eager)
             if rest:
-                body.append(rest[0])
+                log.append(at(total) + rest[0])
                 total += rest[1]
                 rested += rest[1]
                 drained += rest[1]
@@ -1265,8 +1284,6 @@ class WorldScene(Scene):
             if st.hp <= 0:
                 st.hp, st.over = 0, True
                 st.journal.append("Starved to death on the road.")
-            if pace != "rush":  # rushing, you notice nothing on the way
-                self._spot(tile, seen_herds, seen_plants)
             if i == len(path) - 1:
                 break  # arrived: the place itself is the SOLVE
             if pace == "hunt":
@@ -1277,45 +1294,41 @@ class WorldScene(Scene):
             enc = self.events.roll(tile, prev, i, met, pace)
             prev = tile
             if enc is not None or self.state.over:
+                if enc is not None and not tired:
+                    tired = f"{enc.title[0].lower()}{enc.title[1:]} stops you"
                 break
+        st.last_path = [list(origin)] + [list(t) for t in walked]  # for the map
         self.state.turn = start
+        how = cycle.PACES[pace][0].lower()
+        self.write(f"You set out for {dest or 'your goal'} ({how}).")
+        for line in log:
+            self.write(line)
         if not walked:
             if enc is None or st.over:
                 self.write("You cannot find a way forward.")
                 self.state.turn += 1
                 return None
             self.state.turn = start + int(total)
-            dest, self._dest_name = getattr(self, "_dest_name", ""), ""
-            self.write(f"You set out for {dest or 'your goal'}, but {tired}.")
-            for line in dict.fromkeys(body):
-                self.write(line)
+            self.write(at(total) + f"You stop: {tired}.")
             self.write(self.status())
             return cycle.EncounterScene(self.state, self.write, self, enc)
         rough = sum(1 for t in walked if self.world.biome_at(*t) in ROUGH)
         heavy = self.world.planet is not None and self.world.planet.gravity > 1.25
         self.state.tired_clock += rough + (len(walked) // 2 if heavy else 0)
-        dest, self._dest_name = getattr(self, "_dest_name", ""), ""
-        h = max(1, math.ceil(total))
+        h = max(1, round(total))
         hrs = f"{h} hour{'s' if h > 1 else ''}"
         if rested:
             hrs += f" ({max(1, h - rested)} on foot, {rested} resting)"
         if st.over:
-            for line in dict.fromkeys(body):
-                self.write(line)
-            self.write(f"After {hrs} on the way, with nothing left to eat, you fall by the way and do not get up again.")
+            self.write(at(total) + "With nothing left to eat, you fall by the way and do not get up again.")
             return None
-        if len(walked) == len(path):
-            self.write(f"You reach {dest} after {hrs}." if dest else f"You walk for {hrs}.")
-        elif tired:
-            self.write(f"You set out for {dest or 'your goal'}, but after {hrs} {tired}. You stop.")
+        if len(walked) == len(path) and enc is None:
+            self.write(at(total) + (f"You reach {dest}. In all, {hrs}." if dest else f"You stop. In all, {hrs}."))
         else:
-            self.write(f"You set out for {dest or 'your goal'}; after {hrs} something stops you.")
-        for line in dict.fromkeys(body):
-            self.write(line)
+            self.write(at(total) + f"You stop: {tired or 'something is in the way'}. In all, {hrs}.")
         self._predrained = drained
         seen = list(seen_herds.values())[:3] + list(seen_plants.values())[:2]
         if seen:
-            self.write("On the way you saw " + ", ".join(seen) + ".")
             self._note("On the way: " + ", ".join(seen) + ".")
         self._arrive(h)
         if self.state.over:
@@ -1328,6 +1341,26 @@ class WorldScene(Scene):
             self.write(self.view())
             return cycle.EncounterScene(self.state, self.write, self, enc)
         return None
+
+    def _step_words(self, tile, prev) -> str:
+        """One step of the way, in a few words: where you go and over what."""
+        w = self.world
+        d = w.direction_to(tuple(prev), tuple(tile)) or "on"
+        lm = w.landmarks.get(tuple(tile))
+        if lm is not None and lm.kind in SETTLEMENTS:
+            ground = f"through {lm.name}"
+        elif lm is not None and lm.kind == "ruin":
+            ground = f"past the ruin of {lm.name}" if f"place:{tile[0]},{tile[1]}" in self.state.codex else "past an old ruin"
+        elif tuple(tile) in w.camps:
+            ground = "past a camp by the road"
+        elif tuple(tile) in w.roads:
+            ground = f"along the road through the {w.biome_at(*tile)}"
+        else:
+            ground = f"across the {w.biome_at(*tile)}"
+        river = w.river_at.get(tuple(tile))
+        if river is not None and tuple(tile) not in w.roads:
+            ground += f", wading the {river.name}"
+        return f"{d.capitalize()}, {ground}"
 
     def _rest_spot(self, tile, known_only: bool = False) -> str:
         """A place to eat and sleep safely: a village or town, or a camp by the road ("" if none)."""

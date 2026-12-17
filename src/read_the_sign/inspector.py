@@ -96,6 +96,14 @@ def _landmark_dict(world: World, lm) -> dict:
     return d
 
 
+def _routes(scene) -> list[dict]:
+    """The ways CHOOSE offers from where you stand (cycle only)."""
+    if not getattr(scene, "cycle", False) or scene.state.over:
+        return []
+    scene._go_moves()
+    return getattr(scene, "routes", [])
+
+
 def snapshot(state: RunState, profile=None) -> dict:
     """Everything about a run, as plain data for the page."""
     world = World(state.build_seed)
@@ -202,6 +210,8 @@ def snapshot(state: RunState, profile=None) -> dict:
             "capacity": capacity(state.inventory), "food_bag": FOOD_BAG,
             "cards": [{**cd, "text": describe_card(cd["id"], cd["rarity"])} for cd in state.character.get("cards", [])],
             "weather": clock.weather(world, pos, state.event_seed, state.turn),
+            "last_path": state.last_path,
+            "routes": _routes(scene),
         }
     story = None
     if features.enabled("story") and features.enabled("questgen"):

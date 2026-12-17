@@ -62,6 +62,7 @@ pre { white-space:pre-wrap; font:12px/1.4 ui-monospace, monospace; }
       <label><input type="checkbox" id="o-life" checked> creatures</label>
       <label><input type="checkbox" id="o-sight"> shade what you cannot see</label>
       <label><input type="checkbox" id="o-grid"> grid</label>
+      <label><input type="checkbox" id="o-ways" checked> last way walked and ways from here</label>
       <label>Zoom <input type="range" id="zoom" min="5" max="16" value="10"></label>
     </div>
     <div class="cols">
@@ -178,6 +179,15 @@ function drawMap() {
     for (const c of D.run.creatures || []) { const sp = D.species.find(x => x.id === c.species);
       tag(...c.pos, (spName(c.species)[0] || "?").toUpperCase(), TEMPER_COL[sp?.temperament] || "#fff"); }
     for (const t of D.run.travellers || []) if (t.pos) tag(...t.pos, "T", "#9df");
+    g.font = `bold ${Math.round(z * 1.5)}px sans-serif`;
+  }
+  if ($("#o-ways").checked && D.player) {
+    const line = (pts, col, w, dash) => { if (!pts || pts.length < 2) return; g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash);
+      g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x * z + z / 2, y * z + z / 2) : g.moveTo(x * z + z / 2, y * z + z / 2)); g.stroke(); g.setLineDash([]); };
+    const cols = ["#7fdbff", "#ffdc00", "#ff851b", "#b10dc9", "#01ff70", "#f012be", "#39cccc", "#ffffff"];
+    (D.player.routes || []).forEach((r, i) => { line(r.path, cols[i % cols.length], Math.max(1, z / 4), [z / 2, z / 3]);
+      const [x, y] = r.path[r.path.length - 1]; g.fillStyle = cols[i % cols.length]; g.font = `bold ${Math.round(z * 1.2)}px sans-serif`; g.fillText(String(i + 1), x * z + z / 2, y * z - z / 2); });
+    line(D.player.last_path, "#ff3b3b", Math.max(2, z / 3), []);
     g.font = `bold ${Math.round(z * 1.5)}px sans-serif`;
   }
   g.fillStyle = "#fff"; g.strokeStyle = "#000"; g.lineWidth = 2;

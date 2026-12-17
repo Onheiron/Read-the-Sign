@@ -192,6 +192,11 @@ something soft to take a rubbing"): in the clue of a material step and on the sp
 cannot try yet); other steps no longer say "Word is that something soft would help". A plant whose material a step needs is always
 offered as "Gather X: they could help ...". With a full pack you just leave what you find (Carlo: no question, no
 interruption); a satchel always fits.
+Carlo (2026-12-17): a trip is told as an event log, one line per tile in order ("  6h  Northwest, along the road through the forest
+(1.2h). You eat ...; You see ..."), sleeps and wayside rests on their own timed lines, and a last line "You reach X" or "You stop: ..."
+with the totals (`WorldScene._journey`, `_step_words`). `state.last_path` keeps the last way walked; `_go_moves` fills
+`scene.routes`; the inspector map draws the last way (solid red) and the ways from here (dashed, numbered). Map scale: 1 pixel =
+1 tile; no metres in the code, only hours per tile (road 1.2, open 2, forest 2.8, mountain 6): about 6 km, island about 380 km.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).
