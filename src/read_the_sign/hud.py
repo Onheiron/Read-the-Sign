@@ -4,7 +4,7 @@ Layout: a frame; on top the phase and the place ("SOLVE · The Lebud") and the s
 what you see and what happens; below it the choices, picked with the arrows and Enter. What a choice writes is cut
 into pages by phase ("== MOVE ==", "== SOLVE ==" ...), shown one after the other with "Continue".
 Keys: arrows choose, Enter confirms, PgUp/PgDn scroll the text, P pause (save, quit, beam up, settings),
-J journal, B backpack, E explain the special words of the text, Esc goes back.
+J journal, M map, B backpack, E explain the special words of the text, Esc goes back.
 The text loop (game.Game.step) stays for the playtest bot and the tests.
 
 The HUD is the one writer that takes marked text (marks.py): it colours words by what they stand for and E explains
@@ -23,7 +23,7 @@ from .ui.frame import Frame, Line, Mark, fit, wrap
 
 PHASE = re.compile(r"^== (\w+) ==$")
 STATUS = re.compile(r"^\[(Day|Turn) .*\|.*\]$")
-HINTS = "↑↓ choose · Enter confirm · E explain · J journal · B backpack · P pause"
+HINTS = "↑↓ choose · Enter confirm · E explain · J journal · M map · B backpack · P pause"
 
 
 @dataclass
@@ -291,7 +291,11 @@ class Hud:
         elif k in ("j", "J") and self.world() is not None:
             from .hud_panels import Journal
 
-            self.open(Journal(2 if self.journal_news() else 0))
+            self.open(Journal("Quest" if self.journal_news() else "Places"))
+        elif k in ("m", "M") and self.world() is not None:
+            from .hud_panels import Journal
+
+            self.open(Journal("Map"))
         elif k in ("b", "B") and self.world() is not None and self.game.state is not None:
             from .hud_panels import Backpack
 

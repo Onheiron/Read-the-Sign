@@ -94,7 +94,7 @@ def test_quest_text_moves_to_the_journal(tmp_path):
     to_ground(hud, g)
     assert "What you know" not in hud.draw().text()
     hud.key("J")
-    while hud.panels[-1].tab != 2:
+    while hud.panels[-1].name != "Quest":
         hud.key("RIGHT")
     assert "GOAL" in hud.draw().text()
 
@@ -197,7 +197,7 @@ def test_the_avatar_is_a_sheet_with_a_bar_for_every_stat(tmp_path, size):
     hud.w, hud.h = size
     to_ground(hud, g)
     hud.key("J")
-    while hud.panels[-1].tab != 3:
+    while hud.panels[-1].name != "Avatar":
         hud.key("RIGHT")
     rows = ["".join(t for t, _s in row) for row in avatar_rows(hud.world(), size[0] - 4)]
     for stat in STATS:
@@ -220,7 +220,7 @@ def test_the_quest_is_a_sheet_with_the_way_as_a_tree(tmp_path, size):
         n = ws.saga.open_next()[-1]
         st.saga_at, st.saga_cleared = n.id, st.saga_cleared + [n.id]
     hud.key("J")
-    while hud.panels[-1].tab != 2:
+    while hud.panels[-1].name != "Quest":
         hud.key("RIGHT")
 
     def text(row):
@@ -238,3 +238,44 @@ def test_the_quest_is_a_sheet_with_the_way_as_a_tree(tmp_path, size):
             assert not any(n.text in r for r in rows), n.text
     for line in hud.draw().text().splitlines():  # nothing runs over the border
         assert len(line) <= size[0] and (not line.startswith("│") or line.endswith("│"))
+
+
+def test_tab_keys_are_parsed():
+    assert parse("\t\x1b[Z") == ["TAB", "BACKTAB"]
+
+
+@pytest.mark.parametrize("size", [(110, 34), (60, 20)])
+def test_the_map_draws_only_what_you_know_and_moves_with_the_arrows(tmp_path, size):
+    from read_the_sign.hud_map import cell, quest_spots
+    from read_the_sign.hud_panels import Journal, TextView
+
+    hud, g = start(tmp_path)
+    hud.w, hud.h = size
+    to_ground(hud, g)
+    hud.key("M")
+    j = hud.panels[-1]
+    assert isinstance(j, Journal) and j.name == "Map"
+    screen = hud.draw().text()
+    ws, st = hud.world(), g.state
+    assert ("@" in screen) == (st.unsure == 0)
+    if size[0] >= 110:
+        assert "Legend" not in screen and "Places" in screen and "your lander" in screen
+    quest, last = quest_spots(ws), set()
+    for y in range(ws.world.height):  # nothing is drawn of land you never saw
+        for x in range(ws.world.width):
+            if not ws.knows_tile((x, y)) and not ws.located((x, y)):
+                assert cell(ws, (x, y), quest, last)[0] == " "
+    start_at = j.map.cur
+    for k in ("RIGHT", "RIGHT", "DOWN"):
+        hud.key(k)
+    assert j.map.cur == (min(start_at[0] + 2, ws.world.width - 1), min(start_at[1] + 1, ws.world.height - 1))
+    assert j.name == "Map"  # the arrows move on the map; Tab changes tab
+    hud.key("C")
+    assert j.map.cur == tuple(ws.pos)
+    hud.key("ENTER")
+    assert isinstance(hud.panels[-1], TextView)
+    hud.key("ESC")
+    for line in hud.draw().text().splitlines():  # nothing runs over the border
+        assert len(line) <= size[0] and (not line.startswith("│") or line.endswith("│"))
+    hud.key("TAB")
+    assert j.name == "Encyclopedia"

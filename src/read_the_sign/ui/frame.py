@@ -30,6 +30,18 @@ CSS = {"b": "font-weight:bold", "d": "opacity:.6", "r": "background:#d8d8d8;colo
 KIND_STYLE = {"plant": "P", "material": "P", "animal": "A", "people": "U", "place": "L", "river": "L", "sky": "S",
               "land": "L", "direction": "D", "time": "T"}
 ANSI["S"], CSS["S"] = "\033[0;1;33m", "color:#f0d060;font-weight:bold"  # suns and moons
+# the map (journal): land by colour, bright where you walked, dim ("X.") where you only saw it
+MAP_STYLES = {"Mo": ("34", "#5a7fd0"), "Mr": ("36", "#6fc6e0"), "Ms": ("33", "#d8c07a"), "Mg": ("32", "#8fd18f"),
+              "Mf": ("38;5;35", "#4fb06a"), "Mt": ("38;5;30", "#4f9a90"), "Mi": ("37", "#e0e8f0"), "Mx": ("38;5;100", "#a0a050"),
+              "Mh": ("38;5;137", "#b89060"), "Mm": ("38;5;250", "#c8c8c8"), "Mp": ("1;97", "#ffffff"), "Mn": ("38;5;179", "#e0b060")}
+for _k, (_a, _c) in MAP_STYLES.items():
+    ANSI[_k], CSS[_k] = f"\033[0;{_a}m", f"color:{_c}"
+    ANSI[_k + "."], CSS[_k + "."] = f"\033[0;2;{_a}m", f"color:{_c};opacity:.5"
+ANSI["Mq"], CSS["Mq"] = "\033[0;1;93m", "color:#ffd75f;font-weight:bold"  # places
+ANSI["Mk"], CSS["Mk"] = "\033[0;1;91m", "color:#ff6b6b;font-weight:bold"  # the way on, slopes you could not climb
+ANSI["Mu"], CSS["Mu"] = "\033[0;1;30;107m", "background:#ffffff;color:#111;font-weight:bold"  # you
+ANSI["Mz"], CSS["Mz"] = "\033[0;30;43m", "background:#8a6d20;color:#fff"  # where you may be
+ANSI["Mw"], CSS["Mw"] = "\033[0;4;38;5;179m", "color:#e0b060;text-decoration:underline"  # the last way walked
 
 
 @dataclass(frozen=True)

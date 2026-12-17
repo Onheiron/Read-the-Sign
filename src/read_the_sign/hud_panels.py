@@ -12,7 +12,7 @@ from . import climate, items, marks, mind
 from .hud import Panel
 from .ui.frame import Frame, Line, fit, wrap
 
-TABS = ["Places", "Encyclopedia", "Quest", "Avatar", "Log"]
+TABS = ["Places", "Map", "Encyclopedia", "Quest", "Avatar", "Log"]
 
 
 def _area(f: Frame) -> tuple[int, int, int, int]:
@@ -481,13 +481,21 @@ def _draw_row(f: Frame, x: int, y: int, row: Row, width: int) -> None:
 class Journal(ListView):
     title = "Journal"
 
-    def __init__(self, tab: int = 0) -> None:
+    def __init__(self, tab: int | str = 0) -> None:
         super().__init__()
-        self.tab, self.scroll = tab, 0
+        self.tab = TABS.index(tab) if isinstance(tab, str) else tab
+        self.scroll = -1 if self.name == "Log" else 0
+        from .hud_map import MapView
+
+        self.map = MapView()
+
+    @property
+    def name(self) -> str:
+        return TABS[self.tab]
 
     def entries(self, hud) -> list[tuple[str, str]]:
         ws = hud.world()
-        return places(ws) if self.tab == 0 else encyclopedia(ws) if self.tab == 1 else []
+        return places(ws) if self.name == "Places" else encyclopedia(ws) if self.name == "Encyclopedia" else []
 
     def text(self, hud) -> str:
         return "\n".join(hud.log[-1500:])
@@ -503,15 +511,18 @@ class Journal(ListView):
             cx = f.put(cx, y + 1, label + ("✦" if news else ""), "r" if i == self.tab else ("a" if news else "")) + 1
         f.put(x + 1, y + 2, "─" * (w - 2), "d")
         body_y, body_h = y + 3, h - 4
-        if self.tab in (0, 1):
+        if self.name in ("Places", "Encyclopedia"):
             self.draw_list(f, x + 2, body_y, w - 4, body_h, hud)
             hint = " ←→ tabs · ↑↓ choose · Enter open · Esc back "
+        elif self.name == "Map":
+            self.map.draw(f, x + 2, body_y, w - 4, body_h, hud.world())
+            hint = " Tab tabs · arrows move · C you · Enter what is there · L legend · Esc back "
         else:
-            if self.tab == 2:
+            if self.name == "Quest":
                 hud.journal_seen = hud.quest_signature()
-            lines = quest_rows(hud.world(), w - 4) if self.tab == 2 else avatar_rows(hud.world(), w - 4) if self.tab == 3 \
-                else wrap(self.text(hud), w - 4)
-            if self.tab == 4 and self.scroll < 0:
+            lines = quest_rows(hud.world(), w - 4) if self.name == "Quest" else avatar_rows(hud.world(), w - 4) \
+                if self.name == "Avatar" else wrap(self.text(hud), w - 4)
+            if self.name == "Log" and self.scroll < 0:
                 self.scroll = max(0, len(lines) - body_h)
             self.scroll = max(0, min(self.scroll, max(0, len(lines) - body_h)))
             for i, line in enumerate(lines[self.scroll: self.scroll + body_h]):
@@ -520,19 +531,33 @@ class Journal(ListView):
                 else:
                     f.line(x + 2, body_y + i, line)
             hint = " ←→ tabs · ↑↓ scroll · Esc back "
-        f.put(x + 2, y + h - 1, hint, "k")
+        f.put(x + 2, y + h - 1, fit(hint, w - 4).text, "k")
+
+    def turn(self, step: int) -> None:
+        self.tab, self.sel, self.top = (self.tab + step) % len(TABS), 0, 0
+        self.scroll = -1 if self.name == "Log" else 0
 
     def key(self, k: str, hud) -> None:
         if k in ("ESC", "j", "J"):
             hud.close(self)
+        elif k in ("TAB", "]"):
+            self.turn(1)
+        elif k in ("BACKTAB", "["):
+            self.turn(-1)
+        elif self.name == "Map":  # the arrows move over the map; Tab changes tab
+            ws = hud.world()
+            if k == "ENTER" and ws is not None:
+                page = self.map.detail(ws)
+                if page:
+                    hud.open(TextView(*page))
+            else:
+                self.map.key(k, ws)
         elif k == "RIGHT":
-            self.tab, self.sel, self.top = (self.tab + 1) % len(TABS), 0, 0
-            self.scroll = -1 if self.tab == 4 else 0
+            self.turn(1)
         elif k == "LEFT":
-            self.tab, self.sel, self.top = (self.tab - 1) % len(TABS), 0, 0
-            self.scroll = -1 if self.tab == 4 else 0
-        elif self.tab in (0, 1):
-            self.list_key(k, hud, TABS[self.tab])
+            self.turn(-1)
+        elif self.name in ("Places", "Encyclopedia"):
+            self.list_key(k, hud, self.name)
         elif k == "DOWN":
             self.scroll += 1
         elif k == "UP":

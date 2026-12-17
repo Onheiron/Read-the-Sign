@@ -1,6 +1,6 @@
 """The terminal: raw input, the alternate screen, key names (after Birds vs Bats' src/ui/terminal.py and keyboard.py).
 
-Keys come back as names: UP, DOWN, LEFT, RIGHT, ENTER, ESC, BACKSPACE, PGUP, PGDN, HOME, END, QUIT (Ctrl+C), or a
+Keys come back as names: UP, DOWN, LEFT, RIGHT, TAB, BACKTAB, ENTER, ESC, BACKSPACE, PGUP, PGDN, HOME, END, QUIT (Ctrl+C), or a
 single printable character. Stdlib only: termios on Unix, msvcrt on Windows.
 """
 
@@ -19,9 +19,9 @@ else:
 
 ENTER_SCREEN = "\033[?1049h\033[?25l\033[2J\033[H"
 LEAVE_SCREEN = "\033[0m\033[?25h\033[?1049l"
-ARROWS = {"A": "UP", "B": "DOWN", "C": "RIGHT", "D": "LEFT", "H": "HOME", "F": "END"}
+ARROWS = {"A": "UP", "B": "DOWN", "C": "RIGHT", "D": "LEFT", "H": "HOME", "F": "END", "Z": "BACKTAB"}
 TILDE = {"5": "PGUP", "6": "PGDN", "1": "HOME", "4": "END", "7": "HOME", "8": "END"}
-CONTROL = {"\r": "ENTER", "\n": "ENTER", "\x1b": "ESC", "\x7f": "BACKSPACE", "\x08": "BACKSPACE", "\x03": "QUIT", " ": "SPACE"}
+CONTROL = {"\t": "TAB", "\r": "ENTER", "\n": "ENTER", "\x1b": "ESC", "\x7f": "BACKSPACE", "\x08": "BACKSPACE", "\x03": "QUIT", " ": "SPACE"}
 WIN = {"H": "UP", "P": "DOWN", "M": "RIGHT", "K": "LEFT", "I": "PGUP", "Q": "PGDN", "G": "HOME", "O": "END"}
 
 
