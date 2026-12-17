@@ -234,7 +234,8 @@ step (`tell_steps`), and by the lander's charts as loot (find source `lander`: t
 Carlo (2026-12-17, "where did the thuogou vines come from?"): a move names only what the description told. CHOOSE heads for
 the facts of the roll that was described (`current()`, never all facts in range); for each of the 8 arrows with no move yet it
 heads for the nearest told fact that way, by the name it was told; a way told nothing of is "Walk on that way" (2 tiles, "the land
-to the southwest"). The description groups land by the plant it is told as (`grammar.group_facts(name_of)`, `Codex.land_name`), so
+to the southwest"; 1 tile where water starts after it). Carlo (2026-12-17, "it stopped offering north"): every arrow with land
+within 2 tiles has a move; a told fact fills an arrow only if it lies under that arrow too (a view sector is wider than an arrow). The description groups land by the plant it is told as (`grammar.group_facts(name_of)`, `Codex.land_name`), so
 "X to the north and the west" is true of both, and "more X" only for the very land you stand in.
 
 Open points and likely next steps (ask Carlo before starting a milestone):

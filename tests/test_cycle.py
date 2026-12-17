@@ -337,6 +337,6 @@ def test_moves_name_only_what_the_description_told(build, event):
     arrows = {a.plain[:1] for a in moves}
     for d, arrow in ARROWS.items():
         dx, dy = DIRS[d]
-        t = (ws.pos[0] + 2 * dx, ws.pos[1] + 2 * dy)
-        if ws.world.inside(*t) and ws.world.walkable(*t):
+        near = [(ws.pos[0] + k * dx, ws.pos[1] + k * dy) for k in (1, 2)]
+        if any(ws.world.walkable(*t) for t in near):  # land within a short walk that way: there is a move that way
             assert arrow in arrows, d

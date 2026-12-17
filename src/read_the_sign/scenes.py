@@ -991,16 +991,22 @@ class WorldScene(Scene):
         for d, (dx, dy) in DIRS.items():
             if ARROWS[d] in ways:
                 continue
-            there = sorted((f for f in told if f.direction == d and f.pos not in taken), key=lambda f: f.distance)
+            # what was told of that way, and lies that way by the arrow too (a sector of the view is wider than an arrow)
+            there = sorted((f for f in told if f.direction == d and f.pos not in taken and self._arrow(f.pos) == ARROWS[d]),
+                           key=lambda f: f.distance)
             if there:
                 f = there[0]
                 out.append((self._move_label(f) + self._detail(f), f.pos, self._dest(f)))
                 taken.add(f.pos)
+                ways.add(ARROWS[d])
                 continue
-            t = (self.pos[0] + 2 * dx, self.pos[1] + 2 * dy)
-            if t not in taken and self.world.inside(*t) and self.world.walkable(*t):
-                out.append(("Walk on that way", t, f"the land to the {marks.direction(d)}"))
-                taken.add(t)
+            # nothing told: a short walk that way, two tiles, or one where water starts after it
+            for t in ((self.pos[0] + 2 * dx, self.pos[1] + 2 * dy), (self.pos[0] + dx, self.pos[1] + dy)):
+                if t not in taken and self.world.walkable(*t):
+                    out.append(("Walk on that way", t, f"the land to the {marks.direction(d)}"))
+                    taken.add(t)
+                    ways.add(ARROWS[d])
+                    break
         same: set[tuple[str, str]] = set()  # one move per arrow and destination: no "Reach the hills" and "Walk into the hills" both
         kept = []
         for label, target, name in out:
