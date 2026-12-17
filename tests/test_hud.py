@@ -95,3 +95,8 @@ def test_quest_text_moves_to_the_journal(tmp_path):
     while hud.panels[-1].tab != 2:
         hud.key("RIGHT")
     assert "GOAL" in hud.draw().text()
+
+
+def test_enter_sent_as_cr_lf_is_one_key():
+    assert parse("\r\n") == ["ENTER"]
+    assert parse("\r\r") == ["ENTER", "ENTER"]

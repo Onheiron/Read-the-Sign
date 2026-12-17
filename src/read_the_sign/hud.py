@@ -320,6 +320,10 @@ class Hud:
             self.open(TextView(title, detail or "You know nothing more about it yet."))
 
     # --- drawing ------------------------------------------------------------------------------
+    def screen_id(self) -> tuple:
+        """What is on screen: a key that changes it ends the keys that came with it."""
+        return (id(self.game.scene), len(self.pages), len(self.panels), self.explain is None)
+
     def _choice_rows(self) -> int:
         return min(len(self.choices()), max(3, self.h // 3))
 
@@ -391,11 +395,27 @@ class Hud:
         with Terminal() as t:
             while g.running:
                 self.w, self.h = t.size()
+                if self.w < MIN_W or self.h < MIN_H:
+                    t.show(_too_small(self.w, self.h))
+                    if "QUIT" in t.keys():  # noqa: SIM118 - Terminal.keys reads the keyboard
+                        self.key("QUIT")
+                    continue
                 t.show(self.draw().ansi())
                 for k in t.keys():  # noqa: SIM118 - Terminal.keys reads the keyboard
+                    before = self.screen_id()
                     self.key(k)
-                    if not g.running:
-                        break
+                    if not g.running or self.screen_id() != before:
+                        break  # keys typed ahead never act on a screen you have not seen
+
+
+MIN_W, MIN_H = 60, 20
+
+
+def _too_small(w: int, h: int) -> str:
+    """What a window too small for the HUD shows instead of a broken frame."""
+    msg = [f"The window is {w}x{h}.", f"Make it at least {MIN_W}x{MIN_H}", "then press a key (Ctrl+C quits)."]
+    rows = ["\033[2J"] + [line[:w] for line in msg]
+    return "\r\n".join(rows)
 
 
 def play(g: Game, keys: list[str], width: int = 100, height: int = 32) -> Hud:

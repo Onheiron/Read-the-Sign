@@ -42,6 +42,8 @@ def parse(buffer: str) -> list[str]:
                 i += 4
                 continue
         i += 1
+        if c == "\r" and buffer[i:i + 1] == "\n":
+            i += 1  # some terminals send Enter as CR LF: one key, not two
         if c in CONTROL:
             keys.append(CONTROL[c])
         elif c.isprintable():
@@ -76,8 +78,11 @@ class Terminal:
 
     @staticmethod
     def size() -> tuple[int, int]:
-        s = shutil.get_terminal_size((100, 32))
-        return max(60, s.columns), max(20, s.lines)
+        try:
+            s = os.get_terminal_size(sys.stdout.fileno())  # the real window, not COLUMNS/LINES left over in the environment
+        except OSError:
+            s = shutil.get_terminal_size((100, 32))
+        return s.columns, s.lines  # never draw bigger than the window: the top would scroll away
 
     @staticmethod
     def show(text: str) -> None:
