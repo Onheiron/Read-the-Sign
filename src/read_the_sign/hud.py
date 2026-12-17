@@ -98,6 +98,7 @@ class Hud:
         self.journal_seen = ""  # what the quest said when you last looked (for "Journal updated")
         self.explain: int | None = None  # E: which special word of the text is selected (None: the choices have the focus)
         self.words: list[tuple[int, int, int, str]] = []  # (line, start, end, key) of the special words on screen
+        self.word_parts: list[list[tuple[int, int, int]]] = []  # every piece of each word, when it is cut over lines
 
     # --- wiring -------------------------------------------------------------------------------
     def write(self, text: str) -> None:
@@ -282,20 +283,16 @@ class Hud:
         return wrap("\n".join(self.page().lines).strip("\n"), self.w - 4)
 
     def _find_words(self) -> None:
-        """Where the special words are in the text as it is wrapped now (longest names first, no overlaps)."""
+        """Where the special words are in the text as it is wrapped now (longest names first, no overlaps). A name cut
+        over two lines ("zeguu" at the end of one, "trees" at the start of the next) is still one word."""
         from .hud_panels import lexicon
 
         self.lex = lexicon(self.world())
-        names = sorted(self.lex, key=len, reverse=True)
-        found = []
-        for li, line in enumerate(self._lines()):
-            low, taken = line.lower(), []
-            for name in names:
-                for m in re.finditer(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", low):
-                    if all(m.end() <= a or m.start() >= b for a, b in taken):
-                        taken.append((m.start(), m.end()))
-                        found.append((li, m.start(), m.end(), name))
-        self.words = sorted(found)
+        lines = self._lines()
+        found = [(parts, key) for parts, key in _locate(lines, [(_name_rx(n), n) for n in sorted(self.lex, key=len, reverse=True)])]
+        found.sort(key=lambda w: w[0][0])
+        self.words = [(*parts[0], key) for parts, key in found]
+        self.word_parts = [parts for parts, _key in found]
 
     def _marks(self, lines: list[str]) -> dict[int, list[tuple[int, int, str]]]:
         """The words to colour (Carlo: names, places, directions, times stand out): from the lexicon by kind, then
@@ -306,22 +303,11 @@ class Hud:
         from .hud_panels import lexicon
 
         lex = lexicon(self.world())
-        names = sorted(lex, key=len, reverse=True)
+        rules = [(_name_rx(n), KIND_STYLE.get(lex[n][2], "L")) for n in sorted(lex, key=len, reverse=True)] + WORD_MARKS
         out: dict[int, list[tuple[int, int, str]]] = {}
-        for li, line in enumerate(lines):
-            low, taken = line.lower(), []
-
-            def add(a: int, b: int, style: str, taken=taken, li=li) -> None:
-                if all(b <= x or a >= y for x, y in taken):
-                    taken.append((a, b))
-                    out.setdefault(li, []).append((a, b, style))
-
-            for name in names:
-                for m in re.finditer(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", low):
-                    add(m.start(), m.end(), KIND_STYLE.get(lex[name][2], "L"))
-            for rx, style in WORD_MARKS:
-                for m in rx.finditer(line):
-                    add(m.start(), m.end(), style)
+        for parts, style in _locate(lines, rules):
+            for li, a, b in parts:
+                out.setdefault(li, []).append((a, b, style))
         self._mark_key, self._mark_cache = key, out
         return out
 
@@ -379,8 +365,9 @@ class Hud:
         self.scroll = max(0, min(self.scroll, max(0, len(lines) - rows)))
         marks: dict[int, list[tuple[int, int, bool]]] = {}
         if self.explain is not None:
-            for j, (li, a, b, _key) in enumerate(self.words):
-                marks.setdefault(li, []).append((a, b, j == self.explain))
+            for j, parts in enumerate(self.word_parts):
+                for li, a, b in parts:
+                    marks.setdefault(li, []).append((a, b, j == self.explain))
         colours = self._marks(lines) if self.explain is None else {}
         for i, line in enumerate(lines[self.scroll: self.scroll + rows]):
             li = self.scroll + i
@@ -442,13 +429,46 @@ class Hud:
                         break  # keys typed ahead never act on a screen you have not seen
 
 
+def _name_rx(name: str) -> re.Pattern:
+    """A name as it may stand in wrapped text: any run of spaces or a line break between its words."""
+    return re.compile(r"(?<![\w-])" + r"\s+".join(re.escape(w) for w in name.split()) + r"(?![\w-])", re.IGNORECASE)
+
+
+def _locate(lines: list[str], rules: list[tuple[re.Pattern, object]]) -> list[tuple[list[tuple[int, int, int]], object]]:
+    """Find each rule's matches in the wrapped text as a whole (first rules win, no overlaps); every match comes back as
+    its pieces, one per line it touches: (line, start, end)."""
+    text = "\n".join(lines)
+    starts, pos = [], 0
+    for line in lines:
+        starts.append(pos)
+        pos += len(line) + 1
+    taken: list[tuple[int, int]] = []
+    out = []
+    for rx, tag in rules:
+        for m in rx.finditer(text):
+            a, b = m.start(), m.end()
+            if any(not (b <= x or a >= y) for x, y in taken):
+                continue
+            taken.append((a, b))
+            parts = []
+            for li, st in enumerate(starts):
+                end = st + len(lines[li])
+                lo, hi = max(a, st), min(b, end)
+                if lo < hi:
+                    seg = lines[li][lo - st:hi - st]
+                    lead = len(seg) - len(seg.lstrip())
+                    parts.append((li, lo - st + lead, hi - st))
+            out.append((parts, tag))
+    return out
+
+
 MIN_W, MIN_H = 60, 20
 KIND_STYLE = {"plant": "P", "material": "P", "animal": "A", "people": "U", "place": "L", "other": "L", "sky": "a"}
 WORD_MARKS = [  # what else stands out in a text: directions, the land's features, times and spans
     (re.compile(r"\b(?:north|south)(?:-?(?:east|west))?\b|\b(?:east|west)\b", re.IGNORECASE), "D"),
     (re.compile(r"\b(?:hills?|mountains?|peaks?|ridges?|sea|ocean|lake|coast|shore|beach|river|stream|ford|road|"
                 r"plains?|grassland|forests?|woods?|swamps?|marsh|desert|dunes|sand|tundra|taiga|jungle|ruins?|villages?|towns?|"
-                r"signposts?|standing stone|camp)\b", re.IGNORECASE), "L"),
+                r"signposts?|standing\s+stones?|camp)\b", re.IGNORECASE), "L"),
     (re.compile(r"\b(?:about )?\d+(?:\.\d+)?h(?: \d+m)?\b|\b\d+m\b|\b\d+:\d\d\b|\b\d+ days?\b"), "T"),
 ]
 

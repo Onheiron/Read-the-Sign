@@ -107,3 +107,11 @@ def test_words_of_the_text_are_coloured_by_kind(tmp_path):
     lines = ["Hills rise to the north, 3h away."]
     styles = {lines[0][a:b].lower(): st for a, b, st in hud._marks(lines)[0]}
     assert styles["north"] == "D" and styles["hills"] == "L" and styles["3h"] == "T"
+
+
+def test_a_name_cut_over_two_lines_is_one_word():
+    from read_the_sign.hud import _locate, _name_rx
+
+    lines = ["more grass to the north, zeguu", "  trees to the southeast."]
+    (parts, tag), = _locate(lines, [(_name_rx("zeguu trees"), "plant")])
+    assert tag == "plant" and parts == [(0, 25, 30), (1, 2, 7)]
