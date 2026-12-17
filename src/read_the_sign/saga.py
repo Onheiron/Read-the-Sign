@@ -78,6 +78,7 @@ class Node:
     key: tuple = ()  # the questgen WHAT key it answers: ("past", "s3"), ...
     purpose: str = ""  # what it serves, in the quest's own words
     clue: str = ""  # how you hear of it, with word of what would help
+    about: str = ""  # the clue without the step's own name: what you know of it (the journal's tree names it already)
     twist: str = ""
     twist_text: str = ""
     malus: dict[str, int] = field(default_factory=dict)
@@ -147,7 +148,7 @@ def _filler(world: World, species: list[Species], r) -> list[dict]:
 
     def add(text, stat, alt, pos, purpose, clue):
         out.append({"text": text, "ways": [Way(text, stat), Way(_ALT_TEXT[alt], alt, harder=2)], "pos": pos,
-                    "key": ("filler", text), "purpose": purpose, "clue": clue})
+                    "key": ("filler", text), "purpose": purpose, "clue": clue, "about": clue})
 
     for lm in world.landmarks.values():
         if lm.kind in ("village", "town"):
@@ -302,12 +303,13 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             beasts = [q.hows[h].act.ref for h in w.hows if q.hows[h].act.verb == "defeat" and q.hows[h].act.ref]
             problems["small"].append({"text": text, "ways": [Way(text, "Craft", [w.key])], "pos": None, "key": w.key,
                                       "purpose": purpose, "clue": f"{text}, {purpose}.{' ' + reason if reason else ''}{chain_of(w)}{_sources(q, w)}",
+                                      "about": f"{marks.cap(purpose)}.{' ' + reason if reason else ''}{chain_of(w)}{_sources(q, w)}",
                                       "beasts": beasts})
             continue
         ways = ways_of(w)
         problems[KIND_TIER.get(w.key[0], "big")].append(
             {"text": w.text, "ways": ways, "pos": pos_of(w), "key": w.key, "purpose": purpose,
-             "clue": f"{w.text}, {purpose}.{chain_of(w)}"})  # what it takes is seen on the spot (cycle.challenge)
+             "clue": f"{w.text}, {purpose}.{chain_of(w)}", "about": f"{marks.cap(purpose)}.{chain_of(w)}"})  # what it takes is seen on the spot (cycle.challenge)
     filler = _filler(world, species, r)
     backup = {"small": ["big", "critical"], "big": ["small", "critical"], "critical": ["big", "small"]}
     nodes: dict[int, Node] = {}
@@ -321,7 +323,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         if lv == CYCLES * 3 - 1:
             ways = ways_of(root)
             entries = [{"text": root.text, "ways": ways, "pos": pos_of(root), "key": root.key, "purpose": "",
-                        "clue": f"{root.text}: {root.why}"}]
+                        "clue": f"{root.text}: {root.why}", "about": marks.cap(root.why)}]
         else:
             entries = []
             for _ in range(WIDTH[tier]):
@@ -346,7 +348,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             anyway = [] if have else [Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, harder=ANYWAY)]
             nid = len(nodes) + 1
             node = Node(nid, lv, e["text"], None if have else e["pos"] or _somewhere(world, anchor, r, prev), e["ways"] + anyway,
-                        e["key"], e["purpose"], e["clue"], beasts=e.get("beasts", []))
+                        e["key"], e["purpose"], e["clue"], about=e.get("about", ""), beasts=e.get("beasts", []))
             if node.tier == "critical":
                 tw = r.choice(TWISTS)
                 node.twist, node.twist_text, node.malus = tw[0], tw[1], dict(tw[2])
