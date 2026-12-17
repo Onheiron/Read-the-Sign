@@ -43,7 +43,7 @@ def test_keys_are_parsed():
 
 
 def test_screen_has_a_frame_a_title_and_choices(tmp_path):
-    hud, g = start(tmp_path)
+    hud, _g = start(tmp_path)
     text = hud.draw().text()
     assert text.startswith("╭") and "▸ " in text and "P pause" in text
     hud.key("DOWN")
