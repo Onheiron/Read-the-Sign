@@ -108,6 +108,14 @@ def places(ws) -> list[tuple[str, str]]:
         when = mind.say(*mind.guess(ws, path)) if path and mind.on() else (f"{ws._hours(path)}h" if path else "no way you know")
         d = world.direction_to(ws.pos, lm.pos)
         out.append((f"{ws.place_label(lm.pos)} — {when}, to the {d}", place_detail(ws, lm.pos)))
+    for k in st.knowledge:  # places you were only told of: which way, not where (Carlo)
+        if not k.startswith("heard:"):
+            continue
+        x, y = map(int, k.split(":")[1].split(","))
+        if ws.located((x, y)):
+            continue
+        out.append((f"{ws.kind_of((x, y))} — {ws.where_text((x, y))}",
+                    "You were told it exists and which way it lies, nothing more. Head that way and look for it."))
     return out
 
 

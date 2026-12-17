@@ -119,10 +119,11 @@ def gather_facts(world: World, pos: tuple[int, int], radius: int) -> list[Fact]:
             tile = nearest(road)
             facts.append(Fact(f"road:{d}", "road", "road", d, math.dist(pos, tile), 0.5, tile))
         land = [t for t in tiles if world.biome_at(*t) not in WATER and world.biome_at(*t) not in RELIEF]
-        if land:
-            biome, _ = Counter(world.biome_at(*t) for t in land).most_common(1)[0]
+        # every kind of land in sight is seen, not just the most of it (Carlo: a few forest tiles in sight are told)
+        for i, (biome, _) in enumerate(Counter(world.biome_at(*t) for t in land).most_common()):
             tile = nearest([t for t in land if world.biome_at(*t) == biome])
-            facts.append(Fact(f"land:{d}", "land", biome, d, math.dist(pos, tile), 0.6, tile))
+            fid = f"land:{d}" if i == 0 else f"land:{d}:{biome}"
+            facts.append(Fact(fid, "land", biome, d, math.dist(pos, tile), 0.6, tile))
 
     facts = _merge_neighbours(world, facts)
 
@@ -165,8 +166,14 @@ def _merge_neighbours(world: World, facts: list[Fact]) -> list[Fact]:
     return out
 
 
+TERRAIN = ("relief", "water", "road", "land", "river", "landmark")  # what is in sight is always seen
+
+
 def roll(facts: list[Fact], character: Character, radius: int, r: random.Random) -> list[str]:
-    """Which facts make it into the description. Returns fact ids, '+' marking a detailed one."""
+    """Which facts make it into the description. Returns fact ids, '+' marking a detailed one.
+
+    The land, the water, the roads and the places in sight are always seen (Carlo); the roll only decides what
+    more you notice about them (the detail)."""
     bonus = 0.06 * character.mod("Perception") + 0.03 * character.mod("Luck")
     kept = []
     for f in sorted(facts, key=lambda f: f.id):
@@ -175,7 +182,9 @@ def roll(facts: list[Fact], character: Character, radius: int, r: random.Random)
             kept.append(f.id + ("+" if score > 0.6 else ""))
             continue
         difficulty = 0.05 + 0.55 * min(1.0, f.distance / max(radius, 1)) + 0.4 * (1 - f.salience)
-        if score >= difficulty:
+        if f.kind in TERRAIN:
+            kept.append(f.id + ("+" if score - difficulty > 0.3 else ""))
+        elif score >= difficulty:
             kept.append(f.id + ("+" if score - difficulty > 0.45 else ""))
     return kept
 

@@ -1372,4 +1372,4 @@ def landing(scene) -> Encounter:
                      [Option("Pick a clear patch and aim for it", "Perception", down, steady, why),
                       Option("Fly it down by hand", "Agility", down, steady, why),
                       Option("Leave it to the autopilot", "Luck", down, steady, why)],
-                     source="traveller", loot="You go through the lander's stores before you set out.", kind="landing")
+                     source="lander", loot="You go through the lander's stores before you set out.", kind="landing")

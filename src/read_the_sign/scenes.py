@@ -19,6 +19,9 @@ from .races import Race, generate_races
 from .state import RunState
 from .world import DIRS, SETTLEMENTS, World
 
+ARROWS = {"north": "↑", "northeast": "↗", "east": "→", "southeast": "↘", "south": "↓", "southwest": "↙", "west": "←",
+          "northwest": "↖"}
+
 STEEP = {"mountain": 0.45, "peak": 0.65}
 ROAD_STEPS = 5
 FOLK = {"village": "villagers", "town": "townsfolk"}
@@ -92,6 +95,14 @@ def land(state: RunState, write: Write, world: World) -> Scene:
             write(line)
             if line.startswith("New goal:"):
                 state.journal.append("Goal: " + line[len("New goal: "):].rstrip("."))
+        told = scene.tell_steps()  # the lander's scanner: what lies which way, never where
+        if told:
+            note = ["The lander's scanner picks up more:"] + [f"  {t}" for t in told]
+            if game_mod.UI["hud"]:
+                state.quest_notes += note
+            else:
+                for line in note:
+                    write(line)
     elif scene.story:
         write(scene.story.intro)
     scene.notify("landed", "")
@@ -795,14 +806,12 @@ class WorldScene(Scene):
         ]
         candidates.sort(key=lambda f: (priority[f.kind], f.distance))
         chosen: list[Fact] = []
-        used: set[str] = set()
-        for f in candidates:
-            if f.kind in ("landmark", "river", "road") or f.direction not in used:
+        used: set[tuple] = set()
+        for f in candidates:  # each kind of land once per direction: the hills and the forest to the north are two ways
+            if f.kind in ("landmark", "river", "road") or (f.direction, f.subject) not in used:
                 chosen.append(f)
-            else:
-                continue
-            used.add(f.direction)
-        return chosen[:7]
+                used.add((f.direction, f.subject))
+        return chosen[:12]
 
     def _cost_word(self) -> str:
         return "1 attention" if self.state.attention > 0 else "no attention left"
@@ -877,23 +886,79 @@ class WorldScene(Scene):
                 return f"the {self.codex.ref(main)}"
         return f"the {biome}"
 
+    def _arrow(self, target) -> str:
+        """Which way a place lies, as an arrow (Carlo: on every move, all eight directions, no words)."""
+        return ARROWS.get(self.world.direction_to(self.pos, tuple(target)) or "", "·")
+
+    def located(self, pos) -> bool:
+        """You know where a place is (not just that it exists): seen, walked, noted, read on a sign, or shown the way."""
+        return mind.knows_place(self.state, pos) or bool(self.knows_tile(pos))
+
+    def kind_of(self, pos) -> str:
+        """What a place is, said without its name (for places you have only heard of)."""
+        lm = self.world.landmarks.get(tuple(pos))
+        if lm is not None and lm.kind != "signpost":
+            return {"stone": "a standing stone", "ruin": "a ruin"}.get(lm.kind, f"a {lm.kind}")
+        return f"a place in the {self.world.biome_at(*pos)}"
+
+    def where_text(self, pos) -> str:
+        """Where a place is, as far as you know: in sight or known, only which way, or nothing."""
+        if self.located(pos):
+            d = self.world.direction_to(self.pos, tuple(pos))
+            return f"{self.place_label(tuple(pos))}, to the {d}" if d else "right here"
+        origin = mind.heard_from(self.state, pos)
+        if origin is None:
+            return "you do not know where"
+        d = self.world.direction_to(origin, tuple(pos)) or "here"
+        of = "" if origin == self.pos else f" of {self.place_label(origin)}"
+        return f"somewhere to the {d}{of}; you do not know where"
+
+    def tell_steps(self) -> list[str]:
+        """Which way the next steps of the quest lie, told from here: that they exist and their direction, not where."""
+        out = []
+        if self.saga is None:
+            return out
+        for n in self.saga.open_next():
+            if n.pos is None or self.located(n.pos) or not mind.hear(self.state, n.pos, self.pos):
+                continue
+            d = self.world.direction_to(self.pos, n.pos) or "here"
+            out.append(f"{self.kind_of(n.pos)[0].upper()}{self.kind_of(n.pos)[1:]} to the {d} has to do with the way on; "
+                       "you do not know how far.")
+        return out
+
+    def _detail(self, f: Fact) -> str:
+        """What the roll lets you notice about a place in sight, beyond the land itself."""
+        if not f.detailed or self.codex is None or f.kind not in ("relief", "land"):
+            return ""
+        main, _ = self.codex.cover(f.pos)
+        if main is None or (f.kind == "land" and self._place_name(f) == self.codex.ref(main)):
+            return ""
+        return f" [{'they look' if f.kind == 'relief' else 'it looks'} covered in {self.codex.ref(main)}]"
+
     def _go_moves(self) -> list[Action]:
-        """Where you can go: the next events of your quest, the places you see, the places you know."""
+        """Where you can go (Carlo): back where you came from, the places of your quest you know the way to, everything
+        in sight, the places you know, and a short walk in each of the eight directions. Every move shows its arrow."""
         out: list[tuple[str, tuple[int, int], str]] = []  # label, target, name
         taken: set[tuple[int, int]] = {self.pos}
+        back = tuple(self.state.last_path[0]) if self.state.last_path else None
+        if back is not None and back != self.pos and self.world.inside(*back):
+            name = self.place_label(back)
+            out.append((f"Go back to {name}", back, name))
+            taken.add(back)
         if self.saga is not None:
             for n in sorted(self.saga.open_next(), key=lambda n: math.dist(n.pos, self.pos) if n.pos else 0):
-                if n.pos is None or n.pos == self.pos:
-                    continue  # you leave after a SOLVE: to meet a problem again, go somewhere and come back
+                if n.pos is None or n.pos in taken or not self.located(n.pos):
+                    continue  # you leave after a SOLVE; and you cannot head for a place you do not know where it is
                 name = self.place_label(n.pos)
-                out.append((f"Go to {name}", n.pos, name))  # why is told in the leads above
+                out.append((f"Go to {name}", n.pos, name))
                 taken.add(n.pos)
         here = self.world.biome_at(*self.pos)
-        sights = [f for f in self._move_targets(self.current())
-                  if f.kind in ("landmark", "relief", "river", "land") and f.pos not in taken
+        detail = {f.id: f for f in self.current()}
+        sights = [detail.get(f.id, f) for f in self._move_targets(self._facts())
+                  if f.kind in ("landmark", "relief", "river", "road", "land") and f.pos not in taken
                   and not (f.kind == "land" and f.subject == here)]
-        for f in sights[:4]:
-            out.append((self._move_label(f), f.pos, self._dest(f)))
+        for f in sights:
+            out.append((self._move_label(f) + self._detail(f), f.pos, self._dest(f)))
             taken.add(f.pos)
         known = [lm for lm in self.world.landmarks.values()
                  if lm.pos not in taken and lm.kind != "signpost"
@@ -901,16 +966,31 @@ class WorldScene(Scene):
         known.sort(key=lambda lm: math.dist(lm.pos, self.pos))
         for lm in known[:4]:
             out.append((f"Walk to {self.place_label(lm.pos)}", lm.pos, self.place_label(lm.pos)))
-        labels = [lab for lab, _t, _n in out]
-        out = [(lab + (f", to the {self.world.direction_to(self.pos, t)}" if labels.count(lab) > 1 else ""), t, n) for lab, t, n in out]
+            taken.add(lm.pos)
+        for dx, dy in DIRS.values():  # a short walk every way you can set foot
+            t = (self.pos[0] + 2 * dx, self.pos[1] + 2 * dy)
+            if t in taken or not self.world.inside(*t) or not self.world.walkable(*t):
+                continue
+            name = self.place_label(t)
+            same = self.world.biome_at(*t) == here
+            out.append((f"Walk on through {name}" if same else f"Walk into {name}", t, name))
+            taken.add(t)
+        same: set[tuple[str, str]] = set()  # one move per arrow and destination: no "Reach the hills" and "Walk into the hills" both
+        kept = []
+        for label, target, name in out:
+            key = (self._arrow(target), name.lower())
+            if key in same and not label.startswith(("Go back", "Go to")):
+                continue
+            same.add(key)
+            kept.append((label, target, name))
         actions = []
         self.routes = []  # for the map: every way CHOOSE offers from here
-        for label, target, name in out:
+        for label, target, name in kept:
             path = self._plan(target)
             if not path:
                 continue
             way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) and not self.state.unsure else ""
-            actions.append(Action(f"{label}{way}{self._time_label(path)}", self._travel(target, name)))
+            actions.append(Action(f"{self._arrow(target)} {label}{way}{self._time_label(path)}", self._travel(target, name)))
             self.routes.append({"label": actions[-1].label, "path": [list(self.pos)] + [list(t) for t in path]})
         if not actions:  # nothing in sight, nothing known: you can only strike out and see
             actions.append(Action("Strike out blind, looking for a way on", self._wander))

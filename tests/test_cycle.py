@@ -1,4 +1,5 @@
 import math
+import random
 import re
 
 import pytest
@@ -145,7 +146,7 @@ def test_every_turn_is_a_place_to_go():
     ws = land(57, 12)
     menus = ("Open your pack", "Read your encyclopedia", "Check yourself")
     for a in ws.actions():
-        assert a.label.startswith(("Go to", "Walk", "Reach", "Climb", "Enter", "Stay here", "Wander", "Strike out") + menus), a.label
+        assert a.label.lstrip("↑↗→↘↓↙←↖· ").startswith(("Go to", "Walk", "Reach", "Climb", "Enter", "Stay here", "Wander", "Strike out") + menus), a.label
     assert all(n.pos is not None for n in ws.saga.saga.nodes.values() if n.key[0] != "have")  # what you carry has no place
 
 
@@ -300,3 +301,20 @@ def test_foraging_takes_one_of_each_plant():
     ws._pick_food(tile, "forage", picked)
     plants = [i["plant"] for i in st.inventory if i["id"] == "food"]
     assert len(plants) >= 2 and len(plants) == len(set(plants))
+
+
+def test_what_is_in_sight_is_always_seen_and_every_move_has_its_arrow():
+    from read_the_sign import mind, perception
+
+    ws = land(57, 12)
+    facts = ws._facts()
+    kept = {i.rstrip("+") for i in perception.roll(facts, ws.character, ws._radius(), random.Random(1))}
+    assert all(f.id in kept for f in facts if f.kind in perception.TERRAIN)
+    moves = [a.label for a in ws._go_moves()]
+    assert moves and all(m[:1] in "↑↗→↘↓↙←↖" for m in moves if not m.startswith("Strike out"))
+    # a quest place you were only told of is not a place to go: you know which way, not where
+    for n in ws.saga.open_next() if ws.saga else []:
+        if n.pos and not ws.located(n.pos):
+            mind.hear(ws.state, n.pos, ws.pos)
+            assert "you do not know where" in ws.where_text(n.pos)
+            assert not any(f"Go to {ws.place_label(n.pos)}" in m for m in moves)

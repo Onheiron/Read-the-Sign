@@ -29,6 +29,7 @@ TIERS = {
     "village": [40, 42, 15, 3, 0, 0],
     "ruin": [15, 38, 32, 12, 2.5, 0.3],
     "traveller": [55, 32, 11, 2, 0, 0],
+    "lander": [55, 32, 11, 2, 0, 0],  # the lander's stores, after the landing
     "small_creature": [72, 21, 6, 1, 0, 0],
     "medium_creature": [55, 30, 12, 3, 0, 0],
     "large_creature": [25, 40, 25, 8, 2, 0],
@@ -44,6 +45,7 @@ KINDS = {
     "village": {"food": 3, "tool": 4, "discovery": 4},
     "ruin": {"food": 1, "tool": 5, "discovery": 4},
     "traveller": {"food": 3, "tool": 3, "discovery": 4},
+    "lander": {"food": 0, "tool": 5, "discovery": 2},  # supplies, and the charts: which way a town lies, never the way
     "small_creature": {"food": 6, "tool": 1, "discovery": 2},
     "medium_creature": {"food": 6, "tool": 1, "discovery": 2},
     "large_creature": {"food": 6, "tool": 2, "discovery": 2},
@@ -52,9 +54,10 @@ TOOLS = {
     "ruin": ["blade", "shield", "spyglass", "lantern", "satchel", "salve", "tonic"],
     "village": ["rations", "salve", "rope", "lantern", "bedroll", "satchel", "snare", "tonic", "boots"],
     "traveller": ["rations", "salve", "tonic", "rope", "snare", "lantern", "boots"],
+    "lander": ["rations", "salve", "tonic", "rope", "lantern", "bedroll"],
 }
 DEFAULT_TOOLS = ["rope", "salve", "snare", "tonic", "blade", "bedroll", "lantern", "satchel", "shield", "boots"]
-MIN_DISCOVERY = {"lore": "common", "place": "common", "story": "uncommon", "trail": "rare"}
+MIN_DISCOVERY = {"lore": "common", "place": "common", "heard": "common", "story": "uncommon", "trail": "rare"}
 FOOD_WORDS = ["handful", "bundle", "basket", "sack", "hoard", "feast"]
 
 
@@ -153,6 +156,21 @@ def _discovery(scene, rarity: str, r: random.Random, taken: set[str], source: st
     level = RARITIES.index(rarity)
     state, world = scene.state, scene.world
     options = []
+    from . import mind
+
+    if source == "lander":  # the lander's charts: that a place exists and which way it lies, not where (Carlo)
+        for lm in world.landmarks.values():
+            x, y = lm.pos
+            key = f"heard:{x},{y}:{scene.pos[0]},{scene.pos[1]}"
+            if lm.kind in ("village", "town", "ruin") and not mind.knows_place(state, lm.pos) \
+                    and mind.heard_from(state, lm.pos) is None and key not in taken:
+                d = world.direction_to(scene.pos, lm.pos) or "here"
+                options.append(("heard", key, f"which way a {lm.kind} lies: to the {d} (not how far, nor the way)"))
+        options = [o for o in options if RARITIES.index(MIN_DISCOVERY[o[0]]) <= level]
+        if not options:
+            return None
+        kind, key, label = r.choice(options)
+        return {"kind": "discovery", "rarity": rarity, "what": kind, "key": key, "label": label}
     if level >= RARITIES.index("rare") and scene._pull_target() is None:
         goal = _goal_target(scene)
         if goal is not None and f"trail:{goal}" not in taken:
@@ -199,8 +217,8 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
     count = 3 + (c.mod("Perception") >= 2)
     kinds = dict(KINDS[source])
     if getattr(scene, "cycle", False):
-        kinds["material"] = {"village": 1, "road": 0.5, "traveller": 1.5}.get(source, 3)
-        if source not in PEOPLE:
+        kinds["material"] = {"village": 1, "road": 0.5, "traveller": 1.5, "lander": 0}.get(source, 3)
+        if source not in PEOPLE and source != "lander":
             kinds["tool"] = 0  # nobody left tools out in the wild for you
     kinds["discovery"] *= max(0.5, 1 + 0.25 * c.mod("Intellect"))
     out: list[dict] = []
@@ -324,6 +342,12 @@ def take(scene, opt: dict) -> None:
         what_place = f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the {lm.kind} of {lm.name}"
         write(f"You learn of {what_place}: it lies {far} to the {d}.")
         scene._note(f"Heard of {what_place}, to the {d}.")
+    elif what == "heard":
+        x, y = map(int, key.split(":")[1].split(","))
+        lm = world.landmarks[(x, y)]
+        d = world.direction_to(scene.pos, lm.pos) or "here"
+        write(f"The lander's charts show {scene.kind_of(lm.pos)} to the {d}. They say nothing of how far, nor of the way.")
+        scene._note(f"The charts show {scene.kind_of(lm.pos)} to the {d}.")
     elif what == "story":
         line = world.chronicle[int(key.split(":")[1])]
         write(f"You piece together an old story: {line}")

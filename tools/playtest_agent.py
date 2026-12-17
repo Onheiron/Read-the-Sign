@@ -6,6 +6,7 @@ Use fresh random seeds every time.
 import tempfile
 import os, sys, random, pathlib, math; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 from read_the_sign import features, quest
+from read_the_sign import mind as mind_mod
 from read_the_sign.state import RunState
 from read_the_sign.scenes import start_scene, WorldScene, EndingScene
 from read_the_sign.life import CombatScene, CardOfferScene
@@ -78,10 +79,14 @@ def read(_p):
         elif st.energy<=2: pick=has("Sleep at the inn") or has("Sleep until dawn") or has("Lie down")
         if pick: i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if sc.cycle:
-            ev=[l for l in labels if any(l.startswith(f"Go to {sc.place_label(n.pos)}") for n in sc.saga.open_next() if n.pos)]
+            bare=lambda l: l.lstrip("↑↗→↘↓↙←↖· ")  # moves start with the arrow of their direction
+            ev=[l for l in labels if any(bare(l).startswith(f"Go to {sc.place_label(n.pos)}") for n in sc.saga.open_next() if n.pos)]
+            told=[n.pos for n in sc.saga.open_next() if n.pos and mind_mod.heard_from(st, n.pos) is not None]
+            way=[l for l in labels if told and l[:1]==sc._arrow(told[0]) and not bare(l).startswith("Go back")]
             if ev and r.random()<0.85: pick=ev[0]
+            elif way and r.random()<0.7: pick=r.choice(way)  # head the way you were told
             else:
-                m=[l for l in labels if l.startswith(("Go ","Walk","Reach","Enter","Climb","Wander","Strike out"))]
+                m=[l for l in labels if bare(l).startswith(("Go ","Walk","Reach","Enter","Climb","Wander","Strike out"))]
                 pick=r.choice(m) if m else labels[0]
             i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if getattr(sc, "play", None) is not None:

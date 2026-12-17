@@ -32,6 +32,24 @@ def knows_place(state, pos) -> bool:
             or f"noted:{x},{y}" in state.knowledge)
 
 
+def heard_from(state, pos) -> tuple[int, int] | None:
+    """Where you stood when you were told which way a place lies (you know it exists, not where it is), or None."""
+    head = f"heard:{pos[0]},{pos[1]}:"
+    for k in state.knowledge:
+        if k.startswith(head):
+            ox, oy = k[len(head):].split(",")
+            return int(ox), int(oy)
+    return None
+
+
+def hear(state, pos, origin) -> bool:
+    """Be told that a place exists and which way it lies from here (Carlo: that is not knowing where it is)."""
+    if knows_place(state, pos) or heard_from(state, pos) is not None:
+        return False
+    state.knowledge.append(f"heard:{pos[0]},{pos[1]}:{origin[0]},{origin[1]}")
+    return True
+
+
 def error(scene) -> float:
     """How far off a guess by eye can be (a share of the time): Perception sharpens it, being lost blurs it."""
     return max(0.08, 0.3 - 0.06 * scene.character.mod("Perception")) + 0.06 * scene.state.unsure

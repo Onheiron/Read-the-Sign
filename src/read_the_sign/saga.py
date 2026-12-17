@@ -518,8 +518,7 @@ class SagaPlay:
         lv = nxt[0].level
         out = [f"GOAL: {self.saga.goal_text}. Step {lv + 1} of {CYCLES * 3} [{self.progress()}]", "What you know:"]
         for n in nxt:
-            d = scene.world.direction_to(scene.pos, n.pos) if n.pos else ""
-            where = f"{scene.place_label(n.pos)}, to the {d}" if d else "right here"
+            where = scene.where_text(n.pos) if n.pos else ""
             out.append(f"  {n.clue}" + ("" if n.key[0] == "have" else f" ({where})"))
         return out
 
@@ -549,12 +548,14 @@ class SagaPlay:
             if nxt and nid != self.saga.goal:
                 from . import game as game_mod
 
+                told = scene.tell_steps()  # who you helped tell you which way the next steps lie (not where)
                 if game_mod.UI["hud"]:  # the clues go to the journal (Quest); the text only says there is news
                     st.quest_notes.append(f"Step {node.level + 1} done: {node.text}.")
+                    st.quest_notes += told
                     lines.append("Your journal has news of the way on (J).")
                 else:
                     lines.append("Now you know:")
-                    lines += [f"  {n.clue}" for n in nxt]
+                    lines += [f"  {n.clue}" for n in nxt] + [f"  {t}" for t in told]
         else:
             w = node.ways[way]
             tried = w.text[0].lower() + w.text[1:]
