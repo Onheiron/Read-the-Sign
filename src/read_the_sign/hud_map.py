@@ -142,14 +142,14 @@ def legend_rows(ws, width: int) -> list[list[tuple[str, str]]]:
             rows.append(row)
         return rows
 
-    rows = [_rule("Places", width)] + [[(g if len(g) == 2 else g + " ", s), (" " + word, "")] for g, s, word in LEGEND_PLACES]
+    rows: list[list[tuple[str, str]]] = []
+    for t in heard(ws):  # first: it is news, the legend never changes
+        rows += [[(line, "")] for line in wrap(t, width)]
+    if rows:
+        rows = [_rule("Heard of", width)] + rows + [[]]
+    rows += [_rule("Places", width)] + [[(g if len(g) == 2 else g + " ", s), (" " + word, "")] for g, s, word in LEGEND_PLACES]
     rows += [[], _rule("Land", width)] + two(LEGEND_LAND)
     rows += [[], [("bright", "Mg"), (" walked  ", ""), ("dim", "Mg."), (" only seen", "")], [("underlined", "Mw"), (" the last way", "")]]
-    told = heard(ws)
-    if told:
-        rows += [[], _rule("Heard of", width)]
-        for t in told:
-            rows += [[(line, "")] for line in wrap(t, width)]
     return rows
 
 
