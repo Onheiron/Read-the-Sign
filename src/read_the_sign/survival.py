@@ -29,15 +29,22 @@ def day(turn: int) -> int:
     return turn // 24 + 1
 
 
-def penalties(state: RunState, adapt_days: int = len(ADAPT)) -> dict[str, int]:
-    out: dict[str, int] = {}
+def causes(state: RunState, adapt_days: int = len(ADAPT)) -> list[tuple[str, dict[str, int]]]:
+    """What the body takes away right now, and why: ("new body", {...}), ("hungry", {...}), ("tired", {...})."""
+    out: list[tuple[str, dict[str, int]]] = []
     d = day(state.turn) - 1
     if d < adapt_days:
-        for s, v in ADAPT[min(d, len(ADAPT) - 1)].items():
-            out[s] = out.get(s, 0) + v
-    hunger = STARVING if state.food <= 0 else HUNGRY if state.food <= 3 else {}
-    tired = EXHAUSTED if state.energy <= 0 else TIRED if state.energy <= 3 else {}
-    for table in (hunger, tired):
+        out.append(("new body", ADAPT[min(d, len(ADAPT) - 1)]))
+    if state.food <= 3:
+        out.append(("starving", STARVING) if state.food <= 0 else ("hungry", HUNGRY))
+    if state.energy <= 3:
+        out.append(("exhausted", EXHAUSTED) if state.energy <= 0 else ("tired", TIRED))
+    return out
+
+
+def penalties(state: RunState, adapt_days: int = len(ADAPT)) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for _why, table in causes(state, adapt_days):
         for s, v in table.items():
             out[s] = out.get(s, 0) + v
     return out

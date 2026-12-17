@@ -223,33 +223,96 @@ def quest(ws) -> str:
     return "\n".join(lines)
 
 
-def avatar(ws) -> str:
-    """The body: who, how it is made, how it is now, how long it lasts (the quest is in its own tab)."""
-    if ws is None:
-        return "No body yet."
-    from . import survival
+# --- the avatar: a sheet laid out, not text ----------------------------------------------------
+Row = list[tuple[str, str]]  # pieces of a line: (text, style); text with marks is drawn by the colour of its marks
 
-    out: list[str] = []
-    old = ws.write
-    ws.write = out.append
-    try:
-        ws._sheet()
-    finally:
-        ws.write = old
-    keep, skip = [], False
-    for line in out:
-        if line in ("Goals:", "Journal:"):
-            skip = True
-            continue
-        if line.endswith(":") and not line.startswith(" "):
-            skip = False
-        if not skip:
-            keep.append(line)
-    st = ws.state
+GROUPS = [("Body", ["Vigor", "Endurance", "Agility", "Stealth"]), ("Senses", ["Perception", "Hearing", "Smell", "Instinct"]),
+          ("Mind", ["Intellect", "Memory", "Tongues", "Craft"]), ("Heart", ["Presence", "Empathy", "Courage", "Calm"]),
+          ("Fortune", ["Luck", "Attention"])]
+COLUMN = 35  # width of one group of stats: three side by side in the usual window
+
+
+def avatar_rows(ws, width: int) -> list[Row]:
+    """The body as a sheet (Carlo: "my stats with a bar, all in order, a real layout"): who it is, how it is now,
+    its stats by group with a bar each (what hunger, tiredness or a new body take away for now in amber), its titles."""
+    if ws is None:
+        return [[("No body yet.", "d")]]
+    from . import survival
+    from .character import HIGH, LEVELS, Character
+
+    st, base = ws.state, Character.from_dict(ws.state.character)
+    now = survival.current(st)
+    rows: list[Row] = []
+    left = f"{survival.days_left(st)} days left" if getattr(ws, "cycle", False) else ""
+    head = [(base.name, "b"), (f"  one of the {base.race}", "")]
+    used = sum(len(t) for t, _ in head)
+    rows.append(head + [(" " * max(2, width - used - len(left)), ""), (left, "a" if survival.days_left(st) <= 10 else "d")])
+    rows += [[(line.text, "d")] for line in wrap(marks.cap(base.looks()) + ".", width)]
+    rows.append([])
+
+    rows.append(_rule("Condition", width))
+    bar = max(8, min(30, width - 30))  # label 11, numbers 8, a word of up to 11
+    food, energy = survival.words(st).split(", ")
+    conds = [("Health", st.hp, now.hp_max, "wounded" if st.hp < now.hp_max else "whole"),
+             ("Food", st.food, survival.FULL, food), ("Energy", st.energy, survival.FULL, energy),
+             ("Attention", st.attention, now.attention_max, "")]
     if getattr(ws, "cycle", False):
-        keep.append(f"Days left before this body fades: {survival.days_left(st)}.")
-    keep.append(f"Health {st.hp}/{ws.character.hp_max}, food {st.food}/10, energy {st.energy}/10.")
-    return "\n".join(keep)
+        conds.append(("Days left", survival.days_left(st), survival.LIFESPAN, ""))
+    for label, v, top, word in conds:
+        rows.append([(f"{label:<11}", "")] + _gauge(v, top, bar) + [(f" {v}/{top}".ljust(8), "b"), (word, "d")])
+    rows.append([])
+
+    rows.append(_rule("Stats", width))
+    lost: dict[str, int] = {s: base.stats[s] - now.stats[s] for s in base.stats if now.stats[s] < base.stats[s]}
+    blocks = [[[(name + " ", "t"), ("─" * (COLUMN - len(name) - 3), "d")]] + [_stat_row(s, base.stats[s], lost.get(s, 0), LEVELS, HIGH) for s in names]
+              for name, names in GROUPS]
+    cols = max(1, width // COLUMN)
+    for i in range(0, len(blocks), cols):
+        band = blocks[i:i + cols]
+        for j in range(max(len(b) for b in band)):
+            row: Row = []
+            for b in band:
+                cell = b[j] if j < len(b) else []
+                row += cell + [(" " * (COLUMN - sum(len(t) for t, _ in cell)), "")]
+            rows.append(row)
+        rows.append([])
+    why = survival.causes(st, survival.adapt_days(st))
+    if why:  # what the amber squares are
+        rows.append([("■ ", "a"), ("taken away for now, it comes back:", "d")])
+        rows += [[(f"  {w:<11}", "a"), (", ".join(f"{s} {v:+d}" for s, v in t.items()), "d")] for w, t in why]
+        rows.append([])
+
+    titles = ws.titles()
+    if titles:
+        rows.append(_rule("Titles", width))
+        rows += [[("✦ ", "a"), (t.name, "b"), (f"  helps with {_title_help(t)}", "d")] for t in titles]
+        rows.append([])
+    if mind.on() and st.legs:
+        rows.append(_rule("Ways you know", width))
+        rows += [[(line, "")] for line in mind.legs_text(st)]
+    return rows
+
+
+def _rule(title: str, width: int) -> Row:
+    return [(title + " ", "t"), ("─" * max(0, width - len(title) - 1), "d")]
+
+
+def _gauge(v: int, top: int, width: int) -> Row:
+    """A bar: green while there is plenty, amber when it runs low."""
+    n = round(width * max(0, min(v, top)) / max(1, top))
+    return [("█" * n, "g" if v * 2 > top else "a"), ("░" * (width - n), "d")]
+
+
+def _stat_row(stat: str, base: int, lost: int, levels: dict, high: int) -> Row:
+    now = base - lost
+    bar = [("■ " * now, "t"), ("■ " * lost, "a"), ("□ " * max(0, high - base), "d")]
+    return [(f" {stat:<11}", "")] + bar + [(levels.get(now, "beyond measure" if now > high else "nothing"), "d")]
+
+
+def _title_help(t) -> str:
+    from .titles import TAGS
+
+    return TAGS[t.tag][3]
 
 
 def explain(ws, kind: str, key: str) -> tuple[str, str]:
@@ -297,6 +360,16 @@ SUN_KIND = {"primary": "It is the sun this world circles: its noon is your noon.
 EXPLAINED = ("plant", "animal", "material", "people", "place", "river", "sky")  # the kinds of word E can tell you about
 
 
+def _draw_row(f: Frame, x: int, y: int, row: Row, width: int) -> None:
+    """A row of styled pieces, cut at `width` so it never runs over the panel's border."""
+    end = x + width
+    for text, style in row:
+        room = end - x
+        if room <= 0:
+            break
+        x = f.line(x, y, fit(text, room), style) if marks.OPEN in text else f.put(x, y, text[:room], style)
+
+
 class Journal(ListView):
     title = "Journal"
 
@@ -313,8 +386,6 @@ class Journal(ListView):
         if self.tab == 2:
             hud.journal_seen = hud.quest_signature()
             return quest(ws)
-        if self.tab == 3:
-            return avatar(ws)
         return "\n".join(hud.log[-1500:])
 
     def draw(self, f: Frame, hud) -> None:
@@ -332,12 +403,15 @@ class Journal(ListView):
             self.draw_list(f, x + 2, body_y, w - 4, body_h, hud)
             hint = " ←→ tabs · ↑↓ choose · Enter open · Esc back "
         else:
-            lines = wrap(self.text(hud), w - 4)
+            lines = avatar_rows(hud.world(), w - 4) if self.tab == 3 else wrap(self.text(hud), w - 4)
             if self.tab == 4 and self.scroll < 0:
                 self.scroll = max(0, len(lines) - body_h)
             self.scroll = max(0, min(self.scroll, max(0, len(lines) - body_h)))
             for i, line in enumerate(lines[self.scroll: self.scroll + body_h]):
-                f.line(x + 2, body_y + i, line)
+                if isinstance(line, list):
+                    _draw_row(f, x + 2, body_y + i, line, w - 4)
+                else:
+                    f.line(x + 2, body_y + i, line)
             hint = " ←→ tabs · ↑↓ scroll · Esc back "
         f.put(x + 2, y + h - 1, hint, "k")
 

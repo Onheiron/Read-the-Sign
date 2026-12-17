@@ -186,3 +186,22 @@ def test_full_reset_erases_every_save_and_closes(tmp_path, monkeypatch):
     hud.key("DOWN")
     hud.key("ENTER")
     assert not g.running and sorted(p.name for p in saves.iterdir()) == ["notes.txt"]
+
+
+@pytest.mark.parametrize("size", [(110, 34), (60, 20)])
+def test_the_avatar_is_a_sheet_with_a_bar_for_every_stat(tmp_path, size):
+    from read_the_sign.character import STATS
+    from read_the_sign.hud_panels import avatar_rows
+
+    hud, g = start(tmp_path)
+    hud.w, hud.h = size
+    to_ground(hud, g)
+    hud.key("J")
+    while hud.panels[-1].tab != 3:
+        hud.key("RIGHT")
+    rows = ["".join(t for t, _s in row) for row in avatar_rows(hud.world(), size[0] - 4)]
+    for stat in STATS:
+        assert any(f" {stat} " in r and "■" in r for r in rows), stat
+    assert any(r.startswith("Health") and "█" in r for r in rows)
+    for line in hud.draw().text().splitlines():  # nothing runs over the border
+        assert len(line) <= size[0] and (not line.startswith("│") or line.endswith("│"))
