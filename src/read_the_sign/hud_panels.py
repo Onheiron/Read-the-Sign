@@ -1,0 +1,445 @@
+"""The HUD's big panels (M10): the journal (J) and the backpack (B), and a scrolling text view for any detail.
+
+All the knowing is done here from the run: places from the mental map (mind.py), the encyclopedia from the codex,
+the quest from the saga, the avatar from the character sheet, the log from what was written. The panels only draw.
+"""
+
+from __future__ import annotations
+
+import math
+
+from . import climate, items, mind
+from .hud import Panel
+from .ui.frame import Frame, wrap
+
+TABS = ["Places", "Encyclopedia", "Quest", "Avatar", "Log"]
+
+
+def _area(f: Frame) -> tuple[int, int, int, int]:
+    return 0, 0, f.w, f.h  # a panel takes the whole screen
+
+
+class TextView(Panel):
+    """A page of text you can scroll (Esc or Enter closes it)."""
+
+    def __init__(self, title: str, text: str) -> None:
+        self.title, self.text, self.scroll = title, text, 0
+
+    def draw(self, f: Frame, hud) -> None:
+        x, y, w, h = _area(f)
+        f.fill(x, y, w, h)
+        f.box(x, y, w, h, self.title, "b")
+        lines = wrap(self.text, w - 4)
+        rows = h - 2
+        self.scroll = max(0, min(self.scroll, max(0, len(lines) - rows)))
+        for i, line in enumerate(lines[self.scroll: self.scroll + rows]):
+            f.put(x + 2, y + 1 + i, line)
+        if self.scroll + rows < len(lines):
+            f.put(x + w - 12, y + h - 1, " ▼ more ", "a")
+        f.put(x + 2, y + h - 1, " ↑↓ scroll · Esc back ", "k")
+
+    def key(self, k: str, hud) -> None:
+        if k in ("ESC", "ENTER", "BACKSPACE"):
+            hud.close(self)
+        elif k == "DOWN":
+            self.scroll += 1
+        elif k == "UP":
+            self.scroll = max(0, self.scroll - 1)
+        elif k == "PGDN":
+            self.scroll += 10
+        elif k == "PGUP":
+            self.scroll = max(0, self.scroll - 10)
+
+
+class ListView(Panel):
+    """Entries to pick from, each with a detail page; shared by the journal's lists and the backpack."""
+
+    def __init__(self) -> None:
+        self.sel, self.top = 0, 0
+
+    def entries(self, hud) -> list[tuple[str, str]]:  # (label, detail)
+        return []
+
+    def draw_list(self, f: Frame, x: int, y: int, w: int, h: int, hud) -> None:
+        es = self.entries(hud)
+        if not es:
+            f.put(x, y, "Nothing yet.", "d")
+            return
+        self.sel = max(0, min(self.sel, len(es) - 1))
+        self.top = min(self.top, self.sel)
+        if self.sel >= self.top + h:
+            self.top = self.sel - h + 1
+        for i, (label, _d) in enumerate(es[self.top: self.top + h]):
+            j = self.top + i
+            text = ("▸ " if j == self.sel else "  ") + label
+            f.put(x, y + i, (text[: w - 1] + "…" if len(text) > w else text).ljust(w), "r" if j == self.sel else "")
+
+    def list_key(self, k: str, hud, title: str) -> bool:
+        es = self.entries(hud)
+        if k == "UP" and es:
+            self.sel = (self.sel - 1) % len(es)
+        elif k == "DOWN" and es:
+            self.sel = (self.sel + 1) % len(es)
+        elif k == "PGDN":
+            self.sel = min(len(es) - 1, self.sel + 10)
+        elif k == "PGUP":
+            self.sel = max(0, self.sel - 10)
+        elif k == "ENTER" and es:
+            label, detail = es[self.sel]
+            hud.open(TextView(label, detail))
+        else:
+            return False
+        return True
+
+
+# --- the journal ----------------------------------------------------------------------------------
+def places(ws) -> list[tuple[str, str]]:
+    """Places you know, nearest first, with the time you think it takes from here, and what you saw there."""
+    if ws is None:
+        return []
+    world, st = ws.world, ws.state
+    known = [lm for lm in world.landmarks.values() if lm.kind != "signpost" and mind.knows_place(st, lm.pos)]
+    known.sort(key=lambda lm: math.dist(lm.pos, ws.pos))
+    out = [(f"Here: {ws.place_title()}", place_detail(ws, ws.pos))]
+    for lm in known[:30]:
+        if lm.pos == ws.pos:
+            continue
+        path = ws._plan(lm.pos)
+        when = mind.say(*mind.guess(ws, path)) if path and mind.on() else (f"{ws._hours(path)}h" if path else "no way you know")
+        d = world.direction_to(ws.pos, lm.pos)
+        out.append((f"{ws.place_label(lm.pos)} — {when}, to the {d}", place_detail(ws, lm.pos)))
+    return out
+
+
+def place_detail(ws, pos) -> str:
+    world, st = ws.world, ws.state
+    from .world import SEA_LEVEL
+
+    x, y = pos
+    lm = world.landmarks.get(tuple(pos))
+    lines = []
+    entry = st.codex.get(f"place:{x},{y}")
+    if lm is not None:
+        kind = {"village": "A village", "town": "A town", "ruin": "A ruin", "stone": "A standing stone"}.get(lm.kind, lm.kind)
+        lines.append(f"{kind}: {ws.place_label(tuple(pos))}.")
+        if lm.peoples and getattr(world, "cultures", None):
+            lines.append("Who lives here: " + ", ".join(world.cultures[i].name for i in lm.peoples) + ".")
+    if entry:
+        lines += entry["notes"]
+    elif lm is not None and tuple(pos) != ws.pos:
+        how = "You saw it from afar" if f"noted:{x},{y}" in st.knowledge else "You have only heard of it"
+        lines.append(f"{how}; you have not been there.")
+    lines.append("")
+    biome = world.biome_at(x, y)
+    alt = max(0, round((world.alt[y][x] - SEA_LEVEL) * 3000 / 10) * 10)
+    lines.append(f"Land: {biome}. Height: about {alt} m above the sea.")
+    if ws.codex is not None:
+        main, under = ws.codex.cover(tuple(pos))
+        grow = [ws.codex.ref(p) for p in (main, under) if p is not None and ws.codex.known(p.id)]
+        if grow:
+            lines.append("Growing there: " + ", ".join(grow) + ".")
+    beasts = []
+    for _h, sp, _p in ws.herds_near(tuple(pos), 3):
+        if sp.id in st.known_species:
+            beasts.append(ws._creature_name(sp))
+    if beasts:
+        lines.append("Animals seen about: " + ", ".join(dict.fromkeys(beasts)) + ".")
+    if tuple(pos) == ws.pos:
+        t = ws.temp_at(tuple(pos))
+        lines.append(f"Now: {climate.feel(t)}, about {round(t)}°.")
+    if tuple(pos) != ws.pos:
+        path = ws._plan(tuple(pos))
+        if path:
+            hours, exact = mind.guess(ws, path) if mind.on() else (ws._hours(path), True)
+            lines.append(f"From here: {mind.say(hours, exact)} on foot, to the {world.direction_to(ws.pos, tuple(pos))}.")
+    name = ws.place_label(tuple(pos))
+    legs = [g for g in st.legs if name in (g["a"], g["b"])]
+    if legs:
+        lines.append("Ways you know: " + "; ".join(mind.legs_text(_Legs(legs))) + ".")
+    return "\n".join(lines)
+
+
+class _Legs:
+    def __init__(self, legs) -> None:
+        self.legs = legs
+
+
+def encyclopedia(ws) -> list[tuple[str, str]]:
+    if ws is None:
+        return []
+    st = ws.state
+    groups = {"Plant": [], "Animal": [], "Place": [], "Other": []}
+    plant_ids = {p.id for p in ws.flora}
+    for key, entry in st.codex.items():
+        kind = "Plant" if key in plant_ids else "Animal" if key.startswith("animal:") else "Place" if key.startswith("place:") else "Other"
+        notes = list(entry["notes"])
+        if kind == "Plant":
+            if f"safe:{key}" in st.knowledge:
+                notes.append("Safe to eat.")
+            elif f"poison:{key}" in st.knowledge:
+                notes.append("Poison: do not eat.")
+            else:
+                notes.append("You do not know yet whether it is safe to eat.")
+        if entry["title"].strip():
+            groups[kind].append((f"{kind}: {entry['title']}", "\n".join(notes)))
+    mats = {}
+    for it in st.inventory:
+        if it["id"] == "material":
+            props = ", ".join(f"{p} {v}" for p, v in sorted(it["props"].items(), key=lambda kv: -kv[1]))
+            mats[it["name"]] = (f"Material: {it['name']}", f"{items.describe(it)}\nQualities: {props}.")
+    out = []
+    for kind in ("Plant", "Animal", "Place", "Other"):
+        out += sorted(groups[kind])
+    return out + sorted(mats.values())
+
+
+def quest(ws) -> str:
+    if ws is None or ws.saga is None:
+        return "No quest yet."
+    sg = ws.saga
+    lines = []
+    if sg.saga.problem is not None and sg.saga.problem.stake:
+        lines.append(sg.saga.problem.stake)
+    lines += sg.aim(ws) or [f"GOAL: {sg.saga.goal_text}."]
+    if ws.state.quest_notes:
+        lines += ["", "Along the way:"] + [f"  {n}" for n in reversed(ws.state.quest_notes[-20:])]
+    return "\n".join(lines)
+
+
+def avatar(ws) -> str:
+    """The body: who, how it is made, how it is now, how long it lasts (the quest is in its own tab)."""
+    if ws is None:
+        return "No body yet."
+    from . import survival
+
+    out: list[str] = []
+    old = ws.write
+    ws.write = out.append
+    try:
+        ws._sheet()
+    finally:
+        ws.write = old
+    keep, skip = [], False
+    for line in out:
+        if line in ("Goals:", "Journal:"):
+            skip = True
+            continue
+        if line.endswith(":") and not line.startswith(" "):
+            skip = False
+        if not skip:
+            keep.append(line)
+    st = ws.state
+    if getattr(ws, "cycle", False):
+        keep.append(f"Days left before this body fades: {survival.days_left(st)}.")
+    keep.append(f"Health {st.hp}/{ws.character.hp_max}, food {st.food}/10, energy {st.energy}/10.")
+    return "\n".join(keep)
+
+
+def lexicon(ws) -> dict[str, tuple[str, str]]:
+    """The special words a text can hold, lowercase -> (title, what you know): plants, animals, peoples, places, rivers."""
+    if ws is None:
+        return {}
+    out: dict[str, tuple[str, str]] = {}
+    for label, detail in encyclopedia(ws):
+        title = label.split(": ", 1)[1]
+        if title and not title.lower().startswith("the air"):
+            out[title.lower()] = (title, detail)
+    world = ws.world
+    for c in getattr(world, "cultures", []) or []:
+        lines = [f"{c.race.body}." if c.race.body else "", f"They live in {c.homes}." if c.homes else "",
+                 f"They dress in {c.dress}." if c.dress else "", f"Their craft: {c.craft}." if c.craft else ""]
+        lines += [f"{x[0].upper()}{x[1:]}." for x in c.customs]
+        out[c.name.lower()] = (f"The {c.name}", "\n".join(x for x in lines if x))
+    for lm in world.landmarks.values():
+        if lm.kind != "signpost" and lm.name and mind.knows_place(ws.state, lm.pos):
+            out[lm.name.lower()] = (ws.place_label(lm.pos), place_detail(ws, lm.pos))
+    for river in {r.name for r in getattr(world, "river_at", {}).values()}:
+        if river:
+            out.setdefault(river.lower(), (f"The {river}", "A river. Where you met it, you crossed it or walked its banks."))
+    return out
+
+
+class Journal(ListView):
+    title = "Journal"
+
+    def __init__(self, tab: int = 0) -> None:
+        super().__init__()
+        self.tab, self.scroll = tab, 0
+
+    def entries(self, hud) -> list[tuple[str, str]]:
+        ws = hud.world()
+        return places(ws) if self.tab == 0 else encyclopedia(ws) if self.tab == 1 else []
+
+    def text(self, hud) -> str:
+        ws = hud.world()
+        if self.tab == 2:
+            hud.journal_seen = hud.quest_signature()
+            return quest(ws)
+        if self.tab == 3:
+            return avatar(ws)
+        return "\n".join(hud.log[-1500:])
+
+    def draw(self, f: Frame, hud) -> None:
+        x, y, w, h = _area(f)
+        f.fill(x, y, w, h)
+        f.box(x, y, w, h, "Journal", "b")
+        cx = x + 2
+        for i, name in enumerate(TABS):
+            label = f" {name} "
+            news = name == "Quest" and hud.journal_news()
+            cx = f.put(cx, y + 1, label + ("✦" if news else ""), "r" if i == self.tab else ("a" if news else "")) + 1
+        f.put(x + 1, y + 2, "─" * (w - 2), "d")
+        body_y, body_h = y + 3, h - 4
+        if self.tab in (0, 1):
+            self.draw_list(f, x + 2, body_y, w - 4, body_h, hud)
+            hint = " ←→ tabs · ↑↓ choose · Enter open · Esc back "
+        else:
+            lines = wrap(self.text(hud), w - 4)
+            if self.tab == 4 and self.scroll < 0:
+                self.scroll = max(0, len(lines) - body_h)
+            self.scroll = max(0, min(self.scroll, max(0, len(lines) - body_h)))
+            for i, line in enumerate(lines[self.scroll: self.scroll + body_h]):
+                f.put(x + 2, body_y + i, line)
+            hint = " ←→ tabs · ↑↓ scroll · Esc back "
+        f.put(x + 2, y + h - 1, hint, "k")
+
+    def key(self, k: str, hud) -> None:
+        if k in ("ESC", "j", "J"):
+            hud.close(self)
+        elif k == "RIGHT":
+            self.tab, self.sel, self.top = (self.tab + 1) % len(TABS), 0, 0
+            self.scroll = -1 if self.tab == 4 else 0
+        elif k == "LEFT":
+            self.tab, self.sel, self.top = (self.tab - 1) % len(TABS), 0, 0
+            self.scroll = -1 if self.tab == 4 else 0
+        elif self.tab in (0, 1):
+            self.list_key(k, hud, TABS[self.tab])
+        elif k == "DOWN":
+            self.scroll += 1
+        elif k == "UP":
+            self.scroll = max(0, self.scroll - 1)
+        elif k == "PGDN":
+            self.scroll += 10
+        elif k == "PGUP":
+            self.scroll = max(0, self.scroll - 10)
+
+
+# --- the backpack ---------------------------------------------------------------------------------
+class Backpack(ListView):
+    title = "Backpack"
+
+    def groups(self, hud) -> list[tuple[str, list[int]]]:
+        st = hud.game.state
+        out: dict[str, list[int]] = {}
+        for n, it in enumerate(st.inventory if st else []):
+            out.setdefault(items.name(it), []).append(n)
+        return list(out.items())
+
+    def entries(self, hud) -> list[tuple[str, str]]:
+        st = hud.game.state
+        out = []
+        for name, ns in self.groups(hud):
+            it = st.inventory[ns[0]]
+            out.append((f"{name} ×{len(ns)}" if len(ns) > 1 else name, item_detail(it, len(ns), hud)))
+        return out
+
+    def draw(self, f: Frame, hud) -> None:
+        x, y, w, h = _area(f)
+        f.fill(x, y, w, h)
+        st = hud.game.state
+        cap = items.capacity(st.inventory) if st else 0
+        food = sum(1 for i in st.inventory if i["id"] in ("food", "rations")) if st else 0
+        gear = (len(st.inventory) - food) if st else 0
+        f.box(x, y, w, h, f"Backpack · gear {gear}/{cap} · food bag {food}/{items.FOOD_BAG}", "b")
+        self.draw_list(f, x + 2, y + 2, w - 4, h - 4, hud)
+        f.put(x + 2, y + h - 1, " ↑↓ choose · Enter open · Esc back ", "k")
+
+    def key(self, k: str, hud) -> None:
+        if k in ("ESC", "b", "B"):
+            hud.close(self)
+        elif k == "ENTER":
+            gs = self.groups(hud)
+            if gs:
+                name, ns = gs[min(self.sel, len(gs) - 1)]
+                hud.open(ItemView(name, ns[0], len(ns)))
+        else:
+            self.list_key(k, hud, "Backpack")
+
+
+def item_detail(it: dict, count: int, hud) -> str:
+    lines = [items.describe(it), f"How many: {count}.", f"Rarity: {it.get('rarity', 'common')}."]
+    if "uses" in it:
+        lines.append(f"Uses left: {it['uses']}.")
+    if it["id"] == "food":
+        st = hud.game.state
+        plant = it.get("plant")
+        safe = it.get("safe") or (plant and f"safe:{plant}" in st.knowledge)
+        bad = plant and f"poison:{plant}" in st.knowledge
+        lines.append(f"Food: +{it.get('food', 0)}. " + ("Poison." if bad else "Safe to eat." if safe else "You do not know if it is safe."))
+    if it["id"] == "material":
+        lines.append("Qualities: " + ", ".join(f"{p} {v}" for p, v in sorted(it["props"].items(), key=lambda kv: -kv[1])) + ".")
+        ws = hud.world()
+        use = ws.saga.use_of(it) if ws is not None and getattr(ws, "saga", None) else ""
+        if use:
+            lines.append(f"It could help {use}.")
+    return "\n".join(lines)
+
+
+class ItemView(TextView):
+    """One thing in the pack: what it is, and what you can do with it."""
+
+    def __init__(self, name: str, n: int, count: int) -> None:
+        super().__init__(name, "")
+        self.n, self.count, self.sel = n, count, 0
+
+    def acts(self, hud) -> list[tuple[str, object]]:
+        from .pack import PackScene
+
+        st = hud.game.state
+        ws = hud.world()
+        if st is None or self.n >= len(st.inventory) or ws is None:
+            return []
+        it = st.inventory[self.n]
+        pack = PackScene(st, ws.write, ws, ws.flora, ws.codex)
+        out = []
+        kind = "food" if it["id"] == "food" else items.BY_ID[it["id"]].kind if it["id"] in items.BY_ID else ""
+        if kind == "food":
+            out.append((f"Eat the {items.name(it)}", pack._use(self.n)))
+        elif kind == "use":
+            out.append((f"Use the {items.name(it)}", pack._use(self.n)))
+        out.append((f"Throw away the {items.name(it)}", pack._drop(self.n)))
+        return out
+
+    def draw(self, f: Frame, hud) -> None:
+        st = hud.game.state
+        if st is None or self.n >= len(st.inventory):
+            hud.close(self)
+            return
+        self.text = item_detail(st.inventory[self.n], self.count, hud)
+        x, y, w, h = _area(f)
+        f.fill(x, y, w, h)
+        f.box(x, y, w, h, self.title, "b")
+        lines = wrap(self.text, w - 4)
+        for i, line in enumerate(lines[: h - 6]):
+            f.put(x + 2, y + 1 + i, line)
+        acts = self.acts(hud)
+        top = y + h - 2 - len(acts)
+        for i, (lab, _r) in enumerate(acts):
+            f.put(x + 2, top + i, (("▸ " if i == self.sel else "  ") + lab).ljust(w - 4), "r" if i == self.sel else "")
+        f.put(x + 2, y + h - 1, " ↑↓ choose · Enter do it · Esc back ", "k")
+
+    def key(self, k: str, hud) -> None:
+        acts = self.acts(hud)
+        if k in ("ESC", "BACKSPACE"):
+            hud.close(self)
+        elif k == "UP" and acts:
+            self.sel = (self.sel - 1) % len(acts)
+        elif k == "DOWN" and acts:
+            self.sel = (self.sel + 1) % len(acts)
+        elif k == "ENTER" and acts:
+            from .game import Action
+
+            lab, run = acts[self.sel]
+            hud.close(self)
+            hud.panels.clear()
+            hud.act(Action(lab, run))

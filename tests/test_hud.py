@@ -1,0 +1,97 @@
+"""M10, the HUD: a fixed screen driven by keys (no terminal needed: keys are fed in, frames read back)."""
+
+import pytest
+
+from read_the_sign import game as game_mod
+from read_the_sign.game import Game
+from read_the_sign.hud import Hud
+from read_the_sign.hud_panels import Backpack, Journal
+from read_the_sign.scenes import start_scene
+from read_the_sign.state import RunState
+from read_the_sign.ui.term import parse
+
+
+@pytest.fixture(autouse=True)
+def _plain_text_after():
+    yield
+    game_mod.UI["hud"] = False
+
+
+def start(tmp_path, build=4411, event=7203) -> tuple[Hud, Game]:
+    hud = Hud(110, 34)
+    state = RunState(build_seed=build, event_seed=event)
+    g = Game(state, tmp_path / "run.json", scene=start_scene(state, hud.write))
+    hud.start(g)
+    return hud, g
+
+
+def to_ground(hud: Hud, g: Game) -> None:
+    """Enter through creation, the landing, its loot, until the world scene asks where to go."""
+    from read_the_sign.scenes import WorldScene
+
+    for _ in range(40):
+        if isinstance(g.scene, WorldScene) and len(hud.pages) == 1:
+            return
+        hud.key("ENTER")
+    raise AssertionError("never reached the ground")
+
+
+def test_keys_are_parsed():
+    assert parse("\x1b[A\x1b[B\r") == ["UP", "DOWN", "ENTER"]
+    assert parse("\x1b[6~j") == ["PGDN", "j"]
+    assert parse("\x1b") == ["ESC"]
+
+
+def test_screen_has_a_frame_a_title_and_choices(tmp_path):
+    hud, g = start(tmp_path)
+    text = hud.draw().text()
+    assert text.startswith("╭") and "▸ " in text and "P pause" in text
+    hud.key("DOWN")
+    assert hud.sel == 1
+
+
+def test_the_way_is_told_in_pages_by_phase(tmp_path):
+    hud, g = start(tmp_path)
+    to_ground(hud, g)
+    first = hud.draw().text().splitlines()[0]
+    assert "CHOOSE" in first
+    assert "Save" not in hud.draw().text()  # saving lives in the pause menu
+    hud.key("ENTER")  # where
+    hud.key("ENTER")  # how
+    phases = [p.phase for p in hud.pages]
+    assert phases[0] == "MOVE" and "SOLVE" in phases or phases[-1] in ("SOLVE", "CHOOSE")
+
+
+def test_pause_journal_backpack_and_explain(tmp_path):
+    hud, g = start(tmp_path)
+    to_ground(hud, g)
+    hud.key("P")
+    assert "Save and quit" in hud.draw().text()
+    hud.key("ESC")
+    hud.key("J")
+    assert isinstance(hud.panels[-1], Journal)
+    for _ in range(5):
+        hud.key("RIGHT")
+        assert "Journal" in hud.draw().text()
+    hud.key("ESC")
+    hud.key("B")
+    assert isinstance(hud.panels[-1], Backpack) and "Backpack" in hud.draw().text()
+    hud.key("ESC")
+    assert not hud.panels
+    hud.key("E")
+    if hud.explain is not None:
+        assert ">" in hud.draw().text()
+        hud.key("ENTER")
+        assert hud.panels
+    else:
+        assert hud.panels  # "nothing here you could say more about"
+
+
+def test_quest_text_moves_to_the_journal(tmp_path):
+    hud, g = start(tmp_path)
+    to_ground(hud, g)
+    assert "What you know" not in hud.draw().text()
+    hud.key("J")
+    while hud.panels[-1].tab != 2:
+        hud.key("RIGHT")
+    assert "GOAL" in hud.draw().text()

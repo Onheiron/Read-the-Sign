@@ -22,13 +22,30 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return p.parse_args(argv)
 
 
+def use_hud() -> bool:
+    """The HUD needs a real terminal; piped input (tests, scripts) keeps the plain text loop."""
+    import sys
+
+    return features.enabled("hud") and sys.stdin.isatty() and sys.stdout.isatty()
+
+
 def ship_main() -> None:
     from .profile import load_profile
     from .ship import ShipScene, after_run
 
     save_dir = default_save_dir()
-    ship = ShipScene(load_profile(save_dir / "profile.json"), save_dir / "profile.json", save_dir / "current.json", print)
-    Game(None, save_dir / "current.json", scene=ship, after_run=lambda state: after_run(ship, state)).run()
+    hud = None
+    if use_hud():
+        from .hud import Hud
+
+        hud = Hud()
+    write = hud.write if hud else print
+    ship = ShipScene(load_profile(save_dir / "profile.json"), save_dir / "profile.json", save_dir / "current.json", write)
+    g = Game(None, save_dir / "current.json", scene=ship, after_run=lambda state: after_run(ship, state), write=write)
+    if hud:
+        hud.run(g)
+    else:
+        g.run()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -51,11 +68,21 @@ def main(argv: list[str] | None = None) -> int:
         save_path = args.save or default_save_dir() / f"planet-{build_seed}.json"
     try:
         scene = None
+        hud = None
+        if use_hud():
+            from .hud import Hud
+
+            hud = Hud()
+        write = hud.write if hud else print
         if features.enabled("world"):
             from .scenes import start_scene
 
-            scene = start_scene(state, print)
-        Game(state, save_path, scene=scene).run()
+            scene = start_scene(state, write)
+        g = Game(state, save_path, scene=scene, write=write)
+        if hud:
+            hud.run(g)
+        else:
+            g.run()
     except KeyboardInterrupt:
         print()
     return 0

@@ -30,6 +30,7 @@ DEFAULTS: dict[str, bool] = {
     "peoples": True,  # M5: who lives where, what they look like, their ways; deeper descriptions
     "alien": True,  # M5: star systems, alien day and seasons, gravity, air, alien flora and fauna
     "landing": True,  # the cycle starts at the landing: MOVE (the descent), SOLVE (setting down), LOOT (the lander's stores)
+    "hud": True,  # M10: a fixed screen with arrows and Enter, P pause, J journal, B backpack, E explain (only in a real terminal)
     "mind": True,  # M9: the mental map: guessed times, measured legs, being unsure where you are, places noted on the way
     "arcs": True, "questgen": True, "cycle": True, "saga": True,  # first visits draw their story from the planet: the signal, a feud between peoples, a beast
 }

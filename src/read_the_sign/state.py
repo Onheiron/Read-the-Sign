@@ -53,6 +53,7 @@ class RunState:
     legs: list[dict] = field(default_factory=list)  # ways you measured or were told: {"a", "b", "hours", "how"} (mind.py)
     unsure: int = 0  # how many tiles you may be off from where you think you are (0: you know where you are)
     last_sure: str = ""  # the last place you knew for certain
+    quest_notes: list[str] = field(default_factory=list)  # what the quest told you along the way (the journal's Quest)
     titles: list[dict] = field(default_factory=list)  # the avatar's title tags (titles.Title)
     earned: dict = field(default_factory=dict)  # the title earned this run, if any
     settled: dict = field(default_factory=dict)  # the quest's problem, once mended or lost: {"key", "news"}
@@ -123,6 +124,7 @@ class RunState:
             legs=[dict(x) for x in data.get("legs", [])],
             unsure=int(data.get("unsure", 0)),
             last_sure=str(data.get("last_sure", "")),
+            quest_notes=[str(x) for x in data.get("quest_notes", [])],
             titles=[dict(x) for x in data.get("titles", [])],
             earned=dict(data.get("earned", {})),
             settled=dict(data.get("settled", {})),

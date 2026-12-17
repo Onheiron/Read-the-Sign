@@ -81,7 +81,7 @@ def read(_p):
             ev=[l for l in labels if any(l.startswith(f"Go to {sc.place_label(n.pos)}") for n in sc.saga.open_next() if n.pos)]
             if ev and r.random()<0.85: pick=ev[0]
             else:
-                m=[l for l in labels if l.startswith(("Go ","Walk","Reach","Enter","Climb","Wander"))]
+                m=[l for l in labels if l.startswith(("Go ","Walk","Reach","Enter","Climb","Wander","Strike out"))]
                 pick=r.choice(m) if m else labels[0]
             i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if getattr(sc, "play", None) is not None:
@@ -120,7 +120,7 @@ def read(_p):
         if not pick and st.attention>1 and len(st.rolls)<2 and r.random()<0.5: pick=has("Search around")
         if not pick and st.attention==0: pick=has("Sleep") or has("Rest")
         if not pick:
-            moves=[l for l in labels if l.startswith(("Head","Walk","Climb","Follow","Wander","Go ","Reach","Enter"))]
+            moves=[l for l in labels if l.startswith(("Head","Walk","Climb","Follow","Wander","Strike out","Go ","Reach","Enter"))]
             pick=r.choice(moves)
     i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
 g=Game(st,pathlib.Path(tempfile.gettempdir()) / os.environ.get("PLAYTEST_SAVE", "playtest_agent.json"),read=read,write=out.append,scene=start_scene(st,out.append))

@@ -61,6 +61,7 @@ Decisions so far:
 | `rng.py`, `noise.py`, `lang.py` | Named deterministic random streams (sha256), value noise, procedural languages + word filter. |
 | `world.py` | 64×64 island: altitude, climate, biomes, rivers, landmarks; `_civilise` adds settlements, roads, signposts; `world.planet` (alien). |
 | `civ.py` | Three peoples (language, race, homes, dress, customs, craft), 300 years of history (founding, growth, wars, conquests, migrations → mixed towns), roads (A*). |
+| `hud.py`, `hud_panels.py`, `ui/` | M10 HUD (flag `hud`, only in a real terminal; `__main__.use_hud`): a fixed frame redrawn on every key (`ui/term.py` raw keys + alternate screen after Birds vs Bats, `ui/frame.py` styled cells, ANSI or HTML). Top: phase · place and the status line; middle: the text; bottom: choices (↑↓, Enter, digits). What a choice writes is cut into pages by `== PHASE ==` lines ("Continue"). P pause (save, save and quit, beam up, settings), J journal (Places with guessed times and what you saw, Encyclopedia incl. materials, Quest, Avatar, Log), B backpack (count, detail, eat/use/throw away), E explain (special words of the text from the codex, peoples, known places, rivers; `>word<`, Enter shows what you know). `game.UI["hud"]` moves pack/encyclopedia/journal off the CHOOSE list and the quest's clues into the journal (`state.quest_notes`, "✦ Journal updated (J)"). `game.Game.choose` is shared by both loops; the text loop stays for the bot and the tests. `tools/hud_shot.py B E OUT keys... @` saves screens as text and HTML (screenshots with Playwright). |
 | `mind.py` | M9 mental map (flag `mind`): guessed times (walked = exact, seen = judged by eye with Perception, unseen = taken as open land), legs measured per trip (`state.legs`, journal "Ways you know"), lost bearings under trees/at night/in fog (`state.unsure` vs Instinct, found again on a road, a known place or a walked way; unsure tiles are not learnt as walked), places noted on the way (`noted:x,y`) and signs read in passing (road time). |
 | `climate.py` | Warmth and light at a tile and hour (frost, plants answering to light, the status line's feel). |
 | `alien.py` | Planet: suns (`primary`/`close`/`wide`), moons, day/year length, tilt, gravity, air, sky, weather, scanner summary. |
@@ -87,7 +88,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (126). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (131). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -213,6 +214,9 @@ estimates from a stat until walked; walking builds segments; in a wood you may n
 CHOOSE and the pace menu say "about 6h" unless every tile was walked and you know where you are; the trip's last line says what
 you had thought; legs go in the journal; "You are not sure where you are: ..., the last place you were sure of was X" in CHOOSE;
 the `Lost` event sets `unsure`; the inspector map circles where you might be.
+
+M10 (approved 2026-12-17, Carlo: "an interface like Birds vs Bats, not a flood of text"): the HUD above. First version done;
+Carlo has seen screenshots only. Not done yet: combining materials from the backpack, holding a tool, settings (sound/video).
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).

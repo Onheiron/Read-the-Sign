@@ -114,6 +114,12 @@ class Saga:
         return [x for x in self.nodes.values() if x.level == n]
 
 
+def _hud() -> bool:
+    from . import game as game_mod
+
+    return game_mod.UI["hud"]
+
+
 def _first(text: str) -> str:
     """Need texts may hold variants ("a|b|c"): the first, as a sentence."""
     t = text.split("|")[0].strip()
@@ -496,7 +502,8 @@ class SagaPlay:
         stake = [pr.stake] if pr is not None and pr.stake else []
         return news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}.",
                 f"The way there is long: {CYCLES * 3} steps, in {CYCLES} stages of three, each stage ending in a hard test.",
-                "What you know so far:"] + [f"  {n.clue}" for n in self.open_next()]
+                "What you know so far:"] + [f"  {n.clue}" for n in self.open_next()] if not _hud() else \
+            news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}.", "Your journal holds what you know of the way (J)."]
 
     def progress(self) -> str:
         done = len(self.state.saga_cleared)
@@ -540,8 +547,14 @@ class SagaPlay:
                 st.pending_rewards.append([REWARD[node.cycle], f"saga-card:{nid}"])
             nxt = self.open_next()
             if nxt and nid != self.saga.goal:
-                lines.append("Now you know:")
-                lines += [f"  {n.clue}" for n in nxt]
+                from . import game as game_mod
+
+                if game_mod.UI["hud"]:  # the clues go to the journal (Quest); the text only says there is news
+                    st.quest_notes.append(f"Step {node.level + 1} done: {node.text}.")
+                    lines.append("Your journal has news of the way on (J).")
+                else:
+                    lines.append("Now you know:")
+                    lines += [f"  {n.clue}" for n in nxt]
         else:
             w = node.ways[way]
             tried = w.text[0].lower() + w.text[1:]

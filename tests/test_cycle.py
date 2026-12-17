@@ -145,7 +145,7 @@ def test_every_turn_is_a_place_to_go():
     ws = land(57, 12)
     menus = ("Open your pack", "Read your encyclopedia", "Check yourself")
     for a in ws.actions():
-        assert a.label.startswith(("Go to", "Walk", "Reach", "Climb", "Enter", "Stay here", "Wander") + menus), a.label
+        assert a.label.startswith(("Go to", "Walk", "Reach", "Climb", "Enter", "Stay here", "Wander", "Strike out") + menus), a.label
     assert all(n.pos is not None for n in ws.saga.saga.nodes.values() if n.key[0] != "have")  # what you carry has no place
 
 

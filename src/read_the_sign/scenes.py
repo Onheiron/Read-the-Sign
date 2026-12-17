@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 
 from . import climate, clock, cycle, features, finds, grammar, items, mind, pack, quest, questplay, rng, saga, survival
+from . import game as game_mod
 from .character import Character
 from .codex import Codex
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
@@ -330,9 +331,14 @@ class WorldScene(Scene):
         view = self.view()
         if self.cycle and self.saga is not None and not self.state.over:
             found = self.saga.check_pack(self)
-            if found:
-                view = "\n".join(found) + "\n" + view
-            view += "\n" + "\n".join(self.saga.aim(self))
+            if game_mod.UI["hud"]:  # Carlo: the quest lives in the journal; the view says only what you see
+                for line in found:
+                    if line not in self.state.quest_notes:
+                        self.state.quest_notes.append(line)
+            else:
+                if found:
+                    view = "\n".join(found) + "\n" + view
+                view += "\n" + "\n".join(self.saga.aim(self))
         if self.cycle and mind.on() and self.state.unsure and not self.state.over:
             view += "\n" + mind.where(self, self.place_label(self.pos))
         return view
@@ -850,6 +856,8 @@ class WorldScene(Scene):
     # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------
     def _cycle_actions(self) -> list[Action]:
         out: list[Action] = [] if self.state.over else self._go_moves()
+        if game_mod.UI["hud"]:
+            return out  # the pack, the encyclopedia and the journal are on keys (B, J)
         out.append(Action("Open your pack", lambda: pack.PackScene(self.state, self.write, self, self.flora, self.codex)))
         if self.codex is not None:
             out.append(Action("Read your encyclopedia", self._encyclopedia))
@@ -904,8 +912,8 @@ class WorldScene(Scene):
             way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) and not self.state.unsure else ""
             actions.append(Action(f"{label}{way}{self._time_label(path)}", self._travel(target, name)))
             self.routes.append({"label": actions[-1].label, "path": [list(self.pos)] + [list(t) for t in path]})
-        if not actions:
-            actions.append(Action("Wander", self._wander))
+        if not actions:  # nothing in sight, nothing known: you can only strike out and see
+            actions.append(Action("Strike out blind, looking for a way on", self._wander))
         return actions
 
     def titles(self) -> list:
@@ -1990,7 +1998,10 @@ class WorldScene(Scene):
         r = rng.stream(self.state.event_seed, "wander", str(self.state.turn))
         dx, dy = r.choice(list(DIRS.values()))
         x, y = self.pos
-        return self._walk([(x + dx, y + dy)])
+        t = (x + dx, y + dy)
+        if self.world.inside(*t):
+            self._dest_name = f"the {self.world.biome_at(*t)} to the {self.world.direction_to(self.pos, t)}"
+        return self._walk([t])
 
     def _inspect(self) -> Scene | None:
         lm = self.world.landmarks.get(self.pos)
@@ -2179,7 +2190,7 @@ class PaceScene(Scene):
         self.back, self.path, self.dest = back, path, dest
 
     def header(self) -> str:
-        return ""
+        return f"== CHOOSE ==\n[The way to {self.dest or 'the place'}]"
 
     def describe(self) -> str:
         return f"How do you go to {self.dest or 'the place'}?"

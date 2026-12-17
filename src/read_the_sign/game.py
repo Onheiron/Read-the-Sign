@@ -17,6 +17,7 @@ from .save import save_run
 from .state import RunState
 
 Write = Callable[[str], None]
+UI = {"hud": False}  # True while the HUD (hud.py) runs: menus move to keys (P, J, B), the quest to the journal
 
 
 @dataclass
@@ -128,7 +129,11 @@ class Game:
         if not (choice.isdigit() and 1 <= int(choice) <= len(options)):
             self.write(f"Choose a number from 1 to {len(options)}.")
             return
-        next_scene = options[int(choice) - 1].run()
+        self.choose(options[int(choice) - 1])
+
+    def choose(self, action: Action) -> None:
+        """Run a chosen action and move the game on (shared by this text loop and the HUD)."""
+        next_scene = action.run()
         if next_scene is not None:
             self.scene = next_scene
             if getattr(next_scene, "state", None) is not None:
