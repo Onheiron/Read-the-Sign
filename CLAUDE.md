@@ -84,7 +84,7 @@ Decisions so far:
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (119). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (120). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -176,7 +176,9 @@ when you wake); spent far from any rest you sleep where you are (cover, bedroll)
 (more with hunters about). `cycle.exhausted` is no longer used in the journey. `survival.LIFESPAN` = 60 days of 24h, shown as
 "N days left"; at 0 the run ends `faded` and the avatar is `lost` for good (`Profile`/ship lists skip it). CHOOSE has "Call the
 ship to beam you up" (`BeamScene`): ending `recalled`, the avatar keeps its base stats and titles, the run gives nothing (no
-credits, no record of what was done). Winning brings the avatar back with its new title. Death still keeps the avatar.
+credits, no record of what was done). Winning brings the avatar back with its new title. Carlo (2026-12-17): death loses the
+avatar for good too (`Profile.lose`); the stats of every lost body stay in `Profile.lost_bodies` (`body_signature`) and
+`CreationScene(forbidden=...)` rerolls any body that matches, so nothing with the same stats ever comes back.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).

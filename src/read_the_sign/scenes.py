@@ -13,6 +13,7 @@ from .game import Action, Scene, Write
 from .life import CombatScene, reward_scene
 from .narration import describe, short_name
 from .perception import Fact, gather_facts, resolve, roll, sight_radius, visible_tiles
+from .profile import body_signature
 from .races import Race, generate_races
 from .state import RunState
 from .world import DIRS, SETTLEMENTS, World
@@ -100,10 +101,11 @@ def land(state: RunState, write: Write, world: World) -> Scene:
 
 
 class CreationScene(Scene):
-    def __init__(self, state: RunState, write: Write, world: World, on_created=None) -> None:
+    def __init__(self, state: RunState, write: Write, world: World, on_created=None, forbidden: set[str] | None = None) -> None:
         super().__init__(state, write)
         self.world = world
         self.on_created = on_created
+        self.forbidden = forbidden or set()  # bodies lost for good: never grown again
         if world.cultures:
             self.races = [c.race for c in world.cultures]
         else:
@@ -129,6 +131,10 @@ class CreationScene(Scene):
         out = []
         for name in names:
             body = Character.create(name, self.race, rng.stream(self.state.event_seed, "avatar-body", self.race.name, name))
+            tries = 0
+            while body_signature(body.stats) in self.forbidden and tries < 50:
+                tries += 1
+                body = Character.create(name, self.race, rng.stream(self.state.event_seed, "avatar-body", self.race.name, name, str(tries)))
             out.append(Action(f"{name}: {body.looks()}", self._pick_name(name, body)))
         return out
 

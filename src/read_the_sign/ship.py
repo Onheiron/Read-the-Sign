@@ -100,8 +100,8 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
     record.add_found("species", [s for s in state.known_species if s != "machine"])
     record.add_found("sides", [q for q in state.quest_done if q in SIDE_QUESTS])
     avatar = profile.avatar(state.avatar_id)
-    if avatar and state.ending == "faded":
-        avatar.lost = True  # gone for good: never worn or grown again
+    if avatar and (state.ending == "faded" or (state.hp <= 0 and state.ending != "recalled")):
+        profile.lose(avatar)  # dead or faded: gone for good, never worn or grown again
     if avatar and state.ending == "recalled":
         avatar.runs += 1
         return  # back in the cradle as it landed: nothing of this landing stays
@@ -282,7 +282,7 @@ class AvatarScene(Scene):
             save_profile(self.ship.profile, self.ship.profile_path)
 
         save_run(state, self.ship.run_path)
-        return CreationScene(state, self.write, self.world, on_created=created)
+        return CreationScene(state, self.write, self.world, on_created=created, forbidden=set(self.ship.profile.lost_bodies))
 
     def _wear(self, avatar: Avatar):
         def run() -> Scene:
@@ -328,6 +328,8 @@ def after_run(ship: ShipScene, state: RunState) -> Scene:
         ship.write(f"{avatar.name} sleeps in the cradle again, as it was before the landing.")
     elif avatar and state.title:
         ship.write(f"{avatar.name} wakes in the cradle, carrying a new title: {state.title}.")
+    elif avatar and avatar.lost:
+        ship.write(f"{avatar.name} died down there. That body is gone for good, and the cradle will never grow it again.")
     elif avatar:
-        ship.write(f"{avatar.name}'s body is lost, but the cradle remembers. {avatar.name} will walk again.")
+        ship.write(f"{avatar.name} wakes in the cradle.")
     return ship

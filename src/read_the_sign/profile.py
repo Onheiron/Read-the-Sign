@@ -30,6 +30,10 @@ def title_bonuses(title: str) -> dict[str, int]:
     return out
 
 
+def body_signature(stats: dict[str, int]) -> str:
+    return ",".join(f"{k}={stats[k]}" for k in sorted(stats))
+
+
 @dataclass
 class Avatar:
     id: str
@@ -85,6 +89,7 @@ class Profile:
     next_id: int = 1
     credits: int = 0  # earned after each run, spent in the ship's workshop
     unlocks: list[str] = field(default_factory=list)
+    lost_bodies: list[str] = field(default_factory=list)  # stats of bodies lost for good: never grown again (Carlo)
 
     def avatar(self, aid: str | None) -> Avatar | None:
         return next((a for a in self.avatars if a.id == aid), None)
@@ -98,6 +103,13 @@ class Profile:
         self.avatars.append(a)
         return a
 
+    def lose(self, avatar: Avatar) -> None:
+        """A body dead or faded is gone for good; its stats are kept so that no body like it is ever grown again."""
+        avatar.lost = True
+        sig = body_signature(avatar.stats)
+        if sig not in self.lost_bodies:
+            self.lost_bodies.append(sig)
+
     def to_dict(self) -> dict:
         return {"version": PROFILE_VERSION, **asdict(self)}
 
@@ -109,6 +121,7 @@ class Profile:
             next_id=int(data.get("next_id", 1)),
             credits=int(data.get("credits", 0)),
             unlocks=[str(u) for u in data.get("unlocks", [])],
+            lost_bodies=[str(b) for b in data.get("lost_bodies", [])],
         )
 
 

@@ -94,3 +94,28 @@ def test_completion_counts_up():
     w = World(2)
     done, total = completion(w, None)
     assert done == 0 and total > 15
+
+
+def test_a_dead_body_is_lost_for_good(tmp_path):
+    from read_the_sign.profile import body_signature
+    from read_the_sign.scenes import CreationScene
+
+    out: list[str] = []
+    ship, game = make_ship(tmp_path, out)
+    choose(game, "Set course")
+    choose(game, "Grow a new avatar")
+    choose(game, "Become")
+    choose(game, "")
+    state = game.state
+    state.hp, state.over = 0, True
+    after_run(ship, state)
+    avatar = ship.profile.avatars[0]
+    assert avatar.lost and body_signature(avatar.stats) in ship.profile.lost_bodies
+    assert not any(a.label.startswith(f"Wear {avatar.name}") for a in AvatarScene(ship, state.build_seed).actions())
+    # the cradle never grows that body again, even from the very same seeds
+    world = World(state.build_seed)
+    again = CreationScene(state, lambda _t: None, world, forbidden=set(ship.profile.lost_bodies))
+    again.race = next(c.race for c in world.cultures if c.race.name == avatar.race)
+    plain = CreationScene(state, lambda _t: None, world)
+    plain.race = again.race
+    assert [a.label for a in again.actions()] != [a.label for a in plain.actions()]
