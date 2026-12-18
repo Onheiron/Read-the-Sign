@@ -119,8 +119,15 @@ def change(what: str, n: int) -> str:
     return tag("gain" if n > 0 else "loss", f"{what}={sign}{abs(n)}", f" {ICONS.get(what, '•')} {'+' if n > 0 else '−'}{abs(n)} {what} ")
 
 
+# What you have learnt of a thing, shown after its name wherever it is written (Carlo, 2026-12-18: "a tick or a cross by
+# a plant's name, everywhere, once I know whether it is safe to eat"): set by the HUD for the run it shows, (kind, key)
+# -> (text, style) or None. It is read when the text is laid out, so a line written before you knew shows it too.
+known: Callable[[str, str], tuple[str, str] | None] | None = None
+
+
 def spans(text: str) -> tuple[str, list[tuple[int, int, str, str]]]:
-    """The plain text and where its marked words are in it: (start, end, kind, key)."""
+    """The plain text and where its marked words are in it: (start, end, kind, key). What you know of a word (`known`)
+    follows it, as a piece of layout (kind "=style")."""
     text = unblock(text)
     out: list[tuple[int, int, str, str]] = []
     parts: list[str] = []
@@ -129,10 +136,16 @@ def spans(text: str) -> tuple[str, list[tuple[int, int, str, str]]]:
         parts.append(text[pos:m.start()])
         n += m.start() - pos
         word = m.group(3)
-        out.append((n, n + len(word), m.group(1).lower(), m.group(2)))
+        kind = m.group(1).lower()
+        out.append((n, n + len(word), kind, m.group(2)))
         parts.append(word)
         n += len(word)
         pos = m.end()
+        after = known(kind, m.group(2)) if known is not None else None
+        if after:
+            out.append((n, n + len(after[0]), "=" + after[1], ""))
+            parts.append(after[0])
+            n += len(after[0])
     parts.append(text[pos:])
     return "".join(parts), out
 

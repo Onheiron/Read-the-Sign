@@ -1144,6 +1144,16 @@ class WorldScene(Scene):
 
         return [titles.Title.from_dict(t) for t in self.state.titles]
 
+    def known_mark(self, kind: str, key: str) -> tuple[str, str] | None:
+        """What follows a word in the HUD (marks.known): a plant you know is safe to eat ✓, one you know is not ✗."""
+        if kind != "plant":
+            return None
+        if f"safe:{key}" in self.state.knowledge:
+            return (" ✓", "g")
+        if f"poison:{key}" in self.state.knowledge:
+            return (" ✗", "Mk")
+        return None
+
     def described_plants(self) -> list:
         """The plants the description of this place names: only those can be gathered or learned about here."""
         if self.codex is None:

@@ -382,6 +382,14 @@ class Hud:
         return ws.status().strip("[]")
 
     def draw(self) -> Frame:
+        ws = self.world()
+        marks.known = ws.known_mark if ws is not None else None  # ✓ / ✗ after a plant you know is safe or not
+        try:
+            return self._draw()
+        finally:
+            marks.known = None
+
+    def _draw(self) -> Frame:
         f = Frame(self.w, self.h)
         p = self.page()
         f.box(0, 0, self.w, self.h, "", "d")

@@ -535,14 +535,31 @@ class Journal(ListView):
 
 
 # --- the backpack ---------------------------------------------------------------------------------
+KIND_ICON = {"tool": ("⚒", "t"), "use": ("✚", "a"), "food": ("◒", "g"), "material": ("◆", "P")}
+KIND_HEAD = {"tool": "Tools", "use": "Supplies", "food": "Food", "material": "Materials"}
+
+
+def _kind(it: dict) -> str:
+    if it["id"] in ("food", "rations"):
+        return "food"
+    if it["id"] == "material":
+        return "material"
+    return items.BY_ID[it["id"]].kind if it["id"] in items.BY_ID else "tool"
+
+
 class Backpack(ListView):
+    """The pack laid out (Carlo: "a real layout, with highlights"): how full it is, what you carry by kind with its
+    rarity, and a card of the chosen thing beside the list."""
+
     title = "Backpack"
 
     def groups(self, hud) -> list[tuple[str, list[int]]]:
         st = hud.game.state
         out: dict[str, list[int]] = {}
-        for n, it in enumerate(st.inventory if st else []):
-            out.setdefault(items.name(it), []).append(n)
+        order = list(KIND_HEAD)
+        inv = st.inventory if st else []
+        for n in sorted(range(len(inv)), key=lambda n: (order.index(_kind(inv[n])), -items.RARITIES.index(inv[n].get("rarity", "common")))):
+            out.setdefault(items.name(inv[n]), []).append(n)
         return list(out.items())
 
     def entries(self, hud) -> list[tuple[str, str]]:
@@ -556,13 +573,52 @@ class Backpack(ListView):
     def draw(self, f: Frame, hud) -> None:
         x, y, w, h = _area(f)
         f.fill(x, y, w, h)
+        f.box(x, y, w, h, "Backpack", "b")
         st = hud.game.state
-        cap = items.capacity(st.inventory) if st else 0
-        food = sum(1 for i in st.inventory if i["id"] in ("food", "rations")) if st else 0
-        gear = (len(st.inventory) - food) if st else 0
-        f.box(x, y, w, h, f"Backpack · gear {gear}/{cap} · food bag {food}/{items.FOOD_BAG}", "b")
-        self.draw_list(f, x + 2, y + 2, w - 4, h - 4, hud)
-        f.put(x + 2, y + h - 1, " ↑↓ choose · Enter open · Esc back ", "k")
+        if st is None:
+            return
+        cap = items.capacity(st.inventory)
+        food = sum(1 for i in st.inventory if _kind(i) == "food")
+        gear = len(st.inventory) - food
+        row: Row = [("Gear ", "")] + _gauge(gear, cap, cap * 2, "t" if gear < cap else "a") + [(f" {gear}/{cap}", "b"),
+                    ("     Food bag ", "")] + _gauge(food, items.FOOD_BAG, items.FOOD_BAG * 2, "g" if food < items.FOOD_BAG else "a") + \
+            [(f" {food}/{items.FOOD_BAG}", "b")]
+        _draw_row(f, x + 3, y + 2, row, w - 6)
+        gs = self.groups(hud)
+        lw = max(30, min(46, (w - 8) * 2 // 5))
+        rw = w - 8 - lw - 3
+        top = y + 4
+        if not gs:
+            f.put(x + 3, top, "Your pack is empty.", "d")
+        else:
+            self.sel = max(0, min(self.sel, len(gs) - 1))
+            rows: list[tuple[Row, int | None]] = []  # a row of the list, and which group it is (None: a heading)
+            last = None
+            for j, (name, ns) in enumerate(gs):
+                it = st.inventory[ns[0]]
+                k = _kind(it)
+                if k != last:
+                    if last is not None:
+                        rows.append(([], None))
+                    rows.append((_rule(KIND_HEAD[k], lw), None))
+                    last = k
+                icon, ist = KIND_ICON[k]
+                rar = it.get("rarity", "common")
+                r = items.RARITIES.index(rar) if rar in items.RARITIES else 0
+                on = j == self.sel
+                rows.append(([("▸ " if on else "  ", "t"), (icon + " ", ist), (f"{name}", "r" if on else ""),
+                              (f" ×{len(ns)}" if len(ns) > 1 else "", "b"), (f"  {rar}", f"R{r}")], j))
+            view = h - (top - y) - 2
+            at = next(i for i, (_r, j) in enumerate(rows) if j == self.sel)
+            self.top = max(0, min(self.top, at - 1))
+            if at >= self.top + view:
+                self.top = at - view + 1
+            for i, (r_, _j) in enumerate(rows[self.top: self.top + view]):
+                _draw_row(f, x + 3, top + i, r_, lw)
+            name, ns = gs[self.sel]
+            for i, r_ in enumerate(item_card(st.inventory[ns[0]], len(ns), name, rw, hud)[:view]):
+                _draw_row(f, x + 3 + lw + 3, top + i, r_, rw)
+        f.put(x + 2, y + h - 1, " ↑↓ choose · Enter eat, use or throw away · Esc back ", "k")
 
     def key(self, k: str, hud) -> None:
         if k in ("ESC", "b", "B"):
@@ -574,6 +630,43 @@ class Backpack(ListView):
                 hud.open(ItemView(name, ns[0], len(ns)))
         else:
             self.list_key(k, hud, "Backpack")
+
+
+def item_card(it: dict, count: int, name: str, width: int, hud) -> list[Row]:
+    """The chosen thing in the pack: its name and rarity, what it does, and for food whether it is safe, for a
+    material its qualities as bars and what it could help with."""
+    st = hud.game.state
+    k = _kind(it)
+    rar = it.get("rarity", "common")
+    r = items.RARITIES.index(rar) if rar in items.RARITIES else 0
+    icon, ist = KIND_ICON[k]
+    rows: list[Row] = [_rule(marks.plain(name), width), [(icon + " ", ist), (KIND_HEAD[k][:-1] if k != "food" else "Food", "d"),
+                                                          ("  ·  ", "d"), (rar, f"R{r}"), (f"  ·  you carry {count}" if count > 1 else "", "d")], []]
+    if k == "food":
+        plant = it.get("plant")
+        safe = it.get("safe") or (plant and f"safe:{plant}" in st.knowledge) or it["id"] == "rations"
+        bad = plant and f"poison:{plant}" in st.knowledge
+        rows.append([("◒ ", "g"), (f"+{it.get('food', 0) if it['id'] == 'food' else items.amount('rations', rar)} food", "b")]
+                    + ([(f"  ·  {it['uses']} meals left", "d")] if "uses" in it else []))
+        rows.append([("✗ Poison: it will make you sick", "Mk")] if bad else [("✓ Safe to eat", "g")] if safe else
+                    [("? You do not know if it is safe", "a")])
+    elif k == "material":
+        rows.append([("Qualities", "t")])
+        for p, v in sorted(it["props"].items(), key=lambda kv: -kv[1]):
+            rows.append([(f"  {p:<11}", "")] + _gauge(v, 9, 18, "P") + [(f" {v}", "b")])
+        ws = hud.world()
+        use = ws.saga.use_of(it) if ws is not None and getattr(ws, "saga", None) else ""
+        if use:
+            rows.append([])
+            rows += [[(ln, "a")] for ln in wrap(f"It could help {use}.", width)]
+    else:
+        d = items.BY_ID[it["id"]]
+        rows += [[(ln, "")] for ln in wrap(marks.cap(d.text.format(n=items.amount(it["id"], rar))) + ".", width)]
+        if d.uses:
+            rows.append([(f"{it.get('uses', d.uses)} uses left", "d")])
+        else:
+            rows.append([("A tool: it helps for as long as you carry it.", "d")])
+    return rows
 
 
 def item_detail(it: dict, count: int, hud) -> str:

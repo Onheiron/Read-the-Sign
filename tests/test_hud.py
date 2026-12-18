@@ -463,3 +463,23 @@ def test_changes_to_your_body_are_badges_not_brackets():
     assert "♥ −3 health" in text and "◒ +2 food" in text
     assert [KIND_STYLE[k] for _s, _e, k, _key in spans] == ["B0", "B3"]  # a loss in red, a gain in green
     assert "♥ −3 health" in layout([line], 60)[0].text
+
+
+def test_a_plant_you_know_shows_whether_it_is_safe_wherever_it_is_named(tmp_path):
+    from read_the_sign.ui.frame import fit
+
+    hud, g = start(tmp_path)
+    to_ground(hud, g)
+    ws = hud.world()
+    good, bad, other = ws.flora[:3]
+    ws.state.knowledge += [f"safe:{good.id}", f"poison:{bad.id}"]
+    text = " ".join(marks.tag("plant", p.id, p.id) for p in (good, bad, other))
+    marks.known = ws.known_mark
+    try:
+        line = fit(text, 200)
+    finally:
+        marks.known = None
+    assert line.text == f"{good.id} ✓ {bad.id} ✗ {other.id}"  # nothing after a plant you have not tried
+    assert marks.plain(text) == f"{good.id} {bad.id} {other.id}"  # the text itself is unchanged
+    hud.key("B")
+    assert "Backpack" in hud.draw().text()

@@ -48,6 +48,10 @@ for _k, (_a, _c) in {"B0": ("1;97;41", "background:#c0392b;color:#fff"), "B1": (
                      "B2": ("1;30;47", "background:#b8b8b8;color:#111"), "B3": ("1;30;42", "background:#6cc070;color:#111"),
                      "B4": ("1;30;103", "background:#f0d060;color:#111")}.items():
     ANSI[_k], CSS[_k] = f"\033[0;{_a}m", _c + ";font-weight:bold"
+# rarities, from common to mythical (the backpack, finds)
+for _k, (_a, _c) in {"R0": ("37", "#c8c8c8"), "R1": ("32", "#7fd07f"), "R2": ("1;34", "#6fa0ff"), "R3": ("1;35", "#c77dff"),
+                     "R4": ("1;33", "#f0a030"), "R5": ("1;31", "#ff5f7a")}.items():
+    ANSI[_k], CSS[_k] = f"\033[0;{_a}m", f"color:{_c}" + (";font-weight:bold" if ";" in _a else "")
 ANSI["Mw"], CSS["Mw"] = "\033[0;4;38;5;179m", "color:#e0b060;text-decoration:underline"  # the last way walked
 
 
