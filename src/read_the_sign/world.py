@@ -118,6 +118,7 @@ class World:
         self.roads: set[tuple[int, int]] = set()
         self.road_ways: list[list[tuple[int, int]]] = []  # each road as it runs, settlement to settlement
         self.camps: set[tuple[int, int]] = set()  # roadside camps, only on gentle ground: you eat and sleep there
+        self.changes: list[dict] = []  # what earlier landings left on the land (changes.py), laid on by changes.apply
         self._landmarks()
         if self.civ:
             self._civilise()

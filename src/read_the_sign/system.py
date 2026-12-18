@@ -338,7 +338,10 @@ def site_of(ref) -> Site | None:
 
 def world_for(state) -> World:
     """The world of a run: its site's region, or the lone island of its build seed."""
-    return World(state.build_seed, site_of(getattr(state, "site", None)))
+    from . import changes
+
+    world = World(state.build_seed, site_of(getattr(state, "site", None)))
+    return changes.apply(world, getattr(state, "site_changes", [])) if getattr(state, "site_changes", None) else world
 
 
 def seeds(arg: str) -> tuple[int, list[int]]:

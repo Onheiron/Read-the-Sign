@@ -283,6 +283,7 @@ class SagaPlay:
     def __init__(self, world: World, species: list[Species], state) -> None:
         self.world = world
         self.state = state
+        self.species = {s.id: s for s in species}
         self.saga = generate(world, species, state.event_seed, frozenset(state.planet_done), frozenset(getattr(state, "planet_push", [])))
 
     # -- the state of the tree --
@@ -345,6 +346,12 @@ class SagaPlay:
 
     def lost(self) -> bool:
         return not self.won() and self.saga.goal in self._dead()
+
+    def dc(self, node: Node, way: Way) -> int:
+        """How hard a way is now: the goal's ways get harder as the trouble grows while you are away (changes.py)."""
+        from . import changes
+
+        return way.dc + (changes.pressure(self.state) if node.id == self.saga.goal else 0)
 
     # -- what you carry --
     def check_pack(self, scene) -> list[str]:

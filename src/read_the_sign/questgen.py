@@ -605,12 +605,13 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
         if f.towns_of(s.culture):
             P = f.name(s.culture)
             add(Problem(("rebuild", s.name), f"Help the {P} rebuild {s.name}",
-                        f"{s.name} burned in year {s.fallen}; its people still sing about it.", 0.9, [
+                        f"{s.name} burned in year {s.fallen}; its people still sing about it." if s.fallen_to is not None
+                        else f"{s.name} was left empty when hunger came; its people want their homes back.", 0.9, [
                 Fix("Raise new walls", "Vigor", Act("build", "walls", s.pos), [Need("Walls need hard stone and a mortar that sticks.", have(("hard", 6), ("sticky", 5)))]),
                 Fix("Roof the old hall first", "Craft", Act("build", "a roof", s.pos), [Need("A roof must shed the rain.", have(("waterproof", 6), ("fibrous", 4)))]),
-                Fix(f"Win back the right to it from the {f.name(s.fallen_to)}", "Presence", Act("talk", f"the {f.name(s.fallen_to)}", f.town_pos(s.fallen_to)),
-                    [Need(f"The {f.name(s.fallen_to)} still hold it was theirs to burn.", ("trust", s.fallen_to))]),
-            ]), "rebuild", s.culture, place=s.name, P=P)
+            ] + ([Fix(f"Win back the right to it from the {f.name(s.fallen_to)}", "Presence", Act("talk", f"the {f.name(s.fallen_to)}", f.town_pos(s.fallen_to)),
+                      [Need(f"The {f.name(s.fallen_to)} still hold it was theirs to burn.", ("trust", s.fallen_to))])]
+                 if s.fallen_to is not None and f.towns_of(s.fallen_to) else [])), "rebuild", s.culture, place=s.name, P=P)
             add(Problem(("tomb", s.name), f"Lay the dead of {s.name} to rest", f"Robbers broke the tombs of {s.name}; the bones lie in the open.", 0.6, [
                 Fix("Gather the bones and burn sweet herbs", "Calm", Act("tend", "the tombs", s.pos), [Need("The rites need something sweet-smelling.", have(("scented", 6)))]),
                 Fix("Seal the tombs again", "Craft", Act("seal", "the tombs", s.pos), [Need("The seal must set hard.", have(("hard", 5), ("sticky", 5)))]),

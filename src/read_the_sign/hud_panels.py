@@ -244,7 +244,8 @@ def quest_rows(ws, width: int) -> list[Row]:
             ready = not closed and sg.ready(n, w, ws)[0]
             wm, wst = ("✗ ", "Mk") if closed else ("▶ ", "g") if ready else ("◌ ", "d")
             crit = not closed and sg.critical(n, i)
-            note: Row = [(f"{w.stat} · ", "d"), (difficulty(w.dc), {"easy": "g", "fair": "", "hard": "a", "very hard": "Mk"}[difficulty(w.dc)])]
+            dc = sg.dc(n, w)
+            note: Row = [(f"{w.stat} · ", "d"), (difficulty(dc), {"easy": "g", "fair": "", "hard": "a", "very hard": "Mk"}[difficulty(dc)])]
             note += [(" · ", "d"), ("⚠ critical", "a")] if crit else [(" · minor", "d")] if not closed else [(" · closed", "Mk")]
             branch = cont + ("└─ " if last else "├─ ")
             hidden = sg.hidden(n, w)

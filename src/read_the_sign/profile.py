@@ -77,6 +77,7 @@ class PlanetRecord:
     places: list[str] = field(default_factory=list)  # "x,y" of the places earlier landings reached
     standing: dict[str, int] = field(default_factory=dict)  # people index -> how they take anyone from your ship (deeds.py)
     push: list[str] = field(default_factory=list)  # problems grown from what was left undone here (deeds.ESCALATE)
+    changes: list[dict] = field(default_factory=list)  # what landings left on the land here (changes.py)
 
     def endings(self) -> list[str]:
         return [h["ending"] for h in self.history if h.get("ending")]

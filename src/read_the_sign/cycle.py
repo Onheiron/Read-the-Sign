@@ -81,6 +81,10 @@ def place_fauna(world: World, species: list[Species]) -> list[Herd]:
             n = {"small": r.randint(3, 8), "medium": r.randint(1, 4), "large": 1}[s.size]
             hid = f"{s.id}-{i}"
             out.append(Herd(hid, s.id, h, n, ecology.away_home(world, s, hid, h) if gone else None, gone))
+    if world.changes:  # what earlier landings did to the beasts here (changes.py)
+        from . import changes
+
+        out = changes.herds(world, species, out)
     return out
 
 
@@ -1198,6 +1202,11 @@ def challenge(scene, node) -> Encounter:
     text = node.about or ""
     if node.purpose:
         text += f" You need it {node.purpose}."
+    from . import changes
+
+    if goal and changes.pressure(st):  # the trouble grew while you were on your way (changes.py)
+        text += " " + ["", "It is worse than when you landed.", "It is much worse than when you landed.",
+                       "It has grown as bad as it can be."][changes.pressure(st)]
     opts = []
     waiting: list[str] = []
     elsewhere: list[str] = []
@@ -1223,7 +1232,8 @@ def challenge(scene, node) -> Encounter:
 
         label = way.text + (f" {why}" if why.startswith("with the ") else "")
         stake = "⚠ critical" if play.critical(node, i) else "minor"
-        opts.append(Option(f"{label} ({scene.quest_hours}h, {difficulty_word(way.dc)}, {stake})", way.stat, attempt, bonus + DC - way.dc,
+        dc = play.dc(node, way)
+        opts.append(Option(f"{label} ({scene.quest_hours}h, {difficulty_word(dc)}, {stake})", way.stat, attempt, bonus + DC - dc,
                            "" if why.startswith("with the ") else why))
     if waiting:
         text += " Not yet: " + " ".join(waiting)
@@ -1489,8 +1499,15 @@ def place_encounter(scene) -> Encounter | None:
         scene._inspect()
     fixed: list[Option] = []
     extra: list[Option] = []
+    below = None  # a trouble that lies down under this ruin is met at the bottom (depths.py)
+    if lm is not None and lm.kind == "ruin" and scene.saga is not None:
+        from . import depths
+
+        below = depths.trouble_node(scene, lm)
     if scene.saga is not None and not st.over:
         for node in scene.saga.here(scene.pos)[:2]:
+            if below is not None and node.id == below.id:
+                continue
             fixed.append(Option(node.text, None, _step2(scene, challenge(scene, node))))
     if lm is not None and lm.kind in ("village", "town"):
         folk = {"village": "villagers", "town": "townsfolk"}[lm.kind]
@@ -1513,6 +1530,11 @@ def place_encounter(scene) -> Encounter | None:
         what, stat = ("Search the ruin", "Perception") if lm.kind == "ruin" else ("Study the stone", "Intellect")
         extra.append(Option(what, None, _step2(scene, _k("ruin" if lm.kind == "ruin" else "lore", Encounter(lm.name, f"You stand before {lm.name}.", [
             Option(f"{what} ({ACT_HOURS}h)", stat, lambda d: _inspect_or_fall(scene, lm, d))])))))
+        if lm.kind == "ruin":  # the way down, always there (depths.py, M16)
+            from . import depths
+
+            label = f"Go down under {lm.name}" + (f": {marks.uncap(below.text)}" if below is not None else "")
+            fixed.append(Option(label, None, _step2(scene, depths.entry(scene, lm))))
     season = scene.season() if hasattr(scene, "season") else ""
     for p in scene.described_plants():
         if getattr(scene, "eco", None) is not None and scene.eco.plant_now(p.id, season) == "died back":
@@ -1565,7 +1587,7 @@ HIGH = ("hills", "mountain", "peak", "badlands", "glacier")
 
 def held_verbs(scene, lm) -> list[Option]:
     """What a tool in your hand lets you do here (M14: "tools are held and change what you can do"): look far through
-    a spyglass from high ground, search the dark of a ruin by lantern light, take the sap of a plant in a vessel; and
+    a spyglass from high ground, take the sap of a plant in a vessel; and
     what a snare in your pack lets you do where beasts graze."""
     from . import crafting, materials, pack
 
@@ -1590,18 +1612,6 @@ def held_verbs(scene, lm) -> list[Option]:
         out.append(Option("Survey the land through your spyglass", None, _step2(scene, Encounter(
             "The spyglass", "From up here the land lies open, if the air is clear.", kind="wild",
             options=[Option(f"Sweep the land, slowly ({ACT_HOURS}h)", "Perception", survey, items.bonus(inv, "spyglass"))]))))
-    if items.in_hand(inv, "lantern") and lm is not None and lm.kind == "ruin" and f"dark:{lm.name!s}" not in st.claimed:
-        def dark(d: int):
-            st.turn += ACT_HOURS
-            st.claimed.append(f"dark:{lm.name!s}")
-            if d <= 1:
-                _inspect_or_fall(scene, lm, d)
-                return
-            scene.write("Your light finds rooms nobody has seen in an age.")
-            scene.queue_find("ruin", f"dark:{lm.name!s}:{st.turn}", "Deep in the dark, where no light came.", d - 1)
-        out.append(Option("Search the dark corners by lantern light", None, _step2(scene, _k("ruin", Encounter(
-            lm.name, "Past the fallen halls the ruin goes down into the dark.", options=[
-                Option(f"Go down with your lantern ({ACT_HOURS}h)", "Perception", dark, items.bonus(inv, "lantern"))])))))
     if items.in_hand(inv, "vessel"):
         for pl in scene.described_plants():
             if not any(w in pl.trait for w in ("sap", "resin", "drip", "sticky", "ooze")):

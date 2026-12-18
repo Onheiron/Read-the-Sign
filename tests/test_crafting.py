@@ -108,11 +108,14 @@ def test_held_tools_open_verbs():
     ws = land()
     st = ws.state
     lm = next(m for m in ws.world.landmarks.values() if m.kind == "ruin")
+    from read_the_sign import depths
+
+    assert depths.light(st.inventory)[1] == "in the dark"  # the lantern's work is down under the ruins now (M16)
     lantern = items.make("lantern", "common")
     st.inventory.append(lantern)
-    assert not any("lantern light" in o.label for o in cycle.held_verbs(ws, lm))
     items.hold(st.inventory, lantern)
-    assert any("lantern light" in o.label for o in cycle.held_verbs(ws, lm))
+    assert depths.light(st.inventory)[1] == "by lantern light"
+    assert "lantern light" in depths.entry(ws, lm).options[0].label
 
 
 def test_quests_ask_for_the_new_qualities_and_ruins_hold_them():

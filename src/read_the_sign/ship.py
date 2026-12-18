@@ -102,6 +102,9 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
         from . import deeds
 
         record.news += deeds.settle_site(record, state)
+        from . import changes
+
+        record.news += changes.record(record, state, world)  # and what it did to the land (changes.py)
     if state.settled.get("key") and state.settled["key"] not in record.done:
         record.done.append(state.settled["key"])
         if state.settled.get("news"):
@@ -349,7 +352,7 @@ class PlanetScene(Scene):
 
     def scan(self, site: Site) -> Scan:
         rec = self.record(site)
-        return scan(site, rec.visits if rec else 0, tuple(rec.done) if rec else (), tuple(rec.push) if rec else ())
+        return scan_of(site, rec)
 
     def describe(self) -> str:
         b = self.body
@@ -444,14 +447,27 @@ BIOME_WORDS = {"grassland": "plains", "forest": "forest", "jungle": "jungle", "t
 
 
 _SCANS: dict[tuple, Scan] = {}
+_LAND: dict[tuple, list[dict]] = {}
 
 
-def scan(site: Site, visits: int, done: tuple[str, ...], push: tuple[str, ...] = ()) -> Scan:
-    key = (tuple(site.ref), visits, done, push)
+def scan_of(site: Site, rec: PlanetRecord | None) -> Scan:
+    """The scan of a site as its record leaves it: what was done there, what grew, what changed on the land."""
+    land = tuple((c["kind"], *c["pos"]) for c in rec.changes) if rec else ()
+    _LAND[(tuple(site.ref), land)] = [dict(c) for c in rec.changes] if rec else []
+    return scan(site, rec.visits if rec else 0, tuple(rec.done) if rec else (), tuple(rec.push) if rec else (), land)
+
+
+def _land_of(site: Site, land: tuple) -> list[dict]:
+    return _LAND.get((tuple(site.ref), land), [])
+
+
+def scan(site: Site, visits: int, done: tuple[str, ...], push: tuple[str, ...] = (), land: tuple = ()) -> Scan:
+    """`land`: what earlier landings left on it (changes.py), as (kind, x, y) keys of the record's changes."""
+    key = (tuple(site.ref), visits, done, push, land)
     if key not in _SCANS:
-        from . import questgen
+        from . import changes, questgen
 
-        world = World(site.seed, site)
+        world = changes.apply(World(site.seed, site), _land_of(site, land))
         counts: dict[str, int] = {}
         for row in world.biome:
             for b in row:
@@ -515,8 +531,10 @@ class AvatarScene(Scene):
         self.ship = ship
         self.seed = seed
         self.site = site
-        self.world = World(seed, site)
         self.record = ship.profile.planet(seed)
+        from . import changes
+
+        self.world = changes.apply(World(seed, site), self.record.changes if self.record else [])
         self.key = site.body.ref if site is not None else str(seed)  # reputation is the planet's
         self.wearers: dict[str, Avatar | None] = {}  # choice label -> the avatar it wears (None: grow a new one)
 
@@ -527,7 +545,7 @@ class AvatarScene(Scene):
 
     def describe(self) -> str:
         lines = [f"{self.world.name} turns below you, blue and green and grey."] if self.site is None else \
-            [f"The lander is ready above {self.site.name}: {scan(self.site, self.record.visits if self.record else 0, tuple(self.record.done) if self.record else (), tuple(self.record.push) if self.record else ()).stake}"]
+            [f"The lander is ready above {self.site.name}: {scan_of(self.site, self.record).stake}"]
         if self.record:
             for h in self.record.history[-3:]:
                 who = self.ship.profile.avatar(h.get("avatar"))
@@ -575,7 +593,7 @@ class AvatarScene(Scene):
         site = self.site
         if site is not None:  # the site as the scan told it, then the ship's log
             rec = self.record
-            sc = scan(site, rec.visits if rec else 0, tuple(rec.done) if rec else (), tuple(rec.push) if rec else ())
+            sc = scan_of(site, rec)
             left.append(heading(str(site.name), lw))
             left += para(marks_cap(sc.where) + ".", lw)
             left += para("Land: " + sc.land + ".", lw, "d")
@@ -625,6 +643,7 @@ class AvatarScene(Scene):
                          site=self.site.ref if self.site else [], planet_history=history,
                          planet_done=list(rec.done) if rec else [],
                          planet_push=list(rec.push) if rec else [],
+                         site_changes=[dict(c) for c in rec.changes] if rec else [],
                          standing=dict(rec.standing) if rec else {},
                          planet_news=self.memory() if self.site else list(rec.news) if rec else [],
                          unlocks=list(self.ship.profile.unlocks))

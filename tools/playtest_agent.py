@@ -68,6 +68,7 @@ def read(_p):
                 tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
             elif any("could help" in l for l in labels): pick=next(l for l in labels if "could help" in l)
             elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<1: tries[("chal",p0,st.turn//24)]=1; pick=chal[0]
+            elif has("Go down under") and tries.get(("down",tuple(st.pos)),0)<1: tries[("down",tuple(st.pos))]=1; pick=has("Go down under")
             elif has("Talk to the") and tries.get(("talk",tuple(st.pos)),0)<1: tries[("talk",tuple(st.pos))]=1; pick=has("Talk to the")
             else: pick=r.choice([l for l in labels if l not in ("Make camp and sleep","Look for food") and not l.startswith("Save")] or labels)
         elif event and has("Wait here"): pick=has("Wait here")
@@ -75,7 +76,7 @@ def read(_p):
             pick=has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")
         elif rated and (rated[0][0]<=2 or event): pick=rated[0][1]
         elif st.energy<=3 and has("Take a bed"): pick=has("Take a bed")
-        else: pick=next((l for l in labels if l.startswith(("Ask the","Walk the streets","Search the","Study","Walk on","Leave","Walk round","Just pass","Move on"))), rated[0][1] if rated else labels[0])
+        else: pick=next((l for l in labels if l.startswith(("Ask the","Walk the streets","Search the","Study","Walk on","Leave","Go down","Walk round","Just pass","Move on","Climb back"))), rated[0][1] if rated else labels[0])
     elif not isinstance(sc,WorldScene): pick=labels[0]
     else:
         p=tuple(st.pos)

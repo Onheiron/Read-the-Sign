@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 
 from . import (
+    changes,
     climate,
     clock,
     cycle,
@@ -460,7 +461,10 @@ class WorldScene(Scene):
             return gone
         view = self.view()
         if self.cycle and self.saga is not None and not self.state.over:
-            found = self.saga.check_pack(self)
+            found = self.saga.check_pack(self) + changes.grows(self.saga, self.state)  # the trouble does not wait
+            for line in found:
+                if line.startswith("Word on the road"):
+                    self._note(line)
             if game_mod.UI["hud"]:  # Carlo: the quest lives in the journal; the view says only what you see
                 for line in found:
                     if line not in self.state.quest_notes:
@@ -998,8 +1002,9 @@ class WorldScene(Scene):
         `also`: other troubles mended with it at the root (causes.py)."""
         if pr is not None:
             people = list(pr.key[1:3]) if pr.key[0] in ("feud", "wedding") else pr.people
+            pos = next((list(f.act.pos) for f in pr.fixes if f.act.pos is not None), None)  # where it was (changes.py)
             self.state.settled = {"key": "|".join(map(str, pr.key)), "news": news, "also": ["|".join(k) for k in (also or [])],
-                                  "people": people}
+                                  "people": people, "pos": pos}
 
     # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------
     def _cycle_actions(self) -> list[Action]:
