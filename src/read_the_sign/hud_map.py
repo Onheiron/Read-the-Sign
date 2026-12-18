@@ -16,14 +16,16 @@ from .ui.frame import Frame, fit, wrap
 
 LAND = {"ocean": ("~", "Mo"), "lake": ("~", "Mr"), "beach": (".", "Ms"), "desert": (":", "Ms"), "grassland": ('"', "Mg"),
         "forest": ("%", "Mf"), "jungle": ("&", "Mf"), "taiga": ("y", "Mt"), "tundra": ("-", "Mi"), "swamp": (",", "Mx"),
-        "hills": ("n", "Mh"), "mountain": ("^", "Mm"), "peak": ("A", "Mp"), "ice": ("*", "Mi")}
+        "hills": ("n", "Mh"), "mountain": ("^", "Mm"), "peak": ("A", "Mp"), "glacier": ("*", "Mi"),
+        "savanna": (";", "Mv"), "badlands": ("=", "Mb"), "mangrove": ("$", "Mx")}
 PLACE = {"village": "v", "town": "T", "ruin": "R", "stone": "I", "signpost": "+"}
 LEGEND_PLACES = [("@", "Mu", "you"), ("  ", "Mz", "where you may be"), ("v", "Mq", "village"), ("T", "Mq", "town"),
                  ("R", "Mq", "ruin"), ("I", "Mq", "standing stone"), ("+", "Mq", "signpost"), ("c", "Mq", "camp"),
                  ("L", "Mq", "your lander"), ("!", "Mk", "the way on (quest)"), ("x", "Mk", "a slope you could not climb")]
 LEGEND_LAND = [("~", "Mo", "sea"), ("~", "Mr", "river, lake"), ("#", "Mn", "road"), ('"', "Mg", "grassland"),
                ("%", "Mf", "forest"), ("&", "Mf", "jungle"), ("y", "Mt", "taiga"), ("-", "Mi", "tundra"), (",", "Mx", "swamp"),
-               (".", "Ms", "shore"), (":", "Ms", "desert"), ("n", "Mh", "hills"), ("^", "Mm", "mountains"), ("A", "Mp", "peaks")]
+               (".", "Ms", "shore"), (":", "Ms", "desert"), ("n", "Mh", "hills"), ("^", "Mm", "mountains"), ("A", "Mp", "peaks"),
+               (";", "Mv", "savanna"), ("=", "Mb", "badlands"), ("$", "Mx", "mangrove"), ("*", "Mi", "glacier")]
 SIDE = 32  # the legend's column, when the window is wide enough for it
 WIDE = 84
 

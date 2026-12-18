@@ -85,7 +85,7 @@ const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const api = async (path) => { const r = await fetch(path); const j = await r.json(); if (j && j.error) throw new Error(j.error); return j; };
 const TABS = [["map","Map"],["player","Player"],["life","Plants & animals"],["lang","Languages"],["peoples","Peoples & history"],
               ["sky","Sky & seasons"],["story","Quest"],["raw","Raw save"]];
-const BIOME_COL = { ocean:"#1f3a5f", lake:"#2f6690", beach:"#d9c38a", tundra:"#a9b4a6", taiga:"#3f6b55", grassland:"#8db35a",
+const BIOME_COL = { ocean:"#1f3a5f", lake:"#2f6690", beach:"#d9c38a", tundra:"#a9b4a6", glacier:"#dfeaf2", savanna:"#c8b860", badlands:"#b86a4a", mangrove:"#4f6a3a", taiga:"#3f6b55", grassland:"#8db35a",
   forest:"#3e7d3a", jungle:"#1f6b3a", desert:"#d6a85c", swamp:"#5a6b45", hills:"#9a8a5f", mountain:"#7d736b", peak:"#e8e8ee" };
 const PEOPLE_COL = ["#e0b35a", "#6aa8e0", "#d97ab0"];
 const KIND_MARK = { village:["#fff","▪"], town:["#fff","■"], ruin:["#e07a6a","✕"], stone:["#c9a0ff","◆"], signpost:["#ffd27a","†"] };

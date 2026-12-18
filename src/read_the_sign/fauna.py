@@ -66,7 +66,8 @@ def generate_species(world: World) -> list[Species]:
     land = sorted({b for row in world.biome for b in row} - WATER - {"peak"})
     site = getattr(world, "site", None)
     if site is not None:
-        every = ("grassland", "forest", "jungle", "taiga", "tundra", "swamp", "desert", "beach", "hills", "mountain")
+        every = ("grassland", "forest", "jungle", "taiga", "tundra", "swamp", "desert", "beach", "hills", "mountain",
+                 "savanna", "badlands", "mangrove", "glacier")
         from .lang import Language
 
         pool = _species(site.body.seed, every, True, Language.generate(site.body.peoples[0].language_seed), 24)

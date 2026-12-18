@@ -20,6 +20,10 @@ HERE = {
     "hills": ["You stand on a grassy hilltop with a wide view.", "The ground rolls away from the crest of a hill."],
     "mountain": ["You stand on a rocky mountainside, the air thin and cold.", "Bare rock and scree surround you high on the mountain."],
     "peak": ["You stand on a snow-covered summit, the world spread below.", "Wind howls across the icy peak where you stand."],
+    "savanna": ["Tall dry grass spreads around you, a lone tree here and there.", "Heat hangs over yellow grass and scattered trees."],
+    "badlands": ["Bare gullies and red ridges surround you.", "The ground is cut into dry ravines and crumbling spurs."],
+    "mangrove": ["Trees stand on arched roots in brackish water around you.", "Roots tangle over grey mud and salt water."],
+    "glacier": ["Blue-white ice stretches around you, ridged and cracked.", "You stand on old ice that groans under your feet."],
 }
 HERE_DETAIL = {
     "grassland": "Small blue flowers grow low between the stalks.",
@@ -33,6 +37,10 @@ HERE_DETAIL = {
     "hills": "Old paths seem to wind between the slopes.",
     "mountain": "Far below, clouds drift between the ridges.",
     "peak": "Ice crystals glitter on every surface.",
+    "savanna": "A trail of trampled grass leads to a lone tree.",
+    "badlands": "Layers of colour run along every cut bank.",
+    "mangrove": "Small things scuttle into holes in the mud.",
+    "glacier": "Deep in a crevasse the ice is the blue of a lamp.",
 }
 LAND = {
     "grassland": "open grassland",
@@ -43,6 +51,10 @@ LAND = {
     "desert": "pale desert",
     "swamp": "marshland",
     "beach": "a strip of beach",
+    "savanna": "dry savanna",
+    "badlands": "broken badlands",
+    "mangrove": "a mangrove thicket",
+    "glacier": "a field of ice",
 }
 RELIEF = {"hills": "rolling hills", "mountain": "grey mountains", "peak": "a snow-capped peak"}
 WATER = {"ocean": "the sea", "lake": "the still water of a lake"}

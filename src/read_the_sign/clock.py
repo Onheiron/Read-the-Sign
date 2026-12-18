@@ -117,9 +117,9 @@ def weather(world: World, pos: tuple[int, int], event_seed: int, turn: int) -> s
     options = {"clear": 4.0, "cloudy": 2.5}
     if m > 0.45:
         options["rain" if t > 0.3 else "snow"] = 1.5 + 2 * m
-    if biome in ("swamp", "beach", "lake") or m > 0.65:
+    if biome in ("swamp", "beach", "lake", "mangrove") or m > 0.65:
         options["fog"] = 1.2
-    if biome == "desert":
+    if biome in ("desert", "badlands"):
         options["sandstorm"] = 1.0
         options.pop("rain", None)
     if t < 0.25:

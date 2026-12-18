@@ -76,6 +76,29 @@ HERE = {
     ],
 }
 
+HERE.update({
+    "savanna": [
+        "Tall dry grass spreads around you, a lone tree here and there.",
+        "Heat hangs over yellow grass and scattered, flat-topped trees.",
+        "The grass is waist-high and rasps in the hot wind.",
+    ],
+    "badlands": [
+        "Bare gullies and red ridges surround you.",
+        "The ground is cut into dry ravines and crumbling spurs.",
+        "You stand among banded, wind-carved rock with nothing growing on it.",
+    ],
+    "mangrove": [
+        "Trees stand on arched roots in brackish water around you.",
+        "Roots tangle over grey mud and salt water.",
+        "You wade between stilted roots; the water smells of salt and rot.",
+    ],
+    "glacier": [
+        "Blue-white ice stretches around you, ridged and cracked.",
+        "You stand on old ice that groans under your feet.",
+        "Wind scours the ice around you into long, hard ripples.",
+    ],
+})
+
 NIGHT_HERE = {
     "grassland": "Dark grass whispers around you.",
     "forest": "Black trunks stand all around you in the dark.",
@@ -88,6 +111,10 @@ NIGHT_HERE = {
     "hills": "You stand on a dark hillside.",
     "mountain": "You stand on cold rock high on the mountain.",
     "peak": "You stand on the summit, wind roaring in the dark.",
+    "savanna": "Dry grass rustles in the dark around you.",
+    "badlands": "Dark ridges stand around you against the sky.",
+    "mangrove": "Water laps among the roots in the dark.",
+    "glacier": "The ice glows faintly under the night sky.",
 }
 
 # What a thing is called. A trailing "+" marks a plural noun.
@@ -105,6 +132,10 @@ NOUNS: dict[tuple[str, str], list[str]] = {
     ("land", "desert"): ["pale desert", "dunes+"],
     ("land", "swamp"): ["marshland", "reed beds and pools+"],
     ("land", "beach"): ["a strip of beach", "pale sand"],
+    ("land", "savanna"): ["dry savanna", "tall yellow grass", "grassland dotted with trees"],
+    ("land", "badlands"): ["broken badlands+", "red gullies+", "a maze of dry ravines"],
+    ("land", "mangrove"): ["a mangrove thicket", "trees standing in the water+"],
+    ("land", "glacier"): ["a field of ice", "a glacier", "blue-white ice"],
     ("river", "*"): ["a river", "a winding river", "the glint of a river"],
     ("landmark", "ruin"): ["the broken walls of a ruin+", "a ruin", "crumbling stonework"],
     ("landmark", "stone"): ["a lone standing stone", "a tall carved stone"],
@@ -116,6 +147,7 @@ NOUNS: dict[tuple[str, str], list[str]] = {
 SAME_AS_HERE = {
     "grassland": "more grassland", "forest": "more forest", "jungle": "more jungle", "taiga": "more pines",
     "tundra": "more tundra", "desert": "more desert", "swamp": "more marsh", "beach": "more beach",
+    "savanna": "more savanna", "badlands": "more badlands", "mangrove": "more mangrove", "glacier": "more ice",
 }
 
 VERBS = {

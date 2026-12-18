@@ -47,8 +47,8 @@ CRAFT_GIVES = {"glass beads": ["glowing", "hard"], "dyed cloth": ["fibrous", "so
 HOME_VALUES = {"domes of fused glass": "glowing", "houses on tall stilts": "buoyant", "towers of stacked stone": "hard",
                "burrows with round doors": "soft", "tents of stretched hide": "waterproof", "halls walled with giant shells": "resonant",
                "houses woven from living plants": "fibrous", "terraces cut into the rock": "sharp"}
-COLD = ("tundra", "taiga", "mountain", "peak")
-WET = ("swamp", "beach")
+COLD = ("tundra", "taiga", "mountain", "peak", "glacier")
+WET = ("swamp", "beach", "mangrove")
 
 
 @dataclass
@@ -183,7 +183,8 @@ class Facts:
             for n in w.neighbours(*cur):
                 if not w.walkable(*n):
                     continue
-                step = 0.6 if n in w.roads else {"mountain": 3.0, "peak": 4.0, "swamp": 2.0, "jungle": 2.0}.get(w.biome_at(*n), 1.0)
+                step = 0.6 if n in w.roads else {"mountain": 3.0, "peak": 4.0, "swamp": 2.0, "jungle": 2.0, "mangrove": 2.2,
+                                                   "glacier": 2.5, "badlands": 1.8}.get(w.biome_at(*n), 1.0)
                 if cost[cur] + step < cost.get(n, 1e9):
                     cost[n], prev[n] = cost[cur] + step, cur
                     heapq.heappush(frontier, (cost[n], n))
@@ -423,7 +424,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Make warm clothes for the children", "Craft", Act("bring", "clothes", t.pos), [Need("Clothes must be warm and soft.", have(("warm", 5), ("soft", 5)))]),
                 Fix("Seal the houses against the wind", "Attention", Act("seal", "the houses", t.pos), [Need("The seal must keep the wet out and stick.", have(("waterproof", 5), ("sticky", 4)))]),
             ]), "cold", p, place=t.name, P=P)
-        if biome in ("desert", "tundra", "beach", "hills"):
+        if biome in ("desert", "tundra", "beach", "hills", "badlands", "glacier"):
             edible = [pl for pl in f.plants_near(t.pos, 6) if pl.edible]
             add(Problem(("famine", t.name), f"Feed {t.name} until the harvest",
                         f"The {biome} gives little, and the stores of {t.name} are empty.", 1.0, [
@@ -433,7 +434,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Open trade with a richer town", "Presence", Act("trade", "a richer town", f.town_pos((p + 1) % n)),
                     [Need("The other peoples do not trade with the hungry.", ("trust", (p + 1) % n))]),
             ]), "famine", p, place=t.name, P=P)
-        if biome in ("desert", "grassland", "beach") and planet is not None and any(s.kind == "wide" for s in planet.stars[1:]):
+        if biome in ("desert", "grassland", "beach", "savanna", "badlands") and planet is not None and any(s.kind == "wide" for s in planet.stars[1:]):
             add(Problem(("drought", t.name), f"Bring water to {t.name} through the dry season",
                         f"The far sun has come round again, and {t.name} has had no rain since.", 1.0, [
                 Fix("Carry water in from the hills", "Endurance", Act("bring", "water", t.pos), [Need("You need skins that hold water.", have(("waterproof", 6)))]),

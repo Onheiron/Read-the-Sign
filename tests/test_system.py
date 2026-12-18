@@ -117,3 +117,21 @@ def test_the_bridge_and_the_scan_draw_their_maps(tmp_path):
     text = h.draw().text()
     assert "IN ORBIT ABOVE" in text and "Sites" in text and "~" in text or "*" in text
     assert str(b.sites[0].name) in text
+
+
+def test_the_sites_bring_new_lands_and_every_table_knows_them():
+    from read_the_sign import civ, finds, grammar, hud_map, narration, ship
+
+    seen: set[str] = set()
+    for seed in (11, 3333):
+        for b in system(seed).bodies:
+            for s in b.sites:
+                seen |= {x for row in World(s.seed, s).biome for x in row}
+            seen |= {x for row in b.surface.biome for x in row}
+    assert {"glacier", "savanna", "badlands", "mangrove"} <= seen
+    land = seen - {"ocean", "lake", "hills", "mountain", "peak"}
+    for table in (hud_map.LAND, grammar.HERE, grammar.NIGHT_HERE, narration.HERE, narration.HERE_DETAIL, finds.BIOME_TIER,
+                  ship.BIOME_WORDS):
+        assert land <= set(table), land - set(table)
+    assert land - {"beach"} <= set(civ.ROAD_COST)
+    assert all(("land", b) in grammar.NOUNS for b in land)

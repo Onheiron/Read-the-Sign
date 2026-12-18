@@ -251,17 +251,15 @@ def _surface(system_seed: int, index: int) -> Surface:
             trow.append(round(t, 3))
             wrow.append(round(m, 3))
             if a < 0:
-                b = "ice" if t < 0.05 else "ocean"
+                b = "glacier" if t < 0.05 else "ocean"
             elif a > 0.82:
                 b = "peak"
             elif a > 0.62:
                 b = "mountain"
             elif a > 0.42:
                 b = "hills"
-            elif t < 0.05:
-                b = "ice"
             else:
-                b = lowland(max(0.0, min(1.0, t)), m, a < 0.08)
+                b = lowland(max(0.0, min(1.0, t)), m, a < 0.08, True)
             brow.append(b)
         alt.append(tuple(arow))
         temp.append(tuple(trow))
@@ -281,7 +279,7 @@ def _sites(system_seed: int, index: int) -> tuple[Site, ...]:
     s = body.surface
     r = rng.stream(body.seed, "sites")
     land = [(x, y) for y in range(2, MAP_H - 2) for x in range(MAP_W)
-            if s.alt[y][x] >= 0 and s.biome[y][x] not in ("ice", "peak") and 0.02 < s.temp[y][x]]
+            if s.alt[y][x] >= 0 and s.biome[y][x] not in ("glacier", "peak") and 0.02 < s.temp[y][x]]
     if not land:  # an ice world: its least frozen land
         land = sorted(((x, y) for y in range(MAP_H) for x in range(MAP_W) if s.alt[y][x] >= 0),
                       key=lambda c: -s.temp[c[1]][c[0]])[:40]
@@ -303,7 +301,7 @@ def _sites(system_seed: int, index: int) -> tuple[Site, ...]:
     used: set[str] = set()
     out = []
     for i, (x, y) in enumerate(picked):
-        heat, wet = max(0.03, min(1.0, s.temp[y][x])), s.wet[y][x] - 0.5
+        heat, wet = max(0.03, min(1.0, s.temp[y][x] + 0.45 * max(0.0, s.alt[y][x]))), s.wet[y][x] - 0.5  # as at the sea's level
         near = sorted(peoples, key=lambda p: abs(p.home[0] - heat) + 0.6 * abs(p.home[1] - wet) + r.uniform(0, 0.15))
         count = min(len(near), r.choices([1, 2, 3], weights=[3, 4, 2])[0])
         fresh = namers.setdefault(near[0].index, alien.namer(r, Language.generate(near[0].language_seed), (2, 3), 4))

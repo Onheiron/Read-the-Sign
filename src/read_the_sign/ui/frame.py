@@ -34,7 +34,8 @@ ANSI["S"], CSS["S"] = "\033[0;1;33m", "color:#f0d060;font-weight:bold"  # suns a
 # the map (journal): land by colour, bright where you walked, dim ("X.") where you only saw it
 MAP_STYLES = {"Mo": ("34", "#5a7fd0"), "Mr": ("36", "#6fc6e0"), "Ms": ("33", "#d8c07a"), "Mg": ("32", "#8fd18f"),
               "Mf": ("38;5;35", "#4fb06a"), "Mt": ("38;5;30", "#4f9a90"), "Mi": ("37", "#e0e8f0"), "Mx": ("38;5;100", "#a0a050"),
-              "Mh": ("38;5;137", "#b89060"), "Mm": ("38;5;250", "#c8c8c8"), "Mp": ("1;97", "#ffffff"), "Mn": ("38;5;179", "#e0b060")}
+              "Mh": ("38;5;137", "#b89060"), "Mm": ("38;5;250", "#c8c8c8"), "Mp": ("1;97", "#ffffff"), "Mn": ("38;5;179", "#e0b060"),
+              "Mv": ("38;5;143", "#c8c070"), "Mb": ("38;5;167", "#d07050")}
 for _k, (_a, _c) in MAP_STYLES.items():
     ANSI[_k], CSS[_k] = f"\033[0;{_a}m", f"color:{_c}"
     ANSI[_k + "."], CSS[_k + "."] = f"\033[0;2;{_a}m", f"color:{_c};opacity:.5"

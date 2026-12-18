@@ -30,9 +30,9 @@ DIRS = {
 
 WATER = {"ocean", "lake"}
 SETTLEMENTS = {"village", "town"}
-TALL_COVER = {"forest", "jungle", "taiga"}
+TALL_COVER = {"forest", "jungle", "taiga", "mangrove"}
 RELIEF_BIOMES = {"mountain", "peak"}
-GENTLE = {"grassland", "forest", "beach", "hills"}  # where people camp by the road
+GENTLE = {"grassland", "forest", "beach", "hills", "savanna"}  # where people camp by the road
 
 
 @dataclass
@@ -61,8 +61,19 @@ class River:
         self.name = marks.Name(self.name, "river", str(self.name))
 
 
-def lowland(t: float, m: float, low: bool) -> str:
-    """What covers land below the hills, by warmth `t` and wetness `m` (0..1); `low`: close to the sea's level."""
+def lowland(t: float, m: float, low: bool, rich: bool = False) -> str:
+    """What covers land below the hills, by warmth `t` and wetness `m` (0..1); `low`: close to the sea's level. `rich`: the
+    regions of the star system (M11), whose climates run further, add glacier (the coldest), badlands (the hottest and
+    driest), savanna (hot and half dry) and mangrove (hot, wet, at the sea's edge)."""
+    if rich:
+        if t < 0.08:
+            return "glacier"
+        if t > 0.68 and m < 0.22 and t > 0.82:
+            return "badlands"
+        if t > 0.68 and 0.35 <= m < 0.5:
+            return "savanna"
+        if t > 0.72 and m > 0.7 and low:
+            return "mangrove"
     if t < 0.3:
         return "taiga" if m > 0.5 else "tundra"
     if t > 0.68:
@@ -147,15 +158,15 @@ class World:
         for y in range(self.height):
             trow, mrow = [], []
             lat = y / (self.height - 1)  # north is cold, south is warm
-            if site is not None:  # the site's warmth, a little colder toward its pole
-                base = site.heat + (0.24 if site.lat < 0 else -0.24) * (lat - 0.5) - 0.1
+            if site is not None:  # the site's warmth (at its usual height), a little colder toward its pole
+                base = site.heat + (0.24 if site.lat < 0 else -0.24) * (lat - 0.5)
             for x in range(self.width):
                 above = max(0.0, self.alt[y][x] - SEA_LEVEL)
                 if site is None:
                     trow.append(max(0.0, min(1.0, 0.15 + 0.6 * lat + 0.25 * heat[y][x] - above * 0.9)))
                     mrow.append(wet[y][x])
                 else:
-                    trow.append(max(0.0, min(1.0, base + 0.25 * heat[y][x] - above * 0.9)))
+                    trow.append(max(0.0, min(1.0, base + 0.25 * (heat[y][x] - 0.5) - (above - 0.2) * 0.6)))
                     mrow.append(max(0.0, min(1.0, wet[y][x] + site.wet)))
             self.temp.append(trow)
             self.moist.append(mrow)
@@ -201,6 +212,10 @@ class World:
         if a < SEA_LEVEL:
             return "ocean"
         if a < SEA_LEVEL + 0.02:
+            if self.site is not None and t < 0.08:
+                return "glacier"
+            if self.site is not None and t > 0.72 and m > 0.7:
+                return "mangrove"
             return "beach" if t > 0.25 else "tundra"
         if a > self._peak_level:
             return "peak"
@@ -208,7 +223,7 @@ class World:
             return "mountain"
         if a > self._hill_level:
             return "hills"
-        return lowland(t, m, a < SEA_LEVEL + 0.1)
+        return lowland(t, m, a < SEA_LEVEL + 0.1, self.site is not None)
 
     def _biomes(self) -> None:
         # Relief thresholds are quantiles of the land, so every planet has

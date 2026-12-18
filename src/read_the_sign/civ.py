@@ -22,8 +22,9 @@ EPOCH = 25
 ROAD_COST = {
     "grassland": 1.0, "beach": 1.2, "forest": 2.0, "taiga": 2.2, "tundra": 1.8, "desert": 2.0,
     "jungle": 3.0, "swamp": 4.0, "hills": 3.0, "mountain": 9.0,
+    "savanna": 1.2, "badlands": 3.0, "mangrove": 4.5, "glacier": 6.0,
 }
-GOOD_LAND = ("grassland", "forest", "beach", "taiga", "jungle")
+GOOD_LAND = ("grassland", "forest", "beach", "taiga", "jungle", "savanna")
 
 
 HOMES = ["domes of fused glass", "houses on tall stilts", "towers of stacked stone", "burrows with round doors",
@@ -117,7 +118,7 @@ def _site_score(world, pos) -> float:
     if world.biome_at(x, y) not in GOOD_LAND:
         return -1
     water = any(n in world.river_at or world.biome_at(*n) in ("ocean", "lake") for n in world.neighbours(x, y))
-    return (2.0 if water else 0.5) + (1.0 if world.biome_at(x, y) == "grassland" else 0.0)
+    return (2.0 if water else 0.5) + (1.0 if world.biome_at(x, y) in ("grassland", "savanna") else 0.0)
 
 
 def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tuple[list[Settlement], list[str]]:

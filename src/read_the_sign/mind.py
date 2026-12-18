@@ -18,7 +18,7 @@ import math
 from . import clock, cycle, features, marks, rng
 
 DARK = ("fog", "mist", "sandstorm", "snow", "ash")
-CANOPY = ("forest", "jungle", "taiga", "swamp")
+CANOPY = ("forest", "jungle", "taiga", "swamp", "mangrove")
 OPEN_GUESS = 2.0  # hours a tile of ground you never saw is taken to cost
 
 

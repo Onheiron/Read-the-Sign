@@ -39,10 +39,11 @@ DEGREES = ["epic failure", "failure", "neutral", "success", "epic success"]
 DC = 16
 HOMES = {"small": 6, "medium": 4, "large": 2}
 ROAD_HOURS = 1.2  # hours per tile: twice the old pace, so a trip eats food and daylight
-TILE_HOURS = {"mountain": 6.0, "peak": 8.0, "swamp": 4.0, "jungle": 4.0, "forest": 2.8, "taiga": 2.8, "hills": 2.6, "desert": 3.0}
+TILE_HOURS = {"mountain": 6.0, "peak": 8.0, "swamp": 4.0, "jungle": 4.0, "forest": 2.8, "taiga": 2.8, "hills": 2.6, "desert": 3.0,
+              "glacier": 5.0, "badlands": 3.6, "mangrove": 4.5, "savanna": 2.2}
 OPEN_HOURS = 2.0
 ACT_HOURS = 3  # talking, searching, reading a stone
-WOODS = ("forest", "jungle", "taiga", "swamp")
+WOODS = ("forest", "jungle", "taiga", "swamp", "mangrove")
 
 
 plural = marks.plural
@@ -346,7 +347,7 @@ class Events:
             ("trap", 0.03 if near_town and not road else 0.0),
             ("lost", max(0.0, 0.05 - 0.012 * c.mod("Perception")) * self.s.lost_factor(tile) if biome in WOODS and not road else 0.0),
             ("weather", 0.012),
-            ("sickness", 0.03 if (tile in w.river_at or biome == "swamp") else 0.004),
+            ("sickness", 0.03 if (tile in w.river_at or biome in ("swamp", "mangrove")) else 0.004),
             ("glint", 0.02 if not road else 0.0),
             ("stumble", 0.006 if not road else 0.002),
             ("sap", 0.03 if not road and growing(w, self.s.flora, tile) else 0.0),
@@ -602,8 +603,8 @@ class Events:
     def weather(self) -> Encounter:
         w, pos = self.world, self.s.pos
         biome = w.biome_at(*pos)
-        kind = "blizzard" if biome in ("tundra", "taiga", "mountain", "peak") else "heat" if biome in ("desert", "beach") \
-            else "fog" if biome == "swamp" else "storm"
+        kind = "blizzard" if biome in ("tundra", "taiga", "mountain", "peak", "glacier") else \
+            "heat" if biome in ("desert", "beach", "badlands", "savanna") else "fog" if biome in ("swamp", "mangrove") else "storm"
         text = {"blizzard": "The wind turns and snow comes in sideways. You cannot see your hands.",
                 "heat": "The air shimmers; the ground is too hot to touch and there is no shade.",
                 "fog": "A fog rises from the water, thick and sour. You cannot see two steps ahead.",
@@ -959,7 +960,7 @@ def exhausted(scene) -> Encounter:
 
     # sleeping in the open is a roll too: cover helps, hunters awake nearby make it worse
     biome = scene.world.biome_at(*scene.pos)
-    cover = 2 * (biome in ("forest", "jungle", "taiga", "swamp"))
+    cover = 2 * (biome in WOODS)
     hunters = sum(1 for _h, sp, _p in scene.herds_near(scene.pos, 4) if sp.temperament == "aggressive")
     safe = cover - 3 * min(hunters, 2)
     why = "cover" if safe > 0 else "hunters about" if safe < 0 else ""

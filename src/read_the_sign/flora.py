@@ -34,11 +34,11 @@ FORMS = {
 }
 COUNTS = {"canopy": 10, "ground": 12, "shrub": 7, "rock": 5, "water": 4}
 LAYER_BIOMES = {
-    "canopy": ["forest", "jungle", "taiga"],
-    "ground": ["grassland", "tundra", "swamp", "hills", "forest", "jungle", "taiga"],
-    "shrub": ["desert", "beach", "hills", "tundra", "grassland"],
-    "rock": ["mountain", "peak", "hills"],
-    "water": ["swamp"],
+    "canopy": ["forest", "jungle", "taiga", "mangrove", "savanna"],
+    "ground": ["grassland", "tundra", "swamp", "hills", "forest", "jungle", "taiga", "savanna"],
+    "shrub": ["desert", "beach", "hills", "tundra", "grassland", "savanna", "badlands"],
+    "rock": ["mountain", "peak", "hills", "badlands", "glacier"],
+    "water": ["swamp", "mangrove"],
 }
 TEXTURES = ["glassy", "waxy", "velvety", "brittle", "rubbery", "spongy", "scaled", "hairy", "slick", "papery", "knobbled"]
 COLOURS = ["violet", "rust-red", "bone-white", "teal", "amber", "black", "silver", "indigo", "ochre", "pale green",

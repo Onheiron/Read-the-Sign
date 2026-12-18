@@ -44,9 +44,9 @@ ALIEN_WEATHER = {
     "mist": ("A sour, coloured mist rolls low over the ground.", 3),
 }
 SEASONS = ["spring", "summer", "autumn", "winter"]
-TALL = ("forest", "jungle", "taiga")
-LOW = ("grassland", "tundra", "swamp")
-SANDY = ("desert", "beach")
+TALL = ("forest", "jungle", "taiga", "mangrove")
+LOW = ("grassland", "tundra", "swamp", "savanna")
+SANDY = ("desert", "beach", "badlands")
 
 
 @dataclass(frozen=True)

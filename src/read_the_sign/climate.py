@@ -45,7 +45,7 @@ def temperature(world, pos: tuple[int, int], turn: int, weather: str, event_seed
     x, y = pos
     base = -17 + 58 * world.temp[y][x]  # the climate map already takes altitude off: 0.3 (tundra edge) ~ 0, 0.68 (desert, jungle) ~ 22
     biome = world.biome_at(x, y)
-    swing = 6.0 * (1.8 if biome in ("desert", "tundra", "mountain", "peak") else 0.6 if biome in ("jungle", "swamp", "beach") else 1.0)
+    swing = 6.0 * (1.8 if biome in ("desert", "tundra", "mountain", "peak", "badlands", "glacier") else 0.6 if biome in ("jungle", "swamp", "beach", "mangrove") else 1.0)
     swing *= 0.5 if SHADE.get(weather, 0.7) < 0.5 else 1.0  # clouds hold the night's warmth and the day's heat back
     sun = light(turn, "clear")  # how high the day is, whatever the clouds do
     day = swing * (2 * min(1.0, sun) - 1) if sun > 0.05 else -swing
@@ -83,7 +83,8 @@ WET_AIR = {"rain": 0.3, "fog": 0.35, "snow": 0.2, "mist": 0.3, "cloudy": 0.1, "g
 WINDS = ["calm", "light air", "light breeze", "breeze", "fresh wind", "strong wind", "gale", "storm"]
 STORMY = {"sandstorm": 4, "rain": 1, "snow": 1, "static": 1, "ash": 1, "glassrain": 2}
 EXPOSED = {"peak": 3, "mountain": 2, "hills": 1, "beach": 1, "ocean": 2, "lake": 1, "tundra": 1, "desert": 1,
-           "forest": -1, "jungle": -2, "taiga": -1, "swamp": -1}
+           "forest": -1, "jungle": -2, "taiga": -1, "swamp": -1,
+           "glacier": 2, "savanna": 1, "badlands": 1, "mangrove": -1}
 
 
 def height(world, pos: tuple[int, int]) -> int:
@@ -98,7 +99,7 @@ def humidity(world, pos: tuple[int, int], weather: str) -> float:
     """0 (bone dry) .. 1 (the air drips): the land's own wetness and what the sky is doing."""
     x, y = pos
     wet = 0.15 + 0.7 * world.moist[y][x] + WET_AIR.get(weather, 0.0)
-    if world.biome_at(x, y) in ("swamp", "lake", "beach", "jungle"):
+    if world.biome_at(x, y) in ("swamp", "lake", "beach", "jungle", "mangrove"):
         wet += 0.1
     return max(0.02, min(1.0, wet))
 

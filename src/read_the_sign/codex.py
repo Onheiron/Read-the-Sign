@@ -15,9 +15,10 @@ from . import marks, rng
 from .flora import Plant, dominant
 from .state import RunState
 
-CANOPY = ("forest", "jungle", "taiga")
-GROUND = ("grassland", "tundra", "swamp")
+CANOPY = ("forest", "jungle", "taiga", "mangrove")
+GROUND = ("grassland", "tundra", "swamp", "savanna")
 SANDY = ("desert", "beach")
+BARE = ("badlands", "glacier")  # bare rock or ice, a few plants in its cracks
 
 
 cap = marks.cap  # capitalise what you read, marks or not
@@ -125,9 +126,12 @@ class Codex:
         """The main plant and the one beneath or between it."""
         biome = self.world.biome_at(*tile)
         if biome in CANOPY:
-            return dominant(self.world, self.flora, tile, "canopy"), dominant(self.world, self.flora, tile, "ground")
+            return dominant(self.world, self.flora, tile, "canopy"), dominant(self.world, self.flora, tile,
+                                                                             "water" if biome == "mangrove" else "ground")
+        if biome in BARE:
+            return dominant(self.world, self.flora, tile, "rock" if biome == "glacier" else "shrub"), None
         if biome in GROUND:
-            under = dominant(self.world, self.flora, tile, "water" if biome == "swamp" else "shrub")
+            under = dominant(self.world, self.flora, tile, "water" if biome == "swamp" else "canopy" if biome == "savanna" else "shrub")
             return dominant(self.world, self.flora, tile, "ground"), under
         if biome in SANDY:
             return dominant(self.world, self.flora, tile, "shrub"), None
@@ -155,13 +159,23 @@ class Codex:
         warmth = self.temp_at(tile) if self.temp_at is not None else None
         frost = ", stiff with frost" if warmth is not None and warmth < 0 else ""
         if biome in CANOPY and main:
-            mood = ", hot and dripping" if biome == "jungle" and (warmth is None or warmth > 24) else frost
+            mood = ", hot and dripping" if biome == "jungle" and (warmth is None or warmth > 24) else \
+                ", their roots arched in salt water" if biome == "mangrove" else frost
             out.append(r.choice([f"You stand among {self.ref(main)}{mood}.", f"{cap(self.ref(main))} crowd around you{mood}.",
                                  f"You walk under a roof of {self.ref(main)}{mood}."]))
         elif biome in GROUND and main:
             mood = ", floating on black water" if biome == "swamp" else frost
             out.append(r.choice([f"{cap(self.ref(main))} cover the ground around you{mood}.", f"You wade through {self.ref(main)}{mood}.",
                                  f"A plain of {self.ref(main)} stretches around you{mood}."]))
+        elif biome in BARE:
+            among = f"; {self.ref(main)} crust the {'ridges' if biome == 'glacier' else 'banks'}" if main else ""
+            if biome == "glacier":
+                out.append(r.choice([f"You stand on old ice, blue in its cracks{among}.",
+                                     f"Ice stretches all around you, ridged and groaning{among}."]))
+            else:
+                rock = f"{pl.rock if pl else 'red'} rock"
+                out.append(r.choice([f"You stand among gullies of bare {rock}{among}.",
+                                     f"Dry ravines of {rock} cut the ground all around you{among}."]))
         elif biome in SANDY:
             sand = pl.sand if pl else "sand"
             shore = f" at the edge of the {pl.sea if pl else 'grey'} sea" if biome == "beach" else ""
@@ -193,6 +207,9 @@ class Codex:
             main, _ = self.cover(tile)
             if subject in SANDY:
                 return (f"a stretch of {marks.tag('land', subject, pl.sand)}", True) if pl else None
+            if subject in BARE:
+                word = "a field of ice" if subject == "glacier" else f"{pl.rock if pl else 'red'} badlands"
+                return marks.tag("land", subject, word), subject == "glacier"
             if main is None:
                 return None
             if here:

@@ -36,7 +36,8 @@ TIERS = {
     "large_creature": [25, 40, 25, 8, 2, 0],
 }
 BIOME_TIER = {"grassland": "open", "beach": "open", "tundra": "open", "forest": "wild", "taiga": "wild", "hills": "wild",
-              "jungle": "harsh", "swamp": "harsh", "desert": "harsh", "mountain": "harsh", "peak": "harsh"}
+              "jungle": "harsh", "swamp": "harsh", "desert": "harsh", "mountain": "harsh", "peak": "harsh",
+              "savanna": "open", "badlands": "harsh", "mangrove": "harsh", "glacier": "harsh"}
 # What a find tends to hold, by where it comes from.
 KINDS = {
     "open": {"food": 4, "tool": 1.5, "discovery": 2.5},

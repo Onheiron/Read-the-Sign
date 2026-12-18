@@ -422,7 +422,8 @@ class Scan:
 
 BIOME_WORDS = {"grassland": "plains", "forest": "forest", "jungle": "jungle", "taiga": "taiga", "tundra": "tundra",
                "swamp": "marsh", "desert": "desert", "beach": "shores", "hills": "hills", "mountain": "mountains",
-               "peak": "peaks", "lake": "lakes", "ice": "ice"}
+               "peak": "peaks", "lake": "lakes", "glacier": "glaciers", "savanna": "savanna",
+               "badlands": "badlands", "mangrove": "mangroves"}
 
 
 _SCANS: dict[tuple, Scan] = {}

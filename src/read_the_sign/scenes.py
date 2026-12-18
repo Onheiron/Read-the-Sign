@@ -17,7 +17,7 @@ from .perception import Fact, gather_facts, resolve, roll, sight_radius, visible
 from .profile import body_signature
 from .races import Race, generate_races
 from .state import RunState
-from .world import DIRS, SETTLEMENTS, World
+from .world import DIRS, SETTLEMENTS, TALL_COVER, World
 
 
 def named(lm) -> str:
@@ -47,9 +47,10 @@ TRAVEL_STEPS = 3
 REST_TURNS = 4
 # Hours to cross one tile (flag "survival"); roads are quicker.
 TILE_HOURS = {"grassland": 1.0, "beach": 1.0, "tundra": 1.2, "desert": 1.3, "forest": 1.5, "taiga": 1.5, "hills": 1.5,
-              "jungle": 2.0, "swamp": 2.0, "mountain": 3.0, "peak": 4.0}
+              "jungle": 2.0, "swamp": 2.0, "mountain": 3.0, "peak": 4.0, "savanna": 1.1, "badlands": 1.8, "mangrove": 2.2,
+              "glacier": 2.5}
 ROAD_HOURS = 0.6
-ROUGH = {"jungle", "swamp", "mountain", "peak"}
+ROUGH = {"jungle", "swamp", "mountain", "peak", "mangrove", "glacier", "badlands"}
 
 
 def start_scene(state: RunState, write: Write) -> Scene:
@@ -630,7 +631,7 @@ class WorldScene(Scene):
                 out.append(Action(label + self._h(self._hours(self._plan(f.pos))), self._travel(f.pos, self._dest(f))))
         for f in moves if not self.survive else []:
             if f.kind == "land" and f.subject == self.world.biome_at(*self.pos):
-                through = "through" if f.subject in ("forest", "jungle", "taiga", "swamp") else "across"
+                through = "through" if f.subject in cycle.WOODS else "across"
                 label = f"Walk {f.direction} {through} the {self._place_name(f)}"
             else:
                 verb = "Climb" if f.kind == "relief" and f.subject != "hills" else "Head"
@@ -702,7 +703,7 @@ class WorldScene(Scene):
             return f"Go to the {name}"
         if f.subject == here and (self.codex is None or self.codex.land_name(f.pos) == self.codex.land_name(self.pos)):
             return f"Go deeper into the {name}"
-        if f.subject in ("forest", "jungle", "taiga"):
+        if f.subject in TALL_COVER:
             return f"Enter the {name}"
         return f"Walk into the {name}"
 
@@ -894,7 +895,7 @@ class WorldScene(Scene):
                 return f"the ruin of {lm.name}" if lm.kind == "ruin" else f"the stone {lm.name}" if lm.kind == "stone" else lm.name
             return f"the {marks.tag('place', f'{pos[0]},{pos[1]}', NOUN.get(lm.kind, lm.kind))}"
         biome = self.world.biome_at(*pos)
-        if self.codex is not None and biome in ("forest", "jungle", "taiga", "grassland", "tundra", "swamp"):
+        if self.codex is not None and biome in ("forest", "jungle", "taiga", "grassland", "tundra", "swamp", "savanna", "mangrove", "badlands", "glacier"):
             main, _ = self.codex.cover(pos)
             if main is not None:
                 return f"the {self.codex.ref(main)}"
@@ -1123,7 +1124,7 @@ class WorldScene(Scene):
     def _sleep_outdoors(self, hours: int) -> None:
         biome = self.world.biome_at(*self.pos)
         lm = self.world.landmarks.get(self.pos)
-        sheltered = biome in ("forest", "jungle", "taiga", "swamp") or (lm is not None and lm.kind == "ruin")
+        sheltered = biome in cycle.WOODS or (lm is not None and lm.kind == "ruin")
         gain = (3 if sheltered else 1) + items.bonus(self.state.inventory, "bedroll") + hours  # a night's sleep sets you up for a day
         self.state.energy = min(survival.FULL, self.state.energy + gain)
         heal = 2 + gain // 2
@@ -1711,7 +1712,7 @@ class WorldScene(Scene):
         draw what prowls (more with hunters about, at night, in the open; less under cover or in a bedroll)."""
         st = self.state
         biome = self.world.biome_at(*self.pos)
-        cover = biome in ("forest", "jungle", "taiga", "swamp")
+        cover = biome in cycle.WOODS
         bedroll = items.bonus(st.inventory, "bedroll")
         hunters = sum(1 for _h, sp, _p in self.herds_near(self.pos, 4) if sp.temperament == "aggressive")
         hours = survival.FULL - st.energy
