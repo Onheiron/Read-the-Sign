@@ -134,6 +134,88 @@ class CreationScene(Scene):
         else:
             self.races = generate_races(rng.derive_seed(state.build_seed, "races"), world.language)
         self.race: Race | None = None
+        self.picks: dict[str, object] = {}  # choice label -> the race or the body it stands for (the HUD's card)
+
+    def header(self) -> str:
+        site = self.world.site
+        return (f"== CRADLE ==\n[Above {site.name}, on {site.body.name}]" if site is not None
+                else f"== CRADLE ==\n[In orbit above {self.world.name}]")
+
+    def _people(self, race: Race) -> str:
+        """The race's name marked as the people it is (so it reads in their colour), or plain if no people of this world."""
+        for c in self.world.cultures:
+            if c.race is race:
+                return str(marks.tag("people", str(c.index), race.name))
+        return race.name
+
+    def _culture(self, race: Race):
+        return next((c for c in self.world.cultures if c.race is race), None)
+
+    def hud_top(self) -> tuple[list, list]:
+        site = self.world.site
+        where = [("Above ", "d"), (str(site.name), "Mq"), (", on the planet ", "d"),
+                 (str(site.body.name), "b")] if site is not None else [("Above ", "d"), (str(self.world.name), "b")]
+        step = [("Choose a people to be born among", "d")] if self.race is None else \
+            [("Among the ", "d"), (self._people(self.race), ""), ("  ·  choose one of the three bodies the cradle grows", "d")]
+        return where, step
+
+    def hud_draw(self, f, x: int, y: int, w: int, h: int, chosen: str) -> None:
+        from .hud_panels import stat_rows
+        from .hud_ship import card, heading, para
+
+        pick = self.picks.get(chosen)
+        lw = max(26, min(40, w // 3))
+        rw = w - lw - 3
+        left: list = []
+        right: list = []
+        if self.race is None:
+            n = len(self.races)
+            left.append(heading("Peoples below", lw))
+            for race in self.races:
+                on = race is pick
+                left.append([("▸ " if on else "  ", "t"), (self._people(race), "t" if on else "")])
+            left.append([])
+            left += para(("One people lives" if n == 1 else f"{n} peoples live") + " down there. You will be born as one of them: "
+                         "their body, their tongue, their place among the others.", lw, "d")
+            if isinstance(pick, Race):
+                c = self._culture(pick)
+                right.append(heading(pick.name, rw))
+                right += para(f"The {self._people(pick)} are {pick.body}.", rw)
+                right.append([])
+                right += para("They are " + (", ".join(pick.traits[:-1]) + " and " if len(pick.traits) > 1 else "")
+                              + pick.traits[-1] + ".", rw, "g")
+                right += para(marks.cap(pick.weakness) + ".", rw, "a")
+                if pick.modifiers:
+                    right.append([])
+                    right.append(heading("A body of theirs leans to", rw))
+                    up = [s for s, v in sorted(pick.modifiers.items(), key=lambda kv: -kv[1]) if v > 0]
+                    down = [s for s, v in pick.modifiers.items() if v < 0]
+                    right.append([("more  ", "d"), (", ".join(up), "g")])
+                    right.append([("less  ", "d"), (", ".join(down), "a")])
+                if c is not None and (c.homes or c.craft):
+                    right.append([])
+                    right.append(heading("Their ways", rw))
+                    if c.homes:
+                        right += para(f"They live in {c.homes}.", rw, "d")
+                    if c.dress:
+                        right += para(f"They wear {c.dress}.", rw, "d")
+                    if c.craft:
+                        right += para(f"Their craft: {c.craft}.", rw, "d")
+        else:
+            left.append(heading("Bodies", lw))
+            for label, body in self.picks.items():
+                on = body is pick
+                left.append([("▸ " if on else "  ", "t"), (label.split(":")[0], "t" if on else "")])
+            left.append([])
+            left += para("Every body has the same sum of gifts, shaped otherwise. "
+                         "Hunger and tiredness will take from it down there; titles add to it.", lw, "d")
+            if isinstance(pick, Character):
+                right.append(heading(f"{pick.name}, one of the {self.race.name}", rw))
+                right += para(marks.cap(pick.looks()) + ".", rw)
+                right.append([])
+                right += stat_rows(pick.stats, rw)
+        card(f, x, y, lw, h, left)
+        card(f, x + lw + 3, y, rw, h, right)
 
     def describe(self) -> str:
         if self.race is None:
@@ -152,17 +234,21 @@ class CreationScene(Scene):
 
     def actions(self) -> list[Action]:
         if self.race is None:
-            return [Action(f"Become one of the {race.name}", self._pick_race(race)) for race in self.races]
+            self.picks = {f"Become one of the {race.name}": race for race in self.races}
+            return [Action(label, self._pick_race(race)) for label, race in self.picks.items()]
         r = rng.stream(self.state.event_seed, "avatar-names", self.race.name)
         names = [self.world.language.name(r, 2, 2) for _ in range(3)]
         out = []
+        self.picks = {}
         for name in names:
             body = Character.create(name, self.race, rng.stream(self.state.event_seed, "avatar-body", self.race.name, name))
             tries = 0
             while body_signature(body.stats) in self.forbidden and tries < 50:
                 tries += 1
                 body = Character.create(name, self.race, rng.stream(self.state.event_seed, "avatar-body", self.race.name, name, str(tries)))
-            out.append(Action(f"{name}: {body.looks()}", self._pick_name(name, body)))
+            label = f"{name}: {body.looks()}"
+            self.picks[label] = body
+            out.append(Action(label, self._pick_name(name, body)))
         return out
 
     def _pick_race(self, race: Race):

@@ -299,7 +299,7 @@ def avatar_rows(ws, width: int) -> list[Row]:
     if ws is None:
         return [[("No body yet.", "d")]]
     from . import survival
-    from .character import HIGH, LEVELS, Character
+    from .character import Character
 
     st, base = ws.state, Character.from_dict(ws.state.character)
     now = survival.current(st)
@@ -325,18 +325,7 @@ def avatar_rows(ws, width: int) -> list[Row]:
 
     rows.append(_rule("Stats", width))
     lost: dict[str, int] = {s: base.stats[s] - now.stats[s] for s in base.stats if now.stats[s] < base.stats[s]}
-    blocks = [[[(name + " ", "t"), ("─" * (COLUMN - len(name) - 3), "d")]] + [_stat_row(s, base.stats[s], lost.get(s, 0), LEVELS, HIGH) for s in names]
-              for name, names in GROUPS]
-    cols = max(1, width // COLUMN)
-    for i in range(0, len(blocks), cols):
-        band = blocks[i:i + cols]
-        for j in range(max(len(b) for b in band)):
-            row: Row = []
-            for b in band:
-                cell = b[j] if j < len(b) else []
-                row += cell + [(" " * (COLUMN - sum(len(t) for t, _ in cell)), "")]
-            rows.append(row)
-        rows.append([])
+    rows += stat_rows(base.stats, width, lost)
     why = survival.causes(st)
     if why:  # what the amber squares are
         rows.append([("■ ", "a"), ("taken away for now, it comes back:", "d")])
@@ -356,6 +345,28 @@ def avatar_rows(ws, width: int) -> list[Row]:
 
 def _rule(title: str, width: int) -> Row:
     return [(title + " ", "t"), ("─" * max(0, width - len(title) - 1), "d")]
+
+
+def stat_rows(stats: dict[str, int], width: int, lost: dict[str, int] | None = None) -> list[Row]:
+    """The 18 stats in their five groups, a bar each, the groups side by side as the width allows (the journal's
+    Avatar tab, the cradle and the choice of an avatar on the ship): what is taken away for now in amber."""
+    from .character import HIGH, LEVELS
+
+    lost = lost or {}
+    blocks = [[[(name + " ", "t"), ("─" * (COLUMN - len(name) - 3), "d")]] + [_stat_row(s, stats[s], lost.get(s, 0), LEVELS, HIGH) for s in names]
+              for name, names in GROUPS]
+    rows: list[Row] = []
+    cols = max(1, width // COLUMN)
+    for i in range(0, len(blocks), cols):
+        band = blocks[i:i + cols]
+        for j in range(max(len(b) for b in band)):
+            row: Row = []
+            for b in band:
+                cell = b[j] if j < len(b) else []
+                row += cell + [(" " * (COLUMN - sum(len(t) for t, _ in cell)), "")]
+            rows.append(row)
+        rows.append([])
+    return rows
 
 
 def _gauge(v: int, top: int, width: int, style: str = "") -> Row:

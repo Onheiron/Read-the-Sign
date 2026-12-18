@@ -397,7 +397,7 @@ class PlanetScene(Scene):
             rows += para("Land: " + sc.land + ".", cw, "d")
             rows += para("Peoples: " + sc.peoples + ".", cw, "d")
             rows.append([])
-            rows += para(sc.stake, cw, "a")
+            rows += para(sc.told, cw, "a")
             rec = self.record(site)
             if rec and rec.history:
                 last = rec.history[-1]
@@ -421,7 +421,8 @@ class Scan:
     """What the ship's scanner tells of a site: where it lies, its land, its peoples, what is wrong there."""
 
     def __init__(self, where: str, land: str, peoples: str, stake: str) -> None:
-        self.where, self.land, self.peoples, self.stake = where, land, peoples, stake
+        self.where, self.land, self.peoples, self.told = where, land, peoples, stake
+        self.stake = marks.plain(stake)  # as data and in plain text; `told` keeps its marks for the HUD
 
 
 BIOME_WORDS = {"grassland": "plains", "forest": "forest", "jungle": "jungle", "taiga": "taiga", "tundra": "tundra",
@@ -452,7 +453,7 @@ def scan(site: Site, visits: int, done: tuple[str, ...]) -> Scan:
         where = f"{site.climate()}, {SHAPES[site.shape]}, " + ("near the equator" if abs(site.lat) < 0.25 else
                  f"far to the {'north' if site.lat < 0 else 'south'}" if abs(site.lat) > 0.6 else
                  f"in the {'north' if site.lat < 0 else 'south'}")
-        _SCANS[key] = Scan(where, land, peoples, marks.plain(stake))
+        _SCANS[key] = Scan(where, land, peoples, stake)
     return _SCANS[key]
 
 
@@ -505,6 +506,7 @@ class AvatarScene(Scene):
         self.world = World(seed, site)
         self.record = ship.profile.planet(seed)
         self.key = site.body.ref if site is not None else str(seed)  # reputation is the planet's
+        self.wearers: dict[str, Avatar | None] = {}  # choice label -> the avatar it wears (None: grow a new one)
 
     def header(self) -> str:
         if self.site is not None:
@@ -527,13 +529,81 @@ class AvatarScene(Scene):
 
     def actions(self) -> list[Action]:
         out = [Action("Grow a new avatar", self._new)]
+        self.wearers: dict[str, Avatar | None] = {"Grow a new avatar": None}
         for a in [a for a in self.ship.profile.avatars if not a.lost]:
             rep = a.reputation.get(self.key, 0)
             known = f", known here ({rep})" if rep else ""
             titles = ", ".join(t["name"] for t in a.tags) or ", ".join(a.titles) or "no titles"
-            out.append(Action(f"Wear {a.name} ({titles}{known})", self._wear(a)))
+            label = f"Wear {a.name} ({titles}{known})"
+            self.wearers[label] = a
+            out.append(Action(label, self._wear(a)))
         out.append(Action("Back to the bridge", lambda: self.ship))
         return out
+
+    def hud_top(self) -> tuple[list, list]:
+        from .hud_ship import kind_style
+
+        if self.site is None:
+            return [("Above ", "d"), (str(self.world.name), "b")], []
+        site, b = self.site, self.site.body
+        top = [("Above ", "d"), (str(site.name), "Mq"), (", on ", "d"), ("● ", kind_style(b)), (str(b.name), "b"),
+               (f"  ·  {site.climate()}, {_shape_word(site.shape)}", "d")]
+        n = self.record.visits if self.record else 0
+        low = [("Landings here ", "d"), (str(n), "b"), ("  ·  avatars in the cradle ", "d"),
+               (str(len([a for a in self.ship.profile.avatars if not a.lost])), "b")]
+        return top, low
+
+    def hud_draw(self, f, x: int, y: int, w: int, h: int, chosen: str) -> None:
+        from .hud_panels import stat_rows
+        from .hud_ship import card, heading, para
+
+        lw = max(30, min(48, w * 2 // 5))
+        rw = w - lw - 3
+        left: list = []
+        site = self.site
+        if site is not None:  # the site as the scan told it, then the ship's log
+            rec = self.record
+            sc = scan(site, rec.visits if rec else 0, tuple(rec.done) if rec else ())
+            left.append(heading(str(site.name), lw))
+            left += para(marks_cap(sc.where) + ".", lw)
+            left += para("Land: " + sc.land + ".", lw, "d")
+            names = [str(marks.tag("people", str(c.index), str(c.name))) for c in self.world.cultures]
+            left += para("Peoples: " + (", ".join(names) or "nobody") + ".", lw)
+            left.append([])
+            left.append(heading("What is wrong", lw))
+            left += para(sc.told, lw, "a")
+            left.append([])
+            left.append(heading("Ship's log", lw))
+            log = self.memory()
+            for line in log or ["Nobody from your ship has ever been down there."]:
+                left += para(("· " if log else "") + line, lw, "" if log else "d")
+        else:
+            left += para(f"{self.world.name} turns below you, blue and green and grey.", lw)
+        right: list = [heading("Who goes down", rw)]
+        pick = None
+        for label, a in self.wearers.items():
+            on = label == chosen
+            pick = a if on else pick
+            name = "Grow a new avatar" if a is None else f"{a.name}, one of the {a.race}"
+            right.append([("▸ " if on else "  ", "t"), (name, "t" if on else ""),
+                          ("" if a is None else f"  {len(a.tags)} title{'s' * (len(a.tags) != 1)}", "d")])
+        right.append([])
+        if chosen in self.wearers and pick is None:
+            right.append(heading("A new body", rw))
+            right += para("The cradle grows a body of one of the peoples below: you choose the people, then one of three "
+                          "bodies. It starts with no titles and no name here.", rw, "d")
+        elif pick is not None:
+            c = pick.character()
+            right.append(heading(pick.name, rw))
+            right += para(marks.cap(c.looks()) + ".", rw)
+            rep = pick.reputation.get(self.key, 0)
+            right += para(f"Landings: {pick.runs}  ·  known on this planet: {rep or 'not at all'}  ·  {pick.bonus_text()}.", rw, "d")
+            for t in pick.tags:
+                right.append([("✦ ", "a"), (str(t.get("name", "")), "b")])
+            right.append([])
+            right += stat_rows(c.stats, rw)
+        card(f, x, y, lw, h, left)
+        card(f, x + lw + 3, y, rw, h, right)
 
     def _state(self) -> RunState:
         history = self.record.endings() if self.record else []
