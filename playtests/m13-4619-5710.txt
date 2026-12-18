@@ -1,0 +1,1308 @@
+READ THE SIGN
+Planet seed 4619, event seed 5710.
+
+== CRADLE ==
+[In orbit above Sofae]
+Your ship hangs in orbit above the planet Sofae.
+Before landing, you must choose a body to wear down there. Three peoples live below:
+- The Khozaedae are short and round, with plates like bark and eyes of two colours. They are strangely lucky, keen-eyed and warm to strangers, but forgetful and dull of hearing.
+- The Vitzey are short and round, with fine grey fur and a head that stays still while the eyes move. They are patient and watchful, steady and clever with their hands, but quick to tire and frail.
+- The Remi are slender, with long jointed legs, with overlapping grey scales and battle-scars worn with pride. They are bold, sharp of hearing and quick, but easily distracted and loud.
+  1. Become one of the Khozaedae
+  2. Become one of the Vitzey
+  3. Become one of the Remi
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[In orbit above Sofae]
+You will walk among the Khozaedae. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Achuf: thin-armed and slight, blind to danger, reading hearts like faces and touched by luck
+  2. Zekhya: deaf to other tongues, with a mind like a held breath, heavy-shouldered and slow to tire
+  3. Uyza: loud in everything, half deaf, brilliant and all thumbs
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Sofae:
+  Sun: Ifoch, blue-white.
+  A day lasts 18 hours; a year, 23 days. The axis is steep: long summer days, long winter nights.
+  Gravity 0.7, light. The air is normal; the sky is bruised purple.
+
+== MOVE ==
+The lander drops out of orbit toward Sofae.
+You carry a ration pack from the ship. It will not last long.
+The stone Yezofpi shows a map, half worn away.
+Gimeqa, the keeper of Chaeke finds you.
+The stone at Yezofpi shows a map, but half of it is worn away. The Khozaedae say it leads to the first home.
+New goal: Read the map on Yezofpi.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke. Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue. Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Find something light enough to float, to travel with a Khozaedae caravan. Word is that you could take the gas-sac of a floating skitterer, or gather pale green trunk fronds in the forest; anything like it will do.
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first. Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something quick to burn, to burn the pale green trunk fronds out around the well. Word is that you could gather violet stilt-root tips in the swamp, or gather indigo float-pad fronds in the swamp; anything like it will do.
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke. Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+The lander's scanner picks up more:
+  The standing stone Yezofpi to the north has to do with the way on; you do not know how far.
+  The town of Ifkhoko to the northeast has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a bruised purple sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, good odds]
+  3. Leave it to the autopilot [Luck, good odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 20: epic success)
+A perfect landing, and the hold opens without a scratch.
+
+== LOOT ==
+[Find: rare]
+You go through the lander's stores before you set out. You find Supply: sturdy healing salve (heals 10 health, 1 left), Tool: plain coil of rope (+19% on steep climbs) and Tool: plain lantern (+2 sight at night). Take one thing, or nothing.
+  1. Take: [rare] Supply: sturdy healing salve (heals 10 health, 1 left)
+  2. Take: [uncommon] Tool: plain coil of rope (+19% on steep climbs)
+  3. Take: [uncommon] Tool: plain lantern (+2 sight at night)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sturdy healing salve.
+
+== CHOOSE ==
+[Day 1, hour 6 of 18, winter, freezing | Achuf | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+Che flowers cover the ground around you, stiff with frost. Between them grow lae cacti. The blue-white sun Ifoch is a smear behind the clouds. It is winter. The che flowers have curled tight against the frost. The air smells of wet chalk, and all around there is nothing at all, a silence that presses on your ears. Each step lifts you a little too far, as if the ground does not want you. Close by, more che flowers spread to the east and the south, a plain of che flowers stretches to the north, and blue-grey hills stand to the northeast, the south and the northwest. A short walk away, othuch spires stretch to the east. On the horizon, a lone blue-grey peak rises to the north, streaked with snow, and a plain of aykhech moss spreads to the east.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Find something light enough to float, to travel with a Khozaedae caravan. Word is that you could take the gas-sac of a floating skitterer, or gather pale green trunk fronds in the forest; anything like it will do.
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something quick to burn, to burn the pale green trunk fronds out around the well. Word is that you could gather violet stilt-root tips in the swamp, or gather indigo float-pad fronds in the swamp; anything like it will do.
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+  1. ↖ Reach the hills (about 8h)
+  2. ↗ Reach the hills [they look covered in ith grass] (about 16h)
+  3. ↑ Climb the peak [they look covered in khuzaf ferns] (about 22h)
+  4. ↓ Reach the hills (about 12h)
+  5. ↑ Walk into the che flowers (about 4h)
+  6. → Enter the othuch spires (about 7h)
+  7. → Walk into the aykhech moss (about 16h)
+  8. ↘ Walk on that way (about 6h)
+  9. ↙ Walk on that way (about 9h)
+  10. ← Walk on that way (about 6h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the southwest (hunt).
+    0:00  Southwest, across the hills (3h 19m). You see khadyu reeds died back, ith grass, ech bushes died back, uth flowers died back.
+    3:19  Southwest, across the grassland (3h 32m). You cross a faint slime that catches the light and scratched trunks and old bones: the ground of wuchaeches.
+    6:51  You reach the land to the southwest. In all, 6h 51m. You had thought it would take about 9h.
+[Day 1, hour 13 of 18, winter, bitter cold | Achuf | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+The che flowers are dark shapes around you. It is a black night, without a moon. Nearby, blue-grey mountains stand to the southwest, more che flowers spread to the east and the south, and blue-grey hills rise to the north, the south and the west.
+
+== SOLVE ==
+[Che flowers]
+What do you do here?
+  1. Gather che flowers: they could help to burn the pale green trunk fronds out around the well
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The che flowers]
+You look the che flowers over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 15: success)
+You pack the che flowers fronds: flammable 6, toxic 6, scented 5.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: bundle of che flowers (+8 food, unknown), Discovery: whether the che flowers are safe to eat and Food: handful of che flowers (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of che flowers (+8 food, unknown)
+  2. Take: [common] Discovery: whether the che flowers are safe to eat
+  3. Take: [common] Food: handful of che flowers (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 1, hour 16 of 18, winter, bitter cold | Achuf | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+Done: find something quick to burn. The che flowers fronds in your pack will do to burn the pale green trunk fronds out around the well.
+Around you, nothing has changed. The air crackles; sparks jump between the plants. It is a black night, without a moon.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Find something light enough to float, to travel with a Khozaedae caravan. Word is that you could take the gas-sac of a floating skitterer, or gather pale green trunk fronds in the forest; anything like it will do.
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+  1. ↗ Go back to the che flowers (about 6h)
+  2. ↑ Reach the hills (about 7h)
+  3. ← Reach the hills (about 6h)
+  4. ↙ Climb the mountains (about 9h)
+  5. ↓ Reach the hills (about 8h)
+  6. → Go deeper into the che flowers (about 3.5h)
+  7. ↘ Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 8h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the hills (walk).
+    0:00  North, across the hills (2h 20m). You lose sight of anything you know: you are no longer sure where you are. You see khadyu reeds died back, ith grass, ech bushes died back, uth flowers died back. You cross a faint slime that catches the light and scratched trunks and old bones: the ground of wuchaeches.
+    2:20  North, across the hills (2h 20m).
+    4:41  You reach the hills. In all, 4h 41m. You had thought it would take about 7h.
+[Day 2, hour 3 of 18, winter, bitter cold | Achuf | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+The khadyu reeds are dark shapes around you. The air crackles; sparks jump between the plants. It is a black night, without a moon. The khadyu reeds have curled tight against the frost. Around you, che flowers stretch to the northeast and the south. A little further, a lone blue-grey peak stands to the north, blue-grey mountains stand to the northeast and the southwest, their ridges sharp against the sky, and a wood of othuch spires stretches to the east. Also, a plain of che flowers stretches to the northeast, and blue-grey hills rise to the south.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Make a lamp
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[Make a lamp]
+The che flowers fronds (flammable 6) could become something useful.
+  1. Make a lamp (3h) [Craft, even odds]
+  2. Work it by feel (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Craft roll 10: neutral)
+From the che flowers fronds you make a worn lantern.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: thazo lichen edges (toxic 7, soft 6, healing 1), Food: handful of thazo lichen (+4 food, unknown) and Material: khadyu reeds tips (sticky 8, toxic 6, waterproof 4, buoyant 4). Take one thing, or nothing.
+  1. Take: [common] Material: thazo lichen edges (toxic 7, soft 6, healing 1)
+  2. Take: [common] Food: handful of thazo lichen (+4 food, unknown)
+  3. Take: [common] Material: khadyu reeds tips (sticky 8, toxic 6, waterproof 4, buoyant 4) - could help to travel with a Khozaedae caravan
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the khadyu reeds tips.
+
+== CHOOSE ==
+[Day 2, hour 6 of 18, winter, freezing | Achuf | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+Done: find something light enough to float. The khadyu reeds tips in your pack will do to travel with a Khozaedae caravan.
+Around you, nothing has changed. The blue-white sun Ifoch hangs in a bruised purple sky.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the che flowers (about 5h)
+  2. ↙ Climb the mountains [they look covered in thi lichen] (about 14h)
+  3. ↑ Climb the peak (about 24h)
+  4. ↗ Climb the mountains (about 14h)
+  5. ↗ Walk into the che flowers (about 6h)
+  6. → Walk on that way (about 2.5h)
+  7. ↘ Walk on that way (about 6h)
+  8. ← Walk on that way (about 3h)
+  9. ↖ Walk on that way (about 7h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 18h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 24h): as you always do
+  3. Stroll (about 32h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 34h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 24h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  North, across the hills (2h 20m). You see khadyu reeds died back, ith grass, ech bushes died back, zae bushes.
+    2:20  North, across the hills (2h 20m). You are getting tired.
+    4:41  Northeast, across the hills (3h 19m).
+    7:59  North, across the hills (2h 20m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food)
+   10:20  Spent, you lie down in the lee of a rock and sleep 9 hours. (9h)
+   19:20  Northwest, across the mountain (7h 38m).
+   26:58  North, across the peak (7h 12m). You see 7 tube-bodied skitterers.
+   34:10  You reach the peak. In all, 34h 10m (25h 10m on foot, 9h resting). You had thought it would take about 24h.
+[Day 4, hour 4 of 18, spring, bitter cold | Achuf | Health 15/15 | Attention 6/6 | fed, rested | 58 days left]
+You stand on a summit of blue-grey stone, patched with khuzaf ferns. Here and there you see ach lichen. The blue-white sun Ifoch is rising, and the bruised purple sky burns at the edges. It is spring. The khuzaf ferns have curled tight against the frost. Nearby, a lone blue-grey peak rises to the north and the west, streaked with snow, blue-grey mountains rise to the east and the south, their ridges sharp against the sky, and blue-grey hills stand to the southeast. Also, a sasoy is watching you to the north. Far off, the milky green sea shines to the southeast, a plain of ochzae fungi stretches to the northeast, and othuch spires stretch to the southeast. Also, a stretch of violet sand spreads to the southeast, a plain of che flowers spreads to the southeast, and a plain of aykhech moss stretches to the southeast. Also, a river runs to the west, a wuchaech is stalking something to the south, and a worn road winds to the northeast. Also, a ithaech is standing still to the southwest.
+
+== SOLVE ==
+[Peak]
+What do you do here?
+  1. Look for food
+  2. Hunt the sasoy
+  3. Gather ach lichen
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 8: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the ach lichen are safe to eat, Discovery: whether the khuzaf ferns are safe to eat and Food: handful of khuzaf ferns (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the ach lichen are safe to eat
+  2. Take: [common] Discovery: whether the khuzaf ferns are safe to eat
+  3. Take: [common] Food: handful of khuzaf ferns (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 4, hour 6 of 18, spring, bitter cold | Achuf | Health 15/15 | Attention 6/6 | fed, rested | 58 days left]
+Around you, nothing has changed. The bruised purple sky is hidden behind cloud.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the peak, somewhere within 4h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the hills (about 20h)
+  2. ← Go to the Pidey (about 2 days)
+  3. ↗ Go to the road (about 30h)
+  4. ↓ Climb the mountains [they look covered in khuzaf ferns] (about 10h)
+  5. ↘ Reach the hills (about 7h)
+  6. → Climb the mountains [they look covered in khuzaf ferns] (about 18h)
+  7. ↘ Walk into the che flowers (about 24h)
+  8. ↘ Enter the othuch spires (about 16h)
+  9. ↘ Walk into the aykhech moss (about 30h)
+  10. ↘ Walk into the khi shrubs (about 26h)
+  11. ↗ Walk into the ochzae fungi (about 2 days)
+  12. ↑ Climb the peak [they look covered in ach lichen] (about 30h)
+  13. ↙ Walk on that way (about 20h)
+  14. ↖ Walk on that way (about 18h)
+  15. ⟲ Look around again (1h, 1 attention, 6 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 16
+
+[Pack 3/6, food bag 1/6 | fed, rested | Health 15]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - sturdy healing salve (heals 10 health, 1 left)
+  - worn lantern (+1 sight at night)
+  - khadyu reeds tips (sticky 8, toxic 6, waterproof 4, buoyant 4)
+  1. Eat the plain travel rations
+  2. Use the sturdy healing salve
+  3. Throw away the plain travel rations
+  4. Throw away the sturdy healing salve
+  5. Throw away the worn lantern
+  6. Throw away the khadyu reeds tips
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 3/6, food bag 0/6 | fed, rested | Health 15]
+In your pack:
+  - sturdy healing salve (heals 10 health, 1 left)
+  - worn lantern (+1 sight at night)
+  - khadyu reeds tips (sticky 8, toxic 6, waterproof 4, buoyant 4)
+  1. Use the sturdy healing salve
+  2. Throw away the sturdy healing salve
+  3. Throw away the worn lantern
+  4. Throw away the khadyu reeds tips
+  5. Close the pack
+  6. Save
+  7. Save and quit
+> 5
+
+== CHOOSE ==
+[Day 4, hour 6 of 18, spring, bitter cold | Achuf | Health 15/15 | Attention 6/6 | fed, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the peak, somewhere within 4h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the hills (about 20h)
+  2. ← Go to the Pidey (about 2 days)
+  3. ↗ Go to the road (about 30h)
+  4. ↓ Climb the mountains [they look covered in khuzaf ferns] (about 10h)
+  5. ↘ Reach the hills (about 7h)
+  6. → Climb the mountains [they look covered in khuzaf ferns] (about 18h)
+  7. ↘ Walk into the che flowers (about 24h)
+  8. ↘ Enter the othuch spires (about 16h)
+  9. ↘ Walk into the aykhech moss (about 30h)
+  10. ↘ Walk into the khi shrubs (about 26h)
+  11. ↗ Walk into the ochzae fungi (about 2 days)
+  12. ↑ Climb the peak [they look covered in ach lichen] (about 30h)
+  13. ↙ Walk on that way (about 20h)
+  14. ↖ Walk on that way (about 18h)
+  15. ⟲ Look around again (1h, 1 attention, 6 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 12
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 22h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 30h): as you always do
+  3. Stroll (about 2 days): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2 days): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 30h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  North, across the peak (7h 12m). You are getting tired. You see khuzaf ferns in bloom, ach lichen.
+    7:12  You stop: the peak ahead rises too steeply to walk. In all, 7h 12m.
+[Day 4, hour 13 of 18, spring, bitter cold | Achuf | Health 15/15 | Attention 6/6 | fed, tired | 58 days left]
+Blue-grey stone breaks through the ground here, between clumps of khuzaf ferns. Here and there you see ach lichen. The blue-white sun Ifoch is setting, and the bruised purple sky burns at the edges. Nearby, a lone blue-grey peak stands to the north and the west, streaked with snow, and blue-grey mountains rise to the east and the south. Far off, the milky green sea glitters to the east, a plain of che flowers spreads to the east, and ochzae fungi spread to the northeast. Also, faedoth trees spread to the northeast, che flowers spread to the south, and othuch spires stretch to the southeast. Also, a winding river winds to the west, and a worn road leads away to the northeast.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 5: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the khuzaf ferns are safe to eat, Food: handful of khuzaf ferns (+4 food, unknown) and Material: khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the khuzaf ferns are safe to eat
+  2. Take: [common] Food: handful of khuzaf ferns (+4 food, unknown)
+  3. Take: [common] Material: khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the khuzaf ferns leaves.
+
+== CHOOSE ==
+[Day 4, hour 15 of 18, spring, bitter cold | Achuf | Health 15/15 | Attention 6/6 | fed, tired | 58 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the peak, somewhere within 4h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the peak (about 6h)
+  2. ↗ Go to the road (about 36h)
+  3. → Climb the mountains (about 8h)
+  4. ↓ Climb the mountains (about 22h)
+  5. → Walk into the che flowers (about 16h)
+  6. ↓ Walk into the che flowers (about 20h)
+  7. ↘ Enter the othuch spires (about 34h)
+  8. ↗ Walk into the ochzae fungi (about 20h)
+  9. ↑ Climb the peak [they look covered in ach lichen] (about 14h)
+  10. ↙ Walk on that way (about 18h)
+  11. ← Climb the peak (about 16h)
+  12. ↖ Walk on that way (about 14h)
+  13. ⟲ Look around again (1h, 1 attention, 6 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 10h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 20h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 26h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  Northwest, across the mountain (7h 38m). You are exhausted. Every step is an effort. You see 7 sasoys, khuzaf ferns in bloom, ach lichen.
+    7:38  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   17:38  Northeast, across the peak (10h 11m). Your stomach growls. You need to eat soon.
+   27:49  You reach the peak. In all, 27h 49m (17h 49m on foot, 10h resting). You had thought it would take about 14h.
+[Day 6, hour 7 of 18, spring, freezing | Achuf | Health 15/15 | Attention 6/6 | hungry, rested | 57 days left]
+You stand on a summit of blue-grey stone, patched with ach lichen. Here and there you see khuzaf ferns. The air crackles; sparks jump between the plants. The blue-white sun Ifoch hangs in a bruised purple sky. The ach lichen have curled tight against the frost. Close by, a lone blue-grey peak rises to the north, the south and the west, streaked with snow, blue-grey mountains loom to the east, and a sasoy is pacing slowly to the southwest. A little further, a plain of aykhech moss lies to the northeast. In the distance, a town of the Khozaedae stands to the northeast, a athla is nibbling at the ground to the southwest, and the milky green line of the sea glitters to the north and the east. Also, ochzae fungi spread to the northeast, a stretch of violet sand spreads to the northeast, and a wood of faedoth trees spreads to the northeast. Also, che flowers stretch to the south, che flowers stretch to the southeast, and othuch spires stretch to the southeast. Also, a wuchaech is stalking something to the south, a worn road runs to the east, and a ithaech is watching you to the southwest.
+
+== SOLVE ==
+[Peak]
+What do you do here?
+  1. Look for food
+  2. Gather khuzaf ferns
+  3. Hunt the athla
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 4: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of ach lichen (+8 food, unknown), Material: khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4) and Food: handful of ach lichen (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of ach lichen (+8 food, unknown)
+  2. Take: [common] Material: khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4)
+  3. Take: [common] Food: handful of ach lichen (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the khuzaf ferns leaves.
+
+== CHOOSE ==
+[Day 6, hour 9 of 18, spring, freezing | Achuf | Health 15/15 | Attention 6/6 | hungry, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the peak, somewhere within 8h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the peak (about 16h)
+  2. ↗ Go to the town (about 2 days)
+  3. → Go to the road (about 28h)
+  4. → Climb the mountains (about 7h)
+  5. ↗ Walk into the aykhech moss (about 14h)
+  6. ↘ Walk into the che flowers (about 26h)
+  7. ↗ Walk into the ochzae fungi (about 2 days)
+  8. ↗ Enter the faedoth trees (about 5 days)
+  9. ↓ Walk into the che flowers (about 20h)
+  10. ↗ Walk into the khi shrubs (about 28h)
+  11. ↘ Enter the othuch spires (about 3 days)
+  12. ↑ Climb the peak [they look covered in ach lichen] (about 10h)
+  13. ↙ Walk on that way (about 14h)
+  14. ← Climb the peak (about 26h)
+  15. ↖ Walk on that way (about 6h)
+  16. ⟲ Look around again (1h, 1 attention, 6 left)
+  17. Open your pack
+  18. Read your encyclopedia
+  19. Check yourself and your journal
+  20. Save
+  21. Save and quit
+> 12
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the peak (forage).
+    0:00  North, across the peak (10h 05m). You are starving. Your strength is going. You are getting tired. You take some ach lichen along. You take some uthye moss along. You see ach lichen, uthye moss in bloom.
+   10:05  Spent, you lie down in the lee of a rock and sleep 8 hours. (8h)
+   18:05  You stop: you have nothing left to eat and no strength to go on. In all, 18h 05m (10h 05m on foot, 8h resting).
+[Day 7, hour 9 of 18, spring, freezing | Achuf | Health 13/15 | Attention 6/6 | starving, rested | 56 days left]
+You stand on a summit of blue-grey stone, patched with ach lichen. Here and there you see uthye moss. Blue-white light from Ifoch lies over everything. Close by, a lone blue-grey peak stands to the south and the west, streaked with snow, blue-grey mountains rise to the north and the east, their ridges sharp against the sky, and blue-grey hills rise to the northeast. Beyond that, a plain of aykhech moss lies to the northeast, a sasoy is pacing slowly to the north, and a sasoy is pacing slowly to the south. On the horizon, a town of the Khozaedae stands to the northeast, the milky green sea glitters to the north and the east, and a plain of ochzae fungi stretches to the northeast. Also, a stretch of violet sand spreads to the northeast, a wood of faedoth trees spreads to the northeast, and a dirt track runs to the east. Also, a aechdo is sniffing the air to the northeast.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Taste the handful of ach lichen [Smell, even odds]
+  2. Taste the handful of uthye moss [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Hunt something (3h) [Instinct, poor odds]
+  5. Save
+  6. Save and quit
+> 3
+(Smell roll 9: neutral)
+Too hungry to wait, you eat some ach lichen. They stay down.
+(+5 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: uthye moss spines (soft 6, resonant 6, waterproof 5, toxic 5), Discovery: whether the uthye moss are safe to eat and Material: ach lichen caps (nutritious 8, hard 5, sharp 5, healing 2). Take one thing, or nothing.
+  1. Take: [uncommon] Material: uthye moss spines (soft 6, resonant 6, waterproof 5, toxic 5)
+  2. Take: [common] Discovery: whether the uthye moss are safe to eat
+  3. Take: [common] Material: ach lichen caps (nutritious 8, hard 5, sharp 5, healing 2)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You learn that the uthye moss are poison.
+
+== CHOOSE ==
+[Day 7, hour 11 of 18, spring, freezing | Achuf | Health 13/15 | Attention 6/6 | fed, rested | 56 days left]
+Around you, nothing has changed.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the peak, somewhere within 8h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the peak (about 8h)
+  2. ↗ Go to the town (about 22h)
+  3. → Go to the road (about 22h)
+  4. → Climb the mountains [they look covered in ach lichen] (about 8h)
+  5. ↑ Climb the mountains [they look covered in ach lichen] (about 24h)
+  6. ↗ Reach the hills (about 11h)
+  7. ↗ Walk into the aykhech moss (about 18h)
+  8. ↗ Walk into the ochzae fungi (about 20h)
+  9. ↗ Enter the faedoth trees (about 3 days)
+  10. ↗ Walk into the khi shrubs (about 26h)
+  11. ↘ Walk on that way (about 12h)
+  12. ↙ Walk on that way (about 14h)
+  13. ← Climb the peak (about 14h)
+  14. ↖ Walk on that way (about 34h)
+  15. ⟲ Look around again (1h, 1 attention, 6 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 16h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 24h): as you always do
+  3. Stroll (about 30h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 34h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 24h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the mountains (forage).
+    0:00  North, across the mountain (7h 34m). Your stomach growls. You need to eat soon. Hungry, but all the food you carry is food you are not sure of. You leave it be. You pick ach lichen as you go, and eat. You see ach lichen, uthye moss in bloom.
+    7:34  North, across the mountain (7h 34m). You pick ach lichen as you go, and eat.
+   15:07  You reach the mountains. In all, 15h 07m. You had thought it would take about 34h.
+[Day 8, hour 8 of 18, spring, freezing | Achuf | Health 13/15 | Attention 6/6 | fed, rested | 55 days left]
+Blue-grey stone breaks through the ground here, between clumps of ach lichen. Here and there you see uthye moss. The blue-white sun Ifoch is a smear behind the clouds. Snow falls, tinted the colour of the sky. Around you, a lone blue-grey peak rises to the south and the northwest, streaked with snow, blue-grey mountains rise to the north and the southeast, and blue-grey hills rise to the east. A little further, aykhech moss stretch to the northeast, and a chulo is nibbling at the ground to the northeast. In the distance, the milky green line of the sea lies to the northeast, a plain of ochzae fungi spreads to the east, and a stretch of violet sand lies to the northeast. Also, a wood of faedoth trees stretches to the northeast, a plain of che flowers spreads to the southeast, and a aechdo is nibbling at the ground to the northeast.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Hunt the chulo
+  2. Gather uthye moss
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The chulo]
+The chulo has not seen you yet.
+  1. Stalk it (3h) [Stealth, a poisoned edge, even odds]
+  2. Run it down (3h) [Agility, a poisoned edge, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 15: epic success)
+You bring down the chulo.
+You are getting tired.
+
+== LOOT ==
+[Find: epic]
+What is left of the chulo. You find Food: sack of chulo meat (+24 food), Food: bundle of chulo meat (+11 food) and Material: glowing grazer light organs (glowing 8). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of chulo meat (+24 food)
+  2. Take: [uncommon] Food: bundle of chulo meat (+11 food)
+  3. Take: [uncommon] Material: glowing grazer light organs (glowing 8)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sack of chulo meat.
+
+== CHOOSE ==
+[Day 8, hour 11 of 18, spring, freezing | Achuf | Health 13/15 | Attention 6/6 | fed, tired | 55 days left]
+Around you, nothing has changed. The blue-white sun Ifoch is a smear behind the clouds.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the mountain, somewhere within 10h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the peak (about 24h)
+  2. ↗ Go to the town (about 26h)
+  3. → Reach the hills (about 3.5h)
+  4. ↖ Climb the peak [they look covered in uthye moss] (about 12h)
+  5. → Walk into the ochzae fungi (about 22h)
+  6. ↘ Walk into the che flowers (about 3 days)
+  7. ↗ Enter the faedoth trees (about 11h)
+  8. ↗ Walk into the khi shrubs (about 22h)
+  9. ↑ Climb the mountains (about 10h)
+  10. ↙ Walk on that way (about 8h)
+  11. ← Walk on that way (about 26h)
+  12. ⟲ Look around again (1h, 1 attention, 6 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the mountains (hunt).
+    0:00  North, across the mountain (5h 24m). You see 3 chulos, ach lichen, uthye moss in bloom.
+    5:24  You stop: you see game near the way and go after it. In all, 5h 24m.
+[Day 8, hour 16 of 18, spring, bitter cold | Achuf | Health 13/15 | Attention 6/6 | fed, tired | 55 days left]
+You feel your way through ach lichen in the dark. It is a black night, without a moon. Nearby, a lone blue-grey peak rises to the south and the west, streaked with snow, blue-grey mountains stand to the north and the southeast, and aykhech moss spread to the northeast and the southeast. Also, a chulo is grazing to the east, and blue-grey hills rise to the east. Far off, ochzae fungi stretch to the east.
+
+== SOLVE ==
+[The chulo]
+The chulo has not seen you yet.
+  1. Stalk it (3h) [Stealth, a poisoned edge, even odds]
+  2. Run it down (3h) [Agility, a poisoned edge, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 8: neutral)
+You bring down the chulo.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+What is left of the chulo. You find Material: glowing grazer meat (nutritious 6), Food: handful of chulo meat (+7 food) and Material: glowing grazer glow-gland (glowing 9). Take one thing, or nothing.
+  1. Take: [common] Material: glowing grazer meat (nutritious 6)
+  2. Take: [common] Food: handful of chulo meat (+7 food)
+  3. Take: [common] Material: glowing grazer glow-gland (glowing 9)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the glowing grazer meat.
+
+== CHOOSE ==
+[Day 9, hour 1 of 18, spring, bitter cold | Achuf | Health 13/15 | Attention 6/4 | fed, exhausted | 55 days left]
+Around you, nothing has changed.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the mountain, somewhere within 10h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the mountain (about 10h)
+  2. ↗ Go to the town (about 24h)
+  3. → Reach the hills [they look covered in luku grass] (about 4h)
+  4. ← Climb the peak [they look covered in uthye moss] (about 12h)
+  5. ↓ Climb the peak [they look covered in ach lichen] (about 14h)
+  6. ↗ Walk into the aykhech moss (about 12h)
+  7. ↘ Walk into the aykhech moss (about 26h)
+  8. → Walk into the ochzae fungi (about 16h)
+  9. ↑ Climb the mountains (about 2 days)
+  10. ↙ Walk on that way (about 3 days)
+  11. ↖ Walk on that way (about 24h)
+  12. ⟲ Look around again (1h, 1 attention, 6 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 28h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2 days): as you always do
+  3. Stroll (about 3 days): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3 days): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2 days): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 4 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the mountains (walk).
+    0:00  North, across the mountain (5h 24m). You see 3 chulos, 6 sasoys, 7 ithaeches, ach lichen in bloom, uthye moss in fruit.
+    5:24  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   15:24  North, across the mountain (5h 24m).
+   20:48  You reach the mountains. In all, 20h 48m (10h 48m on foot, 10h resting). You had thought it would take about 2 days.
+[Day 10, hour 4 of 18, summer, cold | Achuf | Health 13/15 | Attention 6/6 | fed, rested | 54 days left]
+You stand on a mountainside of blue-grey stone, patched with ach lichen. Here and there you see uthye moss. The bruised purple sky is hidden behind cloud. It is summer. The ach lichen are half-open under the grey light. Around you, a lone blue-grey peak rises to the south and the west, streaked with snow, a plain of aykhech moss stretches to the northeast and the southeast, and blue-grey hills stand to the north and the southeast. A short walk away, a chulo is sniffing the air to the east, and a ithaech is watching you to the northeast. On the horizon, a town of the Khozaedae stands to the northeast, the milky green line of the sea lies to the northeast, and ochzae fungi spread to the east. Also, a wood of faedoth trees stretches to the east, faedoth trees spread to the north, and a stretch of violet sand spreads to the northeast. Also, a worn road runs to the northeast, and a aechdo is sniffing the air to the northeast.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Look for food
+  2. Gather uthye moss
+  3. Make a bedroll
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of ach lichen [Smell, even odds]
+  2. Taste the handful of uthye moss [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Hunt something (3h) [Instinct, poor odds]
+  5. Save
+  6. Save and quit
+> 3
+(Smell roll 8: failure)
+You find nothing you dare to eat here.
+Your stomach growls. You need to eat soon.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of ach lichen (+5 food), Material: ach lichen caps (nutritious 8, hard 5, sharp 5, healing 2) and Material: uthye moss spines (soft 6, resonant 6, waterproof 5, toxic 5). Take one thing, or nothing.
+  1. Take: [common] Food: handful of ach lichen (+5 food)
+  2. Take: [common] Material: ach lichen caps (nutritious 8, hard 5, sharp 5, healing 2)
+  3. Take: [common] Material: uthye moss spines (soft 6, resonant 6, waterproof 5, toxic 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the handful of ach lichen.
+
+== CHOOSE ==
+[Day 10, hour 6 of 18, summer, cold | Achuf | Health 13/15 | Attention 6/6 | hungry, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the mountain, somewhere within 14h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the mountain (about 18h)
+  2. ↗ Go to the town (about 9 days)
+  3. ↑ Reach the hills [they look covered in luku grass] (about 34h)
+  4. ← Climb the peak [they look covered in ach lichen] (about 4h)
+  5. ↘ Reach the hills (about 12h)
+  6. ↓ Climb the peak [they look covered in ach lichen] (about 16h)
+  7. ↗ Walk into the aykhech moss (about 2.5h)
+  8. ↘ Walk into the aykhech moss (about 6h)
+  9. → Walk into the ochzae fungi (about 7h)
+  10. ↗ Walk into the zae bushes (about 14h)
+  11. → Enter the faedoth trees (about 9h)
+  12. ↑ Enter the faedoth trees (about 2 days)
+  13. ↙ Walk on that way (about 14h)
+  14. ↖ Walk on that way (about 28h)
+  15. ⟲ Look around again (1h, 1 attention, 6 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 16
+
+[Pack 6/6, food bag 4/6 | hungry, rested | Health 13]
+In your pack:
+  - sturdy healing salve (heals 10 health, 1 left)
+  - worn lantern (+1 sight at night)
+  - khadyu reeds tips (sticky 8, toxic 6, waterproof 4, buoyant 4)
+  - khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4)
+  - khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4)
+  - handful of ach lichen (+5 food, unknown)
+  - handful of uthye moss (+3 food, unknown)
+  - sack of chulo meat (+24 food)
+  - glowing grazer meat (nutritious 6)
+  - handful of ach lichen (+5 food)
+  1. Use the sturdy healing salve
+  2. Eat the handful of ach lichen
+  3. Eat the handful of uthye moss
+  4. Eat the sack of chulo meat
+  5. Eat the handful of ach lichen
+  6. Throw away the sturdy healing salve
+  7. Throw away the worn lantern
+  8. Throw away the khadyu reeds tips
+  9. Throw away the khuzaf ferns leaves
+  10. Throw away the khuzaf ferns leaves
+  11. Throw away the handful of ach lichen
+  12. Throw away the handful of uthye moss
+  13. Throw away the sack of chulo meat
+  14. Throw away the glowing grazer meat
+  15. Throw away the handful of ach lichen
+  16. Close the pack
+  17. Save
+  18. Save and quit
+> 4
+You eat the sack of chulo meat.
+
+[Pack 6/6, food bag 3/6 | fed, rested | Health 13]
+In your pack:
+  - sturdy healing salve (heals 10 health, 1 left)
+  - worn lantern (+1 sight at night)
+  - khadyu reeds tips (sticky 8, toxic 6, waterproof 4, buoyant 4)
+  - khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4)
+  - khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4)
+  - handful of ach lichen (+5 food, unknown)
+  - handful of uthye moss (+3 food, unknown)
+  - glowing grazer meat (nutritious 6)
+  - handful of ach lichen (+5 food)
+  1. Use the sturdy healing salve
+  2. Eat the handful of ach lichen
+  3. Eat the handful of uthye moss
+  4. Eat the handful of ach lichen
+  5. Throw away the sturdy healing salve
+  6. Throw away the worn lantern
+  7. Throw away the khadyu reeds tips
+  8. Throw away the khuzaf ferns leaves
+  9. Throw away the khuzaf ferns leaves
+  10. Throw away the handful of ach lichen
+  11. Throw away the handful of uthye moss
+  12. Throw away the glowing grazer meat
+  13. Throw away the handful of ach lichen
+  14. Close the pack
+  15. Save
+  16. Save and quit
+> 14
+
+== CHOOSE ==
+[Day 10, hour 6 of 18, summer, cold | Achuf | Health 13/15 | Attention 6/6 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the mountain, somewhere within 14h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the mountain (about 18h)
+  2. ↗ Go to the town (about 9 days)
+  3. ↑ Reach the hills [they look covered in luku grass] (about 34h)
+  4. ← Climb the peak [they look covered in ach lichen] (about 4h)
+  5. ↘ Reach the hills (about 12h)
+  6. ↓ Climb the peak [they look covered in ach lichen] (about 16h)
+  7. ↗ Walk into the aykhech moss (about 2.5h)
+  8. ↘ Walk into the aykhech moss (about 6h)
+  9. → Walk into the ochzae fungi (about 7h)
+  10. ↗ Walk into the zae bushes (about 14h)
+  11. → Enter the faedoth trees (about 9h)
+  12. ↑ Enter the faedoth trees (about 2 days)
+  13. ↙ Walk on that way (about 14h)
+  14. ↖ Walk on that way (about 28h)
+  15. ⟲ Look around again (1h, 1 attention, 6 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 12
+
+== CHOOSE ==
+[The way to the faedoth trees]
+How do you go to the faedoth trees?
+  1. Rush (about 32h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2 days): as you always do
+  3. Stroll (about 3 days): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3 days): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2 days): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 4 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the faedoth trees (stroll).
+    0:00  Northeast, across the hills (4h 18m). You pick ach lichen as you go, and eat. You see 7 ithaeches, luku grass in fruit, uchach clover in fruit, uth flowers in fruit, ech bushes in fruit.
+    4:18  North, across the hills (3h 03m).
+    7:21  North, across the tundra (3h 15m).
+   10:36  North, across the tundra (3h 15m). You are getting tired.
+   13:51  Spent, you lie down in the open and sleep 7 hours. (7h)
+   20:51  North, across the tundra (3h 15m).
+   24:06  North, across the tundra (3h 15m).
+   27:21  North, across the tundra (3h 15m). You see a chulo.
+   30:36  North, across the grassland (3h 15m).
+   33:51  North, across the grassland (3h 15m). Your stomach growls. You need to eat soon. On the way you eat the handful of ach lichen. (+5 food)
+   37:06  Northwest, across the tundra (4h 36m). You are getting tired.
+   41:41  Spent, you lie down in the open.
+   42:41  You stop: while you slept, something came. In all, 42h 41m (34h 41m on foot, 8h resting).
+[Day 12, hour 13 of 18, summer, mild | Achuf | Health 13/15 | Attention 6/6 | fed, rested | 52 days left]
+You wade through ifoth vines. Between them grow uth flowers. The blue-white sun Ifoch is a smear behind the clouds. The ifoth vines are half-open under the grey light. Nearby, a plain of ochzae fungi spreads to the east, more ifoth vines stretch to the north, the south and the west, and a chulo is sniffing the air to the south. A little further, the milky green sea lies to the east, a stretch of violet sand spreads to the east, and a wood of aechpa trees lies to the west. Also, blue-grey hills rise to the southwest. In the distance, blue-grey mountains stand to the south, and achof pines stretch to the north.
+
+== SOLVE ==
+[Woken]
+You sleep 1 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, even odds]
+  2. Slip away [Stealth, poor odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Calm roll 20: epic success)
+Something goes, and leaves its tracks behind: you learn its ways.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the ifoth vines are safe to eat, Food: basket of uth flowers (+7 food, unknown) and Food: bundle of uth flowers (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the ifoth vines are safe to eat
+  2. Take: [rare] Food: basket of uth flowers (+7 food, unknown)
+  3. Take: [uncommon] Food: bundle of uth flowers (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 12, hour 13 of 18, summer, mild | Achuf | Health 13/15 | Attention 6/6 | fed, rested | 52 days left]
+Around you, nothing has changed.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the ifoth vines, somewhere within 16h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↓ Go back to the mountain (about 2 days)
+  2. ↘ Go to the town (about 8h)
+  3. ↙ Reach the hills [they look covered in uchach clover] (about 8h)
+  4. ↓ Climb the mountains (about 16h)
+  5. → Walk into the ochzae fungi (about 4h)
+  6. → Walk into the zae bushes (about 9h)
+  7. ← Enter the aechpa trees (about 2.5h)
+  8. ↑ Enter the achof pines (about 20h)
+  9. ↗ Walk on that way (about 5h)
+  10. ↖ Walk on that way (about 6h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the town]
+How do you go to the town?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the town (walk).
+    0:00  East, across the grassland (1h 48m). You see a chulo, ochzae fungi in fruit, uchach clover in fruit, uth flowers in fruit, lae cacti in bloom.
+    1:48  East, across the grassland (1h 48m). You are getting tired.
+    3:36  Southeast, across the grassland (2h 33m).
+    6:09  Southeast, across the grassland (2h 33m).
+    8:41  Spent, you lie down in the open.
+   14:41  You stop: while you slept, something came. In all, 14h 41m (8h 41m on foot, 6h resting).
+[Day 13, hour 10 of 18, summer, mild | Achuf | Health 13/15 | Attention 6/6 | hungry, rested | 51 days left]
+Ochzae fungi cover the ground around you. Here and there you see uth flowers. The blue-white sun Ifoch hangs in a bruised purple sky. The ochzae fungi have opened wide to the light. Nearby, the milky green line of the sea glitters to the north and the east, and more ochzae fungi spread to the north, the east, the south and the west. Beyond that, ifoth vines stretch to the north, the south and the west, a stretch of violet sand stretches to the north and the southeast, and a wuchaech is watching you hungrily to the south. Also, blue-grey hills stand to the southwest. On the horizon, a town of the Khozaedae waits to the southeast, a plain of uchof weed spreads to the east, and faedoth trees spread to the southeast. Also, a road runs to the southeast, and a aechdo is nibbling at the ground to the southeast.
+
+== SOLVE ==
+[Woken]
+You sleep 6 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, even odds]
+  2. Slip away [Stealth, poor odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Calm roll 18: epic success)
+Something goes, and leaves its tracks behind: you learn its ways.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of ochzae fungi (+7 food, unknown), Food: basket of uth flowers (+7 food, unknown) and Material: uth flowers husks (waterproof 7, scented 7, warm 6, healing 6). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of ochzae fungi (+7 food, unknown)
+  2. Take: [rare] Food: basket of uth flowers (+7 food, unknown)
+  3. Take: [uncommon] Material: uth flowers husks (waterproof 7, scented 7, warm 6, healing 6)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the uth flowers husks, or leave it?
+
+[Your pack is full]
+You found: uth flowers husks (waterproof 7, scented 7, warm 6, healing 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the uth flowers husks here
+  2. Take it, leave the sturdy healing salve (heals 10 health, 1 left)
+  3. Take it, leave the worn lantern (+1 sight at night)
+  4. Take it, leave the khadyu reeds tips (sticky 8, toxic 6, waterproof 4, buoyant 4)
+  5. Take it, leave the khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4)
+  6. Take it, leave the glowing grazer meat (nutritious 6)
+  7. Save
+  8. Save and quit
+> 1
+You leave the uth flowers husks where you found it.
+
+== CHOOSE ==
+[Day 13, hour 10 of 18, summer, mild | Achuf | Health 13/15 | Attention 6/6 | hungry, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the ochzae fungi, somewhere within 18h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↖ Go back to the ifoth vines (about 26h)
+  2. ↘ Go to the town (about 11h)
+  3. ↙ Reach the hills (about 14h)
+  4. ↘ Walk into the zae bushes (about 12h)
+  5. ↑ Walk into the zae bushes (about 5h)
+  6. ← Walk into the ifoth vines (about 11h)
+  7. ↓ Walk into the ifoth vines (about 8h)
+  8. ↑ Walk into the ifoth vines (about 5h)
+  9. → Go deeper into the ochzae fungi (about 9h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 11
+
+[Pack 6/6, food bag 2/6 | hungry, rested | Health 13]
+In your pack:
+  - sturdy healing salve (heals 10 health, 1 left)
+  - worn lantern (+1 sight at night)
+  - khadyu reeds tips (sticky 8, toxic 6, waterproof 4, buoyant 4)
+  - khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4)
+  - khuzaf ferns leaves (flammable 8, resonant 5, soft 4, toxic 4)
+  - handful of ach lichen (+5 food, unknown)
+  - handful of uthye moss (+3 food, unknown)
+  - glowing grazer meat (nutritious 6)
+  1. Use the sturdy healing salve
+  2. Eat the handful of ach lichen
+  3. Eat the handful of uthye moss
+  4. Throw away the sturdy healing salve
+  5. Throw away the worn lantern
+  6. Throw away the khadyu reeds tips
+  7. Throw away the khuzaf ferns leaves
+  8. Throw away the khuzaf ferns leaves
+  9. Throw away the handful of ach lichen
+  10. Throw away the handful of uthye moss
+  11. Throw away the glowing grazer meat
+  12. Close the pack
+  13. Save
+  14. Save and quit
+> 12
+
+== CHOOSE ==
+[Day 13, hour 10 of 18, summer, mild | Achuf | Health 13/15 | Attention 6/6 | hungry, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Read the map on Yezofpi.
+  Find something able to soak up water and soft, to rub the worn half onto cloth.
+  Win the trust of the Khozaedae, to ask the Khozaedae what their grandmothers said, or to read the old copy kept in Chaeke (somewhere to the northeast of the che flowers; you do not know where). Ways: Speak to the Khozaedae in their tongue [Tongues, easy]; Help Ifkhoko first [Endurance, easy].
+  Learn the Khozaedae tongue, to speak to the Khozaedae in their tongue (somewhere to the northeast of the che flowers; you do not know where). Ways: Listen in the market of Ifkhoko for days [Hearing, fair]; Travel with a Khozaedae caravan [Presence, fair].
+  Clean the poisoned well of Ifkhoko, to help Ifkhoko first (somewhere to the northeast of the che flowers; you do not know where). Ways: Burn the pale green trunk fronds out around the well [Vigor, easy]; Dig a new well upstream [Endurance, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather silver jelly-moss spines in the hills; anything like it will do.
+  Was the worn half of Yezofpi ever copied?, to read the old copy kept in Chaeke (somewhere to the north of the che flowers; you do not know where). Ways: Look for old rubbings on Yezofpi [Perception, easy]; Ask Gimeqa, the keeper of Chaeke [Empathy, fair].
+You are not sure where you are: the ochzae fungi, somewhere within 18h of where you think. The last place you were sure of was the che flowers (southwest of your lander).
+  1. ↖ Go back to the ifoth vines (about 26h)
+  2. ↘ Go to the town (about 11h)
+  3. ↙ Reach the hills (about 14h)
+  4. ↘ Walk into the zae bushes (about 12h)
+  5. ↑ Walk into the zae bushes (about 5h)
+  6. ← Walk into the ifoth vines (about 11h)
+  7. ↓ Walk into the ifoth vines (about 8h)
+  8. ↑ Walk into the ifoth vines (about 5h)
+  9. → Go deeper into the ochzae fungi (about 9h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the hills (forage).
+    0:00  Southwest, across the grassland (3h 34m). Hungry, but all the food you carry is food you are not sure of. You leave it be. You take some ochzae fungi along. You take some uchach clover along. You take some uth flowers along. You take some lae cacti along. You see ochzae fungi in fruit, uchach clover in fruit, uth flowers in fruit, lae cacti in bloom.
+    3:34  Southwest, across the grassland (3h 34m). Hungry, but all the food you carry is food you are not sure of. You leave it be.
+    7:08  Southwest, across the tundra (3h 34m). You are starving. Your strength is going. Hungry, but all the food you carry is food you are not sure of. You leave it be. You see 7 ithaeches.
+   10:41  You stop: you have nothing left to eat and no strength to go on. In all, 10h 41m.
+[Day 14, hour 3 of 18, summer, freezing | Achuf | Health 13/15 | Attention 6/6 | starving, rested | 51 days left]
+A plain of ifoth vines stretches around you, stiff with frost. Between them grow zae bushes. The blue-white sun Ifoch is rising, and the bruised purple sky burns at the edges. The ifoth vines have curled tight against the frost. Close by, ochzae fungi stretch to the north and the east, more ifoth vines stretch to the north and the west, and aykhech moss stretch to the south. Also, a ithaech is standing still to the southwest. A little further, a lone blue-grey peak stands to the southwest, a stretch of violet sand spreads to the northeast, and a wuchaech is prowling to the east. Also, blue-grey hills stand to the south and the west.
+You are getting tired.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Taste the handful of ach lichen [Smell, even odds]
+  2. Taste the handful of uthye moss [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Hunt something (3h) [Instinct, poor odds]
+  5. Save
+  6. Save and quit
+> 3
+(Smell roll 3: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+There is nothing left in you. You lie down by the way and do not get up again.
+(-13 health) (-1 energy)
+Your journey on this planet is over.
+DONE saga level 2 closed [] ending None title None over True day 14
+
+=== Encyclopedia at the end of the run ===
+* Ach lichen: Glassy teal glass-lichen; their caps drip a slow, silver water. Grows in: hills, mountain, peak. Good to eat. Seen in bloom in summer.
+* Achof pines: Scaled scarlet knot-pines; their husks change colour as you pass. Grows in: forest, jungle, taiga.
+* Aechdo: A small floating skitterer with chitin plates; skittish; active by day and night.
+* Aechpa trees: Hairy ochre stalk-trees; their stems split open to show seeds like eyes. Grows in: taiga.
+* Athla: A large jelly-skinned colossus with mirror-bright bristles; skittish; active by day.
+* Aykhech moss: Waxy indigo moss-tufts; their pods spark when you brush them. Grows in: swamp, tundra.
+* Che flowers: Papery violet cup-flowers; their fronds change colour as you pass. Grows in: grassland, taiga, tundra. Its fronds: flammable 6, toxic 6, scented 5.
+* Chulo: A medium glowing grazer with pulsing lights along its sides; skittish; active by day and night.
+* Ech bushes: Scaled grey-green salt-bushes; their stems click softly against each other. Grows in: desert, hills, tundra. Seen died back in winter. Seen in fruit in summer.
+* Faedoth trees: Scaled pale green spiral trunks; their fronds shed a glittering dust. Grows in: forest, taiga.
+* Ifoth vines: Hairy violet thread-vines; their leaves steam faintly in the cold. Grows in: forest, swamp, tundra.
+* Ith grass: Scaled indigo bead-grass; their stems shiver at loud sounds. Grows in: hills, jungle.
+* Ithaech: A small tube-bodied crawler with chitin plates; wary; active by day and night.
+* Khadyu reeds: Slick black feather-reeds; their tips are sticky with something that tastes of salt. Grows in: forest, hills. Seen died back in winter.
+* Khi shrubs: Slick rust-red pod-shrubs; their caps whistle in the wind. Grows in: beach, desert.
+* Khuzaf ferns: Papery ochre frost-ferns; their leaves hum when the wind drops. Grows in: mountain, peak. Seen in bloom in spring.
+* Lae cacti: Brittle silver whip-cacti; their fronds are sticky with something that tastes of salt. Grows in: grassland. Seen in bloom in summer.
+* Luku grass: Velvety bone-white hair-grass; their roots chime when they knock together. Grows in: forest, hills, taiga. Seen in fruit in summer.
+* Ochzae fungi: Spongy gold button-fungi; their veins drip a slow, silver water. Grows in: forest, grassland, hills. Seen in fruit in summer.
+* Othuch spires: Papery amber crystal spires; their spines fold up flat at your shadow. Grows in: forest, jungle, taiga.
+* Sasoy: A small tube-bodied skitterer with glass scales; wary; active by day.
+* Thazo lichen: Velvety rust-red rock-blisters; their edges change colour as you pass. Grows in: hills.
+* The air of Sofae: It smells of wet chalk; there is nothing at all, a silence that presses on your ears.
+* Thi lichen: Hairy indigo lichen plates; their leaves are covered in fine, stinging hairs. Grows in: mountain.
+* Uchach clover: Hairy gold star-clover; their spines chime when they knock together. Grows in: grassland, hills, taiga. Seen in fruit in summer.
+* Uchof weed: Velvety violet ribbon-weed; their edges are warm to the touch. Grows in: swamp, taiga, tundra.
+* Uth flowers: Slick copper stone-flowers; their husks are warm to the touch. Grows in: grassland, hills, tundra. Seen died back in winter. Seen in fruit in summer.
+* Uthye moss: Scaled violet crust-moss; their spines hum when the wind drops. Grows in: hills, mountain, peak. Seen in bloom in spring. Poison: never eat it. Seen in fruit in summer.
+* Wafu: A small glowing crawler with wet blue skin; skittish; active by day.
+* Zae bushes: Rubbery gold husk-bushes; their caps shiver at loud sounds. Grows in: beach, hills, tundra.
+* wuchaech: Its signs: a faint slime that catches the light; its ground is marked by scratched trunks and old bones. It eats wafus, echuths and aechdos. A medium translucent grazer with a crown of feelers; aggressive; active by day.

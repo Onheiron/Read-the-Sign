@@ -1,0 +1,1052 @@
+READ THE SIGN
+Planet seed 6987, event seed 4821.
+
+== CRADLE ==
+[In orbit above Buezeevaz]
+Your ship hangs in orbit above the planet Buezeevaz.
+Before landing, you must choose a body to wear down there. Three peoples live below:
+- The Ozut are long-necked and narrow, with translucent skin and wide ear-fans. They are sharp of hearing, steady and warm to strangers, but forgetful and dull of smell.
+- The Zobi are tall and narrow, with plates like bark and an unblinking stare. They are patient and watchful, commanding and quick to sense danger, but loud and awkward with tools.
+- The Ludour are lean and close to the ground, with a soft silver hide and a body that folds small. They are silent-footed, bold and quick, but unlucky and forgetful.
+  1. Become one of the Ozut
+  2. Become one of the Zobi
+  3. Become one of the Ludour
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[In orbit above Buezeevaz]
+You will walk among the Ozut. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Zoashee: thin-armed and slight, able to hear a heart beat, blind to danger and slow of thought
+  2. Shuethet: tireless, with a deep chest, with no nose to speak of, all thumbs and reading hearts like faces
+  3. Shaeshaiz: thin-armed and slight, able to hear a heart beat, scatterbrained and short of breath on a climb
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Buezeevaz:
+  Sun: Sheeqeit, amber.
+  Beeveiz, white, circles Sheeqeit every 9 days: the two rise and set almost together, one a little ahead of the other.
+  A day lasts 38 hours; a year, 31 days. The axis is steep: long summer days, long winter nights.
+  Moons: Athqut (pale), Uzath (pale).
+  Gravity 1.6, heavy. The air is thin; the sky is milky white.
+
+== MOVE ==
+The lander drops out of orbit toward Buezeevaz.
+You carry a ration pack from the ship. It will not last long.
+A medium stilt-legged strider with wet blue skin comes out by day and takes the Ludour's herds.
+Hedne, the elder of Roummie finds you.
+Herders of Roummie show you torn pens. Every night it comes, the Ludour lose more; soon they will lose people.
+New goal: Stop the stilt-legged strider that raids Roummie.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Find something strong-smelling, to lure the stilt-legged strider away from Roummie with a strong smell, or to leave kills for the stilt-legged strider out where it used to hunt. Word is that you could gather teal cup-flower caps in the jungle; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers. Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz. Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers. Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first. Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue. Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt. Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+The lander's scanner picks up more:
+  The town of Roummie to the northwest has to do with the way on; you do not know how far.
+  The town of Ozaz to the south has to do with the way on; you do not know how far.
+  A place in the forest to the north has to do with the way on; you do not know how far.
+  A place in the forest to the southeast has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a milky white sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, poor odds]
+  2. Fly it down by hand [Agility, poor odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Luck roll 19: epic success)
+A perfect landing, and the hold opens without a scratch.
+
+== LOOT ==
+[Find: epic]
+You go through the lander's stores before you set out. You find Tool: fine lantern (+4 sight at night), Discovery: the charts mark the ruin of Quatotshae to the south (not how far, nor the way) and Supply: plain bitter tonic (+5 energy, 1 left). Take one thing, or nothing.
+  1. Take: [epic] Tool: fine lantern (+4 sight at night)
+  2. Take: [rare] Discovery: the charts mark the ruin of Quatotshae to the south (not how far, nor the way)
+  3. Take: [uncommon] Supply: plain bitter tonic (+5 energy, 1 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the fine lantern.
+
+== CHOOSE ==
+[Day 1, hour 13 of 38, autumn, cold | Zoashee | Health 14/14 | Attention 6/6 | fed, rested | 60 days left]
+Eizut spires crowd around you. Between them grow shaithot grass. Fine ash sifts down from a hazy sky. The amber sun Sheeqeit and the white sun Beeveiz are up in the milky white sky, and every shape casts 2 shadows. It is autumn. The eizut spires are half-open under the grey light. The air smells of something like cinnamon, and all around there is a low hum that never stops. Your limbs feel heavy; every step costs more than it should. Around you, a weathered signpost stands to the west.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Find something strong-smelling, to lure the stilt-legged strider away from Roummie with a strong smell, or to leave kills for the stilt-legged strider out where it used to hunt. Word is that you could gather teal cup-flower caps in the jungle; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+  1. ← Go to the signpost (about 1.5h)
+  2. ↑ Walk on that way (about 6h)
+  3. ↗ Walk on that way (about 8h)
+  4. → Walk on that way (about 6h)
+  5. ↘ Walk on that way (about 12h)
+  6. ↓ Walk on that way (about 6h)
+  7. ↙ Walk on that way (about 4h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northwest (walk).
+    0:00  Northwest, along the road through the forest (1h 32m). You see but trees in fruit, eizut spires in fruit, shaithot grass, eit reeds. You pass a signpost, but its letters mean nothing to you.
+    1:32  Northwest, across the forest (4h 57m). You lose sight of anything you know: you are no longer sure where you are.
+    6:29  You reach the land to the northwest. In all, 6h 29m. You had thought it would take about 6h.
+[Day 1, hour 19 of 38, autumn, cold | Zoashee | Health 14/14 | Attention 6/6 | fed, rested | 60 days left]
+You stand among but trees. Here and there you see shaithot grass. The milky white sky is hidden behind cloud. Rain falls, warm and faintly oily. The but trees are half-open under the grey light. Nearby, a wood of eizut spires lies to the east, more but trees spread to the north and the south, and a wood of zazbut palms stretches to the west. Also, a worn road runs to the east, and a wooden signpost stands to the southeast.
+
+== SOLVE ==
+[But trees]
+What do you do here?
+  1. Gather shaithot grass
+  2. Gather but trees
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The shaithot grass]
+You look the shaithot grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 20: epic success)
+You pack the shaithot grass stems: fibrous 5, toxic 5, warm 4.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: shaithot grass stems (fibrous 5, toxic 5, warm 4, absorbent 3), Material: but trees spines (toxic 9, fibrous 7, hard 6, buoyant 6) and Food: bundle of shaithot grass (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Material: shaithot grass stems (fibrous 5, toxic 5, warm 4, absorbent 3)
+  2. Take: [rare] Material: but trees spines (toxic 9, fibrous 7, hard 6, buoyant 6)
+  3. Take: [uncommon] Food: bundle of shaithot grass (+6 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the shaithot grass stems.
+
+== CHOOSE ==
+[Day 1, hour 22 of 38, autumn, cold | Zoashee | Health 14/14 | Attention 6/6 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Find something strong-smelling, to lure the stilt-legged strider away from Roummie with a strong smell, or to leave kills for the stilt-legged strider out where it used to hunt. Word is that you could gather teal cup-flower caps in the jungle; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest of the eizut spires; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest of the eizut spires; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north of the eizut spires; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast of the eizut spires; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+You are not sure where you are: the but trees, somewhere within 2h of where you think.
+  1. ↘ Go back to the eizut spires (about 5h)
+  2. ↘ Go to the signpost (about 2h)
+  3. → Go to the road (about 2.5h)
+  4. ↑ Go deeper into the but trees (about 10h)
+  5. ↗ Walk on that way (about 5h)
+  6. ↓ Go deeper into the but trees (about 4h)
+  7. ↙ Walk on that way (about 8h)
+  8. ← Enter the zazbut palms (about 7h)
+  9. ↖ Walk on that way (about 5h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the signpost]
+How do you go to the signpost?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2h): as you always do
+  3. Stroll (about 2.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3.5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the signpost (walk).
+    0:00  Southeast, along the road through the forest (1h 11m). You know where you are again: a way you walked before. You see but trees in fruit, eizut spires in fruit, shaithot grass, eit reeds.
+    1:11  South, along the road through the forest (1h 05m).
+    2:16  You reach the signpost. In all, 2h 16m. You had thought it would take about 2h.
+The arm reads: "ba lel abe".
+The letters mean nothing to you yet.
+[Day 1, hour 27 of 38, autumn, cold | Zoashee | Health 14/14 | Attention 6/6 | fed, rested | 60 days left]
+You walk under a roof of but trees. Here and there you see shaithot grass. The white sun Beeveiz sets, just behind Sheeqeit. The amber sun Sheeqeit is setting, and the milky white sky burns at the edges. A weathered signpost stands here, its arm carved with strange letters. You stand on a road of packed earth. Around you, a Zobi messenger is hurrying along to the south, and more but trees stretch to the southeast and the northwest. Beyond that, rust-streaked mountains loom to the west, and zet fungi stretch to the south.
+
+== SOLVE ==
+[But trees]
+What do you do here?
+  1. Twist a rope
+  2. Gather shaithot grass
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[The shaithot grass]
+You look the shaithot grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 7: failure)
+The shaithot grass come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Discovery: whether the but trees are safe to eat, Food: handful of but trees (+4 food, unknown) and Material: but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the but trees are safe to eat
+  2. Take: [common] Food: handful of but trees (+4 food, unknown)
+  3. Take: [common] Material: but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the but trees spines.
+
+== CHOOSE ==
+[Day 1, hour 30 of 38, autumn, freezing | Zoashee | Health 14/14 | Attention 6/6 | fed, rested | 60 days left]
+Around you, nothing has changed. It is night. The pale moon Uzath is up. The but trees have curled tight against the frost.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Find something strong-smelling, to lure the stilt-legged strider away from Roummie with a strong smell, or to leave kills for the stilt-legged strider out where it used to hunt. Word is that you could gather teal cup-flower caps in the jungle; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest of the eizut spires; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest of the eizut spires; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north of the eizut spires; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast of the eizut spires; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+  1. ↖ Go back to the but trees (about 5h)
+  2. ← Climb the mountains (about 14h)
+  3. ↓ Walk into the zet fungi (about 5h)
+  4. ↑ Walk on that way (about 6h)
+  5. ↗ Walk on that way (about 3.5h)
+  6. → Walk on that way (about 4h)
+  7. ↘ Go deeper into the but trees (about 3h)
+  8. ↙ Walk on that way (about 6h)
+  9. ↑ Follow the road north by the way you know (1h)
+  10. ↓ Follow the road south (about 0.5h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the but trees]
+How do you go to the but trees?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the but trees (walk).
+    0:00  South, along the road through the forest (1h 05m). You see but trees in fruit, eizut spires in fruit, shaithot grass, eit reeds.
+    1:05  Southeast, across the forest (3h 34m). You lose sight of anything you know: you are no longer sure where you are. You are getting tired.
+    4:39  You reach the but trees. In all, 4h 39m. You had thought it would take about 3h.
+[Day 1, hour 35 of 38, autumn, freezing | Zoashee | Health 14/14 | Attention 6/6 | fed, tired | 60 days left]
+The but trees are dark shapes around you. Night has fallen; you can barely see. Close by, a wood of eizut spires lies to the north and the east, a plain of zet fungi spreads to the southwest, and more but trees spread to the west. Also, a road winds to the northwest, and a weathered signpost stands to the northwest.
+
+== SOLVE ==
+[But trees]
+What do you do here?
+  1. Look for food
+  2. Twist a rope
+  3. Gather but trees
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 11: neutral)
+Too hungry to wait, you eat some but trees. They burn in your throat.
+(-4 health) (+1 food)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5). Take one thing, or nothing.
+  1. Take: [common] Material: but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+You take the but trees spines.
+
+== CHOOSE ==
+[Day 1, hour 37 of 38, autumn, freezing | Zoashee | Health 10/14 | Attention 6/6 | fed, tired | 59 days left]
+Around you, nothing has changed.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Find something strong-smelling, to lure the stilt-legged strider away from Roummie with a strong smell, or to leave kills for the stilt-legged strider out where it used to hunt. Word is that you could gather teal cup-flower caps in the jungle; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest of the eizut spires; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest of the eizut spires; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north of the eizut spires; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast of the eizut spires; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+You are not sure where you are: the but trees, somewhere within 2h of where you think. The last place you were sure of was the but trees (west of your lander).
+  1. ↖ Go back to the but trees (about 2h)
+  2. ↙ Walk into the zet fungi (about 3h)
+  3. ↑ Enter the eizut spires (about 6h)
+  4. ↗ Walk on that way (about 3.5h)
+  5. → Enter the eizut spires (about 7h)
+  6. ↘ Walk on that way (about 16h)
+  7. ↓ Walk on that way (about 5h)
+  8. ← Go deeper into the but trees (about 2h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the but trees]
+How do you go to the but trees?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2h): as you always do
+  3. Stroll (about 2.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3.5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the but trees (stroll).
+    0:00  Northwest, along the road through the forest (1h 33m). You know where you are again: a way you walked before. You see but trees in fruit, eizut spires in fruit, shaithot grass, eit reeds.
+    1:33  Spent, you lie down under the trees and sleep 9 hours. (9h)
+   10:33  North, along the road through the forest (1h 06m). From the east comes a sharp bark, from something you do not know.
+   11:38  You reach the but trees. In all, 11h 38m (2h 38m on foot, 9h resting). You had thought it would take about 2.5h.
+The arm reads: "ba lel abe".
+The letters mean nothing to you yet.
+[Day 2, hour 14 of 38, autumn, cold | Zoashee | Health 10/14 | Attention 6/6 | fed, rested | 59 days left]
+You stand among but trees. Between them grow shaithot grass. Fine ash sifts down from a hazy sky. The amber sun Sheeqeit and the white sun Beeveiz are up in the milky white sky, and every shape casts 2 shadows. The but trees are half-open under the grey light. You are at the signpost. You are on a worn road. Nothing else stands out.
+Your stomach growls. You need to eat soon.
+
+== SOLVE ==
+[But trees]
+What do you do here?
+  1. Look for food
+  2. Gather shaithot grass
+  3. Twist a rope
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 6: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: uncommon]
+By the side of the way lies something. You find Food: bundle of shaithot grass (+6 food, unknown), Discovery: whether the shaithot grass are safe to eat and Food: handful of shaithot grass (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of shaithot grass (+6 food, unknown)
+  2. Take: [common] Discovery: whether the shaithot grass are safe to eat
+  3. Take: [common] Food: handful of shaithot grass (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 2, hour 16 of 38, autumn, cold | Zoashee | Health 10/14 | Attention 6/6 | hungry, rested | 59 days left]
+Around you, nothing has changed. The milky white sky is hidden behind cloud.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Find something strong-smelling, to lure the stilt-legged strider away from Roummie with a strong smell, or to leave kills for the stilt-legged strider out where it used to hunt. Word is that you could gather teal cup-flower caps in the jungle; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest of the eizut spires; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest of the eizut spires; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north of the eizut spires; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast of the eizut spires; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+  1. ↘ Go back to the but trees (about 3h)
+  2. ↑ Walk on that way (about 2.5h)
+  3. ↗ Walk on that way (about 5h)
+  4. → Walk on that way (about 5h)
+  5. ↓ Walk on that way (about 2h)
+  6. ↙ Walk on that way (about 6h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 8h)
+  9. ↑ Follow the road north by the way you know (1h)
+  10. ↓ Follow the road south by the way you know (1h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 12
+
+[Pack 5/6, food bag 1/6 | hungry, rested | Health 10]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - fine lantern (+4 sight at night)
+  - shaithot grass stems (fibrous 5, toxic 5, warm 4, absorbent 3)
+  - shaithot grass stems (fibrous 5, toxic 5, warm 4, absorbent 3)
+  - but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5)
+  - but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5)
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the fine lantern
+  4. Throw away the shaithot grass stems
+  5. Throw away the shaithot grass stems
+  6. Throw away the but trees spines
+  7. Throw away the but trees spines
+  8. Close the pack
+  9. Save
+  10. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 5/6, food bag 1/6 | fed, rested | Health 10]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - fine lantern (+4 sight at night)
+  - shaithot grass stems (fibrous 5, toxic 5, warm 4, absorbent 3)
+  - shaithot grass stems (fibrous 5, toxic 5, warm 4, absorbent 3)
+  - but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5)
+  - but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5)
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the fine lantern
+  4. Throw away the shaithot grass stems
+  5. Throw away the shaithot grass stems
+  6. Throw away the but trees spines
+  7. Throw away the but trees spines
+  8. Close the pack
+  9. Save
+  10. Save and quit
+> 8
+
+== CHOOSE ==
+[Day 2, hour 16 of 38, autumn, cold | Zoashee | Health 10/14 | Attention 6/6 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Find something strong-smelling, to lure the stilt-legged strider away from Roummie with a strong smell, or to leave kills for the stilt-legged strider out where it used to hunt. Word is that you could gather teal cup-flower caps in the jungle; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest of the eizut spires; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest of the eizut spires; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north of the eizut spires; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast of the eizut spires; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+  1. ↘ Go back to the but trees (about 3h)
+  2. ↑ Walk on that way (about 2.5h)
+  3. ↗ Walk on that way (about 5h)
+  4. → Walk on that way (about 5h)
+  5. ↓ Walk on that way (about 2h)
+  6. ↙ Walk on that way (about 6h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 8h)
+  9. ↑ Follow the road north by the way you know (1h)
+  10. ↓ Follow the road south by the way you know (1h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northwest (walk).
+    0:00  North, along the road through the forest (50m). You see but trees in fruit, eizut spires in fruit, shaithot grass, eit reeds.
+    0:50  West, across the forest (2h 31m). You lose sight of anything you know: you are no longer sure where you are.
+    3:22  Northwest, across the forest (3h 34m).
+    6:55  You reach the land to the northwest. In all, 6h 55m. You had thought it would take about 8h.
+[Day 2, hour 23 of 38, autumn, cold | Zoashee | Health 10/14 | Attention 6/6 | fed, rested | 58 days left]
+You walk under a roof of zazbut palms. Here and there you see shaithot grass. The amber sun Sheeqeit is a smear behind the clouds. Rain falls, warm and faintly oily. The zazbut palms are half-open under the grey light. Nearby, a Zobi messenger is hurrying along to the southeast, a wood of but trees spreads to the southeast, and more zazbut palms stretch to the southwest. Also, a worn road leads away to the southeast.
+
+== SOLVE ==
+[Zazbut palms]
+What do you do here?
+  1. Gather zazbut palms: they could help to lure the stilt-legged strider away from Roummie with a strong smell, or to leave kills for the stilt-legged strider out where it used to hunt
+  2. Twist a rope
+  3. Gather shaithot grass
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The zazbut palms]
+You look the zazbut palms over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 5: epic failure)
+The zazbut palms sting. Your hands swell and your heart races.
+(-4 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of zazbut palms (+5 food, unknown), Material: zazbut palms tips (nutritious 8, buoyant 6, scented 6, hard 5) and Discovery: whether the shaithot grass are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of zazbut palms (+5 food, unknown)
+  2. Take: [common] Material: zazbut palms tips (nutritious 8, buoyant 6, scented 6, hard 5) - could help to lure the stilt-legged strider away from Roummie with a strong smell, or to leave kills for the stilt-legged strider out where it used to hunt
+  3. Take: [common] Discovery: whether the shaithot grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the zazbut palms tips.
+
+== CHOOSE ==
+[Day 2, hour 26 of 38, autumn, freezing | Zoashee | Health 6/14 | Attention 6/6 | fed, rested | 58 days left]
+Done: find something strong-smelling. The zazbut palms tips in your pack will do to lure the stilt-legged strider away from Roummie with a strong smell, or to leave kills for the stilt-legged strider out where it used to hunt.
+Around you, nothing has changed. The amber sun Sheeqeit is setting, and the milky white sky burns at the edges. The zazbut palms have curled tight against the frost.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest of the eizut spires; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest of the eizut spires; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north of the eizut spires; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast of the eizut spires; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+You are not sure where you are: the zazbut palms, somewhere within 2h of where you think. The last place you were sure of was the but trees (west of your lander).
+  1. ↘ Go back to the but trees (about 4h)
+  2. ↘ Go to the road (about 4h)
+  3. ↑ Walk on that way (about 2.5h)
+  4. ↗ Walk on that way (about 8h)
+  5. → Walk on that way (about 5h)
+  6. ↓ Walk on that way (about 3h)
+  7. ↙ Go deeper into the zazbut palms (about 7h)
+  8. ← Walk on that way (about 5h)
+  9. ↖ Walk on that way (about 7h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the northwest (crawl).
+    0:00  Northwest, across the forest (6h 25m). You are getting tired. You see zazbut palms in fruit, but trees in fruit, shaithot grass, eit reeds.
+    6:25  Northwest, across the forest (8h 55m). Your stomach growls. You need to eat soon. You are exhausted. Every step is an effort. On the way you eat some of your rations. (+6 food)
+   15:19  You reach the land to the northwest. In all, 15h 19m. You had thought it would take about 12h.
+[Day 3, hour 3 of 38, autumn, freezing | Zoashee | Health 6/14 | Attention 6/4 | fed, exhausted | 58 days left]
+The zazbut palms are dark shapes around you. It is night. The pale moon Athqut and the pale moon Uzath are up. Around you, a lake lies to the east, a wood of but trees lies to the north, and more zazbut palms spread to the southeast. Also, rust-streaked hills rise to the west. Beyond that, a river flows to the northeast.
+
+== SOLVE ==
+[Zazbut palms]
+What do you do here?
+  1. Twist a rope
+  2. Gather zazbut palms
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Twist a rope]
+The but trees spines (fibrous 6) could become something useful.
+  1. Twist a rope (3h) [Craft, good odds]
+  2. Work it by feel (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Craft roll 12: success)
+From the but trees spines you make a plain coil of rope.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: zazbut palms tips (nutritious 8, buoyant 6, scented 6, hard 5), Food: bundle of zazbut palms (+8 food, unknown) and Food: handful of zazbut palms (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: zazbut palms tips (nutritious 8, buoyant 6, scented 6, hard 5)
+  2. Take: [uncommon] Food: bundle of zazbut palms (+8 food, unknown)
+  3. Take: [common] Food: handful of zazbut palms (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the zazbut palms tips, or leave it?
+
+[Your pack is full]
+You found: zazbut palms tips (nutritious 8, buoyant 6, scented 6, hard 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the zazbut palms tips here
+  2. Take it, leave the fine lantern (+4 sight at night)
+  3. Take it, leave the shaithot grass stems (fibrous 5, toxic 5, warm 4, absorbent 3)
+  4. Take it, leave the but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5)
+  5. Take it, leave the zazbut palms tips (nutritious 8, buoyant 6, scented 6, hard 5)
+  6. Take it, leave the plain coil of rope (+19% on steep climbs)
+  7. Save
+  8. Save and quit
+> 1
+You leave the zazbut palms tips where you found it.
+
+== CHOOSE ==
+[Day 3, hour 6 of 38, autumn, freezing | Zoashee | Health 6/14 | Attention 6/4 | fed, exhausted | 58 days left]
+Around you, nothing has changed.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest of the eizut spires; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest of the eizut spires; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north of the eizut spires; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast of the eizut spires; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+You are not sure where you are: the zazbut palms, somewhere within 4h of where you think. The last place you were sure of was the but trees (west of your lander).
+  1. ↘ Go back to the zazbut palms (about 9h)
+  2. ↗ Go to the Vothtoz (about 7h)
+  3. ← Reach the hills (about 4h)
+  4. ↑ Enter the but trees (about 3h)
+  5. → Walk on that way (about 4h)
+  6. ↓ Walk on that way (about 8h)
+  7. ↙ Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the northwest (crawl).
+    0:00  Northwest, across the hills (5h 57m). You see 3 jelly-skinned crawlers, tua grass, othquz weed, aithqeiz bushes, boz bushes. From the south comes a rumble you feel in your chest, from something you do not know.
+    5:57  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   15:57  Northwest, across the hills (8h 16m). Your stomach growls. You need to eat soon.
+   24:14  You reach the land to the northwest. In all, 24h 14m (14h 14m on foot, 10h resting). You had thought it would take about 12h.
+[Day 3, hour 30 of 38, autumn, bitter cold | Zoashee | Health 6/14 | Attention 6/6 | hungry, rested | 57 days left]
+The tua grass are dark shapes around you. Night has fallen; you can barely see. The tua grass have curled tight against the frost. Nearby, rust-streaked hills loom to the northeast, the southeast and the west. A short walk away, rust-streaked mountains rise to the north and the south, a wood of but trees lies to the northeast, and a wood of zazbut palms stretches to the southeast. Also, a river winds to the north. In the distance, shaithot grass stretch to the west.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Look for food
+  2. Twist a rope
+  3. Gather tua grass
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 8: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: tua grass leaves (glowing 8, toxic 5, hard 4, fibrous 4), Food: handful of tua grass (+4 food, unknown) and Discovery: whether the tua grass are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: tua grass leaves (glowing 8, toxic 5, hard 4, fibrous 4)
+  2. Take: [common] Food: handful of tua grass (+4 food, unknown)
+  3. Take: [common] Discovery: whether the tua grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the tua grass leaves, or leave it?
+
+[Your pack is full]
+You found: tua grass leaves (glowing 8, toxic 5, hard 4, fibrous 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tua grass leaves here
+  2. Take it, leave the fine lantern (+4 sight at night)
+  3. Take it, leave the shaithot grass stems (fibrous 5, toxic 5, warm 4, absorbent 3)
+  4. Take it, leave the but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5)
+  5. Take it, leave the zazbut palms tips (nutritious 8, buoyant 6, scented 6, hard 5)
+  6. Take it, leave the plain coil of rope (+19% on steep climbs)
+  7. Save
+  8. Save and quit
+> 1
+You leave the tua grass leaves where you found it.
+
+== CHOOSE ==
+[Day 3, hour 32 of 38, autumn, bitter cold | Zoashee | Health 6/14 | Attention 6/6 | hungry, rested | 57 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest of the eizut spires; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest of the eizut spires; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north of the eizut spires; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast of the eizut spires; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+You are not sure where you are: the hills, somewhere within 6h of where you think. The last place you were sure of was the but trees (west of your lander).
+  1. ↘ Go back to the zazbut palms (about 8h)
+  2. ↑ Go to the Vothtoz (about 6h)
+  3. ↑ Climb the mountains (about 20h)
+  4. ↓ Climb the mountains (about 7h)
+  5. ↗ Enter the but trees (about 18h)
+  6. ← Walk into the shaithot grass (about 26h)
+  7. → Walk on that way (about 4h)
+  8. ↙ Walk on that way (about 11h)
+  9. ↖ Walk on that way (about 8h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the northwest (crawl).
+    0:00  Northwest, across the hills (5h 57m). You see 3 theits, tua grass, othquz weed, boz bushes, aithqeiz bushes.
+    5:57  Northwest, across the hills (8h 16m). You are starving. Your strength is going. You are getting tired.
+   14:14  You reach the land to the northwest. In all, 14h 14m. You had thought it would take about 14h.
+[Day 4, hour 8 of 38, autumn, bitter cold | Zoashee | Health 5/14 | Attention 6/6 | starving, tired | 56 days left]
+You feel your way through tua grass in the dark. It is night. The pale moon Athqut and the pale moon Uzath are up. Around you, a plain of shaithot grass stretches to the southwest, a river flows to the northeast, and rust-streaked hills loom to the north, the east and the southwest. Beyond that, rust-streaked mountains stand to the south and the west, their ridges sharp against the sky, tot grass spread to the southwest, and a lone standing stone stands to the west. Far off, qaithot trees spread to the southwest.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Look for food
+  2. Twist a rope
+  3. Gather tua grass
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 11: neutral)
+Too hungry to wait, you eat some tua grass. They burn in your throat.
+(-2 health) (+1 food)
+You are starving. Your strength is going.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of qao lichen (+3 food, unknown), Discovery: whether the qao lichen are safe to eat and Material: qao lichen spines (waterproof 7, nutritious 5, flammable 3, healing 3). Take one thing, or nothing.
+  1. Take: [common] Food: handful of qao lichen (+3 food, unknown)
+  2. Take: [common] Discovery: whether the qao lichen are safe to eat
+  3. Take: [common] Material: qao lichen spines (waterproof 7, nutritious 5, flammable 3, healing 3)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the qao lichen spines, or leave it?
+
+[Your pack is full]
+You found: qao lichen spines (waterproof 7, nutritious 5, flammable 3, healing 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the qao lichen spines here
+  2. Take it, leave the fine lantern (+4 sight at night)
+  3. Take it, leave the shaithot grass stems (fibrous 5, toxic 5, warm 4, absorbent 3)
+  4. Take it, leave the but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5)
+  5. Take it, leave the zazbut palms tips (nutritious 8, buoyant 6, scented 6, hard 5)
+  6. Take it, leave the plain coil of rope (+19% on steep climbs)
+  7. Save
+  8. Save and quit
+> 1
+You leave the qao lichen spines where you found it.
+
+== CHOOSE ==
+[Day 4, hour 10 of 38, winter, bitter cold | Zoashee | Health 3/14 | Attention 6/6 | starving, tired | 56 days left]
+Around you, nothing has changed. The white sun Beeveiz rises, just behind Sheeqeit. The amber sun Sheeqeit is rising, and the milky white sky burns at the edges. It is winter.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest of the eizut spires; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest of the eizut spires; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north of the eizut spires; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast of the eizut spires; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+You are not sure where you are: the hills, somewhere within 8h of where you think. The last place you were sure of was the but trees (west of your lander).
+  1. ↘ Go back to the hills (about 20h)
+  2. ← Go to the standing stone (about 32h)
+  3. ↗ Go to the Vothtoz (about 7h)
+  4. ↓ Climb the mountains (about 52h)
+  5. ← Climb the mountains [they look covered in othez moss] (about 8h)
+  6. ↙ Walk into the shaithot grass (about 3.5h)
+  7. ↙ Walk into the tot grass (about 8h)
+  8. ↑ Reach the hills (about 6h)
+  9. → Reach the hills (about 8h)
+  10. ↖ Walk on that way (about 7h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the hills (crawl).
+    0:00  North, across the hills (4h 13m). You are exhausted. Every step is an effort. You see 3 theits, tua grass, othquz weed, boz bushes died back, aithqeiz bushes died back.
+    4:13  Spent, you lie down in the lee of a rock.
+   12:13  You stop: while you slept, something came. In all, 12h 13m (4h 13m on foot, 8h resting).
+[Day 4, hour 22 of 38, winter, freezing | Zoashee | Health 1/14 | Attention 6/6 | starving, rested | 55 days left]
+Rust-streaked stone breaks through the ground here, between clumps of tua grass. Here and there you see qao lichen. The amber sun Sheeqeit and the white sun Beeveiz are up in the milky white sky, and every shape casts 2 shadows. Around you, rust-streaked hills loom to the north, the southeast and the southwest. Beyond that, rust-streaked mountains rise to the northeast, the south and the northwest, a plain of shaithot grass spreads to the north and the southwest, and but trees spread to the south. Also, tot grass stretch to the southwest, and a tall carved stone stands to the southwest.
+
+== SOLVE ==
+[Woken]
+You sleep 8 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, even odds]
+  2. Slip away [Stealth, even odds]
+  3. Lie still and wait [Calm, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Calm roll 9: success)
+You drive something off into the dark, and sleep no more that night.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: qao lichen spines (waterproof 7, nutritious 5, flammable 3, healing 3), Food: handful of qao lichen (+3 food, unknown) and Material: tua grass leaves (glowing 8, toxic 5, hard 4, fibrous 4). Take one thing, or nothing.
+  1. Take: [uncommon] Material: qao lichen spines (waterproof 7, nutritious 5, flammable 3, healing 3)
+  2. Take: [common] Food: handful of qao lichen (+3 food, unknown)
+  3. Take: [common] Material: tua grass leaves (glowing 8, toxic 5, hard 4, fibrous 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the qao lichen spines, or leave it?
+
+[Your pack is full]
+You found: qao lichen spines (waterproof 7, nutritious 5, flammable 3, healing 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the qao lichen spines here
+  2. Take it, leave the fine lantern (+4 sight at night)
+  3. Take it, leave the shaithot grass stems (fibrous 5, toxic 5, warm 4, absorbent 3)
+  4. Take it, leave the but trees spines (toxic 8, fibrous 6, hard 5, buoyant 5)
+  5. Take it, leave the zazbut palms tips (nutritious 8, buoyant 6, scented 6, hard 5)
+  6. Take it, leave the plain coil of rope (+19% on steep climbs)
+  7. Save
+  8. Save and quit
+> 1
+You leave the qao lichen spines where you found it.
+
+== CHOOSE ==
+[Day 4, hour 22 of 38, winter, freezing | Zoashee | Health 1/14 | Attention 6/6 | starving, rested | 55 days left]
+Around you, nothing has changed.
+GOAL: Stop the stilt-legged strider that raids Roummie.
+  Find something ringing, to scare the stilt-legged strider off with a terrible noise. Word is that you could gather ochre spire edges in the forest; anything like it will do.
+  Why are the translucent lurchers so few?, to make the Ludour spare the translucent lurchers (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, easy]; Count the translucent lurchers at their grounds [Instinct, hard].
+  Why does the stilt-legged strider come for the herds of Roummie?, to leave kills for the stilt-legged strider out where it used to hunt, or to ask Narrud, the hunter of Ozaz (somewhere to the south of the eizut spires; you do not know where). Ways: Ask Narrud, the hunter of Ozaz [Presence, hard]; Read the old kills out in the wild [Perception, hard].
+  Win the trust of the Ludour, to make the Ludour spare the translucent lurchers (somewhere to the northwest of the eizut spires; you do not know where). Ways: Help Roummie first [Endurance, easy]; Speak to the Ludour in their tongue [Tongues, fair].
+  Clean the poisoned well of Roummie, to help Roummie first (somewhere to the northwest of the eizut spires; you do not know where). Ways: Burn the indigo trunk spines out around the well [Vigor, fair]; Brew a cure for the sick of Roummie [Intellect, fair].
+  Find something quick to burn, to burn the indigo trunk spines out around the well. Word is that you could gather scarlet rib-tree seed-heads in the forest, or gather amber frost-fern stems in the hills; anything like it will do.
+  Find something healing, to brew a cure for the sick of Roummie. Word is that you could trade for fermented roots in Roummie, or gather ochre spire edges in the forest; anything like it will do.
+  Learn the Ludour tongue, to speak to the Ludour in their tongue (somewhere to the north of the eizut spires; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Roummie for days [Hearing, fair].
+  Find where the stilt-legged strider sleeps, to leave kills for the stilt-legged strider out where it used to hunt (somewhere to the southeast of the eizut spires; you do not know where). Ways: Bait the stilt-legged strider with something it loves [Instinct, easy].
+You are not sure where you are: the hills, somewhere within 8h of where you think. The last place you were sure of was the but trees (west of your lander).
+  1. ↓ Go back to the hills (about 7h)
+  2. ↙ Go to the standing stone (about 9h)
+  3. ↖ Climb the mountains (about 18h)
+  4. ↓ Climb the mountains (about 28h)
+  5. ↗ Climb the mountains (about 46h)
+  6. ↙ Walk into the shaithot grass (about 5h)
+  7. ↑ Walk into the shaithot grass (about 4h)
+  8. ↓ Enter the but trees (about 8h)
+  9. ↙ Walk into the tot grass (about 8h)
+  10. → Walk on that way (about 10h)
+  11. ↘ Reach the hills (about 12h)
+  12. ← Walk on that way (about 1.5h)
+  13. ⟲ Look around again (1h, 1 attention, 6 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the shaithot grass]
+How do you go to the shaithot grass?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the shaithot grass (crawl).
+    0:00  North, across the hills (4h 13m). You see 3 theits, 7 jelly-skinned skitterers, tua grass, othquz weed, boz bushes died back, aithqeiz bushes died back.
+    4:13  With nothing left to eat, you fall by the way and do not get up again.
+Your journey on this planet is over.
+DONE saga level 1 closed [] ending None title None over True day 4
+
+=== Encyclopedia at the end of the run ===
+* A signpost: A weathered signpost stands here, its arm carved with strange letters.
+* Aithqeiz bushes: Brittle grey-green husk-bushes; their husks leak a bright, sticky sap. Grows in: desert, hills, tundra. Seen died back in winter.
+* Boz bushes: Spongy amber thorn-balls; their caps hum when the wind drops. Grows in: hills. Seen died back in winter.
+* But trees: Hairy indigo spiral trunks; their spines steam faintly in the cold. Grows in: forest, jungle, taiga. Seen in fruit in autumn. Poison: never eat it.
+* Eit reeds: Velvety bone-white feather-reeds; their leaves leak a bright, sticky sap. Grows in: forest, swamp.
+* Eizut spires: Slick ochre crystal spires; their edges whistle in the wind. Grows in: forest, jungle, taiga. Seen in fruit in autumn.
+* Othez moss: Glassy gold vein-moss; their veins smell of hot metal. Grows in: mountain.
+* Othquz weed: Knobbled grey-green scale-weed; their spines split open to show seeds like eyes. Grows in: forest, hills, jungle.
+* Qaithot trees: Slick copper fan-trees; their husks chime when they knock together. Grows in: forest, jungle, taiga.
+* Qao lichen: Waxy scarlet rock-blisters; their spines click softly against each other. Grows in: hills, mountain.
+* Qeittaith: A small two-headed flitter with chitin plates; wary; active by day.
+* Shaithot grass: Hairy indigo bead-grass; their stems shed a glittering dust. Grows in: forest, jungle, tundra. Its stems: fibrous 5, toxic 5, warm 4.
+* The air of Buezeevaz: It smells of something like cinnamon; there is a low hum that never stops.
+* Theit: A small jelly-skinned crawler with pulsing lights along its sides; wary; active by day and night.
+* Tot grass: Slick violet filaments; their edges smell of hot metal. Grows in: grassland, swamp, taiga.
+* Tua grass: Scaled indigo hair-grass; their leaves glow faintly in the shade. Grows in: hills, jungle. Poison: never eat it.
+* Vait roots: Waxy ochre stilt-roots; their stems turn slowly to follow you. Grows in: swamp.
+* Zazbut palms: Scaled amber bladder-palms; their tips ooze a sweet-smelling resin. Grows in: forest, jungle, taiga. Seen in fruit in autumn.
+* Zet fungi: Hairy scarlet button-fungi; their edges fold up flat at your shadow. Grows in: grassland.
+* Zoz vines: Knobbled grey-green thread-vines; their roots leak a bright, sticky sap. Grows in: forest, swamp, taiga.
+* ait: Its call: a rumble you feel in your chest.
+* uth: Its call: a sharp bark.
