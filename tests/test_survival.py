@@ -126,7 +126,7 @@ def test_a_find_offers_choices_like_an_egg(tmp_path):
     find = scene.resume()
     assert isinstance(find, finds.FindScene)
     labels = [a.label for a in find.actions()]
-    assert any(label.startswith("Roll again") for label in labels) and any(label.startswith("Leave it") for label in labels)
+    assert labels[-1] == "Take nothing" and not any("again" in label or "skip" in label for label in labels)
     before = len(st.inventory) + len(st.knowledge)
     find.actions()[0].run()
     assert len(st.inventory) + len(st.knowledge) > before

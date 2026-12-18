@@ -218,7 +218,7 @@ def _goal_target(scene) -> str | None:
 def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
     """The options of a find: one of its rarity, the rest rolled from OTHER_SLOTS, rarest first, no repeats."""
     c = scene.character
-    count = 3 + (c.mod("Perception") >= 2)
+    count = 3 + (c.mod("Perception") >= 2) + ("rerolls" in getattr(scene.state, "unlocks", []))  # the workshop's "Second look"
     kinds = dict(KINDS[source])
     if getattr(scene, "cycle", False):
         kinds["material"] = {"village": 1, "road": 0.5, "traveller": 1.5, "lander": 0}.get(source, 3)
@@ -266,7 +266,8 @@ def describe(opt: dict) -> str:
 # --- the scene ------------------------------------------------------------------
 
 class FindScene(Scene):
-    """Opening a find: choose one thing, reroll, or leave it."""
+    """Opening a find (Carlo, 2026-12-18): it tells you what you found, and you take one thing or nothing. No rerolls, no
+    counted skips."""
 
     def __init__(self, state: RunState, write: Write, world_scene, source: str, key: str, rarity: str, intro: str) -> None:
         super().__init__(state, write)
@@ -275,19 +276,17 @@ class FindScene(Scene):
         self.key = key
         self.rarity = rarity
         self.intro = intro
-        self.rerolls = 0
-        self.options = self._roll()
-
-    def _roll(self) -> list[dict]:
-        r = rng.stream(self.state.event_seed, "find", self.key, str(self.rerolls))
-        return build(self.scene, self.source, self.rarity, r)
+        r = rng.stream(self.state.event_seed, "find", self.key, "0")
+        self.options = build(self.scene, self.source, self.rarity, r)
 
     def header(self) -> str:
         loot = "== LOOT ==\n" if getattr(self.scene, "cycle", False) else ""
         return f"{loot}[Find: {self.rarity}]"
 
     def describe(self) -> str:
-        return self.intro + " Choose one:"
+        if not self.options:
+            return self.intro + " There is nothing worth taking."
+        return self.intro + " You find " + _listed([describe(o) for o in self.options]) + ". Take one thing, or nothing."
 
     def actions(self) -> list[Action]:
         saga = getattr(self.scene, "saga", None)
@@ -296,21 +295,11 @@ class FindScene(Scene):
             u = saga.use_of(o["item"]) if saga is not None and o["kind"] == "material" else ""
             return f" - could help {u}" if u else ""
 
-        out = [Action(f"[{o['rarity']}] {describe(o)}{use(o)}", self._take(o)) for o in self.options]
-        if self.state.find_rerolls > 0:
-            out.append(Action(f"Roll again ({self.state.find_rerolls} left this run)", self._reroll))
-        if self.state.find_skips > 0 or not self.options:
-            out.append(Action(f"Leave it ({self.state.find_skips} skips left this run)", self._skip))
+        out = [Action(f"Take: [{o['rarity']}] {describe(o)}{use(o)}", self._take(o)) for o in self.options]
+        out.append(Action("Take nothing" if self.options else "Go on", self._leave))
         return out
 
-    def _reroll(self) -> None:
-        self.state.find_rerolls -= 1
-        self.rerolls += 1
-        self.options = self._roll()
-
-    def _skip(self):
-        if self.options:
-            self.state.find_skips -= 1
+    def _leave(self):
         return self.scene.resume()
 
     def _take(self, opt: dict):
@@ -319,6 +308,10 @@ class FindScene(Scene):
             return self.scene.resume()
 
         return run
+
+
+def _listed(parts: list[str]) -> str:
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
 
 
 def take(scene, opt: dict) -> None:

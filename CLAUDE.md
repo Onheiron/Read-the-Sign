@@ -35,9 +35,10 @@ Decisions so far:
 - Upgrades follow Birds vs Bats (https://github.com/Onheiron/PY-birds-vs-bats, `docs/cards.md`):
   6 rarities, effects ×1/1.6/2.4/3.5/5/7, guaranteed card of the reward's rarity, others from the
   OTHER_SLOTS table, rerolls and skips. Stat cards now come **only from quest steps**.
-- **Loot = an egg in Birds vs Bats**: every place reached (once a day), ruin searched, creature killed,
-  people met opens a *find*: 3 choices (4 with Perception mod ≥ 2) among tools, supplies, food and
-  discoveries, rarity from the place's tier + distance from landing + Luck. 3 rerolls, 3 skips per run.
+- **Loot**: every place reached (once a day), ruin searched, creature killed, people met opens a *find*: it tells
+  you what you found, 3 things (4 with Perception mod ≥ 2, +1 with the workshop's "Second look") among tools, supplies,
+  food and discoveries, rarity from the place's tier + distance from landing + Luck; you take one or nothing
+  (Carlo, 2026-12-18: no rerolls, no counted skips).
 - **Turn rhythm**: choose a move → open the find of the new place → read the new place and its moves.
   Moves are short (≤ 2 tiles) and concise ("Walk to the village", "Reach the hills", "Enter the od
   trees"), every action shows its cost in hours. Compass directions belong in descriptions, not labels.
@@ -230,7 +231,7 @@ rivers, places: `perception.TERRAIN`, line of sight shaded by heights and woods)
 (the detail, e.g. "Climb the mountains [they look covered in X]"). CHOOSE (`WorldScene._go_moves`): "Go back to X" first
 (`state.last_path[0]`, always), quest places only once you know where they are (`located`: seen, walked, noted, a sign, or shown
 the way), everything in sight, places you know, and a short walk in each of the 8 directions; every move starts with its arrow
-(`ARROWS`), one move per arrow and destination. On a road (Carlo, 2026-12-18) there is also "Follow the road <way>" for each way it runs on (`World.road_ahead` on
+(`ARROWS`), one move per arrow and destination. CHOOSE also has "⟲ Look around again" (1h, 1 attention; `WorldScene._look_again`): a new roll joined to what you saw, so the longer you stay the more you notice, and where there is nothing more you only spend the hour. On a road (Carlo, 2026-12-18) there is also "Follow the road <way>" for each way it runs on (`World.road_ahead` on
 `World.road_ways`, the roads as built): the arrow is the road's next tile, you walk the road itself as far as you see it, to a
 place on it or a fork; it is not "go that way", a road may turn before what you saw there. Knowing that a place exists and which way is not knowing where it is:
 `heard:x,y:ox,oy` (`mind.hear`/`heard_from`), told by the lander's scanner at landing and by those you help after each quest

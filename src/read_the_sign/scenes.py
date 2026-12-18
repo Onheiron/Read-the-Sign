@@ -72,8 +72,6 @@ def _apply_unlocks(state: RunState, write: Write, world: World) -> None:
             state.hp = Character.from_dict(state.character).hp_max
     if "rations" in state.unlocks:
         state.inventory += [items.make("rations", "uncommon"), items.make("rations", "common")]
-    if "rerolls" in state.unlocks:
-        state.find_rerolls += 2
     if "scanner" in state.unlocks:
         towns = sorted((lm for lm in world.landmarks.values() if lm.kind in ("village", "town")),
                        key=lambda lm: math.dist(lm.pos, world.start))
@@ -970,6 +968,8 @@ class WorldScene(Scene):
     # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------
     def _cycle_actions(self) -> list[Action]:
         out: list[Action] = [] if self.state.over else self._go_moves()
+        if not self.state.over and self.state.attention > 0:  # Carlo, 2026-12-18: ⟲ to take the place in again
+            out.append(Action(f"⟲ Look around again (1h, 1 attention, {self.state.attention} left)", self._then_resume(self._look_again)))
         if game_mod.UI["hud"]:
             return out  # the pack, the encyclopedia and the journal are on keys (B, J)
         out.append(Action("Open your pack", lambda: pack.PackScene(self.state, self.write, self, self.flora, self.codex)))
@@ -1211,6 +1211,25 @@ class WorldScene(Scene):
             else:
                 self.write("You take a slower look around.")
             self._new_roll()
+
+    def _look_again(self) -> None:
+        """Look the place over again: the longer you stay, the more you notice. What you saw stays; a new roll may add to
+        it or show more of it. Where there is nothing more, you have only spent the hour and your attention."""
+        if not self._spend_attention():
+            return
+        self.state.turn += 1
+        before = self.state.rolls[self.state.roll_ptr]["facts"]
+        self._new_roll()
+        new = self.state.rolls[-1]["facts"]
+        seen = {f.rstrip("+"): f.endswith("+") for f in before}
+        merged = dict(seen)
+        for f in new:
+            merged[f.rstrip("+")] = merged.get(f.rstrip("+"), False) or f.endswith("+")
+        self.state.rolls[-1]["facts"] = [k + ("+" if v else "") for k, v in merged.items()]
+        if merged == seen:
+            self.write("You take your time and look again, but there is nothing more to see here.")
+        else:
+            self.write("You take your time and look again. You notice more than before.")
 
     def _back(self) -> None:
         if self.state.roll_ptr > 0 and self._spend_attention():

@@ -26,7 +26,7 @@ SIDE_QUESTS = ("bounty", "old_stone")
 UNLOCKS = [
     ("rations", "Ration locker", 4, "land with two more ration packs"),
     ("scanner", "Town scanner", 6, "the ship marks the nearest town before you land"),
-    ("rerolls", "Second look", 8, "two more rerolls for finds each run"),
+    ("rerolls", "Second look", 8, "every find shows you one thing more"),
     ("medbay", "Cradle medbay", 10, "every body you grow is a little tougher (+2 health)"),
     ("stabilisers", "Lander stabilisers", 12, "landings are steadier (+2 on the landing roll)"),
 ]
