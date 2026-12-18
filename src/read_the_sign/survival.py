@@ -19,6 +19,7 @@ HUNGRY = {"Vigor": -1}
 STARVING = {"Vigor": -2, "Agility": -1, "Perception": -1}
 TIRED = {"Agility": -1, "Perception": -1}
 EXHAUSTED = {"Agility": -2, "Perception": -2, "Attention": -2}
+FEVERISH = {"Vigor": -1, "Endurance": -1, "Agility": -1}  # a long fever (deeds.fever)
 
 
 def day(turn: int) -> int:
@@ -33,6 +34,8 @@ def causes(state: RunState) -> list[tuple[str, dict[str, int]]]:
         out.append(("starving", STARVING) if state.food <= 0 else ("hungry", HUNGRY))
     if state.energy <= 3:
         out.append(("exhausted", EXHAUSTED) if state.energy <= 0 else ("tired", TIRED))
+    if getattr(state, "ill_until", 0) > state.turn:
+        out.append(("feverish", FEVERISH))
     return out
 
 

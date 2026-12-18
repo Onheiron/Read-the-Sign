@@ -141,6 +141,9 @@ class CombatScene(Scene):
 
     def _flee(self) -> Scene | None:
         if self._r("flee").random() < self._flee_chance():
+            from . import deeds
+
+            deeds.did(self.state, "fled")
             return self._apart("You break away and run until it stops following.")
         self.tries += 1
         self.write("You try to run, but it cuts you off. Next time you will know where the gap is.")
@@ -179,6 +182,14 @@ class CombatScene(Scene):
         self.state.creatures = [k for k in self.state.creatures if k["id"] != self.creature["id"]]
 
     def _win(self) -> Scene:
+        from . import deeds
+
+        if self.species.id != "machine":
+            deeds.did(self.state, "slew")
+            if self.species.size == "large":
+                deeds.did(self.state, "slew_large")
+            if self.species.temperament != "aggressive":
+                deeds.did(self.state, "slew_tame")
         self._remove_creature()
         self.state.turn += 1
         self.write(f"The {self.name} falls still.")

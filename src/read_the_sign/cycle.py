@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, ecology, items, marks, rng
+from . import clock, deeds, ecology, items, marks, rng
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -282,7 +282,9 @@ class EncounterScene(Scene):
         from . import titles
 
         held = [titles.Title.from_dict(t) for t in self.state.titles]
-        return titles.bonus(held, o.stat, self.enc.kind, self.state.build_seed, self.enc.people) if held else (0, "")
+        n, why = titles.bonus(held, o.stat, self.enc.kind, self.state.build_seed, self.enc.people) if held else (0, "")
+        m, how = deeds.people_bonus(self.state, self.enc.people)  # what this people thinks of you (deeds.py)
+        return n + m, ", ".join(w for w in (why, how) if w)
 
     def actions(self) -> list[Action]:
         stats = self.back.character.stats
@@ -311,6 +313,8 @@ class EncounterScene(Scene):
                 self.back._ledger = None
             if self.state.hp <= 0 and not self.state.over:
                 wound(self.back, 0, f"Died: {marks.lower(self.enc.title)}.")
+            if self._degree == 0 and o.stat is not None and not self.state.over:
+                deeds.did(self.state, "epic_survived")
             if (len(self.state.pending_finds) == finds_before and not self.state.over
                     and nxt is None and hasattr(self.back, "queue_find")):
                 # every SOLVE ends in a LOOT: richer for a good outcome, poorer for a bad one or for walking away
@@ -409,6 +413,8 @@ class Events:
             ("glint", 0.02 if not road else 0.0),
             ("stumble", 0.006 if not road else 0.002),
             ("sap", 0.03 if not road and growing(w, self.s.flora, tile) else 0.0),
+            ("stranger", (0.03 if road else 0.01) if not night else 0.0),  # deeds.py
+            ("thief", 0.03 if road and near_town and st.inventory else 0.0),
         ]
         if pace == "rush" and biome not in WOODS and not road:  # rushing, you can lose your way anywhere
             table[3] = ("lost", 0.015 * self.s.lost_factor(tile))
@@ -423,8 +429,11 @@ class Events:
                 met.add(kind)
                 st.claimed.append(once)
                 enc = getattr(self, kind)()
+                if enc is None:
+                    continue
                 enc.kind = {"robbers": "people", "travellers": "people", "trap": "wild", "lost": "wild", "weather": "weather",
-                            "sickness": "sick", "glint": "wild", "stumble": "wild", "sap": "sick"}[kind]
+                            "sickness": "sick", "glint": "wild", "stumble": "wild", "sap": "sick", "stranger": "people",
+                            "thief": "people"}[kind]
                 return enc
         return None
 
@@ -706,11 +715,18 @@ class Events:
             Option("Sit tight and wait", "Calm", shelter),
         ])
 
+    def stranger(self) -> Encounter:
+        return deeds.stranger(self)
+
+    def thief(self) -> Encounter | None:
+        return deeds.thief(self)
+
     def sickness(self) -> Encounter:
         def endure(d: int):
             st = self.s.state
             if d <= 1:
-                self.s.write("Fever takes you. You lie shaking for half a day.")
+                deeds.fever(st, self.r("fever"))
+                self.s.write("Fever takes you. You lie shaking for half a day, and it does not let go: it will stay with you for days.")
                 self.hurt(epic(self.s) if d == 0 else 3, "Died of a fever.")
                 st.energy = max(0, st.energy - 2)
                 self.wait(6 if d == 0 else 4)
@@ -1284,6 +1300,7 @@ def hunt(scene, c, name: str) -> Encounter:
             return turned_on(scene, c, sp, f"The {name} turns on you, and you were too close.")
         scene._find_meat = (name, SIZES[sp.size]["hp"] // 2 + 1)
         scene._find_beast = sp
+        deeds.did(st, "hunted")
         scene.write(f"You bring down the {name}.")
         scene.queue_find(f"{sp.size}_creature", f"hunt:{c['id']}:{st.turn}", f"What is left of the {name}.", d - 2)
 
@@ -1337,6 +1354,7 @@ def tame(scene, c, name: str, sp, item: dict) -> Encounter:
             scene.write(f"The {name} eats from your hand, then wanders back to its own.")
             return
         st.companion = sp.id
+        deeds.did(st, "tamed")
         scene.write(f"The {name} eats from your hand, and when you go, it follows. {marks.cap(COMPANION[sp.size])}.")
         scene._note(f"A {name} follows you: {COMPANION[sp.size]}.")
         st.creatures = [k for k in st.creatures if k["id"] != c["id"]]
@@ -1372,6 +1390,9 @@ def work(scene, crafts=None) -> Encounter:
                 wound(scene, n, "Bled out from a careless cut.")
                 return
             thing = c.result(d)
+            deeds.did(st, "made_tool" if c.kind == "tool" else "made")
+            if c.key in ("ferment", "distil", "tonic", "salve"):
+                deeds.did(st, "brewed")
             for m in c.used:
                 if m in st.inventory:
                     st.inventory.remove(m)
@@ -1452,8 +1473,13 @@ def place_encounter(scene) -> Encounter | None:
     """SOLVE, step 1: what you could do here. Greetings and riddles are SOLVEs of their own, the first time."""
     st = scene.state
     lm = scene.world.landmarks.get(scene.pos)
-    if lm is not None and lm.kind in ("village", "town") and f"village:{lm.pos}" not in st.claimed and st.reputation <= 0:
-        return village_greeting(scene, lm)
+    if lm is not None and lm.kind in ("village", "town"):
+        judged = deeds.trial(scene, lm)  # a people that thinks ill of you (deeds.py)
+        if judged is not None:
+            return judged
+        people = lm.peoples[0] if lm.peoples else lm.culture
+        if f"village:{lm.pos}" not in st.claimed and st.reputation <= 0 and deeds.standing(st, people) <= 0:
+            return village_greeting(scene, lm)
     if lm is not None and lm.kind == "stone" and f"riddle-asked:{lm.name!s}" not in st.claimed:
         st.claimed.append(f"riddle-asked:{lm.name!s}")
         enc = stone_riddle(scene, lm)
@@ -1477,7 +1503,10 @@ def place_encounter(scene) -> Encounter | None:
                 [Option(f"Ask for news ({ACT_HOURS}h)", "Presence", lambda d: scene._talk() if d >= 2 else scene.write("Nobody has time for you.")),
                  Option(f"Listen in the square ({ACT_HOURS}h)", "Hearing",
                         lambda d: scene._talk() if d >= 2 else scene.write("You hear nothing new."))]), town_people))))
-        market = trade(scene, lm)
+        rite = deeds.ceremony(scene, lm)
+        if rite is not None:
+            fixed.append(Option(rite.title, None, _step2(scene, rite)))
+        market = trade(scene, lm) if f"banned:{lm.name!s}" not in st.claimed else None
         if market is not None:
             extra.append(Option("Go to the market", None, _step2(scene, _k("people", market, town_people))))
     elif lm is not None and lm.kind in ("ruin", "stone"):
@@ -1703,6 +1732,9 @@ def _about(scene) -> str:
 
 def meet(scene, p) -> None:
     """A person goes into the encyclopedia the first time you speak to them."""
+    key = f"talked:{p.people}:"
+    if f"{key}{p.id}" not in scene.state.deeds:
+        scene.state.deeds.append(f"{key}{p.id}")
     if scene.codex is None:
         return
     c = scene.world.cultures[p.people] if scene.world.cultures else None
@@ -1721,6 +1753,8 @@ def _talk_to(scene, p) -> Callable[[int], None]:
             scene.write(f"{p.name} hears you out, then turns back to their work." if d else
                         f"{p.name} takes your questions badly, and the whole square watches you go.")
             return
+        if p.role == "healer" and deeds.cure(st):  # a long fever (deeds.py)
+            scene.write(f"{p.name} looks in your eyes, feels your brow, and brews you something foul. By evening the fever breaks.")
         for line in teach(scene, p):  # what their role sees of the land (ecology.py)
             scene.write(line)
         play = scene.saga

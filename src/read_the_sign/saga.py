@@ -175,8 +175,9 @@ def _somewhere(world: World, anchor, r, prev=()) -> tuple[int, int]:
     return r.choice(ring) if ring else world.start
 
 
-def generate(world: World, species: list[Species], event_seed: int, done: frozenset = frozenset()) -> Saga:
-    q = questgen.generate(world, species, event_seed, done)
+def generate(world: World, species: list[Species], event_seed: int, done: frozenset = frozenset(),
+             push: frozenset = frozenset()) -> Saga:
+    q = questgen.generate(world, species, event_seed, done, push)
     r = rng.stream(event_seed, "saga")
     place = getattr(q.problem, "place", "") or ""
     nodes: dict[int, Node] = {}
@@ -282,7 +283,7 @@ class SagaPlay:
     def __init__(self, world: World, species: list[Species], state) -> None:
         self.world = world
         self.state = state
-        self.saga = generate(world, species, state.event_seed, frozenset(state.planet_done))
+        self.saga = generate(world, species, state.event_seed, frozenset(state.planet_done), frozenset(getattr(state, "planet_push", [])))
 
     # -- the state of the tree --
     def done(self, node: Node) -> bool:

@@ -46,6 +46,7 @@ class Avatar:
     runs: int = 0
     tags: list[dict] = field(default_factory=list)  # titles earned by mending problems (titles.Title)
     lost: bool = False  # faded when its days on a planet ran out: never worn again
+    standing: dict[str, int] = field(default_factory=dict)  # "planet:people" -> how that people takes this body (deeds.py)
 
     def character(self) -> Character:
         stats = dict(self.stats)
@@ -74,6 +75,8 @@ class PlanetRecord:
     planet: str = ""  # a site of the star system: its planet (system.Body.ref); "" for a lone island
     charted: list[int] = field(default_factory=list)  # tiles earlier landings saw or walked (y*W+x): the ship's charts
     places: list[str] = field(default_factory=list)  # "x,y" of the places earlier landings reached
+    standing: dict[str, int] = field(default_factory=dict)  # people index -> how they take anyone from your ship (deeds.py)
+    push: list[str] = field(default_factory=list)  # problems grown from what was left undone here (deeds.ESCALATE)
 
     def endings(self) -> list[str]:
         return [h["ending"] for h in self.history if h.get("ending")]

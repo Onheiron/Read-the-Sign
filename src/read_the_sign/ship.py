@@ -98,6 +98,10 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
         reached = [k.split(":", 1)[1] for k in state.codex if k.startswith("place:")]
         record.places += [p for p in reached if p not in record.places]
     record.visits += 1
+    if state.ending != "recalled":  # what the site keeps (deeds.py): standing, and what grows from what was left undone
+        from . import deeds
+
+        record.news += deeds.settle_site(record, state)
     if state.settled.get("key") and state.settled["key"] not in record.done:
         record.done.append(state.settled["key"])
         if state.settled.get("news"):
@@ -125,6 +129,13 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
             avatar.titles.append(state.title)
         if state.earned and all(t.get("name") != state.earned.get("name") for t in avatar.tags):
             avatar.tags.append(dict(state.earned))
+        from . import deeds
+
+        state.earned_more = deeds.earned(state, record.name, avatar.tags)  # titles of what you did (deeds.py)
+        avatar.tags += [dict(t) for t in state.earned_more]
+        key = planet_key(state)
+        for p, n in state.standing.items():  # how each people takes this body stays with it, on this planet
+            avatar.standing[f"{key}:{p}"] = n
         gain = sum(q in state.quest_done for q in ("elder", "bounty", "old_stone"))
         key = planet_key(state)
         avatar.reputation[key] = avatar.reputation.get(key, 0) + gain
@@ -338,7 +349,7 @@ class PlanetScene(Scene):
 
     def scan(self, site: Site) -> Scan:
         rec = self.record(site)
-        return scan(site, rec.visits if rec else 0, tuple(rec.done) if rec else ())
+        return scan(site, rec.visits if rec else 0, tuple(rec.done) if rec else (), tuple(rec.push) if rec else ())
 
     def describe(self) -> str:
         b = self.body
@@ -435,8 +446,8 @@ BIOME_WORDS = {"grassland": "plains", "forest": "forest", "jungle": "jungle", "t
 _SCANS: dict[tuple, Scan] = {}
 
 
-def scan(site: Site, visits: int, done: tuple[str, ...]) -> Scan:
-    key = (tuple(site.ref), visits, done)
+def scan(site: Site, visits: int, done: tuple[str, ...], push: tuple[str, ...] = ()) -> Scan:
+    key = (tuple(site.ref), visits, done, push)
     if key not in _SCANS:
         from . import questgen
 
@@ -448,7 +459,7 @@ def scan(site: Site, visits: int, done: tuple[str, ...]) -> Scan:
                     counts[b] = counts.get(b, 0) + 1
         land = ", ".join(BIOME_WORDS[b] for b, _n in sorted(counts.items(), key=lambda kv: -kv[1])[:4])
         peoples = ", ".join(str(c.name) for c in world.cultures) or "nobody"
-        q = questgen.generate(world, generate_species(world), site.event_seed(visits), frozenset(done))
+        q = questgen.generate(world, generate_species(world), site.event_seed(visits), frozenset(done), frozenset(push))
         pr = q.problem
         stake = pr.stake if pr is not None and pr.stake else str(q.whats[q.root].text) + "."
         where = f"{site.climate()}, {SHAPES[site.shape]}, " + ("near the equator" if abs(site.lat) < 0.25 else
@@ -516,7 +527,7 @@ class AvatarScene(Scene):
 
     def describe(self) -> str:
         lines = [f"{self.world.name} turns below you, blue and green and grey."] if self.site is None else \
-            [f"The lander is ready above {self.site.name}: {scan(self.site, self.record.visits if self.record else 0, tuple(self.record.done) if self.record else ()).stake}"]
+            [f"The lander is ready above {self.site.name}: {scan(self.site, self.record.visits if self.record else 0, tuple(self.record.done) if self.record else (), tuple(self.record.push) if self.record else ()).stake}"]
         if self.record:
             for h in self.record.history[-3:]:
                 who = self.ship.profile.avatar(h.get("avatar"))
@@ -564,7 +575,7 @@ class AvatarScene(Scene):
         site = self.site
         if site is not None:  # the site as the scan told it, then the ship's log
             rec = self.record
-            sc = scan(site, rec.visits if rec else 0, tuple(rec.done) if rec else ())
+            sc = scan(site, rec.visits if rec else 0, tuple(rec.done) if rec else (), tuple(rec.push) if rec else ())
             left.append(heading(str(site.name), lw))
             left += para(marks_cap(sc.where) + ".", lw)
             left += para("Land: " + sc.land + ".", lw, "d")
@@ -613,6 +624,8 @@ class AvatarScene(Scene):
         state = RunState(build_seed=self.seed, event_seed=self.site.event_seed(visits) if self.site else self.ship.new_seed(),
                          site=self.site.ref if self.site else [], planet_history=history,
                          planet_done=list(rec.done) if rec else [],
+                         planet_push=list(rec.push) if rec else [],
+                         standing=dict(rec.standing) if rec else {},
                          planet_news=self.memory() if self.site else list(rec.news) if rec else [],
                          unlocks=list(self.ship.profile.unlocks))
         if rec is not None and self.site is not None:  # the ship's charts: what earlier landings saw, the places they reached
@@ -659,6 +672,10 @@ class AvatarScene(Scene):
             state.avatar_id = avatar.id
             state.titles = [dict(t) for t in avatar.tags]
             state.reputation = avatar.reputation.get(self.key, 0)
+            for k, n in avatar.standing.items():  # what each people of the planet remembers of this body (deeds.py)
+                planet, _, p = k.rpartition(":")
+                if planet == self.key:
+                    state.standing[p] = max(-3, min(3, state.standing.get(p, 0) + n))
             state.pos = list(self.world.start)
             state.attention = c.attention_max
             state.journal.append(f"Landed on {self.world.name} wearing {avatar.name} again.")
@@ -695,6 +712,13 @@ def after_run(ship: ShipScene, state: RunState) -> Scene:
         ship.write(f"{avatar.name} sleeps in the cradle again, as it was before the landing.")
     elif avatar and state.title:
         ship.write(f"{avatar.name} wakes in the cradle, carrying a new title: {state.title}.")
+    if avatar and not avatar.lost and state.ending != "recalled":
+        from .titles import BAD, TAGS
+
+        for t in state.earned_more:  # what you did down there, as they will remember it
+            dark = t["tag"] in BAD
+            ship.write(f"{'Word goes round' if dark else 'They will remember'}: {t['name']}"
+                       f" ({'held against you there' if dark else 'helps with ' + TAGS[t['tag']][3]}).")
     elif avatar and avatar.lost:
         ship.write(f"{avatar.name} died down there. That body is gone for good, and the cradle will never grow it again.")
     elif avatar:

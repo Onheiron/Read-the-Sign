@@ -877,8 +877,12 @@ class Engine:
         ]
 
 
-def generate(world: World, species: list[Species], event_seed: int, done: frozenset = frozenset()) -> Quest:
-    """The run's one quest: a problem of the planet, drawn by weight, grown into a graph. `done`: keys settled before."""
+def generate(world: World, species: list[Species], event_seed: int, done: frozenset = frozenset(),
+             push: frozenset = frozenset()) -> Quest:
+    """The run's one quest: a problem of the planet, drawn by weight, grown into a graph. `done`: keys settled before;
+    `push`: problems grown from one left undone here (deeds.ESCALATE), much likelier to be the one."""
+    from .deeds import pushed
+
     e = Engine(world, species, event_seed)
     probs = problems(e.f, e.r, e.lair, done) or problems(e.f, e.r, e.lair)
     if not probs:
@@ -892,13 +896,17 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
     best_score: tuple = ()
     options = list(probs)
     while options:
-        i = e.r.choices(range(len(options)), weights=[pr.weight / kinds[pr.key[0]] for pr in options])[0]
+        first = [j for j, pr in enumerate(options) if pushed(pr, push)]  # what grew from a problem left undone comes first
+        i = first[0] if first else e.r.choices(range(len(options)), weights=[pr.weight / kinds[pr.key[0]] for pr in options])[0]
         pr = options.pop(i)
         e.reset()
         root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)
         _with_causes(e, root, pr, probs)
         q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows, {m.id: m for m in e.f.materials}, pr)
         score = (q.cost() >= 3, len(q.whats) >= MIN_WHATS, len(q.whats))
+        if pushed(pr, push):  # what grew from what was left undone is the quest, however small (deeds.ESCALATE)
+            best = q
+            break
         if best is None or score > best_score:
             best, best_score = q, score
         if score[0] and score[1]:

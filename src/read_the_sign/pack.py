@@ -197,6 +197,9 @@ class PackScene(Scene):
                     self.write(f"The {item['name'].removeprefix('handful of ')} burn in your throat. You retch and shake for an hour.")
                     s.turn += 1
                     learn_plant(s, plant, safe=False, codex=self.codex)
+                    from . import deeds
+
+                    deeds.did(s, "ate_poison")
                     if s.hp <= 0:
                         s.hp, s.over = 0, True
                         s.journal.append(f"Poisoned by {plant.look()}.")
@@ -214,7 +217,10 @@ class PackScene(Scene):
                     self.write("You eat some of the rations.")
                 elif d.id == "salve":
                     s.hp += n_
-                    self.write("You rub the salve into your wounds. The pain eases.")
+                    from . import deeds
+
+                    self.write("You rub the salve into your wounds. The pain eases." +
+                               (" The fever breaks." if deeds.cure(s) else ""))
                 elif d.id == "tonic":
                     s.energy = min(survival.FULL, s.energy + n_)
                     self.write("You drink the tonic. It tastes of rust, but you feel awake.")

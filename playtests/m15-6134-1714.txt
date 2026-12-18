@@ -1,0 +1,821 @@
+READ THE SIGN
+Planet seed 6134, event seed 1714.
+
+== CRADLE ==
+[In orbit above Oxaix]
+Your ship hangs in orbit above the planet Oxaix.
+Before landing, you must choose a body to wear down there. Three peoples live below:
+- The Aixexif are small and soft-bodied, with plates like bark and small, precise hands. They are clever with their hands, silent-footed and steady, but slow of thought and dull of hearing.
+- The Odebed are squat and barrel-bodied, with overlapping amber scales and a deep, slow breath. They are tireless, keen-eyed and quick to sense danger, but easily distracted and frail.
+- The Xiuqith are short and round, with ochre skin ringed with darker bands and a voice that carries. They are commanding, quick with tongues and strangely lucky, but short-sighted and clumsy.
+  1. Become one of the Aixexif
+  2. Become one of the Odebed
+  3. Become one of the Xiuqith
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[In orbit above Oxaix]
+You will walk among the Aixexif. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Milxil: silent as a shadow, with eyes that miss nothing, heavy-shouldered and short of breath on a climb
+  2. Laxxax: silent as a shadow, able to make anything from anything, timid and calm as deep water
+  3. Laixxaix: quick to tire, fast as a thrown stone, half deaf and slow of thought
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Oxaix:
+  Sun: Fifel, amber.
+  Kilmol, a far amber sun, drifts around the sky once a year: for part of the year it lights the night.
+  A day lasts 20 hours; a year, 47 days. The axis is steep: long summer days, long winter nights.
+  Moons: Aixal (gold).
+  Gravity 1.4, heavy. The air is thick; the sky is ochre.
+
+== MOVE ==
+The lander drops out of orbit toward Oxaix.
+You carry a ration pack from the ship. It will not last long.
+In year 250 the Xiuqith burned Faixil; the roads between them are still empty.
+Texmefaif, the elder of Alilnax finds you.
+The roads between the Aixexif and the Xiuqith are empty. Every year of the feud the young go armed.
+New goal: End the feud between the Aixexif and the Xiuqith.
+GOAL: End the feud between the Aixexif and the Xiuqith.
+  Win the trust of the Aixexif, to bring both elders to one fire, or to have the Aixexif own the burning of Hiekuthuo. Ways: Speak to the Aixexif in their tongue [Tongues, easy]; Help Alilnax first [Endurance, hard].
+  Learn the Aixexif tongue, to speak to the Aixexif in their tongue. Ways: Puzzle out their signposts against the places you know [Memory, hard]; Listen in the market of Alilnax for days [Hearing, hard].
+  Clean the poisoned well of Alilnax, to help Alilnax first. Ways: Dig a new well upstream [Endurance, easy]; Burn the silver web-tree spines out around the well [Vigor, hard].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red whip-cacti seed-heads in the grassland, or gather pink scale-weed veins in the tundra; anything like it will do.
+  Find something quick to burn, to burn the silver web-tree spines out around the well. Word is that you could gather blue filament veins in the grassland, or gather gold bubble-moss husks in the forest; anything like it will do.
+  Win the trust of the Xiuqith, to bring both elders to one fire. Ways: Help Kadeth first [Endurance, easy]; Bring the Xiuqith a gift [Empathy, fair].
+  Clean the poisoned well of Kadeth, to help Kadeth first. Ways: Brew a cure for the sick of Kadeth [Intellect, easy]; Filter the water of Kadeth [Craft, easy].
+  Find something healing, to brew a cure for the sick of Kadeth. Word is that you could trade for fermented roots in Odiz, or gather black salt-bush stems in the hills; anything like it will do.
+  Find something able to soak up water, to filter the water of Kadeth. Word is that you could gather teal drift-weed roots in the swamp, or gather violet rib-tree roots in the taiga; anything like it will do.
+  Find something proof against water, to seal the peace with gifts, or to bring the Xiuqith a gift. Word is that you could gather pink float-pad edges in the swamp, or gather blue bladder-reed roots in the swamp; anything like it will do.
+  Find something sharp, to seal the peace with gifts. Word is that you could take the spines of a jelly-skinned colossus, or gather pink scale-weed veins in the tundra; anything like it will do.
+  What really happened at Faixil?, to have the Aixexif own the burning of Hiekuthuo. Ways: Ask Ofnailfol, the elder of Axofif [Empathy, easy]; Search the ashes of Faixil [Intellect, fair].
+The lander's scanner picks up more:
+  The town of Alilnax to the northwest has to do with the way on; you do not know how far.
+  The town of Kadeth to the south has to do with the way on; you do not know how far.
+  The ruin of Faixil to the south has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under an ochre sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, good odds]
+  2. Fly it down by hand [Agility, poor odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 1
+(Perception roll 15: epic success)
+A perfect landing, and the hold opens without a scratch.
+
+== LOOT ==
+[Find: rare]
+You go through the lander's stores before you set out. You find Tool: fine bedroll (+7 energy when sleeping outdoors), Tool: sturdy lantern (+2 sight at night), Tool: sturdy bedroll (+5 energy when sleeping outdoors) and Tool: plain lantern (+2 sight at night). Take one thing, or nothing.
+  1. Take: [epic] Tool: fine bedroll (+7 energy when sleeping outdoors)
+  2. Take: [rare] Tool: sturdy lantern (+2 sight at night)
+  3. Take: [rare] Tool: sturdy bedroll (+5 energy when sleeping outdoors)
+  4. Take: [uncommon] Tool: plain lantern (+2 sight at night)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You take the fine bedroll.
+
+== CHOOSE ==
+[Day 1, hour 7 of 20, summer, cool | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 60 days left]
+A plain of ofwex grass stretches around you. Between them grow taif cacti. The amber sun Fifel is a smear behind the clouds. It is summer. The ofwex grass are half-open under the grey light. The air smells of sulphur, and all around there is a whistling in the air. Your limbs feel heavy; every step costs more than it should. Nearby, more ofwex grass stretch to the south and the west. Beyond that, blue-grey mountains loom to the northeast and the southeast, the broken walls of a ruin stand to the west, and a plain of efal moss lies to the northwest. Also, aif trees stretch to the northwest. On the horizon, blue-grey hills stand to the northwest.
+GOAL: End the feud between the Aixexif and the Xiuqith.
+  Win the trust of the Aixexif, to bring both elders to one fire, or to have the Aixexif own the burning of Hiekuthuo (somewhere to the northwest; you do not know where). Ways: Speak to the Aixexif in their tongue [Tongues, easy]; Help Alilnax first [Endurance, hard].
+  Learn the Aixexif tongue, to speak to the Aixexif in their tongue (somewhere to the northwest; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Listen in the market of Alilnax for days [Hearing, hard].
+  Clean the poisoned well of Alilnax, to help Alilnax first (somewhere to the northwest; you do not know where). Ways: Dig a new well upstream [Endurance, easy]; Burn the silver web-tree spines out around the well [Vigor, hard].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red whip-cacti seed-heads in the grassland, or gather pink scale-weed veins in the tundra; anything like it will do.
+  Find something quick to burn, to burn the silver web-tree spines out around the well. Word is that you could gather blue filament veins in the grassland, or gather gold bubble-moss husks in the forest; anything like it will do.
+  Win the trust of the Xiuqith, to bring both elders to one fire (somewhere to the south; you do not know where). Ways: Help Kadeth first [Endurance, easy]; Bring the Xiuqith a gift [Empathy, fair].
+  Clean the poisoned well of Kadeth, to help Kadeth first (somewhere to the south; you do not know where). Ways: Brew a cure for the sick of Kadeth [Intellect, easy]; Filter the water of Kadeth [Craft, easy].
+  Find something healing, to brew a cure for the sick of Kadeth. Word is that you could trade for fermented roots in Odiz, or gather black salt-bush stems in the hills; anything like it will do.
+  Find something able to soak up water, to filter the water of Kadeth. Word is that you could gather teal drift-weed roots in the swamp, or gather violet rib-tree roots in the taiga; anything like it will do.
+  Find something proof against water, to seal the peace with gifts, or to bring the Xiuqith a gift. Word is that you could gather pink float-pad edges in the swamp, or gather blue bladder-reed roots in the swamp; anything like it will do.
+  Find something sharp, to seal the peace with gifts. Word is that you could take the spines of a jelly-skinned colossus, or gather pink scale-weed veins in the tundra; anything like it will do.
+  What really happened at Faixil?, to have the Aixexif own the burning of Hiekuthuo (somewhere to the south; you do not know where). Ways: Ask Ofnailfol, the elder of Axofif [Empathy, easy]; Search the ashes of Faixil [Intellect, fair].
+  1. ← Go to the ruin (about 7h)
+  2. ↘ Climb the mountains (about 14h)
+  3. ↗ Climb the mountains (about 22h)
+  4. ↖ Reach the hills (about 14h)
+  5. ↖ Walk into the efal moss (about 5h)
+  6. ↖ Enter the aif trees (about 11h)
+  7. ↑ Walk on that way (about 4h)
+  8. → Walk on that way (about 4h)
+  9. ↓ Go deeper into the ofwex grass (about 4h)
+  10. ↙ Walk on that way (about 5h)
+  11. ⟲ Look around again (1h, 1 attention, 5 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the ruin]
+How do you go to the ruin?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the ruin (stroll).
+    0:00  West, across the grassland (2h 20m). You see ofwex grass in bloom, lexfal reeds in bloom, taif cacti in bloom, aifal flowers in fruit.
+    2:20  West, across the grassland (2h 20m). You note a ruin to the northwest.
+    4:41  Northwest, across the grassland (3h 19m).
+    7:59  West, past an old ruin (2h 20m). You see 7 ring-mouthed skitterers.
+   10:20  You reach the ruin. In all, 10h 20m. You had thought it would take about 10h.
+[Day 1, hour 17 of 20, summer, cold | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 60 days left]
+Ofwex grass cover the ground around you. Between them grow taif cacti. The far sun Kilmol rises: a point of light too bright to look at. It is night, but the far sun Kilmol is up: the land lies in a amber half-light. Broken walls rise around you: you stand inside an old ruin. Close by, a plain of efal moss stretches to the north and the east, more ofwex grass spread to the east, the south and the west, and a fifaf is standing still to the northwest. A little further, a wood of aif trees spreads to the north, and blue-grey hills stand to the north and the east.
+
+== SOLVE ==
+[Ruin of Aixef]
+What do you do here?
+  1. Gather ofwex grass: they could help to burn the silver web-tree spines out around the well
+  2. Hunt the fifaf
+  3. Search the ruin
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The ofwex grass]
+You look the ofwex grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, good odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 2: failure)
+The ofwex grass come apart in your hands; nothing worth keeping.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the ofwex grass are safe to eat, Food: handful of ofwex grass (+3 food, unknown) and Material: ofwex grass veins (flammable 7, fibrous 7, scented 7, pigmented 4, nutritious 4). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the ofwex grass are safe to eat
+  2. Take: [common] Food: handful of ofwex grass (+3 food, unknown)
+  3. Take: [common] Material: ofwex grass veins (flammable 7, fibrous 7, scented 7, pigmented 4, nutritious 4) - could help to burn the silver web-tree spines out around the well
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the ofwex grass veins.
+
+== CHOOSE ==
+[Day 2, hour 0 of 20, summer, cold | Milxil | Health 16/16 | Attention 5/5 | fed, tired | 60 days left]
+Done: find something quick to burn. The ofwex grass veins in your pack will do to burn the silver web-tree spines out around the well.
+Around you, nothing has changed.
+GOAL: End the feud between the Aixexif and the Xiuqith.
+  Win the trust of the Aixexif, to bring both elders to one fire, or to have the Aixexif own the burning of Hiekuthuo (somewhere to the northwest of the ofwex grass; you do not know where). Ways: Speak to the Aixexif in their tongue [Tongues, easy]; Help Alilnax first [Endurance, hard].
+  Learn the Aixexif tongue, to speak to the Aixexif in their tongue (somewhere to the northwest of the ofwex grass; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Listen in the market of Alilnax for days [Hearing, hard].
+  Clean the poisoned well of Alilnax, to help Alilnax first (somewhere to the northwest of the ofwex grass; you do not know where). Ways: Dig a new well upstream [Endurance, easy]; Burn the silver web-tree spines out around the well [Vigor, hard].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red whip-cacti seed-heads in the grassland, or gather pink scale-weed veins in the tundra; anything like it will do.
+  Win the trust of the Xiuqith, to bring both elders to one fire (somewhere to the south of the ofwex grass; you do not know where). Ways: Help Kadeth first [Endurance, easy]; Bring the Xiuqith a gift [Empathy, fair].
+  Clean the poisoned well of Kadeth, to help Kadeth first (somewhere to the south of the ofwex grass; you do not know where). Ways: Brew a cure for the sick of Kadeth [Intellect, easy]; Filter the water of Kadeth [Craft, easy].
+  Find something healing, to brew a cure for the sick of Kadeth. Word is that you could trade for fermented roots in Odiz, or gather black salt-bush stems in the hills; anything like it will do.
+  Find something able to soak up water, to filter the water of Kadeth. Word is that you could gather teal drift-weed roots in the swamp, or gather violet rib-tree roots in the taiga; anything like it will do.
+  Find something proof against water, to seal the peace with gifts, or to bring the Xiuqith a gift. Word is that you could gather pink float-pad edges in the swamp, or gather blue bladder-reed roots in the swamp; anything like it will do.
+  Find something sharp, to seal the peace with gifts. Word is that you could take the spines of a jelly-skinned colossus, or gather pink scale-weed veins in the tundra; anything like it will do.
+  What really happened at Faixil?, to have the Aixexif own the burning of Hiekuthuo (somewhere to the south of the ofwex grass; you do not know where). Ways: Ask Ofnailfol, the elder of Axofif [Empathy, easy]; Search the ashes of Faixil [Intellect, fair].
+  1. → Go back to the ofwex grass (about 8h)
+  2. ↑ Reach the hills (about 5h)
+  3. → Reach the hills (about 10h)
+  4. ↑ Walk into the efal moss (about 3.5h)
+  5. → Walk into the efal moss (about 5h)
+  6. ↑ Enter the aif trees (about 9h)
+  7. ↗ Walk on that way (about 5h)
+  8. ↘ Walk on that way (about 5h)
+  9. ↓ Go deeper into the ofwex grass (about 3h)
+  10. ↙ Walk on that way (about 7h)
+  11. ← Go deeper into the ofwex grass (about 2.5h)
+  12. ↖ Walk on that way (about 6h)
+  13. ⟲ Look around again (1h, 1 attention, 5 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 12
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the northwest (rush).
+    0:00  Northwest, across the grassland (1h 47m).
+    1:47  Northwest, across the tundra (1h 47m).
+    3:34  You reach the land to the northwest. In all, 3h 34m. You had thought it would take about 4h.
+[Day 2, hour 4 of 20, summer, cold | Milxil | Health 16/16 | Attention 5/5 | fed, tired | 60 days left]
+A plain of wafnef grass stretches around you. Between them grow alwaix bushes. The amber sun Fifel is rising, and the ochre sky burns at the edges. The wafnef grass are half-open under the grey light. Nearby, a plain of efal moss stretches to the east, ofwex grass stretch to the east, the south and the west, and a wood of aif trees lies to the northeast. Also, blue-grey hills rise to the northwest. Beyond that, crumbling stonework waits to the southeast.
+You are exhausted. Every step is an effort.
+
+== SOLVE ==
+[Wafnef grass]
+What do you do here?
+  1. Work on what you carry
+  2. Gather wafnef grass
+  3. Gather alwaix bushes
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a coil of rope from the ofwex grass veins (4h) [Craft, even odds]
+  2. Twist the ofwex grass veins into cord (3h) [Craft, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Craft roll 4: failure)
+It does not come out right; you put the pieces back in your pack.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of wafnef grass (+4 food, unknown), Food: handful of alwaix bushes (+4 food, unknown) and Discovery: whether the wafnef grass are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of wafnef grass (+4 food, unknown)
+  2. Take: [common] Food: handful of alwaix bushes (+4 food, unknown)
+  3. Take: [common] Discovery: whether the wafnef grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 2, hour 8 of 20, summer, cool | Milxil | Health 16/16 | Attention 5/3 | fed, exhausted | 60 days left]
+Around you, nothing has changed. The ochre sky is hidden behind cloud.
+GOAL: End the feud between the Aixexif and the Xiuqith.
+  Win the trust of the Aixexif, to bring both elders to one fire, or to have the Aixexif own the burning of Hiekuthuo (somewhere to the northwest of the ofwex grass; you do not know where). Ways: Speak to the Aixexif in their tongue [Tongues, easy]; Help Alilnax first [Endurance, hard].
+  Learn the Aixexif tongue, to speak to the Aixexif in their tongue (somewhere to the northwest of the ofwex grass; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Listen in the market of Alilnax for days [Hearing, hard].
+  Clean the poisoned well of Alilnax, to help Alilnax first (somewhere to the northwest of the ofwex grass; you do not know where). Ways: Dig a new well upstream [Endurance, easy]; Burn the silver web-tree spines out around the well [Vigor, hard].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red whip-cacti seed-heads in the grassland, or gather pink scale-weed veins in the tundra; anything like it will do.
+  Win the trust of the Xiuqith, to bring both elders to one fire (somewhere to the south of the ofwex grass; you do not know where). Ways: Help Kadeth first [Endurance, easy]; Bring the Xiuqith a gift [Empathy, fair].
+  Clean the poisoned well of Kadeth, to help Kadeth first (somewhere to the south of the ofwex grass; you do not know where). Ways: Brew a cure for the sick of Kadeth [Intellect, easy]; Filter the water of Kadeth [Craft, easy].
+  Find something healing, to brew a cure for the sick of Kadeth. Word is that you could trade for fermented roots in Odiz, or gather black salt-bush stems in the hills; anything like it will do.
+  Find something able to soak up water, to filter the water of Kadeth. Word is that you could gather teal drift-weed roots in the swamp, or gather violet rib-tree roots in the taiga; anything like it will do.
+  Find something proof against water, to seal the peace with gifts, or to bring the Xiuqith a gift. Word is that you could gather pink float-pad edges in the swamp, or gather blue bladder-reed roots in the swamp; anything like it will do.
+  Find something sharp, to seal the peace with gifts. Word is that you could take the spines of a jelly-skinned colossus, or gather pink scale-weed veins in the tundra; anything like it will do.
+  What really happened at Faixil?, to have the Aixexif own the burning of Hiekuthuo (somewhere to the south of the ofwex grass; you do not know where). Ways: Ask Ofnailfol, the elder of Axofif [Empathy, easy]; Search the ashes of Faixil [Intellect, fair].
+  1. ↘ Go back to the ruin of Aixef by the way you know (4h)
+  2. ↖ Reach the hills (about 7h)
+  3. ↓ Walk into the ofwex grass (about 2.5h)
+  4. ← Walk into the ofwex grass (about 5h)
+  5. ↗ Enter the aif trees (about 3.5h)
+  6. → Walk into the ofwex grass (about 9h)
+  7. ↑ Walk on that way (about 7h)
+  8. ↙ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the north]
+How do you go to the land to the north?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the north (walk).
+    0:00  North, across the hills (2h 20m). You see wafnef grass in fruit, tel fungi in bloom, alwaix bushes in bloom, taif cacti in bloom.
+    2:20  Spent, you lie down in the lee of a rock, rolled in your bedroll, and sleep 10 hours. (10h)
+   12:20  North, across the hills (3h 15m). On the way you eat some of your rations. (+6 food)
+   15:35  You reach the land to the north. In all, 15h 35m (5h 35m on foot, 10h resting). You had thought it would take about 7h.
+[Day 3, hour 4 of 20, summer, freezing | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 59 days left]
+Blue-grey stone breaks through the ground here, between clumps of wafnef grass. Here and there you see kaxtaix moss. The amber sun Fifel is rising, and the ochre sky burns at the edges. The wafnef grass have curled tight against the frost. Close by, blue-grey hills rise to the northeast, the southeast and the west. A short walk away, a ruin stands to the southeast, a wood of aif trees spreads to the northeast, and ofwex grass spread to the southeast and the southwest. Also, efal moss stretch to the southeast. In the distance, the silver line of the sea glitters to the northwest, alil trees spread to the north, and a plain of lexfal reeds stretches to the northwest. Also, alex towers spread to the west, the glint of a river flows to the northwest, and a dirt track winds to the southwest.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather kaxtaix moss
+  3. Gather wafnef grass
+  4. Save
+  5. Save and quit
+> 2
+
+== SOLVE ==
+[The kaxtaix moss]
+You look the kaxtaix moss over: what could they be good for?
+  1. Pick them with care (3h) [Perception, good odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 9: success)
+The kaxtaix moss are heavy with fruit: you take the best of it.
+You pack the kaxtaix moss fronds: nutritious 9, hard 7, resonant 7.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: wafnef grass veins (nutritious 8, brittle 7, flammable 6, pigmented 6, hard 5), Discovery: whether the kaxtaix moss are safe to eat, Material: wafnef grass veins (nutritious 7, brittle 6, flammable 5, pigmented 5, hard 4) and Material: kaxtaix moss fronds (nutritious 8, hard 7, resonant 7, brittle 5, soft 5). Take one thing, or nothing.
+  1. Take: [rare] Material: wafnef grass veins (nutritious 8, brittle 7, flammable 6, pigmented 6, hard 5)
+  2. Take: [uncommon] Discovery: whether the kaxtaix moss are safe to eat
+  3. Take: [uncommon] Material: wafnef grass veins (nutritious 7, brittle 6, flammable 5, pigmented 5, hard 4)
+  4. Take: [uncommon] Material: kaxtaix moss fronds (nutritious 8, hard 7, resonant 7, brittle 5, soft 5)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You take the wafnef grass veins.
+
+== CHOOSE ==
+[Day 3, hour 7 of 20, summer, cold | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 59 days left]
+Around you, nothing has changed. The amber sun Fifel is a smear behind the clouds. The wafnef grass are half-open under the grey light.
+GOAL: End the feud between the Aixexif and the Xiuqith.
+  Win the trust of the Aixexif, to bring both elders to one fire, or to have the Aixexif own the burning of Hiekuthuo (somewhere to the northwest of the ofwex grass; you do not know where). Ways: Speak to the Aixexif in their tongue [Tongues, easy]; Help Alilnax first [Endurance, hard].
+  Learn the Aixexif tongue, to speak to the Aixexif in their tongue (somewhere to the northwest of the ofwex grass; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Listen in the market of Alilnax for days [Hearing, hard].
+  Clean the poisoned well of Alilnax, to help Alilnax first (somewhere to the northwest of the ofwex grass; you do not know where). Ways: Dig a new well upstream [Endurance, easy]; Burn the silver web-tree spines out around the well [Vigor, hard].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red whip-cacti seed-heads in the grassland, or gather pink scale-weed veins in the tundra; anything like it will do.
+  Win the trust of the Xiuqith, to bring both elders to one fire (somewhere to the south of the ofwex grass; you do not know where). Ways: Help Kadeth first [Endurance, easy]; Bring the Xiuqith a gift [Empathy, fair].
+  Clean the poisoned well of Kadeth, to help Kadeth first (somewhere to the south of the ofwex grass; you do not know where). Ways: Brew a cure for the sick of Kadeth [Intellect, easy]; Filter the water of Kadeth [Craft, easy].
+  Find something healing, to brew a cure for the sick of Kadeth. Word is that you could trade for fermented roots in Odiz, or gather black salt-bush stems in the hills; anything like it will do.
+  Find something able to soak up water, to filter the water of Kadeth. Word is that you could gather teal drift-weed roots in the swamp, or gather violet rib-tree roots in the taiga; anything like it will do.
+  Find something proof against water, to seal the peace with gifts, or to bring the Xiuqith a gift. Word is that you could gather pink float-pad edges in the swamp, or gather blue bladder-reed roots in the swamp; anything like it will do.
+  Find something sharp, to seal the peace with gifts. Word is that you could take the spines of a jelly-skinned colossus, or gather pink scale-weed veins in the tundra; anything like it will do.
+  What really happened at Faixil?, to have the Aixexif own the burning of Hiekuthuo (somewhere to the south of the ofwex grass; you do not know where). Ways: Ask Ofnailfol, the elder of Axofif [Empathy, easy]; Search the ashes of Faixil [Intellect, fair].
+  1. ↓ Go back to the wafnef grass by the way you know (3h)
+  2. ↘ Go to the ruin of Aixef by the way you know (7h)
+  3. ↙ Go to the road (about 18h)
+  4. ↖ Go to the Axoxef (about 24h)
+  5. ↗ Enter the aif trees (about 6h)
+  6. ↙ Walk into the ofwex grass (about 6h)
+  7. ↘ Walk into the ofwex grass (about 7h)
+  8. ↘ Walk into the efal moss (about 8h)
+  9. ↑ Enter the alil trees (about 22h)
+  10. ↖ Walk into the lexfal reeds (about 24h)
+  11. → Walk on that way (about 5h)
+  12. ← Reach the hills [they look covered in wafnef grass] (about 5h)
+  13. ⟲ Look around again (1h, 1 attention, 5 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the alil trees]
+How do you go to the alil trees?
+  1. Rush (about 16h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 22h): as you always do
+  3. Stroll (about 28h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 30h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 22h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 40h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the alil trees (rush).
+    0:00  North, across the hills (1h 38m).
+    1:38  You stop: something off the path catches your eye. In all, 1h 38m.
+[Day 3, hour 9 of 20, summer, cold | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 59 days left]
+Blue-grey stone breaks through the ground here, between clumps of wafnef grass. Between them grow kaxtaix moss. The far sun Kilmol sets: a point of light too bright to look at. The amber sun Fifel is a smear behind the clouds. Rain falls, warm and faintly oily. Around you, aif trees spread to the north, the east and the west, a wood of alil trees lies to the northwest, and a river runs to the north, bright between its banks. Also, blue-grey hills stand to the east and the south. Beyond that, a town of the Aixexif stands to the northwest, a plain of ofwex grass stretches to the north and the east, and a plain of efal moss spreads to the southeast. Also, a dirt track winds to the southwest and the northwest. On the horizon, the silver line of the sea lies to the northwest, a stretch of violet sand stretches to the northwest, and a plain of lexfal reeds lies to the southwest.
+
+== SOLVE ==
+[Something off the path]
+Something catches the light a little way off the path.
+  1. Search for it (2h) [Perception, good odds]
+  2. Leave it
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 20: epic success)
+There it is, half buried under the leaves.
+
+== LOOT ==
+[Find: rare]
+What you turned up. You find Discovery: whether the kaxtaix moss are safe to eat, Material: wafnef grass veins (nutritious 8, brittle 7, flammable 6, pigmented 6, hard 5), Discovery: whether the wafnef grass are safe to eat and Food: bundle of wafnef grass (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the kaxtaix moss are safe to eat
+  2. Take: [rare] Material: wafnef grass veins (nutritious 8, brittle 7, flammable 6, pigmented 6, hard 5)
+  3. Take: [rare] Discovery: whether the wafnef grass are safe to eat
+  4. Take: [uncommon] Food: bundle of wafnef grass (+6 food, unknown)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 2
+You take the wafnef grass veins.
+
+== CHOOSE ==
+[Day 3, hour 11 of 20, summer, cold | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Aixexif and the Xiuqith.
+  Win the trust of the Aixexif, to bring both elders to one fire, or to have the Aixexif own the burning of Hiekuthuo (Alilnax, to the northwest). Ways: Speak to the Aixexif in their tongue [Tongues, easy]; Help Alilnax first [Endurance, hard].
+  Learn the Aixexif tongue, to speak to the Aixexif in their tongue (Alilnax, to the northwest). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Listen in the market of Alilnax for days [Hearing, hard].
+  Clean the poisoned well of Alilnax, to help Alilnax first (Alilnax, to the northwest). Ways: Dig a new well upstream [Endurance, easy]; Burn the silver web-tree spines out around the well [Vigor, hard].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red whip-cacti seed-heads in the grassland, or gather pink scale-weed veins in the tundra; anything like it will do.
+  Win the trust of the Xiuqith, to bring both elders to one fire (somewhere to the south of the ofwex grass; you do not know where). Ways: Help Kadeth first [Endurance, easy]; Bring the Xiuqith a gift [Empathy, fair].
+  Clean the poisoned well of Kadeth, to help Kadeth first (somewhere to the south of the ofwex grass; you do not know where). Ways: Brew a cure for the sick of Kadeth [Intellect, easy]; Filter the water of Kadeth [Craft, easy].
+  Find something healing, to brew a cure for the sick of Kadeth. Word is that you could trade for fermented roots in Odiz, or gather black salt-bush stems in the hills; anything like it will do.
+  Find something able to soak up water, to filter the water of Kadeth. Word is that you could gather teal drift-weed roots in the swamp, or gather violet rib-tree roots in the taiga; anything like it will do.
+  Find something proof against water, to seal the peace with gifts, or to bring the Xiuqith a gift. Word is that you could gather pink float-pad edges in the swamp, or gather blue bladder-reed roots in the swamp; anything like it will do.
+  Find something sharp, to seal the peace with gifts. Word is that you could take the spines of a jelly-skinned colossus, or gather pink scale-weed veins in the tundra; anything like it will do.
+  What really happened at Faixil?, to have the Aixexif own the burning of Hiekuthuo (somewhere to the south of the ofwex grass; you do not know where). Ways: Ask Ofnailfol, the elder of Axofif [Empathy, easy]; Search the ashes of Faixil [Intellect, fair].
+  1. ↓ Go back to the hills by the way you know (2h)
+  2. ↖ Go to Alilnax (about 16h)
+  3. ↑ Go to the Axoxef (about 7h)
+  4. ↖ Go to the road (about 8h)
+  5. ↙ Go to the road (about 18h)
+  6. ↑ Enter the aif trees (about 7h)
+  7. ← Enter the aif trees (about 5h)
+  8. ↖ Enter the alil trees (about 7h)
+  9. → Enter the aif trees (about 7h)
+  10. ↑ Walk into the ofwex grass (about 12h)
+  11. ↘ Walk into the efal moss (about 10h)
+  12. → Walk into the ofwex grass (about 12h)
+  13. ↙ Walk into the lexfal reeds (about 12h)
+  14. ↓ Walk to the ruin of Aixef by the way you know (9h)
+  15. ↗ Walk on that way (about 7h)
+  16. ⟲ Look around again (1h, 1 attention, 5 left)
+  17. Open your pack
+  18. Read your encyclopedia
+  19. Check yourself and your journal
+  20. Save
+  21. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the aif trees]
+How do you go to the aif trees?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the aif trees (walk).
+    0:00  East, across the hills (2h 20m). You are getting tired. You see wafnef grass in fruit, tel fungi in bloom, alwaix bushes in bloom, taif cacti in bloom.
+    2:20  Southeast, across the hills (3h 19m).
+    5:39  East, across the taiga (2h 31m). You are exhausted. Every step is an effort.
+    8:10  You reach the aif trees. In all, 8h 10m. You had thought it would take about 7h.
+[Day 3, hour 19 of 20, summer, cold | Milxil | Health 16/16 | Attention 5/3 | fed, exhausted | 58 days left]
+You stand among aif trees. Here and there you see vef grass. It is night, but the far sun Kilmol is up: the land lies in a amber half-light. The aif trees are half-open under the grey light. Close by, more aif trees stretch to the east, a plain of efal moss stretches to the south, and a plain of ofwex grass lies to the southeast. Also, blue-grey hills loom to the west.
+
+== SOLVE ==
+[Aif trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather aif trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 13: success)
+Your nose warns you off the aif trees: poison. You dig instead, and find roots and grubs enough to keep you going.
+(+1 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: aif trees spines (hard 6, waterproof 5, toxic 5, bitter 4, buoyant 3). Take one thing, or nothing.
+  1. Take: [uncommon] Material: aif trees spines (hard 6, waterproof 5, toxic 5, bitter 4, buoyant 3)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+You take the aif trees spines.
+
+== CHOOSE ==
+[Day 4, hour 1 of 20, summer, cold | Milxil | Health 16/16 | Attention 5/3 | fed, exhausted | 58 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Aixexif and the Xiuqith.
+  Win the trust of the Aixexif, to bring both elders to one fire, or to have the Aixexif own the burning of Hiekuthuo (Alilnax, to the northwest). Ways: Speak to the Aixexif in their tongue [Tongues, easy]; Help Alilnax first [Endurance, hard].
+  Learn the Aixexif tongue, to speak to the Aixexif in their tongue (Alilnax, to the northwest). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Listen in the market of Alilnax for days [Hearing, hard].
+  Clean the poisoned well of Alilnax, to help Alilnax first (Alilnax, to the northwest). Ways: Dig a new well upstream [Endurance, easy]; Burn the silver web-tree spines out around the well [Vigor, hard].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red whip-cacti seed-heads in the grassland, or gather pink scale-weed veins in the tundra; anything like it will do.
+  Win the trust of the Xiuqith, to bring both elders to one fire (somewhere to the south of the ofwex grass; you do not know where). Ways: Help Kadeth first [Endurance, easy]; Bring the Xiuqith a gift [Empathy, fair].
+  Clean the poisoned well of Kadeth, to help Kadeth first (somewhere to the south of the ofwex grass; you do not know where). Ways: Brew a cure for the sick of Kadeth [Intellect, easy]; Filter the water of Kadeth [Craft, easy].
+  Find something healing, to brew a cure for the sick of Kadeth. Word is that you could trade for fermented roots in Odiz, or gather black salt-bush stems in the hills; anything like it will do.
+  Find something able to soak up water, to filter the water of Kadeth. Word is that you could gather teal drift-weed roots in the swamp, or gather violet rib-tree roots in the taiga; anything like it will do.
+  Find something proof against water, to seal the peace with gifts, or to bring the Xiuqith a gift. Word is that you could gather pink float-pad edges in the swamp, or gather blue bladder-reed roots in the swamp; anything like it will do.
+  Find something sharp, to seal the peace with gifts. Word is that you could take the spines of a jelly-skinned colossus, or gather pink scale-weed veins in the tundra; anything like it will do.
+  What really happened at Faixil?, to have the Aixexif own the burning of Hiekuthuo (somewhere to the south of the ofwex grass; you do not know where). Ways: Ask Ofnailfol, the elder of Axofif [Empathy, easy]; Search the ashes of Faixil [Intellect, fair].
+  1. ← Go back to the hills by the way you know (6h)
+  2. ↖ Go to Alilnax (about 11h)
+  3. ↓ Walk into the efal moss (about 6h)
+  4. ↘ Walk into the ofwex grass (about 2.5h)
+  5. ↓ Walk to the ruin of Aixef (about 7h)
+  6. ↑ Walk on that way (about 5h)
+  7. ↗ Walk on that way (about 4h)
+  8. → Go deeper into the aif trees (about 5h)
+  9. ↙ Walk on that way (about 7h)
+  10. ⟲ Look around again (1h, 1 attention, 5 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Alilnax]
+How do you go to Alilnax?
+  1. Rush (about 8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 11h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 16h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 11h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for Alilnax (walk).
+    0:00  Northwest, across the hills (3h 19m). You see wafnef grass in fruit, tel fungi in bloom, alwaix bushes in bloom, taif cacti in bloom.
+    3:19  Spent, you lie down in the lee of a rock, rolled in your bedroll, and sleep 10 hours. (10h)
+   13:19  Northwest, across the hills (3h 19m). On the way you eat some of your rations. (+6 food)
+   16:37  Northwest, across the taiga, wading the Axoxef (3h 34m). You lose sight of anything you know: you are no longer sure where you are.
+   20:11  Northwest, across the forest, wading the Axoxef (3h 34m).
+   23:45  Northwest, through Alilnax (1h 32m). You know where you are again: the road.
+   25:16  You stop in Alilnax to eat and sleep. (7h)
+   32:16  You reach Alilnax. In all, 32h 16m (15h 16m on foot, 17h resting). You had thought it would take about 11h.
+[Day 5, hour 13 of 20, summer, mild | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 57 days left]
+A plain of lexfal reeds stretches around you. Here and there you see talmaf shrubs. The ochre sky is hidden behind cloud. The lexfal reeds are half-open under the grey light. You stand in the busy streets of Alilnax, among terraces cut into the rock. Most faces here are Aixexif: small and soft-bodied, in long hooded robes. You also see Xiuqith and Odebed among the crowd. You stand on the bank of the Axoxef. A road runs under your feet. Around you, alil trees stretch to the north, the east and the south. A little further, the silver sea shines to the north and the west, a lone figure is hurrying along to the south, and more lexfal reeds spread to the south and the northwest. Also, a stretch of violet sand spreads to the northwest, aif trees stretch to the southeast, and blue-grey hills stand to the southeast.
+
+== SOLVE ==
+[Alilnax]
+Aixexif in long hooded robes come out to meet you at the edge of Alilnax. Like all the Aixexif, they wear a token of each ancestor.
+  1. Greet them in their own words [Tongues, even odds]
+  2. Show open hands and wait [Calm, even odds]
+  3. Offer a gift from your pack [Empathy, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Tongues roll 19: epic success)
+They make you welcome in Alilnax, and someone runs to fetch the elders.
+They tell an old story: Year 0: the Aixexif built Axofif, their first home.
+
+== LOOT ==
+[Find: uncommon]
+They bring out gifts for the stranger. You find Tool: plain bedroll (+3 energy when sleeping outdoors), Supply: worn healing salve (heals 4 health, 1 left), Discovery: the way to a ruin, to the northeast and Supply: worn bitter tonic (+3 energy, 1 left). Take one thing, or nothing.
+  1. Take: [uncommon] Tool: plain bedroll (+3 energy when sleeping outdoors)
+  2. Take: [common] Supply: worn healing salve (heals 4 health, 1 left)
+  3. Take: [common] Discovery: the way to a ruin, to the northeast
+  4. Take: [common] Supply: worn bitter tonic (+3 energy, 1 left)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+Your pack is full: keep the plain bedroll, or leave it?
+
+[Your pack is full]
+You found: plain bedroll (+3 energy when sleeping outdoors).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the plain bedroll here
+  2. Take it, leave the fine bedroll (+7 energy when sleeping outdoors)
+  3. Take it, leave the ofwex grass veins (flammable 7, fibrous 7, scented 7, pigmented 4, nutritious 4)
+  4. Take it, leave the kaxtaix moss fronds (nutritious 9, hard 7, resonant 7, brittle 5, soft 5)
+  5. Take it, leave the wafnef grass veins (nutritious 8, brittle 7, flammable 6, pigmented 6, hard 5)
+  6. Take it, leave the aif trees spines (hard 6, waterproof 5, toxic 5, bitter 4, buoyant 3)
+  7. Save
+  8. Save and quit
+> 1
+You leave the plain bedroll where you found it.
+
+== CHOOSE ==
+[Day 5, hour 13 of 20, summer, mild | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Aixexif and the Xiuqith.
+  Win the trust of the Aixexif, to bring both elders to one fire, or to have the Aixexif own the burning of Hiekuthuo (right here). Ways: Speak to the Aixexif in their tongue [Tongues, easy]; Help Alilnax first [Endurance, hard].
+  Learn the Aixexif tongue, to speak to the Aixexif in their tongue (right here). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Listen in the market of Alilnax for days [Hearing, hard].
+  Clean the poisoned well of Alilnax, to help Alilnax first (right here). Ways: Dig a new well upstream [Endurance, easy]; Burn the silver web-tree spines out around the well [Vigor, hard].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red whip-cacti seed-heads in the grassland, or gather pink scale-weed veins in the tundra; anything like it will do.
+  Win the trust of the Xiuqith, to bring both elders to one fire (somewhere to the south of the ofwex grass; you do not know where). Ways: Help Kadeth first [Endurance, easy]; Bring the Xiuqith a gift [Empathy, fair].
+  Clean the poisoned well of Kadeth, to help Kadeth first (somewhere to the south of the ofwex grass; you do not know where). Ways: Brew a cure for the sick of Kadeth [Intellect, easy]; Filter the water of Kadeth [Craft, easy].
+  Find something healing, to brew a cure for the sick of Kadeth. Word is that you could trade for fermented roots in Odiz, or gather black salt-bush stems in the hills; anything like it will do.
+  Find something able to soak up water, to filter the water of Kadeth. Word is that you could gather teal drift-weed roots in the swamp, or gather violet rib-tree roots in the taiga; anything like it will do.
+  Find something proof against water, to seal the peace with gifts, or to bring the Xiuqith a gift. Word is that you could gather pink float-pad edges in the swamp, or gather blue bladder-reed roots in the swamp; anything like it will do.
+  Find something sharp, to seal the peace with gifts. Word is that you could take the spines of a jelly-skinned colossus, or gather pink scale-weed veins in the tundra; anything like it will do.
+  What really happened at Faixil?, to have the Aixexif own the burning of Hiekuthuo (somewhere to the south of the ofwex grass; you do not know where). Ways: Ask Ofnailfol, the elder of Axofif [Empathy, easy]; Search the ashes of Faixil [Intellect, fair].
+  1. ↘ Go back to the aif trees (about 14h)
+  2. ↘ Reach the hills (about 12h)
+  3. → Enter the alil trees (about 5h)
+  4. ↑ Enter the alil trees (about 4h)
+  5. ↓ Enter the alil trees (about 4h)
+  6. ↖ Walk into the xif bushes (about 6h)
+  7. ↘ Walk to the ruin of Aixef (about 20h)
+  8. ↗ Walk on that way (about 7h)
+  9. ↙ Walk on that way (about 3.5h)
+  10. ← Walk on that way (about 6h)
+  11. ↙ Follow the road southwest (about 1h)
+  12. ⟲ Look around again (1h, 1 attention, 5 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3.5h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the southwest (rush).
+    0:00  Southwest, along the road through the forest (1h 04m).
+    1:04  Southwest, along the road through the forest (1h 04m).
+    2:08  You reach the land to the southwest. In all, 2h 08m. You had thought it would take about 2.5h.
+[Day 5, hour 15 of 20, summer, mild | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 57 days left]
+Iftax spires crowd around you. Between them grow vef grass. The amber sun Fifel is setting, and the ochre sky burns at the edges. The iftax spires are half-open under the grey light. You stand on a road of packed earth. Nearby, the silver line of the sea shines to the northwest, and a wood of alil trees spreads to the east. A little further, aif trees spread to the southeast, and more iftax spires stretch to the southwest.
+
+== SOLVE ==
+[Iftax spires]
+What do you do here?
+  1. Work on what you carry
+  2. Gather vef grass
+  3. Gather iftax spires
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a buckler from the ofwex grass veins and the kaxtaix moss fronds (5h) [Craft, even odds]
+  2. Make a coil of rope from the ofwex grass veins (4h) [Craft, even odds]
+  3. Grind a lens for a spyglass from the wafnef grass veins (4h) [Intellect, poor odds]
+  4. Sew a satchel from the ofwex grass veins and the aif trees spines (5h) [Craft, even odds]
+  5. Make walking boots from the kaxtaix moss fronds and the aif trees spines (5h) [Craft, even odds]
+  6. Make a sealed vessel from the aif trees spines (4h) [Craft, even odds]
+  7. Save
+  8. Save and quit
+> 1
+(Craft roll 19: epic success)
+You make a fine buckler: blocks 4 damage from each hit.
+
+== LOOT ==
+[Find: epic]
+By the side of the way lies something. You find Discovery: whether the iftax spires are safe to eat, Food: sack of iftax spires (+18 food, unknown), Material: iftax spires husks (resonant 9, pigmented 7, nutritious 7, hard 6, dense 6) and Food: bundle of iftax spires (+8 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Discovery: whether the iftax spires are safe to eat
+  2. Take: [epic] Food: sack of iftax spires (+18 food, unknown)
+  3. Take: [epic] Material: iftax spires husks (resonant 9, pigmented 7, nutritious 7, hard 6, dense 6)
+  4. Take: [uncommon] Food: bundle of iftax spires (+8 food, unknown)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 3
+You take the iftax spires husks.
+
+== CHOOSE ==
+[Day 6, hour 0 of 20, autumn, mild | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 57 days left]
+Around you, nothing has changed. It is night, but the far sun Kilmol is up: the land lies in a amber half-light. It is autumn.
+GOAL: End the feud between the Aixexif and the Xiuqith.
+  Win the trust of the Aixexif, to bring both elders to one fire, or to have the Aixexif own the burning of Hiekuthuo (Alilnax, to the northeast). Ways: Speak to the Aixexif in their tongue [Tongues, easy]; Help Alilnax first [Endurance, hard].
+  Learn the Aixexif tongue, to speak to the Aixexif in their tongue (Alilnax, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Listen in the market of Alilnax for days [Hearing, hard].
+  Clean the poisoned well of Alilnax, to help Alilnax first (Alilnax, to the northeast). Ways: Dig a new well upstream [Endurance, easy]; Burn the silver web-tree spines out around the well [Vigor, hard].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red whip-cacti seed-heads in the grassland, or gather pink scale-weed veins in the tundra; anything like it will do.
+  Win the trust of the Xiuqith, to bring both elders to one fire (somewhere to the south of the ofwex grass; you do not know where). Ways: Help Kadeth first [Endurance, easy]; Bring the Xiuqith a gift [Empathy, fair].
+  Clean the poisoned well of Kadeth, to help Kadeth first (somewhere to the south of the ofwex grass; you do not know where). Ways: Brew a cure for the sick of Kadeth [Intellect, easy]; Filter the water of Kadeth [Craft, easy].
+  Find something healing, to brew a cure for the sick of Kadeth. Word is that you could trade for fermented roots in Odiz, or gather black salt-bush stems in the hills; anything like it will do.
+  Find something able to soak up water, to filter the water of Kadeth. Word is that you could gather teal drift-weed roots in the swamp, or gather violet rib-tree roots in the taiga; anything like it will do.
+  Find something proof against water, to seal the peace with gifts, or to bring the Xiuqith a gift. Word is that you could gather pink float-pad edges in the swamp, or gather blue bladder-reed roots in the swamp; anything like it will do.
+  Find something sharp, to seal the peace with gifts. Word is that you could take the spines of a jelly-skinned colossus, or gather pink scale-weed veins in the tundra; anything like it will do.
+  What really happened at Faixil?, to have the Aixexif own the burning of Hiekuthuo (somewhere to the south of the ofwex grass; you do not know where). Ways: Ask Ofnailfol, the elder of Axofif [Empathy, easy]; Search the ashes of Faixil [Intellect, fair].
+  1. ↗ Go back to Alilnax by the way you know (2h)
+  2. ↘ Enter the aif trees (about 7h)
+  3. ↘ Walk to the ruin of Aixef (about 16h)
+  4. ↑ Walk on that way (about 5h)
+  5. → Enter the alil trees (about 5h)
+  6. ↓ Walk on that way (about 5h)
+  7. ↙ Go deeper into the iftax spires (about 6h)
+  8. ← Walk on that way (about 2.5h)
+  9. ↖ Walk on that way (about 5h)
+  10. ↓ Follow the road south (about 1h)
+  11. ↗ Follow the road northeast by the way you know (1h)
+  12. ⟲ Look around again (1h, 1 attention, 5 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 11
+
+== CHOOSE ==
+[The way to the road to the northeast]
+How do you go to the road to the northeast?
+  1. Rush (1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (1h): as you always do
+  3. Stroll (2h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (2h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (1h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (2h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the road to the northeast (walk).
+    0:00  Northeast, along the road through the forest (1h 11m). You see alil trees, iftax spires in fruit, vef grass in fruit, fel moss.
+    1:11  You reach the road to the northeast. In all, 1h 11m.
+[Day 6, hour 1 of 20, autumn, mild | Milxil | Health 16/16 | Attention 5/5 | fed, rested | 57 days left]
+You stand among alil trees. Between them grow vef grass. It is night, but the far sun Kilmol is up: the land lies in a amber half-light. The alil trees are half-open under the grey light. You are on a worn road. Nearby, a town of the Aixexif stands to the northeast, more alil trees spread to the northeast and the southeast, and a plain of lexfal reeds lies to the northeast. Also, iftax spires stretch to the southwest and the northwest, and the glint of a river flows to the northeast. Beyond that, the silver line of the sea shines to the northwest, and a wood of aif trees spreads to the southeast.
+
+== SOLVE ==
+[Alil trees]
+What do you do here?
+  1. End the feud between the Aixexif and the Xiuqith
+  2. Gather alil trees
+  3. Win the trust of the Aixexif
+  4. Work on what you carry
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: End the feud between the Aixexif and the Xiuqith]
+In year 250 the Xiuqith burned Faixil; the roads between them are still empty. Not yet: Seal the peace with gifts: first: find something sharp. A way at the root of it, once you know why: first find out: what really happened at Faixil?.
+  1. Bring both elders to one fire (4h, hard, minor) [Presence, they know you, even odds]
+  2. Try it anyway: bring both elders to one fire (4h, very hard, minor) [Presence, poor odds]
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 1
+(Presence roll 15: success)
+It is done.
+
+== THE END ==
+The elders of the Aixexif and the Xiuqith share a fire. Traders take the old roads again; they call it your peace.
+But you never went to the root of it: the old burning of Hiekuthuo is still there.
+They will call you Peacemaker of Alilnax from now on. The title stays with this body: it helps with talking to peoples, more on this planet, most among the people who gave it.
+Your journey on this planet is over.
+DONE saga level 2 closed [] ending mended title Peacemaker of place:14,27Alilnax over True day 6
+
+=== Encyclopedia at the end of the run ===
+* Aif trees: Scaled silver web-trees; their spines fold up flat at your shadow. Grows in: jungle, taiga. Poison: never eat it.
+* Aifal flowers: Hairy ochre stone-flowers; their leaves shed a glittering dust. Grows in: grassland, hills. Seen in fruit in summer.
+* Aixef: Broken walls rise around you: you stand inside an old ruin.
+* Alex towers: Waxy violet coral towers; their seed-heads glow faintly in the shade. Grows in: forest, jungle, taiga.
+* Alil trees: Knobbled ochre bell-trees; their fronds split open to show seeds like eyes. Grows in: forest, taiga.
+* Alilnax: You stand in the busy streets of Alilnax, among terraces cut into the rock. Most faces here are Aixexif: small and soft-bodied, in long hooded robes. You also see Xiuqith and Odebed among the crowd. A town of the Aixexif, founded in year 50. The Xiuqith and Odebed live there too now.
+* Alwaix bushes: Hairy bone-white thorn-balls; their fronds rattle like dry bones. Grows in: hills, tundra. Seen in bloom in summer.
+* Efal moss: Papery teal moss-tufts; their pods are cold as ice. Grows in: jungle, swamp, tundra.
+* Fel moss: Papery gold bubble-moss; their husks split open to show seeds like eyes. Grows in: forest, swamp, tundra.
+* Fifaf: A small ring-mouthed skitterer with shifting colours; wary; active by night.
+* Iftax spires: Knobbled violet crystal spires; their husks chime when they knock together. Grows in: forest, jungle, taiga. Seen in fruit in autumn.
+* Kaxtaix moss: Glassy pink vein-moss; their fronds hum when the wind drops. Grows in: hills, mountain, peak. Its fronds: nutritious 9, hard 7, resonant 7.
+* Lexfal reeds: Velvety rust-red feather-reeds; their caps are covered in fine, stinging hairs. Grows in: grassland. Seen in bloom in summer.
+* Ofwex grass: Papery blue filaments; their veins taste of pepper on the air. Grows in: grassland. Seen in bloom in summer.
+* Taif cacti: Knobbled rust-red whip-cacti; their seed-heads taste of pepper on the air. Grows in: grassland, hills, tundra. Seen in bloom in summer.
+* Talmaf shrubs: Slick indigo pod-shrubs; their leaves drip a slow, silver water. Grows in: grassland, hills.
+* Tel fungi: Knobbled amber button-fungi; their caps hum when the wind drops. Grows in: forest, hills, tundra. Seen in bloom in summer.
+* The air of Oxaix: It smells of sulphur; there is a whistling in the air.
+* Vef grass: Knobbled bone-white hair-grass; their fronds smell of hot metal. Grows in: forest, jungle, taiga. Seen in fruit in autumn.
+* Wafnef grass: Brittle black wire-grass; their veins curl away from your hand. Grows in: hills, jungle, tundra. Seen in fruit in summer.
+* Xif bushes: Scaled black salt-bushes; their stems drip a slow, silver water. Grows in: beach, desert, hills.

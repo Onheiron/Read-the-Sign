@@ -1,0 +1,1450 @@
+READ THE SIGN
+Planet seed 5801, event seed 456.
+
+== CRADLE ==
+[In orbit above Okhoihoh]
+Your ship hangs in orbit above the planet Okhoihoh.
+Before landing, you must choose a body to wear down there. Three peoples live below:
+- The Ohoum are deep-chested and sturdy, with fine copper fur and a throat that can make any sound. They are quick with tongues, steady and tireless, but easy to overlook and unlucky.
+- The Machbuv are slender, with long jointed legs, with plates like bark and a voice that carries. They are commanding, quick to sense danger and quick, but slow of thought and loud.
+- The Ouqopoe are small and soft-bodied, with fine deep green fur and padded feet. They are silent-footed, sharp of hearing and warm to strangers, but awkward with tools and short-sighted.
+  1. Become one of the Ohoum
+  2. Become one of the Machbuv
+  3. Become one of the Ouqopoe
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[In orbit above Okhoihoh]
+You will walk among the Ohoum. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Houchom: tireless, with a deep chest, short-sighted, with a sixth sense for danger and unlucky
+  2. Uhoz: brilliant, never forgetting a face or a word, able to pick up a language in a day and easy to overlook
+  3. Ouchouz: able to smell rain a day away, unlucky, short of breath on a climb and sharp-eyed
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Okhoihoh:
+  Sun: Amoukh, white.
+  Ouma, ember-red, circles Amoukh every 9 days: the two rise and set almost together, one a little ahead of the other.
+  A day lasts 16 hours; a year, 43 days. The seasons are moderate.
+  Moons: Umaz (green), Teoke (green).
+  Gravity 0.7, light. The air is thick; the sky is deep teal.
+
+== MOVE ==
+The lander drops out of orbit toward Okhoihoh.
+You carry a ration pack from the ship. It will not last long.
+The floating striders the Ohoum keep are coughing and falling.
+Otaz, the elder of Afekhi finds you.
+The herds of Afekhi are sick, and the Ohoum live on them. Without them, Afekhi will starve before winter.
+New goal: Cure the herds of Afekhi.
+GOAL: Cure the herds of Afekhi.
+  Find something tough-fibred and hard, to fence the healthy ones away, or to fence the herds off the rust-red moss-tufts. Word is that you could gather grey-green filament stems in the hills; anything like it will do.
+  Find something healing, to treat the sick animals. Word is that you could take the living moss of a ring-mouthed drifter; anything like it will do.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths. Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv. Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv. Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue. Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+  Find something light enough to float, to bring the Machbuv a gift, or to travel with a Machbuv caravan. Word is that you could find where the amber bladder-reed pods grow, or take the gas-sac of a floating strider; anything like it will do.
+The lander's scanner picks up more:
+  The town of Afekhi to the south has to do with the way on; you do not know how far.
+  The town of Ekhah to the south has to do with the way on; you do not know how far.
+  The village of Ugukh to the south has to do with the way on; you do not know how far.
+  The village of Thuthmea to the east has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a deep teal sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, poor odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, poor odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 5: failure)
+A rough landing: the hull groans, a crate splits open, your head hits the frame.
+(-3 health)
+
+== LOOT ==
+[Find: common]
+You go through the lander's stores before you set out. You find Tool: worn coil of rope (+12% on steep climbs), Tool: worn bedroll (+2 energy when sleeping outdoors) and Supply: worn bitter tonic (+3 energy, 1 left). Take one thing, or nothing.
+  1. Take: [common] Tool: worn coil of rope (+12% on steep climbs)
+  2. Take: [common] Tool: worn bedroll (+2 energy when sleeping outdoors)
+  3. Take: [common] Supply: worn bitter tonic (+3 energy, 1 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the worn coil of rope.
+
+== CHOOSE ==
+[Day 1, hour 5 of 16, summer, cold | Houchom | Health 15/18 | Attention 5/5 | fed, rested | 60 days left]
+You walk under a roof of ezuh palms. Between them grow kheiho moss. The deep teal sky is hidden behind cloud. Rain falls, warm and faintly oily. It is summer. The ezuh palms are half-open under the grey light. The air smells of crushed pepper, and all around there is a deep, slow throb from underground. Each step lifts you a little too far, as if the ground does not want you. Around you, a winding river winds to the north.
+GOAL: Cure the herds of Afekhi.
+  Find something tough-fibred and hard, to fence the healthy ones away, or to fence the herds off the rust-red moss-tufts. Word is that you could gather grey-green filament stems in the hills; anything like it will do.
+  Find something healing, to treat the sick animals. Word is that you could take the living moss of a ring-mouthed drifter; anything like it will do.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+  Find something light enough to float, to bring the Machbuv a gift, or to travel with a Machbuv caravan. Word is that you could find where the amber bladder-reed pods grow, or take the gas-sac of a floating strider; anything like it will do.
+  1. ↑ Go to the Feutouz (about 2.5h)
+  2. ↗ Walk on that way (about 8h)
+  3. → Walk on that way (about 5h)
+  4. ↘ Walk on that way (about 9h)
+  5. ↓ Walk on that way (about 4h)
+  6. ↙ Walk on that way (about 3h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the northwest (rush).
+    0:00  Northwest, across the taiga (2h 30m).
+    2:30  Northwest, across the taiga (3h 28m).
+    5:58  You reach the land to the northwest. In all, 5h 58m. You had thought it would take about 6h.
+[Day 1, hour 11 of 16, summer, cool | Houchom | Health 15/18 | Attention 5/5 | fed, rested | 60 days left]
+You stand among ezuh palms. Here and there you see ufuz flowers. The white sun Amoukh and the ember-red sun Ouma are up in the deep teal sky, and every shape casts 2 shadows. The ezuh palms have opened wide to the light. Close by, more ezuh palms stretch to the east, ekho vines stretch to the north, and a plain of kau weed spreads to the northeast. Also, a wood of koo trees stretches to the southwest, a river flows to the north, and rust-streaked hills rise to the south.
+
+== SOLVE ==
+[Ezuh palms]
+What do you do here?
+  1. Gather ufuz flowers
+  2. Gather ezuh palms
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The ufuz flowers]
+You look the ufuz flowers over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 3: epic failure)
+The ufuz flowers sting. Your hands swell and your heart races.
+(-4 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the ezuh palms are safe to eat and Food: handful of ezuh palms (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the ezuh palms are safe to eat
+  2. Take: [common] Food: handful of ezuh palms (+4 food, unknown)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 3
+
+== CHOOSE ==
+[Day 1, hour 14 of 16, summer, freezing | Houchom | Health 11/18 | Attention 5/5 | fed, rested | 60 days left]
+Around you, nothing has changed. It is night. The green moon Umaz and the green moon Teoke are up. The ezuh palms have curled tight against the frost.
+GOAL: Cure the herds of Afekhi.
+  Find something tough-fibred and hard, to fence the healthy ones away, or to fence the herds off the rust-red moss-tufts. Word is that you could gather grey-green filament stems in the hills; anything like it will do.
+  Find something healing, to treat the sick animals. Word is that you could take the living moss of a ring-mouthed drifter; anything like it will do.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+  Find something light enough to float, to bring the Machbuv a gift, or to travel with a Machbuv caravan. Word is that you could find where the amber bladder-reed pods grow, or take the gas-sac of a floating strider; anything like it will do.
+  1. ↘ Go back to the ezuh palms (about 5h)
+  2. ↑ Go to the Feutouz (about 2.5h)
+  3. ↗ Walk on that way (about 4h)
+  4. → Walk on that way (about 6h)
+  5. ↓ Walk on that way (about 6h)
+  6. ↙ Walk on that way (about 7h)
+  7. ← Walk on that way (about 3.5h)
+  8. ↖ Walk on that way (about 3.5h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the south (stroll).
+    0:00  South, across the taiga (3h 17m). You see ezuh palms in bloom, ukh sponges in fruit, ufuz flowers in fruit, kheiho moss in bloom.
+    3:17  South, across the hills (3h 03m). You lose sight of anything you know: you are no longer sure where you are.
+    6:19  You reach the land to the south. In all, 6h 19m. You had thought it would take about 8h.
+[Day 2, hour 4 of 16, summer, cool | Houchom | Health 11/18 | Attention 5/5 | fed, rested | 60 days left]
+The ground tilts under you: rust-streaked stone, loose and sharp, with kau weed in the cracks. Between them grow oza moss. The ember-red sun Ouma rises, just ahead of Amoukh. The white sun Amoukh and the ember-red sun Ouma are up in the deep teal sky, and every shape casts 2 shadows. The kau weed have opened wide to the light. Around you, a wood of ezuh palms stretches to the north and the east, a winding river flows to the northeast, and rust-streaked hills loom to the west. A short walk away, a lone rust-streaked peak stands to the east and the south, a plain of kau weed stretches to the north, and a plain of ekho vines stretches to the north. Also, zoa grass spread to the west. On the horizon, rust-streaked mountains rise to the northeast, and a wood of koo trees stretches to the north.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather kau weed
+  2. Gather oza moss
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The kau weed]
+You look the kau weed over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 13: success)
+The kau weed are heavy with fruit: you take the best of it.
+You pack the kau weed edges: pigmented 7, toxic 6, flammable 5.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the oza moss are safe to eat, Material: oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4) and Material: kau weed edges (pigmented 7, toxic 6, flammable 5, fibrous 5, buoyant 3). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the oza moss are safe to eat
+  2. Take: [common] Material: oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  3. Take: [common] Material: kau weed edges (pigmented 7, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the oza moss caps.
+
+== CHOOSE ==
+[Day 2, hour 7 of 16, summer, cool | Houchom | Health 11/18 | Attention 5/5 | fed, rested | 60 days left]
+Done: find something tough-fibred and hard. The kau weed edges and the oza moss caps in your pack will do to fence the healthy ones away, or to fence the herds off the rust-red moss-tufts.
+Around you, nothing has changed. Clouds of drifting spores glitter in the air. The white sun Amoukh and the ember-red sun Ouma are up in the deep teal sky, and every shape casts 2 shadows.
+GOAL: Cure the herds of Afekhi.
+  Find something healing, to treat the sick animals. Word is that you could take the living moss of a ring-mouthed drifter; anything like it will do.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+  Find something light enough to float, to bring the Machbuv a gift, or to travel with a Machbuv caravan. Word is that you could find where the amber bladder-reed pods grow, or take the gas-sac of a floating strider; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the ezuh palms (northwest of your lander).
+  1. ↑ Go back to the ezuh palms (about 4h)
+  2. ↗ Go to the Feutouz (about 6h)
+  3. → Climb the peak (about 14h)
+  4. ↓ Climb the peak (about 9h)
+  5. → Enter the ezuh palms (about 6h)
+  6. ↑ Walk into the kau weed (about 7h)
+  7. ↑ Walk into the ekho vines (about 6h)
+  8. ← Walk into the zoa grass (about 20h)
+  9. ↑ Enter the koo trees (about 16h)
+  10. ↘ Walk on that way (about 7h)
+  11. ↙ Walk on that way (about 9h)
+  12. ↖ Walk on that way (about 5h)
+  13. ⟲ Look around again (1h, 1 attention, 5 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the koo trees]
+How do you go to the koo trees?
+  1. Rush (about 11h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 20h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 22h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 28h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the koo trees (walk).
+    0:00  North, across the taiga (1h 58m). You know where you are again: a way you walked before. You see a floating grazer, ezuh palms in bloom, ukh sponges in fruit, ufuz flowers in fruit, kheiho moss in bloom.
+    1:58  North, across the taiga (1h 58m). You see 6 eyeless crawlers.
+    3:55  North, across the tundra, wading the Feutouz (1h 48m).
+    5:43  Northwest, across the grassland (2h 33m). You are getting tired.
+    8:16  Northwest, across the grassland (2h 33m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food)
+   10:49  North, across the forest (2h 31m). You see 4 floating grazers.
+   13:20  You reach the koo trees. In all, 13h 20m. You had thought it would take about 16h.
+[Day 3, hour 4 of 16, summer, cool | Houchom | Health 11/18 | Attention 5/5 | fed, tired | 59 days left]
+You stand among koo trees. Between them grow uka grass. The ember-red sun Ouma rises, just ahead of Amoukh. The white sun Amoukh and the ember-red sun Ouma are up in the deep teal sky, and every shape casts 2 shadows. The koo trees have opened wide to the light. Close by, ezouz trees stretch to the east, a plain of ekho vines spreads to the north and the southeast, and a plain of zoa grass lies to the south and the west. Also, a river runs to the east, and a hie is watching you to the north.
+
+== SOLVE ==
+[Koo trees]
+What do you do here?
+  1. Gather koo trees: they could help to treat the sick animals
+  2. Hunt the hie
+  3. Gather uka grass
+  4. Work on what you carry
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[The koo trees]
+You look the koo trees over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 1: epic failure)
+The koo trees sting. Your hands swell and your heart races.
+(-4 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the koo trees are safe to eat, Discovery: whether the uka grass are safe to eat and Material: koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the koo trees are safe to eat
+  2. Take: [common] Discovery: whether the uka grass are safe to eat
+  3. Take: [common] Material: koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6) - could help to treat the sick animals
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the koo trees fronds.
+
+== CHOOSE ==
+[Day 3, hour 7 of 16, summer, cool | Houchom | Health 7/18 | Attention 5/5 | fed, tired | 59 days left]
+Done: find something healing. The koo trees fronds in your pack will do to treat the sick animals.
+Around you, nothing has changed.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+  Find something light enough to float, to bring the Machbuv a gift, or to travel with a Machbuv caravan. Word is that you could find where the amber bladder-reed pods grow, or take the gas-sac of a floating strider; anything like it will do.
+  1. ↓ Go back to the hills (about 12h)
+  2. → Go to the Feutouz (about 6h)
+  3. ↑ Walk into the ekho vines (about 5h)
+  4. ↓ Walk into the zoa grass (about 3h)
+  5. ← Walk into the zoa grass (about 4h)
+  6. ↘ Walk into the ekho vines by the way you know (3h)
+  7. ↗ Walk on that way (about 7h)
+  8. ↙ Walk on that way (about 4h)
+  9. ↖ Walk on that way (about 9h)
+  10. ⟲ Look around again (1h, 1 attention, 5 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the zoa grass]
+How do you go to the zoa grass?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the zoa grass (crawl).
+    0:00  South, across the grassland (2h 31m). You see 6 hies, 4 floating grazers, ekho vines in bloom, ouki moss in bloom, egkau bushes in fruit, oum bushes in bloom.
+    2:31  Spent, you lie down in the open and sleep 9 hours. (9h)
+   11:31  South, across the tundra (3h 14m).
+   14:46  You reach the zoa grass. In all, 14h 46m (5h 46m on foot, 9h resting). You had thought it would take about 6h.
+[Day 4, hour 6 of 16, summer, mild | Houchom | Health 7/18 | Attention 5/5 | fed, rested | 58 days left]
+A plain of zoa grass stretches around you. Here and there you see kaimoz bushes. The white sun Amoukh and the ember-red sun Ouma are up in the deep teal sky, and every shape casts 2 shadows. The zoa grass have opened wide to the light. Close by, ekho vines spread to the east, koo trees spread to the north, and more zoa grass stretch to the north and the west. Also, a wood of koo trees lies to the south, a plain of kau weed stretches to the southeast, and the glint of a river flows to the east. A short walk away, a wood of ezouz trees stretches to the east, and rust-streaked hills rise to the south and the northwest.
+
+== SOLVE ==
+[Zoa grass]
+What do you do here?
+  1. Work on what you carry
+  2. Gather zoa grass
+  3. Gather kaimoz bushes
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 19: epic success)
+You bring down something small and eat it half raw.
+(+5 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: sack of zoa grass (+14 food, unknown), Food: basket of kaimoz bushes (+12 food, unknown) and Discovery: whether the zoa grass are safe to eat. Take one thing, or nothing.
+  1. Take: [epic] Food: sack of zoa grass (+14 food, unknown)
+  2. Take: [rare] Food: basket of kaimoz bushes (+12 food, unknown)
+  3. Take: [rare] Discovery: whether the zoa grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 4, hour 9 of 16, summer, mild | Houchom | Health 7/18 | Attention 5/5 | fed, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+  Find something light enough to float, to bring the Machbuv a gift, or to travel with a Machbuv caravan. Word is that you could find where the amber bladder-reed pods grow, or take the gas-sac of a floating strider; anything like it will do.
+  1. ↑ Go back to the koo trees by the way you know (3h)
+  2. → Go to the Feutouz (about 3h)
+  3. ↖ Reach the hills (about 8h)
+  4. ↓ Reach the hills (about 7h)
+  5. → Walk into the ekho vines (about 3h)
+  6. ↓ Enter the koo trees (about 4h)
+  7. → Enter the ezouz trees (about 3.5h)
+  8. ↗ Walk on that way (about 4h)
+  9. ↘ Walk into the kau weed by the way you know (3h)
+  10. ↙ Walk on that way (about 7h)
+  11. ← Go deeper into the zoa grass (about 4h)
+  12. ⟲ Look around again (1h, 1 attention, 5 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the kau weed]
+How do you go to the kau weed?
+  1. Rush (2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (3h): as you always do
+  3. Stroll (4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the kau weed (crawl).
+    0:00  East, across the grassland (2h 31m). You see 6 hies, 4 floating grazers, ekho vines in bloom, ouki moss in bloom, egkau bushes in fruit, oum bushes in bloom.
+    2:31  Southeast, across the tundra, wading the Feutouz (3h 34m).
+    6:05  You reach the kau weed. In all, 6h 05m.
+[Day 4, hour 15 of 16, summer, freezing | Houchom | Health 7/18 | Attention 5/5 | fed, rested | 58 days left]
+The kau weed are dark shapes around you. It is night. The green moon Teoke is up. The kau weed have curled tight against the frost. The Feutouz murmurs beside you. You can make out nothing further from here.
+
+== SOLVE ==
+[Kau weed]
+What do you do here?
+  1. Work on what you carry
+  2. Gather kau weed
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Mix a salve from the koo trees fronds (4h) [Intellect, even odds]
+  2. Twist the kau weed edges into cord (3h) [Craft, even odds]
+  3. Grind the kau weed edges on the oza moss caps (3h) [Endurance, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Endurance roll 20: epic success)
+You make some powdered kau weed edges: pigmented 9, toxic 6, flammable 5.
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Food: hoard of kau weed (+25 food, unknown), Food: sack of kau weed (+18 food, unknown) and Material: kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4). Take one thing, or nothing.
+  1. Take: [legendary] Food: hoard of kau weed (+25 food, unknown)
+  2. Take: [epic] Food: sack of kau weed (+18 food, unknown)
+  3. Take: [rare] Material: kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the kau weed edges.
+
+== CHOOSE ==
+[Day 5, hour 2 of 16, summer, freezing | Houchom | Health 7/18 | Attention 5/5 | fed, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+  Find something light enough to float, to bring the Machbuv a gift, or to travel with a Machbuv caravan. Word is that you could find where the amber bladder-reed pods grow, or take the gas-sac of a floating strider; anything like it will do.
+  1. ↖ Go back to the zoa grass by the way you know (3h)
+  2. ↑ Walk on that way (about 5h)
+  3. ↗ Walk on that way (about 5h)
+  4. → Walk on that way (about 1.5h)
+  5. ↘ Walk on that way (about 5h)
+  6. ↓ Walk on that way by the way you know (4h)
+  7. ↙ Walk on that way (about 7h)
+  8. ← Walk on that way (about 2h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (4h): as you always do
+  3. Stroll (5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the south (crawl).
+    0:00  South, across the taiga (3h 32m). You see ezuh palms in bloom, koo trees in bloom, ufuz flowers in fruit, kheiho moss in bloom.
+    3:32  South, across the taiga (3h 32m). You see a floating grazer.
+    7:03  You reach the land to the south. In all, 7h 03m.
+[Day 5, hour 9 of 16, autumn, cold | Houchom | Health 7/18 | Attention 5/5 | fed, rested | 58 days left]
+Ezuh palms crowd around you. Between them grow ufuz flowers. The deep teal sky is hidden behind cloud. Snow falls, tinted the colour of the sky. It is autumn. The ezuh palms are half-open under the grey light. Close by, a river runs to the northeast.
+
+== SOLVE ==
+[Ezuh palms]
+What do you do here?
+  1. Work on what you carry
+  2. Gather ezuh palms
+  3. Gather ufuz flowers
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Mix a salve from the koo trees fronds (4h) [Intellect, even odds]
+  2. Make a fire kit from the oza moss caps and the kau weed edges (5h) [Craft, even odds]
+  3. Twist the kau weed edges into cord (3h) [Craft, even odds]
+  4. Weave the kau weed edges and the powdered kau weed edges into cloth (4h) [Agility, even odds]
+  5. Grind the powdered kau weed edges on the oza moss caps (3h) [Endurance, good odds]
+  6. Make a coil of rope from the kau weed edges (4h) [Craft, even odds]
+  7. Save
+  8. Save and quit
+> 5
+(Endurance roll 2: failure)
+It does not come out right; you put the pieces back in your pack.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5), Discovery: whether the ezuh palms are safe to eat and Food: handful of ezuh palms (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Material: ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5) - could help to bring the Machbuv a gift, or to travel with a Machbuv caravan
+  2. Take: [uncommon] Discovery: whether the ezuh palms are safe to eat
+  3. Take: [common] Food: handful of ezuh palms (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the ezuh palms husks.
+
+== CHOOSE ==
+[Day 5, hour 12 of 16, autumn, cold | Houchom | Health 7/18 | Attention 5/5 | fed, rested | 58 days left]
+Done: find something light enough to float. The ezuh palms husks in your pack will do to bring the Machbuv a gift, or to travel with a Machbuv caravan.
+Around you, nothing has changed. The ember-red sun Ouma sets, just ahead of Amoukh. The white sun Amoukh is setting, and the deep teal sky burns at the edges.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+  1. ↑ Go back to the kau weed by the way you know (3h)
+  2. ↗ Go to the Feutouz (about 3.5h)
+  3. → Walk on that way (about 4h)
+  4. ↘ Walk on that way (about 3.5h)
+  5. ↓ Walk on that way (about 5h)
+  6. ↙ Walk on that way (about 4h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the south (crawl).
+    0:00  South, across the hills (4h 13m). You are getting tired. You see kau weed, ezei weed, egkau bushes, kaimoz bushes.
+    4:13  South, across the hills (4h 13m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food) You see a floating grazer.
+    8:25  You reach the land to the south. In all, 8h 25m. You had thought it would take about 10h.
+[Day 6, hour 4 of 16, autumn, cold | Houchom | Health 7/18 | Attention 5/5 | fed, tired | 57 days left]
+You stand on a hillside of rust-streaked stone, patched with kau weed. Here and there you see oza moss. The ember-red sun Ouma rises, just ahead of Amoukh. The white sun Amoukh and the ember-red sun Ouma are up in the deep teal sky, and every shape casts 2 shadows. The kau weed have opened wide to the light. Nearby, rust-streaked mountains loom to the southwest, ezuh palms stretch to the north, and rust-streaked hills loom to the northwest. Beyond that, a lone rust-streaked peak stands to the east and the south, a plain of kau weed lies to the north, and the glint of a river runs to the northeast. On the horizon, koo trees spread to the north, and ekho vines stretch to the north.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather kau weed
+  3. Gather oza moss
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the ezuh palms husks (4h) [Craft, even odds]
+  2. Mix a salve from the koo trees fronds (4h) [Intellect, even odds]
+  3. Make a fire kit from the oza moss caps and the kau weed edges (5h) [Craft, even odds]
+  4. Twist the kau weed edges into cord (3h) [Craft, even odds]
+  5. Weave the kau weed edges and the powdered kau weed edges into cloth (4h) [Agility, even odds]
+  6. Grind the powdered kau weed edges on the oza moss caps (3h) [Endurance, good odds]
+  7. Save
+  8. Save and quit
+> 6
+(Endurance roll 11: success)
+You make some powdered powdered kau weed edges: pigmented 9, toxic 6, flammable 5.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: bundle of kau weed (+8 food, unknown), Material: oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4) and Discovery: whether the kau weed are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of kau weed (+8 food, unknown)
+  2. Take: [uncommon] Material: oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  3. Take: [common] Discovery: whether the kau weed are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the oza moss caps, or leave it?
+
+[Your pack is full]
+You found: oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the oza moss caps here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  4. Take it, leave the koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6)
+  5. Take it, leave the kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4)
+  6. Take it, leave the ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5)
+  7. Take it, leave the powdered powdered kau weed edges (pigmented 9, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  8. Save
+  9. Save and quit
+> 1
+You leave the oza moss caps where you found it.
+
+== CHOOSE ==
+[Day 6, hour 7 of 16, autumn, cold | Houchom | Health 7/18 | Attention 5/5 | fed, tired | 57 days left]
+Around you, nothing has changed.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+  1. ↑ Go back to the ezuh palms by the way you know (4h)
+  2. ↗ Go to the Feutouz (about 4h)
+  3. ↙ Climb the mountains (about 6h)
+  4. ↓ Climb the peak (about 22h)
+  5. → Climb the peak (about 28h)
+  6. ↑ Walk into the kau weed (about 8h)
+  7. ↑ Walk into the ekho vines by the way you know (11h)
+  8. ↑ Enter the koo trees by the way you know (13h)
+  9. ↘ Walk on that way (about 5h)
+  10. ← Walk on that way (about 5h)
+  11. ↖ Reach the hills (about 7h)
+  12. ⟲ Look around again (1h, 1 attention, 5 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southeast (crawl).
+    0:00  Southeast, across the hills (5h 57m). You are exhausted. Every step is an effort. You see kau weed, ezei weed, egkau bushes, kaimoz bushes.
+    5:57  Spent, you lie down in the lee of a rock.
+   13:57  You stop: while you slept, something came. In all, 13h 57m (5h 57m on foot, 8h resting).
+[Day 7, hour 5 of 16, autumn, cold | Houchom | Health 7/18 | Attention 5/5 | fed, rested | 56 days left]
+Rust-streaked stone breaks through the ground here, between clumps of kau weed. Between them grow oza moss. Around you, rust-streaked mountains stand to the southwest, their ridges sharp against the sky, a wood of ezuh palms stretches to the northeast and the northwest, and rust-streaked hills stand to the north and the west. A little further, a lone rust-streaked peak rises to the east and the south, kau weed stretch to the north, and a winding river flows to the north. On the horizon, a khioguh is stalking something to the south.
+
+== SOLVE ==
+[Woken]
+You sleep 8 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, even odds]
+  2. Slip away [Stealth, even odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Calm roll 7: neutral)
+You drive something off into the dark, and sleep no more that night.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: kau weed edges (pigmented 7, toxic 6, flammable 5, fibrous 5, buoyant 3), Food: handful of kau weed (+5 food, unknown) and Discovery: whether the kau weed are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: kau weed edges (pigmented 7, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  2. Take: [common] Food: handful of kau weed (+5 food, unknown)
+  3. Take: [common] Discovery: whether the kau weed are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the kau weed edges, or leave it?
+
+[Your pack is full]
+You found: kau weed edges (pigmented 7, toxic 6, flammable 5, fibrous 5, buoyant 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the kau weed edges here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  4. Take it, leave the koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6)
+  5. Take it, leave the kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4)
+  6. Take it, leave the ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5)
+  7. Take it, leave the powdered powdered kau weed edges (pigmented 9, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  8. Save
+  9. Save and quit
+> 1
+You leave the kau weed edges where you found it.
+
+== CHOOSE ==
+[Day 7, hour 5 of 16, autumn, cold | Houchom | Health 7/18 | Attention 5/5 | fed, rested | 56 days left]
+Around you, nothing has changed.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+  1. ↖ Go back to the hills by the way you know (3h)
+  2. ↑ Go to the Feutouz (about 12h)
+  3. ↙ Climb the mountains [they look covered in fau ferns] (about 12h)
+  4. ↓ Climb the peak (about 16h)
+  5. → Climb the peak (about 30h)
+  6. ↗ Enter the ezuh palms (about 6h)
+  7. ↖ Enter the ezuh palms (about 8h)
+  8. ↑ Walk into the kau weed (about 11h)
+  9. ↘ Walk on that way (about 5h)
+  10. ← Reach the hills (about 4h)
+  11. ⟲ Look around again (1h, 1 attention, 5 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the peak (crawl).
+    0:00  Southeast, across the hills (5h 57m). You see kheiho moss in fruit, ezei weed, egkau bushes, ukou bushes in fruit.
+    5:57  South, across the mountain (9h 43m). You lose sight of anything you know: you are no longer sure where you are. Your stomach growls. You need to eat soon.
+   15:41  South, across the mountain (9h 43m). You are starving. Your strength is going. You are getting tired. You see 8 translucent flitters.
+   25:24  You stop: you have nothing left to eat and no strength to go on. In all, 25h 24m.
+[Day 8, hour 14 of 16, autumn, bitter cold | Houchom | Health 6/16 | Attention 5/5 | starving, tired | 55 days left]
+The fau ferns are dark shapes around you. It is a black night, without a moon. The fau ferns have curled tight against the frost. Around you, rust-streaked mountains stand to the northeast and the northwest, their ridges sharp against the sky. Beyond that, a lone rust-streaked peak stands to the east and the southwest.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 12: success)
+You bring down something small and eat it half raw.
+(+4 food)
+Your stomach growls. You need to eat soon.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3), Discovery: whether the fau ferns are safe to eat and Food: handful of fau ferns (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3)
+  2. Take: [common] Discovery: whether the fau ferns are safe to eat
+  3. Take: [common] Food: handful of fau ferns (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the fau ferns caps, or leave it?
+
+[Your pack is full]
+You found: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the fau ferns caps here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  4. Take it, leave the koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6)
+  5. Take it, leave the kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4)
+  6. Take it, leave the ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5)
+  7. Take it, leave the powdered powdered kau weed edges (pigmented 9, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  8. Save
+  9. Save and quit
+> 1
+You leave the fau ferns caps where you found it.
+
+== CHOOSE ==
+[Day 9, hour 1 of 16, autumn, bitter cold | Houchom | Health 6/17 | Attention 5/5 | hungry, tired | 55 days left]
+Around you, nothing has changed.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+You are not sure where you are: the mountain, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↑ Go back to the hills (about 16h)
+  2. ↙ Climb the peak (about 3 days)
+  3. → Climb the peak (about 26h)
+  4. ↗ Climb the mountains [they look covered in fau ferns] (about 14h)
+  5. ↘ Walk on that way (about 30h)
+  6. ↓ Walk on that way (about 8h)
+  7. ← Walk on that way (about 8h)
+  8. ↖ Climb the mountains (about 12h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 2 days): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3 days): as you always do
+  3. Stroll (about 5 days): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5 days): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3 days): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the peak (crawl).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 9, hour 1 of 16, autumn, bitter cold | Houchom | Health 6/17 | Attention 5/5 | hungry, tired | 55 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 9: neutral)
+You find holds in the rock and pull yourself up.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3), Food: handful of fau ferns (+3 food, unknown) and Discovery: whether the fau ferns are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3)
+  2. Take: [common] Food: handful of fau ferns (+3 food, unknown)
+  3. Take: [common] Discovery: whether the fau ferns are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the fau ferns caps, or leave it?
+
+[Your pack is full]
+You found: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the fau ferns caps here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  4. Take it, leave the koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6)
+  5. Take it, leave the kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4)
+  6. Take it, leave the ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5)
+  7. Take it, leave the powdered powdered kau weed edges (pigmented 9, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  8. Save
+  9. Save and quit
+> 1
+You leave the fau ferns caps where you found it.
+
+== CHOOSE ==
+[Day 9, hour 3 of 16, autumn, freezing | Houchom | Health 6/17 | Attention 5/3 | hungry, exhausted | 55 days left]
+Around you, nothing has changed. The ember-red sun Ouma rises, just behind Amoukh. The white sun Amoukh is rising, and the deep teal sky burns at the edges.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+You are not sure where you are: the mountain, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↗ Go back to the mountain (about 6h)
+  2. → Climb the peak (about 16h)
+  3. ↙ Climb the peak (about 9h)
+  4. ↑ Walk on that way (about 6h)
+  5. ↘ Walk on that way (about 7h)
+  6. ↓ Walk on that way (about 9h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 10h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southeast (crawl).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 9, hour 3 of 16, autumn, freezing | Houchom | Health 6/17 | Attention 5/3 | hungry, exhausted | 55 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 13: neutral)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of fau ferns (+3 food, unknown), Discovery: whether the fau ferns are safe to eat and Material: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3). Take one thing, or nothing.
+  1. Take: [common] Food: handful of fau ferns (+3 food, unknown)
+  2. Take: [common] Discovery: whether the fau ferns are safe to eat
+  3. Take: [common] Material: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the fau ferns caps, or leave it?
+
+[Your pack is full]
+You found: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the fau ferns caps here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  4. Take it, leave the koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6)
+  5. Take it, leave the kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4)
+  6. Take it, leave the ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5)
+  7. Take it, leave the powdered powdered kau weed edges (pigmented 9, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  8. Save
+  9. Save and quit
+> 1
+You leave the fau ferns caps where you found it.
+
+== CHOOSE ==
+[Day 9, hour 5 of 16, autumn, freezing | Houchom | Health 6/17 | Attention 5/3 | hungry, exhausted | 55 days left]
+Around you, nothing has changed. The deep teal sky is hidden behind cloud. Snow falls, tinted the colour of the sky.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+You are not sure where you are: the mountain, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↑ Go back to the mountain (about 4h)
+  2. → Climb the peak (about 22h)
+  3. ↙ Climb the peak (about 12h)
+  4. ↗ Climb the mountains [they look covered in fau ferns] (about 2 days)
+  5. ↘ Walk on that way (about 9h)
+  6. ↓ Walk on that way (about 5h)
+  7. ← Walk on that way (about 8h)
+  8. ↖ Climb the mountains (about 11h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southeast (crawl).
+    0:00  Southeast, across the hills (8h 16m). You are starving. Your strength is going. You see 8 okhis, kheiho moss in fruit, khoe grass, egkau bushes, ukou bushes in fruit.
+    8:16  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   18:16  You stop: you have nothing left to eat and no strength to go on. In all, 18h 16m (8h 16m on foot, 10h resting).
+[Day 10, hour 7 of 16, autumn, cold | Houchom | Health 5/16 | Attention 5/5 | starving, rested | 54 days left]
+You stand on a hillside of rust-streaked stone, patched with kheiho moss. Here and there you see oza moss. The white sun Amoukh and the ember-red sun Ouma are up in the deep teal sky, and every shape casts 2 shadows. The kheiho moss have opened wide to the light. Around you, a lone rust-streaked peak stands to the northeast and the west, streaked with snow, and rust-streaked mountains rise to the south and the northwest.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 6: neutral)
+You bring down something small and eat it half raw.
+(+2 food)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4), Food: handful of oza moss (+4 food, unknown) and Material: kheiho moss leaves (flammable 5, brittle 5, absorbent 5, insulating 5, nutritious 5). Take one thing, or nothing.
+  1. Take: [uncommon] Material: oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  2. Take: [common] Food: handful of oza moss (+4 food, unknown)
+  3. Take: [common] Material: kheiho moss leaves (flammable 5, brittle 5, absorbent 5, insulating 5, nutritious 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the oza moss caps, or leave it?
+
+[Your pack is full]
+You found: oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the oza moss caps here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  4. Take it, leave the koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6)
+  5. Take it, leave the kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4)
+  6. Take it, leave the ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5)
+  7. Take it, leave the powdered powdered kau weed edges (pigmented 9, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  8. Save
+  9. Save and quit
+> 1
+You leave the oza moss caps where you found it.
+
+== CHOOSE ==
+[Day 10, hour 10 of 16, autumn, cold | Houchom | Health 5/17 | Attention 5/5 | hungry, rested | 54 days left]
+Around you, nothing has changed. The deep teal sky is hidden behind cloud. The kheiho moss are half-open under the grey light.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↖ Go back to the mountain (about 6h)
+  2. ↓ Climb the mountains (about 10h)
+  3. ← Climb the peak [they look covered in oza moss] (about 30h)
+  4. ↗ Climb the peak (about 14h)
+  5. ↖ Climb the mountains (about 9h)
+  6. ↑ Walk on that way (about 14h)
+  7. → Walk on that way (about 22h)
+  8. ↘ Walk on that way (about 8h)
+  9. ↙ Walk on that way (about 3.5h)
+  10. ⟲ Look around again (1h, 1 attention, 5 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southeast (crawl).
+    0:00  Southeast, across the mountain (13h 45m). You are starving. Your strength is going. You see 3 imchies, fau ferns.
+   13:45  You stop: you have nothing left to eat and no strength to go on. In all, 13h 45m.
+[Day 11, hour 8 of 16, autumn, cold | Houchom | Health 3/16 | Attention 5/5 | starving, rested | 54 days left]
+You stand on a mountainside of rust-streaked stone, patched with fau ferns. The deep teal sky is hidden behind cloud. The fau ferns are half-open under the grey light. Nearby, a lone rust-streaked peak stands to the northeast and the west, and rust-streaked mountains stand to the east, the south and the northwest. Far off, a plain of ekho vines spreads to the southeast, and a winding river winds to the west.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 11: success)
+You bring down something small and eat it half raw.
+(+4 food)
+Your stomach growls. You need to eat soon.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: sack of fau ferns (+10 food, unknown), Discovery: whether the fau ferns are safe to eat and Material: fau ferns caps (brittle 8, pigmented 8, soft 7, insulating 7, resonant 4). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of fau ferns (+10 food, unknown)
+  2. Take: [rare] Discovery: whether the fau ferns are safe to eat
+  3. Take: [rare] Material: fau ferns caps (brittle 8, pigmented 8, soft 7, insulating 7, resonant 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the fau ferns caps, or leave it?
+
+[Your pack is full]
+You found: fau ferns caps (brittle 8, pigmented 8, soft 7, insulating 7, resonant 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the fau ferns caps here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  4. Take it, leave the koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6)
+  5. Take it, leave the kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4)
+  6. Take it, leave the ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5)
+  7. Take it, leave the powdered powdered kau weed edges (pigmented 9, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  8. Save
+  9. Save and quit
+> 1
+You leave the fau ferns caps where you found it.
+
+== CHOOSE ==
+[Day 11, hour 11 of 16, autumn, freezing | Houchom | Health 3/17 | Attention 5/5 | hungry, rested | 54 days left]
+Around you, nothing has changed. Clouds of drifting spores glitter in the air. The white sun Amoukh is setting, and the deep teal sky burns at the edges. The fau ferns have curled tight against the frost.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+You are not sure where you are: the mountain, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↖ Go back to the hills (about 4h)
+  2. ↗ Climb the peak (about 8h)
+  3. ← Climb the peak (about 12h)
+  4. ↑ Walk on that way (about 24h)
+  5. → Climb the mountains (about 2.5h)
+  6. ↘ Walk on that way (about 20h)
+  7. ↓ Climb the mountains (about 9h)
+  8. ↙ Walk on that way (about 28h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 26h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 28h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southeast (crawl).
+    0:00  Southeast, across the mountain (13h 45m). You are starving. Your strength is going. You are getting tired. You see fau ferns.
+   13:45  You stop: you have nothing left to eat and no strength to go on. In all, 13h 45m.
+[Day 12, hour 9 of 16, autumn, cold | Houchom | Health 3/16 | Attention 5/5 | starving, tired | 53 days left]
+Rust-streaked stone breaks through the ground here, between clumps of fau ferns. The white sun Amoukh and the ember-red sun Ouma are up in the deep teal sky, and every shape casts 2 shadows. The fau ferns have opened wide to the light. Nearby, rust-streaked mountains rise to the east and the south. A short walk away, a lone rust-streaked peak stands to the north and the west. On the horizon, ekho vines stretch to the southeast.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 12: success)
+You bring down something small and eat it half raw.
+(+4 food)
+Your stomach growls. You need to eat soon.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: basket of fau ferns (+7 food, unknown), Food: bundle of fau ferns (+5 food, unknown) and Material: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of fau ferns (+7 food, unknown)
+  2. Take: [uncommon] Food: bundle of fau ferns (+5 food, unknown)
+  3. Take: [uncommon] Material: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the fau ferns caps, or leave it?
+
+[Your pack is full]
+You found: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the fau ferns caps here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  4. Take it, leave the koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6)
+  5. Take it, leave the kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4)
+  6. Take it, leave the ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5)
+  7. Take it, leave the powdered powdered kau weed edges (pigmented 9, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  8. Save
+  9. Save and quit
+> 1
+You leave the fau ferns caps where you found it.
+
+== CHOOSE ==
+[Day 12, hour 12 of 16, autumn, freezing | Houchom | Health 3/17 | Attention 5/5 | hungry, tired | 53 days left]
+Around you, nothing has changed. The ember-red sun Ouma sets, just ahead of Amoukh. The white sun Amoukh is setting, and the deep teal sky burns at the edges. The fau ferns have curled tight against the frost.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+You are not sure where you are: the mountain, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↖ Go back to the mountain (about 11h)
+  2. ↑ Climb the peak (about 12h)
+  3. ← Climb the peak (about 2 days)
+  4. ↘ Walk into the ekho vines (about 22h)
+  5. ↗ Walk on that way (about 5h)
+  6. → Climb the mountains (about 2 days)
+  7. ↓ Climb the mountains (about 12h)
+  8. ↙ Walk on that way (about 8h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the ekho vines]
+How do you go to the ekho vines?
+  1. Rush (about 16h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 22h): as you always do
+  3. Stroll (about 30h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 32h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 22h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the ekho vines (crawl).
+    0:00  East, across the mountain (9h 43m). You are exhausted. Every step is an effort. You see fau ferns.
+    9:43  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   19:43  You stop: you have nothing left to eat and no strength to go on. In all, 19h 43m (9h 43m on foot, 10h resting).
+[Day 14, hour 0 of 16, autumn, bitter cold | Houchom | Health 2/16 | Attention 5/5 | starving, rested | 52 days left]
+You feel your way through fau ferns in the dark. It is night. The green moon Umaz is up. Around you, rust-streaked mountains rise to the east and the south, and rust-streaked hills rise to the southeast. Beyond that, a lone rust-streaked peak stands to the north and the west, and a plain of ekho vines lies to the southeast. Far off, a wood of ekh fungi lies to the southeast.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 6: neutral)
+You bring down something small and eat it half raw.
+(+2 food)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3), Food: handful of fau ferns (+3 food, unknown) and Discovery: whether the fau ferns are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3)
+  2. Take: [common] Food: handful of fau ferns (+3 food, unknown)
+  3. Take: [common] Discovery: whether the fau ferns are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the fau ferns caps, or leave it?
+
+[Your pack is full]
+You found: fau ferns caps (brittle 7, pigmented 7, soft 6, insulating 6, resonant 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the fau ferns caps here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the oza moss caps (pigmented 6, toxic 6, hard 5, absorbent 5, sharp 4)
+  4. Take it, leave the koo trees fronds (absorbent 8, resonant 8, healing 8, nutritious 7, pigmented 6)
+  5. Take it, leave the kau weed edges (pigmented 8, toxic 7, flammable 6, fibrous 6, buoyant 4)
+  6. Take it, leave the ezuh palms husks (pigmented 7, soft 6, insulating 6, buoyant 6, sweet 5)
+  7. Take it, leave the powdered powdered kau weed edges (pigmented 9, toxic 6, flammable 5, fibrous 5, buoyant 3)
+  8. Save
+  9. Save and quit
+> 1
+You leave the fau ferns caps where you found it.
+
+== CHOOSE ==
+[Day 14, hour 3 of 16, autumn, bitter cold | Houchom | Health 2/17 | Attention 5/5 | hungry, rested | 52 days left]
+Around you, nothing has changed.
+GOAL: Cure the herds of Afekhi.
+  What makes the herds of Afekhi sick?, to fence the herds off the rust-red moss-tufts, or to ask along the old grazing paths (somewhere to the south of the ezuh palms; you do not know where). Ways: Walk the pastures and look at what they eat [Perception, fair]; Ask Ukhez, the herder of Ekhah [Presence, hard].
+  Why do the herds of Afekhi graze there at all?, to win back the old pastures from the Machbuv (somewhere to the south of the ezuh palms; you do not know where). Ways: Ask along the old grazing paths [Instinct, fair]; Ask Ozukh, the herder of Ugukh [Empathy, hard].
+  Win the trust of the Machbuv, to win back the old pastures from the Machbuv (somewhere to the east of the ezuh palms; you do not know where). Ways: Speak to the Machbuv in their tongue [Tongues, easy]; Bring the Machbuv a gift [Empathy, hard].
+  Learn the Machbuv tongue, to speak to the Machbuv in their tongue (somewhere to the east of the ezuh palms; you do not know where). Ways: Listen in the market of Thuthmea for days [Hearing, easy]; Travel with a Machbuv caravan [Presence, fair].
+You are not sure where you are: the mountain, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ← Go back to the mountain (about 12h)
+  2. ↘ Reach the hills (about 6h)
+  3. ↑ Climb the peak (about 16h)
+  4. ← Climb the peak (about 20h)
+  5. ↘ Walk into the ekho vines (about 5h)
+  6. ↘ Enter the ekh fungi (about 12h)
+  7. ↗ Walk on that way (about 8h)
+  8. → Climb the mountains (about 10h)
+  9. ↓ Climb the mountains (about 20h)
+  10. ↙ Walk on that way (about 22h)
+  11. ↖ Walk on that way (about 6h)
+  12. ⟲ Look around again (1h, 1 attention, 5 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 28h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 30h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the mountains (crawl).
+    0:00  South, across the mountain (9h 43m). You are starving. Your strength is going. You see fau ferns.
+    9:43  You stop: you have nothing left to eat and no strength to go on. In all, 9h 43m.
+[Day 14, hour 13 of 16, autumn, bitter cold | Houchom | Health 1/16 | Attention 5/5 | starving, rested | 51 days left]
+You feel your way through fau ferns in the dark. It is a black night, without a moon. Nearby, rust-streaked mountains loom to the northeast, the south and the west, and rust-streaked hills rise to the east. Beyond that, a lone rust-streaked peak rises to the north, and khao reeds spread to the southeast.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 3: failure)
+You chase shadows for hours and come back empty-handed.
+There is nothing left in you. You lie down by the way and do not get up again.
+(-1 health) (-1 energy)
+Your journey on this planet is over.
+DONE saga level 3 closed [] ending None title None over True day 15
+
+=== Encyclopedia at the end of the run ===
+* Egkau bushes: Brittle ochre salt-bushes; their leaves click softly against each other. Grows in: beach, grassland, hills. Seen in fruit in summer.
+* Ekh fungi: Waxy rust-red umbrella fungi; their leaves are warm to the touch. Grows in: forest, jungle, taiga.
+* Ekho vines: Velvety amber thread-vines; their fronds drip a slow, silver water. Grows in: forest, grassland. Seen in bloom in summer.
+* Emzio: A medium floating grazer with shifting colours; wary; active by day.
+* Ezei weed: Waxy pink scale-weed; their husks taste of pepper on the air. Grows in: forest, hills.
+* Ezouz trees: Brittle gold stalk-trees; their edges curl away from your hand. Grows in: forest, jungle.
+* Ezuh palms: Velvety violet bladder-palms; their husks fold up flat at your shadow. Grows in: taiga. Seen in bloom in summer.
+* Fau ferns: Velvety ochre frost-ferns; their caps rattle like dry bones. Grows in: hills, mountain.
+* Hie: A small eyeless crawler with glass scales; wary; active by day.
+* Imchie: A small translucent crawler with wet blue skin; skittish; active by day and night.
+* Kaimoz bushes: Scaled pale green thorn-balls; their seed-heads shiver at loud sounds. Grows in: hills, tundra.
+* Kau weed: Papery rust-red ribbon-weed; their edges spark when you brush them. Grows in: forest, hills, tundra. Its edges: pigmented 7, toxic 6, flammable 5.
+* Khao reeds: Glassy scarlet feather-reeds; their stems drip a slow, silver water. Grows in: grassland, jungle.
+* Kheiho moss: Papery amber jelly-moss; their leaves spark when you brush them. Grows in: hills, taiga. Seen in bloom in summer. Seen in fruit in autumn.
+* Khioguh: A medium ring-mouthed drifter with a coat of living moss; aggressive; active by day.
+* Khoe grass: Knobbled grey-green filaments; their stems hum when the wind drops. Grows in: hills.
+* Koo trees: Spongy blue spiral trunks; their fronds chime when they knock together. Grows in: forest, jungle, taiga. Seen in bloom in summer.
+* Okhi: A small translucent flitter with glass scales; wary; active by night.
+* Ouki moss: Hairy rust-red moss-tufts; their tips shed a glittering dust. Grows in: forest, grassland. Seen in bloom in summer.
+* Oum bushes: Glassy pink husk-bushes; their roots are covered in fine, stinging hairs. Grows in: grassland, tundra. Seen in bloom in summer.
+* Ouzukh lichen: Rubbery indigo rock-blisters; their caps shed a glittering dust. Grows in: hills.
+* Oza moss: Glassy pale green crust-moss; their caps change colour as you pass. Grows in: hills, peak.
+* The air of Okhoihoh: It smells of crushed pepper; there is a deep, slow throb from underground.
+* Ufuz flowers: Brittle indigo cup-flowers; their caps are warm to the touch. Grows in: jungle, taiga. Seen in fruit in summer.
+* Uka grass: Waxy silver wire-grass; their pods crawl with tiny six-legged things. Grows in: forest.
+* Ukh sponges: Knobbled rust-red pillar-sponges; their fronds spark when you brush them. Grows in: forest, jungle, taiga. Seen in fruit in summer.
+* Ukou bushes: Waxy rust-red claw-bushes; their leaves hum when the wind drops. Grows in: desert, hills. Seen in fruit in autumn.
+* Zoa grass: Waxy amber hair-grass; their edges taste of pepper on the air. Grows in: forest, tundra.

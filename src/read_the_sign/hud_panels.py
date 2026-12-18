@@ -346,7 +346,17 @@ def avatar_rows(ws, width: int) -> list[Row]:
     titles = ws.titles()
     if titles:
         rows.append(_rule("Titles", width))
-        rows += [[("✦ ", "a"), (t.name, "b"), (f"  helps with {_title_help(t)}", "d")] for t in titles]
+        from .titles import BAD
+
+        rows += [[("✦ ", "a"), (t.name, "b"), (f"  helps with {_title_help(t)}", "d")] if t.tag not in BAD else
+                 [("✗ ", "Mk"), (t.name, "b"), ("  held against you by those who know it", "d")] for t in titles]
+        rows.append([])
+    known = [(int(p), n) for p, n in st.standing.items() if n and ws.world.cultures and int(p) < len(ws.world.cultures)]
+    if known:  # how each people takes you (deeds.py)
+        rows.append(_rule("How peoples take you", width))
+        words = {-3: "hate you", -2: "will not have you", -1: "distrust you", 1: "welcome you", 2: "trust you", 3: "call you one of their own"}
+        rows += [[("● " if n > 0 else "○ ", "g" if n > 0 else "Mk"), (str(ws.world.cultures[p].name), "U"), (f"  {words[n]}", "d")]
+                 for p, n in sorted(known)]
         rows.append([])
     hands = items.held(st.inventory)
     rows.append(_rule("Hands", width))

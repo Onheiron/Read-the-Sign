@@ -1,0 +1,1910 @@
+READ THE SIGN
+Planet seed 3796, event seed 2170.
+
+== CRADLE ==
+[In orbit above Sazaichuch]
+Your ship hangs in orbit above the planet Sazaichuch.
+Before landing, you must choose a body to wear down there. Three peoples live below:
+- The Fuathy are tall and thin-boned, with a coat of blue-black bristles and a straight, unflinching gaze. They are bold, keen-nosed and patient and watchful, but dull of hearing and cold to others.
+- The Fovachaich are broad and heavy, with plates like bark and quick, darting eyes. They are sharp-minded, strong and long of memory, but dull of smell and short-sighted.
+- The Aidasod are low and narrow, with smooth blue-black skin and a crest that rises when they speak. They are commanding, silent-footed and warm to strangers, but quick to tire and timid.
+  1. Become one of the Fuathy
+  2. Become one of the Fovachaich
+  3. Become one of the Aidasod
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[In orbit above Sazaichuch]
+You will walk among the Fuathy. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Ulai: built like a cart-ox, half deaf, able to smell rain a day away and with a mind like a held breath
+  2. Thyffe: quick to tire, fast as a thrown stone, with eyes that miss nothing and forgetful
+  3. Aisokh: quick to tire, half deaf, brilliant and never forgetting a face or a word
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Sazaichuch:
+  Sun: Zychlai, ember-red.
+  Khesai, a far golden sun, drifts around the sky once a year: for part of the year it lights the night.
+  A day lasts 16 hours; a year, 49 days. The axis is steep: long summer days, long winter nights.
+  Moons: Lochye (gold), Chykh (white).
+  Gravity 1.2, close to what you know. The air is thin; the sky is pale green.
+
+== MOVE ==
+The lander drops out of orbit toward Sazaichuch.
+You carry a ration pack from the ship. It will not last long.
+The bridge near Gaese fell in the spring flood; Gaese is cut off.
+Saichomeg, the elder of Gaese finds you.
+Gaese is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.
+New goal: Rebuild the bridge over the Aifoyze.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of. Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town. Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts. Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood. Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks. Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+The lander's scanner picks up more:
+  The village of Gaese to the southwest has to do with the way on; you do not know how far.
+  The village of Xofu to the northeast has to do with the way on; you do not know how far.
+  A place in the grassland to the east has to do with the way on; you do not know how far.
+  A place in the grassland to the southwest has to do with the way on; you do not know how far.
+  A place in the grassland to the southwest has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a pale green sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, poor odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 19: epic success)
+A perfect landing, and the hold opens without a scratch.
+
+== LOOT ==
+[Find: rare]
+You go through the lander's stores before you set out. You find Tool: sturdy lantern (+2 sight at night), Tool: sturdy bedroll (+5 energy when sleeping outdoors) and Supply: plain bitter tonic (+5 energy, 1 left). Take one thing, or nothing.
+  1. Take: [rare] Tool: sturdy lantern (+2 sight at night)
+  2. Take: [rare] Tool: sturdy bedroll (+5 energy when sleeping outdoors)
+  3. Take: [uncommon] Supply: plain bitter tonic (+5 energy, 1 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sturdy lantern.
+
+== CHOOSE ==
+[Day 1, hour 5 of 16, autumn, cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+Zath clover cover the ground around you. Between them grow thethkho flowers. The pale green sky is hidden behind cloud. It is autumn. The zath clover are half-open under the grey light. The air smells of crushed pepper, and all around there is nothing at all, a silence that presses on your ears. Around you, more zath clover stretch to the north and the east, sufa moss spread to the southeast, and a wood of usai trees stretches to the southwest. Also, a river winds to the northeast. Beyond that, a lone rust-streaked peak rises to the south, rust-streaked mountains loom to the southwest, and a lake glitters to the northeast. Also, a stretch of black glass grit stretches to the north, theulu trees stretch to the northwest, and rust-streaked hills stand to the southeast.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+  1. ↗ Go to the Lekhlach (about 1.5h)
+  2. ↘ Reach the hills (about 9h)
+  3. ↓ Climb the peak (about 24h)
+  4. ↙ Climb the mountains (about 12h)
+  5. ↘ Walk into the sufa moss (about 8h)
+  6. ↙ Enter the usai trees (about 4h)
+  7. ↖ Enter the theulu trees (about 6h)
+  8. ↑ Walk into the thethkho flowers (about 16h)
+  9. → Go deeper into the zath clover (about 2.5h)
+  10. ← Walk on that way (about 6h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the theulu trees]
+How do you go to the theulu trees?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the theulu trees (walk).
+    0:00  Northwest, across the grassland (2h 33m). You see zath clover, thath grass in fruit, thethkho flowers, zach bushes.
+    2:33  Northwest, across the forest (3h 34m).
+    6:07  You reach the theulu trees. In all, 6h 07m. You had thought it would take about 6h.
+[Day 1, hour 11 of 16, autumn, cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+Theulu trees crowd around you. Here and there you see sufa moss. The far sun Khesai rises: a point of light too bright to look at. The ember-red sun Zychlai is setting, and the pale green sky burns at the edges. The theulu trees are half-open under the grey light. Nearby, zath clover spread to the east, lou trees stretch to the northeast, and more theulu trees spread to the south. Also, usai trees spread to the southwest. A short walk away, sufa moss stretch to the south, and a river runs to the east.
+
+== SOLVE ==
+[Theulu trees]
+What do you do here?
+  1. Gather theulu trees
+  2. Gather sufa moss
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The theulu trees]
+You look the theulu trees over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 12: neutral)
+You pack the theulu trees husks: dense 6, pigmented 6, buoyant 5.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the theulu trees are safe to eat, Material: theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5) and Food: handful of theulu trees (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the theulu trees are safe to eat
+  2. Take: [common] Material: theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  3. Take: [common] Food: handful of theulu trees (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the theulu trees husks.
+
+== CHOOSE ==
+[Day 1, hour 14 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+Around you, nothing has changed. It is night, but the far sun Khesai is up: the land lies in a golden half-light. The theulu trees have curled tight against the frost.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+  1. ↘ Go back to the zath clover (about 5h)
+  2. ↑ Walk on that way (about 4h)
+  3. ↗ Walk on that way (about 6h)
+  4. → Walk on that way (about 4h)
+  5. ↓ Walk on that way (about 7h)
+  6. ↙ Walk on that way (about 8h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  Southwest, across the forest (3h 34m). You lose sight of anything you know: you are no longer sure where you are. You see theulu trees, thue fungi, sufa moss in fruit, thath grass in fruit.
+    3:34  You stop: something off the path catches your eye. In all, 3h 34m.
+[Day 2, hour 2 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+You walk under a roof of theulu trees, stiff with frost. Between them grow sufa moss. It is night, but the far sun Khesai is up: the land lies in a golden half-light. Close by, zath clover spread to the east, and more theulu trees stretch to the northwest.
+
+== SOLVE ==
+[Something off the path]
+Something catches the light a little way off the path.
+  1. Search for it (2h) [Perception, poor odds]
+  2. Leave it
+  3. Save
+  4. Save and quit
+> 2
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: basket of theulu trees (+10 food, unknown), Material: theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5) and Food: handful of theulu trees (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of theulu trees (+10 food, unknown)
+  2. Take: [common] Material: theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  3. Take: [common] Food: handful of theulu trees (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the theulu trees husks.
+
+== CHOOSE ==
+[Day 2, hour 2 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the theulu trees, somewhere within 2h of where you think. The last place you were sure of was the theulu trees (northwest of your lander).
+  1. ↗ Go back to the theulu trees (about 3h)
+  2. → Walk into the zath clover (about 3h)
+  3. ↑ Walk on that way (about 9h)
+  4. ↘ Walk on that way (about 6h)
+  5. ↓ Walk on that way (about 5h)
+  6. ↙ Walk on that way (about 8h)
+  7. ← Walk on that way (about 10h)
+  8. ↖ Go deeper into the theulu trees (about 14h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  Southwest, across the taiga (3h 34m). You are getting tired. You see usai trees, khe spires, fuchu weed, thye reeds.
+    3:34  Southwest, across the taiga (4h 57m). You are exhausted. Every step is an effort. You see 7 glowing skitterers.
+    8:31  You reach the land to the southwest. In all, 8h 31m. You had thought it would take about 8h.
+[Day 2, hour 11 of 16, autumn, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 60 days left]
+Usai trees crowd around you, stiff with frost. Between them grow thye reeds. The ember-red sun Zychlai is setting, and the pale green sky burns at the edges. The usai trees have curled tight against the frost. Nearby, more usai trees stretch to the east, and rust-streaked hills stand to the southeast and the southwest. A short walk away, rust-streaked mountains rise to the south.
+
+== SOLVE ==
+[Usai trees]
+What do you do here?
+  1. Gather thye reeds: they could help to travel with a Fovachaich caravan
+  2. Gather usai trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, good odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 14: epic success)
+You find usai trees and watch a small creature eat them first. Safe. You eat your fill.
+(+5 food)
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Food: hoard of usai trees (+15 food), Material: usai trees husks (dense 8, warm 8, hard 6, buoyant 5, healing 5) and Food: sack of usai trees (+10 food). Take one thing, or nothing.
+  1. Take: [legendary] Food: hoard of usai trees (+15 food)
+  2. Take: [epic] Material: usai trees husks (dense 8, warm 8, hard 6, buoyant 5, healing 5)
+  3. Take: [epic] Food: sack of usai trees (+10 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the hoard of usai trees.
+
+== CHOOSE ==
+[Day 2, hour 13 of 16, autumn, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 59 days left]
+Around you, nothing has changed. It is night, but the far sun Khesai is up: the land lies in a golden half-light.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the usai trees, somewhere within 4h of where you think. The last place you were sure of was the theulu trees (northwest of your lander).
+  1. ↗ Go back to the theulu trees (about 4h)
+  2. ↑ Walk on that way (about 7h)
+  3. → Walk on that way (about 3.5h)
+  4. ↘ Walk on that way (about 4h)
+  5. ↓ Walk on that way (about 2.5h)
+  6. ↙ Walk on that way (about 12h)
+  7. ← Walk on that way (about 8h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the theulu trees]
+How do you go to the theulu trees?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the theulu trees (stroll).
+    0:00  Northeast, across the taiga (4h 38m). You pick usai trees as you go, and eat. You see usai trees, khe spires, fuchu weed, thye reeds.
+    4:38  Spent, you lie down under the trees and sleep 10 hours. (10h)
+   14:38  Northeast, across the forest (4h 38m).
+   19:16  You reach the theulu trees. In all, 19h 16m (9h 16m on foot, 10h resting). You had thought it would take about 6h.
+[Day 4, hour 0 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 59 days left]
+Theulu trees crowd around you, stiff with frost. Here and there you see sufa moss. It is night, but the far sun Khesai is up: the land lies in a golden half-light. The theulu trees have curled tight against the frost. Nothing else stands out.
+
+== SOLVE ==
+[Theulu trees]
+What do you do here?
+  1. Gather theulu trees
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The theulu trees]
+You look the theulu trees over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 10: neutral)
+You pack the theulu trees husks: dense 6, pigmented 6, buoyant 5.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of theulu trees (+4 food, unknown), Material: theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5) and Discovery: whether the theulu trees are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of theulu trees (+4 food, unknown)
+  2. Take: [common] Material: theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  3. Take: [common] Discovery: whether the theulu trees are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the theulu trees husks.
+
+== CHOOSE ==
+[Day 4, hour 3 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 59 days left]
+Around you, nothing has changed. The far sun Khesai sets: a point of light too bright to look at. Night has fallen; you can barely see.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the theulu trees, somewhere within 6h of where you think. The last place you were sure of was the theulu trees (northwest of your lander).
+  1. ↙ Go back to the usai trees (about 7h)
+  2. ↑ Walk on that way (about 1.5h)
+  3. ↗ Walk on that way (about 6h)
+  4. → Walk on that way (about 7h)
+  5. ↘ Walk on that way (about 6h)
+  6. ↓ Walk on that way (about 3.5h)
+  7. ← Walk on that way (about 2h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the land to the east]
+How do you go to the land to the east?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the east (walk).
+    0:00  East, across the forest (2h 31m). You see 3 jelly-skinned grazers, theulu trees, lou trees, sufa moss in fruit, thath grass in fruit.
+    2:31  You stop: you lose your way. In all, 2h 31m.
+[Day 4, hour 6 of 16, autumn, cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 58 days left]
+You stand among theulu trees. Between them grow sufa moss. The ember-red sun Zychlai hangs in a pale green sky. The theulu trees have opened wide to the light. Nearby, a plain of zath clover lies to the east, more theulu trees spread to the north, and sufa moss spread to the southeast. A short walk away, the glint of a river flows to the east, a akhe is pacing slowly to the northeast, and rust-streaked hills stand to the south.
+
+== SOLVE ==
+[Lost]
+The trees close in and every way looks the same. You are no longer sure where you are.
+  1. Read the light [Intellect, poor odds]
+  2. Find your own tracks [Memory, even odds]
+  3. Climb high and look [Agility, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Agility roll 2: failure)
+You walk in circles for hours and come out somewhere you do not know.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: basket of zath clover (+12 food, unknown), Discovery: whether the thethkho flowers are safe to eat and Discovery: whether the zath clover are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of zath clover (+12 food, unknown)
+  2. Take: [common] Discovery: whether the thethkho flowers are safe to eat
+  3. Take: [common] Discovery: whether the zath clover are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 4, hour 10 of 16, autumn, cold | Ulai | Health 17/17 | Attention 7/7 | fed, tired | 58 days left]
+Around you, nothing has changed. The ember-red sun Zychlai hangs in a pale green sky. The zath clover have opened wide to the light.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the zath clover, somewhere within 8h of where you think. The last place you were sure of was the theulu trees (northwest of your lander).
+  1. ↙ Go back to the theulu trees (about 8h)
+  2. ↓ Go to the Lekhlach (about 5h)
+  3. ↑ Enter the lou trees (about 5h)
+  4. ↗ Walk on that way (about 9h)
+  5. → Go deeper into the zath clover (about 1h)
+  6. ↘ Walk on that way (about 5h)
+  7. ← Walk on that way (about 8h)
+  8. ↖ Walk on that way (about 8h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the southeast (hunt).
+    0:00  Southeast, across the grassland (2h 33m). You see zath clover, thath grass in fruit, thethkho flowers, thothaith plants.
+    2:33  You reach the land to the southeast. In all, 2h 33m. You had thought it would take about 5h.
+[Day 4, hour 13 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, tired | 58 days left]
+You wade through zath clover, stiff with frost. Between them grow thethkho flowers. The far sun Khesai rises: a point of light too bright to look at. It is night, but the far sun Khesai is up: the land lies in a golden half-light. The zath clover have curled tight against the frost. Nearby, more zath clover spread to the east, the south and the west, a stretch of black glass grit spreads to the north, and a wood of lou trees spreads to the northwest. Also, the glint of a river winds to the south. A little further, the milky green line of the sea shines to the north.
+
+== SOLVE ==
+[Zath clover]
+What do you do here?
+  1. Look for food
+  2. Gather zath clover
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, good odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 2: failure)
+You find nothing you dare to eat here.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of zath clover (+5 food, unknown) and Material: zath clover spines (flammable 7, toxic 7, bitter 5, brittle 4, sweet 4). Take one thing, or nothing.
+  1. Take: [common] Food: handful of zath clover (+5 food, unknown)
+  2. Take: [common] Material: zath clover spines (flammable 7, toxic 7, bitter 5, brittle 4, sweet 4)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 2
+Your pack is full: keep the zath clover spines, or leave it?
+
+[Your pack is full]
+You found: zath clover spines (flammable 7, toxic 7, bitter 5, brittle 4, sweet 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the zath clover spines here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the zath clover spines where you found it.
+
+== CHOOSE ==
+[Day 4, hour 15 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 58 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the zath clover, somewhere within 8h of where you think. The last place you were sure of was the theulu trees (northwest of your lander).
+  1. ↖ Go back to the zath clover (about 2h)
+  2. ↓ Go to the Lekhlach (about 3h)
+  3. ↑ Walk into the thethkho flowers (about 5h)
+  4. ↖ Enter the lou trees (about 2h)
+  5. ↗ Walk on that way (about 3.5h)
+  6. → Go deeper into the zath clover (about 1h)
+  7. ↘ Walk on that way (about 5h)
+  8. ↙ Walk on that way (about 4h)
+  9. ← Go deeper into the zath clover (about 1h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 11
+
+[Pack 6/6, food bag 2/6 | fed, exhausted | Health 17]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - sturdy lantern (+2 sight at night)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - hoard of usai trees (+15 food)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  1. Eat the plain travel rations
+  2. Eat the hoard of usai trees
+  3. Hold the sturdy lantern
+  4. Throw away the plain travel rations
+  5. Throw away the sturdy lantern
+  6. Throw away the theulu trees husks
+  7. Throw away the theulu trees husks
+  8. Throw away the theulu trees husks
+  9. Throw away the hoard of usai trees
+  10. Throw away the theulu trees husks
+  11. Throw away the theulu trees husks
+  12. Close the pack
+  13. Save
+  14. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 2/6 | fed, exhausted | Health 17]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - sturdy lantern (+2 sight at night)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - hoard of usai trees (+15 food)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  1. Eat the plain travel rations
+  2. Eat the hoard of usai trees
+  3. Hold the sturdy lantern
+  4. Throw away the plain travel rations
+  5. Throw away the sturdy lantern
+  6. Throw away the theulu trees husks
+  7. Throw away the theulu trees husks
+  8. Throw away the theulu trees husks
+  9. Throw away the hoard of usai trees
+  10. Throw away the theulu trees husks
+  11. Throw away the theulu trees husks
+  12. Close the pack
+  13. Save
+  14. Save and quit
+> 12
+
+== CHOOSE ==
+[Day 4, hour 15 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 58 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the zath clover, somewhere within 8h of where you think. The last place you were sure of was the theulu trees (northwest of your lander).
+  1. ↖ Go back to the zath clover (about 2h)
+  2. ↓ Go to the Lekhlach (about 3h)
+  3. ↑ Walk into the thethkho flowers (about 5h)
+  4. ↖ Enter the lou trees (about 2h)
+  5. ↗ Walk on that way (about 3.5h)
+  6. → Go deeper into the zath clover (about 1h)
+  7. ↘ Walk on that way (about 5h)
+  8. ↙ Walk on that way (about 4h)
+  9. ← Go deeper into the zath clover (about 1h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  Southwest, across the grassland (2h 33m). You see zath clover, thath grass in fruit, thethkho flowers, zach bushes.
+    2:33  Spent, you lie down in the open and sleep 10 hours. (10h)
+   12:33  You stop: you wake from a dream. In all, 12h 33m (2h 33m on foot, 10h resting).
+[Day 5, hour 12 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 58 days left]
+The zath clover are dark shapes around you. It is night. The gold moon Lochye and the white moon Chykh are up. Nearby, a small mere lies to the east, more zath clover spread to the north, the east and the south, and a stretch of black glass grit spreads to the northeast. Also, a wood of theulu trees stretches to the west, and a river flows to the southeast, bright between its banks. Beyond that, the milky green sea lies to the northeast, lou trees spread to the north, and sufa moss stretch to the south. Also, usai trees spread to the southwest, and rust-streaked hills stand to the south.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, even odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 2: failure)
+It slips away as you wake, and leaves you tired and afraid.
+(-1 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of zath clover (+5 food, unknown), Discovery: whether the zath clover are safe to eat and Material: zath clover spines (flammable 7, toxic 7, bitter 5, brittle 4, sweet 4). Take one thing, or nothing.
+  1. Take: [common] Food: handful of zath clover (+5 food, unknown)
+  2. Take: [common] Discovery: whether the zath clover are safe to eat
+  3. Take: [common] Material: zath clover spines (flammable 7, toxic 7, bitter 5, brittle 4, sweet 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the zath clover spines, or leave it?
+
+[Your pack is full]
+You found: zath clover spines (flammable 7, toxic 7, bitter 5, brittle 4, sweet 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the zath clover spines here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the zath clover spines where you found it.
+
+== CHOOSE ==
+[Day 5, hour 12 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the zath clover, somewhere within 8h of where you think. The last place you were sure of was the theulu trees (northwest of your lander).
+  1. ↗ Go back to the zath clover (about 3h)
+  2. ↘ Go to the Lekhlach (about 3h)
+  3. ↓ Reach the hills (about 6h)
+  4. ← Enter the theulu trees (about 4h)
+  5. ↗ Walk into the thethkho flowers (about 9h)
+  6. ↑ Enter the lou trees (about 2.5h)
+  7. ↓ Walk into the sufa moss (about 8h)
+  8. ↙ Enter the usai trees (about 9h)
+  9. → Go deeper into the zath clover (about 12h)
+  10. ↖ Walk on that way (about 5h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the usai trees]
+How do you go to the usai trees?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the usai trees (rush).
+    0:00  Southwest, across the grassland (1h 23m). You know where you are again: a way you walked before.
+    1:23  You stop: a bad step stops you. In all, 1h 23m.
+[Day 5, hour 13 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 57 days left]
+You wade through zath clover, stiff with frost. Between them grow thethkho flowers. The far sun Khesai rises: a point of light too bright to look at. It is night, but the far sun Khesai is up: the land lies in a golden half-light. Close by, more zath clover stretch to the north and the east, sufa moss stretch to the south, and usai trees spread to the southwest. Also, theulu trees stretch to the west, and a river flows to the east, bright between its banks. Beyond that, a still lake lies to the east, lou trees stretch to the north, and a stretch of black glass grit lies to the northeast. Also, rust-streaked hills stand to the south.
+
+== SOLVE ==
+[A bad step]
+The ground gives way under your foot.
+  1. Throw yourself clear [Agility, even odds]
+  2. Grab for a hold [Instinct, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 7: neutral)
+You catch yourself in time.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: zath clover spines (flammable 7, toxic 7, bitter 5, brittle 4, sweet 4), Food: handful of zath clover (+5 food, unknown) and Discovery: whether the zath clover are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: zath clover spines (flammable 7, toxic 7, bitter 5, brittle 4, sweet 4)
+  2. Take: [common] Food: handful of zath clover (+5 food, unknown)
+  3. Take: [common] Discovery: whether the zath clover are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the zath clover spines, or leave it?
+
+[Your pack is full]
+You found: zath clover spines (flammable 7, toxic 7, bitter 5, brittle 4, sweet 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the zath clover spines here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the zath clover spines where you found it.
+
+== CHOOSE ==
+[Day 5, hour 13 of 16, autumn, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 57 days left]
+Around you, nothing has changed. The far sun Khesai rises: a point of light too bright to look at. It is night, but the far sun Khesai is up: the land lies in a golden half-light.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+  1. ↗ Go back to the zath clover (about 5h)
+  2. → Go to the Lekhlach (about 3.5h)
+  3. ↓ Reach the hills (about 4h)
+  4. ↓ Walk into the sufa moss (about 4h)
+  5. ← Enter the theulu trees (about 5h)
+  6. ↙ Enter the usai trees (about 5h)
+  7. ↑ Enter the lou trees (about 4h)
+  8. ↗ Walk into the thethkho flowers (about 7h)
+  9. ↘ Walk on that way (about 3.5h)
+  10. ↖ Walk on that way (about 7h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the usai trees]
+How do you go to the usai trees?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the usai trees (hunt).
+    0:00  South, across the grassland (1h 48m). You see zath clover, thath grass in fruit, thothaith plants, zach bushes.
+    1:48  Southwest, across the taiga (3h 34m).
+    5:22  You reach the usai trees. In all, 5h 22m. You had thought it would take about 5h.
+[Day 6, hour 2 of 16, autumn, bitter cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 57 days left]
+You stand among usai trees, stiff with frost. Here and there you see fuchu weed. It is night, but the far sun Khesai is up: the land lies in a golden half-light. The usai trees have curled tight against the frost. Close by, sufa moss spread to the east, a plain of zath clover spreads to the northeast, and more usai trees stretch to the northwest. Also, rust-streaked hills stand to the south.
+
+== SOLVE ==
+[Usai trees]
+What do you do here?
+  1. Gather usai trees
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The usai trees]
+You look the usai trees over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 10: neutral)
+Your pack is full: keep the usai trees husks, or leave it?
+
+[Your pack is full]
+You found: usai trees husks (dense 7, warm 7, hard 5, buoyant 4, healing 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the usai trees husks here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the usai trees husks where you found it.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: basket of fuchu weed (+12 food, unknown), Material: usai trees husks (dense 7, warm 7, hard 5, buoyant 4, healing 4) and Discovery: whether the fuchu weed are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of fuchu weed (+12 food, unknown)
+  2. Take: [uncommon] Material: usai trees husks (dense 7, warm 7, hard 5, buoyant 4, healing 4)
+  3. Take: [common] Discovery: whether the fuchu weed are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the usai trees husks, or leave it?
+
+[Your pack is full]
+You found: usai trees husks (dense 7, warm 7, hard 5, buoyant 4, healing 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the usai trees husks here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the usai trees husks where you found it.
+
+== CHOOSE ==
+[Day 6, hour 5 of 16, winter, freezing | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 57 days left]
+Around you, nothing has changed. The pale green sky is hidden behind cloud. It is winter.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+  1. ↗ Go back to the zath clover by the way you know (3h)
+  2. ↓ Climb the mountains (about 8h)
+  3. ↑ Walk on that way (about 3.5h)
+  4. → Walk on that way (about 3.5h)
+  5. ↘ Walk on that way (about 7h)
+  6. ↙ Walk on that way (about 10h)
+  7. ← Walk on that way (about 7h)
+  8. ↖ Go deeper into the usai trees (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  Southwest, across the taiga (3h 34m). You are getting tired. You see 7 glowing skitterers, usai trees, khe spires, thye reeds, fuchu weed.
+    3:34  Southwest, across the hills (3h 19m). You lose sight of anything you know: you are no longer sure where you are.
+    6:52  You reach the land to the southwest. In all, 6h 52m. You had thought it would take about 10h.
+[Day 6, hour 12 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/7 | fed, tired | 57 days left]
+The khaelof grass are dark shapes around you. It is a black night, without a moon. The khaelof grass have curled tight against the frost. Around you, a lone rust-streaked peak stands to the south, a wood of usai trees lies to the north, and rust-streaked hills rise to the east and the west. Beyond that, theulu trees spread to the northeast, and a plain of zath clover spreads to the northeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Look for food
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, good odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 4: failure)
+You find nothing you dare to eat here.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the khaelof grass are safe to eat, Material: khaelof grass stems (fibrous 7, insulating 4, absorbent 4, nutritious 4, warm 3) and Food: handful of khaelof grass (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the khaelof grass are safe to eat
+  2. Take: [common] Material: khaelof grass stems (fibrous 7, insulating 4, absorbent 4, nutritious 4, warm 3) - could help to travel with a Fovachaich caravan
+  3. Take: [common] Food: handful of khaelof grass (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the khaelof grass stems, or leave it?
+
+[Your pack is full]
+You found: khaelof grass stems (fibrous 7, insulating 4, absorbent 4, nutritious 4, warm 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the khaelof grass stems here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the khaelof grass stems where you found it.
+
+== CHOOSE ==
+[Day 6, hour 14 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 57 days left]
+Around you, nothing has changed. The far sun Khesai rises: a point of light too bright to look at. A sour, coloured mist rolls low over the ground. It is night, but the far sun Khesai is up: the land lies in a golden half-light.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the usai trees (southwest of your lander).
+  1. ↗ Go back to the usai trees (about 6h)
+  2. ↓ Climb the peak (about 5h)
+  3. ↑ Enter the usai trees (about 3.5h)
+  4. ↗ Enter the theulu trees (about 9h)
+  5. ↗ Walk into the zath clover (about 8h)
+  6. → Reach the hills (about 2h)
+  7. ↘ Walk on that way (about 14h)
+  8. ↙ Walk on that way (about 20h)
+  9. ← Reach the hills (about 5h)
+  10. ↖ Walk on that way (about 3h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 12
+
+[Pack 6/6, food bag 2/6 | fed, exhausted | Health 17]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - sturdy lantern (+2 sight at night)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - hoard of usai trees (+15 food)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  1. Eat the plain travel rations
+  2. Eat the hoard of usai trees
+  3. Hold the sturdy lantern
+  4. Throw away the plain travel rations
+  5. Throw away the sturdy lantern
+  6. Throw away the theulu trees husks
+  7. Throw away the theulu trees husks
+  8. Throw away the theulu trees husks
+  9. Throw away the hoard of usai trees
+  10. Throw away the theulu trees husks
+  11. Throw away the theulu trees husks
+  12. Close the pack
+  13. Save
+  14. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 1/6 | fed, exhausted | Health 17]
+In your pack:
+  - sturdy lantern (+2 sight at night)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - hoard of usai trees (+15 food)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  - theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  1. Eat the hoard of usai trees
+  2. Hold the sturdy lantern
+  3. Throw away the sturdy lantern
+  4. Throw away the theulu trees husks
+  5. Throw away the theulu trees husks
+  6. Throw away the theulu trees husks
+  7. Throw away the hoard of usai trees
+  8. Throw away the theulu trees husks
+  9. Throw away the theulu trees husks
+  10. Close the pack
+  11. Save
+  12. Save and quit
+> 10
+
+== CHOOSE ==
+[Day 6, hour 14 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 57 days left]
+Around you, nothing has changed. The far sun Khesai rises: a point of light too bright to look at. A sour, coloured mist rolls low over the ground. It is night, but the far sun Khesai is up: the land lies in a golden half-light.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the usai trees (southwest of your lander).
+  1. ↗ Go back to the usai trees (about 6h)
+  2. ↓ Climb the peak (about 5h)
+  3. ↑ Enter the usai trees (about 3.5h)
+  4. ↗ Enter the theulu trees (about 9h)
+  5. ↗ Walk into the zath clover (about 8h)
+  6. → Reach the hills (about 2h)
+  7. ↘ Walk on that way (about 14h)
+  8. ↙ Walk on that way (about 20h)
+  9. ← Reach the hills (about 5h)
+  10. ↖ Walk on that way (about 3h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the hills (walk).
+    0:00  West, across the hills (2h 20m). You see khaelof grass died back, sasey weed, chai cacti died back, efeo bushes died back.
+    2:20  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   12:20  West, across the hills (2h 20m). You see 3 tube-bodied grazers.
+   14:41  You reach the hills. In all, 14h 41m (4h 41m on foot, 10h resting). You had thought it would take about 5h.
+[Day 7, hour 13 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 56 days left]
+You feel your way through khaelof grass in the dark. It is a black night, without a moon. Nearby, a wood of usai trees lies to the north, and rust-streaked hills loom to the east and the northwest. A short walk away, a lone rust-streaked peak stands to the southwest, a leu is watching you to the southwest, and rust-streaked mountains rise to the west. Also, theulu trees spread to the north, and khe spires stretch to the west.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Hunt the leu
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The leu]
+The leu has not seen you yet.
+  1. Stalk it (3h) [Stealth, poor odds]
+  2. Run it down (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 18: epic success)
+You bring down the leu.
+
+== LOOT ==
+[Find: rare]
+What is left of the leu. You find Food: sack of leu meat (+38 food), Discovery: whether the khaelof grass are safe to eat and Food: bundle of leu meat (+18 food). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of leu meat (+38 food)
+  2. Take: [rare] Discovery: whether the khaelof grass are safe to eat
+  3. Take: [uncommon] Food: bundle of leu meat (+18 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sack of leu meat.
+
+== CHOOSE ==
+[Day 8, hour 0 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 56 days left]
+Around you, nothing has changed. It is night, but the far sun Khesai is up: the land lies in a golden half-light.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the hills, somewhere within 6h of where you think. The last place you were sure of was the usai trees (southwest of your lander).
+  1. → Go back to the hills (about 1.5h)
+  2. ↙ Climb the peak (about 30h)
+  3. ↑ Enter the usai trees (about 8h)
+  4. ↗ Walk on that way (about 9h)
+  5. ↘ Walk on that way (about 20h)
+  6. ↓ Walk on that way (about 12h)
+  7. ← Reach the hills (about 14h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 20h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 30h): as you always do
+  3. Stroll (about 2 days): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3 days): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 30h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  Southwest, across the hills (3h 19m). You see khaelof grass died back, sasey weed, chai cacti died back, efeo bushes died back.
+    3:19  You stop: the mountain ahead rises too steeply to walk. In all, 3h 19m.
+[Day 8, hour 3 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 56 days left]
+The ground tilts under you: rust-streaked stone, loose and sharp, with khaelof grass in the cracks. Between them grow saif moss. Nearby, a lone rust-streaked peak rises to the southeast, rust-streaked mountains stand to the southwest, their ridges sharp against the sky, and rust-streaked hills loom to the northwest. A little further, a wood of usai trees lies to the northwest, and a chyth is sniffing the air to the northwest.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 5: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: saif moss leaves (dense 7, absorbent 6, toxic 6, soft 5, nutritious 5), Food: handful of khaelof grass (+4 food, unknown) and Discovery: whether the khaelof grass are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: saif moss leaves (dense 7, absorbent 6, toxic 6, soft 5, nutritious 5)
+  2. Take: [common] Food: handful of khaelof grass (+4 food, unknown)
+  3. Take: [common] Discovery: whether the khaelof grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the saif moss leaves, or leave it?
+
+[Your pack is full]
+You found: saif moss leaves (dense 7, absorbent 6, toxic 6, soft 5, nutritious 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the saif moss leaves here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the saif moss leaves where you found it.
+
+== CHOOSE ==
+[Day 8, hour 5 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 56 days left]
+Around you, nothing has changed. The ember-red sun Zychlai hangs in a pale green sky.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the hills, somewhere within 6h of where you think. The last place you were sure of was the usai trees (southwest of your lander).
+  1. ↗ Go back to the hills (about 2.5h)
+  2. ↘ Climb the peak (about 30h)
+  3. ↙ Climb the mountains [they look covered in soa lichen] (about 5h)
+  4. ↖ Enter the usai trees (about 7h)
+  5. ↑ Walk on that way (about 1.5h)
+  6. → Walk on that way (about 3 days)
+  7. ↓ Walk on that way (about 2 days)
+  8. ← Walk on that way (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the mountains (walk).
+    0:00  West, across the hills (2h 20m). You see 3 akhes, khaelof grass died back, sasey weed, chai cacti died back, efeo bushes died back.
+    2:20  Southwest, across the mountain (7h 38m). Your stomach growls. You need to eat soon. You are exhausted. Every step is an effort. On the way you eat the hoard of usai trees. (+15 food) You see a leu.
+    9:59  You reach the mountains. In all, 9h 59m. You had thought it would take about 5h.
+[Day 8, hour 15 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 55 days left]
+The ground tilts under you: rust-streaked stone, loose and sharp, with soa lichen in the cracks. Between them grow chuf lichen. It is night, but the far sun Khesai is up: the land lies in a golden half-light. The soa lichen have curled tight against the frost. Around you, rust-streaked mountains loom to the west, and rust-streaked hills stand to the north. A short walk away, a lone rust-streaked peak rises to the southeast, streaked with snow, usai trees spread to the north, and a chyth is nibbling at the ground to the north. On the horizon, a wood of chakh pines lies to the north.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Gather soa lichen: they could help to travel with a Fovachaich caravan
+  2. Hunt the chyth: its body could help to run a ferry until it is rebuilt, or to build a raft for the Aifoyze
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The soa lichen]
+You look the soa lichen over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 18: success)
+Your pack is full: keep the soa lichen roots, or leave it?
+
+[Your pack is full]
+You found: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the soa lichen roots here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the soa lichen roots where you found it.
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Material: soa lichen roots (toxic 9, fibrous 8, corrosive 8, warm 7, pigmented 7), Food: basket of soa lichen (+7 food, unknown) and Material: soa lichen roots (toxic 8, fibrous 7, corrosive 7, warm 6, pigmented 6). Take one thing, or nothing.
+  1. Take: [legendary] Material: soa lichen roots (toxic 9, fibrous 8, corrosive 8, warm 7, pigmented 7) - could help to travel with a Fovachaich caravan
+  2. Take: [rare] Food: basket of soa lichen (+7 food, unknown)
+  3. Take: [rare] Material: soa lichen roots (toxic 8, fibrous 7, corrosive 7, warm 6, pigmented 6) - could help to travel with a Fovachaich caravan
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the soa lichen roots, or leave it?
+
+[Your pack is full]
+You found: soa lichen roots (toxic 9, fibrous 8, corrosive 8, warm 7, pigmented 7).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the soa lichen roots here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the soa lichen roots where you found it.
+
+== CHOOSE ==
+[Day 9, hour 2 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 55 days left]
+Around you, nothing has changed. It is night, but the far sun Khesai is up: the land lies in a golden half-light.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 6h of where you think. The last place you were sure of was the usai trees (southwest of your lander).
+  1. ↗ Go back to the hills (about 8h)
+  2. ↑ Reach the hills (about 3h)
+  3. ↘ Climb the peak [they look covered in soa lichen] (about 2 days)
+  4. ↑ Enter the usai trees (about 3h)
+  5. → Walk on that way (about 4h)
+  6. ↓ Walk on that way (about 14h)
+  7. ↙ Walk on that way (about 9h)
+  8. ← Climb the mountains (about 20h)
+  9. ↖ Walk on that way (about 4h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the southwest (rush).
+    0:00  Southwest, across the mountain (5h 21m).
+    5:21  You stop: a blizzard stops you. In all, 5h 21m.
+[Day 9, hour 7 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 55 days left]
+You stand on a mountainside of rust-streaked stone, patched with soa lichen. Between them grow chuf lichen. The ember-red sun Zychlai is a smear behind the clouds. Around you, a lone rust-streaked peak rises to the southeast, rust-streaked mountains stand to the south and the west, their ridges sharp against the sky, and rust-streaked hills stand to the north. A little further, khe spires stretch to the north and the west, and a akhe is pacing slowly to the east. Far off, chakh pines spread to the north.
+
+== SOLVE ==
+[A blizzard]
+The wind turns and snow comes in sideways. You cannot see your hands.
+  1. Find shelter [Instinct, even odds]
+  2. Push on through it [Endurance, poor odds]
+  3. Sit tight and wait [Calm, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Instinct roll 11: success)
+You find good shelter and rest while it passes.
+(+1 energy)
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5), Material: chuf lichen edges (nutritious 7, soft 5, pigmented 5, bitter 5, insulating 4) and Discovery: whether the chuf lichen are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5) - could help to travel with a Fovachaich caravan
+  2. Take: [uncommon] Material: chuf lichen edges (nutritious 7, soft 5, pigmented 5, bitter 5, insulating 4)
+  3. Take: [uncommon] Discovery: whether the chuf lichen are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the soa lichen roots, or leave it?
+
+[Your pack is full]
+You found: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the soa lichen roots here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the soa lichen roots where you found it.
+
+== CHOOSE ==
+[Day 9, hour 11 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 55 days left]
+Around you, nothing has changed. The ember-red sun Zychlai is setting, and the pale green sky burns at the edges.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 6h of where you think. The last place you were sure of was the usai trees (southwest of your lander).
+  1. ↗ Go back to the mountain (about 12h)
+  2. ↑ Reach the hills (about 8h)
+  3. ↘ Climb the peak (about 2 days)
+  4. ↑ Enter the khe spires (about 12h)
+  5. ↑ Enter the chakh pines (about 14h)
+  6. ← Enter the khe spires (about 4 days)
+  7. → Walk on that way (about 9h)
+  8. ↓ Climb the mountains [they look covered in soa lichen] (about 6h)
+  9. ↙ Walk on that way (about 14h)
+  10. ↖ Walk on that way (about 3.5h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the east]
+How do you go to the land to the east?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the east (stroll).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 9, hour 11 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 55 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 14: neutral)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5), Discovery: whether the soa lichen are safe to eat and Food: handful of soa lichen (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5) - could help to travel with a Fovachaich caravan
+  2. Take: [uncommon] Discovery: whether the soa lichen are safe to eat
+  3. Take: [common] Food: handful of soa lichen (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the soa lichen roots, or leave it?
+
+[Your pack is full]
+You found: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the soa lichen roots here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the soa lichen roots where you found it.
+
+== CHOOSE ==
+[Day 9, hour 13 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 55 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 6h of where you think. The last place you were sure of was the usai trees (southwest of your lander).
+  1. ← Go back to the mountain (about 4h)
+  2. ↑ Reach the hills (about 3.5h)
+  3. ↓ Climb the peak [they look covered in soa lichen] (about 12h)
+  4. ↑ Enter the usai trees (about 9h)
+  5. ↗ Walk on that way (about 8h)
+  6. → Walk on that way (about 24h)
+  7. ↘ Walk on that way (about 20h)
+  8. ↙ Walk on that way (about 11h)
+  9. ↖ Walk on that way (about 7h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 11h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 11h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the southwest (hunt).
+    0:00  Southwest, across the mountain (7h 38m). You see a leu, soa lichen, ylu ferns.
+    7:38  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   17:38  Southwest, across the mountain (7h 38m). On the way you eat the sack of leu meat. (+38 food)
+   25:16  You reach the land to the southwest. In all, 25h 16m (15h 16m on foot, 10h resting). You had thought it would take about 11h.
+[Day 11, hour 6 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 54 days left]
+The ground tilts under you: rust-streaked stone, loose and sharp, with soa lichen in the cracks. Between them grow ylu ferns. Ember-red light from Zychlai lies over everything. Nearby, a lone rust-streaked peak rises to the east, a leu is standing still to the east, and rust-streaked mountains stand to the south and the west, their ridges sharp against the sky. Also, rust-streaked hills stand to the southwest. A little further, a plain of zath clover stretches to the southwest, and sasey weed spread to the southwest. On the horizon, a wood of lou trees spreads to the southwest, and zakhu trees spread to the southwest.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Gather soa lichen: they could help to travel with a Fovachaich caravan
+  2. Hunt the leu
+  3. Gather ylu ferns: they could help to clear the jam upstream before the next flood
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The soa lichen]
+You look the soa lichen over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 9: neutral)
+Your pack is full: keep the soa lichen roots, or leave it?
+
+[Your pack is full]
+You found: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the soa lichen roots here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the soa lichen roots where you found it.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the soa lichen are safe to eat, Food: bundle of soa lichen (+5 food, unknown) and Material: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the soa lichen are safe to eat
+  2. Take: [uncommon] Food: bundle of soa lichen (+5 food, unknown)
+  3. Take: [common] Material: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5) - could help to travel with a Fovachaich caravan
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the soa lichen roots, or leave it?
+
+[Your pack is full]
+You found: soa lichen roots (toxic 7, fibrous 6, corrosive 6, warm 5, pigmented 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the soa lichen roots here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the soa lichen roots where you found it.
+
+== CHOOSE ==
+[Day 11, hour 9 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (somewhere to the southwest of the zath clover; you do not know where). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 8h of where you think. The last place you were sure of was the usai trees (southwest of your lander).
+  1. ↗ Go back to the mountain (about 11h)
+  2. → Climb the peak (about 26h)
+  3. ↙ Reach the hills (about 4h)
+  4. ↙ Walk into the sasey weed (about 8h)
+  5. ↙ Walk into the zath clover (about 6h)
+  6. ↙ Enter the lou trees (about 16h)
+  7. ↙ Enter the zakhu trees (about 12h)
+  8. ↑ Walk on that way (about 10h)
+  9. ↘ Walk on that way (about 12h)
+  10. ↓ Climb the mountains [they look covered in ylu ferns] (about 12h)
+  11. ← Climb the mountains [they look covered in ylu ferns] (about 9h)
+  12. ↖ Walk on that way (about 16h)
+  13. ⟲ Look around again (1h, 1 attention, 7 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 10
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 22h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the mountains (stroll).
+    0:00  South, across the mountain (7h 01m). You are exhausted. Every step is an effort. You see ylu ferns, soa lichen.
+    7:01  You stop: a blizzard stops you. In all, 7h 01m.
+[Day 12, hour 0 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 53 days left]
+Rust-streaked stone breaks through the ground here, between clumps of ylu ferns. Here and there you see soa lichen. It is night, but the far sun Khesai is up: the land lies in a golden half-light. The ylu ferns have curled tight against the frost. Nearby, a lone rust-streaked peak rises to the northeast, rust-streaked mountains stand to the north, the southeast and the west, their ridges sharp against the sky, and rust-streaked hills rise to the south. A little further, a wood of lou trees stretches to the south, zath clover stretch to the southwest, and echy fungi stretch to the southwest. On the horizon, zakhu trees spread to the southwest, and a river runs to the south.
+
+== SOLVE ==
+[A blizzard]
+The wind turns and snow comes in sideways. You cannot see your hands.
+  1. Find shelter [Instinct, even odds]
+  2. Push on through it [Endurance, poor odds]
+  3. Sit tight and wait [Calm, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Instinct roll 10: neutral)
+You wait it out, cold and miserable.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the ylu ferns are safe to eat, Discovery: whether the soa lichen are safe to eat and Food: handful of soa lichen (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the ylu ferns are safe to eat
+  2. Take: [common] Discovery: whether the soa lichen are safe to eat
+  3. Take: [common] Food: handful of soa lichen (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 12, hour 6 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/5 | fed, exhausted | 53 days left]
+Around you, nothing has changed. The far sun Khesai sets: a point of light too bright to look at. The ember-red sun Zychlai is a smear behind the clouds.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (the zath clover, to the south). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 8h of where you think. The last place you were sure of was the usai trees (southwest of your lander).
+  1. ↑ Go back to the mountain (about 16h)
+  2. ↓ Go to the zath clover (about 20h)
+  3. ↓ Reach the hills (about 4h)
+  4. ↗ Climb the peak (about 11h)
+  5. ↙ Walk into the echy fungi (about 2.5h)
+  6. ↙ Walk into the zath clover (about 16h)
+  7. ↓ Enter the lou trees (about 5h)
+  8. ↙ Enter the zakhu trees (about 20h)
+  9. → Walk on that way (about 14h)
+  10. ↘ Climb the mountains (about 18h)
+  11. ← Climb the mountains (about 14h)
+  12. ↖ Walk on that way (about 2 days)
+  13. ⟲ Look around again (1h, 1 attention, 7 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the zath clover]
+How do you go to the zath clover?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 26h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 28h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the zath clover (stroll).
+    0:00  Southwest, across the hills (4h 18m). You see sasey weed, echy fungi died back, zye bushes, efeo bushes died back.
+    4:18  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   14:18  You stop: you wake from a dream. In all, 14h 18m (4h 18m on foot, 10h resting).
+[Day 13, hour 4 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 53 days left]
+The ground tilts under you: rust-streaked stone, loose and sharp, with sasey weed in the cracks. Between them grow saif moss. The ember-red sun Zychlai is rising, and the pale green sky burns at the edges. The sasey weed have curled tight against the frost. Around you, rust-streaked mountains stand to the east and the northwest, echy fungi spread to the southwest, and rust-streaked hills stand to the south and the west. A little further, lou trees spread to the south, a plain of zath clover spreads to the south, and zakhu trees stretch to the southwest.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, even odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 1: epic failure)
+It holds on to you instead. You wake screaming, with nothing left in you.
+(-3 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of sasey weed (+5 food, unknown), Discovery: whether the sasey weed are safe to eat and Material: sasey weed pods (dense 6, elastic 5, bitter 5, hard 4, toxic 4). Take one thing, or nothing.
+  1. Take: [common] Food: handful of sasey weed (+5 food, unknown)
+  2. Take: [common] Discovery: whether the sasey weed are safe to eat
+  3. Take: [common] Material: sasey weed pods (dense 6, elastic 5, bitter 5, hard 4, toxic 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the sasey weed pods, or leave it?
+
+[Your pack is full]
+You found: sasey weed pods (dense 6, elastic 5, bitter 5, hard 4, toxic 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the sasey weed pods here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the theulu trees husks (dense 6, pigmented 6, buoyant 5, resonant 5, nutritious 5)
+  4. Save
+  5. Save and quit
+> 1
+You leave the sasey weed pods where you found it.
+
+== CHOOSE ==
+[Day 13, hour 4 of 16, winter, bitter cold | Ulai | Health 17/17 | Attention 7/7 | fed, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Aifoyze.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the northeast of the zath clover; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, fair]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Fovachaich, to ask the oldest in the nearest town (somewhere to the northeast of the zath clover; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, easy]; Bring the Fovachaich a gift [Empathy, fair].
+  Learn the Fovachaich tongue, to search the old maps of the signposts (somewhere to the east of the zath clover; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, hard]; Travel with a Fovachaich caravan [Presence, easy].
+  Find something tough-fibred, to travel with a Fovachaich caravan. Word is that you could gather grey-green bead-grass stems in the hills, or trade for woven mats in Thyofe; anything like it will do.
+  Find something light enough to float, to run a ferry until it is rebuilt, or to build a raft for the Aifoyze. Word is that you could take the bladder of a tube-bodied grazer, or gather blue bladder-reed spines in the swamp; anything like it will do.
+  What brought the bridge over the Aifoyze down?, to clear the jam upstream before the next flood (the zath clover, to the south). Ways: Ask Aimao, the ferryman of Gaese [Empathy, easy]; Walk up the Aifoyze and look at its banks [Perception, easy].
+  Cross the Aifoyze, to walk up the Aifoyze and look at its banks (somewhere to the southwest of the zath clover; you do not know where). Ways: Ford the Aifoyze where it runs shallow [Endurance, hard]; Build a raft for the Aifoyze [Craft, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could take the bristles of a translucent strider, or gather copper whip-cacti leaves in the hills; anything like it will do.
+You are not sure where you are: the hills, somewhere within 8h of where you think. The last place you were sure of was the usai trees (southwest of your lander).
+  1. ↗ Go back to the mountain (about 5h)
+  2. ↓ Go to the zath clover (about 5h)
+  3. → Climb the mountains (about 2h)
+  4. ↖ Climb the mountains (about 6h)
+  5. ↙ Walk into the echy fungi (about 9h)
+  6. ↓ Enter the lou trees (about 9h)
+  7. ↙ Enter the zakhu trees (about 3 days)
+  8. ↑ Walk on that way (about 9h)
+  9. ↘ Walk on that way (about 4h)
+  10. ← Reach the hills [they look covered in sasey weed] (about 5h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the zath clover]
+How do you go to the zath clover?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the zath clover (forage).
+    0:00  South, across the hills (3h 17m). Your stomach growls. You need to eat soon. You take some echy fungi along. You take some sasey weed along. You take some zye bushes along. You take some efeo bushes along. You take some saif moss along. You take some aichu lichen along. You see echy fungi died back, sasey weed, zye bushes, efeo bushes died back. The ground of the thyfus lies empty; old tracks lead off to the south: they spend the winter elsewhere.
+    3:17  Southwest, across the tundra (3h 34m). Hungry, but all the food you carry is food you are not sure of. You leave it be.
+    6:50  South, across the grassland (2h 31m). You are getting tired. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+    9:22  Spent, you lie down in the open and sleep 7 hours. (7h)
+   16:22  South, across the forest (3h 32m). You are starving. Your strength is going. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   19:53  You stop: you have nothing left to eat and no strength to go on. In all, 19h 53m (12h 53m on foot, 7h resting).
+[Day 14, hour 8 of 16, winter, freezing | Ulai | Health 17/15 | Attention 7/7 | starving, rested | 52 days left]
+Lou trees crowd around you, stiff with frost. Here and there you see sufa moss. The ember-red sun Zychlai is a smear behind the clouds. Snow falls, tinted the colour of the sky. The lou trees have curled tight against the frost. You can make out nothing further from here.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Taste the handful of echy fungi [Smell, good odds]
+  2. Taste the handful of sasey weed [Smell, good odds]
+  3. Forage along the way (2h) [Smell, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 2: failure)
+You find nothing you dare to eat here.
+There is nothing left in you. You lie down by the way and do not get up again.
+(-15 health)
+Your journey on this planet is over.
+DONE saga level 0 closed [] ending None title None over True day 14
+
+=== Encyclopedia at the end of the run ===
+* Aichu lichen: Hairy grey-green rock-blisters; their fronds ooze a sweet-smelling resin. Grows in: hills.
+* Akhe: A medium jelly-skinned grazer with glass scales; wary; active by day.
+* Chai cacti: Spongy copper whip-cacti; their leaves split open to show seeds like eyes. Grows in: beach, hills. Seen died back in winter.
+* Chakh pines: Scaled rust-red knot-pines; their seed-heads are warm to the touch. Grows in: forest, jungle.
+* Chuf lichen: Velvety bone-white lichen plates; their edges curl away from your hand. Grows in: hills, mountain.
+* Chyth: A medium tube-bodied grazer with shifting colours; skittish; active by day and night.
+* Echy fungi: Spongy rust-red button-fungi; their seed-heads rattle like dry bones. Grows in: hills, tundra. Seen died back in winter.
+* Efeo bushes: Spongy copper claw-bushes; their edges pulse slowly, as if breathing. Grows in: hills. Seen died back in winter.
+* Fuchu weed: Rubbery pale green scale-weed; their stems are covered in fine, stinging hairs. Grows in: jungle, swamp, taiga.
+* Khaelof grass: Hairy grey-green bead-grass; their stems shed a glittering dust. Grows in: hills, jungle, swamp. Seen died back in winter.
+* Khe spires: Rubbery violet crystal spires; their veins pulse slowly, as if breathing. Grows in: forest, jungle, taiga.
+* Leu: A large ring-mouthed titan with pulsing lights along its sides; wary; active by day and night.
+* Lou trees: Spongy grey-green bell-trees; their seed-heads are covered in fine, stinging hairs. Grows in: forest, jungle.
+* Saif moss: Knobbled pale green vein-moss; their leaves are covered in fine, stinging hairs. Grows in: hills.
+* Sasey weed: Knobbled grey-green ribbon-weed; their pods shed a glittering dust. Grows in: hills, tundra.
+* Soa lichen: Hairy black glass-lichen; their roots are warm to the touch. Grows in: hills, mountain, peak.
+* Sufa moss: Rubbery violet bubble-moss; their leaves steam faintly in the cold. Grows in: forest, tundra. Seen in fruit in autumn.
+* Thath grass: Waxy amber filaments; their edges leak a bright, sticky sap. Grows in: forest, grassland, jungle. Seen in fruit in autumn.
+* The air of Sazaichuch: It smells of crushed pepper; there is nothing at all, a silence that presses on your ears.
+* Thethkho flowers: Rubbery black stone-flowers; their pods curl away from your hand. Grows in: beach, grassland.
+* Theulu trees: Knobbled gold stalk-trees; their husks whistle in the wind. Grows in: forest. Its husks: dense 6, pigmented 6, buoyant 5.
+* Thothaith plants: Brittle copper bottle-plants; their fronds crawl with tiny six-legged things. Grows in: grassland.
+* Thue fungi: Spongy ochre umbrella fungi; their spines glow faintly in the shade. Grows in: forest.
+* Thye reeds: Brittle bone-white feather-reeds; their tips drip a slow, silver water. Grows in: taiga.
+* Usai trees: Knobbled amber fan-trees; their husks are warm to the touch. Grows in: taiga. Good to eat.
+* Ylu ferns: Glassy bone-white frost-ferns; their fronds rattle like dry bones. Grows in: mountain.
+* Zach bushes: Spongy pale green salt-bushes; their leaves whistle in the wind. Grows in: grassland.
+* Zakhu trees: Knobbled bone-white web-trees; their stems are warm to the touch. Grows in: forest, taiga.
+* Zath clover: Papery pink star-clover; their spines crawl with tiny six-legged things. Grows in: grassland, swamp.
+* Zye bushes: Brittle ochre thorn-balls; their pods chime when they knock together. Grows in: hills.
+* thyfu: Its herds go to other grounds in winter.

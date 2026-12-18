@@ -997,7 +997,9 @@ class WorldScene(Scene):
         """What the planet will remember of this quest: it will not come up again, and the next landing hears of it.
         `also`: other troubles mended with it at the root (causes.py)."""
         if pr is not None:
-            self.state.settled = {"key": "|".join(map(str, pr.key)), "news": news, "also": ["|".join(k) for k in (also or [])]}
+            people = list(pr.key[1:3]) if pr.key[0] in ("feud", "wedding") else pr.people
+            self.state.settled = {"key": "|".join(map(str, pr.key)), "news": news, "also": ["|".join(k) for k in (also or [])],
+                                  "people": people}
 
     # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------
     def _cycle_actions(self) -> list[Action]:
@@ -1597,7 +1599,7 @@ class WorldScene(Scene):
                     drained += slept[1]
                     self.state.turn = start + int(total)
                     if enc is not None or st.over:
-                        tired = "while you slept, something came"
+                        tired = "you wake from a dream" if enc is not None and enc.title == "A dream" else "while you slept, something came"
                         break
                 hunger_key = f"starving:{clock.moment(st.turn).day}"
                 if st.food <= 0 and hunger_key not in st.claimed:  # once a day: then you push on, weaker
@@ -1619,6 +1621,10 @@ class WorldScene(Scene):
             self.learn_tiles([tile], walked=not st.unsure)  # lost, you do not learn the way you take
             self.state.turn = start + int(total)
             walked.append(tile)
+            night_key = f"nightwalk:{clock.moment(st.turn).day}"
+            if clock.moment(st.turn).period == "night" and night_key not in st.claimed:  # deeds.py: Nightwalker
+                st.claimed.append(night_key)
+                st.deeds.append("night")
             if int(total) > drained:
                 if pace == "rush":  # rushing tires you half as much again
                     st.tired_clock += (int(total) - drained) // 2
@@ -1741,7 +1747,7 @@ class WorldScene(Scene):
         t = tuple(tile)
         lm = self.world.landmarks.get(t)
         if lm is not None and lm.kind in SETTLEMENTS:
-            return lm.name
+            return "" if f"banned:{lm.name!s}" in self.state.claimed else lm.name  # cast out by a trial (deeds.py)
         if t in self.world.camps and (not known_only or self.knows_tile(t)):
             return "a camp by the road"
         return ""
@@ -1912,12 +1918,16 @@ class WorldScene(Scene):
         if fire:
             how += ", by a small fire"
         survival.drain(st, hours, sleeping=True)
+        from . import deeds
+
+        deeds.did(st, "slept_out")
         if r.random() < max(0.03, risk):
             woke = r.randint(1, max(1, hours - 1))
             st.energy, st.tired_clock = min(survival.FULL, st.energy + woke), 0
             return (f"Spent, you lie down {how}.", woke), cycle.woken(self, f"You sleep {woke} hours.")
         st.energy, st.tired_clock = survival.FULL, 0
-        return (f"Spent, you lie down {how}{',' if bedroll else ''} and sleep {hours} hours. ({hours}h)", hours), None
+        dream = deeds.dream(self) if r.random() < 0.3 else None  # asleep under the sky, the land may speak (deeds.py)
+        return (f"Spent, you lie down {how}{',' if bedroll else ''} and sleep {hours} hours. ({hours}h)", hours), dream
 
     def _far_moves(self, moves: list[Fact]) -> list[Action]:
         """CHOOSE: places you know of but cannot see, and the places your quest asks you to go."""

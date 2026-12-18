@@ -1,0 +1,721 @@
+READ THE SIGN
+Planet seed 6109, event seed 6116.
+
+== CRADLE ==
+[In orbit above Thothwuobyg]
+Your ship hangs in orbit above the planet Thothwuobyg.
+Before landing, you must choose a body to wear down there. Three peoples live below:
+- The Syowua are squat and wide-hipped, with a hard bone-white shell on the back and a lucky mark on the brow. They are strangely lucky, keen-eyed and commanding, but cold to others and clumsy.
+- The Kopkokeik are stooped and long-armed, with skin like river stone and six fine fingers. They are clever with their hands, keen-nosed and bold, but loud and cold to others.
+- The Yuxsuxriu are stooped and long-armed, with plates like bark and an unblinking stare. They are patient and watchful, quick with tongues and quick to sense danger, but cold to others and short-sighted.
+  1. Become one of the Syowua
+  2. Become one of the Kopkokeik
+  3. Become one of the Yuxsuxriu
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[In orbit above Thothwuobyg]
+You will walk among the Syowua. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Sabdau: quick to tire, with eyes that miss nothing, easy to overlook and cold to others
+  2. Buosuo: tireless, with a deep chest, heavy-shouldered, a little clumsy and heavy-footed
+  3. Naggox: silent as a shadow, cold to others, touched by luck and slow to tire
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Thothwuobyg:
+  Sun: Byamau, golden.
+  Wygnyb, ember-red, circles Byamau every 14 days: the two rise and set almost together, one a little ahead of the other.
+  A day lasts 34 hours; a year, 24 days. The axis is steep: long summer days, long winter nights.
+  Moons: Thygbyo (white), Gaxnob (gold).
+  Gravity 0.6, light. The air is normal; the sky is bruised purple.
+
+== MOVE ==
+The lander drops out of orbit toward Thothwuobyg.
+You carry a ration pack from the ship. It will not last long.
+Translucent drifters have dug a nest in the old cellars under Kyzvatip.
+Akkaikei, the elder of Kyzvatip finds you.
+Something has nested under Kyzvatip. At night the floors scratch and children go missing.
+New goal: Clear the nest under Kyzvatip.
+GOAL: Clear the nest under Kyzvatip.
+  Find something hard and sticky, to listen for the way they come and go, and seal it. Word is that you could gather bone-white spire pods in the forest; anything like it will do.
+  Find something quick to burn and strong-smelling, to smoke them out.
+  Why did the translucent drifters nest under Kyzvatip?, to fill the empty cellars so nothing can den there. Ways: Ask Akkaikei, the elder of Kyzvatip [Empathy, fair]; Go round the empty houses and look for the way in [Hearing, fair].
+  Find something hard, to fill the empty cellars so nothing can den there. Word is that you could take the long bones of a stilt-legged flitter, or trade for carved bone in Maybyx; anything like it will do.
+The lander's scanner picks up more:
+  The town of Kyzvatip to the south has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a bruised purple sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, good odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Luck roll 18: epic success)
+A perfect landing, and the hold opens without a scratch.
+
+== LOOT ==
+[Find: rare]
+You go through the lander's stores before you set out. You find Discovery: the charts mark the town of Nuqgaoqab to the east (not how far, nor the way), Supply: sturdy bitter tonic (+7 energy, 1 left), Tool: plain lantern (+2 sight at night) and Tool: plain coil of rope (+19% on steep climbs). Take one thing, or nothing.
+  1. Take: [rare] Discovery: the charts mark the town of Nuqgaoqab to the east (not how far, nor the way)
+  2. Take: [rare] Supply: sturdy bitter tonic (+7 energy, 1 left)
+  3. Take: [uncommon] Tool: plain lantern (+2 sight at night)
+  4. Take: [uncommon] Tool: plain coil of rope (+19% on steep climbs)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+The lander's charts mark the town of Nuqgaoqab to the east. They say nothing of how far, nor of the way.
+
+== CHOOSE ==
+[Day 1, hour 11 of 34, spring, cool | Sabdau | Health 15/15 | Attention 7/7 | fed, rested | 60 days left]
+Thoqqub grass cover the ground around you. Between them grow mothnoo bushes. The bruised purple sky is hidden behind cloud. It is spring. The thoqqub grass are half-open under the grey light. The air smells of burnt sugar, and all around there is a deep, slow throb from underground. Each step lifts you a little too far, as if the ground does not want you. Around you, more thoqqub grass spread to the north and the west, and a plain of wuymou clover spreads to the south. Beyond that, red mountains loom to the east, a plain of bao grass lies to the northeast and the northwest, and a plain of nabsoth reeds spreads to the south. Also, red hills stand to the southeast and the northwest. On the horizon, a lone red peak rises to the northeast.
+GOAL: Clear the nest under Kyzvatip.
+  Find something hard and sticky, to listen for the way they come and go, and seal it. Word is that you could gather bone-white spire pods in the forest; anything like it will do.
+  Find something quick to burn and strong-smelling, to smoke them out.
+  Why did the translucent drifters nest under Kyzvatip?, to fill the empty cellars so nothing can den there (somewhere to the south; you do not know where). Ways: Ask Akkaikei, the elder of Kyzvatip [Empathy, fair]; Go round the empty houses and look for the way in [Hearing, fair].
+  Find something hard, to fill the empty cellars so nothing can den there. Word is that you could take the long bones of a stilt-legged flitter, or trade for carved bone in Maybyx; anything like it will do.
+  1. ↘ Reach the hills (about 8h)
+  2. → Climb the mountains (about 12h)
+  3. ↖ Reach the hills (about 10h)
+  4. ↗ Climb the peak (about 26h)
+  5. ↖ Walk into the bao grass (about 7h)
+  6. ↓ Walk into the nabsoth reeds (about 10h)
+  7. ↗ Walk into the bao grass (about 16h)
+  8. ↑ Go deeper into the thoqqub grass (about 3h)
+  9. ↙ Walk on that way (about 4h)
+  10. ← Go deeper into the thoqqub grass (about 4h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the southwest (stroll).
+    0:00  Southwest, across the grassland (3h 19m). You see thoqqub grass in bloom, wuymou clover, nax bushes in bloom, mothnoo bushes in bloom.
+    3:19  Southwest, across the grassland (3h 19m).
+    6:37  You reach the land to the southwest. In all, 6h 37m. You had thought it would take about 6h.
+[Day 1, hour 18 of 34, spring, mild | Sabdau | Health 15/15 | Attention 7/7 | fed, rested | 60 days left]
+You wade through thoqqub grass. Here and there you see nax bushes. Close by, wuymou clover stretch to the east and the south, and more thoqqub grass stretch to the north and the west. A short walk away, nabsoth reeds spread to the southeast, dyadao fungi spread to the southwest, and a buxkhox is nibbling at the ground to the west. Also, red hills loom to the northeast, the southeast and the northwest.
+
+== SOLVE ==
+[Thoqqub grass]
+What do you do here?
+  1. Gather thoqqub grass: they could help to smoke them out
+  2. Hunt the buxkhox
+  3. Gather nax bushes
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The thoqqub grass]
+You look the thoqqub grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, good odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 20: epic success)
+The thoqqub grass are in bloom, and their scent clings to your hands.
+You pack the thoqqub grass pods: flammable 8, scented 8, fibrous 6.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the thoqqub grass are safe to eat, Material: thoqqub grass pods (flammable 8, fibrous 6, scented 6, bitter 6, brittle 5), Food: basket of nax bushes (+7 food, unknown) and Food: bundle of nax bushes (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the thoqqub grass are safe to eat
+  2. Take: [rare] Material: thoqqub grass pods (flammable 8, fibrous 6, scented 6, bitter 6, brittle 5) - could help to smoke them out
+  3. Take: [rare] Food: basket of nax bushes (+7 food, unknown)
+  4. Take: [uncommon] Food: bundle of nax bushes (+5 food, unknown)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 2
+You take the thoqqub grass pods.
+
+== CHOOSE ==
+[Day 1, hour 21 of 34, spring, mild | Sabdau | Health 15/15 | Attention 7/7 | fed, rested | 60 days left]
+Done: find something quick to burn and strong-smelling. The thoqqub grass pods in your pack will do to smoke them out.
+Around you, nothing has changed. The golden sun Byamau and the ember-red sun Wygnyb are up in the bruised purple sky, and every shape casts 2 shadows. The thoqqub grass have opened wide to the light.
+GOAL: Clear the nest under Kyzvatip.
+  Find something hard and sticky, to listen for the way they come and go, and seal it. Word is that you could gather bone-white spire pods in the forest; anything like it will do.
+  Why did the translucent drifters nest under Kyzvatip?, to fill the empty cellars so nothing can den there (somewhere to the south of the thoqqub grass; you do not know where). Ways: Ask Akkaikei, the elder of Kyzvatip [Empathy, fair]; Go round the empty houses and look for the way in [Hearing, fair].
+  Find something hard, to fill the empty cellars so nothing can den there. Word is that you could take the long bones of a stilt-legged flitter, or trade for carved bone in Maybyx; anything like it will do.
+  1. ↗ Go back to the thoqqub grass (about 4h)
+  2. ↗ Reach the hills (about 8h)
+  3. ↘ Reach the hills (about 9h)
+  4. ↖ Reach the hills (about 14h)
+  5. ↘ Walk into the nabsoth reeds (about 7h)
+  6. ↙ Enter the dyadao fungi (about 11h)
+  7. ↑ Go deeper into the thoqqub grass (about 3h)
+  8. → Walk into the wuymou clover (about 4h)
+  9. ↓ Walk into the wuymou clover (about 3.5h)
+  10. ← Go deeper into the thoqqub grass (about 3.5h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the wuymou clover]
+How do you go to the wuymou clover?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3.5h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the wuymou clover (hunt).
+    0:00  South, across the grassland (1h 48m). You see thoqqub grass in bloom, wuymou clover, nax bushes in bloom, mothnoo bushes in bloom.
+    1:48  South, across the grassland (1h 48m).
+    3:36  You reach the wuymou clover. In all, 3h 36m. You had thought it would take about 3.5h.
+[Day 1, hour 25 of 34, spring, cool | Sabdau | Health 15/15 | Attention 7/7 | fed, rested | 60 days left]
+Wuymou clover cover the ground around you. Between them grow nax bushes. The golden sun Byamau is setting, and the bruised purple sky burns at the edges. The wuymou clover are half-open under the grey light. Nearby, more wuymou clover spread to the east, thoqqub grass stretch to the north and the west, and gog moss stretch to the south. Beyond that, nabsoth reeds spread to the southeast, dyadao fungi stretch to the west, and red hills stand to the northeast and the southeast. Also, a thoo is standing still to the southeast.
+You are getting tired.
+
+== SOLVE ==
+[Wuymou clover]
+What do you do here?
+  1. Work on what you carry
+  2. Hunt the thoo
+  3. Gather nax bushes
+  4. Gather wuymou clover
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a coil of rope from the thoqqub grass pods (4h) [Craft, even odds]
+  2. Twist the thoqqub grass pods into cord (3h) [Craft, even odds]
+  3. Weave the thoqqub grass pods and the thoqqub grass pods into cloth (4h) [Agility, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Craft roll 1: epic failure)
+It slips, snaps and lays your hand open; what you were working is ruined.
+(-5 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of wuymou clover (+4 food, unknown), Material: wuymou clover fronds (fibrous 7, scented 7, sweet 6, sticky 6, pigmented 6) and Discovery: whether the wuymou clover are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of wuymou clover (+4 food, unknown)
+  2. Take: [common] Material: wuymou clover fronds (fibrous 7, scented 7, sweet 6, sticky 6, pigmented 6)
+  3. Take: [common] Discovery: whether the wuymou clover are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the wuymou clover fronds.
+
+== CHOOSE ==
+[Day 1, hour 29 of 34, spring, cold | Sabdau | Health 10/15 | Attention 7/7 | fed, tired | 60 days left]
+Around you, nothing has changed. It is night. The white moon Thygbyo and the gold moon Gaxnob are up. The wuymou clover have folded shut for the night.
+GOAL: Clear the nest under Kyzvatip.
+  Find something hard and sticky, to listen for the way they come and go, and seal it. Word is that you could gather bone-white spire pods in the forest; anything like it will do.
+  Why did the translucent drifters nest under Kyzvatip?, to fill the empty cellars so nothing can den there (somewhere to the south of the thoqqub grass; you do not know where). Ways: Ask Akkaikei, the elder of Kyzvatip [Empathy, fair]; Go round the empty houses and look for the way in [Hearing, fair].
+  Find something hard, to fill the empty cellars so nothing can den there. Word is that you could take the long bones of a stilt-legged flitter, or trade for carved bone in Maybyx; anything like it will do.
+  1. ↑ Go back to the thoqqub grass by the way you know (3h)
+  2. ↘ Reach the hills (about 10h)
+  3. ↘ Walk into the nabsoth reeds (about 3h)
+  4. ← Enter the dyadao fungi (about 12h)
+  5. ↗ Walk on that way (about 3.5h)
+  6. → Go deeper into the wuymou clover (about 4h)
+  7. ↓ Walk into the gog moss (about 2.5h)
+  8. ↙ Walk on that way (about 3.5h)
+  9. ↖ Walk on that way (about 3.5h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the gog moss]
+How do you go to the gog moss?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the gog moss (hunt).
+    0:00  South, across the grassland (1h 48m). You lose sight of anything you know: you are no longer sure where you are. You see 6 thoos, wuymou clover, gog moss, nax bushes in bloom, mothnoo bushes in bloom.
+    1:48  You stop: you see game near the way and go after it. In all, 1h 48m.
+[Day 1, hour 31 of 34, spring, cold | Sabdau | Health 10/15 | Attention 7/7 | fed, tired | 60 days left]
+You feel your way through wuymou clover in the dark. Close by, a plain of nabsoth reeds stretches to the east and the south, gog moss stretch to the east, and thoqqub grass stretch to the north and the west. Beyond that, more wuymou clover spread to the south, dyadao fungi spread to the west, and red hills loom to the southeast. Also, a thoo is standing still to the east.
+You are exhausted. Every step is an effort.
+
+== SOLVE ==
+[The thoo]
+The thoo has not seen you yet.
+  1. Stalk it (3h) [Stealth, a bait, even odds]
+  2. Run it down (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Stealth roll 6: failure)
+The thoo is gone before you get close.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: wuymou clover fronds (fibrous 7, scented 7, sweet 6, sticky 6, pigmented 6), Discovery: whether the wuymou clover are safe to eat and Food: handful of wuymou clover (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Material: wuymou clover fronds (fibrous 7, scented 7, sweet 6, sticky 6, pigmented 6)
+  2. Take: [common] Discovery: whether the wuymou clover are safe to eat
+  3. Take: [common] Food: handful of wuymou clover (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the wuymou clover fronds.
+
+== CHOOSE ==
+[Day 2, hour 0 of 34, spring, cold | Sabdau | Health 10/15 | Attention 7/5 | fed, exhausted | 60 days left]
+Around you, nothing has changed. It is night. The white moon Thygbyo and the gold moon Gaxnob are up.
+GOAL: Clear the nest under Kyzvatip.
+  Find something hard and sticky, to listen for the way they come and go, and seal it. Word is that you could gather bone-white spire pods in the forest; anything like it will do.
+  Why did the translucent drifters nest under Kyzvatip?, to fill the empty cellars so nothing can den there (somewhere to the south of the thoqqub grass; you do not know where). Ways: Ask Akkaikei, the elder of Kyzvatip [Empathy, fair]; Go round the empty houses and look for the way in [Hearing, fair].
+  Find something hard, to fill the empty cellars so nothing can den there. Word is that you could take the long bones of a stilt-legged flitter, or trade for carved bone in Maybyx; anything like it will do.
+You are not sure where you are: the wuymou clover, somewhere within 2h of where you think. The last place you were sure of was the wuymou clover (southwest of your lander).
+  1. ↑ Go back to the wuymou clover (about 1.5h)
+  2. ↘ Reach the hills (about 6h)
+  3. ↓ Walk into the nabsoth reeds (about 7h)
+  4. ↗ Walk on that way (about 5h)
+  5. → Walk into the gog moss (about 3.5h)
+  6. ↙ Walk on that way (about 9h)
+  7. ← Walk into the thoqqub grass (about 5h)
+  8. ↖ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the nabsoth reeds]
+How do you go to the nabsoth reeds?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the nabsoth reeds (walk).
+    0:00  South, across the grassland (1h 48m). You see 6 thoos, gog moss, wuymou clover, nax bushes in bloom, mothnoo bushes in bloom.
+    1:48  Spent, you lie down in the open and sleep 10 hours. (10h)
+   11:48  South, across the tundra (1h 48m). On the way you eat some of your rations. (+6 food)
+   13:36  You reach the nabsoth reeds. In all, 13h 36m (3h 36m on foot, 10h resting). You had thought it would take about 7h.
+[Day 2, hour 14 of 34, spring, mild | Sabdau | Health 10/15 | Attention 7/7 | fed, rested | 59 days left]
+Nabsoth reeds cover the ground around you. Here and there you see khoa bushes. The golden sun Byamau and the ember-red sun Wygnyb are up in the bruised purple sky, and every shape casts 2 shadows. The nabsoth reeds have opened wide to the light. Around you, wuymou clover stretch to the north, more nabsoth reeds spread to the northeast and the south, and a plain of thoqqub grass stretches to the west. Also, red hills stand to the east and the south. A short walk away, a wood of dyadao fungi stretches to the west, and a dirt track runs to the southwest.
+
+== SOLVE ==
+[Nabsoth reeds]
+What do you do here?
+  1. Work on what you carry
+  2. Gather nabsoth reeds
+  3. Gather khoa bushes
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a coil of rope from the wuymou clover fronds (4h) [Craft, even odds]
+  2. Twist the wuymou clover fronds into cord (3h) [Craft, even odds]
+  3. Weave the wuymou clover fronds and the wuymou clover fronds into cloth (4h) [Agility, even odds]
+  4. Bind the wuymou clover fronds with the wuymou clover fronds (3h) [Craft, even odds]
+  5. Save
+  6. Save and quit
+> 4
+(Craft roll 8: failure)
+It does not come out right; you put the pieces back in your pack.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of nabsoth reeds (+5 food, unknown), Material: nabsoth reeds pods (nutritious 8, brittle 7, buoyant 5, pigmented 5, hard 4), Discovery: whether the khoa bushes are safe to eat and Discovery: whether the nabsoth reeds are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of nabsoth reeds (+5 food, unknown)
+  2. Take: [common] Material: nabsoth reeds pods (nutritious 8, brittle 7, buoyant 5, pigmented 5, hard 4)
+  3. Take: [common] Discovery: whether the khoa bushes are safe to eat
+  4. Take: [common] Discovery: whether the nabsoth reeds are safe to eat
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 2
+You take the nabsoth reeds pods.
+
+== CHOOSE ==
+[Day 2, hour 17 of 34, spring, mild | Sabdau | Health 10/15 | Attention 7/7 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Clear the nest under Kyzvatip.
+  Find something hard and sticky, to listen for the way they come and go, and seal it. Word is that you could gather bone-white spire pods in the forest; anything like it will do.
+  Why did the translucent drifters nest under Kyzvatip?, to fill the empty cellars so nothing can den there (somewhere to the south of the thoqqub grass; you do not know where). Ways: Ask Akkaikei, the elder of Kyzvatip [Empathy, fair]; Go round the empty houses and look for the way in [Hearing, fair].
+  Find something hard, to fill the empty cellars so nothing can den there. Word is that you could take the long bones of a stilt-legged flitter, or trade for carved bone in Maybyx; anything like it will do.
+You are not sure where you are: the nabsoth reeds, somewhere within 2h of where you think. The last place you were sure of was the wuymou clover (southwest of your lander).
+  1. ↑ Go back to the wuymou clover (about 3h)
+  2. ↙ Go to the road (about 7h)
+  3. → Reach the hills (about 3h)
+  4. ↓ Reach the hills (about 7h)
+  5. ← Walk into the thoqqub grass (about 3.5h)
+  6. ← Enter the dyadao fungi (about 8h)
+  7. ↗ Go deeper into the nabsoth reeds (about 5h)
+  8. ↘ Walk on that way (about 6h)
+  9. ↖ Walk on that way (about 5h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the hills (stroll).
+    0:00  South, across the tundra (2h 20m). You see nabsoth reeds in bloom, bao grass in bloom, khoa bushes in bloom, mothnoo bushes in bloom.
+    2:20  South, across the tundra (2h 20m).
+    4:41  Southeast, across the hills (4h 18m). You are getting tired. You see 2 xyus. You note a town to the southwest.
+    8:59  You reach the hills. In all, 8h 59m. You had thought it would take about 9h.
+[Day 2, hour 26 of 34, spring, freezing | Sabdau | Health 10/15 | Attention 7/7 | fed, tired | 58 days left]
+The ground tilts under you: red stone, loose and sharp, with thoqqub grass in the cracks. Between them grow nyqqux moss. The golden sun Byamau is setting, and the bruised purple sky burns at the edges. The thoqqub grass have curled tight against the frost. Nearby, nabsoth reeds spread to the north and the west, wuymou clover spread to the south and the northwest, and red hills stand to the north, the east and the south. A short walk away, a plain of bao grass spreads to the south, dyadao fungi stretch to the west, and a dirt track winds to the west.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather thoqqub grass
+  3. Gather nyqqux moss
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 3: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+(-6 health) (-1 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of thoqqub grass (+4 food, unknown), Discovery: whether the thoqqub grass are safe to eat and Material: thoqqub grass pods (flammable 7, fibrous 5, scented 5, bitter 5, brittle 4). Take one thing, or nothing.
+  1. Take: [common] Food: handful of thoqqub grass (+4 food, unknown)
+  2. Take: [common] Discovery: whether the thoqqub grass are safe to eat
+  3. Take: [common] Material: thoqqub grass pods (flammable 7, fibrous 5, scented 5, bitter 5, brittle 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the thoqqub grass pods.
+
+== CHOOSE ==
+[Day 2, hour 28 of 34, spring, freezing | Sabdau | Health 4/15 | Attention 7/7 | fed, tired | 58 days left]
+Around you, nothing has changed. It is a black night, without a moon.
+GOAL: Clear the nest under Kyzvatip.
+  Find something hard and sticky, to listen for the way they come and go, and seal it. Word is that you could gather bone-white spire pods in the forest; anything like it will do.
+  Why did the translucent drifters nest under Kyzvatip?, to fill the empty cellars so nothing can den there (Kyzvatip, to the southwest). Ways: Ask Akkaikei, the elder of Kyzvatip [Empathy, fair]; Go round the empty houses and look for the way in [Hearing, fair].
+  Find something hard, to fill the empty cellars so nothing can den there. Word is that you could take the long bones of a stilt-legged flitter, or trade for carved bone in Maybyx; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the wuymou clover (southwest of your lander).
+  1. ↑ Go back to the nabsoth reeds (about 8h)
+  2. ↙ Go to Kyzvatip (about 7h)
+  3. ← Go to the road (about 8h)
+  4. ← Walk into the nabsoth reeds (about 5h)
+  5. ↖ Walk into the wuymou clover (about 2h)
+  6. ↓ Walk into the bao grass (about 7h)
+  7. ↓ Walk into the wuymou clover (about 7h)
+  8. ← Enter the dyadao fungi (about 9h)
+  9. ↗ Walk on that way (about 10h)
+  10. → Reach the hills (about 8h)
+  11. ↘ Walk on that way (about 6h)
+  12. ⟲ Look around again (1h, 1 attention, 7 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Kyzvatip]
+How do you go to Kyzvatip?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Kyzvatip (crawl).
+    0:00  Southwest, across the hills (5h 57m). You are exhausted. Every step is an effort. You see thoqqub grass in bloom, qobdoq flowers, nyqqux moss in bloom, moo moss in bloom.
+    5:57  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   15:57  You stop: you wake from a dream. In all, 15h 57m (5h 57m on foot, 10h resting).
+[Day 3, hour 10 of 34, spring, cool | Sabdau | Health 4/14 | Attention 7/7 | hungry, rested | 58 days left]
+You stand on a hillside of red stone, patched with thoqqub grass. Here and there you see nyqqux moss. The bruised purple sky is hidden behind cloud. The thoqqub grass are half-open under the grey light. Close by, a town of the Kopkokeik with its domes of fused glass waits to the southwest, nabsoth reeds spread to the north, and wuymou clover spread to the northeast, the south and the northwest. Also, bao grass stretch to the southeast, a wood of dyadao fungi lies to the west, and a winding river runs to the southwest, bright between its banks. Also, red hills rise to the north and the east, and a worn road winds to the west. A little further, a wou is nibbling at the ground to the northeast, and a wood of thathwug trees spreads to the southeast. On the horizon, a town of the Kopkokeik waits to the southwest, the ink-blue line of the sea lies to the southwest, and a stretch of pale, glittering sand spreads to the southwest. Also, a weathered signpost stands to the west.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, poor odds]
+  2. Follow where it leads [Instinct, even odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 1: epic failure)
+It holds on to you instead. You wake screaming, with nothing left in you.
+(-3 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of thoqqub grass (+6 food, unknown), Discovery: whether the thoqqub grass are safe to eat, Material: nyqqux moss pods (resonant 7, pigmented 6, absorbent 5, buoyant 5, soft 4) and Discovery: whether the nyqqux moss are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of thoqqub grass (+6 food, unknown)
+  2. Take: [common] Discovery: whether the thoqqub grass are safe to eat
+  3. Take: [common] Material: nyqqux moss pods (resonant 7, pigmented 6, absorbent 5, buoyant 5, soft 4)
+  4. Take: [common] Discovery: whether the nyqqux moss are safe to eat
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 3
+You take the nyqqux moss pods.
+
+== CHOOSE ==
+[Day 3, hour 10 of 34, spring, cool | Sabdau | Health 4/14 | Attention 7/7 | hungry, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Clear the nest under Kyzvatip.
+  Find something hard and sticky, to listen for the way they come and go, and seal it. Word is that you could gather bone-white spire pods in the forest; anything like it will do.
+  Why did the translucent drifters nest under Kyzvatip?, to fill the empty cellars so nothing can den there (Kyzvatip, to the southwest). Ways: Ask Akkaikei, the elder of Kyzvatip [Empathy, fair]; Go round the empty houses and look for the way in [Hearing, fair].
+  Find something hard, to fill the empty cellars so nothing can den there. Word is that you could take the long bones of a stilt-legged flitter, or trade for carved bone in Maybyx; anything like it will do.
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the wuymou clover (southwest of your lander).
+  1. ↗ Go back to the hills (about 2h)
+  2. ↙ Go to Kyzvatip (about 1.5h)
+  3. ← Go to the signpost (about 7h)
+  4. ↙ Walk to the town (about 30h)
+  5. ← Go to the road (about 2.5h)
+  6. ↙ Go to the Gugbuoxuy (about 7h)
+  7. ↑ Walk into the nabsoth reeds (about 3.5h)
+  8. ↓ Walk into the wuymou clover (about 4h)
+  9. ← Enter the dyadao fungi (about 2.5h)
+  10. ↖ Walk into the wuymou clover (about 6h)
+  11. ↘ Walk into the bao grass (about 7h)
+  12. ↘ Enter the thathwug trees (about 8h)
+  13. ↗ Walk into the wuymou clover (about 20h)
+  14. → Reach the hills [they look covered in thoqqub grass] (about 4h)
+  15. ⟲ Look around again (1h, 1 attention, 7 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 16
+
+[Pack 6/6, food bag 1/6 | hungry, rested | Health 4]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - thoqqub grass pods (flammable 8, fibrous 6, scented 8, bitter 6, brittle 5)
+  - wuymou clover fronds (fibrous 7, scented 7, sweet 6, sticky 6, pigmented 6)
+  - wuymou clover fronds (fibrous 7, scented 7, sweet 6, sticky 6, pigmented 6)
+  - nabsoth reeds pods (nutritious 8, brittle 7, buoyant 5, pigmented 5, hard 4)
+  - thoqqub grass pods (flammable 7, fibrous 5, scented 5, bitter 5, brittle 4)
+  - nyqqux moss pods (resonant 7, pigmented 6, absorbent 5, buoyant 5, soft 4)
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the thoqqub grass pods
+  4. Throw away the wuymou clover fronds
+  5. Throw away the wuymou clover fronds
+  6. Throw away the nabsoth reeds pods
+  7. Throw away the thoqqub grass pods
+  8. Throw away the nyqqux moss pods
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 0/6 | fed, rested | Health 4]
+In your pack:
+  - thoqqub grass pods (flammable 8, fibrous 6, scented 8, bitter 6, brittle 5)
+  - wuymou clover fronds (fibrous 7, scented 7, sweet 6, sticky 6, pigmented 6)
+  - wuymou clover fronds (fibrous 7, scented 7, sweet 6, sticky 6, pigmented 6)
+  - nabsoth reeds pods (nutritious 8, brittle 7, buoyant 5, pigmented 5, hard 4)
+  - thoqqub grass pods (flammable 7, fibrous 5, scented 5, bitter 5, brittle 4)
+  - nyqqux moss pods (resonant 7, pigmented 6, absorbent 5, buoyant 5, soft 4)
+  1. Throw away the thoqqub grass pods
+  2. Throw away the wuymou clover fronds
+  3. Throw away the wuymou clover fronds
+  4. Throw away the nabsoth reeds pods
+  5. Throw away the thoqqub grass pods
+  6. Throw away the nyqqux moss pods
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 3, hour 10 of 34, spring, cool | Sabdau | Health 4/15 | Attention 7/7 | fed, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Clear the nest under Kyzvatip.
+  Find something hard and sticky, to listen for the way they come and go, and seal it. Word is that you could gather bone-white spire pods in the forest; anything like it will do.
+  Why did the translucent drifters nest under Kyzvatip?, to fill the empty cellars so nothing can den there (Kyzvatip, to the southwest). Ways: Ask Akkaikei, the elder of Kyzvatip [Empathy, fair]; Go round the empty houses and look for the way in [Hearing, fair].
+  Find something hard, to fill the empty cellars so nothing can den there. Word is that you could take the long bones of a stilt-legged flitter, or trade for carved bone in Maybyx; anything like it will do.
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the wuymou clover (southwest of your lander).
+  1. ↗ Go back to the hills (about 2h)
+  2. ↙ Go to Kyzvatip (about 1.5h)
+  3. ← Go to the signpost (about 7h)
+  4. ↙ Walk to the town (about 30h)
+  5. ← Go to the road (about 2.5h)
+  6. ↙ Go to the Gugbuoxuy (about 7h)
+  7. ↑ Walk into the nabsoth reeds (about 3.5h)
+  8. ↓ Walk into the wuymou clover (about 4h)
+  9. ← Enter the dyadao fungi (about 2.5h)
+  10. ↖ Walk into the wuymou clover (about 6h)
+  11. ↘ Walk into the bao grass (about 7h)
+  12. ↘ Enter the thathwug trees (about 8h)
+  13. ↗ Walk into the wuymou clover (about 20h)
+  14. → Reach the hills [they look covered in thoqqub grass] (about 4h)
+  15. ⟲ Look around again (1h, 1 attention, 7 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the road]
+How do you go to the road?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 4h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the road (crawl).
+    0:00  West, across the tundra (3h 14m). You see nabsoth reeds in bloom, bao grass in bloom, khoa bushes in bloom, mothnoo bushes in bloom.
+    3:14  West, along the road through the forest (1h 57m). You know where you are again: the road.
+    5:11  You reach the road. In all, 5h 11m. You had thought it would take about 4h.
+[Day 3, hour 15 of 34, spring, mild | Sabdau | Health 4/15 | Attention 7/7 | fed, rested | 57 days left]
+Dyadao fungi crowd around you. Here and there you see nyxkhyo weed. The golden sun Byamau and the ember-red sun Wygnyb are up in the bruised purple sky, and every shape casts 2 shadows. The dyadao fungi have opened wide to the light. A road runs under your feet. Around you, a town of the Kopkokeik with its domes of fused glass stands to the southeast, a caravan of Kopkokeik merchants is moving slowly to the west, and wuymou clover spread to the north, the southeast and the west. Also, nabsoth reeds stretch to the northeast, a wood of dax trees lies to the southeast and the southwest, and a winding river winds to the south, bright between its banks. Also, red hills stand to the east. A short walk away, more dyadao fungi stretch to the northwest.
+
+== SOLVE ==
+[Dyadao fungi]
+What do you do here?
+  1. Clear the nest under Kyzvatip
+  2. Gather dyadao fungi
+  3. Gather nyxkhyo weed
+  4. Why did the translucent drifters nest under Kyzvatip?
+  5. Work on what you carry
+  6. Save
+  7. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Clear the nest under Kyzvatip]
+Translucent drifters have dug a nest in the old cellars under Kyzvatip. Not yet: Listen for the way they come and go, and seal it: first: find something hard and sticky. A way at the root of it, once you know why: first find out: why did the translucent drifters nest under Kyzvatip?.
+  1. Smoke them out with the thoqqub grass pods (4h, very hard, minor) [Courage, even odds]
+  2. Try it anyway: listen for the way they come and go, and seal it (4h, very hard, minor) [Hearing, poor odds]
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 1
+(Courage roll 11: neutral)
+You get through, but with nothing to show for it.
+
+== THE END ==
+The nest under Kyzvatip is gone. The Kopkokeik fill the holes with stones and sleep again.
+But you never went to the root of it: the empty cellars is still there.
+They will call you Beastbane of Kyzvatip from now on. The title stays with this body: it helps with beasts and hunting, more on this planet, most among the people who gave it.
+Your journey on this planet is over.
+DONE saga level 2 closed [] ending mended title Beastbane of place:21,41Kyzvatip over True day 3
+
+=== Encyclopedia at the end of the run ===
+* Bao grass: Hairy pink bead-grass; their tips chime when they knock together. Grows in: tundra. Seen in bloom in spring.
+* Buxkhox: A medium floating grazer with pulsing lights along its sides; skittish; active by day.
+* Dax trees: Spongy gold spiral trunks; their seed-heads whistle in the wind. Grows in: forest, taiga.
+* Dyadao fungi: Velvety blue umbrella fungi; their veins turn slowly to follow you. Grows in: forest, jungle, taiga.
+* Gog moss: Glassy bone-white jelly-moss; their pods are covered in fine, stinging hairs. Grows in: grassland.
+* Khoa bushes: Rubbery grey-green thorn-balls; their edges hum when the wind drops. Grows in: tundra. Seen in bloom in spring.
+* Moo moss: Papery scarlet crust-moss; their tips ooze a sweet-smelling resin. Grows in: hills, mountain, peak. Seen in bloom in spring.
+* Mothnoo bushes: Glassy ochre claw-bushes; their caps chime when they knock together. Grows in: grassland, tundra. Seen in bloom in spring.
+* Nabsoth reeds: Brittle rust-red feather-reeds; their pods click softly against each other. Grows in: jungle, swamp, tundra. Seen in bloom in spring.
+* Nax bushes: Spongy teal salt-bushes; their caps rattle like dry bones. Grows in: desert, grassland. Seen in bloom in spring.
+* Nyqqux moss: Spongy scarlet vein-moss; their pods hum when the wind drops. Grows in: hills, mountain, peak. Seen in bloom in spring.
+* Nyxkhyo weed: Brittle blue scale-weed; their fronds whistle in the wind. Grows in: forest.
+* Qobdoq flowers: Slick teal cup-flowers; their veins glow faintly in the shade. Grows in: hills.
+* Thathwug trees: Papery indigo web-trees; their stems split open to show seeds like eyes. Grows in: forest, jungle.
+* The air of Thothwuobyg: It smells of burnt sugar; there is a deep, slow throb from underground.
+* Thoo: A small glowing skitterer with bone-white spines; wary; active by night.
+* Thoqqub grass: Papery violet filaments; their pods taste of pepper on the air. Grows in: grassland, hills, swamp. Seen in bloom in spring. Its pods: flammable 8, scented 8, fibrous 6.
+* Wou: A large tube-bodied colossus with pulsing lights along its sides; skittish; active by day.
+* Wuymou clover: Hairy scarlet star-clover; their fronds ooze a sweet-smelling resin. Grows in: grassland, swamp.
+* Xyu: A medium stilt-legged drifter with mirror-bright bristles; skittish; active by night.
