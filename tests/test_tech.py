@@ -82,7 +82,7 @@ def test_peoples_stand_where_their_planet_left_them():
 
 
 def test_folk_trades_are_named_by_their_age():
-    s, w = next(sites(lambda w: any(c.tech >= 2 and c.path == "fire" for c in w.cultures)))
+    _s, w = next(sites(lambda w: any(c.tech >= 2 and c.path == "fire" for c in w.cultures)))
     smiths = [p for p in folk.everyone(w) if p.role == "smith" and w.cultures[p.people].tech >= 2]
     assert smiths and all(p.job in ("engineer", "technician", "artificer") for p in smiths)
     assert all(p.job in p.label() for p in smiths)
@@ -126,7 +126,7 @@ def test_a_quest_of_engines_can_be_won_or_grow():
 
 
 def test_the_market_sells_what_their_age_makes():
-    s, w = next(sites(lambda w: any(c.tech >= 2 for c in w.cultures)))
+    s, _w = next(sites(lambda w: any(c.tech >= 2 for c in w.cultures)))
     ws = land(s)
     lm = next(lm for lm in ws.world.landmarks.values() if lm.kind in ("village", "town") and ws.world.cultures[lm.peoples[0]].tech >= 2)
     c = ws.world.cultures[lm.peoples[0]]
@@ -162,7 +162,7 @@ def test_mood_comes_from_the_world():
 
 
 def test_mood_events_and_hurts():
-    s, w, m = next((s, w, moods.of(w)) for s, w in sites() if moods.of(w).name in ("horror", "gore", "dark"))
+    s, _w, m = next((s, w, moods.of(w)) for s, w in sites() if moods.of(w).name in ("horror", "gore", "dark"))
     ws = land(s)
     said = []
     ws.write = said.append
