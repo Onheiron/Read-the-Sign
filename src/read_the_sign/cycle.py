@@ -800,7 +800,7 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
     st.turn += 2
     plants = [p for p in scene.described_plants() if f"poison:{p.id}" not in st.knowledge]
     good = [p for p in plants if p.edible]
-    if d <= 1 or not plants:
+    if d <= 1 or (not plants and d == 2):
         if d == 0:
             n = epic(scene, heavy=False)
             scene.write(f"Something under the leaves bites your hand, and the bite swells and burns. (-{n} health)")
@@ -809,13 +809,15 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
         else:
             scene.write("You find nothing you dare to eat here.")
         return
-    if not good and d >= 3:  # a success tells poison by its smell: you leave it and dig for something poorer but safe
-        p = plants[0]
+    if not good and d >= 3:  # a success always finds something: poison told by its smell, roots and grubs dug up instead
         n = d - 2
         st.food = min(10, st.food + n)
-        pack.learn_plant(st, p, safe=False, codex=scene.codex)
-        scene.write(f"Your nose warns you off the {name_of(p)}: poison. You dig instead, and find roots and grubs enough "
-                    f"to keep you going. (+{n} food)")
+        if plants:
+            pack.learn_plant(st, plants[0], safe=False, codex=scene.codex)
+            scene.write(f"Your nose warns you off the {name_of(plants[0])}: poison. You dig instead, and find roots and grubs "
+                        f"enough to keep you going. (+{n} food)")
+        else:
+            scene.write(f"Nothing that grows here is safe, but you dig, and find roots and grubs enough to keep you going. (+{n} food)")
         return
     if (d == 2 or not good) and desperate:
         p = plants[0]

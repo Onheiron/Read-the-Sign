@@ -249,6 +249,10 @@ def test_an_epic_success_foraging_never_eats_poison():
     forage.resolve(4)
     assert not ws.state.over and ws.state.hp == hp and ws.state.food == 2
     assert f"poison:{poison[0].id}" in ws.state.knowledge
+    ws.state.food = 0
+    ws.described_plants = list  # nothing to try at all: a success still digs something up
+    next(o for o in cycle.starving(ws).options if o.label.startswith("Forage")).resolve(3)
+    assert not ws.state.over and ws.state.food == 1
 
 
 def test_camps_by_the_road_feed_and_rest_you():
