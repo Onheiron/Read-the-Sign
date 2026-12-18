@@ -117,6 +117,10 @@ class Genesis:
     lineages: tuple[Lineage, ...] = ()
     pressures: tuple[str, ...] = ()
     kind: str = ""  # the class shown on the bridge (KINDS)
+    tech: int = 0  # M18: the level its minds stand at now (tech.LEVELS), their peak, their path (fire/growth), why they fell
+    peak: int = 0
+    path: str = ""
+    fall: str = ""
 
     # --- in words ------------------------------------------------------------
     @property
@@ -339,7 +343,7 @@ def make(seed: int, colour: str, age: float, warmth: float, size: str, gravity: 
             for stage, need, title, text in steps:
                 t -= need
                 life = stage
-                eras.append(Era(round(t, 2), title, text, kind={2: "mats", 3: "bloom", 4: "land", 5: "minds"}[stage],
+                eras.append(Era(round(t, 2) if t >= 0.05 else round(t, 5), title, text, kind={2: "mats", 3: "bloom", 4: "land", 5: "minds"}[stage],
                                 seen="rocks" if stage < 5 else "folk"))
                 if stage == 2 and liquid == "water" and light > 0.3:  # light-eaters fill the air with oxygen
                     o2 = 0.21 * r.uniform(0.6, 1.4)
@@ -391,8 +395,18 @@ def make(seed: int, colour: str, age: float, warmth: float, size: str, gravity: 
     pressures = tuple(_pressures(gravity, pressure, light, temp, liquid, tilt, fld, gases))
     lineages = _lineages(r, eras, pressures, life, liquid) if life >= 3 else ()
     gases_t = tuple(sorted(gases.items(), key=lambda kv: -kv[1]))
+    civ = (0, 0, "", "")
+    if life >= 5:  # how far the minds climbed, and whether they fell (tech.py): the last eras of the past
+        from . import tech
+
+        minds = next(e.ago for e in eras if e.kind == "minds")
+        land = next((e.ago for e in eras if e.kind == "land"), minds)
+        now, peak, path, fall, steps = tech.civilise(rng.stream(seed, "genesis", "civ"), minds, gases.get("O2", 0), stuff, volcanic,
+                                                     land - minds, age > 0.8 * STARS[colour][1])
+        civ = (now, peak, path, fall)
+        eras += [Era(ago, title, text, cause=cause, effect=effect, kind=kind, seen="folk") for ago, title, text, cause, effect, kind in steps]
     g = Genesis(round(age, 1), colour, stuff, fld, volcanic, round(pressure, 3), gases_t, round(temp, 1), liquid, sea, life, chem,
-                round(light, 2), tuple(eras), lineages, pressures)
+                round(light, 2), tuple(eras), lineages, pressures, "", *civ)
     return Genesis(**{**g.__dict__, "kind": _kind(g)})
 
 
@@ -549,7 +563,10 @@ def when(ago: float) -> str:
         return f"{ago:.1f} billion years ago"
     if ago >= 0.001:
         return f"{round(ago * 1000)} million years ago"
-    return f"{max(1, round(ago * 1_000_000))} thousand years ago"
+    if ago >= 0.000001:
+        return f"{round(ago * 1_000_000)} thousand years ago"
+    years = round(ago * 1e9, -2) if ago >= 1e-7 else round(ago * 1e9, -1)
+    return f"{max(10, int(years))} years ago"
 
 
 # the lands each kin lives in, by where it came from

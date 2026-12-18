@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, deeds, ecology, items, marks, rng
+from . import clock, deeds, ecology, items, marks, moods, rng, tech
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -202,9 +202,14 @@ def wound(scene, n: int, cause: str) -> int:
             scene.write(marks.change("health", st.hp - was))
     elif st.hp <= 0:  # in a SOLVE the badges come after what happened, but before you fall
         tell_changes(scene)
+    world = getattr(scene, "world", None)
+    if world is not None and 0 < st.hp and n >= max(3, scene.character.hp_max // 3):  # a heavy wound, told the site's way
+        said = moods.hurt(scene, rng.stream(scene.state.event_seed, "hurt", str(st.turn)))
+        if said:
+            scene.write(said)
     if st.hp <= 0 and not st.over:
         st.over = True
-        scene.write("It is too much. You fall and do not get up.")
+        scene.write(moods.death(scene) if world is not None else "It is too much. You fall and do not get up.")
         st.journal.append(cause)
     return n
 
@@ -425,7 +430,9 @@ class Events:
         if companion_size(self.s) == "medium":  # it knows its land, and you follow it
             table[3] = ("lost", table[3][1] * 0.5)
         table[3] = ("lost", table[3][1] * (1 - items.bonus(st.inventory, "compass") / 100))  # a needle that points north
-        table = [(k, p * weight.get(k, 0.0 if k == "sap" else 1.0) * quiet) for k, p in table]
+        table += [(k, moods.chance(self.s, k, road, night)) for k in moods.EVENTS]  # M18: what this site's mood brings
+        mw = moods.WEIGHT.get(moods.name(w), {})
+        table = [(k, p * weight.get(k, 0.0 if k == "sap" else 1.0) * quiet * mw.get(k, 1.0)) for k, p in table]
         day = clock.moment(st.turn).day
         for kind, p in table:
             once = f"event:{kind}:{day}"
@@ -437,7 +444,7 @@ class Events:
                     continue
                 enc.kind = {"robbers": "people", "travellers": "people", "trap": "wild", "lost": "wild", "weather": "weather",
                             "sickness": "sick", "glint": "wild", "stumble": "wild", "sap": "sick", "stranger": "people",
-                            "thief": "people"}[kind]
+                            "thief": "people", **moods.EVENTS}[kind]
                 return enc
         return None
 
@@ -721,6 +728,22 @@ class Events:
 
     def stranger(self) -> Encounter:
         return deeds.stranger(self)
+
+    # M18: the events of a site's mood (moods.py)
+    def watcher(self) -> Encounter:
+        return moods.watcher(self)
+
+    def carcass(self) -> Encounter:
+        return moods.carcass(self)
+
+    def engine(self) -> Encounter:
+        return moods.engine(self)
+
+    def drone(self) -> Encounter:
+        return moods.drone(self)
+
+    def press(self) -> Encounter:
+        return moods.press(self)
 
     def thief(self) -> Encounter | None:
         return deeds.thief(self)
@@ -1182,7 +1205,8 @@ NODE_KIND = {"swarm": "food", "migration": "food", "trust": "people", "know": "l
              "herd": "sick", "cold": "weather", "eclipse": "weather", "famine": "food", "drought": "food", "bell": "build",
              "bridge": "river", "rebuild": "build", "course": "build", "marsh": "build", "slide": "wild", "flooded": "ruin",
              "dark": "ruin", "machine": "ruin", "map": "lore", "tomb": "lore", "tongue": "lore", "feud": "people",
-             "wedding": "people", "exile": "people", "last": "beast"}
+             "wedding": "people", "exile": "people", "last": "beast",
+             "smog": "sick", "reactor": "build", "rogue": "lore", "warmachine": "ruin"}
 
 
 def _step2(scene, enc: Encounter):
@@ -1451,8 +1475,26 @@ def trade(scene, lm) -> Encounter | None:
         if pack.add_item(st, scene.write, item):
             scene.write(f"You come away with {c.craft}: " + ", ".join(f"{p} {v}" for p, v in props.items()) + ".")
 
-    return Encounter(f"The market of {lm.name}", f"The {c.name} here sell {c.craft}.",
-                     [Option(f"Haggle ({ACT_HOURS}h)", "Presence", deal), Option(f"Trade on what they need ({ACT_HOURS}h)", "Empathy", deal)])
+    options = [Option(f"Haggle ({ACT_HOURS}h)", "Presence", deal), Option(f"Trade on what they need ({ACT_HOURS}h)", "Empathy", deal)]
+    made = tech.tools(c) if c.pid >= 0 else []  # M18: what their age makes, under the name it has here (site worlds)
+    text = f"The {c.name} here sell {c.craft}."
+    if made:
+        tid, tname = made[rng.stream(scene.world.seed, "market", str(lm.name), str(st.turn // 24)).randrange(len(made))]
+        rarity = items.RARITIES[min(4, max(0, c.tech - 1))]
+
+        def buy(d: int):
+            st.turn += ACT_HOURS
+            if d <= 1:
+                scene.write(f"The {tname} is not for strangers." if d else f"You haggle too hard over the {tname}, and the {c.name} close their stall to you.")
+                return
+            item = items.make(tid, items.RARITIES[min(5, items.RARITIES.index(rarity) + (d == 4))])
+            item["name"] = tname
+            if pack.add_item(st, scene.write, item):
+                scene.write(f"You come away with {items.describe(item)}.")
+
+        options.append(Option(f"Bargain for a {tname} ({ACT_HOURS}h)", "Presence", buy, -1))
+        text += f" On one stall lies a {tname}, of their own make."
+    return Encounter(f"The market of {lm.name}", text, options)
 
 
 def camp(scene) -> Encounter:
@@ -1513,7 +1555,7 @@ def place_encounter(scene) -> Encounter | None:
         folk = {"village": "villagers", "town": "townsfolk"}[lm.kind]
         town_people = lm.peoples[0] if lm.peoples else lm.culture
         if scene._talk_key() not in st.claimed:
-            asks = [Option(f"Ask {p.name}, the {p.role}, {_about(scene)} ({ACT_HOURS}h)", _folk_stat(p), _talk_to(scene, p))
+            asks = [Option(f"Ask {p.name}, the {p.job}, {_about(scene)} ({ACT_HOURS}h)", _folk_stat(p), _talk_to(scene, p))
                     for p in _folk_here(scene)]
             fixed.append(Option(f"Talk to the {folk}", None, _step2(scene, _k("people", Encounter(  # the folk are always there to ask
                 lm.name, f"The {folk} of {lm.name} eye the stranger.", asks +

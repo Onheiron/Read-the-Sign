@@ -91,7 +91,7 @@ def name(item: dict) -> str:
     if item["id"] == "food":  # food picked from a plant is that plant
         return marks.Name(item["name"], "plant", item["plant"]) if item.get("plant") else item["name"]
     d = BY_ID[item["id"]]
-    return f"{QUALITY[RARITIES.index(item['rarity'])]} {d.name}"
+    return f"{QUALITY[RARITIES.index(item['rarity'])]} {item.get('name') or d.name}"  # M18: a tool keeps the name its makers gave it
 
 
 def describe(item: dict) -> str:

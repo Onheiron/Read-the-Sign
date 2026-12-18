@@ -11,7 +11,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from . import marks, rng
+from . import marks, rng, tech
 
 # role: what it means, what it sees of the world (causes.Link.role), what they say when asked about themselves
 ROLES = {
@@ -49,17 +49,19 @@ class Person:
     pos: tuple[int, int]
     temper: str
     want: str  # a property they would gladly take as a gift
+    job: str = ""  # what their trade is called among a people of their level (tech.JOBS): an engineer, not a smith
+    does: str = ""
 
     def label(self) -> str:
         """"Ama, the healer of Ostal" (marked)."""
-        return f"{self.name}, the {self.role} of {marks.Name(self.town, 'place', f'{self.pos[0]},{self.pos[1]}')}"
+        return f"{self.name}, the {self.job or self.role} of {marks.Name(self.town, 'place', f'{self.pos[0]},{self.pos[1]}')}"
 
     def sees(self) -> str:
         return ROLES[self.role][1]
 
     def look(self, culture=None) -> str:
         who = f"{culture.look()}, who " if culture is not None else "someone who "
-        return f"{marks.cap(who)}{TEMPERS[self.temper]}. As {self.role}, they {ROLES[self.role][0]}."
+        return f"{marks.cap(who)}{TEMPERS[self.temper]}. As {self.job or self.role}, they {self.does or ROLES[self.role][0]}."
 
 
 def town_folk(world, lm) -> list[Person]:
@@ -89,8 +91,9 @@ def town_folk(world, lm) -> list[Person]:
             name = lang.name(r, 2, 3)
         used.add(name)
         pid = f"{lm.pos[0]},{lm.pos[1]}:{i}"
+        c = cultures[who] if cultures else None
         out.append(Person(pid, marks.Name(name, "folk", pid), who, role, str(lm.name), lm.pos,
-                          r.choice(sorted(TEMPERS)), r.choice(WANTS)))
+                          r.choice(sorted(TEMPERS)), r.choice(WANTS), tech.job(role, c), tech.does(role, c, ROLES[role][0])))
     return out
 
 

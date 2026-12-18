@@ -367,6 +367,8 @@ class PlanetScene(Scene):
         for site in b.sites:
             sc = self.scan(site)
             lines.append(f"  {site.index + 1}. {site.name}: {sc.where}. Land: {sc.land}. Peoples: {sc.peoples}.")
+            if sc.ages:
+                lines.append(f"     {marks_cap(sc.ages)}. {sc.feel}")
             lines.append(f"     {sc.stake}")
         return "\n".join(lines)
 
@@ -416,6 +418,9 @@ class PlanetScene(Scene):
             rows += para(marks_cap(sc.where) + ".", cw)
             rows += para("Land: " + sc.land + ".", cw, "d")
             rows += para("Peoples: " + sc.peoples + ".", cw, "d")
+            if sc.ages:
+                rows += para(marks_cap(sc.ages) + ".", cw, "d")
+                rows += para(sc.feel, cw)
             rows.append([])
             rows += para(sc.told, cw, "a")
             rec = self.record(site)
@@ -459,8 +464,9 @@ def _cultures(body: Body) -> list:
 class Scan:
     """What the ship's scanner tells of a site: where it lies, its land, its peoples, what is wrong there."""
 
-    def __init__(self, where: str, land: str, peoples: str, stake: str) -> None:
+    def __init__(self, where: str, land: str, peoples: str, stake: str, ages: str = "", feel: str = "") -> None:
         self.where, self.land, self.peoples, self.told = where, land, peoples, stake
+        self.ages, self.feel = ages, feel  # M18: how far its peoples have come (tech.py), how it feels from orbit (moods.py)
         self.stake = marks.plain(stake)  # as data and in plain text; `told` keeps its marks for the HUD
 
 
@@ -505,7 +511,9 @@ def scan(site: Site, visits: int, done: tuple[str, ...], push: tuple[str, ...] =
         where = f"{site.climate()}, {SHAPES[site.shape]}, " + ("near the equator" if abs(site.lat) < 0.25 else
                  f"far to the {'north' if site.lat < 0 else 'south'}" if abs(site.lat) > 0.6 else
                  f"in the {'north' if site.lat < 0 else 'south'}")
-        _SCANS[key] = Scan(where, land, peoples, stake)
+        from . import moods, tech
+
+        _SCANS[key] = Scan(where, land, peoples, stake, tech.summary(world.cultures) if world.cultures else "", moods.FEEL[moods.name(world)])
     return _SCANS[key]
 
 
@@ -623,6 +631,9 @@ class AvatarScene(Scene):
             left += para("Land: " + sc.land + ".", lw, "d")
             names = [str(marks.tag("people", str(c.index), str(c.name))) for c in self.world.cultures]
             left += para("Peoples: " + (", ".join(names) or "nobody") + ".", lw)
+            if sc.ages:
+                left += para(marks_cap(sc.ages) + ".", lw, "d")
+                left += para(sc.feel, lw)
             left.append([])
             left.append(heading("What is wrong", lw))
             left += para(sc.told, lw, "a")

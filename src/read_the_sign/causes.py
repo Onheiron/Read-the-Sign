@@ -47,12 +47,16 @@ RUMOURS = {
     "feud": ["the {Q} have always been liars and burners", "there is nothing to know: they burned it, and that is all"],
     "ways": ["the young do not care any more", "the {Q} want us gone"],
     "road": ["the hill moved because the {Q} dug under it", "nothing holds anything up any more"],
+    "works": ["it is the price of the good life", "the {Q} foul our air to ruin our trade", "it is the weather, and it will pass"],
+    "engine": ["it has gone mad, as engines do", "the {Q} have taken it over", "the old ones built it wrong, and it shows now"],
+    "war": ["it is the ghost of the last war", "the {Q} keep it walking", "it guards something under the ruins"],
     "bell": ["the frost cracked it, as frost does", "the {Q} cursed it at the last market", "it is old, and bells die too"],
 }
 FAMILY = {"well": "water", "drought": "water", "fever": "sick", "herd": "sick", "beast": "beast", "nest": "beast", "last": "beast",
           "cold": "cold", "famine": "hunger", "course": "water-land", "marsh": "water-land", "flooded": "old", "dark": "old",
           "machine": "old", "map": "old", "eclipse": "old", "feud": "feud", "wedding": "feud", "rebuild": "feud", "tomb": "feud",
-          "exile": "ways", "tongue": "ways", "bell": "bell", "swarm": "hunger", "migration": "hunger", "bridge": "road", "slide": "road"}
+          "exile": "ways", "tongue": "ways", "bell": "bell", "swarm": "hunger", "migration": "hunger", "bridge": "road", "slide": "road",
+          "smog": "works", "reactor": "works", "rogue": "engine", "warmachine": "war"}
 
 
 def plant(pl) -> str:
@@ -419,7 +423,7 @@ class Chains:
             return []
         cul = smiths[0]
         return [Link(f"How did the bell of {t.name} crack?",
-                     f"Not in the frost: {cul.name}, the {cul.role}, struck it in the night, to sell {t.name} a new one.", "history",
+                     f"Not in the frost: {cul.name}, the {cul.job}, struck it in the night, to sell {t.name} a new one.", "history",
                      "Look at the crack closely", "Perception", t.pos,
                      Fix(f"Shame {cul.name} into recasting the bell", "Presence", Act("talk", str(cul.name), t.pos),
                          [Need(f"Nobody in {t.name} will believe a stranger against one of their own.", ("trust", pr.people or 0))]),
@@ -435,7 +439,7 @@ class Chains:
             return []
         guilty = here[-1]
         return [Link(f"What did the exile of {t.name} do?",
-                     f"Nothing: it was {guilty.name}, the {guilty.role}, who broke the shrine of {t.name}, and let the exile take the blame.",
+                     f"Nothing: it was {guilty.name}, the {guilty.job}, who broke the shrine of {t.name}, and let the exile take the blame.",
                      "history", f"Look at the broken shrine of {t.name}", "Intellect", t.pos,
                      Fix("Bring the truth before the whole town", "Presence", Act("talk", str(t.name), t.pos),
                          [Need(f"The {self.P(pr.people)} must trust you over one of their own.", ("trust", pr.people or 0))]),
@@ -532,11 +536,110 @@ class Chains:
             return []
         th = thieves[0]
         return [Link(f"What woke the machine under {rn.name}?",
-                     f"{th.name}, the {th.role} of {t.name}, took a glowing piece out of it to sell; it has been trying to mend itself ever since.",
+                     f"{th.name}, the {th.job} of {t.name}, took a glowing piece out of it to sell; it has been trying to mend itself ever since.",
                      "roads", "Look for what is missing in the machine", "Intellect", rn.pos,
                      Fix(f"Buy the piece back from {th.name} and set it back", "Presence", Act("trade", "the piece", t.pos),
                          [Need(f"{th.name} will not give it up for nothing: they want something {th.want}.", have((th.want, 5)))]),
                      short="the stolen piece")]
+
+    # -- M18: the troubles of a people's age --
+    def _fall(self):
+        past = getattr(self.w.planet, "genesis", None) if self.w.planet is not None else None
+        return next((e for e in past.eras if e.kind == "fall"), None) if past is not None else None
+
+    def _folk(self, t, *roles):
+        here = folk.at(self.w, t.pos)
+        return next((p for r in roles for p in here if p.role == r), here[0] if here else None)
+
+    def c_smog(self, pr):
+        t = self.town(pr.key[1])
+        if t is None:
+            return []
+        p = pr.people if pr.people is not None else 0
+        pl, pos = self.plant_with("toxic", t.pos, 4)
+        out = []
+        if pl is not None:
+            out.append(Link(f"What poisons the air of {t.name}?",
+                            f"The works of {t.name} burn {plant(pl)}, because they grow everywhere and cost nothing: it is their smoke that poisons, not the fire.",
+                            "craft", f"Watch what goes into the fires of {t.name}", "Smell", t.pos,
+                            Fix(f"Dig out the {plant(pl)} the works feed on, so they must burn something else", "Endurance", Act("dig", f"the {pl.short()}", pos),
+                                [Need("Their roots go deep: you need a hard, sharp tool.", have(("hard", 5), ("sharp", 4)))]),
+                            short=f"the {plant(pl)} in the fires"))
+        if len(self.f.peoples) >= 2:
+            q = self.other(p)
+            craft = self.f.peoples[p].craft
+            road = self.f.road_near(t.pos) or t.pos
+            out.append(Link(f"Why do the works of {t.name} never stop?",
+                            f"The {self.P(q)} buy all the {craft} that {t.name} can make, and pay by the cartload: the fires burn day and night to keep up.",
+                            "roads", f"Count the carts on the road out of {t.name}", "Perception", road,
+                            Fix(f"Get the {self.P(q)} to buy less {craft}, and pay more for it", "Presence", Act("trade", "a fairer price", self.f.town_pos(q)),
+                                [Need(f"The {self.P(q)} bargain only with friends.", ("trust", q))]),
+                            short=f"the trade with the {self.P(q)}"))
+        return out
+
+    def c_reactor(self, pr):
+        t = self.town(pr.key[1])
+        if t is None:
+            return []
+        p = pr.people if pr.people is not None else 0
+        c = self.f.peoples[p]
+        fall = self._fall()
+        if c.peak > c.tech:
+            what = fall.title.lower() if fall is not None else "the fall of the old world"
+            return [Link(f"Why does the power-house of {t.name} leak?",
+                         f"Nobody has known how to tend it since {what}: its cooling channels have silted up, and the core runs hot.",
+                         "history", "Look at the cooling channels of the power-house", "Intellect", t.pos,
+                         Fix("Clear the silted cooling channels", "Endurance", Act("dig", "the channels", t.pos),
+                             [Need("The silt has set like stone: you need a hard, sharp tool.", have(("hard", 6), ("sharp", 4)))]),
+                         short="the silted channels")]
+        eng = self._folk(t, "smith", "trader")
+        if eng is None:
+            return []
+        return [Link(f"Why does the power-house of {t.name} leak?",
+                     f"{eng.name}, the {eng.job} who tends it, cut the cooling to run it harder and sell the power on; it has been cracking ever since.",
+                     "craft", "Look at the cooling channels of the power-house", "Intellect", t.pos,
+                     Fix(f"Make {eng.name} open the cooling again", "Presence", Act("talk", eng.name, t.pos),
+                         [Need(f"{eng.name} will not lose the money for nothing: they want something {eng.want}.", have((eng.want, 5)))]),
+                     short="the cooling cut to sell the power")]
+
+    def c_rogue(self, pr):
+        t = self.town(pr.key[1])
+        if t is None:
+            return []
+        p = pr.people if pr.people is not None else 0
+        fall = self._fall()
+        if fall is not None and self.w.planet.genesis.fall == "engines":
+            why = f"It is one of the engines of {fall.title.lower()}: it was never told the revolt was over, and it still counts its makers as enemies."
+        else:
+            why = f"It was told to keep {t.name} safe, and it has worked out that the {self.P(p)} are what endangers {t.name} most."
+        return [Link(f"Why has the engine of {t.name} turned on the {self.P(p)}?", why, "lore",
+                     f"Read what it writes to itself on the walls of {t.name}", "Intellect", t.pos,
+                     Fix("Rewrite the order it was given", "Intellect", Act("mend", "its order", t.pos),
+                         [Need("Its order is kept in its lines: you need something that carries a current, and something that rings true.",
+                               have(("conductive", 6), ("resonant", 4)))]),
+                     short="the order it was given")]
+
+    def c_warmachine(self, pr):
+        t = self.town(pr.key[1])
+        if t is None:
+            return []
+        p = pr.people if pr.people is not None else 0
+        fire, fall = self.war_of(p), self._fall()
+        if fall is not None and self.w.planet.genesis.fall == "war":
+            why = f"It is left from {fall.title.lower()}: its masters died, and nobody ever told it the war was over."
+        elif fire is not None:
+            why = f"It was set loose in the burning of {fire.name}, in year {fire.fallen}: its masters died, and nobody ever told it the war was over."
+        else:
+            return []
+        ruin = self.f.nearest(self.f.ancient, t.pos) if self.f.ancient else None
+        post = ruin.pos if ruin is not None else t.pos
+        where = f"in {ruin.name}" if ruin is not None else "in the old works"
+        return [Link(f"Who left the war engine walking near {t.name}?", why, "history",
+                     "Find where it goes back to at night", "Instinct", post,
+                     Fix(f"Find its masters' post {where} and send the end of the war from there", "Memory", Act("read", "the masters' post", post),
+                         [Need("The old post is deep and dark: you need a light.", have(("glowing", 4))),
+                          Need("It answers only to its makers' words.", ("know", "the makers' words"))]),
+                     short="a war nobody ended")]
 
     def c_dark(self, pr):
         rn = next((x for x in self.f.ancient if str(x.name) == str(pr.key[1])), None)

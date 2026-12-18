@@ -442,6 +442,10 @@ def explain(ws, kind: str, key: str) -> tuple[str, str]:
         lines = [f"{marks.cap(c.race.body)}." if c.race.body else "", f"They live in {c.homes}." if c.homes else "",
                  f"They dress in {c.dress}." if c.dress else "", f"Their craft: {c.craft}." if c.craft else ""]
         lines += [marks.cap(x) + "." for x in c.customs]
+        if getattr(c, "pid", -1) >= 0:  # M18: how far they have come, and what they had
+            from . import tech
+
+            lines.append(f"They live in {tech.age(c)}. {tech.works(c)}")
         from .genesis import HOMES, minds_kin, of_world
 
         kin = minds_kin(of_world(world))
@@ -456,7 +460,7 @@ def explain(ws, kind: str, key: str) -> tuple[str, str]:
         if p is None:
             return "", ""
         if entry is None:
-            return marks.plain(p.label()), f"You have not spoken to them yet. They are the {p.role} of {p.town}."
+            return marks.plain(p.label()), f"You have not spoken to them yet. They are the {p.job} of {p.town}."
         return marks.plain(p.label()), "\n".join(entry["notes"])
     if kind == "place":
         pos = tuple(map(int, key.split(",")))

@@ -233,7 +233,7 @@ def _cultures(system_seed: int, index: int) -> tuple:
     body = system(system_seed).bodies[index]
     if not body.peoples:
         return ()
-    return tuple(civ.peoples_of(body.seed, [Language.generate(p.language_seed) for p in body.peoples]))
+    return tuple(civ.peoples_of(body.seed, [Language.generate(p.language_seed) for p in body.peoples], body.genesis))
 
 
 @lru_cache(maxsize=16)

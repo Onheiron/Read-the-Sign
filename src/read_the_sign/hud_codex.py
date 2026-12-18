@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from . import folk, marks, mind
+from . import folk, marks, mind, tech
 from .ui.frame import Frame, wrap
 
 Row = list[tuple[str, str]]
@@ -91,7 +91,7 @@ def entries(ws) -> dict[str, list[Entry]]:
             p = folk.by_id(world, key.split(":", 1)[1])
             if p is not None:
                 icons = [("☻", "U"), ("✦", "a") if p.id in _knowers(ws) else (" ", "")]
-                out["Folk"].append(Entry(key, "Folk", title, icons, f"{p.role} of {p.town}", "\n".join(entry["notes"])))
+                out["Folk"].append(Entry(key, "Folk", title, icons, f"{p.job} of {p.town}", "\n".join(entry["notes"])))
         elif key == "air":
             out["Sky and air"].append(Entry(key, "Sky and air", title, [("≋", "Mr")], "", codex_detail(ws, key)))
     been = {e.key for e in out["Places"]}
@@ -109,7 +109,8 @@ def entries(ws) -> dict[str, list[Entry]]:
                         and i in (lm.peoples or [lm.culture]) and lm.kind in ("village", "town"))
             _t, text = explain(ws, "people", str(i))
             out["Peoples"].append(Entry(f"people:{i}", "Peoples", f"The {c.name!s}", [("⌂", "Mq"), (str(min(towns, 9)), "b")],
-                                        f"craft: {c.craft}" if c.craft else "", text))
+                                        (f"{tech.LEVELS[c.tech]}{'↓' if c.peak > c.tech else ''}, " if getattr(c, 'pid', -1) >= 0 else "")
+                                        + (f"craft: {c.craft}" if c.craft else ""), text))
     planet = world.planet
     if planet is not None and st.sky_seen:
         for star in planet.stars:

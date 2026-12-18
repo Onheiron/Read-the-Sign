@@ -23,7 +23,7 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import clock, features, marks, rng, survival
+from . import clock, features, marks, moods, rng, survival, tech
 from .cards import describe_card
 from .civ import ROAD_COST
 from .fauna import MACHINE, SIZES, generate_species
@@ -175,6 +175,7 @@ def snapshot(state: RunState, profile=None) -> dict:
             "index": c.index, "name": c.name, "body": c.race.body, "traits": c.race.traits, "weakness": c.race.weakness,
             "modifiers": c.race.modifiers, "sight_bonus": c.race.sight_bonus, "description": c.race.description(),
             "homes": c.homes, "dress": c.dress, "customs": list(c.customs), "craft": c.craft, "look": c.look(),
+            "age": tech.age(c), "works": tech.works(c),  # M18
         })
 
     # --- the sky -----------------------------------------------------------------
@@ -272,7 +273,7 @@ def snapshot(state: RunState, profile=None) -> dict:
         "features": {name: features.enabled(name) for name in features.DEFAULTS},
         "map": mapdata, "plants": [_plant_dict(p) for p in flora],
         "species": [_species_dict(s) for s in species] + [_species_dict(MACHINE)],
-        "languages": lang_list, "peoples": peoples, "sky": sky, "player": player, "story": story, "run": run, "herds": herds,
+        "languages": lang_list, "peoples": peoples, "mood": moods.of(world).__dict__, "sky": sky, "player": player, "story": story, "run": run, "herds": herds,
         "profile": profile.to_dict() if profile is not None else None,
     }
 

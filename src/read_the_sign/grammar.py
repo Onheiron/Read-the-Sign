@@ -275,6 +275,10 @@ def settlement_here(lm, world: World, r: random.Random) -> str:
     if founders.index != main.index:
         text += f" The {founders.name} built it; the {main.name} rule it now."
     text += f" Most faces here are {main.name}: {main.look()}."
+    from .tech import street
+
+    if getattr(main, "pid", -1) >= 0 and (said := street(main, r)):  # M18: their streets show their age
+        text += " " + said
     others = [world.cultures[p] for p in lm.peoples[1:] if p != main.index]
     if others:
         names = " and ".join(o.name for o in others)
@@ -313,7 +317,7 @@ def _sentence(opener: str, clauses: list[str]) -> str:
 
 def describe(
     facts: list[Fact], world: World, r: random.Random, extra: list[str] | None = None, period: str = "day",
-    codex=None, pos: tuple[int, int] | None = None, settlement=None,
+    codex=None, pos: tuple[int, int] | None = None, settlement=None, mood: str = "",
 ) -> str:
     here_biome = next((f.subject for f in facts if f.kind == "here"), "")
     sentences: list[str] = []
@@ -344,6 +348,8 @@ def describe(
                 sentences.append(settlement_here(lm, world, r) if lm is not None and lm.peoples else landmark_here(f.subject, f.pos))
         elif f.kind == "road_here":
             sentences.append(r.choice(["You stand on a road of packed earth.", "A road runs under your feet.", "You are on a worn road."]))
+    if mood:  # M18: a line in the mood of the site (moods.py)
+        sentences.append(mood)
 
     name_of = (lambda f: codex.land_name(f.pos) if f.kind == "land" and f.pos else "") if codex is not None else None
     here_name = codex.land_name(pos) if codex is not None and pos is not None else ""

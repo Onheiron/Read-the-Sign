@@ -36,6 +36,9 @@ ESCALATE = {
     "slide": ("famine", "The road to {town} stayed shut, and hunger came up it instead."),
     "eclipse": ("exile", "In the long dark at {town} they turned on one of their own."),
     "bell": ("exile", "Without its bell {town} looked for someone to blame."),
+    "smog": ("fever", "The air of {town} never cleared: the cough turned into a fever."),
+    "warmachine": ("famine", "The war engine kept the fields of {town} empty: now they go hungry."),
+    "rogue": ("famine", "The engine of {town} kept the stores shut: now they go hungry."),
 }
 
 

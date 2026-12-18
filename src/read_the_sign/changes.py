@@ -55,6 +55,11 @@ GROWS = {
     "rebuild": ["Rain has brought down another wall of {place}.", "The {P} who meant to rebuild {place} are drifting away.",
                 "Scavengers are carrying off the stones of {place}."],
     "tomb": ["Beasts have been at the bones of {place}.", "The {P} say the dead of {place} walk at night.", "Nobody goes near {place} any more."],
+    "smog": ["The air over {place} is browner every morning.", "The children of {place} cough through the night.", "The fields round {place} come up grey."],
+    "reactor": ["Dead fish float in the river below {place}.", "The ground round the power-house of {place} is warm to the touch.",
+                "The {P} of {place} pack their carts."],
+    "rogue": ["The engine of {place} has shut off the water.", "Lights in the walls of {place} follow anyone who moves.", "The engine of {place} has stopped answering."],
+    "warmachine": ["The war engine fired on a cart outside {place}.", "The war engine walks closer to {place} each night.", "Nobody leaves {place} by day now."],
     "dark": ["The call from under {thing} is louder at night.", "Beasts keep away from {thing} now.", "The call from {thing} comes by day too."],
 }
 GROW_ANY = ["Things are worse at {place}.", "They have stopped hoping at {place}.", "{place} cannot hold out much longer."]
@@ -98,7 +103,7 @@ def record(rec, state, world) -> list[str]:
         out.append({"kind": "grown", "pos": list(town.pos), "species": rest[0]})
     elif won and kind == "rebuild" and town is not None and town.kind == "ruin":
         out.append({"kind": "rebuilt", "pos": list(town.pos)})
-    elif not won and kind in ("famine", "fever") and town is not None and town.kind in ("village", "town"):
+    elif not won and kind in ("famine", "fever", "reactor") and town is not None and town.kind in ("village", "town"):
         out.append({"kind": "emptied", "pos": list(town.pos)})
     elif not won and kind == "bridge" and s.get("pos"):
         out.append({"kind": "unbridged", "pos": list(s["pos"]), "river": marks.plain(str(rest[0]))})

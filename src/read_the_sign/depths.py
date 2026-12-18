@@ -66,8 +66,14 @@ def plan(world, lm, trouble: str = "") -> list[str]:
         return ["stair"] + [r.choice(CELLAR[1:]) for _ in range(r.randint(0, 1))] + ["store"]
     n = r.randint(3, 6)
     rooms = ["stair"]
+    from .genesis import of_world
+
+    past = of_world(world)
+    engines = past is not None and past.peak >= 3 and past.path == "fire"  # M18: the ruins are the old cities of engines
     for _ in range(n - 1):
         kind = TROUBLE[trouble] if trouble in TROUBLE and r.random() < 0.6 else r.choice(ANCIENT[1:])
+        if engines and r.random() < 0.35:
+            kind = "machine"
         rooms.append(kind if kind != rooms[-1] else r.choice(ANCIENT))
     return rooms + ["vault"]
 

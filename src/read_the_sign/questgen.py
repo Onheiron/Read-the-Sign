@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import marks, rng
+from . import marks, rng, tech
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -48,6 +48,8 @@ CRAFT_GIVES = {"glass beads": ["glowing", "hard", "brittle"], "dyed cloth": ["fi
 HOME_VALUES = {"domes of fused glass": "glowing", "houses on tall stilts": "buoyant", "towers of stacked stone": "hard",
                "burrows with round doors": "soft", "tents of stretched hide": "waterproof", "halls walled with giant shells": "resonant",
                "houses woven from living plants": "fibrous", "terraces cut into the rock": "sharp"}
+CRAFT_GIVES.update(tech.CRAFT_GIVES)  # M18: what peoples of every level make
+HOME_VALUES.update(tech.HOME_VALUES)
 COLD = ("tundra", "taiga", "mountain", "peak", "glacier")
 WET = ("swamp", "beach", "mangrove")
 
@@ -291,8 +293,21 @@ class Problem:
     chain: list = field(default_factory=list)  # why it is so: causes.Link, from the problem up to its root
 
 
-# Why a problem matters and how it ends: tag, the stake, the end when it is done, the end when it fails.
+# Why a problem matters (M18: the troubles of a people's age weigh more: on a world of engines, they are what is wrong) and how it ends: tag, the stake, the end when it is done, the end when it fails.
 STORIES = {
+    # M18: troubles of a people's age (tech.py)
+    "smog": ("healer", "The {P} of {place} cough black in the mornings; the harvests round the works come up grey. The old die first.",
+             "The air over {place} clears. For the first time in years the {P} can see the hills from their doors.",
+             "The air over {place} stays brown. Those who can leave do; the rest learn to live with the cough."),
+    "reactor": ("machinist", "Something in the power-house of {place} is leaking. The fish float in the river, and the children's hair comes out in handfuls.",
+                "The power-house of {place} is quiet and sealed. The {P} put a fence round it, and your name on the fence.",
+                "The power-house of {place} burns through. The {P} leave everything behind; nobody will live there for a thousand years."),
+    "rogue": ("machinist", "The thinking engine that runs {place} has shut its gates and counts the {P} as enemies. The water and the light are off.",
+              "The thinking engine of {place} opens its gates. It speaks to the {P} again, slowly, like someone who has been very ill.",
+              "The thinking engine of {place} keeps its gates shut. The {P} live outside their own town, and it watches them."),
+    "warmachine": ("machinist", "A war engine of the old wars still walks the land round {place}, and fires on anything that moves. The {P} no longer go out by day.",
+                   "The war engine stands still at last, rust already in its joints. The {P} of {place} walk out to look at it, and to touch it.",
+                   "The war engine still walks. The {P} of {place} dig their homes deeper, and send nobody out."),
     "well": ("healer", "The elders of {place} meet you at the well: the children drink, and sicken. If nothing changes, {place} will be empty by the next season.",
              "The water of {place} runs clear again. The sick get up one by one; the children carry the first clean buckets home, singing.",
              "The {P} leave {place} with their sick on litters. The well is boarded up; its name will be a warning."),
@@ -536,6 +551,49 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Rope a path across the slide", "Agility", Act("build", "a rope path", road[0]), [Need("The rope must be strong and stretch.", have(("fibrous", 5), ("elastic", 4)))]),
                 Fix("Find another way through the slopes", "Instinct", Act("reach", t.name, road[0]), [Need("Only the old ones remember the high paths.", ("know", "the ford"))]),
             ]), "slide", p, place=t.name, P=P)
+    past = getattr(planet, "genesis", None) if planet is not None else None
+    wars = any(s.fallen_to is not None for s in w.settlements)
+    for t in f.towns:  # M18: the troubles of a people's age, and of the age they fell from
+        p = f.people_of(t)
+        c = f.peoples[p] if f.peoples else None
+        if c is None or c.pid < 0:
+            continue
+        P, lv, peak = f.name(p), c.tech, c.peak
+        works = "grown engines" if c.path == "growth" else "furnaces"
+        if lv >= 2:
+            add(Problem(("smog", t.name), f"Clear the air of {t.name}", f"The {works} of {t.name} burn day and night, and the air has turned brown.", 4.0, [
+                Fix(f"Fit filters to the {works} of {t.name}", "Craft", Act("build", "the filters", t.pos), [Need("A filter must soak up the soot.", have(("absorbent", 6))), Need("The works-masters let no stranger near their fires.", ("trust", p))]),
+                Fix("Show the works-masters a cleaner fuel", "Intellect", Act("teach", "a cleaner fuel", t.pos), [Need("A clean fuel burns well and leaves no soot: oily and flammable.", have(("flammable", 6), ("oily", 4))),
+                     Need("The works-masters let no stranger near their fires.", ("trust", p))]),
+                Fix("Hand out masks to the children", "Empathy", Act("tend", "the children", t.pos), [Need("A mask must breathe and filter.", have(("absorbent", 5), ("soft", 4))), Need("And it must hold its shape: something fibrous to sew it of.", have(("fibrous", 5)))]),
+                Fix(f"Persuade the works-masters to bank the {works}", "Presence", Act("talk", "the works-masters", t.pos), [Need("The works-masters do not listen to strangers.", ("trust", p))]),
+            ]), "smog", p, place=t.name, P=P)
+        if lv >= 3 or (peak >= 3 and c.path == "fire"):
+            old = "old " if lv < 3 else ""
+            add(Problem(("reactor", t.name), f"Seal the {old}power-house of {t.name}",
+                        f"The {old}power-house of {t.name} {'was left running when the old world fell' if old else 'has cracked'}, and it leaks.", 5.0, [
+                Fix("Seal the cracked core", "Courage", Act("seal", "the core", t.pos), [Need("The seal must be heavy and stop the heat.", have(("dense", 7), ("insulating", 5))), Need(f"The {P} have fenced it off, and let nobody in.", ("trust", p))]),
+                Fix("Cool it before it burns through", "Endurance", Act("bring", "something to cool it", t.pos), [Need("You need something cold, and a lot of it.", have(("cold", 6))), Need("You must know where the cooling goes in.", ("know", "the makers' words"))]),
+                Fix("Shut it down from its own controls", "Intellect", Act("mend", "the controls", t.pos), [Need("The control lines are cut: they want something that carries a current.", have(("conductive", 6))), Need("The controls answer only to their makers' words.", ("know", "the makers' words"))]),
+                Fix(f"Move the {P} out of the wind until it dies down", "Presence", Act("talk", t.name, t.pos), [Need(f"The {P} will not leave their homes on a stranger's word.", ("trust", p)), Need("They want to see the poison with their own eyes: something that glows where it is.", have(("glowing", 5)))]),
+            ]), "reactor", p, place=t.name, P=P)
+        if lv >= 4 or peak >= 4:
+            engine = "nerve-tree" if c.path == "growth" else "thinking engine"
+            add(Problem(("rogue", t.name), f"Reason with the {engine} of {t.name}", f"The {engine} of {t.name} has turned on the people it served.", 5.0, [
+                Fix("Talk it round with its makers' own words", "Intellect", Act("talk", f"the {engine}", t.pos), [Need("It answers only to the words its makers gave it.", ("know", "the makers' words"))]),
+                Fix("Sing to it in the tones it thinks in", "Hearing", Act("talk", f"the {engine}", t.pos), [Need("You need something that rings clear and true.", have(("resonant", 6)))]),
+                Fix("Cut it off from its power", "Agility", Act("jam", "its power lines", t.pos),
+                    [Need("Its lines would kill whoever cuts them bare-handed: something that stops a current, and an edge.", have(("insulating", 6), ("sharp", 5)))]),
+            ]), "rogue", p, place=t.name, P=P)
+        if peak >= 3 and ((past is not None and past.fall == "war") or (lv >= 3 and wars)):
+            ruin = f.nearest(f.ancient, t.pos) if f.ancient else None
+            at = ruin.pos if ruin is not None and math.dist(ruin.pos, t.pos) <= 12 else t.pos
+            add(Problem(("warmachine", t.name), f"Stop the war engine that walks near {t.name}", "An engine of the old wars still walks its rounds, and fires at what moves.", 5.0, [
+                Fix("Lure it into soft ground with something warm", "Stealth", Act("lure", "the war engine", at), [Need("It hunts by heat: you need something that stays warm.", have(("warm", 6)))]),
+                Fix("Blind its eyes", "Agility", Act("jam", "its eyes", at), [Need("Paint that sticks: something pigmented and sticky.", have(("pigmented", 6), ("sticky", 4)))]),
+                Fix("Jam its legs", "Craft", Act("jam", "its legs", at), [Need("Its joints need something hard and something that binds.", have(("hard", 6), ("sticky", 5)))]),
+                Fix("Give it the old order to stand down", "Memory", Act("read", "the war engine", at), [Need("Only its makers' words would reach it.", ("know", "the makers' words"))]),
+            ]), "warmachine", p, place=t.name, P=P)
     for river in w.rivers:
         bridges = [q for q in river.path if q in w.roads and q in f.reach]
         if bridges:
@@ -762,6 +820,9 @@ class Engine:
     def rule_trust(self, p: int) -> tuple[str, str, list[Fix]]:
         f = self.f
         c = f.peoples[p]
+        if not (f.towns_of(p) or f.towns):  # none of their towns can be reached from here: meet them on the way
+            return f"Win the trust of the {c.name}", f"{c.race.description()}", [
+                Fix(f"Honour their custom when you meet them: they {c.customs[0]}", "Empathy", Act("talk", c.name, None))]
         t = (f.towns_of(p) or f.towns)[0]
         fixes = [
             Fix(f"Bring the {c.name} a gift", "Empathy", Act("bring", "a gift", t.pos),
@@ -798,11 +859,23 @@ class Engine:
                      for st in f.stones[:2]]
             fixes.append(Fix("Listen to the hum of the ruin at night", "Hearing", Act("wait", "a night in the ruin", f.ancient[0].pos if f.ancient else None),
                              [Need("Nights in the ruin are black as pitch.|No fire burns long down there.", have(("glowing", 4)))]))
-            if f.peoples:
+            if f.peoples and f.towns:  # nobody to ask where no town can be reached
                 singers = self.r.randrange(len(f.peoples))
                 fixes.append(Fix("Ask the people who still keep the old songs", "Memory", Act("talk", "the singers", f.town_pos(singers)),
                                  [Need("The songs are not sung for strangers.", ("trust", singers))]))
             return "Learn the word that opens the Ancients' doors", "It is carved on the standing stones, if anyone could read them.", fixes
+        if what == "the makers' words":  # M18: the words an engine of the old days still answers to
+            keepers = [q for q in range(len(f.peoples)) if f.peoples[q].peak >= 3] or list(range(len(f.peoples)))
+            fixes = []
+            if keepers and f.towns:
+                k = keepers[0]
+                fixes.append(Fix(f"Ask the {tech.job('keeper', f.peoples[k])}s of the {f.name(k)} for the old records", "Memory",
+                                 Act("talk", "the record-keepers", f.town_pos(k)), [Need("The old records are not shown to strangers.", ("trust", k))]))
+            if f.ancient:
+                fixes.append(Fix(f"Search the old halls of {f.ancient[0].name} for its makers' marks", "Intellect", Act("search", f.ancient[0].name, f.ancient[0].pos),
+                                 [Need("The old halls are dark: you need a light.", have(("glowing", 4)))]))
+            fixes.append(Fix("Listen to what it says to itself, and learn its words", "Hearing", Act("wait", "within hearing of it")))
+            return "Learn the words its makers gave it", "Every engine of the old days answers to the words it was made with.", fixes
         if what == "safe food":
             return "Find out which plants are safe", "Some look alike, and one kind kills.", [
                 Fix("Taste a little of each, and wait", "Smell", Act("eat", "a little of each"),

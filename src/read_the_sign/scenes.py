@@ -16,12 +16,14 @@ from . import (
     items,
     marks,
     mind,
+    moods,
     pack,
     quest,
     questplay,
     rng,
     saga,
     survival,
+    tech,
 )
 from . import game as game_mod
 from .character import Character
@@ -217,6 +219,8 @@ class CreationScene(Scene):
                         right += para(f"They wear {c.dress}.", rw, "d")
                     if c.craft:
                         right += para(f"Their craft: {c.craft}.", rw, "d")
+                    if getattr(c, "pid", -1) >= 0:  # M18
+                        right += para(f"They live in {tech.age(c)}. {tech.works(c)}", rw, "d")
         else:
             left.append(heading("Bodies", lw))
             for label, body in self.picks.items():
@@ -499,7 +503,8 @@ class WorldScene(Scene):
                     # the same view as before: say so, and only what changed in the sky
                     return " ".join(["Around you, nothing has changed."] + extra)
                 self.state.shown_roll = entry["n"]
-                return grammar.describe(self.current(), self.world, r, extra, period, self.codex, self.pos, self._place_here)
+                mood = moods.line(self, rng.stream(self.state.event_seed, "mood", str(entry["n"])), period)
+                return grammar.describe(self.current(), self.world, r, extra, period, self.codex, self.pos, self._place_here, mood)
             return grammar.describe(self.current(), self.world, r, extra, period)
         return describe(self.current(), self.world, r)
 

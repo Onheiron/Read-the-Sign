@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import heapq
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from . import features, marks, rng
 from .lang import Language
@@ -48,6 +48,9 @@ class Culture:
     customs: tuple[str, ...] = ()
     craft: str = ""
     pid: int = -1  # which people of the planet it is (star system), -1 on a lone island world
+    tech: int = 1  # M18: how far they have come (tech.LEVELS), how far they once were, by fire or by growth
+    peak: int = 1
+    path: str = "fire"
 
     @property
     def name(self) -> marks.Name:
@@ -91,14 +94,23 @@ def make_cultures(world, seed: int) -> list[Culture]:
     return cultures
 
 
-def peoples_of(seed: int, languages: list[Language]) -> list[Culture]:
-    """The peoples of a planet of the star system (one per language), the same at every site where you meet them."""
+def peoples_of(seed: int, languages: list[Language], past=None) -> list[Culture]:
+    """The peoples of a planet of the star system (one per language), the same at every site where you meet them. How
+    they live follows how far they have come (tech.py, from the planet's past: `past` is its genesis.Genesis)."""
+    from . import tech
+
     races = generate_races(rng.derive_seed(seed, "races"), languages[0], count=len(languages), languages=languages)
     r = rng.stream(seed, "ways")
     n = len(languages)
-    homes, dress, crafts = r.sample(HOMES, n), r.sample(DRESS, n), r.sample(CRAFTS, n)
     customs = r.sample(CUSTOMS, 2 * n)
-    return [Culture(i, languages[i], races[i], homes[i], dress[i], tuple(customs[2 * i: 2 * i + 2]), crafts[i]) for i in range(n)]
+    path = (past.path if past is not None else "") or "fire"
+    lv = tech.levels(rng.stream(seed, "tech"), past.tech, past.peak, n) if past is not None and past.path else [(1, 1)] * n
+    out, taken = [], {}
+    for i in range(n):
+        h, d, c = tech.ways(rng.stream(seed, "ways", str(i)), path, lv[i][0], lv[i][1], taken)
+        out.append(Culture(i, languages[i], races[i], h, d, tuple(customs[2 * i: 2 * i + 2]), c,
+                           tech=lv[i][0], peak=lv[i][1], path=path))
+    return out
 
 
 def site_cultures(site) -> list[Culture]:
@@ -109,7 +121,7 @@ def site_cultures(site) -> list[Culture]:
     out = []
     for i, p in enumerate(site.peoples):
         c = every[p]
-        out.append(Culture(i, c.language, c.race, c.homes, c.dress, c.customs, c.craft, pid=p))
+        out.append(replace(c, index=i, pid=p))
     return out
 
 
