@@ -58,7 +58,7 @@ Decisions so far:
 | Module | What it does |
 |---|---|
 | `features.py` | Feature flags. All on now: world, narration2, time, life, story, ship, civ, loot, survival, peoples, alien, arcs, questgen, cycle, saga, landing, system. Override with `--features` or `READ_THE_SIGN_FEATURES` (`name` on, `-name` off). |
-| `rng.py`, `noise.py`, `lang.py` | Named deterministic random streams (sha256), value noise, procedural languages + word filter. |
+| `rng.py`, `noise.py`, `lang.py` | Named deterministic random streams (sha256), value noise, procedural languages + word filter. Words read like words (Carlo, 2026-12-18, after "Fuqouou", "Eiei", "Oqoq"): `_join` puts a consonant between two vowels of syllables in a row and never says a syllable twice running; `well_formed` refuses three vowels in a row, a doubled a/i/u/y and a piece said twice ("eiei"); names have at least 4 letters. |
 | `system.py` | M11 star system (flag `system`): made once from `Profile.system_seed` at the first start (old lone-island records are dropped, living avatars stay). Stars (`alien.make_stars`), 7 planets about ×1.33 apart with the mild ones in the middle; light → kind (`KINDS`: scorched, desert, jungle, temperate, ocean, tundra, frozen; at most two alike), size → gravity, air, moons; orbit → year. Each `Body` has `peoples` (2-4, the same at every site: `planet_cultures`), a `surface` (64×22 globe: height, warmth by latitude, wetness, biome incl. ice) and `sites` (3-5, far apart and of unlike climates: lat, heat, wet, `shape` island/archipelago/coast/inland/highland, 1-3 peoples, a unique name). `world_for(state)` builds `World(build_seed, site)`; `RunState.site` = [system, planet, site]; `Site.event_seed(visits)` = the adventure of the next landing there. Tools take a site as `SYSTEM:PLANET:SITE` (`seeds`). |
 | `world.py` | 64×64 region: altitude, climate, biomes, rivers, landmarks; `_civilise` adds settlements, roads, signposts; `world.planet` (alien). With a `site` (M11): its name, its planet, its peoples (`civ.site_cultures`), its shape (`_terrain`: island, archipelago, coast, highland, inland) and its warmth and wetness (`_climate`); its warmth is the site's at the sea's level less 0.6 per height above the usual lowland; `lowland(..., rich)` adds glacier, savanna, badlands, mangrove (only in site worlds, so the old islands are unchanged; every biome table knows them, `test_system` checks it); flora and fauna are the planet's pools (`flora._generate(planet, every biome, 2)`, `fauna._species` 24) filtered to the site's land. |
 | `civ.py` | Three peoples (language, race, homes, dress, customs, craft), 300 years of history (founding, growth, wars, conquests, migrations → mixed towns), roads (A*). |
@@ -95,7 +95,7 @@ animals magenta, peoples cyan, places/rivers/land words yellow, suns/moons bold 
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (168). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (169). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
