@@ -39,7 +39,10 @@ PROP_WORD = {"sticky": "something sticky", "fibrous": "strong fibres", "hard": "
 ADJ = {"sticky": "sticky", "fibrous": "tough-fibred", "hard": "hard", "sharp": "sharp", "buoyant": "light enough to float",
        "waterproof": "proof against water", "flammable": "quick to burn", "glowing": "glowing", "resonant": "ringing",
        "scented": "strong-smelling", "toxic": "poisonous", "healing": "healing", "nutritious": "nourishing", "warm": "warm",
-       "cold": "cold", "soft": "soft", "absorbent": "able to soak up water", "elastic": "stretchy"}
+       "cold": "cold", "soft": "soft", "absorbent": "able to soak up water", "elastic": "stretchy",
+       "conductive": "that carries a current", "magnetic": "magnetic", "fermentable": "that will ferment", "corrosive": "corrosive",
+       "brittle": "brittle", "dense": "heavy and dense", "oily": "oily", "pigmented": "that stains", "bitter": "bitter",
+       "sweet": "sweet", "insulating": "that keeps the cold out", "numbing": "numbing"}
 KIND_TIER = {"have": "small", "past": "critical", "trust": "critical", "well": "critical", "cross": "big", "lair": "big", "know": "small",
              "range": "big", "journey": "big"}
 

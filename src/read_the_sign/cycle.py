@@ -414,6 +414,7 @@ class Events:
             table[3] = ("lost", 0.015 * self.s.lost_factor(tile))
         if companion_size(self.s) == "medium":  # it knows its land, and you follow it
             table[3] = ("lost", table[3][1] * 0.5)
+        table[3] = ("lost", table[3][1] * (1 - items.bonus(st.inventory, "compass") / 100))  # a needle that points north
         table = [(k, p * weight.get(k, 0.0 if k == "sap" else 1.0) * quiet) for k, p in table]
         day = clock.moment(st.turn).day
         for kind, p in table:
@@ -698,7 +699,7 @@ class Events:
             else:
                 self.s.write(f"You push on through the {kind}.")
 
-        warm = 2 * (self.material("warm") >= 5) + self.has("bedroll")
+        warm = 2 * (self.material("warm") >= 5) + self.has("bedroll") + self.has("firekit")
         return Encounter(f"A {kind}", text, [
             Option("Find shelter", "Instinct", shelter, warm, "you can keep warm" if warm else ""),
             Option("Push on through it", "Endurance", push),
@@ -1147,10 +1148,8 @@ def stone_riddle(scene, lm) -> Encounter | None:
 # --- SOLVE on arrival, in two steps ---------------------------------------------------------
 # Step 1: a roll of what you could do here (always food and sleep, the problem of the quest if one is
 # here, and a few of what the place offers: gather a named plant, hunt a named animal, talk, trade,
-# search, read, build). Step 2: the one you chose, as a challenge with its ways. Its outcome feeds the
-# LOOT and the CHOOSE.
-BUILD = [("rope", "fibrous", 4, "Twist a rope"), ("lantern", "flammable", 4, "Make a lamp"),
-         ("snare", "elastic", 3, "Make a snare"), ("bedroll", "soft", 4, "Make a bedroll"), ("salve", "healing", 5, "Mix a salve")]
+# search, read, work on what you carry). Step 2: the one you chose, as a challenge with its ways. Its outcome
+# feeds the LOOT and the CHOOSE.
 
 
 def _k(kind: str, enc: Encounter, people: int | None = None) -> Encounter:
@@ -1263,9 +1262,13 @@ def gather(scene, plant) -> Encounter:
             if scene.codex is not None:
                 scene.codex.note(plant.id, f"Its {part}: {best}.")
 
-    return Encounter(f"The {name}", f"You look the {name} over: what could they be good for?", kind="wild", options=
-                     [Option(f"Pick them with care ({ACT_HOURS}h)", "Perception", pick),
-                      Option(f"Strip what you can, fast ({ACT_HOURS}h)", "Agility", pick, -2)])
+    opts = [Option(f"Pick them with care ({ACT_HOURS}h)", "Perception", pick),
+            Option(f"Strip what you can, fast ({ACT_HOURS}h)", "Agility", pick, -2)]
+    blade = items.in_hand(st.inventory, "blade")
+    if blade:  # a blade in hand cuts clean: more of the good part, and less of a mess
+        opts.insert(0, Option(f"Cut them clean with your blade ({ACT_HOURS}h)", "Craft", pick, items.amount("blade", blade["rarity"]) + 1,
+                              "a blade in hand"))
+    return Encounter(f"The {name}", f"You look the {name} over: what could they be good for?", kind="wild", options=opts)
 
 
 def hunt(scene, c, name: str) -> Encounter:
@@ -1343,31 +1346,54 @@ def tame(scene, c, name: str, sp, item: dict) -> Encounter:
                               Option(f"Toss it closer, bit by bit ({ACT_HOURS}h)", "Calm", go)])
 
 
-def build(scene, item_id: str, prop: str, need: int, label: str) -> Encounter:
-    from . import pack
+WORK_SHOWN = 6  # the most kinds of work offered at once
+
+
+def work(scene, crafts=None) -> Encounter:
+    """Work on what you carry (crafting.py): every option is one thing your hands could make here, from what the
+    materials are; what your quest could use first."""
+    from . import crafting, pack
 
     st = scene.state
-    mat = max((i for i in st.inventory if i["id"] == "material" and i["props"].get(prop, 0) >= need),
-              key=lambda i: i["props"][prop])
+    crafts = crafting.possible(scene) if crafts is None else crafts
 
-    def make(d: int):
-        st.turn += ACT_HOURS
-        if d <= 1:
-            scene.write("It does not hold together.")
-            if d == 0:
-                st.inventory.remove(mat)
+    def do(c):
+        def go(d: int):
+            st.turn += c.hours
+            if d <= 1:
+                if d:
+                    scene.write("It does not come out right; you put the pieces back in your pack.")
+                    return
+                for m in c.used:
+                    if m in st.inventory:
+                        st.inventory.remove(m)
                 n = epic(scene, heavy=False)
-                scene.write("It snaps and lays your arm open; the material is ruined.")
+                scene.write("It slips, snaps and lays your hand open; what you were working is ruined.")
                 wound(scene, n, "Bled out from a careless cut.")
-            return
-        st.inventory.remove(mat)
-        rarity = "rare" if d == 4 else "uncommon" if d == 3 else "common"
-        made = items.make(item_id, rarity)
-        if pack.add_item(st, scene.write, made):
-            scene.write(f"From the {items.name(mat)} you make {items.with_article(made)}.")
+                return
+            thing = c.result(d)
+            for m in c.used:
+                if m in st.inventory:
+                    st.inventory.remove(m)
+            if pack.add_item(st, scene.write, thing):
+                if thing["id"] == "material":
+                    best = ", ".join(f"{p} {v}" for p, v in list(thing["props"].items())[:3])
+                    scene.write(f"You make {items.with_article(thing)}: {best}.")
+                elif thing["id"] == "food":
+                    scene.write(f"You make {items.with_article(thing)}" +
+                                (", and the boiling takes the bite out of it." if thing.get("safe") else
+                                 "; something bitter is still in it."))
+                else:
+                    scene.write(f"You make {items.with_article(thing)}: {items.BY_ID[thing['id']].text.format(n=items.amount(thing['id'], thing['rarity']))}.")
+                if c.use:
+                    scene.write(f"It could help {c.use}.")
+        return go
 
-    return Encounter(label, f"The {items.name(mat)} ({prop} {mat['props'][prop]}) could become something useful.",
-                     [Option(f"{label} ({ACT_HOURS}h)", "Craft", make), Option(f"Work it by feel ({ACT_HOURS}h)", "Agility", make, -2)])
+    shown = crafts[:WORK_SHOWN]
+    fire = crafting.fire_here(scene)
+    text = "You lay out what you carry." + (f" There is {fire} to work by." if fire else " There is no fire here.")
+    return Encounter("Work on what you carry", text, kind="build", options=[
+        Option(f"{c.label}{f': it could help {c.use}' if c.use else ''} ({c.hours}h)", c.stat, do(c), c.bonus, c.why) for c in shown])
 
 
 def trade(scene, lm) -> Encounter | None:
@@ -1486,9 +1512,13 @@ def place_encounter(scene) -> Encounter | None:
             if meal is not None and not st.companion and sp.temperament != "aggressive":
                 fixed.append(Option(f"Feed the {name} the {items.name(meal)}: it eats those", None,
                                     _step2(scene, tame(scene, c, name, sp, meal))))
-    for item_id, prop, need, label in BUILD:
-        if any(i["id"] == "material" and i["props"].get(prop, 0) >= need for i in st.inventory):
-            extra.append(Option(label, None, _step2(scene, _k("build", build(scene, item_id, prop, need, label)))))
+    from . import crafting
+
+    crafts = crafting.possible(scene)
+    if crafts:  # your hands are always there: what you carry can always be worked, when it can become something
+        fixed.append(Option("Work on what you carry" + (f": you could make something to help {crafts[0].use}" if crafts[0].use else ""),
+                            None, _step2(scene, work(scene, crafts))))
+    fixed += held_verbs(scene, lm)
     # Carlo: eating and sleeping are never choices: villages, towns and camps feed you and let you sleep by themselves
     # (WorldScene._wayside), and you sleep out when you are spent. Out in the wild you may look for food when hungry.
     settled = lm is not None and lm.kind in ("village", "town")
@@ -1499,6 +1529,97 @@ def place_encounter(scene) -> Encounter | None:
     k = 2 + (scene.character.mod("Perception") >= 2)
     r.shuffle(extra)
     return Encounter(scene.place_title(), "What do you do here?", fixed[:1] + extra[:k] + fixed[1:])
+
+
+HIGH = ("hills", "mountain", "peak", "badlands", "glacier")
+
+
+def held_verbs(scene, lm) -> list[Option]:
+    """What a tool in your hand lets you do here (M14: "tools are held and change what you can do"): look far through
+    a spyglass from high ground, search the dark of a ruin by lantern light, take the sap of a plant in a vessel; and
+    what a snare in your pack lets you do where beasts graze."""
+    from . import crafting, materials, pack
+
+    st, out = scene.state, []
+    inv = st.inventory
+    here = scene.world.biome_at(*scene.pos)
+    if items.in_hand(inv, "spyglass") and (here in HIGH or (lm is not None and lm.kind in ("ruin", "stone"))):
+        def survey(d: int):
+            st.turn += ACT_HOURS
+            if d <= 1:
+                scene.write("The haze lies thick over the land: you make out nothing you did not know.")
+                return
+            far = sorted((math.dist(scene.pos, m.pos), m.pos, m) for m in scene.world.landmarks.values()
+                         if m.kind in ("village", "town", "ruin", "stone") and not scene.located(m.pos)
+                         and 4 < math.dist(scene.pos, m.pos) <= 18)
+            seen = far[:d - 1]
+            if not seen:
+                scene.write("You sweep the land through the glass: nothing out there you do not know already.")
+            for _dist, pos, m in seen:
+                st.knowledge.append(f"noted:{pos[0]},{pos[1]}")
+                scene.write(f"Through the glass you make out {scene.kind_of(pos)}, to the {scene.world.bearing(scene.pos, pos) or 'far'}.")
+        out.append(Option("Survey the land through your spyglass", None, _step2(scene, Encounter(
+            "The spyglass", "From up here the land lies open, if the air is clear.", kind="wild",
+            options=[Option(f"Sweep the land, slowly ({ACT_HOURS}h)", "Perception", survey, items.bonus(inv, "spyglass"))]))))
+    if items.in_hand(inv, "lantern") and lm is not None and lm.kind == "ruin" and f"dark:{lm.name!s}" not in st.claimed:
+        def dark(d: int):
+            st.turn += ACT_HOURS
+            st.claimed.append(f"dark:{lm.name!s}")
+            if d <= 1:
+                _inspect_or_fall(scene, lm, d)
+                return
+            scene.write("Your light finds rooms nobody has seen in an age.")
+            scene.queue_find("ruin", f"dark:{lm.name!s}:{st.turn}", "Deep in the dark, where no light came.", d - 1)
+        out.append(Option("Search the dark corners by lantern light", None, _step2(scene, _k("ruin", Encounter(
+            lm.name, "Past the fallen halls the ruin goes down into the dark.", options=[
+                Option(f"Go down with your lantern ({ACT_HOURS}h)", "Perception", dark, items.bonus(inv, "lantern"))])))))
+    if items.in_hand(inv, "vessel"):
+        for pl in scene.described_plants():
+            if not any(w in pl.trait for w in ("sap", "resin", "drip", "sticky", "ooze")):
+                continue
+            m = materials.of_plant(scene.world.seed, pl)
+            name = plant_ref(scene.codex, pl)
+            raw = {"id": "material", "mat": m.id, "name": marks.plain(f"{name} {m.name.split()[-1]}"), "props": m.props, "rarity": "uncommon"}
+
+            def sap(d: int, raw=raw, name=name):
+                st.turn += ACT_HOURS
+                if d <= 1:
+                    scene.write(f"The {name} give you nothing but a sticky mess." if d else f"The sap of the {name} burns your hands.")
+                    if not d:
+                        wound(scene, epic(scene, heavy=False), f"Burnt by the sap of {name}.")
+                    return
+                thing = crafting.made(crafting.BY_PROCESS["distil"], raw, None, d)
+                thing["name"] = marks.plain(f"sap of {name}")
+                if pack.add_item(st, scene.write, thing):
+                    scene.write(f"Drop by drop your vessel fills: {', '.join(f'{p} {v}' for p, v in thing['props'].items())}.")
+            out.append(Option(f"Collect the sap of the {name} in your vessel", None, _step2(scene, Encounter(
+                f"The {name}", f"The {name} weep where they are cut.", kind="wild",
+                options=[Option(f"Cut, and wait for it to run ({ACT_HOURS}h)", "Calm", sap, items.bonus(inv, "vessel"))]))))
+            break
+    snare = items.bonus(inv, "snare")
+    settled = lm is not None and lm.kind in ("village", "town")
+    if snare and not settled:
+        prey = [(h, sp) for h, sp, _p in scene.herds_near(scene.pos, 3) if sp.temperament != "aggressive" and sp.size != "large"]
+        if prey:
+            h, sp = prey[0]
+            name = scene.creature_word(sp)
+
+            def wait(d: int):
+                st.turn += 6
+                if d <= 1:
+                    scene.write("Nothing comes to your snare but the wind." if d else
+                                f"Something far bigger than a {name} comes to your snare, and finds you beside it.")
+                    if not d:
+                        wound(scene, epic(scene, heavy=False), "Torn apart beside a snare.")
+                    return
+                scene._find_meat = (name, SIZES[sp.size]["hp"] // 2 + 1)
+                scene._find_beast = sp
+                scene.write(f"A {name} walks into your snare.")
+                scene.queue_find(f"{sp.size}_creature", f"snare:{h.id}:{st.turn}", "What the snare caught.", d - 2)
+            out.append(Option(f"Set your snare where the {plural(name)} pass", None, _step2(scene, _k("beast", Encounter(
+                "Your snare", f"There are tracks of {plural(name)} all about.", options=[
+                    Option("Set it and wait out of sight (6h)", "Instinct", wait, snare // 4)])))))
+    return out
 
 
 def teach(scene, p) -> list[str]:

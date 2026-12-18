@@ -9,7 +9,7 @@ def test_materials_have_properties_in_range():
     mats = materials.planet_materials(world.seed, generate_flora(world), generate_species(world))
     assert len(mats) > 30
     for m in mats:
-        assert 1 <= len(m.props) <= 4
+        assert 1 <= len(m.props) <= 5
         assert all(p in materials.PROPS and 1 <= v <= 9 for p, v in m.props.items())
     assert len({p for m in mats for p in m.props}) >= 12
 

@@ -129,7 +129,9 @@ def confusing(scene, tile) -> bool:
 def drift(scene, tile, i: int) -> bool:
     """One step on confusing ground: do you lose track a little more? (Instinct keeps your bearings)"""
     r = rng.stream(scene.state.event_seed, "drift", f"{tile}", str(scene.state.turn), str(i))
-    return r.random() < 0.5 - 0.1 * scene.character.mod("Instinct")
+    from . import items
+
+    return r.random() < 0.5 - 0.1 * scene.character.mod("Instinct") - items.bonus(scene.state.inventory, "compass") / 100
 
 
 def where(scene, here: str) -> str:

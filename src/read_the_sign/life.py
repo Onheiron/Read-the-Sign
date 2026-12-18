@@ -48,6 +48,11 @@ class CombatScene(Scene):
         named = getattr(back, "cycle", False) and getattr(back, "codex", None) is not None and species.id != "machine"
         self.name = back._creature_name(species) if named else species.short()
         self.full = f"a {species.size} {self.name}" if named else species.look()
+        for kind in ("blade", "shield"):  # a free hand takes up what a fight needs (items.HANDS)
+            tool = max((i for i in state.inventory if i["id"] == kind), key=lambda i: items.RARITIES.index(i["rarity"]), default=None)
+            if tool is not None and not tool.get("held") and items.free_hands(state.inventory) > 0:
+                items.hold(state.inventory, tool)
+                self.write(f"You take up your {items.name(tool)}.")
         if ambush:
             self.write(f"The {self.name} lunges at you!")
             self._creature_turn()

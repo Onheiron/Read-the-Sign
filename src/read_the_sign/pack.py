@@ -158,9 +158,25 @@ class PackScene(Scene):
             elif items.BY_ID[item["id"]].kind == "use":
                 out.append(Action(f"Use the {items.name(item)}", self._use(n)))
         for n, item in enumerate(self.state.inventory):
+            if item["id"] in items.HELD:
+                out.append(Action(f"Put away the {items.name(item)}" if item.get("held") else f"Hold the {items.name(item)}", self._hold(n)))
+        for n, item in enumerate(self.state.inventory):
             out.append(Action(f"Throw away the {items.name(item)}", self._drop(n)))
         out.append(Action("Close the pack", lambda: self.back))
         return out
+
+    def _hold(self, n: int):
+        """Take a tool in hand, or put it back in the pack (items.HANDS)."""
+        def run() -> None:
+            item = self.state.inventory[n]
+            if item.get("held"):
+                items.put_away(item)
+                self.write(f"You put the {items.name(item)} away.")
+                return
+            back = items.hold(self.state.inventory, item)
+            self.write(f"You take the {items.name(item)} in hand" + (f" and put the {items.name(back)} away." if back else "."))
+
+        return run
 
     def _drop(self, n: int):
         def run() -> None:

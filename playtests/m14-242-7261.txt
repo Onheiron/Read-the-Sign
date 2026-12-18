@@ -1,0 +1,889 @@
+READ THE SIGN
+Planet seed 242, event seed 7261.
+
+== CRADLE ==
+[In orbit above Shuwoe]
+Your ship hangs in orbit above the planet Shuwoe.
+Before landing, you must choose a body to wear down there. Three peoples live below:
+- The Vuduochai are broad and heavy, with a soft pale green hide and heavy hands. They are strong, strangely lucky and sharp of hearing, but clumsy and awkward with tools.
+- The Erizu are long and lithe, with a down of ochre feathers and springing legs. They are quick, clever with their hands and bold, but loud and quick to tire.
+- The Eineizsa are tall and thin-boned, with overlapping ochre scales and large dark eyes. They are keen-eyed, quick to sense danger and long of memory, but quick to tire and cold to others.
+  1. Become one of the Vuduochai
+  2. Become one of the Erizu
+  3. Become one of the Eineizsa
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[In orbit above Shuwoe]
+You will walk among the Vuduochai. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Dunu: quick to tire, short-sighted, with a sixth sense for danger and forgetful
+  2. Fupkhe: able to hear a heart beat, blind to danger, brilliant and all thumbs
+  3. Churnush: stiff and slow-jointed, able to hear a heart beat, with no nose to speak of and all thumbs
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Shuwoe:
+  Sun: Neinou, white.
+  Veip, ember-red, circles Neinou every 7 days: the two rise and set almost together, one a little ahead of the other.
+  Naipshu, a far ember-red sun, drifts around the sky once a year: for part of the year it lights the night.
+  A day lasts 37 hours; a year, 43 days. The seasons are moderate.
+  Gravity 0.7, light. The air is thin; the sky is milky white.
+
+== MOVE ==
+The lander drops out of orbit toward Shuwoe.
+You carry a ration pack from the ship. It will not last long.
+Your ship picked up a signal from under the water that fills the ruin.
+Waisaidor, the keeper of Feishuwair finds you.
+Your ship's signal comes from under the water in Peishneishur. Whatever calls down there is older than every people here.
+New goal: Reach the drowned halls of Peishneishur.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu. Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin. Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+  Find something hard and proof against water, to wall off the breach in the bank of the Shaivu.
+The lander's scanner picks up more:
+  The ruin of Peishneishur to the south has to do with the way on; you do not know how far.
+  The village of Yaze to the north has to do with the way on; you do not know how far.
+  A place in the forest to the south has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a milky white sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, poor odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 16: epic success)
+A perfect landing, and the hold opens without a scratch.
+
+== LOOT ==
+[Find: rare]
+You go through the lander's stores before you set out. You find Tool: sturdy lantern (+2 sight at night), Supply: sturdy bitter tonic (+7 energy, 1 left) and Tool: sturdy bedroll (+5 energy when sleeping outdoors). Take one thing, or nothing.
+  1. Take: [rare] Tool: sturdy lantern (+2 sight at night)
+  2. Take: [rare] Supply: sturdy bitter tonic (+7 energy, 1 left)
+  3. Take: [rare] Tool: sturdy bedroll (+5 energy when sleeping outdoors)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sturdy lantern.
+
+== CHOOSE ==
+[Day 1, hour 12 of 37, winter, bitter cold | Dunu | Health 14/14 | Attention 5/5 | fed, rested | 60 days left]
+You walk under a roof of khupvosh trees, stiff with frost. Between them grow roe grass. The milky white sky is hidden behind cloud. Snow falls, tinted the colour of the sky. It is winter. The khupvosh trees have curled tight against the frost. The air smells of brine and iron, and all around there is a deep, slow throb from underground. Each step lifts you a little too far, as if the ground does not want you. Beyond that, nothing catches your eye.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+  Find something hard and proof against water, to wall off the breach in the bank of the Shaivu.
+  1. ↑ Walk on that way (about 9h)
+  2. ↗ Walk on that way (about 12h)
+  3. → Walk on that way (about 3h)
+  4. ↘ Walk on that way (about 7h)
+  5. ↓ Walk on that way (about 4h)
+  6. ↙ Walk on that way (about 14h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the west (stroll).
+    0:00  West, across the hills (3h 03m). You see saipkheip moss, dair weed died back, khaip cacti died back, shu bushes.
+    3:03  West, across the hills (4h 14m). You lose sight of anything you know: you are no longer sure where you are.
+    7:16  You reach the land to the west. In all, 7h 16m. You had thought it would take about 6h.
+[Day 1, hour 19 of 37, winter, bitter cold | Dunu | Health 14/14 | Attention 5/5 | fed, rested | 60 days left]
+Pale chalky stone breaks through the ground here, between clumps of saipkheip moss. Here and there you see raikhei lichen. The white sun Neinou and the ember-red sun Veip are up in the milky white sky, and every shape casts 2 shadows. The saipkheip moss have curled tight against the frost. Nearby, pale chalky mountains loom to the north, the southeast and the southwest, their ridges sharp against the sky, khupvosh trees stretch to the east, and dor fungi spread to the northeast. Also, pale chalky hills stand to the northeast. Beyond that, a plain of khurchaip moss stretches to the southeast and the west. In the distance, a lone pale chalky peak rises to the south and the northwest.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather raikhei lichen
+  2. Gather saipkheip moss
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[The saipkheip moss]
+You look the saipkheip moss over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 3: epic failure)
+The saipkheip moss sting. Your hands swell and your heart races.
+(-4 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the raikhei lichen are safe to eat, Food: bundle of saipkheip moss (+8 food, unknown) and Food: handful of raikhei lichen (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the raikhei lichen are safe to eat
+  2. Take: [uncommon] Food: bundle of saipkheip moss (+8 food, unknown)
+  3. Take: [common] Food: handful of raikhei lichen (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 1, hour 22 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, rested | 60 days left]
+Around you, nothing has changed. Clouds of drifting spores glitter in the air. The white sun Neinou and the ember-red sun Veip and the far sun Naipshu are up in the milky white sky, and every shape casts 3 shadows.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north of the khupvosh trees; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south of the khupvosh trees; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+  Find something hard and proof against water, to wall off the breach in the bank of the Shaivu.
+You are not sure where you are: the hills, somewhere within 2h of where you think.
+  1. → Go back to the khupvosh trees (about 4h)
+  2. ↓ Climb the mountains (about 6h)
+  3. ↖ Climb the mountains (about 7h)
+  4. ↗ Walk into the dor fungi (about 3h)
+  5. ↘ Walk into the khurchaip moss (about 11h)
+  6. ← Walk into the khurchaip moss (about 5h)
+  7. ↑ Walk on that way (about 4h)
+  8. ↙ Walk on that way (about 11h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the mountains (walk).
+    0:00  South, across the mountain (5h 24m). You are getting tired. You see raikhei lichen, rei moss. From the northeast comes a hollow drumming, from something you do not know.
+    5:24  You stop: the mountain ahead rises too steeply to walk. In all, 5h 24m.
+[Day 1, hour 27 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, tired | 60 days left]
+You stand on a mountainside of pale chalky stone, patched with raikhei lichen. Between them grow rei moss. The ember-red sun Veip sets, just ahead of Neinou. Clouds of drifting spores glitter in the air. The white sun Neinou is setting, and the milky white sky burns at the edges. The raikhei lichen have curled tight against the frost. Around you, pale chalky mountains stand to the north, the east and the southwest, a wood of khupvosh trees spreads to the east, and pale chalky hills stand to the northeast. Beyond that, a lone pale chalky peak stands to the south and the northwest, dor fungi stretch to the northeast, and khurchaip moss spread to the west.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 8: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: raikhei lichen leaves (dense 7, pigmented 7, hard 5, toxic 5, healing 4), Food: bundle of raikhei lichen (+6 food, unknown) and Discovery: whether the raikhei lichen are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: raikhei lichen leaves (dense 7, pigmented 7, hard 5, toxic 5, healing 4)
+  2. Take: [uncommon] Food: bundle of raikhei lichen (+6 food, unknown)
+  3. Take: [common] Discovery: whether the raikhei lichen are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the raikhei lichen leaves.
+
+== CHOOSE ==
+[Day 1, hour 29 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, tired | 60 days left]
+Around you, nothing has changed. It is night, but the far sun Naipshu is up: the land lies in a ember-red half-light.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north of the khupvosh trees; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south of the khupvosh trees; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+  Find something hard and proof against water, to wall off the breach in the bank of the Shaivu.
+You are not sure where you are: the mountain, somewhere within 2h of where you think.
+  1. ↑ Go back to the hills (about 1.5h)
+  2. ↗ Reach the hills [they look covered in saipkheip moss] (about 4h)
+  3. ↓ Climb the peak (about 50h)
+  4. ↖ Climb the peak (about 28h)
+  5. → Climb the peak (about 24h)
+  6. → Enter the khupvosh trees (about 5h)
+  7. ← Walk into the khurchaip moss (about 8h)
+  8. ↘ Walk on that way (about 4h)
+  9. ↙ Climb the mountains (about 6h)
+  10. ⟲ Look around again (1h, 1 attention, 5 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 34h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 50h): as you always do
+  3. Stroll (about 64h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 70h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 50h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  Southeast, across the hills (3h 19m). You are exhausted. Every step is an effort. You see 8 kheshneshes, saipkheip moss, dair weed died back, khaip cacti died back, shu bushes.
+    3:19  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   13:19  South, across the hills (3h 15m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food)
+   16:34  South, across the hills (2h 20m).
+   18:54  South, across the hills (2h 20m).
+   21:14  You stop: the mountain ahead rises too steeply to walk. In all, 21h 14m (11h 14m on foot, 10h resting).
+[Day 2, hour 13 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, rested | 59 days left]
+Pale chalky stone breaks through the ground here, between clumps of saipkheip moss. Between them grow raikhei lichen. The ember-red sun Veip rises, just ahead of Neinou. The white sun Neinou is a smear behind the clouds. A thick fog swallows the land. The saipkheip moss have curled tight against the frost. Around you, a lone pale chalky peak rises to the south, pale chalky mountains rise to the east and the northwest, and pale chalky hills stand to the northeast. Beyond that, khupvosh trees stretch to the north, and khurchaip moss stretch to the northeast.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 4: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the raikhei lichen are safe to eat, Material: saipkheip moss pods (toxic 9, waterproof 6, absorbent 6, bitter 5, hard 4) and Food: handful of raikhei lichen (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the raikhei lichen are safe to eat
+  2. Take: [common] Material: saipkheip moss pods (toxic 9, waterproof 6, absorbent 6, bitter 5, hard 4)
+  3. Take: [common] Food: handful of raikhei lichen (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the saipkheip moss pods.
+
+== CHOOSE ==
+[Day 2, hour 15 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, rested | 59 days left]
+Done: find something hard and proof against water. The raikhei lichen leaves and the saipkheip moss pods in your pack will do to wall off the breach in the bank of the Shaivu.
+Around you, nothing has changed. The white sun Neinou is a smear behind the clouds. Snow falls, tinted the colour of the sky.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north of the khupvosh trees; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south of the khupvosh trees; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+You are not sure where you are: the hills, somewhere within 4h of where you think.
+  1. ↑ Go back to the mountain (about 9h)
+  2. ↓ Climb the peak (about 14h)
+  3. ↖ Climb the mountains (about 4h)
+  4. → Climb the mountains (about 38h)
+  5. ↑ Enter the khupvosh trees (about 12h)
+  6. ↗ Walk into the khurchaip moss (about 16h)
+  7. ↘ Walk on that way (about 26h)
+  8. ↙ Walk on that way (about 11h)
+  9. ← Walk on that way (about 5h)
+  10. ⟲ Look around again (1h, 1 attention, 5 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 10h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 20h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 26h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 2, hour 15 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, rested | 59 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 9: neutral)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of rei moss (+8 food, unknown), Discovery: whether the raikhei lichen are safe to eat and Food: handful of raikhei lichen (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of rei moss (+8 food, unknown)
+  2. Take: [common] Discovery: whether the raikhei lichen are safe to eat
+  3. Take: [common] Food: handful of raikhei lichen (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 2, hour 17 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, rested | 59 days left]
+Around you, nothing has changed. The white sun Neinou is a smear behind the clouds. Snow falls, tinted the colour of the sky. The raikhei lichen have curled tight against the frost.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north of the khupvosh trees; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south of the khupvosh trees; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 4h of where you think.
+  1. ↑ Go back to the hills (about 2h)
+  2. ↓ Climb the peak (about 20h)
+  3. → Climb the peak (about 60h)
+  4. ↗ Walk into the khurchaip moss (about 14h)
+  5. ↘ Walk on that way (about 26h)
+  6. ↙ Walk on that way (about 14h)
+  7. ← Walk on that way (about 20h)
+  8. ↖ Walk on that way (about 12h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 26h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 28h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 36h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the peak (stroll).
+    0:00  South, across the peak (9h 22m). You are exhausted. Every step is an effort. You see shupdai ferns, raikhei lichen. From the north comes a dry chirring: kheshneshes.
+    9:22  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   19:22  South, across the peak (9h 22m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food) You see 8 kheshneshes.
+   28:43  You reach the peak. In all, 28h 43m (18h 43m on foot, 10h resting). You had thought it would take about 26h.
+[Day 3, hour 9 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, rested | 58 days left]
+You stand on a summit of pale chalky stone, patched with shupdai ferns. Between them grow raikhei lichen. The white sun Neinou is rising, and the milky white sky burns at the edges. The shupdai ferns have curled tight against the frost. Around you, a lone pale chalky peak rises to the east and the south, streaked with snow, and pale chalky mountains loom to the north and the west. Far off, a small mere lies to the west, a plain of khurchaip moss spreads to the north, and khupvosh trees spread to the north. Also, a winding river flows to the west.
+
+== SOLVE ==
+[Peak]
+What do you do here?
+  1. Work on what you carry
+  2. Gather raikhei lichen
+  3. Gather shupdai ferns
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a sealed vessel from the raikhei lichen leaves and the saipkheip moss pods (5h) [Craft, poor odds]
+  2. Save
+  3. Save and quit
+> 1
+(Craft roll 20: success)
+You make a plain sealed vessel: held: lets you boil things down and collect sap; +2 on distilling.
+You are getting tired.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: shupdai ferns roots (elastic 6, soft 6, corrosive 6, toxic 5, buoyant 4), Food: basket of shupdai ferns (+12 food, unknown) and Material: raikhei lichen leaves (dense 8, pigmented 8, hard 6, toxic 6, healing 5). Take one thing, or nothing.
+  1. Take: [rare] Material: shupdai ferns roots (elastic 6, soft 6, corrosive 6, toxic 5, buoyant 4)
+  2. Take: [rare] Food: basket of shupdai ferns (+12 food, unknown)
+  3. Take: [rare] Material: raikhei lichen leaves (dense 8, pigmented 8, hard 6, toxic 6, healing 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the shupdai ferns roots.
+
+== CHOOSE ==
+[Day 3, hour 14 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, tired | 57 days left]
+Around you, nothing has changed. The milky white sky is hidden behind cloud. Snow falls, tinted the colour of the sky.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north of the khupvosh trees; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south of the khupvosh trees; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+You are not sure where you are: the peak, somewhere within 6h of where you think.
+  1. ↑ Go back to the mountain (about 20h)
+  2. ← Go to the Neoshei (about 30h)
+  3. ← Climb the mountains (about 9h)
+  4. ↑ Enter the khupvosh trees (about 14h)
+  5. ↑ Walk into the khurchaip moss (about 20h)
+  6. ↗ Walk on that way (about 30h)
+  7. → Climb the peak (about 11h)
+  8. ↘ Walk on that way (about 34h)
+  9. ↓ Climb the peak [they look covered in shupdai ferns] (about 18h)
+  10. ↙ Walk on that way (about 10h)
+  11. ↖ Walk on that way (about 7h)
+  12. ⟲ Look around again (1h, 1 attention, 5 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 18h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 18h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the peak (rush).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 3, hour 14 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, tired | 57 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 11: neutral)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of shodo moss (+6 food, unknown), Material: shodo moss fronds (flammable 7, absorbent 6, nutritious 6, soft 5, hard 4) and Material: shupdai ferns roots (elastic 5, soft 5, corrosive 5, toxic 4, buoyant 3). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of shodo moss (+6 food, unknown)
+  2. Take: [uncommon] Material: shodo moss fronds (flammable 7, absorbent 6, nutritious 6, soft 5, hard 4)
+  3. Take: [common] Material: shupdai ferns roots (elastic 5, soft 5, corrosive 5, toxic 4, buoyant 3)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the shodo moss fronds.
+
+== CHOOSE ==
+[Day 3, hour 16 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, tired | 57 days left]
+Around you, nothing has changed.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north of the khupvosh trees; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south of the khupvosh trees; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+You are not sure where you are: the peak, somewhere within 6h of where you think.
+  1. ↑ Go back to the peak (about 10h)
+  2. ↙ Go to the Neoshei (about 6h)
+  3. ↑ Enter the khupvosh trees (about 58h)
+  4. ↗ Walk on that way (about 18h)
+  5. → Climb the peak (about 8h)
+  6. ↘ Walk on that way (about 12h)
+  7. ↓ Climb the peak [they look covered in shupdai ferns] (about 16h)
+  8. ← Walk on that way (about 11h)
+  9. ↖ Walk on that way (about 52h)
+  10. ⟲ Look around again (1h, 1 attention, 5 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the peak (forage).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 3, hour 16 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/5 | fed, tired | 57 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 4: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of shupdai ferns (+5 food, unknown), Discovery: whether the shupdai ferns are safe to eat and Food: handful of shodo moss (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Food: handful of shupdai ferns (+5 food, unknown)
+  2. Take: [common] Discovery: whether the shupdai ferns are safe to eat
+  3. Take: [common] Food: handful of shodo moss (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 3, hour 18 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/3 | fed, exhausted | 57 days left]
+Around you, nothing has changed.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north of the khupvosh trees; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south of the khupvosh trees; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+You are not sure where you are: the peak, somewhere within 6h of where you think.
+  1. ↙ Go to the Neoshei (about 6h)
+  2. ↑ Enter the khupvosh trees (about 58h)
+  3. ↗ Walk on that way (about 18h)
+  4. → Climb the peak (about 11h)
+  5. ↘ Walk on that way (about 12h)
+  6. ↓ Climb the peak [they look covered in shupdai ferns] (about 16h)
+  7. ← Walk on that way (about 11h)
+  8. ↖ Walk on that way (about 52h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the peak (forage).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 3, hour 18 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/3 | fed, exhausted | 57 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 15: success)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: bundle of shupdai ferns (+8 food, unknown), Discovery: whether the shodo moss are safe to eat and Material: shodo moss fronds (flammable 7, absorbent 6, nutritious 6, soft 5, hard 4). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of shupdai ferns (+8 food, unknown)
+  2. Take: [uncommon] Discovery: whether the shodo moss are safe to eat
+  3. Take: [common] Material: shodo moss fronds (flammable 7, absorbent 6, nutritious 6, soft 5, hard 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the shodo moss fronds.
+
+== CHOOSE ==
+[Day 3, hour 20 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/3 | fed, exhausted | 57 days left]
+Around you, nothing has changed. The milky white sky is hidden behind cloud.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north of the khupvosh trees; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south of the khupvosh trees; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+You are not sure where you are: the peak, somewhere within 6h of where you think.
+  1. ↑ Go back to the peak (about 6h)
+  2. ↙ Go to the Neoshei (about 7h)
+  3. ↑ Walk into the dor fungi (about 34h)
+  4. ↗ Walk on that way (about 10h)
+  5. → Climb the peak (about 7h)
+  6. ↘ Walk on that way (about 6h)
+  7. ↓ Climb the peak [they look covered in shodo moss] (about 28h)
+  8. ← Climb the peak (about 6h)
+  9. ↖ Walk on that way (about 6h)
+  10. ⟲ Look around again (1h, 1 attention, 5 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 20h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 28h): as you always do
+  3. Stroll (about 36h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 38h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 28h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 50h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the peak (forage).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 3, hour 20 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/3 | fed, exhausted | 57 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 7: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: shodo moss fronds (flammable 7, absorbent 6, nutritious 6, soft 5, hard 4), Material: shupdai ferns roots (elastic 5, soft 5, corrosive 5, toxic 4, buoyant 3) and Food: handful of shodo moss (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Material: shodo moss fronds (flammable 7, absorbent 6, nutritious 6, soft 5, hard 4)
+  2. Take: [common] Material: shupdai ferns roots (elastic 5, soft 5, corrosive 5, toxic 4, buoyant 3)
+  3. Take: [common] Food: handful of shodo moss (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the shodo moss fronds.
+
+== CHOOSE ==
+[Day 3, hour 22 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/3 | fed, exhausted | 57 days left]
+Around you, nothing has changed.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north of the khupvosh trees; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south of the khupvosh trees; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+You are not sure where you are: the peak, somewhere within 6h of where you think.
+  1. ↙ Go to the Neoshei (about 7h)
+  2. ↑ Walk into the dor fungi (about 34h)
+  3. ↗ Walk on that way (about 10h)
+  4. → Climb the peak (about 7h)
+  5. ↘ Walk on that way (about 6h)
+  6. ↓ Climb the peak [they look covered in shodo moss] (about 32h)
+  7. ← Climb the peak (about 6h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the land to the northwest (forage).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 3, hour 22 of 37, winter, bitter cold | Dunu | Health 10/14 | Attention 5/3 | fed, exhausted | 57 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 19: success)
+You find holds in the rock and pull yourself up.
+Your stomach growls. You need to eat soon.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: shupdai ferns roots (elastic 5, soft 5, corrosive 5, toxic 4, buoyant 3), Discovery: whether the raikhei lichen are safe to eat and Food: handful of shupdai ferns (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: shupdai ferns roots (elastic 5, soft 5, corrosive 5, toxic 4, buoyant 3)
+  2. Take: [uncommon] Discovery: whether the raikhei lichen are safe to eat
+  3. Take: [common] Food: handful of shupdai ferns (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the shupdai ferns roots, or leave it?
+
+[Your pack is full]
+You found: shupdai ferns roots (elastic 5, soft 5, corrosive 5, toxic 4, buoyant 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the shupdai ferns roots here
+  2. Take it, leave the sturdy lantern (+2 sight at night)
+  3. Take it, leave the plain sealed vessel (held: lets you boil things down and collect sap; +2 on distilling)
+  4. Take it, leave the shupdai ferns roots (elastic 6, soft 6, corrosive 6, toxic 5, buoyant 4)
+  5. Take it, leave the shodo moss fronds (flammable 7, absorbent 6, nutritious 6, soft 5, hard 4)
+  6. Save
+  7. Save and quit
+> 1
+You leave the shupdai ferns roots where you found it.
+
+== CHOOSE ==
+[Day 3, hour 24 of 37, winter, bitter cold | Dunu | Health 10/13 | Attention 5/3 | hungry, exhausted | 57 days left]
+Around you, nothing has changed. The milky white sky is hidden behind cloud.
+GOAL: Reach the drowned halls of Peishneishur.
+  Find something hard and sharp, to dig a channel and drain them. Word is that you could take the horns of a two-headed flitter, or trade for copper tools in Khoukhnoukei; anything like it will do.
+  Find something proof against water, to seal a pocket of air and dive. Word is that you could gather copper cup-flower veins in the jungle; anything like it will do.
+  How did the water get into Peishneishur?, to wall off the breach in the bank of the Shaivu (somewhere to the north of the khupvosh trees; you do not know where). Ways: Ask Alyut, the ferryman of Yaze [Empathy, hard]; Walk the bank of the Shaivu above the ruin [Perception, easy].
+  Cross the Shaivu, to walk the bank of the Shaivu above the ruin (somewhere to the south of the khupvosh trees; you do not know where). Ways: Ford the Shaivu where it runs shallow [Endurance, easy]; Build a raft for the Shaivu [Craft, easy].
+  Find something light enough to float, to build a raft for the Shaivu. Word is that you could gather violet float-pad spines in the swamp, or gather gold bladder-reed tips in the swamp; anything like it will do.
+You are not sure where you are: the peak, somewhere within 6h of where you think.
+  1. ↘ Go back to the peak (about 8h)
+  2. ↙ Go to the Neoshei (about 3.5h)
+  3. ↑ Enter the khupvosh trees (about 38h)
+  4. ↗ Walk on that way (about 36h)
+  5. → Climb the peak (about 14h)
+  6. ↓ Climb the peak [they look covered in shodo moss] (about 12h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 11h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 22h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the peak (forage).
+    0:00  South, across the peak (14h). You are starving. Your strength is going. You take some shupdai ferns along. You take some shodo moss along. You see shupdai ferns, shodo moss.
+   14:00  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   24:00  You stop: you have nothing left to eat and no strength to go on. In all, 24h (14h on foot, 10h resting).
+[Day 4, hour 11 of 37, winter, bitter cold | Dunu | Health 9/12 | Attention 5/5 | starving, rested | 56 days left]
+Pale chalky stone breaks through the ground here, between clumps of shupdai ferns. Between them grow shodo moss. The ember-red sun Veip rises, just ahead of Neinou. The white sun Neinou is rising, and the milky white sky burns at the edges. Around you, a lone pale chalky peak stands to the east and the south, streaked with snow, pale chalky mountains loom to the southwest and the northwest, their ridges sharp against the sky, and a river flows to the southwest. In the distance, a lake shines to the west, chu pines stretch to the west, and a wood of sherree palms stretches to the west.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Taste the handful of shupdai ferns [Smell, even odds]
+  2. Taste the handful of shodo moss [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 4: failure)
+You find nothing you dare to eat here.
+There is nothing left in you. You lie down by the way and do not get up again.
+(-9 health)
+Your journey on this planet is over.
+DONE saga level 1 closed [] ending None title None over True day 4
+
+=== Encyclopedia at the end of the run ===
+* Chu pines: Papery silver knot-pines; their fronds leak a bright, sticky sap. Grows in: forest, jungle, taiga.
+* Dair weed: Papery blue scale-weed; their leaves click softly against each other. Grows in: hills, jungle, tundra. Seen died back in winter.
+* Dor fungi: Papery silver button-fungi; their roots ooze a sweet-smelling resin. Grows in: forest, taiga, tundra.
+* Khaip cacti: Slick rust-red whip-cacti; their seed-heads are warm to the touch. Grows in: beach, hills. Seen died back in winter.
+* Kheshnesh: A small fan-crested skitterer with wet blue skin; wary; active by night. Its call: a dry chirring.
+* Khupvosh trees: Velvety pale green fan-trees; their spines leak a bright, sticky sap. Grows in: forest, taiga.
+* Khur: A small two-headed flitter with wet blue skin; skittish; active by day.
+* Khurchaip moss: Rubbery indigo bubble-moss; their fronds are warm to the touch. Grows in: forest, jungle, tundra.
+* Nai lichen: Spongy ochre rock-blisters; their caps shiver at loud sounds. Grows in: hills.
+* Raikhei lichen: Knobbled blue lichen plates; their leaves fold up flat at your shadow. Grows in: hills, mountain, peak.
+* Rei moss: Papery grey-green crust-moss; their stems change colour as you pass. Grows in: mountain.
+* Roe grass: Rubbery scarlet filaments; their fronds click softly against each other. Grows in: taiga.
+* Saipkheip moss: Scaled gold jelly-moss; their pods pulse slowly, as if breathing. Grows in: hills.
+* Sheppoe: A medium stilt-legged drifter with chitin plates; wary; active by day.
+* Sherree palms: Scaled scarlet bladder-palms; their seed-heads are sticky with something that tastes of salt. Grows in: forest.
+* Shodo moss: Knobbled pale green vein-moss; their fronds spark when you brush them. Grows in: mountain, peak.
+* Shope: A small tube-bodied skitterer with shifting colours; wary; active by night.
+* Shu bushes: Papery silver salt-bushes; their husks shiver at loud sounds. Grows in: beach, desert, hills.
+* Shupdai ferns: Rubbery teal frost-ferns; their roots fold up flat at your shadow. Grows in: peak.
+* The air of Shuwoe: It smells of brine and iron; there is a deep, slow throb from underground.
+* doono: Its call: a hollow drumming. A medium ring-mouthed strider with wet blue skin; skittish; active by night.

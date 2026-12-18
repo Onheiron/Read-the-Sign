@@ -1903,11 +1903,14 @@ class WorldScene(Scene):
         bedroll = items.bonus(st.inventory, "bedroll")
         hunters = sum(1 for _h, sp, _p in self.herds_near(self.pos, 4) if sp.temperament == "aggressive")
         hours = survival.FULL - st.energy
-        risk = 0.08 + 0.18 * min(hunters, 2) + 0.01 * hours - (0.06 if cover else 0) - (0.06 if bedroll else 0)
+        fire = items.bonus(st.inventory, "firekit")  # a fire keeps the prowlers off (crafting.py)
+        risk = 0.08 + 0.18 * min(hunters, 2) + 0.01 * hours - (0.06 if cover else 0) - (0.06 if bedroll else 0) - (0.08 if fire else 0)
         r = rng.stream(st.event_seed, "sleep-out", str(st.turn), f"{self.pos}")
         how = "under the trees" if cover else "in the lee of a rock" if biome in ("hills", "mountain", "peak") else "in the open"
         if bedroll:
             how += ", rolled in your bedroll"
+        if fire:
+            how += ", by a small fire"
         survival.drain(st, hours, sleeping=True)
         if r.random() < max(0.03, risk):
             woke = r.randint(1, max(1, hours - 1))

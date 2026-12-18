@@ -43,6 +43,10 @@ ITEMS = [
     ItemDef("salve", "healing salve", "use", "heals {n} health", 4, uses=1),
     ItemDef("rations", "travel rations", "food", "+{n} food", 4, uses=2),
     ItemDef("tonic", "bitter tonic", "use", "+{n} energy", 3, uses=1),
+    # M14: made by hand (crafting.py)
+    ItemDef("vessel", "sealed vessel", "tool", "in hand, lets you boil things down and collect sap; +{n} on distilling", 1.0),
+    ItemDef("firekit", "fire kit", "tool", "lets you make a fire anywhere; +{n} warmth sleeping out", 1.0),
+    ItemDef("compass", "lodestone needle", "tool", "-{n}% chance to lose your way", 15),
 ]
 BY_ID = {d.id: d for d in ITEMS}
 
@@ -101,9 +105,48 @@ def describe(item: dict) -> str:
     return f"{name(item)} ({d.text.format(n=amount(item['id'], item['rarity']))}{left})"
 
 
+# M14 hands: what you hold you hold in one hand, and you have two. Worn and packed things (boots, satchel, rope, a
+# snare...) need none. A tool held works; a tool in the pack works too while a hand is free to take it up when it is
+# needed (a blade when a beast comes at you, a lantern when night falls). With both hands full, it stays in the pack.
+HANDS = 2
+HELD = {"blade", "shield", "lantern", "spyglass", "vessel"}
+
+
+def held(inventory: list[dict]) -> list[dict]:
+    return [i for i in inventory if i.get("held")]
+
+
+def free_hands(inventory: list[dict]) -> int:
+    return HANDS - len(held(inventory))
+
+
+def hold(inventory: list[dict], item: dict) -> dict | None:
+    """Take a thing in hand; with both hands full, the one held longest goes back in the pack (returned)."""
+    if item["id"] not in HELD or item.get("held"):
+        return None
+    out = None
+    if free_hands(inventory) <= 0:
+        out = held(inventory)[0]
+        out.pop("held", None)
+    item["held"] = True
+    return out
+
+
+def put_away(item: dict) -> None:
+    item.pop("held", None)
+
+
+def in_hand(inventory: list[dict], item_id: str) -> dict | None:
+    return next((i for i in held(inventory) if i["id"] == item_id), None)
+
+
 def bonus(inventory: list[dict], item_id: str) -> int:
-    """The best amount among the tools of a kind you carry."""
-    return max((amount(i["id"], i["rarity"]) for i in inventory if i["id"] == item_id), default=0)
+    """The best amount among the tools of a kind you carry and can use: a thing for the hand only while it is in your
+    hand or a hand is free to take it up."""
+    mine = [i for i in inventory if i["id"] == item_id]
+    if item_id in HELD and free_hands(inventory) <= 0:
+        mine = [i for i in mine if i.get("held")]
+    return max((amount(i["id"], i["rarity"]) for i in mine), default=0)
 
 
 def capacity(inventory: list[dict]) -> int:

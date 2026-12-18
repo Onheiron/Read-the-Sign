@@ -137,6 +137,8 @@ def _material(scene, source: str, rarity: str, r: random.Random) -> dict | None:
     pool = []
     if source.endswith("_creature") and beast is not None:
         pool = materials.of_species(scene.world.seed, beast)
+    elif source == "ruin":  # what the Ancients left: wire, lodestone, glass, grease (materials.ANCIENT)
+        pool = materials.ancient(scene.world.seed)
     elif source not in PEOPLE:
         pool = [materials.of_plant(scene.world.seed, p) for p in _plants(scene)]
     if not pool:

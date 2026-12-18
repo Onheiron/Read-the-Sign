@@ -41,9 +41,10 @@ HOWS_PER_WHAT = [4, 3, 3, 2, 2]
 MIN_WHATS = 8
 
 # What each people makes (and trades), and what it values as a gift, from its craft and its homes.
-CRAFT_GIVES = {"glass beads": ["glowing", "hard"], "dyed cloth": ["fibrous", "soft"], "carved bone": ["hard", "sharp"],
-               "bitter tea": ["healing"], "copper tools": ["sharp", "hard"], "fermented roots": ["nutritious", "healing"],
-               "woven mats": ["fibrous", "soft"], "smoked meat": ["nutritious", "warm"]}
+CRAFT_GIVES = {"glass beads": ["glowing", "hard", "brittle"], "dyed cloth": ["fibrous", "soft", "pigmented"],
+               "carved bone": ["hard", "sharp", "dense"], "bitter tea": ["healing", "bitter"], "copper tools": ["sharp", "hard", "conductive"],
+               "fermented roots": ["nutritious", "healing"], "woven mats": ["fibrous", "soft", "insulating"],
+               "smoked meat": ["nutritious", "warm"]}
 HOME_VALUES = {"domes of fused glass": "glowing", "houses on tall stilts": "buoyant", "towers of stacked stone": "hard",
                "burrows with round doors": "soft", "tents of stretched hide": "waterproof", "halls walled with giant shells": "resonant",
                "houses woven from living plants": "fibrous", "terraces cut into the rock": "sharp"}
@@ -167,6 +168,10 @@ class Facts:
         lms = [lm for lm in world.landmarks.values() if lm.pos in self.reach]
         self.towns = [lm for lm in lms if lm.kind in ("village", "town")]
         self.ancient = [lm for lm in lms if lm.kind == "ruin" and lm.ancient]
+        if self.ancient:  # what the Ancients left in their ruins (materials.ANCIENT)
+            from .materials import ancient
+
+            self.materials += ancient(world.seed)
         self.stones = [lm for lm in lms if lm.kind == "stone"]
         self.signs = [lm for lm in lms if lm.kind == "signpost"]
         self.fallen = [s for s in world.settlements if s.fallen is not None and s.pos in self.reach]
@@ -412,6 +417,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
             ]), "well", p, place=t.name, P=P)
         add(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
             Fix("Make a healing draught", "Intellect", Act("bring", "the draught", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
+            Fix("Ease the pain of the sick", "Empathy", Act("tend", "the sick", t.pos), [Need("You need something that numbs.", have(("numbing", 5)))]),
             Fix("Keep the elder warm through the crisis", "Calm", Act("wait", "by the bed", t.pos), [Need("A blanket must be warm and soft.", have(("warm", 5), ("soft", 4)))]),
             Fix("Fetch healers of another people", "Empathy", Act("talk", "the healers", t.pos),
                 [Need("The healers of the other peoples will not come for a stranger.", ("trust", (p + 1) % n))]),
@@ -435,13 +441,14 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                         f"{t.name} stands in the {biome}; the last winter killed the old and the young.", 1.0, [
                 Fix("Lay in fuel for the winter", "Endurance", Act("bring", "fuel", t.pos), [Need("You need something that burns long.", have(("flammable", 6)))]),
                 Fix("Make warm clothes for the children", "Craft", Act("bring", "clothes", t.pos), [Need("Clothes must be warm and soft.", have(("warm", 5), ("soft", 5)))]),
-                Fix("Seal the houses against the wind", "Attention", Act("seal", "the houses", t.pos), [Need("The seal must keep the wet out and stick.", have(("waterproof", 5), ("sticky", 4)))]),
+                Fix("Seal the houses against the wind", "Attention", Act("seal", "the houses", t.pos), [Need("The seal must keep the cold out and stick.", have(("insulating", 5), ("sticky", 4)))]),
             ]), "cold", p, place=t.name, P=P)
         if biome in ("desert", "tundra", "beach", "hills", "badlands", "glacier"):
             edible = [pl for pl in f.plants_near(t.pos, 6) if pl.edible]
             add(Problem(("famine", t.name), f"Feed {t.name} until the harvest",
                         f"The {biome} gives little, and the stores of {t.name} are empty.", 1.0, [
                 Fix("Bring in food", "Smell", Act("bring", "food", t.pos), [Need("Food must be filling.", have(("nutritious", 7)))]),
+                Fix("Teach them to keep what they have: brew it", "Intellect", Act("teach", "brewing", t.pos), [Need("You need something that ferments.", have(("fermentable", 5)))]),
                 Fix(f"Teach them which {edible[0].kind if edible else 'plants'} are safe", "Intellect", Act("talk", t.name, t.pos),
                     [Need("You must be sure yourself.", ("know", "safe food"))]),
                 Fix("Open trade with a richer town", "Presence", Act("trade", "a richer town", f.town_pos((p + 1) % n)),
@@ -462,7 +469,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                         f"Swarms of {name} have come down on the fields of {t.name}; they strip them bare in a night.", 0.8, [
                 Fix(f"Ring the fields of {t.name} with snares", "Craft", Act("trap", f"the {name}", t.pos), [Need("Snares want a cord that holds.", have(("fibrous", 5)))]),
                 Fix("Smoke them out of the fields", "Endurance", Act("burn", "the swarms", t.pos), [Need("You need something that burns and stinks.", have(("flammable", 5), ("scented", 4)))]),
-                Fix("Lure them away with something they love more", "Instinct", Act("lure", f"the {name}", t.pos), [Need("Something sweeter than the crop.", have(("scented", 6)))]),
+                Fix("Lure them away with something they love more", "Instinct", Act("lure", f"the {name}", t.pos), [Need("Something sweeter than the crop.", have(("sweet", 6)))]),
             ]), "swarm", p, place=t.name, P=P, thing=name)
         for h in [h_ for h_ in f.herds if h_.away is not None and min(math.dist(h_.home, t.pos), math.dist(h_.away, t.pos)) <= 6][:1]:
             sp = next(s_ for s_ in f.species if s_.id == h.species)
@@ -506,7 +513,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
             ]), "eclipse", p, place=t.name, P=P)
         add(Problem(("bell", t.name), f"Mend the great bell of {t.name}",
                     f"The {P} call the seasons with a bell; it cracked in the last frost, and they will not sow without it.", 0.45, [
-            Fix("Cast a new voice for the bell", "Craft", Act("bring", "a new bell", t.pos), [Need("A bell needs something that rings.", have(("resonant", 7)))]),
+            Fix("Cast a new voice for the bell", "Craft", Act("bring", "a new bell", t.pos), [Need("A bell needs something heavy that rings.", have(("resonant", 6), ("dense", 5)))]),
             Fix("Glue the crack shut", "Agility", Act("mend", "the bell", t.pos), [Need("The glue must be strong and hard when set.", have(("sticky", 6), ("hard", 4)))]),
             Fix("Tune it by ear, crack and all", "Hearing", Act("mend", "the bell", t.pos), [Need("You need something soft to damp the crack.", have(("soft", 6)))]),
         ]), "bell", p, place=t.name, P=P)
@@ -560,6 +567,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
             Fix("Find its heart by the hum", "Hearing", Act("search", rn.name, rn.pos), [Need("Down there you need a light that does not burn the air.", have(("glowing", 5)))]),
             Fix("Speak the word that puts it to sleep", "Memory", Act("read", "the machine", rn.pos), [Need("Only the Ancients' word would reach it.", ("know", "the Ancient word"))]),
             Fix("Jam its works", "Craft", Act("jam", "the machine", rn.pos), [Need("You need something hard and something sticky.", have(("hard", 6), ("sticky", 5)))]),
+            Fix("Bridge its broken line", "Intellect", Act("mend", "the machine", rn.pos), [Need("The break wants something that carries a current.", have(("conductive", 6)))]),
         ]), "machine", place=rn.name, P=P)
     for st in f.stones:
         t = f.nearest(f.towns, st.pos)
@@ -567,7 +575,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
             p = f.people_of(t)
             add(Problem(("map", st.name), f"Read the map on {st.name}", f"The stone {st.name} shows a map, half worn away.", 0.6, [
                 Fix("Read what is left", "Intellect", Act("read", st.name, st.pos), [Need("It is written in the Ancients' signs.", ("know", "the Ancient word"))]),
-                Fix("Rub the worn half onto cloth", "Craft", Act("copy", st.name, st.pos), [Need("You need soft cloth and something that stains.", have(("soft", 5), ("absorbent", 4)))]),
+                Fix("Rub the worn half onto cloth", "Craft", Act("copy", st.name, st.pos), [Need("You need soft cloth and something that stains.", have(("soft", 5), ("pigmented", 4)))]),
                 Fix(f"Ask the {f.name(p)} what their grandmothers said", "Memory", Act("talk", t.name, t.pos), [Need(f"The {f.name(p)} must trust you.", ("trust", p))]),
             ]), "map", p, place=st.name, P=f.name(p))
     pairs: dict[tuple[int, int], list] = {}
@@ -590,6 +598,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
         add(Problem(("wedding", a, b), f"See a {A} and a {B} married", f"A {A} and a {B} want to marry; their peoples still remember {fire.name}.", 0.6, [
             Fix("Speak for them before both elders", "Presence", Act("talk", "both elders", f.town_pos(a)), [Need(f"The {A} must trust you.", ("trust", a)), Need(f"So must the {B}.", ("trust", b))]),
             Fix("Bring the bride-gifts both peoples demand", "Empathy", Act("bring", "gifts", f.town_pos(b)), [Need(f"The {B} value what is {f.values(b)}.", have((f.values(b), 6)))]),
+            Fix("Dye the wedding cloth in the colours of both", "Craft", Act("bring", "the cloth", f.town_pos(a)), [Need("You need cloth and something that stains.", have(("fibrous", 4), ("pigmented", 6)))]),
             Fix("Keep the peace at the feast", "Calm", Act("talk", "the guests", f.town_pos(a)), [Need(f"You must speak the {B} tongue.", ("know", f"tongue:{b}"))]),
         ]), "wedding", a, place=f.towns_of(a)[0].name, P=A, Q=B)
     for s in f.fallen:
@@ -739,6 +748,9 @@ class Engine:
                 needs.append(Need(f"A {s.short()} hunts where they grow.", ("past", s.id)))
             biome = self.world.biome_at(*pos)
             return Fix(f"Gather {m.name} in the {biome}", "Perception", Act("gather", m.name, pos, m.id), needs)
+        if m.kind == "ancient":
+            rn = f.ancient[0]
+            return Fix(f"Search {rn.name} for a {m.name}", "Perception", Act("search", rn.name, rn.pos))
         s = next(x for x in f.species if x.id == m.source)
         needs = [Need(f"You must find a {s.short()} first.", ("lair", s.id))]
         if s.size == "large" and "sharp" not in dict(m.props):

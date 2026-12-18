@@ -1,0 +1,1915 @@
+READ THE SIGN
+Planet seed 5329, event seed 6831.
+
+== CRADLE ==
+[In orbit above Ohoub]
+Your ship hangs in orbit above the planet Ohoub.
+Before landing, you must choose a body to wear down there. Three peoples live below:
+- The Tabbibgab are upright and spare, with silver skin dusted with spots and a long, wet nose. They are keen-nosed, warm to strangers and quick to sense danger, but easily distracted and short-sighted.
+- The Ethamo are squat and barrel-bodied, with bone-white skin ringed with darker bands and a broad chest. They are tireless, patient and watchful and quick, but easy to overlook and cold to others.
+- The Echai are thick-limbed and massive, with fine sand-coloured fur and heavy hands. They are strong, long of memory and quick with tongues, but easy to overlook and easily distracted.
+  1. Become one of the Tabbibgab
+  2. Become one of the Ethamo
+  3. Become one of the Echai
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[In orbit above Ohoub]
+You will walk among the Tabbibgab. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Ihyab: able to smell rain a day away, heavy-shouldered, dim-eyed in poor light and slow to sense trouble
+  2. Chaehub: fast as a thrown stone, with a sixth sense for danger, scatterbrained and heavy-footed
+  3. Waehoub: fast as a thrown stone, short-sighted, with a voice that fills a hall and reading hearts like faces
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Ohoub:
+  Sun: Uchah, amber.
+  Bibaeb, a far amber sun, drifts around the sky once a year: for part of the year it lights the night.
+  A day lasts 38 hours; a year, 38 days. The axis is steep: long summer days, long winter nights.
+  Moons: Obou (white).
+  Gravity 1.0, close to what you know. The air is normal; the sky is deep teal.
+
+== MOVE ==
+The lander drops out of orbit toward Ohoub.
+You carry a ration pack from the ship. It will not last long.
+In year 175 the Tabbibgab burned Aizua; the roads between them are still empty.
+Gohhaeb, the elder of Taehhah finds you.
+The roads between the Tabbibgab and the Ethamo are empty. Every year of the feud the young go armed.
+New goal: End the feud between the Tabbibgab and the Ethamo.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire. Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue. Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Find something hard, to bring the Tabbibgab a gift. Word is that you could take the chitin plates of a ring-mouthed skitterer, or gather pink bladder-palm leaves in the forest; anything like it will do.
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou. Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Learn the Ethamo tongue, to show both what really burned Aizua, or to speak to the Ethamo in their tongue. Ways: Listen in the market of Aidi for days [Hearing, easy]; Puzzle out their signposts against the places you know [Memory, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou. Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+The lander's scanner picks up more:
+  The town of Taehhah to the east has to do with the way on; you do not know how far.
+  A place in the grassland to the south has to do with the way on; you do not know how far.
+  The village of Ahob to the east has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a deep teal sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, poor odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 13: success)
+You bring it down soft as a leaf.
+
+== LOOT ==
+[Find: rare]
+You go through the lander's stores before you set out. You find Supply: sturdy bitter tonic (+7 energy, 1 left), Tool: sturdy bedroll (+5 energy when sleeping outdoors) and Discovery: the charts mark the village of Ikhoub to the east (not how far, nor the way). Take one thing, or nothing.
+  1. Take: [rare] Supply: sturdy bitter tonic (+7 energy, 1 left)
+  2. Take: [rare] Tool: sturdy bedroll (+5 energy when sleeping outdoors)
+  3. Take: [uncommon] Discovery: the charts mark the village of Ikhoub to the east (not how far, nor the way)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sturdy bitter tonic.
+
+== CHOOSE ==
+[Day 1, hour 13 of 38, autumn, cool | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+Khib vines cover the ground around you. Between them grow biokhu bushes. The amber sun Uchah and the far sun Bibaeb are up in the deep teal sky, and every shape casts 2 shadows. It is autumn. The khib vines have opened wide to the light. The air smells of burnt sugar, and all around there is far-off clicks and chimes. Nearby, a plain of yobkhob grass spreads to the northeast, more khib vines spread to the west, and a river winds to the north. Also, black glassy hills loom to the north and the south. A short walk away, a village of the Ethamo waits to the west, a small mere lies to the west, and a tall carved stone waits to the northeast. Also, a road leads away to the southwest.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Find something hard, to bring the Tabbibgab a gift. Word is that you could take the chitin plates of a ring-mouthed skitterer, or gather pink bladder-palm leaves in the forest; anything like it will do.
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (the village, to the west). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Learn the Ethamo tongue, to show both what really burned Aizua, or to speak to the Ethamo in their tongue (somewhere to the south; you do not know where). Ways: Listen in the market of Aidi for days [Hearing, easy]; Puzzle out their signposts against the places you know [Memory, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. ← Go to the village (about 6h)
+  2. ↗ Go to the standing stone (about 4h)
+  3. ↑ Go to the Aekhahhob (about 2h)
+  4. ↙ Go to the road (about 9h)
+  5. ↑ Reach the hills [they look covered in tubfaeh moss] (about 3h)
+  6. ↓ Reach the hills (about 4h)
+  7. → Walk on that way (about 5h)
+  8. ↘ Walk on that way (about 8h)
+  9. ↖ Walk on that way (about 8h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the village]
+How do you go to the village?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the village (rush).
+    0:00  West, across the grassland, wading the Aekhahhob (1h 16m).
+    1:16  Southwest, across the grassland (1h 47m).
+    3:03  Southwest, along the road through the grassland (1h 04m).
+    4:07  Northwest, through Aidi (1h 04m).
+    5:11  You stop in Aidi to sleep. (2h)
+    7:11  You reach the village. In all, 7h 11m (5h 11m on foot, 2h resting). You had thought it would take about 4h.
+[Day 1, hour 20 of 38, autumn, mild | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+Khib vines cover the ground around you. Here and there you see biokhu bushes. You stand in the lanes of Aidi, among halls walled with giant shells. Most faces here are Ethamo: squat and barrel-bodied, in loose white wraps. A road runs under your feet. Nearby, more khib vines stretch to the east and the south, yobkhob grass stretch to the north, and a stretch of black glass grit stretches to the west. Also, a winding river runs to the northeast. A short walk away, the silver line of the sea shines to the west, and black glassy hills loom to the north and the east.
+
+== SOLVE ==
+[Aidi]
+Ethamo in loose white wraps come out to meet you at the edge of Aidi. Like all the Ethamo, they trade only by barter, never by coin.
+  1. Greet them in their own words [Tongues, poor odds]
+  2. Show open hands and wait [Calm, even odds]
+  3. Offer a gift from your pack [Empathy, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Empathy roll 13: success)
+You give them the plain travel rations.
+They make you welcome in Aidi, and someone runs to fetch the elders.
+They tell you of the village of Ikhoub, to the east.
+
+== LOOT ==
+[Find: epic]
+They bring out gifts for the stranger. You find Tool: fine satchel (+7 pack slots), Discovery: the way to a town, to the northwest and Tool: plain satchel (+3 pack slots). Take one thing, or nothing.
+  1. Take: [epic] Tool: fine satchel (+7 pack slots)
+  2. Take: [uncommon] Discovery: the way to a town, to the northwest
+  3. Take: [uncommon] Tool: plain satchel (+3 pack slots)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the fine satchel.
+
+== CHOOSE ==
+[Day 1, hour 20 of 38, autumn, mild | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Find something hard, to bring the Tabbibgab a gift. Word is that you could take the chitin plates of a ring-mouthed skitterer, or gather pink bladder-palm leaves in the forest; anything like it will do.
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (right here). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Learn the Ethamo tongue, to show both what really burned Aizua, or to speak to the Ethamo in their tongue (somewhere to the south of the khib vines; you do not know where). Ways: Listen in the market of Aidi for days [Hearing, easy]; Puzzle out their signposts against the places you know [Memory, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. → Go back to the khib vines (about 7h)
+  2. ↗ Go to the Aekhahhob (about 3.5h)
+  3. → Reach the hills (about 4h)
+  4. ↑ Reach the hills (about 12h)
+  5. ← Walk into the biokhu bushes (about 2.5h)
+  6. ↘ Walk on that way (about 2.5h)
+  7. ↓ Go deeper into the khib vines (about 4h)
+  8. ↙ Walk on that way (about 16h)
+  9. ↖ Walk on that way (about 6h)
+  10. ↖ Follow the road northwest (about 2.5h)
+  11. ↘ Follow the road southeast (about 2.5h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the southwest (stroll).
+    0:00  Southwest, across the grassland (3h 19m). You see 4 gous, khib vines, yobkhob grass, biokhu bushes, tuh bushes.
+    3:19  Southwest, across the grassland (4h 36m).
+    7:54  You reach the land to the southwest. In all, 7h 54m. You had thought it would take about 22h.
+[Day 1, hour 28 of 38, autumn, cool | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+A plain of khib vines stretches around you. Here and there you see biokhu bushes. The amber sun Uchah is setting, and the deep teal sky burns at the edges. The khib vines are half-open under the grey light. Around you, the silver line of the sea glitters to the north and the west, more khib vines spread to the east and the south, and a stretch of black glass grit spreads to the north and the southwest. A short walk away, yobkhob grass stretch to the north, black glassy hills rise to the east, and a road leads away to the north and the east.
+
+== SOLVE ==
+[Khib vines]
+What do you do here?
+  1. Gather biokhu bushes
+  2. Gather khib vines
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The biokhu bushes]
+You look the biokhu bushes over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 13: neutral)
+You pack the biokhu bushes pods: elastic 8, flammable 6, pigmented 6.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5) and Food: bundle of khib vines (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  2. Take: [uncommon] Food: bundle of khib vines (+6 food, unknown)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+You take the khib vines caps.
+
+== CHOOSE ==
+[Day 1, hour 31 of 38, autumn, cool | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+Around you, nothing has changed. It is night. The white moon Obou is up. The khib vines have folded shut for the night.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Find something hard, to bring the Tabbibgab a gift. Word is that you could take the chitin plates of a ring-mouthed skitterer, or gather pink bladder-palm leaves in the forest; anything like it will do.
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the northeast). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Learn the Ethamo tongue, to show both what really burned Aizua, or to speak to the Ethamo in their tongue (somewhere to the south of the khib vines; you do not know where). Ways: Listen in the market of Aidi for days [Hearing, easy]; Puzzle out their signposts against the places you know [Memory, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. ↗ Go back to Aidi by the way you know (3h)
+  2. → Go to the road by the way you know (4h)
+  3. ↑ Go to the road (about 6h)
+  4. → Reach the hills (about 10h)
+  5. ↑ Walk into the biokhu bushes (about 5h)
+  6. ↙ Walk into the biokhu bushes (about 7h)
+  7. ↘ Walk on that way (about 6h)
+  8. ↓ Go deeper into the khib vines (about 3.5h)
+  9. ← Walk on that way (about 2h)
+  10. ↖ Walk on that way (about 4h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the road]
+How do you go to the road?
+  1. Rush (3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (4h): as you always do
+  3. Stroll (6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the road (walk).
+    0:00  Northeast, across the grassland (1h 59m). You see khib vines, yobkhob grass, biokhu bushes, tuh bushes.
+    1:59  Northeast, through Aidi (1h 11m).
+    3:10  You stop in Aidi to eat, then go on. (1h)
+    4:10  Southeast, along the road through the grassland (1h 11m).
+    5:21  You reach the road. In all, 5h 21m (4h 21m on foot, 1h resting).
+[Day 1, hour 36 of 38, autumn, cold | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+You feel your way through khib vines in the dark. Night has fallen; you can barely see. You are on a worn road. Close by, a village of the Ethamo waits to the northwest, a small mere shines to the north, and more khib vines spread to the northeast, the south and the west. Also, a river winds to the northeast, and black glassy hills rise to the east. A short walk away, the silver line of the sea shines to the northwest, and a stretch of black glass grit lies to the west.
+
+== SOLVE ==
+[Khib vines]
+What do you do here?
+  1. End the feud between the Tabbibgab and the Ethamo
+  2. Gather khib vines
+  3. Win the trust of the Ethamo
+  4. Work on what you carry
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: End the feud between the Tabbibgab and the Ethamo]
+In year 175 the Tabbibgab burned Aizua; the roads between them are still empty. Not yet: Bring both elders to one fire: first: win the trust of the Tabbibgab. Show both what really burned Aizua: first: find something glowing. A way at the root of it, once you know why: first find out: what really happened at Aizua?.
+  1. Try it anyway: bring both elders to one fire (4h, very hard, minor) [Presence, poor odds]
+  2. Leave it for now
+  3. Save
+  4. Save and quit
+> 2
+
+== LOOT ==
+[Find: uncommon]
+By the side of the way lies something. You find Food: basket of khib vines (+10 food, unknown), Discovery: whether the khib vines are safe to eat and Food: handful of khib vines (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of khib vines (+10 food, unknown)
+  2. Take: [uncommon] Discovery: whether the khib vines are safe to eat
+  3. Take: [common] Food: handful of khib vines (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 1, hour 36 of 38, autumn, cold | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Find something hard, to bring the Tabbibgab a gift. Word is that you could take the chitin plates of a ring-mouthed skitterer, or gather pink bladder-palm leaves in the forest; anything like it will do.
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the northwest). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Learn the Ethamo tongue, to show both what really burned Aizua, or to speak to the Ethamo in their tongue (somewhere to the south of the khib vines; you do not know where). Ways: Listen in the market of Aidi for days [Hearing, easy]; Puzzle out their signposts against the places you know [Memory, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. ← Go back to the khib vines by the way you know (5h)
+  2. ↖ Go to Aidi by the way you know (1h)
+  3. ↗ Go to the Aekhahhob (about 4h)
+  4. → Reach the hills (about 6h)
+  5. ← Walk into the biokhu bushes (about 6h)
+  6. ↑ Walk on that way (about 1.5h)
+  7. ↘ Walk on that way (about 6h)
+  8. ↓ Go deeper into the khib vines (about 3h)
+  9. ↙ Walk on that way (about 3h)
+  10. ↖ Follow the road northwest, to Aidi by the way you know (1h)
+  11. ↘ Follow the road southeast (about 1h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the biokhu bushes]
+How do you go to the biokhu bushes?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the biokhu bushes (walk).
+    0:00  Northwest, through Aidi (1h 11m). You see khib vines, yobkhob grass, biokhu bushes, tuh bushes.
+    1:11  West, across the grassland (1h 48m). You lose sight of anything you know: you are no longer sure where you are.
+    2:59  West, across the beach (1h 48m).
+    4:47  You reach the biokhu bushes. In all, 4h 47m. You had thought it would take about 6h.
+[Day 2, hour 3 of 38, autumn, cool | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 59 days left]
+The biokhu bushes are dark shapes around you. Night has fallen; you can barely see. The biokhu bushes have folded shut for the night. Nearby, a village of the Ethamo waits to the east, the silver line of the sea shines to the west, and khib vines spread to the east and the south. Also, a stretch of black glass grit stretches to the north and the southwest, and a dirt track leads away to the north and the east. A short walk away, yobkhob grass spread to the north, the glint of a river flows to the east, and a wooden signpost waits to the northwest.
+
+== SOLVE ==
+[Beach]
+What do you do here?
+  1. Work on what you carry
+  2. Gather biokhu bushes
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[The biokhu bushes]
+You look the biokhu bushes over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 11: neutral)
+You pack the biokhu bushes pods: elastic 8, flammable 6, pigmented 6.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of biokhu bushes (+5 food, unknown), Food: handful of biokhu bushes (+3 food, unknown) and Discovery: whether the biokhu bushes are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of biokhu bushes (+5 food, unknown)
+  2. Take: [common] Food: handful of biokhu bushes (+3 food, unknown)
+  3. Take: [common] Discovery: whether the biokhu bushes are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 2, hour 6 of 38, autumn, cool | Ihyab | Health 17/17 | Attention 4/4 | fed, tired | 59 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Find something hard, to bring the Tabbibgab a gift. Word is that you could take the chitin plates of a ring-mouthed skitterer, or gather pink bladder-palm leaves in the forest; anything like it will do.
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the east). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Learn the Ethamo tongue, to show both what really burned Aizua, or to speak to the Ethamo in their tongue (somewhere to the south of the khib vines; you do not know where). Ways: Listen in the market of Aidi for days [Hearing, easy]; Puzzle out their signposts against the places you know [Memory, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+You are not sure where you are: the beach, somewhere within 2h of where you think. The last place you were sure of was the khib vines (southwest of your lander).
+  1. → Go back to the khib vines (about 3.5h)
+  2. → Go to Aidi (about 2.5h)
+  3. ↑ Go to the road (about 1h)
+  4. ↓ Walk into the khib vines (about 3.5h)
+  5. ↑ Walk into the yobkhob grass (about 10h)
+  6. ↗ Walk on that way (about 3.5h)
+  7. ↘ Walk on that way (about 4h)
+  8. ↙ Go deeper into the biokhu bushes (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Aidi]
+How do you go to Aidi?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for Aidi (walk).
+    0:00  East, across the grassland (1h 48m). You see khib vines, yobkhob grass, biokhu bushes, tuh bushes.
+    1:48  East, through Aidi (50m). You know where you are again: Aidi.
+    2:38  You stop in Aidi to sleep. (8h)
+   10:38  You reach Aidi. In all, 10h 38m (2h 38m on foot, 8h resting). You had thought it would take about 2.5h.
+[Day 2, hour 17 of 38, autumn, cool | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 59 days left]
+You wade through khib vines. Between them grow biokhu bushes. The amber sun Uchah and the far sun Bibaeb are up in the deep teal sky, and every shape casts 2 shadows. The khib vines have opened wide to the light. You are in Aidi, among halls walled with giant shells. You are on a worn road. Close by, more khib vines spread to the east and the south, a plain of yobkhob grass spreads to the north, and a stretch of black glass grit spreads to the west. Also, a river flows to the northeast. A short walk away, the silver sea glitters to the west, and black glassy hills loom to the north and the east.
+
+== SOLVE ==
+[Aidi]
+What do you do here?
+  1. End the feud between the Tabbibgab and the Ethamo
+  2. Gather khib vines
+  3. Gather biokhu bushes
+  4. Win the trust of the Ethamo
+  5. Talk to the villagers
+  6. Work on what you carry
+  7. Save
+  8. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: End the feud between the Tabbibgab and the Ethamo]
+In year 175 the Tabbibgab burned Aizua; the roads between them are still empty. Not yet: Bring both elders to one fire: first: win the trust of the Tabbibgab. Show both what really burned Aizua: first: find something glowing. A way at the root of it, once you know why: first find out: what really happened at Aizua?.
+  1. Try it anyway: bring both elders to one fire (4h, very hard, minor) [Presence, poor odds]
+  2. Leave it for now
+  3. Save
+  4. Save and quit
+> 2
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Food: basket of biokhu bushes (+7 food, unknown), Food: handful of biokhu bushes (+3 food, unknown) and Discovery: whether the khib vines are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of biokhu bushes (+7 food, unknown)
+  2. Take: [common] Food: handful of biokhu bushes (+3 food, unknown)
+  3. Take: [common] Discovery: whether the khib vines are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 2, hour 17 of 38, autumn, cool | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Find something hard, to bring the Tabbibgab a gift. Word is that you could take the chitin plates of a ring-mouthed skitterer, or gather pink bladder-palm leaves in the forest; anything like it will do.
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (right here). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Learn the Ethamo tongue, to show both what really burned Aizua, or to speak to the Ethamo in their tongue (somewhere to the south of the khib vines; you do not know where). Ways: Listen in the market of Aidi for days [Hearing, easy]; Puzzle out their signposts against the places you know [Memory, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. ← Go back to the beach (about 1.5h)
+  2. ↗ Go to the Aekhahhob (about 3.5h)
+  3. → Reach the hills (about 4h)
+  4. ↑ Reach the hills (about 6h)
+  5. ↘ Walk on that way (about 2.5h)
+  6. ↓ Go deeper into the khib vines (about 4h)
+  7. ↙ Walk on that way by the way you know (4h)
+  8. ↖ Walk on that way (about 3.5h)
+  9. ↖ Follow the road northwest (about 3h)
+  10. ↘ Follow the road southeast (about 2.5h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the hills (walk).
+    0:00  Southeast, along the road through the grassland (1h 11m). You see 4 gous, khib vines, yobkhob grass, biokhu bushes, tuh bushes.
+    1:11  You stop: a gou stops you. In all, 1h 11m.
+[Day 2, hour 18 of 38, autumn, cool | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 59 days left]
+You wade through khib vines. Here and there you see biokhu bushes. You stand on a road of packed earth. Nearby, a village of the Ethamo waits to the northwest, a lake glitters to the north, and more khib vines spread to the northeast, the south and the west. Also, a river flows to the northeast, black glassy hills loom to the north and the east, and a gou is standing still to the southeast. A little further, the silver sea lies to the northwest, and a stretch of black glass grit spreads to the west.
+
+== SOLVE ==
+[A gou]
+A small gou with mirror-bright bristles stands to the southeast, and it has seen something move. It is their breeding season, and it is guarding its young.
+  1. Fight it
+  2. Slip away through cover [Stealth, even odds]
+  3. Stand tall and make noise [Courage, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Stealth roll 12: neutral)
+The gou watches you go a long way round.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Material: khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5), Discovery: whether the biokhu bushes are safe to eat and Discovery: whether the khib vines are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  2. Take: [common] Discovery: whether the biokhu bushes are safe to eat
+  3. Take: [common] Discovery: whether the khib vines are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the khib vines caps.
+
+== CHOOSE ==
+[Day 2, hour 22 of 38, autumn, cool | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Find something hard, to bring the Tabbibgab a gift. Word is that you could take the chitin plates of a ring-mouthed skitterer, or gather pink bladder-palm leaves in the forest; anything like it will do.
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the northwest). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Learn the Ethamo tongue, to show both what really burned Aizua, or to speak to the Ethamo in their tongue (somewhere to the south of the khib vines; you do not know where). Ways: Listen in the market of Aidi for days [Hearing, easy]; Puzzle out their signposts against the places you know [Memory, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. ↖ Go back to Aidi by the way you know (1h)
+  2. ↗ Go to the Aekhahhob (about 3h)
+  3. → Reach the hills (about 4h)
+  4. ↑ Reach the hills (about 11h)
+  5. ← Walk into the biokhu bushes (about 3h)
+  6. ↘ Walk on that way (about 5h)
+  7. ↓ Go deeper into the khib vines (about 2.5h)
+  8. ↙ Walk on that way (about 2.5h)
+  9. ↖ Follow the road northwest, to Aidi by the way you know (1h)
+  10. ↘ Follow the road southeast (about 2.5h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the hills (forage).
+    0:00  East, across the grassland (2h 31m). You take some khib vines along. You take some yobkhob grass along. You take some biokhu bushes along. You take some tuh bushes along. You see 4 gous, khib vines, yobkhob grass, biokhu bushes, tuh bushes.
+    2:31  East, across the hills (3h 17m). You take some tubfaeh moss along. You take some abih moss along.
+    5:48  You reach the hills. In all, 5h 48m. You had thought it would take about 6h.
+[Day 2, hour 28 of 38, autumn, cold | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 58 days left]
+Black glassy stone breaks through the ground here, between clumps of tubfaeh moss. Here and there you see atub lichen. The far sun Bibaeb sets: a point of light too bright to look at. The amber sun Uchah is setting, and the deep teal sky burns at the edges. The tubfaeh moss are half-open under the grey light. Nearby, khib vines stretch to the north, the south and the west, wib trees stretch to the southeast, and a river runs to the north. Also, black glassy hills stand to the north, the east and the southwest, and a dirt track winds to the south and the west. A little further, a village of the Ethamo with its halls walled with giant shells waits to the west, a still lake lies to the northwest, and a stretch of black glass grit lies to the west. Also, a wooden signpost waits to the south. On the horizon, the silver sea glitters to the west, and a tall carved stone stands to the northeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather atub lichen
+  3. Gather tubfaeh moss
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of khib vines [Smell, good odds]
+  2. Taste the handful of yobkhob grass [Smell, good odds]
+  3. Forage along the way (2h) [Smell, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 12: success)
+You find tubfaeh moss and watch a small creature eat them first. Safe. You eat your fill.
+(+5 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of tubfaeh moss (+12 food), Material: tubfaeh moss veins (sweet 8, sticky 7, scented 6, nutritious 6, soft 5) and Food: handful of tubfaeh moss (+5 food). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of tubfaeh moss (+12 food)
+  2. Take: [uncommon] Material: tubfaeh moss veins (sweet 8, sticky 7, scented 6, nutritious 6, soft 5)
+  3. Take: [common] Food: handful of tubfaeh moss (+5 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the tubfaeh moss veins.
+
+== CHOOSE ==
+[Day 2, hour 30 of 38, autumn, freezing | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 58 days left]
+Around you, nothing has changed. It is night. The white moon Obou is up. The tubfaeh moss have curled tight against the frost.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Find something hard, to bring the Tabbibgab a gift. Word is that you could take the chitin plates of a ring-mouthed skitterer, or gather pink bladder-palm leaves in the forest; anything like it will do.
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the west). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Learn the Ethamo tongue, to show both what really burned Aizua, or to speak to the Ethamo in their tongue (the khib vines, to the south). Ways: Listen in the market of Aidi for days [Hearing, easy]; Puzzle out their signposts against the places you know [Memory, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. ← Go back to the khib vines by the way you know (2h)
+  2. ↓ Go to the khib vines (about 4h)
+  3. ← Go to Aidi by the way you know (3h)
+  4. ↑ Go to the Aekhahhob (about 3h)
+  5. ↓ Go to the road (about 3.5h)
+  6. ↑ Walk into the khib vines (about 3h)
+  7. ↘ Enter the wib trees (about 10h)
+  8. ← Walk into the biokhu bushes (about 6h)
+  9. ↗ Walk on that way (about 7h)
+  10. → Reach the hills (about 4h)
+  11. ↙ Reach the hills (about 3h)
+  12. ↖ Walk on that way by the way you know (2h)
+  13. ⟲ Look around again (1h, 1 attention, 4 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the khib vines]
+How do you go to the khib vines?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the khib vines (stroll).
+    0:00  Southwest, along the road through the grassland (1h 59m). You see khib vines, yobkhob grass, biokhu bushes, tuh bushes.
+    1:59  Southeast, along the road through the grassland (1h 59m). You pass a signpost, but its letters mean nothing to you.
+    3:58  South, along the road through the grassland (1h 24m).
+    5:23  You reach the khib vines. In all, 5h 23m. You had thought it would take about 5h.
+The arm reads: "idue equ nuoma".
+The letters mean nothing to you yet.
+[Day 3, hour 0 of 38, autumn, freezing | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 58 days left]
+The khib vines are dark shapes around you. It is a black night, without a moon. The khib vines have curled tight against the frost. A weathered signpost stands here, its arm carved with strange letters. You are on a worn road. Nearby, more khib vines spread to the south and the west, a wood of ouhtoub trees spreads to the southeast, and black glassy hills loom to the north and the east. Beyond that, a still lake lies to the southeast.
+You are getting tired.
+
+== SOLVE ==
+[Khib vines]
+What do you do here?
+  1. Learn the Ethamo tongue
+  2. Gather khib vines
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Learn the Ethamo tongue]
+Their words: a, uzau, uqa... You need it to show both what really burned Aizua, or to speak to the Ethamo in their tongue.
+  1. Listen in the market of Aidi for days (4h, easy, minor) [Hearing, even odds]
+  2. Puzzle out their signposts against the places you know (4h, fair, minor) [Memory, even odds]
+  3. Try it anyway: listen in the market of Aidi for days (4h, hard, minor) [Hearing, poor odds]
+  4. Leave it for now
+  5. Save
+  6. Save and quit
+> 1
+(Hearing roll 8: neutral)
+You get through, but with nothing to show for it.
+One thing less before you can show both what really burned Aizua.
+Now you can speak to the Ethamo in their tongue at Aidi.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Discovery: whether the khib vines are safe to eat and Food: handful of khib vines (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the khib vines are safe to eat
+  2. Take: [common] Food: handful of khib vines (+4 food, unknown)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+You learn that the khib vines are poison.
+
+[Reward: rare]
+You feel something change in you. Choose what you become:
+  1. Silver Tongue (rare): +2 Presence
+  2. Light Step (rare): +2 Agility
+  3. Shadow (uncommon): +2 Stealth
+  4. Reroll these cards (3 left this run)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You take Silver Tongue.
+
+== CHOOSE ==
+[Day 3, hour 4 of 38, autumn, cold | Ihyab | Health 17/17 | Attention 4/4 | fed, tired | 58 days left]
+Around you, nothing has changed. It is a black night, without a moon. The khib vines have folded shut for the night.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Find something hard, to bring the Tabbibgab a gift. Word is that you could take the chitin plates of a ring-mouthed skitterer, or gather pink bladder-palm leaves in the forest; anything like it will do.
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the northwest). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. ↑ Go back to the hills by the way you know (5h)
+  2. ↖ Go to Aidi by the way you know (4h)
+  3. → Reach the hills (about 5h)
+  4. ↘ Enter the ouhtoub trees (about 3.5h)
+  5. ↗ Walk on that way (about 4h)
+  6. ↓ Go deeper into the khib vines (about 2.5h)
+  7. ↙ Walk on that way (about 8h)
+  8. ← Go deeper into the khib vines (about 5h)
+  9. ↑ Follow the road north by the way you know (2h)
+  10. ↘ Follow the road southeast (about 2.5h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the hills (forage).
+    0:00  North, along the road through the grassland (1h 11m). You see khib vines, yobkhob grass, biokhu bushes, tuh bushes.
+    1:11  Spent, you lie down in the open and sleep 9 hours. (9h)
+   10:11  East, across the forest (3h 32m). Your stomach growls. You need to eat soon. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   13:42  East, across the hills (4h 33m). Hungry, but all the food you carry is food you are not sure of. You leave it be. You pick tubfaeh moss as you go, and eat.
+   18:15  East, across the hills (3h 17m). You pick tubfaeh moss as you go, and eat.
+   21:32  You reach the hills. In all, 21h 32m (12h 32m on foot, 9h resting). You had thought it would take about 7h.
+[Day 3, hour 26 of 38, autumn, cold | Ihyab | Health 17/17 | Attention 4/4 | fed, rested | 57 days left]
+Black glassy stone breaks through the ground here, between clumps of abih moss. Here and there you see atub lichen. The air crackles; sparks jump between the plants. The amber sun Uchah is setting, and the deep teal sky burns at the edges. The abih moss are half-open under the grey light. Close by, a wood of wib trees spreads to the west, a river runs to the northeast, and black glassy hills rise to the northeast, the southwest and the northwest. Beyond that, a village of the Ethamo waits to the southeast, yobkhob grass spread to the southeast, and ouhtoub trees stretch to the southeast. Also, khib vines stretch to the west, a road leads away to the southeast and the west, and a wooden signpost waits to the west.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather abih moss: they could help to bring the Tabbibgab a gift
+  2. Gather atub lichen
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The abih moss]
+You look the abih moss over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 1: epic failure)
+The abih moss sting. Your hands swell and your heart races.
+(-5 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of abih moss (+3 food, unknown), Material: abih moss fronds (pigmented 7, hard 6, dense 5, nutritious 5, absorbent 4) and Discovery: whether the abih moss are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of abih moss (+3 food, unknown)
+  2. Take: [common] Material: abih moss fronds (pigmented 7, hard 6, dense 5, nutritious 5, absorbent 4) - could help to bring the Tabbibgab a gift
+  3. Take: [common] Discovery: whether the abih moss are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the abih moss fronds.
+
+== CHOOSE ==
+[Day 3, hour 29 of 38, autumn, freezing | Ihyab | Health 12/17 | Attention 4/4 | fed, rested | 57 days left]
+Done: find something hard. The abih moss fronds in your pack will do to bring the Tabbibgab a gift.
+Around you, nothing has changed. The far sun Bibaeb sets: a point of light too bright to look at. The air crackles; sparks jump between the plants. Night has fallen; you can barely see. The abih moss have curled tight against the frost.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the northwest). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. ← Go back to the khib vines by the way you know (5h)
+  2. ↖ Go to Aidi by the way you know (8h)
+  3. ↘ Walk to the village (about 11h)
+  4. ↗ Go to the Tubuhoub (about 4h)
+  5. ↘ Go to the road (about 11h)
+  6. ← Enter the wib trees by the way you know (4h)
+  7. ↘ Enter the ouhtoub trees (about 9h)
+  8. ↑ Walk on that way (about 4h)
+  9. → Walk on that way (about 7h)
+  10. ↓ Walk on that way (about 3h)
+  11. ↙ Reach the hills (about 4h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the east]
+How do you go to the land to the east?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the east (rush).
+    0:00  East, across the hills (1h 38m).
+    1:38  East, across the hills, wading the Tubuhoub (2h 16m). You lose sight of anything you know: you are no longer sure where you are.
+    3:55  You reach the land to the east. In all, 3h 55m. You had thought it would take about 5h.
+[Day 3, hour 33 of 38, autumn, freezing | Ihyab | Health 12/17 | Attention 4/4 | fed, rested | 56 days left]
+You feel your way through aebi grass in the dark. It is night. The white moon Obou is up. The aebi grass have curled tight against the frost. The Tubuhoub runs past your feet. Nearby, a aehtib is prowling to the northeast, and black glassy hills loom to the north, the east and the west. Beyond that, a small mere glitters to the southwest, ouhtoub trees stretch to the southeast and the southwest, and khib vines stretch to the southwest. Also, a worn road leads away to the east and the southwest, and a weathered signpost waits to the west. Far off, a plain of yobkhob grass stretches to the southeast, the glint of a river winds to the north, and a lone standing stone stands to the north.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Hunt the aehtib
+  3. Gather aebi grass
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the khib vines caps and the abih moss fronds (5h) [Intellect, even odds]
+  2. Make a snare from the biokhu bushes pods (4h) [Craft, even odds]
+  3. Make a fire kit from the biokhu bushes pods and the abih moss fronds (5h) [Craft, even odds]
+  4. Bind the abih moss fronds with the tubfaeh moss veins (3h) [Craft, even odds]
+  5. Grind the khib vines caps on the abih moss fronds (3h) [Endurance, even odds]
+  6. Save
+  7. Save and quit
+> 4
+(Craft roll 8: failure)
+It does not come out right; you put the pieces back in your pack.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of aebi grass (+8 food, unknown), Discovery: whether the aebi grass are safe to eat and Material: aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of aebi grass (+8 food, unknown)
+  2. Take: [common] Discovery: whether the aebi grass are safe to eat
+  3. Take: [common] Material: aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the aebi grass stems.
+
+== CHOOSE ==
+[Day 3, hour 36 of 38, autumn, freezing | Ihyab | Health 12/17 | Attention 4/4 | fed, tired | 56 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the west). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the hills (southeast of your lander).
+  1. ← Go back to the hills (about 3.5h)
+  2. ← Go to Aidi (about 12h)
+  3. ← Go to the signpost (about 9h)
+  4. ↙ Go to the road (about 6h)
+  5. ↙ Enter the ouhtoub trees (about 8h)
+  6. ↘ Enter the ouhtoub trees (about 22h)
+  7. ↙ Walk into the khib vines (about 6h)
+  8. ↑ Reach the hills (about 10h)
+  9. ↗ Walk on that way (about 8h)
+  10. → Reach the hills (about 9h)
+  11. ↓ Walk on that way (about 3h)
+  12. ↖ Walk on that way (about 5h)
+  13. ⟲ Look around again (1h, 1 attention, 4 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the hills (hunt).
+    0:00  North, across the hills, wading the Tubuhoub (2h 20m). You see aebi grass, abih moss, gouh plants, tuh bushes.
+    2:20  North, across the hills (2h 20m). You cross double tracks side by side and scratched trunks and old bones: the ground of ibobs.
+    4:41  You reach the hills. In all, 4h 41m. You had thought it would take about 10h.
+[Day 4, hour 3 of 38, autumn, freezing | Ihyab | Health 12/17 | Attention 4/4 | fed, tired | 56 days left]
+The aebi grass are dark shapes around you. Night has fallen; you can barely see. Around you, a small mere lies to the north, the glint of a river runs to the south, and black glassy hills loom to the north, the east, the south and the west. Beyond that, a plain of yobkhob grass stretches to the northwest, the glint of a river runs to the north, and a tall carved stone stands to the north.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather aebi grass
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a buckler from the abih moss fronds and the aebi grass stems (5h) [Craft, even odds]
+  2. Make a lamp from the biokhu bushes pods and the aebi grass stems (5h) [Craft, even odds]
+  3. Grind a lens for a spyglass from the khib vines caps and the abih moss fronds (5h) [Intellect, even odds]
+  4. Make a snare from the biokhu bushes pods and the aebi grass stems (5h) [Craft, even odds]
+  5. Make a sealed vessel from the abih moss fronds and the aebi grass stems (5h) [Craft, even odds]
+  6. Make a fire kit from the biokhu bushes pods and the abih moss fronds (5h) [Craft, even odds]
+  7. Save
+  8. Save and quit
+> 3
+(Intellect roll 8: failure)
+It does not come out right; you put the pieces back in your pack.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Food: sack of aebi grass (+18 food, unknown), Material: aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5) and Discovery: whether the aebi grass are safe to eat. Take one thing, or nothing.
+  1. Take: [epic] Food: sack of aebi grass (+18 food, unknown)
+  2. Take: [epic] Material: aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  3. Take: [uncommon] Discovery: whether the aebi grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the aebi grass stems.
+
+== CHOOSE ==
+[Day 4, hour 8 of 38, autumn, freezing | Ihyab | Health 12/17 | Attention 4/3 | fed, exhausted | 56 days left]
+Around you, nothing has changed. The air crackles; sparks jump between the plants. Night has fallen; you can barely see.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the west). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the hills (southeast of your lander).
+  1. ↓ Go back to the hills (about 2.5h)
+  2. ← Go to Aidi (about 16h)
+  3. ↓ Go to the Tubuhoub (about 3h)
+  4. ↖ Walk into the yobkhob grass (about 18h)
+  5. ↑ Reach the hills (about 18h)
+  6. ↗ Walk on that way (about 5h)
+  7. → Reach the hills (about 6h)
+  8. ↘ Walk on that way (about 14h)
+  9. ↙ Walk on that way (about 9h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the hills (forage).
+    0:00  East, across the hills (3h 17m). You see aebi grass, abih moss, gouh plants, tuh bushes. You cross double tracks side by side and scratched trunks and old bones: the ground of ibobs.
+    3:17  You stop: a ibob stops you. In all, 3h 17m.
+[Day 4, hour 11 of 38, autumn, freezing | Ihyab | Health 12/17 | Attention 4/3 | fed, exhausted | 56 days left]
+Black glassy stone breaks through the ground here, between clumps of aebi grass. Between them grow atub lichen. The amber sun Uchah is rising, and the deep teal sky burns at the edges. Around you, a lake lies to the northwest, the glint of a river runs to the southwest, and black glassy hills loom to the north, the east, the south and the west. A short walk away, ouhtoub trees spread to the east, the glint of a river winds to the north, and a tall carved stone waits to the north.
+
+== SOLVE ==
+[A ibob]
+A large ibob with glass scales stands to the east, and it has seen something move. It is hungry and it is not afraid.
+  1. Fight it
+  2. Slip away through cover [Stealth, even odds]
+  3. Stand tall and make noise [Courage, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Stealth roll 7: failure)
+A stone turns under your foot. The ibob has you.
+The ibob lunges at you!
+The ibob misses.
+
+[Fight | Ihyab | Health 12/17]
+You face a large ibob. You cannot tell how hurt it is. You are lightly hurt.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, poor odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 1
+You hit the ibob.
+The ibob misses.
+
+[Fight | Ihyab | Health 12/17]
+You face a large ibob. It looks lightly hurt. You are lightly hurt.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, poor odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 1
+You hit the ibob.
+The ibob misses.
+
+[Fight | Ihyab | Health 12/17]
+You face a large ibob. It looks wounded. You are lightly hurt.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, even odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 1
+You miss.
+The ibob hits you.
+
+[Fight | Ihyab | Health 8/17]
+You face a large ibob. It looks wounded. You are wounded.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, even odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 4
+You break away and run until it stops following.
+
+== CHOOSE ==
+[Day 4, hour 12 of 38, autumn, cold | Ihyab | Health 8/17 | Attention 4/3 | fed, exhausted | 56 days left]
+Around you, nothing has changed. The amber sun Uchah is a smear behind the clouds. The aebi grass are half-open under the grey light.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the west). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the hills (southeast of your lander).
+  1. ← Go back to the hills (about 2.5h)
+  2. ← Go to Aidi (about 18h)
+  3. ↑ Go to the standing stone (about 26h)
+  4. ↙ Go to the Tubuhoub (about 2.5h)
+  5. ↑ Go to the Aekhahhob (about 26h)
+  6. ↑ Climb the mountains [they look covered in aho ferns] (about 9h)
+  7. → Enter the ouhtoub trees (about 7h)
+  8. ↗ Walk on that way (about 11h)
+  9. ↘ Walk on that way (about 11h)
+  10. ↓ Reach the hills (about 6h)
+  11. ↖ Walk on that way (about 7h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 13
+
+[Pack 10/13, food bag 6/6 | fed, exhausted | Health 8]
+In your pack:
+  - sturdy bitter tonic (+7 energy, 1 left)
+  - fine satchel (+7 pack slots)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - handful of khib vines (+4 food, unknown)
+  - handful of yobkhob grass (+4 food, unknown)
+  - handful of biokhu bushes (+3 food, unknown)
+  - handful of tuh bushes (+3 food, unknown)
+  - handful of tubfaeh moss (+5 food, unknown)
+  - handful of abih moss (+3 food, unknown)
+  - tubfaeh moss veins (sweet 8, sticky 7, scented 6, nutritious 6, soft 5)
+  - abih moss fronds (pigmented 7, hard 6, dense 5, nutritious 5, absorbent 4)
+  - aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  - aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  1. Use the sturdy bitter tonic
+  2. Eat the handful of khib vines
+  3. Eat the handful of yobkhob grass
+  4. Eat the handful of biokhu bushes
+  5. Eat the handful of tuh bushes
+  6. Eat the handful of tubfaeh moss
+  7. Eat the handful of abih moss
+  8. Throw away the sturdy bitter tonic
+  9. Throw away the fine satchel
+  10. Throw away the biokhu bushes pods
+  11. Throw away the khib vines caps
+  12. Throw away the biokhu bushes pods
+  13. Throw away the khib vines caps
+  14. Throw away the handful of khib vines
+  15. Throw away the handful of yobkhob grass
+  16. Throw away the handful of biokhu bushes
+  17. Throw away the handful of tuh bushes
+  18. Throw away the handful of tubfaeh moss
+  19. Throw away the handful of abih moss
+  20. Throw away the tubfaeh moss veins
+  21. Throw away the abih moss fronds
+  22. Throw away the aebi grass stems
+  23. Throw away the aebi grass stems
+  24. Close the pack
+  25. Save
+  26. Save and quit
+> 1
+You drink the tonic. It tastes of rust, but you feel awake.
+
+[Pack 9/13, food bag 6/6 | fed, rested | Health 8]
+In your pack:
+  - fine satchel (+7 pack slots)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - handful of khib vines (+4 food, unknown)
+  - handful of yobkhob grass (+4 food, unknown)
+  - handful of biokhu bushes (+3 food, unknown)
+  - handful of tuh bushes (+3 food, unknown)
+  - handful of tubfaeh moss (+5 food, unknown)
+  - handful of abih moss (+3 food, unknown)
+  - tubfaeh moss veins (sweet 8, sticky 7, scented 6, nutritious 6, soft 5)
+  - abih moss fronds (pigmented 7, hard 6, dense 5, nutritious 5, absorbent 4)
+  - aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  - aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  1. Eat the handful of khib vines
+  2. Eat the handful of yobkhob grass
+  3. Eat the handful of biokhu bushes
+  4. Eat the handful of tuh bushes
+  5. Eat the handful of tubfaeh moss
+  6. Eat the handful of abih moss
+  7. Throw away the fine satchel
+  8. Throw away the biokhu bushes pods
+  9. Throw away the khib vines caps
+  10. Throw away the biokhu bushes pods
+  11. Throw away the khib vines caps
+  12. Throw away the handful of khib vines
+  13. Throw away the handful of yobkhob grass
+  14. Throw away the handful of biokhu bushes
+  15. Throw away the handful of tuh bushes
+  16. Throw away the handful of tubfaeh moss
+  17. Throw away the handful of abih moss
+  18. Throw away the tubfaeh moss veins
+  19. Throw away the abih moss fronds
+  20. Throw away the aebi grass stems
+  21. Throw away the aebi grass stems
+  22. Close the pack
+  23. Save
+  24. Save and quit
+> 22
+
+== CHOOSE ==
+[Day 4, hour 12 of 38, autumn, cold | Ihyab | Health 8/17 | Attention 4/4 | fed, rested | 56 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the west). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the hills (southeast of your lander).
+  1. ← Go back to the hills (about 2.5h)
+  2. ← Go to Aidi (about 18h)
+  3. ↑ Go to the standing stone (about 24h)
+  4. ↙ Go to the Tubuhoub (about 2.5h)
+  5. ↑ Go to the Aekhahhob (about 24h)
+  6. ↑ Climb the mountains [they look covered in aho ferns] (about 10h)
+  7. → Walk into the yobkhob grass (about 12h)
+  8. ↗ Walk on that way (about 11h)
+  9. ↘ Walk on that way (about 10h)
+  10. ↓ Reach the hills (about 6h)
+  11. ↖ Walk on that way (about 7h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the yobkhob grass]
+How do you go to the yobkhob grass?
+  1. Rush (about 8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 16h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 22h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the yobkhob grass (crawl).
+    0:00  East, across the hills (4h 13m). Your stomach growls. You need to eat soon. Hungry, but all the food you carry is food you are not sure of. You leave it be. You see aebi grass, abih moss, gouh plants, tuh bushes. You cross double tracks side by side and scratched trunks and old bones: the ground of ibobs.
+    4:13  East, across the hills (4h 13m). Hungry, but all the food you carry is food you are not sure of. You leave it be.
+    8:25  East, across the hills (4h 13m). You are getting tired. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   12:38  East, across the hills (4h 13m). You are starving. Your strength is going. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   16:51  You stop: you have nothing left to eat and no strength to go on. In all, 16h 51m.
+[Day 4, hour 29 of 38, autumn, freezing | Ihyab | Health 8/15 | Attention 4/4 | starving, tired | 55 days left]
+Black glassy stone breaks through the ground here, between clumps of aebi grass. Between them grow atub lichen. It is night, but the far sun Bibaeb is up: the land lies in a amber half-light. The aebi grass have curled tight against the frost. Around you, a wood of ouhtoub trees spreads to the east, and black glassy hills stand to the northeast and the west. A short walk away, a plain of yobkhob grass stretches to the east, and a plain of aebi grass lies to the south.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Taste the handful of khib vines [Smell, good odds]
+  2. Taste the handful of yobkhob grass [Smell, good odds]
+  3. Forage along the way (2h) [Smell, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 13: success)
+Your nose warns you off the aebi grass: poison. You dig instead, and find roots and grubs enough to keep you going.
+(+1 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4). Take one thing, or nothing.
+  1. Take: [uncommon] Material: aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+You take the aebi grass stems.
+
+== CHOOSE ==
+[Day 4, hour 31 of 38, autumn, freezing | Ihyab | Health 8/16 | Attention 4/4 | hungry, tired | 55 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the west). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the hills (southeast of your lander).
+  1. ← Go back to the hills (about 5h)
+  2. ← Go to Aidi (about 24h)
+  3. → Enter the ouhtoub trees (about 1.5h)
+  4. → Walk into the yobkhob grass (about 4h)
+  5. ↓ Walk into the aebi grass (about 26h)
+  6. ↑ Walk on that way (about 8h)
+  7. ↗ Reach the hills (about 9h)
+  8. ↘ Walk on that way (about 3.5h)
+  9. ↙ Walk on that way (about 1.5h)
+  10. ↖ Walk on that way (about 8h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 12
+
+[Pack 10/13, food bag 6/6 | hungry, tired | Health 8]
+In your pack:
+  - fine satchel (+7 pack slots)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - handful of khib vines (+4 food, unknown)
+  - handful of yobkhob grass (+4 food, unknown)
+  - handful of biokhu bushes (+3 food, unknown)
+  - handful of tuh bushes (+3 food, unknown)
+  - handful of tubfaeh moss (+5 food, unknown)
+  - handful of abih moss (+3 food, unknown)
+  - tubfaeh moss veins (sweet 8, sticky 7, scented 6, nutritious 6, soft 5)
+  - abih moss fronds (pigmented 7, hard 6, dense 5, nutritious 5, absorbent 4)
+  - aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  - aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  - aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  1. Eat the handful of khib vines
+  2. Eat the handful of yobkhob grass
+  3. Eat the handful of biokhu bushes
+  4. Eat the handful of tuh bushes
+  5. Eat the handful of tubfaeh moss
+  6. Eat the handful of abih moss
+  7. Throw away the fine satchel
+  8. Throw away the biokhu bushes pods
+  9. Throw away the khib vines caps
+  10. Throw away the biokhu bushes pods
+  11. Throw away the khib vines caps
+  12. Throw away the handful of khib vines
+  13. Throw away the handful of yobkhob grass
+  14. Throw away the handful of biokhu bushes
+  15. Throw away the handful of tuh bushes
+  16. Throw away the handful of tubfaeh moss
+  17. Throw away the handful of abih moss
+  18. Throw away the tubfaeh moss veins
+  19. Throw away the abih moss fronds
+  20. Throw away the aebi grass stems
+  21. Throw away the aebi grass stems
+  22. Throw away the aebi grass stems
+  23. Close the pack
+  24. Save
+  25. Save and quit
+> 23
+
+== CHOOSE ==
+[Day 4, hour 31 of 38, autumn, freezing | Ihyab | Health 8/16 | Attention 4/4 | hungry, tired | 55 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the west). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the hills (southeast of your lander).
+  1. ← Go back to the hills (about 5h)
+  2. ← Go to Aidi (about 24h)
+  3. → Enter the ouhtoub trees (about 1.5h)
+  4. → Walk into the yobkhob grass (about 4h)
+  5. ↓ Walk into the aebi grass (about 26h)
+  6. ↑ Walk on that way (about 8h)
+  7. ↗ Reach the hills (about 9h)
+  8. ↘ Walk on that way (about 3.5h)
+  9. ↙ Walk on that way (about 1.5h)
+  10. ↖ Walk on that way (about 8h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the hills (forage).
+    0:00  West, across the hills (3h 17m). You are starving. Your strength is going. You are exhausted. Every step is an effort. Hungry, but all the food you carry is food you are not sure of. You leave it be. You see aebi grass, abih moss, gouh plants, tuh bushes.
+    3:17  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   13:17  You stop: you have nothing left to eat and no strength to go on. In all, 13h 17m (3h 17m on foot, 10h resting).
+[Day 5, hour 6 of 38, winter, freezing | Ihyab | Health 7/15 | Attention 4/4 | starving, rested | 54 days left]
+The aebi grass are dark shapes around you. It is a black night, without a moon. It is winter. Nearby, a aehtib is prowling to the west, and black glassy hills loom to the north, the east, the south and the west. A little further, yobkhob grass stretch to the east, aebi grass stretch to the south, and a winding river winds to the west.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Taste the handful of khib vines [Smell, good odds]
+  2. Taste the handful of yobkhob grass [Smell, good odds]
+  3. Forage along the way (2h) [Smell, good odds]
+  4. Hunt something (3h) [Instinct, poor odds]
+  5. Save
+  6. Save and quit
+> 3
+(Smell roll 15: epic success)
+Nothing that grows here is safe, but you dig, and find roots and grubs enough to keep you going.
+(+2 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5) and Material: aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4). Take one thing, or nothing.
+  1. Take: [rare] Material: aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  2. Take: [uncommon] Material: aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+You take the aebi grass stems.
+
+== CHOOSE ==
+[Day 5, hour 8 of 38, winter, freezing | Ihyab | Health 7/16 | Attention 4/4 | hungry, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the west). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the hills (southeast of your lander).
+  1. → Go back to the hills (about 2h)
+  2. ← Go to Aidi (about 20h)
+  3. ↓ Walk into the aebi grass (about 5h)
+  4. ↑ Reach the hills (about 4h)
+  5. ↗ Walk on that way (about 2.5h)
+  6. ↘ Walk on that way (about 14h)
+  7. ↙ Walk on that way (about 7h)
+  8. ↖ Walk on that way (about 11h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 11/13, food bag 6/6 | hungry, rested | Health 7]
+In your pack:
+  - fine satchel (+7 pack slots)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - handful of khib vines (+4 food, unknown)
+  - handful of yobkhob grass (+4 food, unknown)
+  - handful of biokhu bushes (+3 food, unknown)
+  - handful of tuh bushes (+3 food, unknown)
+  - handful of tubfaeh moss (+5 food, unknown)
+  - handful of abih moss (+3 food, unknown)
+  - tubfaeh moss veins (sweet 8, sticky 7, scented 6, nutritious 6, soft 5)
+  - abih moss fronds (pigmented 7, hard 6, dense 5, nutritious 5, absorbent 4)
+  - aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  - aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  - aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  - aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  1. Eat the handful of khib vines
+  2. Eat the handful of yobkhob grass
+  3. Eat the handful of biokhu bushes
+  4. Eat the handful of tuh bushes
+  5. Eat the handful of tubfaeh moss
+  6. Eat the handful of abih moss
+  7. Throw away the fine satchel
+  8. Throw away the biokhu bushes pods
+  9. Throw away the khib vines caps
+  10. Throw away the biokhu bushes pods
+  11. Throw away the khib vines caps
+  12. Throw away the handful of khib vines
+  13. Throw away the handful of yobkhob grass
+  14. Throw away the handful of biokhu bushes
+  15. Throw away the handful of tuh bushes
+  16. Throw away the handful of tubfaeh moss
+  17. Throw away the handful of abih moss
+  18. Throw away the tubfaeh moss veins
+  19. Throw away the abih moss fronds
+  20. Throw away the aebi grass stems
+  21. Throw away the aebi grass stems
+  22. Throw away the aebi grass stems
+  23. Throw away the aebi grass stems
+  24. Close the pack
+  25. Save
+  26. Save and quit
+> 24
+
+== CHOOSE ==
+[Day 5, hour 8 of 38, winter, freezing | Ihyab | Health 7/16 | Attention 4/4 | hungry, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the west). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the hills (southeast of your lander).
+  1. → Go back to the hills (about 2h)
+  2. ← Go to Aidi (about 20h)
+  3. ↓ Walk into the aebi grass (about 5h)
+  4. ↑ Reach the hills (about 4h)
+  5. ↗ Walk on that way (about 2.5h)
+  6. ↘ Walk on that way (about 14h)
+  7. ↙ Walk on that way (about 7h)
+  8. ↖ Walk on that way (about 11h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Aidi]
+How do you go to Aidi?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 26h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 28h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 36h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Aidi (crawl).
+    0:00  West, across the hills (4h 13m). You are starving. Your strength is going. Hungry, but all the food you carry is food you are not sure of. You leave it be. You see aebi grass, abih moss, gouh plants died back, tuh bushes died back.
+    4:13  West, across the hills (4h 13m). Hungry, but all the food you carry is food you are not sure of. You leave it be.
+    8:25  Southwest, across the hills (5h 57m). Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   14:23  West, across the hills, wading the Tubuhoub (4h 13m). Hungry, but all the food you carry is food you are not sure of. You leave it be. From the northeast comes a hollow drumming: aehtibs.
+   18:36  Southwest, across the hills (4h 38m). You know where you are again: a way you walked before. You are getting tired. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   23:14  You stop: a storm stops you. In all, 23h 14m.
+[Day 5, hour 31 of 38, winter, freezing | Ihyab | Health 2/15 | Attention 4/4 | starving, tired | 53 days left]
+You feel your way through abih moss in the dark. It is a black night, without a moon. The abih moss have curled tight against the frost. Close by, ouhtoub trees stretch to the south, a winding river flows to the east, and black glassy hills stand to the north, the east and the west. A little further, a still lake shines to the north, khib vines stretch to the southwest, and a wood of wib trees stretches to the west. Also, a dirt track leads away to the southwest, and a weathered signpost stands to the west.
+
+== SOLVE ==
+[A storm]
+The sky goes black and a storm breaks over you.
+  1. Find shelter [Instinct, poor odds]
+  2. Push on through it [Endurance, even odds]
+  3. Sit tight and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Endurance roll 18: epic success)
+You push on through the storm.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of abih moss (+7 food, unknown), Discovery: whether the abih moss are safe to eat and Material: abih moss fronds (pigmented 7, hard 6, dense 5, nutritious 5, absorbent 4). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of abih moss (+7 food, unknown)
+  2. Take: [rare] Discovery: whether the abih moss are safe to eat
+  3. Take: [uncommon] Material: abih moss fronds (pigmented 7, hard 6, dense 5, nutritious 5, absorbent 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You learn that the abih moss are good to eat.
+
+== CHOOSE ==
+[Day 5, hour 31 of 38, winter, freezing | Ihyab | Health 2/15 | Attention 4/4 | starving, tired | 53 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the northwest). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. → Go back to the hills (about 16h)
+  2. ↖ Go to Aidi by the way you know (10h)
+  3. ← Go to the signpost by the way you know (7h)
+  4. → Go to the Tubuhoub (about 1h)
+  5. ↙ Go to the road (about 7h)
+  6. ↓ Enter the ouhtoub trees (about 3h)
+  7. ← Enter the wib trees by the way you know (6h)
+  8. ↙ Walk into the khib vines (about 7h)
+  9. ↑ Reach the hills (about 5h)
+  10. ↗ Walk on that way (about 3.5h)
+  11. ↘ Walk on that way (about 18h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 13
+
+[Pack 11/13, food bag 6/6 | starving, tired | Health 2]
+In your pack:
+  - fine satchel (+7 pack slots)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - handful of khib vines (+4 food, unknown)
+  - handful of yobkhob grass (+4 food, unknown)
+  - handful of biokhu bushes (+3 food, unknown)
+  - handful of tuh bushes (+3 food, unknown)
+  - handful of tubfaeh moss (+5 food, unknown)
+  - handful of abih moss (+3 food, unknown)
+  - tubfaeh moss veins (sweet 8, sticky 7, scented 6, nutritious 6, soft 5)
+  - abih moss fronds (pigmented 7, hard 6, dense 5, nutritious 5, absorbent 4)
+  - aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  - aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  - aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  - aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  1. Eat the handful of khib vines
+  2. Eat the handful of yobkhob grass
+  3. Eat the handful of biokhu bushes
+  4. Eat the handful of tuh bushes
+  5. Eat the handful of tubfaeh moss
+  6. Eat the handful of abih moss
+  7. Throw away the fine satchel
+  8. Throw away the biokhu bushes pods
+  9. Throw away the khib vines caps
+  10. Throw away the biokhu bushes pods
+  11. Throw away the khib vines caps
+  12. Throw away the handful of khib vines
+  13. Throw away the handful of yobkhob grass
+  14. Throw away the handful of biokhu bushes
+  15. Throw away the handful of tuh bushes
+  16. Throw away the handful of tubfaeh moss
+  17. Throw away the handful of abih moss
+  18. Throw away the tubfaeh moss veins
+  19. Throw away the abih moss fronds
+  20. Throw away the aebi grass stems
+  21. Throw away the aebi grass stems
+  22. Throw away the aebi grass stems
+  23. Throw away the aebi grass stems
+  24. Close the pack
+  25. Save
+  26. Save and quit
+> 24
+
+== CHOOSE ==
+[Day 5, hour 31 of 38, winter, freezing | Ihyab | Health 2/15 | Attention 4/4 | starving, tired | 53 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the northwest). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. → Go back to the hills (about 16h)
+  2. ↖ Go to Aidi by the way you know (10h)
+  3. ← Go to the signpost by the way you know (7h)
+  4. → Go to the Tubuhoub (about 1h)
+  5. ↙ Go to the road (about 7h)
+  6. ↓ Enter the ouhtoub trees (about 3h)
+  7. ← Enter the wib trees by the way you know (6h)
+  8. ↙ Walk into the khib vines (about 7h)
+  9. ↑ Reach the hills (about 5h)
+  10. ↗ Walk on that way (about 3.5h)
+  11. ↘ Walk on that way (about 18h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the wib trees]
+How do you go to the wib trees?
+  1. Rush (4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (6h): as you always do
+  3. Stroll (7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the wib trees (crawl).
+    0:00  West, across the hills (3h 17m). Hungry, but all the food you carry is food you are not sure of. You leave it be. You see abih moss, tubfaeh moss, gouh plants died back, tuh bushes died back.
+    3:17  Spent, you lie down in the lee of a rock and sleep 9 hours. (9h)
+   12:17  You stop: you have nothing left to eat and no strength to go on. In all, 12h 17m (3h 17m on foot, 9h resting).
+[Day 6, hour 5 of 38, winter, freezing | Ihyab | Health 1/15 | Attention 4/4 | starving, rested | 53 days left]
+The abih moss are dark shapes around you. It is night. The white moon Obou is up. Around you, a wood of wib trees stretches to the west, a river flows to the northeast, and black glassy hills loom to the northeast, the southwest and the northwest. A short walk away, a village of the Ethamo stands to the southeast, a plain of yobkhob grass stretches to the southeast, and a wood of ouhtoub trees stretches to the southeast. Also, a plain of khib vines stretches to the west, a dirt track runs to the southeast and the west, and a weathered signpost stands to the west.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Taste the handful of khib vines [Smell, good odds]
+  2. Taste the handful of yobkhob grass [Smell, good odds]
+  3. Forage along the way (2h) [Smell, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 12: success)
+You find abih moss and watch a small creature eat them first. Safe. You eat your fill.
+(+3 food)
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Material: abih moss fronds (pigmented 8, hard 7, dense 6, nutritious 6, absorbent 5), Food: sack of abih moss (+10 food) and Food: bundle of abih moss (+5 food). Take one thing, or nothing.
+  1. Take: [epic] Material: abih moss fronds (pigmented 8, hard 7, dense 6, nutritious 6, absorbent 5)
+  2. Take: [epic] Food: sack of abih moss (+10 food)
+  3. Take: [uncommon] Food: bundle of abih moss (+5 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the abih moss fronds.
+
+== CHOOSE ==
+[Day 6, hour 7 of 38, winter, freezing | Ihyab | Health 1/16 | Attention 4/4 | hungry, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the northwest). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. → Go back to the hills by the way you know (2h)
+  2. ↖ Go to Aidi by the way you know (8h)
+  3. ← Go to the signpost by the way you know (5h)
+  4. ↘ Walk to the village (about 16h)
+  5. ↗ Go to the Tubuhoub (about 6h)
+  6. ← Go to the road by the way you know (5h)
+  7. ↘ Go to the road (about 16h)
+  8. ← Enter the wib trees by the way you know (4h)
+  9. ← Walk into the khib vines by the way you know (5h)
+  10. ↘ Enter the ouhtoub trees (about 9h)
+  11. ↑ Walk on that way (about 5h)
+  12. ↓ Walk on that way (about 8h)
+  13. ↙ Reach the hills (about 7h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 15
+
+[Pack 12/13, food bag 6/6 | hungry, rested | Health 1]
+In your pack:
+  - fine satchel (+7 pack slots)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - biokhu bushes pods (elastic 8, flammable 6, pigmented 6, buoyant 4, insulating 4)
+  - khib vines caps (brittle 8, elastic 6, flammable 5, scented 5, toxic 5)
+  - handful of khib vines (+4 food, unknown)
+  - handful of yobkhob grass (+4 food, unknown)
+  - handful of biokhu bushes (+3 food, unknown)
+  - handful of tuh bushes (+3 food, unknown)
+  - handful of tubfaeh moss (+5 food, unknown)
+  - handful of abih moss (+3 food, unknown)
+  - tubfaeh moss veins (sweet 8, sticky 7, scented 6, nutritious 6, soft 5)
+  - abih moss fronds (pigmented 7, hard 6, dense 5, nutritious 5, absorbent 4)
+  - aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  - aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  - aebi grass stems (toxic 8, waterproof 7, magnetic 5, oily 4, fibrous 4)
+  - aebi grass stems (toxic 9, waterproof 8, magnetic 6, oily 5, fibrous 5)
+  - abih moss fronds (pigmented 8, hard 7, dense 6, nutritious 6, absorbent 5)
+  1. Eat the handful of khib vines
+  2. Eat the handful of yobkhob grass
+  3. Eat the handful of biokhu bushes
+  4. Eat the handful of tuh bushes
+  5. Eat the handful of tubfaeh moss
+  6. Eat the handful of abih moss
+  7. Throw away the fine satchel
+  8. Throw away the biokhu bushes pods
+  9. Throw away the khib vines caps
+  10. Throw away the biokhu bushes pods
+  11. Throw away the khib vines caps
+  12. Throw away the handful of khib vines
+  13. Throw away the handful of yobkhob grass
+  14. Throw away the handful of biokhu bushes
+  15. Throw away the handful of tuh bushes
+  16. Throw away the handful of tubfaeh moss
+  17. Throw away the handful of abih moss
+  18. Throw away the tubfaeh moss veins
+  19. Throw away the abih moss fronds
+  20. Throw away the aebi grass stems
+  21. Throw away the aebi grass stems
+  22. Throw away the aebi grass stems
+  23. Throw away the aebi grass stems
+  24. Throw away the abih moss fronds
+  25. Close the pack
+  26. Save
+  27. Save and quit
+> 25
+
+== CHOOSE ==
+[Day 6, hour 7 of 38, winter, freezing | Ihyab | Health 1/16 | Attention 4/4 | hungry, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: End the feud between the Tabbibgab and the Ethamo.
+  Win the trust of the Tabbibgab, to bring both elders to one fire (somewhere to the east of the khib vines; you do not know where). Ways: Speak to the Tabbibgab in their tongue [Tongues, fair]; Bring the Tabbibgab a gift [Empathy, hard].
+  Learn the Tabbibgab tongue, to speak to the Tabbibgab in their tongue (somewhere to the east of the khib vines; you do not know where). Ways: Listen in the market of Taehhah for days [Hearing, hard]; Puzzle out their signposts against the places you know [Memory, hard].
+  Win the trust of the Ethamo, to bring both elders to one fire, or to have the Ethamo own the burning of Uhou (Aidi, to the northwest). Ways: Honour their custom: they trade only by barter, never by coin [Empathy, hard]; Speak to the Ethamo in their tongue [Tongues, fair].
+  Find something glowing, to show both what really burned Aizua. Word is that you could take the shifting skin of a glowing drifter, or take the light organs of a translucent crawler; anything like it will do.
+  What really happened at Aizua?, to have the Ethamo own the burning of Uhou (somewhere to the east of the khib vines; you do not know where). Ways: Ask Woubnohfoh, the elder of Ahob [Empathy, easy]; Search the ashes of Aizua [Intellect, hard].
+  1. → Go back to the hills by the way you know (2h)
+  2. ↖ Go to Aidi by the way you know (8h)
+  3. ← Go to the signpost by the way you know (5h)
+  4. ↘ Walk to the village (about 16h)
+  5. ↗ Go to the Tubuhoub (about 6h)
+  6. ← Go to the road by the way you know (5h)
+  7. ↘ Go to the road (about 16h)
+  8. ← Enter the wib trees by the way you know (4h)
+  9. ← Walk into the khib vines by the way you know (5h)
+  10. ↘ Enter the ouhtoub trees (about 9h)
+  11. ↑ Walk on that way (about 5h)
+  12. ↓ Walk on that way (about 8h)
+  13. ↙ Reach the hills (about 7h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the road]
+How do you go to the road?
+  1. Rush (3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (5h): as you always do
+  3. Stroll (6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the road (crawl).
+    0:00  West, across the hills (3h 17m). Hungry, but all the food you carry is food you are not sure of. You leave it be. You see abih moss, tubfaeh moss, gouh plants died back, tuh bushes died back.
+    3:17  West, across the forest (3h 32m). Hungry, but all the food you carry is food you are not sure of. You leave it be.
+    6:48  Southwest, along the road through the grassland (2h 08m). You are starving. Your strength is going. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+    8:57  You reach the road. In all, 8h 57m.
+The arm reads: "idue equ nuoma".
+The letters mean nothing to you yet.
+[Day 6, hour 19 of 38, winter, freezing | Ihyab | Health 1/15 | Attention 4/4 | starving, rested | 52 days left]
+You wade through khib vines, stiff with frost. Here and there you see biokhu bushes. The amber sun Uchah is a smear behind the clouds. Snow falls, tinted the colour of the sky. The khib vines have curled tight against the frost. You are at the signpost. A road runs under your feet. Nearby, more khib vines spread to the south and the west, a wood of ouhtoub trees lies to the southeast, and black glassy hills rise to the north.
+Your legs give way. You lie down and do not get up again.
+Your journey on this planet is over.
+DONE saga level 2 closed [] ending None title None over True day 6
+
+=== Encyclopedia at the end of the run ===
+* A signpost: A weathered signpost stands here, its arm carved with strange letters.
+* Abih moss: Knobbled indigo bubble-moss; their fronds click softly against each other. Grows in: hills, taiga, tundra. Good to eat.
+* Aebi grass: Slick pink bead-grass; their stems turn slowly to follow you. Grows in: grassland, hills, tundra. Poison: never eat it.
+* Aehtib: A medium fan-crested strider with glass scales; aggressive; active by day and night. Its call: a hollow drumming.
+* Aho ferns: Knobbled black frost-ferns; their tips chime when they knock together. Grows in: hills, mountain.
+* Aidi: You stand in the lanes of Aidi, among halls walled with giant shells. Most faces here are Ethamo: squat and barrel-bodied, in loose white wraps. A village of the Ethamo, founded in year 250.
+* Atub lichen: Velvety indigo glass-lichen; their roots are sticky with something that tastes of salt. Grows in: hills.
+* Biokhu bushes: Rubbery gold claw-bushes; their pods spark when you brush them. Grows in: beach, desert, grassland. Its pods: elastic 8, flammable 6, pigmented 6.
+* Gou: A small tube-bodied flitter with mirror-bright bristles; wary; active by day.
+* Gouh plants: Spongy gold bottle-plants; their husks leak a bright, sticky sap. Grows in: beach, grassland, hills. Seen died back in winter.
+* Guigah lichen: Waxy black lichen plates; their edges smell of hot metal. Grows in: hills, mountain.
+* Khib vines: Brittle pink thread-vines; their caps taste of pepper on the air. Grows in: grassland. Poison: never eat it.
+* Khoo palms: Glassy pink bladder-palms; their leaves are sticky with something that tastes of salt. Grows in: forest, jungle, taiga.
+* Ouhtoub trees: Knobbled pink stalk-trees; their veins click softly against each other. Grows in: forest, taiga.
+* The air of Ohoub: It smells of burnt sugar; there is far-off clicks and chimes.
+* Tubfaeh moss: Velvety ochre moss-tufts; their veins ooze a sweet-smelling resin. Grows in: hills, taiga, tundra. Good to eat.
+* Tuh bushes: Papery rust-red salt-bushes; their spines ooze a sweet-smelling resin. Grows in: grassland, hills. Seen died back in winter.
+* Wib trees: Spongy ochre rib-trees; their roots steam faintly in the cold. Grows in: forest.
+* Yib weed: Rubbery indigo ribbon-weed; their tips ooze a sweet-smelling resin. Grows in: forest.
+* Yobkhob grass: Spongy gold wire-grass; their roots whistle in the wind. Grows in: grassland, swamp, taiga.
+* ibob: Its signs: double tracks side by side; its ground is marked by scratched trunks and old bones. It eats wios and oubfohs. A large two-headed titan with glass scales; aggressive; active by day.

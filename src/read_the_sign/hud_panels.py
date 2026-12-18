@@ -348,6 +348,10 @@ def avatar_rows(ws, width: int) -> list[Row]:
         rows.append(_rule("Titles", width))
         rows += [[("✦ ", "a"), (t.name, "b"), (f"  helps with {_title_help(t)}", "d")] for t in titles]
         rows.append([])
+    hands = items.held(st.inventory)
+    rows.append(_rule("Hands", width))
+    rows.append([("✋ ", "a"), (", ".join(items.name(i) for i in hands) if hands else "Both hands free", "b" if hands else "d")])
+    rows.append([])
     if getattr(st, "companion", "") and st.companion in ws.species:  # a beast fed what it eats (ecology.py)
         from .cycle import COMPANION
 
@@ -608,9 +612,10 @@ class Backpack(ListView):
         cap = items.capacity(st.inventory)
         food = sum(1 for i in st.inventory if _kind(i) == "food")
         gear = len(st.inventory) - food
+        hands = items.held(st.inventory)
         row: Row = [("Gear ", "")] + _gauge(gear, cap, cap * 2, "t" if gear < cap else "a") + [(f" {gear}/{cap}", "b"),
                     ("     Food bag ", "")] + _gauge(food, items.FOOD_BAG, items.FOOD_BAG * 2, "g" if food < items.FOOD_BAG else "a") + \
-            [(f" {food}/{items.FOOD_BAG}", "b")]
+            [(f" {food}/{items.FOOD_BAG}", "b")] + [("     ✋ ", "a"), (", ".join(items.name(i) for i in hands) or "hands free", "b" if hands else "d")]
         _draw_row(f, x + 3, y + 2, row, w - 6)
         gs = self.groups(hud)
         lw = max(30, min(46, (w - 8) * 2 // 5))
@@ -634,8 +639,9 @@ class Backpack(ListView):
                 rar = it.get("rarity", "common")
                 r = items.RARITIES.index(rar) if rar in items.RARITIES else 0
                 on = j == self.sel
+                hand = any(st.inventory[n].get("held") for n in ns)
                 rows.append(([("▸ " if on else "  ", "t"), (icon + " ", ist), (f"{name}", "r" if on else ""),
-                              (f" ×{len(ns)}" if len(ns) > 1 else "", "b"), (f"  {rar}", f"R{r}")], j))
+                              (f" ×{len(ns)}" if len(ns) > 1 else "", "b"), (f"  {rar}", f"R{r}"), ("  ✋ in hand" if hand else "", "a")], j))
             view = h - (top - y) - 2
             at = next(i for i, (_r, j) in enumerate(rows) if j == self.sel)
             self.top = max(0, min(self.top, at - 1))
@@ -646,7 +652,7 @@ class Backpack(ListView):
             name, ns = gs[self.sel]
             for i, r_ in enumerate(item_card(st.inventory[ns[0]], len(ns), name, rw, hud)[:view]):
                 _draw_row(f, x + 3 + lw + 3, top + i, r_, rw)
-        f.put(x + 2, y + h - 1, " ↑↓ choose · Enter eat, use or throw away · Esc back ", "k")
+        f.put(x + 2, y + h - 1, " ↑↓ choose · Enter eat, use, hold or throw away · Esc back ", "k")
 
     def key(self, k: str, hud) -> None:
         if k in ("ESC", "b", "B"):
@@ -687,11 +693,21 @@ def item_card(it: dict, count: int, name: str, width: int, hud) -> list[Row]:
         if use:
             rows.append([])
             rows += [[(ln, "a")] for ln in wrap(f"It could help {use}.", width)]
+        if it.get("made"):
+            rows += [[], [(f"Made by hand: {it['made']}.", "d")]]
+        from .crafting import could_become
+
+        can = could_become(it)
+        if can:
+            rows += [[], [("Could become", "t")]] + [[("  · ", "d"), (c, "")] for c in can]
     else:
         d = items.BY_ID[it["id"]]
         rows += [[(ln, "")] for ln in wrap(marks.cap(d.text.format(n=items.amount(it["id"], rar))) + ".", width)]
         if d.uses:
             rows.append([(f"{it.get('uses', d.uses)} uses left", "d")])
+        elif it["id"] in items.HELD:
+            rows.append([("✋ In your hand." if it.get("held") else
+                          "Held in one hand: it works while a hand is free to take it up; in hand it lets you do more.", "a" if it.get("held") else "d")])
         else:
             rows.append([("A tool: it helps for as long as you carry it.", "d")])
     return rows
@@ -738,6 +754,8 @@ class ItemView(TextView):
             out.append((f"Eat the {items.name(it)}", pack._use(self.n)))
         elif kind == "use":
             out.append((f"Use the {items.name(it)}", pack._use(self.n)))
+        elif it["id"] in items.HELD:
+            out.append((f"Put away the {items.name(it)}" if it.get("held") else f"Hold the {items.name(it)}", pack._hold(self.n)))
         out.append((f"Throw away the {items.name(it)}", pack._drop(self.n)))
         return out
 

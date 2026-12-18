@@ -1,0 +1,1945 @@
+READ THE SIGN
+Planet seed 1681, event seed 8203.
+
+== CRADLE ==
+[In orbit above Qoufeatof]
+Your ship hangs in orbit above the planet Qoufeatof.
+Before landing, you must choose a body to wear down there. Three peoples live below:
+- The Toetheomi are tall and narrow, with skin like river stone and a throat that can make any sound. They are quick with tongues, warm to strangers and clever with their hands, but frail and loud.
+- The Zaibbeb are hulking and slow-moving, with blue-black skin dusted with spots and eyes of two colours. They are strangely lucky, strong and sharp-minded, but clumsy and forgetful.
+- The Ilaegi are stooped and long-armed, with amber skin ringed with darker bands and a long, wet nose. They are keen-nosed, steady and sharp of hearing, but clumsy and blind to danger.
+  1. Become one of the Toetheomi
+  2. Become one of the Zaibbeb
+  3. Become one of the Ilaegi
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[In orbit above Qoufeatof]
+You will walk among the Toetheomi. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Xiffui: able to make anything from anything, light in the shoulder, short of breath on a climb and soft-footed
+  2. Edtod: thin-armed and slight, with a sixth sense for danger, slow to tire and quick on the feet
+  3. Teadio: thin-armed and slight, stiff and slow-jointed, with eyes that miss nothing and able to pick up a language in a day
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Qoufeatof:
+  Sun: Eqoi, white.
+  Thietheq, white, circles Eqoi every 7 days: the two rise and set almost together, one a little ahead of the other.
+  Xeth, a far white sun, drifts around the sky once a year: for part of the year it lights the night.
+  A day lasts 40 hours; a year, 38 days. The seasons are moderate.
+  Moons: Thuonaq (white).
+  Gravity 1.0, close to what you know. The air is thick; the sky is bruised purple.
+
+== MOVE ==
+The lander drops out of orbit toward Qoufeatof.
+You carry a ration pack from the ship. It will not last long.
+The far sun has come round again, and Leibleidbo has had no rain since.
+Thikea, the elder of Leibleidbo finds you.
+No rain has fallen on Leibleidbo since the far sun came. The cisterns are mud.
+New goal: Bring water to Leibleidbo through the dry season.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know. Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+The lander's scanner picks up more:
+  The town of Leibleidbo to the east has to do with the way on; you do not know how far.
+  A place in the forest to the east has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a bruised purple sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 6: failure)
+A rough landing: the hull groans, a crate splits open, your head hits the frame.
+(-3 health)
+
+== LOOT ==
+[Find: common]
+You go through the lander's stores before you set out. You find Discovery: the charts mark the town of Khumo to the east (not how far, nor the way), Supply: worn travel rations (+4 food, 2 left) and Tool: worn lantern (+1 sight at night). Take one thing, or nothing.
+  1. Take: [common] Discovery: the charts mark the town of Khumo to the east (not how far, nor the way)
+  2. Take: [common] Supply: worn travel rations (+4 food, 2 left)
+  3. Take: [common] Tool: worn lantern (+1 sight at night)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+The lander's charts mark the town of Khumo to the east. They say nothing of how far, nor of the way.
+
+== CHOOSE ==
+[Day 1, hour 13 of 40, autumn, cold | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 60 days left]
+You stand among oqduo trees. Between them grow ithof flowers. The white sun Eqoi is a smear behind the clouds. It is autumn. The oqduo trees are half-open under the grey light. The air smells of crushed pepper, and all around there is nothing at all, a silence that presses on your ears. The Uthqif murmurs beside you. Close by, qio palms stretch to the north, more oqduo trees stretch to the northeast and the northwest, and red hills stand to the northeast, the southeast and the west. A short walk away, red mountains loom to the south.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+  1. ← Reach the hills (about 3h)
+  2. ↘ Reach the hills (about 5h)
+  3. ↓ Climb the mountains (about 18h)
+  4. ↗ Reach the hills (about 10h)
+  5. ↑ Enter the qio palms (about 7h)
+  6. → Walk on that way (about 6h)
+  7. ↙ Walk on that way (about 8h)
+  8. ↖ Go deeper into the oqduo trees (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the east]
+How do you go to the land to the east?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the east (walk).
+    0:00  East, across the taiga (2h 31m). You see 2 floating drifters, oqduo trees, fufith trees, ithof flowers, qee weed in fruit.
+    2:31  East, across the hills (3h 15m).
+    5:46  You reach the land to the east. In all, 5h 46m. You had thought it would take about 6h.
+[Day 1, hour 19 of 40, autumn, cold | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 60 days left]
+Red stone breaks through the ground here, between clumps of imeu moss. Here and there you see daonad lichen. The white sun Eqoi and the white sun Thietheq and the far sun Xeth are up in the bruised purple sky, and every shape casts 3 shadows. The imeu moss have opened wide to the light. Nearby, oqduo trees stretch to the north and the southwest, a winding river runs to the southwest, and a uthid is standing still to the southeast. Beyond that, a lone red peak rises to the southeast and the southwest, streaked with snow, red mountains loom to the east, and qio palms stretch to the northwest. Also, red hills loom to the north and the west. In the distance, the glint of a river flows to the northeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather daonad lichen
+  2. Gather imeu moss
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The daonad lichen]
+You look the daonad lichen over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 5: failure)
+The daonad lichen come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of imeu moss (+8 food, unknown), Material: daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5) and Food: handful of daonad lichen (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of imeu moss (+8 food, unknown)
+  2. Take: [common] Material: daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  3. Take: [common] Food: handful of daonad lichen (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the daonad lichen caps.
+
+== CHOOSE ==
+[Day 1, hour 22 of 40, autumn, cold | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+  1. ← Go back to the oqduo trees (about 5h)
+  2. ↙ Go to the Uthqif (about 6h)
+  3. ↗ Go to the Etud (about 20h)
+  4. → Climb the mountains (about 12h)
+  5. ↘ Climb the peak [they look covered in toitath moss] (about 26h)
+  6. ↙ Climb the peak (about 30h)
+  7. ↑ Enter the oqduo trees (about 4h)
+  8. ↙ Enter the oqduo trees (about 6h)
+  9. ↖ Enter the qio palms (about 12h)
+  10. ↓ Walk on that way (about 3.5h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 16h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the mountains (rush).
+    0:00  East, across the hills (1h 38m).
+    1:38  Southeast, across the hills (2h 19m).
+    3:57  East, across the mountain (3h 47m). You lose sight of anything you know: you are no longer sure where you are. You are getting tired.
+    7:44  You reach the mountains. In all, 7h 44m. You had thought it would take about 8h.
+[Day 1, hour 30 of 40, autumn, bitter cold | Xiffui | Health 11/14 | Attention 6/6 | fed, tired | 60 days left]
+Red stone breaks through the ground here, between clumps of daonad lichen. Between them grow amoq lichen. The white sun Eqoi is setting, and the bruised purple sky burns at the edges. The daonad lichen have curled tight against the frost. Around you, red mountains rise to the north, the east and the west, oqduo trees spread to the northwest, and a thufe is standing still to the northwest. Also, red hills rise to the northwest. A short walk away, a lone red peak stands to the south, streaked with snow, and a river winds to the west. Far off, qio palms spread to the northwest, and a winding river winds to the north, bright between its banks.
+You are exhausted. Every step is an effort.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Look for food
+  2. Gather daonad lichen
+  3. Hunt the thufe
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 5: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of daonad lichen (+6 food, unknown), Food: handful of daonad lichen (+4 food, unknown) and Material: daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of daonad lichen (+6 food, unknown)
+  2. Take: [common] Food: handful of daonad lichen (+4 food, unknown)
+  3. Take: [common] Material: daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the daonad lichen caps.
+
+== CHOOSE ==
+[Day 1, hour 32 of 40, autumn, bitter cold | Xiffui | Health 11/14 | Attention 6/4 | fed, exhausted | 60 days left]
+Around you, nothing has changed. It is night, but the far sun Xeth is up: the land lies in a white half-light.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 2h of where you think. The last place you were sure of was the hills (east of your lander).
+  1. ← Go back to the hills (about 6h)
+  2. ← Go to the Uthqif (about 8h)
+  3. ↑ Go to the Etud (about 30h)
+  4. ↓ Climb the peak [they look covered in toitath moss] (about 16h)
+  5. ↖ Enter the oqduo trees (about 12h)
+  6. ↖ Enter the qio palms (about 18h)
+  7. ↗ Walk on that way (about 22h)
+  8. → Climb the mountains (about 11h)
+  9. ↘ Walk on that way (about 10h)
+  10. ↙ Walk on that way (about 20h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the Etud]
+How do you go to the Etud?
+  1. Rush (about 22h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 30h): as you always do
+  3. Stroll (about 40h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 42h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 30h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 54h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the Etud (stroll).
+    0:00  North, across the hills (3h 03m). You see a thufe, imeu moss, meq grass, imeq bushes, etu plants.
+    3:03  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   13:03  North, across the hills (3h 03m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food) You cross no prints at all, only stripped treetops and dung heaps at the edge of its ground: the ground of uthids.
+   16:05  Northeast, across the hills (4h 18m).
+   20:23  Northeast, across the hills (4h 18m). You see 2 uthids.
+   24:41  North, across the hills (3h 03m). You are getting tired.
+   27:44  Spent, you lie down in the lee of a rock and sleep 7 hours. (7h)
+   34:44  North, across the hills (3h 03m).
+   37:46  North, across the mountain, wading the Etud (7h 01m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food)
+   44:48  You reach the Etud. In all, 44h 48m (27h 48m on foot, 17h resting). You had thought it would take about 40h.
+[Day 2, hour 37 of 40, autumn, bitter cold | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 58 days left]
+The ground tilts under you: red stone, loose and sharp, with daonad lichen in the cracks. Here and there you see amoq lichen. It is night, but the far sun Xeth is up: the land lies in a white half-light. The Etud runs past your feet. Around you, red hills stand to the north, the southeast and the west. A short walk away, bare tundra stretches to the northeast, and oqduo trees spread to the south and the west. In the distance, red mountains rise to the south, and ithath towers spread to the east.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Work on what you carry
+  2. Gather daonad lichen
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind the daonad lichen caps on the daonad lichen caps (3h) [Endurance, poor odds]
+  2. Save
+  3. Save and quit
+> 1
+(Endurance roll 7: failure)
+It does not come out right; you put the pieces back in your pack.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of daonad lichen (+4 food, unknown), Material: daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5) and Discovery: whether the daonad lichen are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of daonad lichen (+4 food, unknown)
+  2. Take: [common] Material: daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  3. Take: [common] Discovery: whether the daonad lichen are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the daonad lichen caps.
+
+== CHOOSE ==
+[Day 3, hour 0 of 40, autumn, bitter cold | Xiffui | Health 11/14 | Attention 6/6 | fed, tired | 58 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 10h of where you think. The last place you were sure of was the hills (east of your lander).
+  1. ↓ Go back to the mountain (about 22h)
+  2. ↑ Reach the hills [they look covered in imeu moss] (about 11h)
+  3. ← Reach the hills (about 9h)
+  4. ↘ Reach the hills (about 8h)
+  5. ↓ Enter the oqduo trees (about 20h)
+  6. ↗ Walk into the tundra (about 5h)
+  7. ← Enter the oqduo trees (about 42h)
+  8. → Enter the ithath towers (about 28h)
+  9. ↙ Walk on that way (about 6h)
+  10. ↖ Walk on that way (about 18h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the ithath towers]
+How do you go to the ithath towers?
+  1. Rush (about 20h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 28h): as you always do
+  3. Stroll (about 36h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 40h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 28h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 50h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the ithath towers (hunt).
+    0:00  Southeast, across the hills (3h 19m). You see imeu moss, meq grass, imeq bushes, omod bushes. You note a ruin to the east.
+    3:19  Spent, you lie down in the lee of a rock and sleep 9 hours. (9h)
+   12:19  East, across the hills (2h 20m).
+   14:39  You stop: a trap stops you. In all, 14h 39m (5h 39m on foot, 9h resting).
+[Day 3, hour 15 of 40, autumn, bitter cold | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 57 days left]
+You stand on a hillside of red stone, patched with imeu moss. Here and there you see daonad lichen. The bruised purple sky is hidden behind cloud. Snow falls, tinted the colour of the sky. The imeu moss have curled tight against the frost. Close by, red mountains rise to the south and the northwest, the broken walls of a ruin stand to the east, and ithath towers stretch to the east. Also, bare tundra stretches to the northeast, a river runs to the northwest, bright between its banks, and red hills loom to the north and the southeast. Beyond that, a wood of ithath towers stretches to the east, fuenaf grass spread to the northeast, and a wood of oqduo trees stretches to the southwest. Far off, a lake shines to the northeast, and a winding river runs to the north.
+
+== SOLVE ==
+[A trap]
+The grass ahead lies too flat, and a sapling is bent where no wind bends it.
+  1. Look for the trigger [Instinct, poor odds]
+  2. Jump clear of it [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 16: success)
+You step over the snare.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5), Discovery: whether the daonad lichen are safe to eat and Discovery: whether the imeu moss are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  2. Take: [uncommon] Discovery: whether the daonad lichen are safe to eat
+  3. Take: [common] Discovery: whether the imeu moss are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the daonad lichen caps.
+
+== CHOOSE ==
+[Day 3, hour 15 of 40, autumn, bitter cold | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the hills, somewhere within 12h of where you think. The last place you were sure of was the hills (east of your lander).
+  1. ↖ Go back to the mountain (about 16h)
+  2. → Go to the ruin (about 3.5h)
+  3. ↑ Go to the Taiqei (about 14h)
+  4. ↓ Climb the mountains (about 30h)
+  5. → Enter the ithath towers (about 3.5h)
+  6. ↗ Walk into the tundra (about 4h)
+  7. ↙ Enter the oqduo trees (about 9h)
+  8. ↗ Walk into the fuenaf grass (about 30h)
+  9. ↘ Reach the hills (about 7h)
+  10. ← Walk on that way (about 4h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the ruin]
+How do you go to the ruin?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3.5h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the ruin (forage).
+    0:00  East, across the hills (3h 17m). You take some imeu moss along. You take some meq grass along. You take some imeq bushes along. You take some omod bushes along. You take some daonad lichen along. You take some ixuf moss along. You see imeu moss, meq grass, imeq bushes, omod bushes.
+    3:17  East, past an old ruin (3h 32m). You know where you are again: Nifothnoth.
+    6:48  You reach the ruin. In all, 6h 48m. You had thought it would take about 5h.
+[Day 3, hour 22 of 40, autumn, freezing | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 57 days left]
+You stand among ithath towers, stiff with frost. Here and there you see qee weed. The bruised purple sky is hidden behind cloud. Snow falls, tinted the colour of the sky. The ithath towers have curled tight against the frost. Broken walls rise around you: you stand inside an old ruin. Nearby, more ithath towers spread to the east and the south, frozen flats spread to the north, and a wood of ithath towers lies to the northeast. Also, red hills stand to the west.
+
+== SOLVE ==
+[Ruin of Nifothnoth]
+What do you do here?
+  1. Work on what you carry
+  2. Gather ithath towers
+  3. Search the ruin
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of imeu moss [Smell, even odds]
+  2. Taste the handful of meq grass [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 15: success)
+You find ithath towers and watch a small creature eat them first. Safe. You eat your fill.
+(+5 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of ithath towers (+12 food), Material: qee weed veins (pigmented 8, toxic 7, corrosive 7, soft 6, resonant 6) and Food: bundle of ithath towers (+8 food). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of ithath towers (+12 food)
+  2. Take: [uncommon] Material: qee weed veins (pigmented 8, toxic 7, corrosive 7, soft 6, resonant 6)
+  3. Take: [uncommon] Food: bundle of ithath towers (+8 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the qee weed veins.
+
+== CHOOSE ==
+[Day 3, hour 24 of 40, autumn, freezing | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+  1. ← Go back to the hills (about 7h)
+  2. ↑ Walk into the tundra (about 4h)
+  3. ↗ Enter the ithath towers (about 8h)
+  4. → Go deeper into the ithath towers (about 6h)
+  5. ↘ Walk on that way (about 7h)
+  6. ↓ Go deeper into the ithath towers (about 5h)
+  7. ↙ Walk on that way (about 7h)
+  8. ↖ Walk on that way (about 10h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the ithath towers]
+How do you go to the ithath towers?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the ithath towers (walk).
+    0:00  East, across the taiga (2h 31m). You lose sight of anything you know: you are no longer sure where you are. You are getting tired. You see ithath towers in fruit, oqid sponges, qee weed in fruit, nui moss.
+    2:31  East, across the taiga (2h 31m).
+    5:02  You reach the ithath towers. In all, 5h 02m. You had thought it would take about 6h.
+[Day 3, hour 29 of 40, autumn, freezing | Xiffui | Health 11/14 | Attention 6/6 | fed, tired | 56 days left]
+Ithath towers crowd around you, stiff with frost. Here and there you see nui moss. The white sun Thietheq sets, just ahead of Eqoi. The white sun Eqoi is setting, and the bruised purple sky burns at the edges. Around you, a ruin stands to the west, oqduo trees stretch to the east, and a wood of xethqeu spires spreads to the northeast. Also, more ithath towers stretch to the south and the west.
+
+== SOLVE ==
+[Ithath towers]
+What do you do here?
+  1. Work on what you carry
+  2. Gather nui moss
+  3. Gather ithath towers
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the qee weed veins (4h) [Craft, good odds]
+  2. Grind the qee weed veins on the daonad lichen caps (3h) [Endurance, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Craft roll 20: epic success)
+You make a sturdy bedroll: +5 energy when sleeping outdoors.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of ithath towers (+12 food), Material: ithath towers veins (elastic 8, resonant 8, hard 6, nutritious 6, insulating 4) and Food: bundle of ithath towers (+8 food). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of ithath towers (+12 food)
+  2. Take: [uncommon] Material: ithath towers veins (elastic 8, resonant 8, hard 6, nutritious 6, insulating 4)
+  3. Take: [uncommon] Food: bundle of ithath towers (+8 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the ithath towers veins.
+
+== CHOOSE ==
+[Day 3, hour 33 of 40, autumn, freezing | Xiffui | Health 11/14 | Attention 6/4 | fed, exhausted | 56 days left]
+Around you, nothing has changed. It is night, but the far sun Xeth is up: the land lies in a white half-light.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the ithath towers, somewhere within 2h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ← Go back to the ruin of Nifothnoth (about 4h)
+  2. ↑ Walk on that way (about 7h)
+  3. ↗ Walk on that way (about 6h)
+  4. → Walk on that way (about 6h)
+  5. ↘ Walk on that way (about 6h)
+  6. ↓ Walk on that way (about 4h)
+  7. ↙ Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southeast (walk).
+    0:00  Southeast, across the taiga (3h 34m). You see ithath towers in fruit, oqduo trees, nui moss, qee weed in fruit.
+    3:34  Spent, you lie down under the trees, rolled in your bedroll, and sleep 10 hours. (10h)
+   13:34  Southeast, across the taiga (4h 57m). Your stomach growls. You need to eat soon. Hungry, but all the food you carry is food you are not sure of. You leave it be. From the northeast comes a roar that rolls over the land: ofoths.
+   18:31  You reach the land to the southeast. In all, 18h 31m (8h 31m on foot, 10h resting). You had thought it would take about 6h.
+[Day 4, hour 12 of 40, autumn, freezing | Xiffui | Health 11/13 | Attention 6/6 | hungry, rested | 56 days left]
+You walk under a roof of oqduo trees, stiff with frost. Between them grow nui moss. The white sun Eqoi and the white sun Thietheq are up in the bruised purple sky, and every shape casts 2 shadows. The oqduo trees have curled tight against the frost. Around you, more oqduo trees stretch to the north, the east and the south. A short walk away, a wood of xethqeu spires spreads to the north, and red hills stand to the south.
+
+== SOLVE ==
+[Oqduo trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather oqduo trees
+  3. Gather nui moss
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of imeu moss [Smell, even odds]
+  2. Taste the handful of meq grass [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 12: neutral)
+Too hungry to wait, you eat some oqduo trees. They stay down.
+(+4 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the nui moss are safe to eat, Material: nui moss leaves (toxic 9, absorbent 8, glowing 7, buoyant 5, insulating 5) and Material: oqduo trees veins (soft 6, insulating 6, warm 6, nutritious 6, hard 4). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the nui moss are safe to eat
+  2. Take: [common] Material: nui moss leaves (toxic 9, absorbent 8, glowing 7, buoyant 5, insulating 5)
+  3. Take: [common] Material: oqduo trees veins (soft 6, insulating 6, warm 6, nutritious 6, hard 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the nui moss leaves, or leave it?
+
+[Your pack is full]
+You found: nui moss leaves (toxic 9, absorbent 8, glowing 7, buoyant 5, insulating 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the nui moss leaves here
+  2. Take it, leave the daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  3. Take it, leave the sturdy bedroll (+5 energy when sleeping outdoors)
+  4. Take it, leave the ithath towers veins (elastic 8, resonant 8, hard 6, nutritious 6, insulating 4)
+  5. Save
+  6. Save and quit
+> 1
+You leave the nui moss leaves where you found it.
+
+== CHOOSE ==
+[Day 4, hour 14 of 40, autumn, freezing | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 55 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqduo trees, somewhere within 4h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↖ Go back to the ithath towers (about 5h)
+  2. ↓ Reach the hills (about 11h)
+  3. ↑ Enter the xethqeu spires (about 9h)
+  4. ↖ Walk to the ruin of Nifothnoth (about 14h)
+  5. ↗ Walk on that way (about 9h)
+  6. → Go deeper into the oqduo trees (about 4h)
+  7. ↘ Walk on that way (about 10h)
+  8. ↙ Walk on that way (about 8h)
+  9. ← Walk on that way (about 6h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the oqduo trees]
+How do you go to the oqduo trees?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the oqduo trees (hunt).
+    0:00  East, across the taiga (2h 31m). You see oqduo trees, ithath towers in fruit, nui moss, qee weed in fruit.
+    2:31  East, across the taiga (2h 31m).
+    5:02  You reach the oqduo trees. In all, 5h 02m. You had thought it would take about 4h.
+[Day 4, hour 19 of 40, autumn, bitter cold | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 55 days left]
+You stand among oqduo trees, stiff with frost. Between them grow nui moss. The white sun Eqoi is a smear behind the clouds. Around you, more oqduo trees stretch to the northeast, the south and the west, and red hills rise to the east and the southwest.
+
+== SOLVE ==
+[Oqduo trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather oqduo trees
+  3. Gather nui moss
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of imeu moss [Smell, even odds]
+  2. Taste the handful of meq grass [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 5: failure)
+You find nothing you dare to eat here.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: oqduo trees veins (soft 6, insulating 6, warm 6, nutritious 6, hard 4), Discovery: whether the nui moss are safe to eat and Food: handful of oqduo trees (+4 food). Take one thing, or nothing.
+  1. Take: [common] Material: oqduo trees veins (soft 6, insulating 6, warm 6, nutritious 6, hard 4)
+  2. Take: [common] Discovery: whether the nui moss are safe to eat
+  3. Take: [common] Food: handful of oqduo trees (+4 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the oqduo trees veins, or leave it?
+
+[Your pack is full]
+You found: oqduo trees veins (soft 6, insulating 6, warm 6, nutritious 6, hard 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the oqduo trees veins here
+  2. Take it, leave the daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  3. Take it, leave the sturdy bedroll (+5 energy when sleeping outdoors)
+  4. Take it, leave the ithath towers veins (elastic 8, resonant 8, hard 6, nutritious 6, insulating 4)
+  5. Save
+  6. Save and quit
+> 1
+You leave the oqduo trees veins where you found it.
+
+== CHOOSE ==
+[Day 4, hour 21 of 40, autumn, bitter cold | Xiffui | Health 11/14 | Attention 6/6 | fed, tired | 55 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqduo trees, somewhere within 8h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ← Go back to the oqduo trees (about 1.5h)
+  2. → Reach the hills (about 7h)
+  3. ← Walk to the ruin of Nifothnoth (about 12h)
+  4. ↑ Walk on that way (about 3.5h)
+  5. ↗ Go deeper into the oqduo trees (about 14h)
+  6. ↘ Walk on that way (about 9h)
+  7. ↓ Walk on that way (about 6h)
+  8. ↙ Walk on that way (about 4h)
+  9. ↖ Walk on that way (about 5h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 11
+
+[Pack 6/6, food bag 6/6 | fed, tired | Health 11]
+In your pack:
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - handful of imeu moss (+5 food, unknown)
+  - handful of meq grass (+5 food, unknown)
+  - handful of imeq bushes (+3 food, unknown)
+  - handful of omod bushes (+3 food, unknown)
+  - handful of daonad lichen (+4 food, unknown)
+  - handful of ixuf moss (+5 food, unknown)
+  - sturdy bedroll (+5 energy when sleeping outdoors)
+  - ithath towers veins (elastic 8, resonant 8, hard 6, nutritious 6, insulating 4)
+  1. Eat the handful of imeu moss
+  2. Eat the handful of meq grass
+  3. Eat the handful of imeq bushes
+  4. Eat the handful of omod bushes
+  5. Eat the handful of daonad lichen
+  6. Eat the handful of ixuf moss
+  7. Throw away the daonad lichen caps
+  8. Throw away the daonad lichen caps
+  9. Throw away the daonad lichen caps
+  10. Throw away the daonad lichen caps
+  11. Throw away the handful of imeu moss
+  12. Throw away the handful of meq grass
+  13. Throw away the handful of imeq bushes
+  14. Throw away the handful of omod bushes
+  15. Throw away the handful of daonad lichen
+  16. Throw away the handful of ixuf moss
+  17. Throw away the sturdy bedroll
+  18. Throw away the ithath towers veins
+  19. Close the pack
+  20. Save
+  21. Save and quit
+> 19
+
+== CHOOSE ==
+[Day 4, hour 21 of 40, autumn, bitter cold | Xiffui | Health 11/14 | Attention 6/6 | fed, tired | 55 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqduo trees, somewhere within 8h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ← Go back to the oqduo trees (about 1.5h)
+  2. → Reach the hills (about 7h)
+  3. ← Walk to the ruin of Nifothnoth (about 12h)
+  4. ↑ Walk on that way (about 3.5h)
+  5. ↗ Go deeper into the oqduo trees (about 14h)
+  6. ↘ Walk on that way (about 9h)
+  7. ↓ Walk on that way (about 6h)
+  8. ↙ Walk on that way (about 4h)
+  9. ↖ Walk on that way (about 5h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the hills (forage).
+    0:00  East, across the hills (3h 17m). Your stomach growls. You need to eat soon. Hungry, but all the food you carry is food you are not sure of. You leave it be. You see meq grass, qee weed in fruit, omod bushes, etu plants.
+    3:17  Spent, you lie down in the lee of a rock, rolled in your bedroll, and sleep 9 hours. (9h)
+   12:17  East, across the hills (3h 17m). Hungry, but all the food you carry is food you are not sure of. You leave it be. You see a thufe.
+   15:33  You reach the hills. In all, 15h 33m (6h 33m on foot, 9h resting). You had thought it would take about 9h.
+[Day 4, hour 37 of 40, autumn, bitter cold | Xiffui | Health 11/13 | Attention 6/6 | hungry, rested | 54 days left]
+Red stone breaks through the ground here, between clumps of meq grass. Between them grow xide ferns. It is night, but the far sun Xeth is up: the land lies in a white half-light. The meq grass have curled tight against the frost. Nearby, a wood of oqduo trees spreads to the north, the east, the south and the west. Beyond that, a thufe is pacing slowly to the southwest, and red hills stand to the southwest.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Hunt the thufe
+  3. Gather meq grass
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of imeu moss [Smell, even odds]
+  2. Taste the handful of meq grass [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Hunt something (3h) [Instinct, poor odds]
+  5. Save
+  6. Save and quit
+> 3
+(Smell roll 7: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: basket of meq grass (+12 food, unknown), Material: meq grass spines (elastic 7, fermentable 6, toxic 6, corrosive 6, bitter 5) and Discovery: whether the meq grass are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of meq grass (+12 food, unknown)
+  2. Take: [common] Material: meq grass spines (elastic 7, fermentable 6, toxic 6, corrosive 6, bitter 5)
+  3. Take: [common] Discovery: whether the meq grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You learn that the meq grass are poison.
+
+== CHOOSE ==
+[Day 4, hour 39 of 40, autumn, bitter cold | Xiffui | Health 11/13 | Attention 6/6 | hungry, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the hills, somewhere within 8h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ← Go back to the oqduo trees (about 4h)
+  2. ↑ Enter the oqduo trees (about 2.5h)
+  3. ↓ Enter the oqduo trees (about 5h)
+  4. → Enter the oqduo trees (about 16h)
+  5. ← Walk to the ruin of Nifothnoth (about 18h)
+  6. ↗ Walk on that way (about 7h)
+  7. ↘ Walk on that way (about 7h)
+  8. ↙ Reach the hills (about 16h)
+  9. ↖ Walk on that way (about 12h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 11
+
+[Pack 6/6, food bag 6/6 | hungry, rested | Health 11]
+In your pack:
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - handful of imeu moss (+5 food, unknown)
+  - handful of meq grass (+5 food, unknown)
+  - handful of imeq bushes (+3 food, unknown)
+  - handful of omod bushes (+3 food, unknown)
+  - handful of daonad lichen (+4 food, unknown)
+  - handful of ixuf moss (+5 food, unknown)
+  - sturdy bedroll (+5 energy when sleeping outdoors)
+  - ithath towers veins (elastic 8, resonant 8, hard 6, nutritious 6, insulating 4)
+  1. Eat the handful of imeu moss
+  2. Eat the handful of meq grass
+  3. Eat the handful of imeq bushes
+  4. Eat the handful of omod bushes
+  5. Eat the handful of daonad lichen
+  6. Eat the handful of ixuf moss
+  7. Throw away the daonad lichen caps
+  8. Throw away the daonad lichen caps
+  9. Throw away the daonad lichen caps
+  10. Throw away the daonad lichen caps
+  11. Throw away the handful of imeu moss
+  12. Throw away the handful of meq grass
+  13. Throw away the handful of imeq bushes
+  14. Throw away the handful of omod bushes
+  15. Throw away the handful of daonad lichen
+  16. Throw away the handful of ixuf moss
+  17. Throw away the sturdy bedroll
+  18. Throw away the ithath towers veins
+  19. Close the pack
+  20. Save
+  21. Save and quit
+> 19
+
+== CHOOSE ==
+[Day 4, hour 39 of 40, autumn, bitter cold | Xiffui | Health 11/13 | Attention 6/6 | hungry, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the hills, somewhere within 8h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ← Go back to the oqduo trees (about 4h)
+  2. ↑ Enter the oqduo trees (about 2.5h)
+  3. ↓ Enter the oqduo trees (about 5h)
+  4. → Enter the oqduo trees (about 16h)
+  5. ← Walk to the ruin of Nifothnoth (about 18h)
+  6. ↗ Walk on that way (about 7h)
+  7. ↘ Walk on that way (about 7h)
+  8. ↙ Reach the hills (about 16h)
+  9. ↖ Walk on that way (about 12h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the oqduo trees]
+How do you go to the oqduo trees?
+  1. Rush (about 11h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 20h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 22h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 28h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the oqduo trees (forage).
+    0:00  East, across the taiga (3h 32m). You are starving. Your strength is going. Hungry, but all the food you carry is food you are not sure of. You leave it be. You pick oqduo trees as you go, and eat. You pick ithath towers as you go, and eat. You see oqduo trees, ithath towers, nui moss died back, qee weed.
+    3:32  East, across the taiga (4h 54m). You are getting tired. You pick oqduo trees as you go, and eat.
+    8:26  Spent, you lie down under the trees, rolled in your bedroll, and sleep 7 hours. (7h)
+   15:26  East, across the taiga (3h 32m). You pick oqduo trees as you go, and eat.
+   18:57  You reach the oqduo trees. In all, 18h 57m (11h 57m on foot, 7h resting). You had thought it would take about 22h.
+[Day 5, hour 18 of 40, winter, freezing | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 54 days left]
+Oqduo trees crowd around you, stiff with frost. Between them grow nui moss. The white sun Eqoi is a smear behind the clouds. Snow falls, tinted the colour of the sky. It is winter. The oqduo trees have curled tight against the frost. Close by, more oqduo trees stretch to the north, the east, the south and the west.
+
+== SOLVE ==
+[Oqduo trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather oqduo trees
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a snare from the ithath towers veins (4h) [Craft, good odds]
+  2. Grind the daonad lichen caps on the ithath towers veins (3h) [Endurance, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Craft roll 2: failure)
+It does not come out right; you put the pieces back in your pack.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of oqduo trees (+4 food), Food: handful of nui moss (+5 food, unknown) and Material: nui moss leaves (toxic 9, absorbent 8, glowing 7, buoyant 5, insulating 5). Take one thing, or nothing.
+  1. Take: [common] Food: handful of oqduo trees (+4 food)
+  2. Take: [common] Food: handful of nui moss (+5 food, unknown)
+  3. Take: [common] Material: nui moss leaves (toxic 9, absorbent 8, glowing 7, buoyant 5, insulating 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the nui moss leaves, or leave it?
+
+[Your pack is full]
+You found: nui moss leaves (toxic 9, absorbent 8, glowing 7, buoyant 5, insulating 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the nui moss leaves here
+  2. Take it, leave the daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  3. Take it, leave the sturdy bedroll (+5 energy when sleeping outdoors)
+  4. Take it, leave the ithath towers veins (elastic 8, resonant 8, hard 6, nutritious 6, insulating 4)
+  5. Save
+  6. Save and quit
+> 1
+You leave the nui moss leaves where you found it.
+
+== CHOOSE ==
+[Day 5, hour 22 of 40, winter, freezing | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 53 days left]
+Around you, nothing has changed. The white sun Eqoi is a smear behind the clouds. A thick fog swallows the land.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqduo trees, somewhere within 10h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ← Go back to the hills (about 9h)
+  2. ← Walk to the ruin of Nifothnoth (about 54h)
+  3. ↑ Walk on that way (about 2h)
+  4. ↗ Walk on that way (about 16h)
+  5. → Walk on that way (about 9h)
+  6. ↘ Walk on that way (about 6h)
+  7. ↓ Walk on that way (about 7h)
+  8. ↙ Walk on that way (about 12h)
+  9. ↖ Walk on that way (about 5h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the land to the north]
+How do you go to the land to the north?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2h): as you always do
+  3. Stroll (about 2.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 4h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the north (stroll).
+    0:00  North, across the taiga (3h 17m). You pick oqduo trees as you go, and eat. You see oqduo trees, oqid sponges, nui moss died back, qee weed.
+    3:17  North, across the taiga (3h 17m). You are getting tired.
+    6:33  You reach the land to the north. In all, 6h 33m. You had thought it would take about 2.5h.
+[Day 5, hour 29 of 40, winter, freezing | Xiffui | Health 11/14 | Attention 6/6 | fed, tired | 53 days left]
+Oqduo trees crowd around you, stiff with frost. Here and there you see nui moss. The white sun Eqoi is setting, and the bruised purple sky burns at the edges. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Oqduo trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather oqduo trees
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a snare from the ithath towers veins (4h) [Craft, good odds]
+  2. Grind the daonad lichen caps on the ithath towers veins (3h) [Endurance, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Craft roll 12: success)
+You make a sturdy snare: +24% to find food when foraging.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: oqduo trees veins (soft 6, insulating 6, warm 6, nutritious 6, hard 4), Food: bundle of oqduo trees (+6 food) and Food: handful of oqduo trees (+4 food). Take one thing, or nothing.
+  1. Take: [uncommon] Material: oqduo trees veins (soft 6, insulating 6, warm 6, nutritious 6, hard 4)
+  2. Take: [uncommon] Food: bundle of oqduo trees (+6 food)
+  3. Take: [common] Food: handful of oqduo trees (+4 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the oqduo trees veins, or leave it?
+
+[Your pack is full]
+You found: oqduo trees veins (soft 6, insulating 6, warm 6, nutritious 6, hard 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the oqduo trees veins here
+  2. Take it, leave the daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  3. Take it, leave the sturdy bedroll (+5 energy when sleeping outdoors)
+  4. Take it, leave the sturdy snare (+24% to find food when foraging)
+  5. Save
+  6. Save and quit
+> 1
+You leave the oqduo trees veins where you found it.
+
+== CHOOSE ==
+[Day 5, hour 33 of 40, winter, bitter cold | Xiffui | Health 11/14 | Attention 6/6 | fed, tired | 53 days left]
+Around you, nothing has changed. It is night, but the far sun Xeth is up: the land lies in a white half-light.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqduo trees, somewhere within 12h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↓ Go back to the oqduo trees (about 4h)
+  2. ← Walk to the ruin of Nifothnoth (about 18h)
+  3. ↑ Walk on that way (about 14h)
+  4. ↗ Walk on that way (about 12h)
+  5. → Walk on that way (about 6h)
+  6. ↘ Walk on that way (about 6h)
+  7. ↙ Walk on that way (about 7h)
+  8. ↖ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the southwest (rush).
+    0:00  Southwest, across the taiga (2h 30m). You are exhausted. Every step is an effort.
+    2:30  Spent, you lie down under the trees, rolled in your bedroll, and sleep 10 hours. (10h)
+   12:30  Southwest, across the taiga (2h 30m).
+   14:59  You reach the land to the southwest. In all, 14h 59m (4h 59m on foot, 10h resting). You had thought it would take about 5h.
+[Day 6, hour 8 of 40, winter, bitter cold | Xiffui | Health 11/14 | Attention 6/6 | fed, rested | 52 days left]
+The oqduo trees are dark shapes around you. It is a black night, without a moon. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Oqduo trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather oqduo trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind the daonad lichen caps on the daonad lichen caps (3h) [Endurance, poor odds]
+  2. Save
+  3. Save and quit
+> 1
+(Endurance roll 2: epic failure)
+It slips, snaps and lays your hand open; what you were working is ruined.
+(-4 health)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: nui moss leaves (toxic 9, absorbent 9, glowing 8, buoyant 6, insulating 6), Food: bundle of nui moss (+8 food, unknown) and Discovery: whether the nui moss are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Material: nui moss leaves (toxic 9, absorbent 9, glowing 8, buoyant 6, insulating 6)
+  2. Take: [uncommon] Food: bundle of nui moss (+8 food, unknown)
+  3. Take: [common] Discovery: whether the nui moss are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the nui moss leaves.
+
+== CHOOSE ==
+[Day 6, hour 11 of 40, winter, bitter cold | Xiffui | Health 7/14 | Attention 6/6 | fed, rested | 52 days left]
+Around you, nothing has changed. The white sun Eqoi is rising, and the bruised purple sky burns at the edges.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqduo trees, somewhere within 14h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↗ Go back to the oqduo trees (about 5h)
+  2. ← Walk to the ruin of Nifothnoth (about 18h)
+  3. ↑ Walk on that way (about 3h)
+  4. → Walk on that way (about 7h)
+  5. ↘ Walk on that way (about 2h)
+  6. ↓ Walk on that way (about 5h)
+  7. ↙ Walk on that way (about 20h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the land to the north]
+How do you go to the land to the north?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the land to the north (forage).
+    0:00  North, across the taiga (3h 32m). You pick oqduo trees as you go, and eat. You pick ithath towers as you go, and eat. You see oqduo trees, ithath towers, nui moss died back, qee weed.
+    3:32  North, across the taiga (3h 32m). You are getting tired. You pick oqduo trees as you go, and eat.
+    7:03  You reach the land to the north. In all, 7h 03m. You had thought it would take about 4h.
+[Day 6, hour 18 of 40, winter, freezing | Xiffui | Health 7/14 | Attention 6/6 | fed, tired | 52 days left]
+You stand among oqduo trees, stiff with frost. Between them grow nui moss. The bruised purple sky is hidden behind cloud. Nearby, more oqduo trees stretch to the northeast and the south, and red hills stand to the southwest.
+
+== SOLVE ==
+[Oqduo trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather oqduo trees
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a lamp from the nui moss leaves (4h) [Craft, good odds]
+  2. Grind the daonad lichen caps on the daonad lichen caps (3h) [Endurance, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Craft roll 15: epic success)
+You make a masterwork lantern: +5 sight at night.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of oqduo trees (+10 food), Food: bundle of nui moss (+8 food, unknown) and Food: bundle of oqduo trees (+6 food). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of oqduo trees (+10 food)
+  2. Take: [uncommon] Food: bundle of nui moss (+8 food, unknown)
+  3. Take: [uncommon] Food: bundle of oqduo trees (+6 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 6, hour 22 of 40, winter, bitter cold | Xiffui | Health 7/14 | Attention 6/6 | fed, tired | 52 days left]
+Around you, nothing has changed. The bruised purple sky is hidden behind cloud. Snow falls, tinted the colour of the sky.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqduo trees, somewhere within 14h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↓ Go back to the oqduo trees (about 9h)
+  2. ← Walk to the ruin of Nifothnoth (about 11h)
+  3. ↑ Walk on that way (about 2.5h)
+  4. ↗ Walk on that way (about 6h)
+  5. → Walk on that way (about 12h)
+  6. ↘ Walk on that way (about 2h)
+  7. ↙ Walk on that way (about 7h)
+  8. ↖ Walk on that way (about 10h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2h): as you always do
+  3. Stroll (about 2.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3.5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the southeast (stroll).
+    0:00  Southeast, across the taiga (4h 38m). You are exhausted. Every step is an effort. You pick oqduo trees as you go, and eat. You see oqduo trees, ithath towers, nui moss died back, qee weed.
+    4:38  You stop: something off the path catches your eye. In all, 4h 38m.
+[Day 6, hour 27 of 40, winter, bitter cold | Xiffui | Health 7/14 | Attention 6/4 | fed, exhausted | 52 days left]
+You walk under a roof of oqduo trees, stiff with frost. Here and there you see nui moss. The white sun Eqoi is a smear behind the clouds. Snow falls, tinted the colour of the sky. You can make out nothing further from here.
+
+== SOLVE ==
+[Something off the path]
+Something catches the light a little way off the path.
+  1. Search for it (2h) [Perception, poor odds]
+  2. Leave it
+  3. Save
+  4. Save and quit
+> 2
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of nui moss (+5 food, unknown), Material: nui moss leaves (toxic 9, absorbent 8, glowing 7, buoyant 5, insulating 5) and Food: handful of oqduo trees (+4 food). Take one thing, or nothing.
+  1. Take: [common] Food: handful of nui moss (+5 food, unknown)
+  2. Take: [common] Material: nui moss leaves (toxic 9, absorbent 8, glowing 7, buoyant 5, insulating 5)
+  3. Take: [common] Food: handful of oqduo trees (+4 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the nui moss leaves, or leave it?
+
+[Your pack is full]
+You found: nui moss leaves (toxic 9, absorbent 8, glowing 7, buoyant 5, insulating 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the nui moss leaves here
+  2. Take it, leave the daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  3. Take it, leave the sturdy bedroll (+5 energy when sleeping outdoors)
+  4. Take it, leave the sturdy snare (+24% to find food when foraging)
+  5. Take it, leave the masterwork lantern (+5 sight at night)
+  6. Save
+  7. Save and quit
+> 1
+You leave the nui moss leaves where you found it.
+
+== CHOOSE ==
+[Day 6, hour 27 of 40, winter, bitter cold | Xiffui | Health 7/14 | Attention 6/4 | fed, exhausted | 52 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqduo trees, somewhere within 16h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↖ Go back to the oqduo trees (about 3h)
+  2. ← Walk to the ruin of Nifothnoth (about 9h)
+  3. ↑ Walk on that way (about 9h)
+  4. ↗ Walk on that way (about 4h)
+  5. → Walk on that way (about 7h)
+  6. ↘ Walk on that way (about 6h)
+  7. ↓ Walk on that way (about 16h)
+  8. ↙ Walk on that way (about 20h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the southeast (stroll).
+    0:00  Southeast, across the taiga (4h 38m). You pick oqduo trees as you go, and eat. You see oqduo trees, oqid sponges, nui moss died back, qee weed.
+    4:38  Spent, you lie down under the trees, rolled in your bedroll, and sleep 10 hours. (10h)
+   14:38  Southeast, across the taiga (4h 38m). You pick oqduo trees as you go, and eat.
+   19:16  You reach the land to the southeast. In all, 19h 16m (9h 16m on foot, 10h resting). You had thought it would take about 8h.
+[Day 7, hour 6 of 40, winter, bitter cold | Xiffui | Health 7/14 | Attention 6/6 | fed, rested | 51 days left]
+The oqduo trees are dark shapes around you. Night has fallen; you can barely see. Nearby, more oqduo trees spread to the north, the south and the west. A short walk away, red hills loom to the west.
+
+== SOLVE ==
+[Oqduo trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather oqduo trees
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind the daonad lichen caps on the daonad lichen caps (3h) [Endurance, poor odds]
+  2. Save
+  3. Save and quit
+> 1
+(Endurance roll 1: epic failure)
+It slips, snaps and lays your hand open; what you were working is ruined.
+(-3 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of oqduo trees (+4 food), Material: oqduo trees veins (soft 6, insulating 6, warm 6, nutritious 6, hard 4) and Food: handful of nui moss (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Food: handful of oqduo trees (+4 food)
+  2. Take: [common] Material: oqduo trees veins (soft 6, insulating 6, warm 6, nutritious 6, hard 4)
+  3. Take: [common] Food: handful of nui moss (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the oqduo trees veins.
+
+== CHOOSE ==
+[Day 7, hour 9 of 40, winter, bitter cold | Xiffui | Health 4/14 | Attention 6/6 | fed, rested | 51 days left]
+Around you, nothing has changed. The white sun Eqoi is rising, and the bruised purple sky burns at the edges.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqduo trees, somewhere within 16h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↖ Go back to the oqduo trees (about 5h)
+  2. ← Walk to the ruin of Nifothnoth (about 18h)
+  3. ↑ Walk on that way (about 1.5h)
+  4. ↗ Walk on that way (about 8h)
+  5. → Walk on that way (about 4h)
+  6. ↘ Walk on that way (about 26h)
+  7. ↓ Walk on that way (about 6h)
+  8. ↙ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the northeast (crawl).
+    0:00  Northeast, across the taiga (6h 25m). You are getting tired. You see oqduo trees, oqid sponges, nui moss died back, ithof flowers died back.
+    6:25  Northeast, across the taiga (6h 25m). You are exhausted. Every step is an effort.
+   12:50  You reach the land to the northeast. In all, 12h 50m. You had thought it would take about 14h.
+[Day 7, hour 22 of 40, winter, bitter cold | Xiffui | Health 4/14 | Attention 6/4 | fed, exhausted | 50 days left]
+You stand among oqid sponges, stiff with frost. Between them grow ithof flowers. A rain of tiny glass beads patters on the ground. The white sun Eqoi and the white sun Thietheq are up in the bruised purple sky, and every shape casts 2 shadows. The oqid sponges have curled tight against the frost. Close by, more oqid sponges stretch to the north and the east, oqduo trees spread to the southwest, and red hills rise to the southeast.
+
+== SOLVE ==
+[Oqid sponges]
+What do you do here?
+  1. Work on what you carry
+  2. Gather oqid sponges
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind the daonad lichen caps on the daonad lichen caps (3h) [Endurance, poor odds]
+  2. Make a bedroll from the oqduo trees veins (4h) [Craft, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Craft roll 12: success)
+You make a plain bedroll: +3 energy when sleeping outdoors.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: ithof flowers seed-heads (scented 7, pigmented 6, sweet 6, hard 5, waterproof 4), Material: oqid sponges spines (absorbent 8, glowing 6, waterproof 5, dense 5, fermentable 5) and Discovery: whether the oqid sponges are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Material: ithof flowers seed-heads (scented 7, pigmented 6, sweet 6, hard 5, waterproof 4)
+  2. Take: [uncommon] Material: oqid sponges spines (absorbent 8, glowing 6, waterproof 5, dense 5, fermentable 5)
+  3. Take: [uncommon] Discovery: whether the oqid sponges are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the ithof flowers seed-heads, or leave it?
+
+[Your pack is full]
+You found: ithof flowers seed-heads (scented 7, pigmented 6, sweet 6, hard 5, waterproof 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the ithof flowers seed-heads here
+  2. Take it, leave the daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  3. Take it, leave the sturdy bedroll (+5 energy when sleeping outdoors)
+  4. Take it, leave the sturdy snare (+24% to find food when foraging)
+  5. Take it, leave the masterwork lantern (+5 sight at night)
+  6. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  7. Save
+  8. Save and quit
+> 1
+You leave the ithof flowers seed-heads where you found it.
+
+== CHOOSE ==
+[Day 7, hour 26 of 40, winter, bitter cold | Xiffui | Health 4/14 | Attention 6/4 | fed, exhausted | 50 days left]
+Around you, nothing has changed. The far sun Xeth rises: a point of light too bright to look at. The bruised purple sky is hidden behind cloud. Snow falls, tinted the colour of the sky.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqid sponges, somewhere within 20h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↙ Go back to the oqduo trees (about 12h)
+  2. ← Walk to the ruin of Nifothnoth (about 32h)
+  3. ↑ Walk on that way (about 9h)
+  4. ↗ Walk on that way (about 14h)
+  5. → Walk on that way (about 3h)
+  6. ↘ Walk on that way (about 2h)
+  7. ↓ Walk on that way (about 11h)
+  8. ↖ Walk on that way (about 1h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2h): as you always do
+  3. Stroll (about 2.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3.5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southeast (crawl).
+    0:00  Southeast, across the hills (5h 57m). You see meq grass died back, imeu moss, etu plants, omod bushes.
+    5:57  Spent, you lie down in the lee of a rock, rolled in your bedroll, and sleep 10 hours. (10h)
+   15:57  Southeast, across the hills (8h 16m). Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   24:14  You reach the land to the southeast. In all, 24h 14m (14h 14m on foot, 10h resting). You had thought it would take about 3.5h.
+[Day 8, hour 10 of 40, winter, bitter cold | Xiffui | Health 4/13 | Attention 6/6 | hungry, rested | 49 days left]
+The ground tilts under you: red stone, loose and sharp, with meq grass in the cracks. Here and there you see daonad lichen. The white sun Eqoi is rising, and the bruised purple sky burns at the edges. The meq grass have curled tight against the frost. Nearby, oqid sponges spread to the north, the east and the west, and red hills stand to the south. A little further, oqduo trees stretch to the south.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather daonad lichen
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of imeu moss [Smell, even odds]
+  2. Taste the handful of meq grass [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 11: neutral)
+Too hungry to wait, you eat some daonad lichen. They stay down.
+(+4 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: daonad lichen caps (dense 8, pigmented 8, hard 7, bitter 6, scented 6), Material: meq grass spines (elastic 7, fermentable 6, toxic 6, corrosive 6, bitter 5) and Material: daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5). Take one thing, or nothing.
+  1. Take: [rare] Material: daonad lichen caps (dense 8, pigmented 8, hard 7, bitter 6, scented 6)
+  2. Take: [uncommon] Material: meq grass spines (elastic 7, fermentable 6, toxic 6, corrosive 6, bitter 5)
+  3. Take: [uncommon] Material: daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the daonad lichen caps, or leave it?
+
+[Your pack is full]
+You found: daonad lichen caps (dense 8, pigmented 8, hard 7, bitter 6, scented 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the daonad lichen caps here
+  2. Take it, leave the daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  3. Take it, leave the sturdy bedroll (+5 energy when sleeping outdoors)
+  4. Take it, leave the sturdy snare (+24% to find food when foraging)
+  5. Take it, leave the masterwork lantern (+5 sight at night)
+  6. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  7. Save
+  8. Save and quit
+> 1
+You leave the daonad lichen caps where you found it.
+
+== CHOOSE ==
+[Day 8, hour 12 of 40, winter, bitter cold | Xiffui | Health 4/14 | Attention 6/6 | fed, rested | 49 days left]
+Around you, nothing has changed. The white sun Thietheq rises, just ahead of Eqoi. The white sun Eqoi is a smear behind the clouds. A thick fog swallows the land.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the hills, somewhere within 22h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↖ Go back to the oqid sponges (about 3.5h)
+  2. → Enter the oqid sponges (about 4h)
+  3. ← Enter the oqid sponges (about 7h)
+  4. ↓ Enter the oqduo trees (about 4h)
+  5. ↑ Enter the oqid sponges (about 8h)
+  6. ← Walk to the ruin of Nifothnoth (about 8h)
+  7. ↗ Walk on that way (about 12h)
+  8. ↘ Walk on that way (about 3.5h)
+  9. ↙ Walk on that way (about 3h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 11
+
+[Pack 6/6, food bag 6/6 | fed, rested | Health 4]
+In your pack:
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - handful of imeu moss (+5 food, unknown)
+  - handful of meq grass (+5 food, unknown)
+  - handful of imeq bushes (+3 food, unknown)
+  - handful of omod bushes (+3 food, unknown)
+  - handful of daonad lichen (+4 food, unknown)
+  - handful of ixuf moss (+5 food, unknown)
+  - sturdy bedroll (+5 energy when sleeping outdoors)
+  - sturdy snare (+24% to find food when foraging)
+  - masterwork lantern (+5 sight at night)
+  - plain bedroll (+3 energy when sleeping outdoors)
+  1. Eat the handful of imeu moss
+  2. Eat the handful of meq grass
+  3. Eat the handful of imeq bushes
+  4. Eat the handful of omod bushes
+  5. Eat the handful of daonad lichen
+  6. Eat the handful of ixuf moss
+  7. Hold the masterwork lantern
+  8. Throw away the daonad lichen caps
+  9. Throw away the daonad lichen caps
+  10. Throw away the handful of imeu moss
+  11. Throw away the handful of meq grass
+  12. Throw away the handful of imeq bushes
+  13. Throw away the handful of omod bushes
+  14. Throw away the handful of daonad lichen
+  15. Throw away the handful of ixuf moss
+  16. Throw away the sturdy bedroll
+  17. Throw away the sturdy snare
+  18. Throw away the masterwork lantern
+  19. Throw away the plain bedroll
+  20. Close the pack
+  21. Save
+  22. Save and quit
+> 20
+
+== CHOOSE ==
+[Day 8, hour 12 of 40, winter, bitter cold | Xiffui | Health 4/14 | Attention 6/6 | fed, rested | 49 days left]
+Around you, nothing has changed. The white sun Thietheq rises, just ahead of Eqoi. The white sun Eqoi is a smear behind the clouds. A thick fog swallows the land.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the hills, somewhere within 22h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↖ Go back to the oqid sponges (about 3.5h)
+  2. → Enter the oqid sponges (about 4h)
+  3. ← Enter the oqid sponges (about 7h)
+  4. ↓ Enter the oqduo trees (about 4h)
+  5. ↑ Enter the oqid sponges (about 8h)
+  6. ← Walk to the ruin of Nifothnoth (about 8h)
+  7. ↗ Walk on that way (about 12h)
+  8. ↘ Walk on that way (about 3.5h)
+  9. ↙ Walk on that way (about 3h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3.5h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southeast (crawl).
+    0:00  Southeast, across the taiga (6h 25m). Your stomach growls. You need to eat soon. You are getting tired. Hungry, but all the food you carry is food you are not sure of. You leave it be. You see oqid sponges, oqduo trees, ithof flowers died back, nui moss died back.
+    6:25  Southeast, across the taiga (6h 25m). You are exhausted. Every step is an effort. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   12:50  You reach the land to the southeast. In all, 12h 50m. You had thought it would take about 6h.
+[Day 8, hour 25 of 40, winter, freezing | Xiffui | Health 4/13 | Attention 6/4 | hungry, exhausted | 48 days left]
+You walk under a roof of oqid sponges, stiff with frost. Here and there you see ithof flowers. The white sun Eqoi is a smear behind the clouds. Snow falls, tinted the colour of the sky. The oqid sponges have curled tight against the frost. You can make out nothing further from here.
+
+== SOLVE ==
+[Oqid sponges]
+What do you do here?
+  1. Work on what you carry
+  2. Gather oqid sponges
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of imeu moss [Smell, even odds]
+  2. Taste the handful of meq grass [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 12: neutral)
+Too hungry to wait, you eat some oqid sponges. They stay down.
+(+4 food)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of oqid sponges (+4 food), Discovery: whether the ithof flowers are safe to eat and Material: ithof flowers seed-heads (scented 6, pigmented 5, sweet 5, hard 4, waterproof 3). Take one thing, or nothing.
+  1. Take: [common] Food: handful of oqid sponges (+4 food)
+  2. Take: [common] Discovery: whether the ithof flowers are safe to eat
+  3. Take: [common] Material: ithof flowers seed-heads (scented 6, pigmented 5, sweet 5, hard 4, waterproof 3)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the ithof flowers seed-heads, or leave it?
+
+[Your pack is full]
+You found: ithof flowers seed-heads (scented 6, pigmented 5, sweet 5, hard 4, waterproof 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the ithof flowers seed-heads here
+  2. Take it, leave the daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  3. Take it, leave the sturdy bedroll (+5 energy when sleeping outdoors)
+  4. Take it, leave the sturdy snare (+24% to find food when foraging)
+  5. Take it, leave the masterwork lantern (+5 sight at night)
+  6. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  7. Save
+  8. Save and quit
+> 1
+You leave the ithof flowers seed-heads where you found it.
+
+== CHOOSE ==
+[Day 8, hour 27 of 40, winter, freezing | Xiffui | Health 4/14 | Attention 6/4 | fed, exhausted | 48 days left]
+Around you, nothing has changed. The far sun Xeth rises: a point of light too bright to look at. The white sun Eqoi is a smear behind the clouds. Snow falls, tinted the colour of the sky.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqid sponges, somewhere within 24h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↖ Go back to the hills (about 5h)
+  2. ← Walk to the ruin of Nifothnoth (about 2 days)
+  3. ↑ Walk on that way (about 5h)
+  4. ↗ Walk on that way (about 2.5h)
+  5. → Walk on that way (about 2h)
+  6. ↘ Walk on that way (about 12h)
+  7. ↓ Walk on that way (about 3.5h)
+  8. ↙ Walk on that way (about 16h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 6/6 | fed, exhausted | Health 4]
+In your pack:
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - daonad lichen caps (dense 7, pigmented 7, hard 6, bitter 5, scented 5)
+  - handful of imeu moss (+5 food, unknown)
+  - handful of meq grass (+5 food, unknown)
+  - handful of imeq bushes (+3 food, unknown)
+  - handful of omod bushes (+3 food, unknown)
+  - handful of daonad lichen (+4 food, unknown)
+  - handful of ixuf moss (+5 food, unknown)
+  - sturdy bedroll (+5 energy when sleeping outdoors)
+  - sturdy snare (+24% to find food when foraging)
+  - masterwork lantern (+5 sight at night)
+  - plain bedroll (+3 energy when sleeping outdoors)
+  1. Eat the handful of imeu moss
+  2. Eat the handful of meq grass
+  3. Eat the handful of imeq bushes
+  4. Eat the handful of omod bushes
+  5. Eat the handful of daonad lichen
+  6. Eat the handful of ixuf moss
+  7. Hold the masterwork lantern
+  8. Throw away the daonad lichen caps
+  9. Throw away the daonad lichen caps
+  10. Throw away the handful of imeu moss
+  11. Throw away the handful of meq grass
+  12. Throw away the handful of imeq bushes
+  13. Throw away the handful of omod bushes
+  14. Throw away the handful of daonad lichen
+  15. Throw away the handful of ixuf moss
+  16. Throw away the sturdy bedroll
+  17. Throw away the sturdy snare
+  18. Throw away the masterwork lantern
+  19. Throw away the plain bedroll
+  20. Close the pack
+  21. Save
+  22. Save and quit
+> 20
+
+== CHOOSE ==
+[Day 8, hour 27 of 40, winter, freezing | Xiffui | Health 4/14 | Attention 6/4 | fed, exhausted | 48 days left]
+Around you, nothing has changed. The far sun Xeth rises: a point of light too bright to look at. The white sun Eqoi is a smear behind the clouds. Snow falls, tinted the colour of the sky.
+GOAL: Bring water to Leibleidbo through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the east of the oqduo trees; you do not know where). Ways: Taste a little of each, and wait [Smell, fair].
+  Find something healing, to taste a little of each, and wait. Word is that you could trade for fermented roots in Dedu, or take the slime of a spiral-shelled lurcher; anything like it will do.
+You are not sure where you are: the oqid sponges, somewhere within 24h of where you think. The last place you were sure of was the ruin of Nifothnoth.
+  1. ↖ Go back to the hills (about 5h)
+  2. ← Walk to the ruin of Nifothnoth (about 2 days)
+  3. ↑ Walk on that way (about 5h)
+  4. ↗ Walk on that way (about 2.5h)
+  5. → Walk on that way (about 2h)
+  6. ↘ Walk on that way (about 12h)
+  7. ↓ Walk on that way (about 3.5h)
+  8. ↙ Walk on that way (about 16h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 22h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southeast (crawl).
+    0:00  Southeast, across the taiga (6h 25m). Your stomach growls. You need to eat soon. Hungry, but all the food you carry is food you are not sure of. You leave it be. You see 8 two-headed flitters, oqduo trees, oqid sponges, ithof flowers died back, nui moss died back.
+    6:25  Spent, you lie down under the trees, rolled in your bedroll, and sleep 10 hours. (10h)
+   16:25  Southeast, across the forest (8h 55m). You are starving. Your strength is going. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   25:19  You reach the land to the southeast. In all, 25h 19m (15h 19m on foot, 10h resting). You had thought it would take about 22h.
+[Day 9, hour 12 of 40, winter, cold | Xiffui | Health 3/13 | Attention 6/6 | starving, rested | 47 days left]
+You walk under a roof of mid trees. Here and there you see oduq clover. The white sun Thietheq rises, just ahead of Eqoi. The white sun Eqoi and the white sun Thietheq are up in the bruised purple sky, and every shape casts 2 shadows. The mid trees have opened wide to the light. Around you, more mid trees spread to the east and the south, oqid sponges spread to the north, and imeu moss stretch to the southeast. Also, ithath towers spread to the southwest, and a road leads away to the east and the south.
+
+== SOLVE ==
+[Mid trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather mid trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of imeu moss [Smell, even odds]
+  2. Taste the handful of meq grass [Smell, even odds]
+  3. Forage along the way (2h) [Smell, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 2: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+(-3 health) (-1 energy)
+It is too much. You fall and do not get up.
+Your journey on this planet is over.
+DONE saga level 0 closed [] ending None title None over True day 9
+
+=== Encyclopedia at the end of the run ===
+* Amoq lichen: Papery silver rock-blisters; their leaves spark when you brush them. Grows in: hills, mountain.
+* Daonad lichen: Knobbled violet glass-lichen; their caps smell of hot metal. Grows in: hills, mountain. Good to eat.
+* Etu plants: Waxy pink bottle-plants; their caps taste of pepper on the air. Grows in: grassland, hills.
+* Fuenaf grass: Velvety pink filaments; their caps are covered in fine, stinging hairs. Grows in: forest, grassland, jungle.
+* Fufith trees: Papery rust-red fan-trees; their veins are cold as ice. Grows in: forest, jungle, taiga.
+* Imeq bushes: Papery blue salt-bushes; their stems rattle like dry bones. Grows in: hills.
+* Imeu moss: Brittle black jelly-moss; their caps curl away from your hand. Grows in: hills, swamp.
+* Ithath towers: Rubbery violet coral towers; their veins hum when the wind drops. Grows in: forest, jungle, taiga. Good to eat. Seen in fruit in autumn.
+* Ithof flowers: Scaled ochre cup-flowers; their seed-heads curl away from your hand. Grows in: forest, swamp, taiga. Seen died back in winter.
+* Ixuf moss: Scaled blue crust-moss; their tips rattle like dry bones. Grows in: hills.
+* Meq grass: Rubbery bone-white wire-grass; their spines split open to show seeds like eyes. Grows in: hills, jungle, swamp. Poison: never eat it. Seen died back in winter.
+* Mid trees: Velvety scarlet web-trees; their edges click softly against each other. Grows in: forest.
+* Nifothnoth: Broken walls rise around you: you stand inside an old ruin.
+* Nueme pads: Spongy ochre float-pads; their pods crawl with tiny six-legged things. Grows in: swamp.
+* Nui moss: Spongy black bubble-moss; their leaves glow faintly in the shade. Grows in: jungle, taiga. Seen died back in winter.
+* Oduq clover: Slick amber star-clover; their roots click softly against each other. Grows in: forest, jungle.
+* Ofoth: A large stilt-legged colossus with shifting colours; aggressive; active by day and night. Its call: a roar that rolls over the land.
+* Omod bushes: Glassy black claw-bushes; their tips are warm to the touch. Grows in: grassland, hills.
+* Oqduo trees: Velvety gold rib-trees; their veins are warm to the touch. Grows in: jungle, taiga. Good to eat.
+* Oqid sponges: Scaled bone-white pillar-sponges; their spines glow faintly in the shade. Grows in: jungle, taiga. Good to eat.
+* Qee weed: Velvety scarlet ribbon-weed; their veins rattle like dry bones. Grows in: hills, taiga. Seen in fruit in autumn.
+* Qio palms: Glassy bone-white bladder-palms; their veins ooze a sweet-smelling resin. Grows in: forest, jungle.
+* The air of Qoufeatof: It smells of crushed pepper; there is nothing at all, a silence that presses on your ears.
+* Thufe: A medium tube-bodied drifter with glass scales; wary; active by night.
+* Toitath moss: Knobbled indigo vein-moss; their fronds turn slowly to follow you. Grows in: hills, peak.
+* Uthid: A medium floating drifter with shifting colours; wary; active by day. Its signs: no prints at all, only stripped treetops; its ground is marked by dung heaps at the edge of its ground. It eats imeu moss and nueme pads.
+* Xethqeu spires: Glassy blue crystal spires; their leaves hum when the wind drops. Grows in: forest.
+* Xide ferns: Hairy black frost-ferns; their caps are warm to the touch. Grows in: hills, mountain.
