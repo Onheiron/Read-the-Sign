@@ -372,3 +372,18 @@ def test_moves_name_only_what_the_description_told(build, event):
         near = [(ws.pos[0] + k * dx, ws.pos[1] + k * dy) for k in (1, 2)]
         if any(ws.world.walkable(*t) for t in near):  # land within a short walk that way: there is a move that way
             assert arrow in arrows, d
+
+
+def test_a_roll_at_a_stone_tells_what_happened():
+    ws = land(52, 9)
+    lm = next(iter(ws.world.landmarks.values()))
+    said: list[str] = []
+    ws.write = said.append
+    enc = cycle.stone_riddle(ws, lm)
+    recall, guesses = enc.options[0], [o for o in enc.options[1:] if o.label.startswith("Say")]
+    assert recall.stat == "Memory" and all(o.stat is None for o in guesses)  # picking a word is no roll
+    finds = len(ws.state.pending_finds)
+    recall.resolve(4)  # an epic success says the right word, and the stone opens
+    assert "slab slides aside" in said[-1] and len(ws.state.pending_finds) == finds + 1
+    recall.resolve(0)  # an epic failure says a wrong one
+    assert "crack runs across" in said[-1]

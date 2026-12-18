@@ -1088,25 +1088,34 @@ def stone_riddle(scene, lm) -> Encounter | None:
     r.shuffle(words)
     remember = scene.knows_people(people)
 
-    def answer(word: str):
-        def resolve(d: int):
-            if word != right:
-                scene.write(f"You say \"{word}\". Nothing happens, then a crack runs across the carving: it will not ask again.")
-                return
-            if d <= 1:
-                scene.write(f"You say \"{word}\", but you stumble over it. The stone stays silent.")
-                return
-            scene.write(f"You say \"{word}\". The carving answers with a deep hum; a slab slides aside.")
-            scene._note(f"The stone {lm.name} opened to the {c.name} word for {concept}, \"{word}\".")
-            scene.queue_find("ruin", f"riddle:{lm.name!s}", "Behind the slab lies an old hollow.", d - 2)
+    # Carlo (2026-12-18): a roll must tell what happened. Saying a word you pick is no roll: it is right or it is not.
+    # Trying to call the word to mind is the Memory roll, and the roll decides which word comes out.
+    def say(word: str, d: int) -> None:
+        if word != right:
+            scene.write(f"You say \"{word}\". Nothing happens, then a crack runs across the carving: it will not ask again.")
             return
+        scene.write(f"You say \"{word}\". The carving answers with a deep hum; a slab slides aside.")
+        scene._note(f"The stone {lm.name} opened to the {c.name} word for {concept}, \"{word}\".")
+        scene.queue_find("ruin", f"riddle:{lm.name!s}", "Behind the slab lies an old hollow.", d - 2)
 
-        return resolve
+    def recall(d: int) -> None:
+        if d >= 2:
+            scene.write(f"The {c.name} word comes back to you." if d < 4 else
+                        f"You hear it as the {c.name} say it, and the carving's script reads clearly now.")
+            say(right, d)
+        elif d == 1:
+            scene.write("Nothing comes. You do not dare to guess, and the stone stays silent.")
+        else:
+            wrong_word = next(w for w in words if w != right)
+            scene.write("A word comes to you, sure as anything.")
+            say(wrong_word, d)
 
-    opts = []
-    for wd in words:
+    opts = [Option(f"Call their word for \"{concept}\" to mind", "Memory", recall, 4 if remember else 0,
+                   "you have been among them" if remember else "")]
+    for wd in words:  # a guess: no roll, and walking off with a guess gives a poorer find
         hint = remember and wd == right
-        opts.append(Option(f"Say \"{wd}\"", "Memory", answer(wd), 4 if hint else 0, "you have heard it" if hint else ""))
+        opts.append(Option(f"Say \"{wd}\"" + (" (you have heard it)" if hint else ""), None,
+                           lambda d, wd=wd: say(wd, 2), idle=True))
     opts.append(Option("Leave the stone alone", None, lambda d: None, idle=True))
     return Encounter(f"The stone {lm.name}", f"Under the carving, in the {c.name} script, a single word is asked for: "
                                              f"their word for \"{concept}\".", opts, kind="lore")
