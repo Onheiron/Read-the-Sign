@@ -1,20 +1,16 @@
-"""The run's quest as 21 steps (feature flag "saga"): 7 stages of small, big and hard, like Balatro's blinds.
+"""The run's quest as the tree it really is (Carlo, 2026-12-18: "no thread, I do not know why I go there, what to expect,
+how it helps"). The goal is a problem the planet produced (questgen); it has ways to solve it, and each way may need
+things first: a material (something sticky and tough-fibred), a people's trust, a beast's lair found, a river crossed.
+Those are the steps, each with its own ways. Nothing is there to fill a count.
 
-The graph is directional: 21 levels in a row, two or three nodes on each, edges only forward; some
-nodes are reached from more than one parent. A node is a *problem* at a place: a beast in the way,
-a people that will not trust you, a river to cross, a poisoned well, or the goal itself. Its ways
-(the questgen HOWs of that WHAT) are the approaches you can try when you stand there:
-- a way that needs a material (something scented, sharp, buoyant...) shows only if you carry one
-  that has it: "Mask your smell from the strider with the sheo leaves";
-- a way that needs another problem solved first (trust, a lair found) shows once it is;
-- a last "try it anyway" way is always there, harder.
-A failed way is closed for good; a node with every way closed is closed. If no node ahead is left
-open, the run is lost. The last node is the goal.
+- A way can be tried once all it needs is done, where the step is ("Try it anyway" skips the needs, harder).
+- A failed way is closed for good (an epic failure hurts too). A step with every way closed is lost, and so is every
+  way that needed it. When the goal has no way left, the run is lost.
+- Every try says what is at stake: *critical* if failing it leaves no way to the goal, else what is left.
+- How hard a way is (easy, fair, hard, very hard) comes from the problem, and your odds from your stats.
+- A material step is done the moment you carry something that fits, however you came by it.
 
-You learn of a node, and why it matters, from the one before: solving a step tells you what it
-opened up ("Now you know: ..."), with word of what would help ("something strong-smelling").
-Materials are not steps: you gather, hunt, trade or build them at places, and they open the ways
-that need them.
+The tree is pruned so it stays readable: two ways a step at most, three steps deep, the same need met once.
 """
 
 from __future__ import annotations
@@ -27,20 +23,12 @@ from . import marks, questgen, rng
 from .fauna import Species
 from .world import World
 
-CYCLES = 7
-TIERS = ["small", "big", "critical"]
-WIDTH = {"small": 3, "big": 2, "critical": 2}
-BASE_DC = {"small": 12, "big": 15, "critical": 17}
+DEPTH = 3  # how deep the tree of steps goes below the goal
+WAYS = 2  # ways a step keeps at most (and "Try it anyway")
 ANYWAY = 4  # how much harder the "try it anyway" way is
-REWARD = {1: "village", 2: "village", 3: "ruin", 4: "ruin", 5: "ruin", 6: "large_creature", 7: "large_creature"}
-TWISTS = [
-    ("night", "It can only be done after dark.", {}),
-    ("proud", "They will not be bought: Presence -2.", {"Presence": -2}),
-    ("bare", "No tool helps you here.", {}),
-    ("watched", "Every eye is on you: Stealth -2.", {"Stealth": -2}),
-    ("thin", "The air is thin and the way is steep: Vigor -2.", {"Vigor": -2}),
-    ("riddle", "Nothing is what it seems: Perception -2.", {"Perception": -2}),
-]
+GOAL_HARDER = 2
+REWARD = {1: "ruin", 2: "village", 3: "village"}  # the card a step solved at this depth earns
+
 # What a material property is good for, as people would put it
 PROP_WORD = {"sticky": "something sticky", "fibrous": "strong fibres", "hard": "something hard", "sharp": "something sharp",
              "buoyant": "something that floats", "waterproof": "something that keeps water out",
@@ -54,66 +42,6 @@ ADJ = {"sticky": "sticky", "fibrous": "tough-fibred", "hard": "hard", "sharp": "
        "cold": "cold", "soft": "soft", "absorbent": "able to soak up water", "elastic": "stretchy"}
 KIND_TIER = {"have": "small", "past": "critical", "trust": "critical", "well": "critical", "cross": "big", "lair": "big", "know": "small",
              "range": "big", "journey": "big"}
-_ALT_TEXT = {"Vigor": "Force your way through", "Agility": "Do it quick and light", "Perception": "Watch and pick your moment",
-             "Intellect": "Think it through first", "Presence": "Talk your way through", "Luck": "Trust your luck",
-             "Attention": "Take it slowly, step by step", "Stealth": "Do it unseen"}
-
-
-@dataclass
-class Way:
-    text: str
-    stat: str
-    needs: list[tuple] = field(default_factory=list)  # questgen keys: ("have", (prop, n)...), ("trust", p), ...
-    harder: int = 0
-    reasons: list[str] = field(default_factory=list)  # why a material is needed, as you would see it on the spot
-
-
-@dataclass
-class Node:
-    id: int
-    level: int
-    text: str
-    pos: tuple[int, int] | None
-    ways: list[Way] = field(default_factory=list)
-    key: tuple = ()  # the questgen WHAT key it answers: ("past", "s3"), ...
-    purpose: str = ""  # what it serves, in the quest's own words
-    clue: str = ""  # how you hear of it, with word of what would help
-    about: str = ""  # the clue without the step's own name: what you know of it (the journal's tree names it already)
-    twist: str = ""
-    twist_text: str = ""
-    malus: dict[str, int] = field(default_factory=dict)
-    children: list[int] = field(default_factory=list)
-    beasts: list[str] = field(default_factory=list)  # a material step: species whose bodies would do
-
-    @property
-    def cycle(self) -> int:
-        return self.level // 3 + 1
-
-    @property
-    def tier(self) -> str:
-        return TIERS[self.level % 3]
-
-    @property
-    def dc(self) -> int:
-        return BASE_DC[self.tier] + (self.cycle - 1) * 2 // 3
-
-    @property
-    def stat(self) -> str:
-        return self.ways[0].stat
-
-
-@dataclass
-class Saga:
-    goal_text: str
-    why: str
-    nodes: dict[int, Node]
-    first: list[int]  # the nodes open at landing (level 0)
-    goal: int
-    problem: object = None  # questgen.Problem: the stake, the ending, the title
-
-    def level(self, n: int) -> list[Node]:
-        return [x for x in self.nodes.values() if x.level == n]
-
 
 def _hud() -> bool:
     from . import game as game_mod
@@ -141,38 +69,6 @@ def _sources(q, w) -> str:
     said = " Word is that you could " + ", or ".join(marks.uncap(t) for t in texts) + "; anything like it will do."
     return re.sub(r"\ba ([aeiou])", r"an \1", said)
 
-
-def _filler(world: World, species: list[Species], r) -> list[dict]:
-    """Problems the planet offers on its own, when the quest graph runs short."""
-    out = []
-
-    def add(text, stat, alt, pos, purpose, clue):
-        out.append({"text": text, "ways": [Way(text, stat), Way(_ALT_TEXT[alt], alt, harder=2)], "pos": pos,
-                    "key": ("filler", text), "purpose": purpose, "clue": clue, "about": clue})
-
-    for lm in world.landmarks.values():
-        if lm.kind in ("village", "town"):
-            add(f"Win a hearing in {lm.name}", "Presence", "Intellect", lm.pos, "so its people will stand with you",
-                f"The elders of {lm.name} could open doors for you, if they hear you out.")
-        elif lm.kind == "ruin":
-            add(f"Search the halls of {lm.name}", "Perception", "Attention", lm.pos, "for what the old builders knew",
-                f"The old halls of {lm.name} may hold something of use.")
-        elif lm.kind == "stone":
-            add(f"Read the stone {lm.name}", "Intellect", "Perception", lm.pos, "for the old words carved on it",
-                f"The stone {lm.name} is carved with words nobody reads any more.")
-    for river in world.rivers:
-        mid = river.path[len(river.path) // 2]
-        add(f"Cross the {river.name} where it runs wide", "Agility", "Vigor", mid, "to reach the far bank",
-            f"The {river.name} runs wide across the land; the way goes on from the far bank.")
-    from .cycle import place_fauna
-
-    homes = {h.species: h.home for h in place_fauna(world, species)}
-    for s in species[:6]:
-        if s.id != "machine" and s.temperament != "aggressive" and s.id in homes:
-            add(f"Track the {s.short()} herds to their grounds", "Perception", "Stealth", homes[s.id],
-                "to learn the land they graze", f"The {s.short()} herds know the land better than anyone.")
-    r.shuffle(out)
-    return out
 
 
 # What a failed attempt looks like, by the stat it tested (Carlo: "It failed" says nothing)
@@ -209,8 +105,60 @@ EPIC_TEXT = {
 }
 
 
+
+
+@dataclass
+class Way:
+    text: str
+    stat: str
+    needs: list[int] = field(default_factory=list)  # the steps it needs done first
+    dc: int = 16
+    reasons: list[str] = field(default_factory=list)  # why it needs them, as you would hear it
+    anyway: bool = False
+
+
+@dataclass
+class Node:
+    id: int
+    key: tuple
+    text: str
+    about: str  # what it is, one or two sentences
+    pos: tuple[int, int] | None
+    depth: int  # 0: the goal
+    ways: list[Way] = field(default_factory=list)
+    serves: list[tuple[int, int]] = field(default_factory=list)  # (node, way) it is needed by
+    purpose: str = ""  # what it is for, in a few words: "to catch it in a net"
+    sources: str = ""  # a material step: where such a thing might come from
+    beasts: list[str] = field(default_factory=list)  # a material step: species whose bodies would do
+
+    @property
+    def tier(self) -> str:  # how heavy an epic failure is
+        return "critical" if self.depth <= 1 else "small"
+
+    @property
+    def material(self) -> bool:
+        return self.key[0] == "have"
+
+
+@dataclass
+class Saga:
+    goal_text: str
+    why: str
+    nodes: dict[int, Node]
+    goal: int
+    problem: object = None  # questgen.Problem: the stake, the ending, the title
+
+
+def difficulty(dc: int) -> str:
+    return "easy" if dc <= 15 else "fair" if dc <= 17 else "hard" if dc <= 19 else "very hard"
+
+
+def _dc(how_dc: int) -> int:
+    return 11 + 2 * how_dc
+
+
 def _somewhere(world: World, anchor, r, prev=()) -> tuple[int, int]:
-    """A place for a problem the quest left placeless, out on the land near where things are happening."""
+    """A place for a step the quest left placeless, out on the land near where things are happening."""
     ring = [(x, y) for y in range(world.height) for x in range(world.width)
             if world.walkable(x, y) and 4 <= math.dist((x, y), anchor) <= 9 and (x, y) not in prev]
     return r.choice(ring) if ring else world.start
@@ -219,228 +167,177 @@ def _somewhere(world: World, anchor, r, prev=()) -> tuple[int, int]:
 def generate(world: World, species: list[Species], event_seed: int, done: frozenset = frozenset()) -> Saga:
     q = questgen.generate(world, species, event_seed, done)
     r = rng.stream(event_seed, "saga")
-    root = q.whats[q.root]
-    what_of = {hid: w for w in q.whats.values() for hid in w.hows}
-    parent = {b.what: h for h in q.hows.values() for b in h.buts if b.what}  # the HOW a WHAT serves
-    place = getattr(q.problem, "place", "") or ""  # the goal's place: what "it" means in its ways
-
-    def purpose_of(w) -> str:
-        """What a problem is for: the first step up the graph that is not just getting a material."""
-        seen = set()
-        while w.id in parent and w.id not in seen:
-            seen.add(w.id)
-            up = parent[w.id]
-            if what_of[up.id].key[0] != "have":
-                text = up.text
-                if what_of[up.id].id == q.root and place:
-                    text = re.sub(r"\bit\b", place, text, count=1)
-                elif up.act.target and re.match(r"\w+ it\b", text):  # "Hunt it down": say what "it" is
-                    text = re.sub(r"\bit\b", up.act.target, text, count=1)
-                return f"to {marks.uncap(text)}"
-            w = what_of[up.id]
-        return f"to {marks.uncap(root.text)}"
-
-    def low(text: str) -> str:
-        return marks.uncap(text)
-
-    def chain_of(w) -> str:
-        """Carlo: say why a step matters, all the way up to the goal. "Why: dig a new well upstream, to clean the poisoned
-        well of Naaduereb (the violet web-tree edges ... seeped into its water); that wins the trust of the Sheyyay; ..."."""
-        links, seen = [], set()
-        while w.id in parent and w.id not in seen:
-            seen.add(w.id)
-            up = parent[w.id]
-            w = what_of[up.id]
-            if w.key[0] == "have":
-                continue
-            how = up.text
-            if w.id == q.root and place:
-                how = re.sub(r"\bit\b", place, how, count=1)
-            elif up.act.target and re.match(r"\w+ it\b", how):
-                how = re.sub(r"\bit\b", up.act.target, how, count=1)
-            cause = f" ({low(w.why.rstrip('.'))})" if w.key[0] in ("well", "fever", "beast", "cold", "famine", "bell", "bridge",
-                                                                   "flooded", "dark") and w.why else ""
-            links.append((low(how), f"{low(w.text)}{cause}"))
-        if not links:
-            return ""
-        out = f" Why: that would let you {links[0][1]}"
-        for how, what in links[1:]:
-            out += f"; then you could {how}, to {what}"
-        return out + "."
-
-    def ways_of(w) -> list[Way]:
-        out, seen = [], set()
-        for hid in w.hows:
-            h = q.hows[hid]
-            if h.text not in seen:
-                seen.add(h.text)
-                reasons = [_first(b.text) for b in h.buts if b.what and q.whats[b.what].key[0] == "have"]
-                out.append(Way(h.text, h.stat, [q.whats[b.what].key for b in h.buts if b.what and not b.circular], reasons=reasons))
-        return out
-
-    def pos_of(w):
-        return next((q.hows[h].act.pos for h in w.hows if q.hows[h].act.pos), None)
-
-    def for_material(w) -> bool:
-        """Only there to get a material (a beast's lair for its hide): the material is the step, not this."""
-        seen = set()
-        while w.id in parent and w.id not in seen:
-            seen.add(w.id)
-            w = what_of[parent[w.id].id]
-            if w.key[0] == "have":
-                return True
-        return False
-
-    problems: dict[str, list[dict]] = {"small": [], "big": [], "critical": []}
-    for w in sorted(q.whats.values(), key=lambda w: (-w.depth, w.id)):
-        if w.id == q.root or for_material(w):
-            continue
-        purpose = purpose_of(w)
-        if w.key[0] == "have":
-            text = need_text(w.key)
-            up = parent.get(w.id)
-            reason = next((_first(b.text) for b in (up.buts if up else []) if b.what == w.id), "")
-            beasts = [q.hows[h].act.ref for h in w.hows if q.hows[h].act.verb == "defeat" and q.hows[h].act.ref]
-            problems["small"].append({"text": text, "ways": [Way(text, "Craft", [w.key])], "pos": None, "key": w.key,
-                                      "purpose": purpose, "clue": f"{text}, {purpose}.{' ' + reason if reason else ''}{chain_of(w)}{_sources(q, w)}",
-                                      "about": f"{marks.cap(purpose)}.{' ' + reason if reason else ''}{chain_of(w)}{_sources(q, w)}",
-                                      "beasts": beasts})
-            continue
-        ways = ways_of(w)
-        problems[KIND_TIER.get(w.key[0], "big")].append(
-            {"text": w.text, "ways": ways, "pos": pos_of(w), "key": w.key, "purpose": purpose,
-             "clue": f"{w.text}, {purpose}.{chain_of(w)}", "about": f"{marks.cap(purpose)}.{chain_of(w)}"})  # what it takes is seen on the spot (cycle.challenge)
-    filler = _filler(world, species, r)
-    backup = {"small": ["big", "critical"], "big": ["small", "critical"], "critical": ["big", "small"]}
+    place = getattr(q.problem, "place", "") or ""
     nodes: dict[int, Node] = {}
-    levels: list[list[int]] = []
-    anchor = world.start
-    for lv in range(CYCLES * 3):
-        prev = [nodes[i].pos for i in levels[-1] if nodes[i].pos] if levels else [world.start]
-        if levels and prev:
-            anchor = (sum(p[0] for p in prev) / len(prev), sum(p[1] for p in prev) / len(prev))
-        tier = TIERS[lv % 3]
-        if lv == CYCLES * 3 - 1:
-            ways = ways_of(root)
-            entries = [{"text": root.text, "ways": ways, "pos": pos_of(root), "key": root.key, "purpose": "",
-                        "clue": f"{root.text}: {root.why}", "about": marks.cap(root.why)}]
-        else:
-            entries = []
-            for _ in range(WIDTH[tier]):
-                if not filler:
-                    filler = _filler(world, species, r)
-                src = next((p for p in [problems[tier], *(problems[b] for b in backup[tier]), filler] if p), None)
-                if src is None:
-                    break
+    by_key: dict[tuple, int] = {}
+    homes: dict[str, tuple[int, int]] = {}
+    from .cycle import place_fauna
 
-                def score(i, src=src, prev=prev, anchor=anchor):
-                    # lean toward what lies near the last steps, never on their very spot
-                    pos = src[i]["pos"]
-                    same = pos is not None and any(math.dist(pos, p) <= 1.5 for p in prev)
-                    return (math.dist(pos, anchor) if pos else 4.0) + 0.01 * i + (100 if same else 0)
+    for h in place_fauna(world, species):
+        homes.setdefault(h.species, h.home)
 
-                near = sorted(range(len(src)), key=score)
-                entries.append(src.pop(r.choice(near[:3])))
-        ids = []
-        for e in entries:
-            first = e["ways"][0]
-            have = e["key"][0] == "have"  # solved by what you carry, wherever you are
-            anyway = [] if have else [Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, harder=ANYWAY)]
-            nid = len(nodes) + 1
-            node = Node(nid, lv, e["text"], None if have else e["pos"] or _somewhere(world, anchor, r, prev), e["ways"] + anyway,
-                        e["key"], e["purpose"], e["clue"], about=e.get("about", ""), beasts=e.get("beasts", []))
-            if node.tier == "critical":
-                tw = r.choice(TWISTS)
-                node.twist, node.twist_text, node.malus = tw[0], tw[1], dict(tw[2])
-            nodes[nid] = node
-            ids.append(nid)
-        levels.append(ids)
-    for lv in range(len(levels) - 1):
-        nxt = levels[lv + 1]
-        for nid in levels[lv]:
-            here = nodes[nid].pos
-            order = sorted(nxt, key=lambda c: (math.dist(here, nodes[c].pos) if here and nodes[c].pos else 30, c))
-            nodes[nid].children = order[:2] if len(order) > 1 else order
-        for c in nxt:
-            if not any(c in nodes[p].children for p in levels[lv]):
-                nodes[r.choice(levels[lv])].children.append(c)
-    return Saga(root.text, root.why, nodes, levels[0], levels[-1][0], q.problem)
+    def it(text: str, target: str) -> str:
+        return re.sub(r"\bit\b", target, text, count=1) if target and re.match(r"\w+ it\b", text) else text
+
+    def where(w, anchor) -> tuple[int, int] | None:
+        pos = next((q.hows[h].act.pos for h in w.hows if q.hows[h].act.pos), None)
+        if pos is not None or w.key[0] == "have":
+            return pos
+        if w.key[0] == "cross":
+            tiles = [p for p, rv in world.river_at.items() if rv.name == w.key[1]]
+            if tiles:
+                return min(tiles, key=lambda p: (math.dist(p, anchor), p))
+        if w.key[0] == "past" and w.key[1] in homes:
+            return homes[w.key[1]]
+        return _somewhere(world, anchor, r)
+
+    def build(wid: int, depth: int, path: frozenset, anchor) -> int:
+        w = q.whats[wid]
+        same = ("have", *sorted(p for p, _n in w.key[1:])) if w.key[0] == "have" else w.key  # one step for one kind of thing
+        if same in by_key:
+            old = nodes[by_key[same]]
+            if w.key[0] == "have":  # the same kind of thing asked twice: what fits both
+                need = dict(old.key[1:])
+                for p_, n_ in w.key[1:]:
+                    need[p_] = max(need.get(p_, 0), n_)
+                old.key = ("have", *sorted(need.items()))
+            return old.id
+        nid = len(nodes) + 1
+        by_key[same] = nid
+        pos = where(w, anchor)
+        about = "" if w.key[0] == "have" else re.split(r"(?<=[.!?])\s", marks.plain(w.why).strip(), maxsplit=1)[0]  # one sentence
+        if w.key[0] == "trust":  # what a people looks like is in the encyclopedia; here, why it matters
+            about = "They will not help a stranger they do not trust."
+        node = Node(nid, w.key, need_text(w.key) if w.key[0] == "have" else w.text, about, pos, depth)
+        nodes[nid] = node
+        if w.key[0] == "have":  # a thing to carry: no ways to roll, only word of where it might come from
+            node.sources = _sources(q, w)
+            node.beasts = [q.hows[h].act.ref for h in w.hows if q.hows[h].act.verb == "defeat" and q.hows[h].act.ref]
+            return nid
+        hows = [q.hows[h] for h in w.hows]
+
+        def needs_of(h):
+            return [b for b in h.buts if b.what and not b.circular and b.what not in path]
+
+        if depth >= DEPTH:  # deep enough: keep the ways that need nothing more than things to carry
+            plain = [h for h in hows if all(q.whats[b.what].key[0] == "have" for b in needs_of(h))]
+            hows = plain or hows[:1]
+        hows = sorted(hows, key=lambda h: (len(needs_of(h)), h.dc, h.id))
+        seen = set()
+        for h in hows:
+            if h.text in seen or len(node.ways) >= WAYS:
+                continue
+            seen.add(h.text)
+            text = it(h.text, place if wid == q.root else h.act.target)
+            way = Way(text, h.stat, dc=_dc(h.dc) + (GOAL_HARDER if wid == q.root else 0))
+            for b in needs_of(h):
+                if depth >= DEPTH and q.whats[b.what].key[0] != "have":
+                    continue
+                child = build(b.what, depth + 1, path | {wid}, pos or anchor)
+                if child not in way.needs and child != nid:
+                    way.needs.append(child)
+                    way.reasons.append(_first(b.text))
+            node.ways.append(way)
+        if node.ways:
+            first = node.ways[0]
+            node.ways.append(Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, dc=first.dc + ANYWAY, anyway=True))
+        return nid
+
+    goal = build(q.root, 0, frozenset(), world.start)
+    for n in nodes.values():  # who needs whom, and what for
+        for i, w in enumerate(n.ways):
+            for c in w.needs:
+                nodes[c].serves.append((n.id, i))
+    for n in nodes.values():
+        n.purpose = ", or ".join(f"to {marks.uncap(nodes[up].ways[i].text)}" for up, i in n.serves[:2])
+        if n.material:
+            n.pos = None  # a thing to carry: done wherever you get it
+    root = q.whats[q.root]
+    return Saga(root.text, root.why, nodes, goal, q.problem)
 
 
 # --- playing it ---------------------------------------------------------------------
 class SagaPlay:
-    """The saga in a run. The save keeps where you stand, the ways closed and the steps cleared."""
+    """The quest in a run. The save keeps the steps done (saga_cleared) and the ways closed (saga_closed_ways "node:way")."""
 
     def __init__(self, world: World, species: list[Species], state) -> None:
         self.world = world
         self.state = state
         self.saga = generate(world, species, state.event_seed, frozenset(state.planet_done))
-        for moved in state.saga_moved:  # problems that moved after a failed try: "you could try again there"
-            nid, x, y = (int(v) for v in moved.split(":"))
-            if nid in self.saga.nodes:
-                self.saga.nodes[nid].pos = (x, y)
 
-    @property
-    def at(self) -> int | None:
-        return self.state.saga_at or None
+    # -- the state of the tree --
+    def done(self, node: Node) -> bool:
+        return node.id in self.state.saga_cleared
+
+    def _dead(self, extra: frozenset = frozenset()) -> set[int]:
+        """The steps that can no longer be done: every way closed, or waiting on a step that is lost."""
+        closed = set(self.state.saga_closed_ways) | {f"{n}:{i}" for n, i in extra}
+        dead: set[int] = set()
+        changed = True
+        while changed:
+            changed = False
+            for n in self.saga.nodes.values():
+                if n.id in dead or self.done(n) or n.material:
+                    continue
+                if all(f"{n.id}:{i}" in closed or (not w.anyway and any(c in dead for c in w.needs)) for i, w in enumerate(n.ways)):
+                    dead.add(n.id)
+                    changed = True
+        return dead
 
     def way_closed(self, node: Node, i: int) -> bool:
-        """Failed, or waiting on a problem that can no longer be solved."""
         if f"{node.id}:{i}" in self.state.saga_closed_ways:
             return True
-        cleared = self.cleared_keys()
-        dead = {n.key for n in self.saga.nodes.values() if n.id != node.id and n.key not in cleared
-                and (n.id in self.state.saga_closed or all(f"{n.id}:{j}" in self.state.saga_closed_ways for j in range(len(n.ways)))
-                     or (self.at is not None and n.level <= self.saga.nodes[self.at].level))}
-        return any(k in dead for k in node.ways[i].needs if k[0] != "have")
+        w = node.ways[i]
+        return not w.anyway and any(c in self._dead() for c in w.needs)
 
     def closed(self, node: Node) -> bool:
-        return node.id in self.state.saga_closed or all(self.way_closed(node, i) for i in range(len(node.ways)))
+        return node.id in self._dead()
+
+    def critical(self, node: Node, i: int) -> bool:
+        """Failing this way would leave no way to the goal."""
+        return self.saga.goal in self._dead(frozenset({(node.id, i)}))
 
     def open_next(self) -> list[Node]:
-        ids = self.saga.first if self.at is None else self.saga.nodes[self.at].children
-        return [self.saga.nodes[i] for i in ids if not self.closed(self.saga.nodes[i])]
+        """The steps still to do that some open way to the goal needs (the goal among them)."""
+        dead = self._dead()
+        out, seen = [], set()
+
+        def walk(nid: int) -> None:
+            if nid in seen or nid in dead:
+                return
+            seen.add(nid)
+            n = self.saga.nodes[nid]
+            if self.done(n):
+                return
+            out.append(n)
+            for i, w in enumerate(n.ways):
+                if f"{n.id}:{i}" not in self.state.saga_closed_ways:
+                    for c in w.needs:
+                        walk(c)
+
+        walk(self.saga.goal)
+        return out
 
     def won(self) -> bool:
-        return self.at == self.saga.goal
+        return self.saga.goal in self.state.saga_cleared
 
     def lost(self) -> bool:
-        return not self.won() and not self.open_next()
+        return not self.won() and self.saga.goal in self._dead()
 
+    # -- what you carry --
     def check_pack(self, scene) -> list[str]:
-        """A material step is done the moment you carry something that fits, however you came by it;
-        and anything you carry that some way ahead could use is pointed out once (Carlo)."""
+        """A material step is done the moment you carry something that fits, however you came by it."""
         from .questplay import Play
 
         st = scene.state
         lines: list[str] = []
-        for _ in range(3):  # one step done can open another you already hold the answer to
-            done = False
-            for n in self.open_next():
-                if n.key[0] != "have":
-                    continue
+        for n in self.open_next():
+            if n.material:
                 mats = Play.covers(st.inventory, n.key[1:])
                 if mats:
                     names = " and the ".join(m["name"] for m in mats)
-                    lines.append(f"The {names} in your pack will do {n.purpose or 'what you need'}."
-                                 f" (step {n.level + 1} of {CYCLES * 3} done)")
-                    st.saga_at = n.id
                     st.saga_cleared.append(n.id)
-                    done = True
-                    break
-            if not done:
-                break
-        for n in self.open_next():
-            for w in n.ways:
-                for key in w.needs:
-                    if key[0] != "have" or n.key[0] == "have":
-                        continue
-                    mats = Play.covers(st.inventory, key[1:])
-                    tag = marks.plain(f"useful:{n.id}:{w.text}")
-                    if mats and tag not in st.claimed:
-                        st.claimed.append(tag)
-                        names = " and the ".join(m["name"] for m in mats)
-                        lines.append(f"The {names} you carry could help: {marks.uncap(w.text)}.")
+                    lines.append(f"Done: {marks.uncap(n.text)}. The {names} in your pack will do {n.purpose or 'what you need'}.")
         return lines
 
     def use_of(self, item: dict) -> str:
@@ -448,88 +345,94 @@ class SagaPlay:
         from .questplay import Play
 
         for n in self.open_next():
-            for w in n.ways:
-                for key in w.needs:
-                    if key[0] == "have" and Play.covers([item], key[1:]) and not Play.covers(self.state.inventory, key[1:]):
-                        return n.purpose if n.key[0] == "have" else f"to {marks.uncap(w.text)}"
+            if n.material and Play.covers([item], n.key[1:]):
+                return n.purpose
         return ""
 
     def wanted(self) -> dict[str, Node]:
-        """Beasts whose bodies would answer a material step ahead: species id -> the step."""
-        return {b: n for n in self.open_next() if n.key[0] == "have" for b in n.beasts}
+        """Beasts whose bodies would answer a material step: species id -> the step."""
+        return {b: n for n in self.open_next() if n.material for b in n.beasts}
 
     def here(self, pos) -> list[Node]:
-        near = [n for n in self.open_next() if n.key[0] != "have" and (n.pos is None or math.dist(n.pos, pos) <= 1.5)]
-        return sorted(near, key=lambda n: (math.dist(n.pos, pos) if n.pos else 0, n.id))
+        near = [n for n in self.open_next() if not n.material and n.pos is not None and math.dist(n.pos, pos) <= 1.5]
+        return sorted(near, key=lambda n: (math.dist(n.pos, pos), n.id))
 
     def cleared_keys(self) -> set:
-        return {self.saga.nodes[i].key for i in self.state.saga_cleared}
+        return {self.saga.nodes[i].key for i in self.state.saga_cleared if i in self.saga.nodes}
 
     def ready(self, node: Node, way: Way, scene) -> tuple[bool, int, str]:
-        """Can you try this way now? With what bonus, and what helps."""
+        """Can you try this way now? With what bonus, and what helps (or, if not, what it needs first)."""
         from . import items
         from .questplay import Play
 
         b, why = 0, []
-        placed = {n.key for n in self.saga.nodes.values()}
-        for key in way.needs:
-            if key[0] == "have":
-                mats = Play.covers(scene.state.inventory, key[1:])
+        if way.anyway:
+            return True, 0, ""
+        for c in way.needs:
+            need = self.saga.nodes[c]
+            if need.material:
+                mats = Play.covers(scene.state.inventory, need.key[1:])
                 if mats is None:
-                    return False, 0, ""
+                    return False, 0, f"first: {marks.uncap(need.text)}"
                 b += 2
                 why.append("with the " + " and the ".join(m["name"] for m in mats))
-            elif key[0] in ("trust", "know"):
-                tongue = str(key[1]).startswith("tongue:")
-                people = key[1] if key[0] == "trust" else int(str(key[1]).split(":")[1]) if tongue else None
-                if key in self.cleared_keys() or (people is not None and scene.knows_people(people)):
-                    b += 2
-                    why.append("they know you" if key[0] == "trust" else "you know their tongue")
-                elif key in placed:
-                    return False, 0, ""
-            elif key in placed and key not in self.cleared_keys():
-                return False, 0, ""  # another problem must be solved first
-        if node.twist != "bare":
-            if way.stat == "Vigor" and items.bonus(scene.state.inventory, "blade"):
+                continue
+            people = need.key[1] if need.key[0] == "trust" else None
+            tongue = need.key[0] == "know" and str(need.key[1]).startswith("tongue:")
+            if tongue:
+                people = int(str(need.key[1]).split(":")[1])
+            if self.done(need) or (people is not None and isinstance(people, int) and scene.knows_people(people)):
                 b += 2
-                why.append("a blade")
-            if way.stat == "Agility" and items.bonus(scene.state.inventory, "rope"):
-                b += 2
-                why.append("a rope")
-        return True, b - way.harder + 2 * node.malus.get(way.stat, 0), ", ".join(dict.fromkeys(why))
+                if need.key[0] in ("trust", "know") and people is not None:
+                    why.append("they know you" if need.key[0] == "trust" else "you know their tongue")
+                continue
+            return False, 0, f"first: {marks.uncap(need.text)}"
+        if way.stat == "Vigor" and items.bonus(scene.state.inventory, "blade"):
+            b += 2
+            why.append("a blade")
+        if way.stat == "Agility" and items.bonus(scene.state.inventory, "rope"):
+            b += 2
+            why.append("a rope")
+        return True, b, ", ".join(dict.fromkeys(why))
 
+    def stake(self, node: Node, i: int) -> str:
+        """What a failure would cost, in words."""
+        if self.critical(node, i):
+            return "critical: if it fails, there is no way left to your goal"
+        left = [j for j in range(len(node.ways)) if j != i and not self.way_closed(node, j)]
+        if left:
+            return f"if it fails, {len(left)} other way{'s' * (len(left) > 1)} to do this remain"
+        return "if it fails, this step is lost, but your goal can still be reached another way"
+
+    # -- what the text says --
     def intro(self) -> list[str]:
         pr = self.saga.problem
         news = ["Since the last landing here:"] + [f"  {n}" for n in self.state.planet_news[-6:]] if self.state.planet_news else []
         stake = [pr.stake] if pr is not None and pr.stake else []
-        return news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}.",
-                f"The way there is long: {CYCLES * 3} steps, in {CYCLES} stages of three, each stage ending in a hard test.",
-                "What you know so far:"] + [f"  {n.clue}" for n in self.open_next()] if not _hud() else \
-            news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}.", "Your journal holds what you know of the way (J)."]
+        out = news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}."]
+        return out + (["Your journal holds the quest: what to do, where and why (J)."] if _hud() else self.aim(None))
 
-    def progress(self) -> str:
-        done = len(self.state.saga_cleared)
-        marks = "".join("#" if i < done else "." for i in range(CYCLES * 3))
-        return "|".join(marks[i:i + 3] for i in range(0, len(marks), 3))
+    def progress(self) -> tuple[int, int]:
+        return len([i for i in self.state.saga_cleared if i in self.saga.nodes]), len(self.saga.nodes)
 
     def aim(self, scene) -> list[str]:
-        """The goal, how far along you are, and what you know of the way on (never what to do about it)."""
-        nxt = self.open_next()
-        if not nxt:
-            return []
-        lv = nxt[0].level
-        out = [f"GOAL: {self.saga.goal_text}. Step {lv + 1} of {CYCLES * 3} [{self.progress()}]", "What you know:"]
-        for n in nxt:
-            where = scene.where_text(n.pos) if n.pos else ""
-            out.append(f"  {n.clue}" + ("" if n.key[0] == "have" else f" ({where})"))
+        """The goal and the steps still open, each with why and how hard (the plain text's quest sheet)."""
+        out = [f"GOAL: {self.saga.goal_text}."]
+        for n in self.open_next():
+            if n.id == self.saga.goal:
+                continue
+            why = f", {n.purpose}" if n.purpose else ""
+            if n.material:
+                out.append(f"  {n.text}{why}.{n.sources}")
+            else:
+                ways = "; ".join(f"{w.text} [{w.stat}, {difficulty(w.dc)}]" for i, w in enumerate(n.ways)
+                                 if not w.anyway and not self.way_closed(n, i))
+                where = f" ({scene.where_text(n.pos)})" if scene is not None and n.pos else ""
+                out.append(f"  {n.text}{why}{where}. Ways: {ways}.")
         return out
 
     def goals(self, pos) -> list[str]:
-        nxt = self.open_next()
-        if not nxt:
-            return []
-        lv = nxt[0].level
-        return [f"Stage {lv // 3 + 1} of {CYCLES}, step {lv + 1} of {CYCLES * 3}. What you know:"] + [n.clue for n in nxt]
+        return self.aim(None)
 
     def resolve(self, nid: int, way: int, d: int, scene) -> list[str]:
         """The outcome of trying a way (degree 0 epic failure .. 4 epic success)."""
@@ -537,82 +440,53 @@ class SagaPlay:
         st = scene.state
         lines: list[str] = []
         if d >= 2:
-            st.saga_at = nid
             st.saga_cleared.append(nid)
             lines.append("You get through, but with nothing to show for it." if d == 2
                          else "It is done." if d == 3 else "It is done, and done well.")
             if d >= 3:
-                source = {"small": scene.find_source(), "big": "ruin" if node.cycle >= 4 else "village", "critical": "ruin"}[node.tier]
-                scene.queue_find(source, f"saga:{nid}", "What you won along the way.", (d - 3) + (node.tier != "small"))
-            if node.tier == "critical":
-                st.pending_rewards.append([REWARD[node.cycle], f"saga-card:{nid}"])
-            nxt = self.open_next()
-            if nxt and nid != self.saga.goal:
-                from . import game as game_mod
-
-                told = scene.tell_steps()  # who you helped tell you which way the next steps lie (not where)
-                if game_mod.UI["hud"]:  # the clues go to the journal (Quest); the text only says there is news
-                    st.quest_notes.append(f"Step {node.level + 1} done: {node.text}.")
-                    st.quest_notes += told
-                    lines.append("Your journal has news of the way on (J).")
-                else:
-                    lines.append("Now you know:")
-                    lines += [f"  {n.clue}" for n in nxt] + [f"  {t}" for t in told]
+                source = scene.find_source() if node.depth >= 2 else "ruin" if node.depth == 1 else "village"
+                scene.queue_find(source, f"saga:{nid}", "What you won along the way.", d - 3)
+            if node.depth in REWARD:
+                st.pending_rewards.append([REWARD[node.depth], f"saga-card:{nid}"])
+            if nid != self.saga.goal:
+                lines += self._opened(node, scene)
+            return lines
+        w = node.ways[way]
+        tried = marks.uncap(w.text).removeprefix("try it anyway: ")
+        crit = self.critical(node, way)
+        st.saga_closed_ways.append(f"{nid}:{way}")
+        lines.append(f"You try to {tried}. {(FAIL_TEXT if d == 1 else EPIC_TEXT).get(w.stat, 'It does not work.')}")
+        left = [i for i in range(len(node.ways)) if not self.way_closed(node, i)]
+        if self.lost():
+            lines.append("That was your last way to the goal.")
+        elif left:
+            lines.append(f"That way is closed to you now. {len(left)} other way{'s' * (len(left) > 1)} to {marks.uncap(node.text)} remain.")
         else:
-            w = node.ways[way]
-            tried = marks.uncap(w.text)
-            tried = tried.removeprefix("try it anyway: ")
-            if d == 1:
-                # a failure is a setback, not the end: nothing more to learn here, but the problem can be met elsewhere
-                lines.append(f"You try to {tried}. {FAIL_TEXT.get(w.stat, 'It does not work.')}")
-                there = self._move(node, scene)
-                lines.append(f"Nothing more will come of it here. You could try again at {there}." if there
-                             else "Nothing more will come of it here today.")
-                return lines
-            st.saga_closed_ways.append(f"{nid}:{way}")
-            left = [i for i in range(len(node.ways)) if not self.way_closed(node, i)]
-            lines.append(f"You try to {tried}. {EPIC_TEXT.get(w.stat, 'It goes badly wrong.')}")
-            lines.append("You will not try that again. " + ("You will have to find another way to "
-                         f"{marks.uncap(node.text)}." if left else "There is no other way to "
-                         f"{marks.uncap(node.text)} left to you."))
-            if d == 0:
-                from .cycle import epic
+            lines.append(f"There is no way left to {marks.uncap(node.text)}; your goal can still be reached another way.")
+        if d == 0:
+            from .cycle import epic
 
-                n = epic(scene, heavy=node.tier == "critical" and node.cycle >= 2)  # the first stage's test only bruises
-                lines.append("You come out of it badly hurt.")
-                st.hp -= n
-                if st.hp <= 0:
-                    st.hp, st.over = 0, True
-                    lines.append("It is too much. You fall and do not get up.")
-                    st.journal.append(f"Died trying to {marks.uncap(node.text)}.")
+            n = epic(scene, heavy=crit or node.depth <= 1)
+            lines.append("You come out of it badly hurt.")
+            st.hp -= n
+            if st.hp <= 0:
+                st.hp, st.over = 0, True
+                lines.append("It is too much. You fall and do not get up.")
+                st.journal.append(f"Died trying to {tried}.")
         return lines
 
-    def _move(self, node: Node, scene) -> str:
-        """After a failure the problem can be met again somewhere else nearby: other trees, another herd, another door."""
-        st = scene.state
-        r = rng.stream(st.event_seed, "saga-move", str(node.id), str(st.turn))
-        w = self.world
-        if node.pos is None or node.pos in w.landmarks or node.key[0] == "trust" or node.level == CYCLES * 3 - 1:
-            return ""  # towns, ruins, peoples and the goal stay where they are: come back another day
-        near = [(x, y) for y in range(w.height) for x in range(w.width)
-                if w.walkable(x, y) and 3 <= math.dist((x, y), scene.pos) <= 8 and (x, y) != node.pos]
-        river = node.key[1] if node.key[0] == "cross" else w.river_at[node.pos].name if node.pos in w.river_at else None
-        if river is not None:  # a crossing: further along the same river
-            same = [p for p in near if p in w.river_at and w.river_at[p].name == river]
-        else:  # the same kind of land: other trees, other herds
-            same = [p for p in near if w.biome_at(*p) == w.biome_at(*node.pos) and p not in w.river_at]
-        if not same:
-            return ""
-        pos = r.choice(same)
-        node.pos = pos
-        st.saga_moved = [m for m in st.saga_moved if not m.startswith(f"{node.id}:")] + [f"{node.id}:{pos[0]}:{pos[1]}"]
-        d = self.world.bearing(scene.pos, pos)
-        where = f"a spot further along the {river}" if river is not None else scene.place_label(pos)
-        return f"{where}, to the {d}" if d else where
+    def _opened(self, node: Node, scene) -> list[str]:
+        """What a step done opens: the ways that were waiting on it, now ready or nearer."""
+        out = []
+        for up, i in node.serves:
+            parent, w = self.saga.nodes[up], self.saga.nodes[up].ways[i]
+            if self.done(parent) or self.way_closed(parent, i):
+                continue
+            ok, _b, _why = self.ready(parent, w, scene)
+            where = f" at {scene.place_label(parent.pos)}" if parent.pos else ""
+            out.append(f"Now you can {marks.uncap(w.text)}{where}." if ok else
+                       f"One thing less before you can {marks.uncap(w.text)}.")
+        return out
 
     def can_try(self, node: Node, scene) -> bool:
-        if node.twist == "night":
-            from . import clock
-
-            return clock.moment(scene.state.turn).period in ("night", "dusk")
         return True

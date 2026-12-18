@@ -18,67 +18,58 @@ def flags(monkeypatch):
 
 
 @pytest.mark.parametrize("build", [3, 17, 58])
-def test_saga_is_21_levels_forward_only(build):
+def test_the_quest_is_the_tree_of_what_the_goal_needs(build):
     world = World(build)
     s = saga.generate(world, generate_species(world), build * 3)
-    levels = {n.level for n in s.nodes.values()}
-    assert levels == set(range(21))
-    assert s.nodes[s.goal].level == 20 and s.nodes[s.goal].tier == "critical"
+    goal = s.nodes[s.goal]
+    assert goal.depth == 0 and goal.ways and goal.ways[-1].anyway
     for n in s.nodes.values():
-        assert all(s.nodes[c].level == n.level + 1 for c in n.children)
-        if n.level < 20:
-            assert n.children
-        if n.level > 0:
-            assert any(n.id in p.children for p in s.nodes.values())
-    assert all(n.twist for n in s.nodes.values() if n.tier == "critical")
+        assert n.depth <= saga.DEPTH + 1 and len([w for w in n.ways if not w.anyway]) <= saga.WAYS
+        if n.id != s.goal:
+            assert n.serves and n.purpose.startswith("to ")  # every step is there for a way that needs it
+        if n.material:
+            assert not n.ways and n.pos is None
+        for w in n.ways:
+            assert all(c in s.nodes for c in w.needs) and saga.difficulty(w.dc) in ("easy", "fair", "hard", "very hard")
+    texts = [n.text for n in s.nodes.values() if n.material]
+    assert len(texts) == len(set(texts))  # one step for one kind of thing
 
 
-def test_saga_in_a_run():
+def _ws():
     state = RunState(build_seed=17, event_seed=4)
     scene = start_scene(state, lambda _t: None)
     scene = scene.actions()[0].run() or scene
     ws = scene.actions()[0].run()
     assert isinstance(ws, WorldScene) and ws.saga is not None and ws.play is None
-    assert ws.objectives()[0].startswith("Stage 1 of 7")
-    first = ws.saga.open_next()[0]
-    r = __import__("random").Random(1)
-    for _ in range(40):
-        if state.saga_at or ws.saga.closed(first):
-            break
-        way = next(i for i in range(len(first.ways)) if not ws.saga.way_closed(first, i))
-        ws.saga.resolve(first.id, way, r.randint(0, 4), ws)
-    assert state.saga_at == first.id or ws.saga.closed(first)
+    return ws
 
 
-def test_a_failure_says_what_happened_and_moves_the_problem():
-    from read_the_sign import features
-
-    state = RunState(build_seed=17, event_seed=4)
-    scene = start_scene(state, lambda _t: None)
-    scene = scene.actions()[0].run() or scene
-    ws = scene.actions()[0].run()
-    if not features.enabled("saga"):
-        return
-    wild = [n for n in ws.saga.saga.nodes.values() if n.key[0] not in ("trust", "have") and n.pos not in ws.world.landmarks and n.level < 20]
-    node = wild[0]
-    ws.state.pos = list(node.pos)
-    before = node.pos
-    out = ws.saga.resolve(node.id, 0, 1, ws)
-    assert out[0].startswith("You try to") and "It fails" not in " ".join(out)
-    assert node.pos != before and state.saga_moved and not ws.saga.way_closed(node, 0)  # a setback, not the end
-    assert "You could try again at" in out[-1]
-    out = ws.saga.resolve(node.id, 0, 0, ws)
-    assert ws.saga.way_closed(node, 0) and any(line.startswith("You will not try that again") for line in out)
+def test_a_failure_closes_the_way_and_says_what_is_left():
+    ws = _ws()
+    goal = ws.saga.saga.nodes[ws.saga.saga.goal]
+    assert ws.saga.critical(goal, 0) is False or len(goal.ways) == 1
+    out = ws.saga.resolve(goal.id, 0, 1, ws)
+    assert out[0].startswith("You try to") and ws.saga.way_closed(goal, 0)
+    assert "other way" in out[-1] or "last way" in out[-1]
+    for i in range(1, len(goal.ways)):  # close every way: the last one is critical, and then the quest is lost
+        if not ws.saga.way_closed(goal, i):
+            if all(ws.saga.way_closed(goal, j) for j in range(len(goal.ways)) if j != i):
+                assert ws.saga.critical(goal, i)
+            ws.saga.resolve(goal.id, i, 1, ws)
+    assert ws.saga.lost() and not ws.saga.won()
 
 
 def test_anything_that_fits_solves_a_material_step():
-    state = RunState(build_seed=1157, event_seed=1012)
-    scene = start_scene(state, lambda _t: None)
-    scene = scene.actions()[0].run() or scene
-    ws = scene.actions()[0].run()
-    node = next(n for n in ws.saga.open_next() if n.key[0] == "have")
-    assert node.pos is None and node.text.startswith("Find something")
+    for build, event in ((1157, 1012), (17, 4), (58, 9), (3, 21)):
+        state = RunState(build_seed=build, event_seed=event)
+        scene = start_scene(state, lambda _t: None)
+        scene = scene.actions()[0].run() or scene
+        ws = scene.actions()[0].run()
+        node = next((n for n in ws.saga.open_next() if n.material), None)
+        if node is not None:
+            break
+    assert node is not None and node.pos is None and node.text.startswith("Find something")
     props = {p: n + 1 for p, n in node.key[1:]}
     ws.state.inventory.append({"id": "material", "name": "odd stuff", "props": props, "uses": 1})
     lines = ws.saga.check_pack(ws)
-    assert node.id in ws.state.saga_cleared and any("odd stuff" in line and "done" in line for line in lines)
+    assert node.id in ws.state.saga_cleared and any("odd stuff" in line and line.startswith("Done") for line in lines)

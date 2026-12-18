@@ -181,14 +181,15 @@ def tell_changes(scene) -> None:
 def wound(scene, n: int, cause: str) -> int:
     """Lose health, told as a badge (in a SOLVE with everything else it changed so far); at zero the run is over."""
     st = scene.state
-    st.hp -= n
+    was = st.hp
+    st.hp = max(0, st.hp - n)
     if getattr(scene, "_ledger", None) is None:
-        if n:
-            scene.write(marks.change("health", -n))
+        if was - st.hp:
+            scene.write(marks.change("health", st.hp - was))
     elif st.hp <= 0:  # in a SOLVE the badges come after what happened, but before you fall
         tell_changes(scene)
     if st.hp <= 0 and not st.over:
-        st.hp, st.over = 0, True
+        st.over = True
         scene.write("It is too much. You fall and do not get up.")
         st.journal.append(cause)
     return n
@@ -1128,7 +1129,6 @@ def stone_riddle(scene, lm) -> Encounter | None:
 # LOOT and the CHOOSE.
 BUILD = [("rope", "fibrous", 4, "Twist a rope"), ("lantern", "flammable", 4, "Make a lamp"),
          ("snare", "elastic", 3, "Make a snare"), ("bedroll", "soft", 4, "Make a bedroll"), ("salve", "healing", 5, "Mix a salve")]
-TIER_INTRO = {"small": "", "big": "", "critical": "A hard test. "}
 
 
 def _k(kind: str, enc: Encounter, people: int | None = None) -> Encounter:
@@ -1150,39 +1150,25 @@ def _step2(scene, enc: Encounter):
 
 
 def challenge(scene, node) -> Encounter:
-    """A problem of the quest, met where it is: the ways you can try now."""
-    from . import saga as saga_mod
-
+    """A step of the quest, met where it is (Carlo, 2026-12-18: say why, how hard, and what a failure costs): what it is
+    and what it is for, the ways you can try now with their odds and their stake, and what the others still need."""
     play = scene.saga
     st = scene.state
-    title = f"Step {node.level + 1} of {saga_mod.CYCLES * 3}: {node.text}"
+    goal = node.id == play.saga.goal
+    title = ("Your goal: " if goal else "") + marks.cap(node.text)
     kind = NODE_KIND.get(str(node.key[0]), "")
     people = node.key[1] if node.key[0] == "trust" and isinstance(node.key[1], int) else None
-    text = f"{TIER_INTRO[node.tier]}{node.clue}"
-    if node.twist:
-        text += f" And: {marks.uncap(node.twist_text)}"
-    if not play.can_try(node, scene):
-        def wait_night(d: int):
-            for _ in range(48):
-                if clock.moment(st.turn).period in ("night", "dusk"):
-                    break
-                st.turn += 1
-            scene.write("You wait for the dark.")
-            return EncounterScene(st, scene.write, scene, challenge(scene, node))
-
-        return Encounter(title, text, kind=kind, people=people, options=[Option("Wait here for nightfall", None, wait_night),
-                                       Option("Leave it for now", None, lambda d: None, idle=True)])
+    text = node.about or ""
+    if node.purpose:
+        text += f" You need it {node.purpose}."
     opts = []
-    seen_why: list[str] = []
+    waiting: list[str] = []
     for i, way in enumerate(node.ways):
         if play.way_closed(node, i):
             continue
         ok, bonus, why = play.ready(node, way, scene)
         if not ok:
-            # what you see here tells you what it would take (Carlo: let the player follow the reasoning)
-            for reason in way.reasons:
-                if reason not in seen_why:
-                    seen_why.append(reason)
+            waiting.append(f"{marks.cap(way.text)}: {why}.")
             continue
 
         def attempt(d: int, i=i):
@@ -1193,14 +1179,23 @@ def challenge(scene, node) -> Encounter:
             scene._saga_check()
 
         label = way.text + (f" {why}" if why.startswith("with the ") else "")
-        opts.append(Option(f"{label} ({scene.quest_hours}h)", way.stat, attempt, bonus + DC - node.dc,
+        stake = "⚠ critical" if play.critical(node, i) else "minor"
+        opts.append(Option(f"{label} ({scene.quest_hours}h, {difficulty_word(way.dc)}, {stake})", way.stat, attempt, bonus + DC - way.dc,
                            "" if why.startswith("with the ") else why))
-    if seen_why:
-        text += " " + " ".join(seen_why[:2])
+    if waiting:
+        text += " Not yet: " + " ".join(waiting)
+    if any("critical" in o.label for o in opts):
+        text += " A critical way is your last chance: if it fails, the quest is lost."
     if not opts:
-        text += " Nothing you have tried has worked, and nothing you carry would help yet."
+        text += " There is nothing you can try here yet."
     opts.append(Option("Leave it for now", None, lambda d: None, idle=True))
-    return Encounter(title, text, opts, kind=kind, people=people)
+    return Encounter(title, text.strip(), opts, kind=kind, people=people)
+
+
+def difficulty_word(dc: int) -> str:
+    from .saga import difficulty
+
+    return difficulty(dc)
 
 
 def gather(scene, plant) -> Encounter:

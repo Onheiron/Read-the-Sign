@@ -204,7 +204,8 @@ class Hud:
         ws = self.world()
         if ws is None or getattr(ws, "saga", None) is None or self.game.state is None:
             return ""
-        return "|".join(n.clue for n in ws.saga.open_next()) + "#" + str(len(self.game.state.quest_notes))
+        st = self.game.state
+        return f"{sorted(st.saga_cleared)}{sorted(st.saga_closed_ways)}#{len(st.quest_notes)}"
 
     def journal_news(self) -> bool:
         sig = self.quest_signature()

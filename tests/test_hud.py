@@ -210,15 +210,14 @@ def test_the_avatar_is_a_sheet_with_a_bar_for_every_stat(tmp_path, size):
 @pytest.mark.parametrize("size", [(110, 34), (60, 20)])
 def test_the_quest_is_a_sheet_with_the_way_as_a_tree(tmp_path, size):
     from read_the_sign.hud_panels import quest_rows
-    from read_the_sign.saga import CYCLES
 
     hud, g = start(tmp_path)
     hud.w, hud.h = size
     to_ground(hud, g)
     ws, st = hud.world(), g.state
-    for _ in range(4):  # take a few steps along the way
-        n = ws.saga.open_next()[-1]
-        st.saga_at, st.saga_cleared = n.id, st.saga_cleared + [n.id]
+    total = len(ws.saga.saga.nodes)
+    first = next(n for n in ws.saga.open_next() if n.id != ws.saga.saga.goal)
+    st.saga_cleared.append(first.id)
     hud.key("J")
     while hud.panels[-1].name != "Quest":
         hud.key("RIGHT")
@@ -227,15 +226,15 @@ def test_the_quest_is_a_sheet_with_the_way_as_a_tree(tmp_path, size):
         return "".join(t.text if hasattr(t, "text") else t for t, _s in row)
 
     rows = [text(r) for r in quest_rows(ws, size[0] - 4)]
-    assert rows[0].startswith("GOAL") and f"step 5 of {CYCLES * 3}" in rows[0]
-    assert any(r.startswith("Steps") and "█" in r and f"4/{CYCLES * 3}" in r for r in rows)
-    assert sum(r.startswith("●") for r in rows) == 4  # the steps taken, on the spine
-    assert sum(r.startswith(("├─◉", "◉")) for r in rows) == len(ws.saga.open_next())  # the fork you stand at
-    assert any("more steps you know nothing of" in r for r in rows) and any(r.startswith("★") for r in rows)
-    told = {n.text for n in ws.saga.saga.nodes.values() if n.level <= 4}
-    for n in ws.saga.saga.nodes.values():  # nothing is told of the steps beyond the fork
-        if n.level > 4 and n.text not in told and n.id != ws.saga.saga.goal:
-            assert not any(n.text in r for r in rows), n.text
+    assert rows[0].startswith("GOAL") and f"1 of {total} steps done" in rows[0]
+    assert any(r.startswith("Steps") and "█" in r and f"1/{total}" in r for r in rows)
+    assert any(r.startswith("★") for r in rows)  # the goal heads the plan
+    assert any("✓" in r and marks.plain(first.text)[:20] in r for r in rows)  # a step done
+    goal = ws.saga.saga.nodes[ws.saga.saga.goal]
+    for w in goal.ways:  # every way of the goal, with its stat, how hard and what is at stake
+        k = next(i for i, r in enumerate(rows) if marks.plain(w.text)[:20] in r)
+        row = rows[k] + rows[k + 1] + rows[k + 2]  # in a narrow window the note goes under the way
+        assert w.stat in row and any(d in row for d in ("easy", "fair", "hard")) and ("critical" in row or "minor" in row)
     for line in hud.draw().text().splitlines():  # nothing runs over the border
         assert len(line) <= size[0] and (not line.startswith("│") or line.endswith("│"))
 

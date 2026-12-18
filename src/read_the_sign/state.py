@@ -44,10 +44,8 @@ class RunState:
     qg_closed: list[int] = field(default_factory=list)  # questgen HOWs failed, closed for good
     map_walked: list[int] = field(default_factory=list)  # tiles walked (y*W+x): the ways you know
     map_seen: list[int] = field(default_factory=list)  # tiles seen from where you stood
-    saga_at: int = 0  # the saga node you stand on (0: none yet)
     saga_closed: list[int] = field(default_factory=list)
     saga_closed_ways: list[str] = field(default_factory=list)  # "node:way" tried and failed
-    saga_moved: list[str] = field(default_factory=list)  # "node:x:y" problems met again elsewhere after a failure
     blocked: list[str] = field(default_factory=list)  # "x,y" slopes you could not climb: routes go round them
     pace: str = "walk"  # how you go on the current trip (cycle.PACES)
     last_path: list[list[int]] = field(default_factory=list)  # the last way walked, for the map
@@ -115,10 +113,8 @@ class RunState:
             qg_closed=[int(x) for x in data.get("qg_closed", [])],
             map_walked=[int(x) for x in data.get("map_walked", [])],
             map_seen=[int(x) for x in data.get("map_seen", [])],
-            saga_at=int(data.get("saga_at", 0)),
             saga_closed=[int(x) for x in data.get("saga_closed", [])],
             saga_closed_ways=[str(x) for x in data.get("saga_closed_ways", [])],
-            saga_moved=[str(x) for x in data.get("saga_moved", [])],
             blocked=[str(x) for x in data.get("blocked", [])],
             pace=str(data.get("pace", "walk")),
             last_path=[list(map(int, t)) for t in data.get("last_path", [])],

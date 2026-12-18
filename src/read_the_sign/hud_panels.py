@@ -168,97 +168,100 @@ def material_detail(it: dict) -> str:
 
 # --- the quest: a sheet with the way as a tree ---------------------------------------------------
 def quest_rows(ws, width: int) -> list[Row]:
-    """The quest laid out (Carlo: "real progress bars, a tree of its own"): the goal and its stake, a bar of the steps
-    done, the seven stages step by step, then the way as a tree: the steps you took, the ones you left aside or lost at
-    each fork, the steps open now with what you know of them, and what lies beyond as unknown. Nothing is told that
-    the run has not told you: the steps ahead are only counted."""
-    from . import saga as saga_mod
+    """The quest as a plan (Carlo, 2026-12-18: "what to do, where, why, what to expect; which tests are minor and which
+    critical, which hard and which easy"): the goal and its stake, a bar of the steps done, a key, then the tree: the
+    goal's ways, what each way needs first, and so on down; every way with its stat, how hard it is and what a failure
+    costs, every step with where it is and whether it is done, waiting, open or lost."""
+    from .saga import difficulty
 
     if ws is None or getattr(ws, "saga", None) is None:
         return [[("No quest yet.", "d")]]
     sg, st = ws.saga, ws.state
-    total = saga_mod.CYCLES * 3
-    cleared = [i for i in st.saga_cleared if i in sg.saga.nodes]
-    nxt = sg.open_next()
+    done, total = sg.progress()
     won, lost = sg.won(), sg.lost()
     rows: list[Row] = []
-
-    state = "done" if won else "lost" if lost else f"step {len(cleared) + 1} of {total}"
-    head = [("GOAL ", "t"), (marks.cap(sg.saga.goal_text), "b")]
-    if len(marks.plain(sg.saga.goal_text)) + len(state) + 8 <= width:
-        used = 5 + len(marks.plain(sg.saga.goal_text))
-        rows.append(head + [(" " * (width - used - len(state)), ""), (state, "g" if won else "a" if lost else "d")])
-    else:
-        rows += [[("GOAL ", "t")] + [(line, "b")] if i == 0 else [("     ", ""), (line, "b")]
-                 for i, line in enumerate(wrap(marks.cap(sg.saga.goal_text), width - 5))]
-        rows.append([(state.rjust(width), "g" if won else "a" if lost else "d")])
+    state = "reached" if won else "lost" if lost else f"{done} of {total} steps done"
+    goal = sg.saga.nodes[sg.saga.goal]
+    for i, line in enumerate(wrap(marks.cap(sg.saga.goal_text), max(10, width - 6 - len(state) - 2))):
+        rows.append(([("GOAL  ", "t")] if i == 0 else [("      ", "")]) + [(line, "b")] +
+                    ([(" " * max(2, width - 6 - len(line.text) - len(state)), ""), (state, "g" if won else "a" if lost else "d")] if i == 0 else []))
     pr = sg.saga.problem
     if pr is not None and pr.stake:
-        rows += [[(line, "d")] for line in wrap(pr.stake, width)]
+        rows += [[("      ", ""), (line, "d")] for line in wrap(pr.stake, width - 6)]
     rows.append([])
-
-    rows.append(_rule("Progress", width))
     bar = max(8, min(42, width - 30))
-    rows.append([(f"{'Steps':<9}", "")] + _gauge(len(cleared), total, bar, "g") + [(f" {len(cleared)}/{total}", "b"),
-                 (f"  stage {min(len(cleared) // 3 + 1, saga_mod.CYCLES)} of {saga_mod.CYCLES}", "d")])
-    cells: list[Row] = []  # one per stage: its number and its three steps
-    for c in range(saga_mod.CYCLES):
-        cell: Row = [(f"{c + 1} ", "d")]
-        for t in range(3):
-            lv = c * 3 + t
-            test = t == 2  # every stage ends in a hard test: you were told so at landing
-            if lv < len(cleared):
-                cell.append(("◆ " if test else "● ", "g"))
-            elif lv == len(cleared) and not won:
-                cell.append(("◈ " if test else "◉ ", "r" if lost else "a"))
-            else:
-                cell.append(("◇ " if test else "○ ", "d"))
-        cells.append(cell + [(" ", "")])
-    per = max(1, (width - 9) // 9)  # as many stages to a line as fit
-    for i in range(0, len(cells), per):
-        rows.append([(f"{'Stages' if i == 0 else '':<9}", "")] + [p for cell in cells[i:i + per] for p in cell])
-    rows.append([("         ", ""), ("● done  ◉ now  ○ ahead  ◆ a stage's hard test", "k")])
+    rows.append([(f"{'Steps':<9}", "")] + _gauge(done, total, bar, "g") + [(f" {done}/{total}", "b")])
+    rows.append([("Key      ", ""), ("✓ done  ", "g"), ("○ to do  ", "t"), ("◌ needs a step first  ", "d"), ("✗ lost  ", "Mk"),
+                 ("⚠ critical: fail it and the quest is lost", "a")])
     rows.append([])
+    rows.append(_rule("The plan", width))
+    dead = sg._dead()
+    shown: set[int] = set()
 
-    rows.append(_rule("The way", width))
-    prev = None
-    for nid in cleared:  # the spine: the steps you took; off it, the others you were told of at that fork
-        node = sg.saga.nodes[nid]
-        rows += _branch("● ", "│ ", f"{node.level + 1:>2}", "g", node.text, "", width, "")
-        told = sg.saga.first if prev is None else sg.saga.nodes[prev].children
-        others = [sg.saga.nodes[i] for i in told if i != nid]
-        for j, other in enumerate(others):
-            gone = sg.closed(other)
-            rows += _branch("│   " + ("└╌ " if j == len(others) - 1 else "├╌ "), "│      ", "✗" if gone else "·",
-                            "a" if gone else "d", other.text, "lost" if gone else "left aside", width, "d")
-        prev = nid
+    def note_row(lead: str, mark: str, mstyle: str, text: str, note: Row, style: str = "") -> list[Row]:
+        room = width - len(lead) - len(mark) - sum(len(t) for t, _ in note) - 2
+        if note and room < 28:  # a narrow window: the note goes under the step
+            under = [(lead.replace("├", "│").replace("└", " ").replace("─", " ") + " " * len(mark), "d")] + note
+            return note_row(lead, mark, mstyle, text, [], style) + [under]
+        out = []
+        for i, line in enumerate(wrap(marks.cap(text), max(10, room))):
+            if i == 0:
+                pad = " " * max(1, room - len(line.text) + 1)
+                out.append([(lead, "d"), (mark, mstyle), (line, style), (pad, "")] + note)
+            else:
+                out.append([(lead.replace("├", "│").replace("└", " ").replace("─", " "), "d"), (" " * len(mark), ""), (line, style)])
+        return out
+
+    def step(nid: int, lead: str, cont: str) -> None:
+        n = sg.saga.nodes[nid]
+        is_goal = nid == sg.saga.goal
+        if n.id in st.saga_cleared:
+            mark, ms = "✓ ", "g"
+        elif nid in dead:
+            mark, ms = "✗ ", "Mk"
+        else:
+            mark, ms = ("★ ", "a") if is_goal else ("○ ", "t")
+        if n.material:
+            have = n.id in st.saga_cleared
+            rows.extend(note_row(lead, mark, ms, n.text, [("carry it" if not have else "you have it", "d")], "b" if not have else ""))
+            if not have and n.sources:
+                rows.extend([[(cont + "   ", "d"), (line, "k")] for line in wrap(n.sources.strip(), max(10, width - len(cont) - 3))])
+            return
+        where = marks.plain(ws.where_text(n.pos)) if n.pos else ""
+        rows.extend(note_row(lead, mark, ms, n.text, [("▸ " + where[: max(0, width // 3)], "d")] if where else [], "b"))
+        if nid in shown:
+            rows.append([(cont + "   ", "d"), ("(the same step as above)", "k")])
+            return
+        shown.add(nid)
+        if n.about and n.id not in st.saga_cleared:
+            rows.extend([[(cont + "   ", "d"), (line, "d")] for line in wrap(n.about, max(10, width - len(cont) - 3))])
+        if n.id in st.saga_cleared:
+            return
+        ways = list(enumerate(n.ways))
+        for k, (i, w) in enumerate(ways):
+            last = k == len(ways) - 1
+            closed = sg.way_closed(n, i)
+            ready = not closed and sg.ready(n, w, ws)[0]
+            wm, wst = ("✗ ", "Mk") if closed else ("▶ ", "g") if ready else ("◌ ", "d")
+            crit = not closed and sg.critical(n, i)
+            note: Row = [(f"{w.stat} · ", "d"), (difficulty(w.dc), {"easy": "g", "fair": "", "hard": "a", "very hard": "Mk"}[difficulty(w.dc)])]
+            note += [(" · ", "d"), ("⚠ critical", "a")] if crit else [(" · minor", "d")] if not closed else [(" · closed", "Mk")]
+            branch = cont + ("└─ " if last else "├─ ")
+            rows.extend(note_row(branch, wm, wst, w.text, note, "d" if closed else ""))
+            sub = cont + ("   " if last else "│  ")
+            if closed:
+                continue
+            for j, c in enumerate(w.needs):
+                lastc = j == len(w.needs) - 1
+                step(c, sub + ("└─ " if lastc else "├─ "), sub + ("   " if lastc else "│  "))
+
+    step(goal.id, "", "")
+    rows.append([])
     if won:
         rows.append([("★ ", "a"), ("The goal is reached.", "b")])
     elif lost:
-        rows.append([("✗ ", "a"), ("No way on is left to you.", "a")])
-    else:
-        if cleared:
-            rows.append([("│", "d")])
-        for j, node in enumerate(nxt):  # the fork you stand at
-            last = j == len(nxt) - 1
-            rows += _branch("├─◉ " if len(nxt) > 1 else "◉ ", "│   ", f"{node.level + 1:>2}", "a", node.text, "", width, "b")
-            pad = ("│" if not last else "┊") + "       " if len(nxt) > 1 else "┊    "
-            for line in wrap(node.about or node.clue, width - len(pad)):
-                rows.append([(pad, "d"), (line, "")])
-            where = "you can do it wherever you are: it is something to carry" if node.key[0] == "have" \
-                else ws.where_text(node.pos) if node.pos else "here"
-            rows.append([(pad, "d"), ("▸ ", "t"), (fit(marks.cap(where), width - len(pad) - 2), "")])
-            for i, w in enumerate(node.ways):
-                if f"{node.id}:{i}" in st.saga_closed_ways:
-                    rows.append([(pad, "d"), ("✗ ", "a"), (fit(f"tried and lost: {marks.uncap(w.text)}", width - len(pad) - 2), "d")])
-            rows.append([(pad[0], "d")])
-        ahead = total - len(cleared) - 1
-        if ahead > 0:
-            rows.append([("┊ ", "d"), (f"{ahead} more step{'s' if ahead > 1 else ''} you know nothing of yet", "k")])
-            rows.append([("┊", "d")])
-        rows.append([("★ ", "a"), (f"{total:>2}", "a"), ("  ", ""), (fit(marks.cap(sg.saga.goal_text), width - 6), "b")])
+        rows.append([("✗ ", "Mk"), ("No way to the goal is left to you.", "a")])
     rows.append([])
-
     word = [n for n in st.quest_notes if not marks.plain(n).startswith("Step ")]
     if word:
         rows.append(_rule("Word along the way", width))
@@ -266,22 +269,6 @@ def quest_rows(ws, width: int) -> list[Row]:
             for i, line in enumerate(wrap(n, width - 2)):
                 rows.append([("• " if i == 0 else "  ", "t"), (line, "")])
     return rows
-
-
-def _branch(first: str, rest: str, mark: str, mstyle: str, text: str, note: str, width: int, style: str) -> list[Row]:
-    """A step on the tree: its branch, its mark and number, its words wrapped under themselves, a note on the right."""
-    lead = len(first) + len(mark) + 2
-    room = width - lead - (len(note) + 2 if note else 0)
-    out: list[Row] = []
-    for i, line in enumerate(wrap(marks.cap(text), max(10, room))):
-        dot = first.rstrip()[-1:] in "●◉"  # the step's own dot on the spine takes its colour
-        head: Row = [(first[:-2], "d"), (first[-2:], mstyle)] if dot and first.endswith(" ") else [(first, "d")]
-        row: Row = head + [(mark, mstyle), ("  ", "")] if i == 0 else [(rest, "d"), (" " * (lead - len(rest)), "")]
-        row.append((line, style))
-        if i == 0 and note:
-            row += [(" " * max(2, room - len(line.text) + 2), ""), (note, "a" if note == "lost" else "k")]
-        out.append(row)
-    return out
 
 
 # --- the avatar: a sheet laid out, not text ----------------------------------------------------

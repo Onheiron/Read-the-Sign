@@ -203,14 +203,16 @@ def test_solve_comes_in_two_steps():
     assert isinstance(step2, cycle.EncounterScene) and any(o.stat for o in step2.enc.options)
 
 
-def test_the_story_is_found_not_told():
-    ws = land(57, 12)
-    lines = ws.saga.aim(ws)
-    assert not any(line.startswith("Lead:") for line in lines)
-    first = ws.saga.open_next()[0]
-    way = next(i for i in range(len(first.ways)))
-    out = ws.saga.resolve(first.id, way, 4, ws)
-    assert ws.state.saga_at == first.id and any("Now you know" in line for line in out)
+def test_a_step_done_says_what_it_opens():
+    for build, event in ((57, 12), (17, 4), (58, 9), (3, 21), (41, 7)):
+        ws = land(build, event)
+        step = next((n for n in ws.saga.open_next() if not n.material and n.id != ws.saga.saga.goal), None)
+        if step is not None:
+            break
+    assert step is not None
+    out = ws.saga.resolve(step.id, 0, 4, ws)
+    assert step.id in ws.state.saga_cleared
+    assert any(line.startswith(("Now you can", "One thing less before you can")) for line in out)
 
 
 def test_an_epic_failure_can_kill():
