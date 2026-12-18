@@ -1115,9 +1115,29 @@ class WorldScene(Scene):
             way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in path) and not self.state.unsure else ""
             actions.append(Action(f"{self._arrow(target)} {label}{way}{self._time_label(path)}", self._travel(target, name)))
             self.routes.append({"label": actions[-1].label, "path": [list(self.pos)] + [list(t) for t in path]})
+        actions += self._road_moves()
         if not actions:  # nothing in sight, nothing known: you can only strike out and see
             actions.append(Action("Strike out blind, looking for a way on", self._wander))
         return actions
+
+    def _road_moves(self) -> list[Action]:
+        """On a road, "Follow the road" each way it runs on (Carlo, 2026-12-18): the arrow is where the road goes from
+        here, and you walk it as far as you can see it (to a place on it, or to a fork). It is not "go that way": a road
+        may turn before it gets to what you saw there."""
+        if not self.cycle or self.pos not in self.world.roads:
+            return []
+        out = []
+        for tiles in self.world.road_ahead(self.pos, visible_tiles(self.world, self.pos, self._radius())):
+            first = tiles[0]
+            d = next(k for k, (dx, dy) in DIRS.items() if (self.pos[0] + dx, self.pos[1] + dy) == first)
+            end = tiles[-1]
+            lm = self.world.landmarks.get(end)
+            name = self.place_label(end) if lm is not None and lm.kind != "signpost" else f"the road to the {marks.direction(d)}"
+            label = f"{ARROWS[d]} Follow the road {marks.direction(d)}" + (f", to {name}" if lm is not None and lm.kind != "signpost" else "")
+            way = " by the way you know" if all(self.knows_tile(t) == "walked" for t in tiles) and not self.state.unsure else ""
+            out.append(Action(f"{label}{way}{self._time_label(tiles)}", self._travel(end, name, tiles)))
+            self.routes.append({"label": out[-1].label, "path": [list(self.pos)] + [list(t) for t in tiles]})
+        return out
 
     def titles(self) -> list:
         from . import titles
@@ -2178,11 +2198,12 @@ class WorldScene(Scene):
             self.write("You walk on." if moved > 1 else "You take a few careful steps.")
         return self._arrive(self._hours(walked))
 
-    def _travel(self, target: tuple[int, int], dest: str = ""):
+    def _travel(self, target: tuple[int, int], dest: str = "", way: list[tuple[int, int]] | None = None):
+        """Go to `target` by the quickest way you know, or by `way` (a road you follow)."""
         def run() -> Scene | None:
             self._dest_name = dest
             if self.cycle:
-                path = self._plan(target)
+                path = list(way) if way else self._plan(target)
                 if path:
                     return PaceScene(self, path, dest)  # CHOOSE: where, then how (Carlo)
             return self._walk(self._plan(target))

@@ -95,7 +95,7 @@ animals magenta, peoples cyan, places/rivers/land words yellow, suns/moons bold 
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (173). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (174). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -230,7 +230,9 @@ rivers, places: `perception.TERRAIN`, line of sight shaded by heights and woods)
 (the detail, e.g. "Climb the mountains [they look covered in X]"). CHOOSE (`WorldScene._go_moves`): "Go back to X" first
 (`state.last_path[0]`, always), quest places only once you know where they are (`located`: seen, walked, noted, a sign, or shown
 the way), everything in sight, places you know, and a short walk in each of the 8 directions; every move starts with its arrow
-(`ARROWS`), one move per arrow and destination. Knowing that a place exists and which way is not knowing where it is:
+(`ARROWS`), one move per arrow and destination. On a road (Carlo, 2026-12-18) there is also "Follow the road <way>" for each way it runs on (`World.road_ahead` on
+`World.road_ways`, the roads as built): the arrow is the road's next tile, you walk the road itself as far as you see it, to a
+place on it or a fork; it is not "go that way", a road may turn before what you saw there. Knowing that a place exists and which way is not knowing where it is:
 `heard:x,y:ox,oy` (`mind.hear`/`heard_from`), told by the lander's scanner at landing and by those you help after each quest
 step (`tell_steps`), and by the lander's charts as loot (find source `lander`: tools and charts, no food, no materials, no
 "way to"); the journal (Quest, Places) says "somewhere to the north; you do not know where". "The way to X" (people, signs) is

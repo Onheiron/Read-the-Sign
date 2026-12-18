@@ -236,8 +236,9 @@ def road_path(world, a: tuple[int, int], b: tuple[int, int]) -> list[tuple[int, 
     return path[::-1]
 
 
-def build_roads(world, places: list[tuple[int, int]]) -> set[tuple[int, int]]:
-    """Join the settlements with a spanning tree of roads (closest pairs first)."""
+def build_roads(world, places: list[tuple[int, int]], ways: list | None = None) -> set[tuple[int, int]]:
+    """Join the settlements with a spanning tree of roads (closest pairs first). `ways` gets each road as it runs, from
+    one settlement to the other (to follow a road you stand on: `World.road_ahead`)."""
     roads: set[tuple[int, int]] = set()
     if len(places) < 2:
         return roads
@@ -247,6 +248,8 @@ def build_roads(world, places: list[tuple[int, int]]) -> set[tuple[int, int]]:
         a, b = min(((a, b) for a in joined for b in rest), key=lambda ab: math.dist(*ab))
         path = road_path(world, a, b)
         roads.update(path)
+        if ways is not None:
+            ways.append([a, *[t for t in path if t != a]])
         joined.add(b)
         rest.discard(b)
     return roads

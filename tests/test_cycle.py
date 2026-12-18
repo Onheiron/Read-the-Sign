@@ -387,3 +387,21 @@ def test_a_roll_at_a_stone_tells_what_happened():
     assert "slab slides aside" in said[-1] and len(ws.state.pending_finds) == finds + 1
     recall.resolve(0)  # an epic failure says a wrong one
     assert "crack runs across" in said[-1]
+
+
+def test_on_a_road_you_can_follow_it_both_ways():
+    from read_the_sign import marks
+    from read_the_sign.perception import visible_tiles
+    from read_the_sign.scenes import ARROWS
+
+    ws = land(77, 78)
+    p = next(t for w in ws.world.road_ways for t in w[2:-2] if t not in ws.world.landmarks)
+    ws.state.pos = list(p)
+    ws._new_roll()
+    follow = [a for a in ws._go_moves() if "Follow the road" in a.label]
+    assert len(follow) >= 2  # both ways (more at a crossroads)
+    sight = visible_tiles(ws.world, ws.pos, ws._radius())
+    for tiles in ws.world.road_ahead(ws.pos, sight):
+        assert all(t in ws.world.roads and t in sight for t in tiles)  # the road, as far as you see it
+        d = next(k for k, v in DIRS.items() if (p[0] + v[0], p[1] + v[1]) == tiles[0])
+        assert any(marks.plain(a.label).startswith(f"{ARROWS[d]} Follow the road {d}") for a in follow)

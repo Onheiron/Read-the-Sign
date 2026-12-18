@@ -116,6 +116,7 @@ class World:
         self.chronicle: list[str] = []
         self.settlements: list = []  # every settlement history founded, the fallen ones included (civ.Settlement)
         self.roads: set[tuple[int, int]] = set()
+        self.road_ways: list[list[tuple[int, int]]] = []  # each road as it runs, settlement to settlement
         self.camps: set[tuple[int, int]] = set()  # roadside camps, only on gentle ground: you eat and sleep there
         self._landmarks()
         if self.civ:
@@ -292,7 +293,7 @@ class World:
         self.village = min(
             (self.landmarks[s.pos] for s in alive), key=lambda lm: math.dist(lm.pos, (cx, cy)), default=None
         )
-        self.roads = civ.build_roads(self, [s.pos for s in alive])
+        self.roads = civ.build_roads(self, [s.pos for s in alive], self.road_ways)
         # signposts where roads meet or every few steps, pointing to the nearest settlement
         r = rng.stream(self.seed, "world", "signs")
         towns = [self.landmarks[s.pos] for s in alive]
@@ -379,6 +380,32 @@ class World:
     # --- queries ----------------------------------------------------------
     def inside(self, x: int, y: int) -> bool:
         return 0 <= x < self.width and 0 <= y < self.height
+
+    def road_ahead(self, pos: tuple[int, int], sight: set[tuple[int, int]]) -> list[list[tuple[int, int]]]:
+        """Standing on a road, the ways it runs on from here (Carlo: "follow the road", both ways): each way as the tiles
+        you would walk, from the next one on, as far as you can see it, up to the first place on it or to a fork (where
+        two roads that ran together part, you would have to choose again). The first tile says which way it goes."""
+        runs: list[list[tuple[int, int]]] = []
+        for way in self.road_ways:
+            for i, t in enumerate(way):
+                if t == pos:
+                    runs += [r for r in (way[i + 1:], way[:i][::-1]) if r]
+        ways: dict[tuple[int, int], list[list[tuple[int, int]]]] = {}
+        for r in runs:  # the same way twice (two roads that share it) is one way, up to where they part
+            ways.setdefault(r[0], []).append(r)
+        out = []
+        for _first, same in sorted(ways.items()):
+            tiles: list[tuple[int, int]] = []
+            for k in range(min(len(r) for r in same)):
+                t = same[0][k]
+                if any(r[k] != t for r in same) or t not in sight:
+                    break
+                tiles.append(t)
+                if t in self.landmarks and self.landmarks[t].kind != "signpost":
+                    break  # a place on the road: you stop there
+            if tiles:
+                out.append(tiles)
+        return out
 
     def neighbours(self, x: int, y: int) -> list[tuple[int, int]]:
         return [(x + dx, y + dy) for dx, dy in DIRS.values() if self.inside(x + dx, y + dy)]
