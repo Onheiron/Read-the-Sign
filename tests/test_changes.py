@@ -176,3 +176,23 @@ def test_place_offers_the_way_down():
     ws.state.pos = list(lm.pos)
     enc = cycle.place_encounter(ws)
     assert enc is not None and any(o.label.startswith("Go down under") for o in enc.options)
+
+
+def test_the_map_shows_the_way_down_while_you_are_below():
+    from read_the_sign.hud_map import MapView
+    from read_the_sign.ui.frame import Frame
+
+    ws = land()
+    lm = next(m for m in ws.world.landmarks.values() if m.kind == "ruin" and m.ancient)
+    rooms = depths.plan(ws.world, lm, depths._trouble_here(ws, lm))
+    depths.room(ws, lm, rooms, 1)
+    assert ws.state.below["room"] == 1
+    rows = depths.map_rows(ws)
+    assert rows[2][0] == "@" and rows[-1][0] == "?"
+    f = Frame(80, 30)
+    MapView().draw(f, 0, 0, 80, 30, ws)
+    assert "Under the ruin" in f.text()
+    depths.lost(ws, lm, rooms, 1)
+    assert "lost" in depths.map_rows(ws)[2][1]
+    ws.describe()
+    assert ws.state.below == {}

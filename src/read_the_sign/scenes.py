@@ -456,6 +456,7 @@ class WorldScene(Scene):
                 "spent its days here. Its last steps fade from the land, and nobody grows it again.")
 
     def describe(self) -> str:
+        self.state.below = {}  # back on the land (depths.py)
         gone = self._fade()
         if gone:
             return gone

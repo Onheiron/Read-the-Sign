@@ -175,6 +175,14 @@ class MapView:
             f.put(x, y, "No map yet.", "d")
             return
         world = ws.world
+        if ws.state.below:  # under a ruin: the way down, not the land (depths.py)
+            from .depths import map_rows
+
+            f.line(x, y, fit(f"Under the ruin, {len([r for r in map_rows(ws) if r[0] in '·@'])} rooms known", w), "b")
+            for k, (glyph, text, style) in enumerate(map_rows(ws)[: h - 2]):
+                f.put(x + 2, y + 2 + k, glyph, style or "")
+                f.line(x + 4, y + 2 + k, fit(text, w - 6), style or "")
+            return
         if self.cur is None:
             self.home(ws)
             self.ox = self.oy = -1

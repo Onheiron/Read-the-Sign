@@ -156,6 +156,7 @@ def room(scene, lm, rooms: list[str], i: int, searched: bool = False, stuck: boo
     lit, how = light(inv)
     k = key(lm)
     st.depths[k] = max(st.depths.get(k, 0), i)
+    st.below = {"ruin": k, "room": i, "lost": False}
     deep = f"{i + 1} {'room' if i == 0 else 'rooms'} down"
     def again(**kw):
         flags = {"searched": searched, "stuck": stuck, "read": read} | kw
@@ -175,6 +176,7 @@ def room(scene, lm, rooms: list[str], i: int, searched: bool = False, stuck: boo
 
     def climb(d: int):
         st.turn += i + 1
+        st.below = {}
         scene.write("You climb back up, room by room, into the daylight." if i else "You climb back up into the daylight.")
 
     opts: list = []
@@ -254,6 +256,7 @@ def lost(scene, lm, rooms: list[str], i: int, tried: tuple = ()):
     from .cycle import Encounter, EncounterScene, Option, epic, wound
 
     st = scene.state
+    st.below = {"ruin": key(lm), "room": i, "lost": True}
     ways = [("Follow the draught", "Smell"), ("Retrace your steps", "Memory"), ("Trust your sense of the way", "Instinct")]
 
     def attempt(d: int, n: int):
@@ -273,6 +276,7 @@ def lost(scene, lm, rooms: list[str], i: int, tried: tuple = ()):
 
     def wander(d: int):
         st.turn += 12
+        st.below = {}
         st.energy = max(0, st.energy - 4)
         st.food = max(0, st.food - 3)
         scene.write("You wander for half a day in the dark, and come out at last through a crack among the stones, spent.")
@@ -282,3 +286,31 @@ def lost(scene, lm, rooms: list[str], i: int, tried: tuple = ()):
         opts = [Option("Keep walking until you come out somewhere (12h)", None, wander, idle=True)]
     return Encounter(f"Lost under {lm.name}", "You do not know the way back. The dark is the same in every direction.", opts,
                      source="ruin", kind="ruin")
+
+
+# --- the map below ------------------------------------------------------------------------------------------------------
+WORDS = {"stair": "a stair down", "dark": "a dark hall", "flooded": "drowned halls", "machine": "a machine, awake",
+         "collapse": "a fallen ceiling", "maze": "turning passages", "vault": "the Ancients' vault", "store": "the town's store"}
+
+
+def map_rows(ws) -> list[tuple[str, str, str]]:
+    """The way down under the ruin you are in, for the journal's Map: (glyph, text, style) from the top. Rooms you
+    reached are named; the rest are only a "?" (you do not know how deep it goes)."""
+    below = ws.state.below
+    x, y = (int(v) for v in below["ruin"].split(","))
+    lm = ws.world.landmarks.get((x, y))
+    if lm is None:
+        return []
+    rooms = plan(ws.world, lm, _trouble_here(ws, lm))
+    deepest = ws.state.depths.get(below["ruin"], 0)
+    rows = [("▲", f"{marks.plain(str(lm.name))}, above: daylight", "d")]
+    for i, kind in enumerate(rooms):
+        if i > deepest:
+            rows.append(("?", "you do not know what lies further down", "d"))
+            break
+        here = i == below["room"]
+        if here and below.get("lost"):
+            rows.append(("?", f"{i + 1}. somewhere near {WORDS[kind]}: you are lost", "Mz"))
+        else:
+            rows.append(("@" if here else "·", f"{i + 1}. {WORDS[kind]}", "Mu" if here else ""))
+    return rows

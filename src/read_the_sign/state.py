@@ -70,6 +70,7 @@ class RunState:
     site_changes: list[dict] = field(default_factory=list)  # what earlier landings left on the land here (changes.py)
     pressure_told: int = 0  # how many times you heard the trouble grow (changes.grows)
     depths: dict[str, int] = field(default_factory=dict)  # ruin "x,y" -> the deepest room you reached under it (depths.py)
+    below: dict = field(default_factory=dict)  # where you are under a ruin now: {"ruin": "x,y", "room": i, "lost": bool}
     ending: str | None = None
     title: str | None = None
     # Ship (feature flag "ship"): who is wearing which avatar, what the planet remembers
@@ -149,6 +150,7 @@ class RunState:
             site_changes=[dict(x) for x in data.get("site_changes", [])],
             pressure_told=int(data.get("pressure_told", 0)),
             depths={str(k): int(v) for k, v in data.get("depths", {}).items()},
+            below=dict(data.get("below", {})),
             ending=data.get("ending"),
             title=data.get("title"),
             avatar_id=data.get("avatar_id"),
