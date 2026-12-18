@@ -278,7 +278,7 @@ class EncounterScene(Scene):
         roll = r.randint(1, 20)
         d = degree(roll + 2 * self.back.character.stats[o.stat] + o.bonus + self.titled(o)[0] - DC)
         self._degree = d
-        self.write(f"({o.stat} roll {roll}: {DEGREES[d]})")
+        self.write(marks.block("roll", f"{o.stat} roll {roll}: {DEGREES[d]}", d))
         return o.resolve(d)
 
 

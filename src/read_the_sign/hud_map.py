@@ -46,7 +46,7 @@ def cell(ws, pos, quest: dict, last: set) -> tuple[str, str]:
     x, y = pos
     known = ws.knows_tile(pos)
     lm = world.landmarks.get(pos)
-    place = lm is not None and (mind.knows_place(st, pos) or (lm.kind == "signpost" and known))
+    place = lm is not None and (bool(known) or mind.knows_place(st, pos))  # a village you saw is on the map
     if pos in quest:
         return "!", "Mk"
     if pos == tuple(world.start) and (known or place):
@@ -74,9 +74,9 @@ def cell(ws, pos, quest: dict, last: set) -> tuple[str, str]:
 
 def label(ws, pos) -> str:
     """What the tile is, as far as you know it (no plant is named here: the map does not look at the land for you)."""
-    world, st = ws.world, ws.state
+    world = ws.world
     lm = world.landmarks.get(pos)
-    if lm is not None and (mind.knows_place(st, pos) or (lm.kind == "signpost" and ws.knows_tile(pos))):
+    if lm is not None and ws.located(pos):
         return "a signpost" if lm.kind == "signpost" else ws.place_label(pos)
     if pos == tuple(world.start):
         return "your lander"

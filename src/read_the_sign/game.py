@@ -146,11 +146,17 @@ class Game:
         if getattr(self.scene, "quit", False):
             self.running = False
             return
+        st = self.state
+        if st is not None and st.overflow and not st.over and getattr(self.scene, "in_run", True):
+            from .pack import SwapScene  # something you chose has no room: choose what to leave before going on
+
+            if not isinstance(self.scene, SwapScene):
+                self.scene = SwapScene(st, self.write, self.scene)
         if getattr(self.scene, "in_run", True) and self.state is not None and not self.state.over:
             save_run(self.state, self.save_path)  # autosave after every action: a crash loses nothing, tools see the run live
         if getattr(self.scene, "in_run", True) and self.state is not None and self.state.over:
             save_run(self.state, self.save_path)
-            self.write("Your journey on this planet is over.")
+            self.write(marks.block("alert", "Your journey on this planet is over."))
             if self.after_run is None:
                 self.running = False
             else:

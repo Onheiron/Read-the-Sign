@@ -2,7 +2,8 @@
 
 Styles: "" plain, "b" bold, "d" dim, "r" reversed (the selection), "t" title, "k" key hints, "w" a special word,
 "x" a special word under the cursor, "g" good news (green), "a" a warning (amber), and one per kind of marked word
-(`KIND_STYLE`, marks.py): the text is coloured by what its words stand for, never by what they look like.
+(`KIND_STYLE`, marks.py): the text is coloured by what its words stand for, never by what they look like. A mark whose
+kind starts with "=" is a piece of layout drawn in the style after it (a timeline's rail, an outcome's badge: hud_text.py).
 
 Text comes in marked (marks.py). `wrap` lays it out in `Line`s: what each line reads and where its marked words are,
 so a name cut over two lines is still one word (`Mark.word`). `Frame.line` draws a Line in its colours.
@@ -41,6 +42,11 @@ ANSI["Mq"], CSS["Mq"] = "\033[0;1;93m", "color:#ffd75f;font-weight:bold"  # plac
 ANSI["Mk"], CSS["Mk"] = "\033[0;1;91m", "color:#ff6b6b;font-weight:bold"  # the way on, slopes you could not climb
 ANSI["Mu"], CSS["Mu"] = "\033[0;1;30;107m", "background:#ffffff;color:#111;font-weight:bold"  # you
 ANSI["Mz"], CSS["Mz"] = "\033[0;30;43m", "background:#8a6d20;color:#fff"  # where you may be
+# outcomes of a roll, as badges: epic failure, failure, neutral, success, epic success (hud_text.py)
+for _k, (_a, _c) in {"B0": ("1;97;41", "background:#c0392b;color:#fff"), "B1": ("1;30;43", "background:#e5a04b;color:#111"),
+                     "B2": ("1;30;47", "background:#b8b8b8;color:#111"), "B3": ("1;30;42", "background:#6cc070;color:#111"),
+                     "B4": ("1;30;103", "background:#f0d060;color:#111")}.items():
+    ANSI[_k], CSS[_k] = f"\033[0;{_a}m", _c + ";font-weight:bold"
 ANSI["Mw"], CSS["Mw"] = "\033[0;4;38;5;179m", "color:#e0b060;text-decoration:underline"  # the last way walked
 
 
@@ -102,7 +108,10 @@ class Frame:
                 break
             x = self.put(x, y, text[pos:m.start], style)
             ws = (words or {}).get(m.word)
-            st = ws if ws is not None else style or KIND_STYLE.get(m.kind, "")
+            if m.kind.startswith("="):  # a piece of layout (a rail, a badge) in a style of its own
+                st = m.kind[1:]
+            else:
+                st = ws if ws is not None else style or KIND_STYLE.get(m.kind, "")
             x = self.put(x, y, text[m.start:m.end], st)
             pos = m.end
         self.put(x, y, text[pos:], style)

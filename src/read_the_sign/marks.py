@@ -14,6 +14,12 @@ Who sees marks: only a writer that asks for them (`wants`), i.e. the HUD, which 
 Every other writer (the plain terminal, the bot, the tests) gets the text with the marks taken out (`plain_writer`).
 Data never holds marks (ids, keys, item names, legs: `str(name)` or f"{name!s}" when a name goes into a key); prose kept
 for the journal (journal lines, quest notes) keeps its marks, so the journal is coloured like the rest.
+
+A line can also say what it is (Carlo: "group by logical context, so I see at a glance what happens"): a block, BLOCK
+kind ":" arg SEP text at the start of the line, written with `block` where the line is made. The kinds (`BLOCKS`): the
+steps of a trip (a timeline: "trip" heads it, "step" and "rest" lines carry the time into the trip as arg, "arrive" or
+"stop" ends it), the outcome of a roll ("roll", arg = the degree 0..4) and something that asks for your attention
+("alert"). The HUD lays blocks out (hud_text.py); every other reader gets the line as it always read (`FORMAT`).
 """
 
 from __future__ import annotations
@@ -24,6 +30,12 @@ from typing import Self
 
 OPEN, SEP, CLOSE = "\ue000", "\ue001", "\ue002"
 KINDS = ("plant", "animal", "material", "people", "place", "river", "sky", "land", "direction", "time")
+BLOCK = "\ue003"
+# how a block line reads where it is not laid out (the bot, the tests, the plain terminal)
+FORMAT = {"trip": "{text}", "step": "  {arg:>6}  {text}", "rest": "  {arg:>6}  {text}", "arrive": "  {arg:>6}  {text}",
+          "stop": "  {arg:>6}  {text}", "roll": "({text})", "alert": "{text}"}
+BLOCKS = tuple(FORMAT)
+_BLOCK = re.compile("^" + BLOCK + r"([a-z]+):([^" + SEP + r"\n]*)" + SEP)
 _MARK = re.compile(OPEN + r"([A-Za-z]+):([^" + SEP + r"]*)" + SEP + r"([^" + OPEN + CLOSE + r"]*)" + CLOSE)
 
 
@@ -59,8 +71,32 @@ def tag(kind: str, key: str, text: str) -> str:
     return f"{OPEN}{kind}:{key!s}{SEP}{plain(text)!s}{CLOSE}"
 
 
+def block(kind: str, text: str, arg: object = "") -> str:
+    """A line that says what it is (see the module's doc): `text` may hold marks, `arg` is plain data."""
+    assert kind in FORMAT, kind
+    return f"{BLOCK}{kind}:{arg}{SEP}{text}"
+
+
+def block_of(line: str) -> tuple[str, str, str] | None:
+    """(kind, arg, text) of a block line, or None."""
+    m = _BLOCK.match(line)
+    return (m.group(1), m.group(2), line[m.end():]) if m else None
+
+
+def unblock(text: str) -> str:
+    """Every block line as it reads plainly (`FORMAT`), its marks kept."""
+    if BLOCK not in text:
+        return text
+    out = []
+    for line in text.split("\n"):
+        b = block_of(line)
+        out.append(FORMAT[b[0]].format(arg=b[1], text=b[2]) if b else line)
+    return "\n".join(out)
+
+
 def plain(text: str) -> str:
-    """The text as it reads, marks taken out."""
+    """The text as it reads, marks taken out (and block lines as they read plainly)."""
+    text = unblock(text)
     if OPEN not in text:
         return text
     return _MARK.sub(lambda m: m.group(3), text)
@@ -68,6 +104,7 @@ def plain(text: str) -> str:
 
 def spans(text: str) -> tuple[str, list[tuple[int, int, str, str]]]:
     """The plain text and where its marked words are in it: (start, end, kind, key)."""
+    text = unblock(text)
     out: list[tuple[int, int, str, str]] = []
     parts: list[str] = []
     pos = n = 0
@@ -113,7 +150,7 @@ def _first(text: str, change: Callable[[str], str]) -> str:
     i = 0
     while i < len(text):
         ch = text[i]
-        if ch == OPEN:  # a mark's kind and key are not read: jump to its text
+        if ch in (OPEN, BLOCK):  # a mark's kind and key, a block's kind and arg are not read: jump past them
             i = text.index(SEP, i) + 1
             continue
         if ch == CLOSE:

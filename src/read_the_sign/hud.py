@@ -27,7 +27,7 @@ PHASE = re.compile(r"^== (\w+) ==$")
 STATUS = re.compile(r"^\[(Day|Turn) .*\|.*\]$")
 HINTS = "↑↓ choose · Enter confirm · E explain · J journal · M map · B backpack · P pause"
 # the title in a small block font (two rows), for windows big enough to spare them
-MEASURE = 84  # the widest the text runs, so that a short page sits in the middle of its box and reads easily
+PAD = 2  # the room between the text and its box
 
 
 @dataclass
@@ -264,6 +264,18 @@ class Hud:
                 self.game._quit()
             self.game.running = False
             return
+        if k in ("m", "M") and self.world() is not None:  # the map, from anywhere: again to close it
+            from .hud_panels import TABS, Journal
+
+            top = self.panels[-1] if self.panels else None
+            if isinstance(top, Journal) and top.name == "Map":
+                self.panels.pop()
+            elif isinstance(top, Journal):
+                top.tab, top.sel, top.top = TABS.index("Map"), 0, 0
+            else:
+                self.panels, self.explain = [], None
+                self.open(Journal("Map"))
+            return
         if self.panels:
             self.panels[-1].key(k, self)
             return
@@ -296,10 +308,6 @@ class Hud:
             from .hud_panels import Journal
 
             self.open(Journal("Quest" if self.journal_news() else "Now"))
-        elif k in ("m", "M") and self.world() is not None:
-            from .hud_panels import Journal
-
-            self.open(Journal("Map"))
         elif k in ("b", "B") and self.world() is not None and self.game.state is not None:
             from .hud_panels import Backpack
 
@@ -309,7 +317,9 @@ class Hud:
     def _lines(self, explaining: bool | None = None) -> list[Line]:
         """The page laid out; explaining, two columns narrower, so the brackets round the chosen word still fit."""
         explaining = self.explain is not None if explaining is None else explaining
-        return wrap("\n".join(self.page().lines).strip("\n"), min(self.w - 4, MEASURE) - 2 * explaining)
+        from .hud_text import layout
+
+        return layout(self.page().lines, self.w - 4 - 2 * PAD - 2 * explaining)
 
     def _find_words(self) -> None:
         """The words of the text you can ask about: every marked word of an explained kind (a name cut over two lines
@@ -380,8 +390,9 @@ class Hud:
         f.rule(0, top, self.w)
         top += 1
         rows = self._text_rows()
+        view = max(1, rows - 2)  # a row of room above the text and below it
         lines = self._lines()
-        self.scroll = max(0, min(self.scroll, max(0, len(lines) - rows)))
+        self.scroll = max(0, min(self.scroll, max(0, len(lines) - view)))
         styles: dict[int, str] = {}  # explaining: the words you can ask about stand out, the chosen one most
         if self.explain is not None:
             styles = {ps[0][1].word: "w" for ps in self.words}
@@ -390,15 +401,11 @@ class Hud:
             lines = list(lines)
             for n, (li, m) in enumerate(chosen):  # >the chosen word<, even when it is cut over two lines
                 lines[li] = _bracket(lines[li], m, n == 0, n == len(chosen) - 1)
-        shown = lines[self.scroll: self.scroll + rows]
-        # the text sits in the middle of its box: across by its widest line, down when it is shorter than the box
-        x = 2 + max(0, (self.w - 4 - max((len(li.text) for li in lines), default=0)) // 2)
-        y = top + max(0, (rows - len(shown)) // 2)
-        for i, line in enumerate(shown):
-            f.line(x, y + i, line, words=styles)
+        for i, line in enumerate(lines[self.scroll: self.scroll + view]):  # top left, with room round it
+            f.line(2 + PAD, top + 1 + i, line, words=styles)
         if self.scroll > 0:
             f.put(self.w - 3, top, "▲", "a")
-        if self.scroll + rows < len(lines):
+        if self.scroll + view < len(lines):
             f.put(self.w - 12, top - 1 + rows, " ▼ PgDn ", "a")
         cy = top + rows
         f.rule(0, cy, self.w)

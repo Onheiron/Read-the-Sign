@@ -20,16 +20,70 @@ def has_room(state: RunState, item: dict) -> bool:
 
 
 def add_item(state: RunState, write: Write, item: dict, ask: bool = True) -> bool:
-    """Put an item in the pack, if there is room; if not, you leave it (Carlo: no questions). Food has its own bag of six.
-    With ask off (things picked up in passing) nothing is said."""
+    """Put an item in the pack, if there is room. Food has its own bag of six. With no room: something you chose (a
+    find, what a SOLVE gave you) waits in `state.overflow`, and before the game goes on you choose what to leave
+    (`SwapScene`, Carlo); something picked up in passing (ask off) is just left, and nothing is said."""
     if "name" in item:
         item["name"] = marks.plain(item["name"])  # an item's name is data: never marked
     if not has_room(state, item):
         if ask:
-            write(f"Your pack is full: you leave the {items.name(item)} behind.")
+            state.overflow.append(item)
+            write(marks.block("alert", f"Your pack is full: keep the {items.name(item)}, or leave it?"))
         return False
     state.inventory.append(item)
     return True
+
+
+def _food(item: dict) -> bool:
+    return item["id"] in ("food", "rations")
+
+
+class SwapScene(Scene):
+    """Your pack is full and you found something you want: leave it, or leave something you carry to take it."""
+
+    def __init__(self, state: RunState, write: Write, back: Scene) -> None:
+        super().__init__(state, write)
+        self.back = back
+
+    @property
+    def item(self) -> dict:
+        return self.state.overflow[0]
+
+    def header(self) -> str:
+        bag = "food bag" if _food(self.item) else "pack"
+        return f"[Your {bag} is full]"
+
+    def describe(self) -> str:
+        return f"You found: {items.describe(self.item)}.\nKeep it and leave something you carry, or leave it here."
+
+    def actions(self) -> list[Action]:
+        it = self.item
+        out = [Action(f"Leave the {items.name(it)} here", self._leave)]
+        told: set[str] = set()
+        for i in self.state.inventory:
+            what = items.describe(i)
+            if _food(i) == _food(it) and i["id"] != "satchel" and what not in told:  # two alike: one choice
+                told.add(what)
+                out.append(Action(f"Take it, leave the {what}", self._swap(i)))
+        return out
+
+    def _next(self) -> Scene:
+        return self if self.state.overflow else self.back
+
+    def _leave(self) -> Scene:
+        it = self.state.overflow.pop(0)
+        self.write(f"You leave the {items.name(it)} where you found it.")
+        return self._next()
+
+    def _swap(self, old: dict):
+        def run() -> Scene:
+            it = self.state.overflow.pop(0)
+            self.state.inventory.remove(old)
+            self.state.inventory.append(it)
+            self.write(f"You leave the {items.name(old)} behind and take the {items.name(it)}.")
+            return self._next()
+
+        return run
 
 
 def auto_eat(state: RunState, hungry_at: int = 3) -> list[str]:

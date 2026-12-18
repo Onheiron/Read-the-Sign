@@ -69,6 +69,7 @@ class RunState:
     planet_history: list[str] = field(default_factory=list)  # endings of earlier runs here
     # Loot (feature flag "loot"): what you carry and what you have learned
     inventory: list[dict[str, Any]] = field(default_factory=list)
+    overflow: list[dict[str, Any]] = field(default_factory=list)  # what you chose but had no room for: keep or leave
     knowledge: list[str] = field(default_factory=list)  # keys of stories, gossip and lore already learned
     codex: dict[str, Any] = field(default_factory=dict)  # the encyclopedia: key -> {"title", "notes"}
     pending_finds: list[list[str]] = field(default_factory=list)  # [source, key, rarity, intro]

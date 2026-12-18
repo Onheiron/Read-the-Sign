@@ -81,7 +81,7 @@ def entries(ws) -> dict[str, list[Entry]]:
             out["Sky and air"].append(Entry(key, "Sky and air", title, [("≋", "Mr")], "", codex_detail(ws, key)))
     been = {e.key for e in out["Places"]}
     for lm in world.landmarks.values():  # places you saw, noted or were told the way to, and have not been to yet
-        if f"place:{lm.pos[0]},{lm.pos[1]}" not in been and lm.kind != "signpost" and mind.knows_place(st, lm.pos):
+        if f"place:{lm.pos[0]},{lm.pos[1]}" not in been and lm.kind != "signpost" and ws.located(lm.pos):
             out["Places"].append(_place(ws, lm.pos, "seen", quest, place_detail))
     for k in st.knowledge:  # places you were only told of: which way, not where
         if k.startswith("heard:"):

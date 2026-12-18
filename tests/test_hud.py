@@ -338,7 +338,7 @@ def test_the_now_tab_shows_the_world_around_you_and_what_it_does(tmp_path, size)
 
 
 @pytest.mark.parametrize("size", [(110, 34), (60, 20)])
-def test_the_header_names_the_page_and_the_text_sits_in_the_middle(tmp_path, size):
+def test_the_header_names_the_page_and_the_text_sits_top_left_with_room_round_it(tmp_path, size):
     hud, g = start(tmp_path)
     hud.w, hud.h = size
     to_ground(hud, g)
@@ -347,12 +347,8 @@ def test_the_header_names_the_page_and_the_text_sits_in_the_middle(tmp_path, siz
     assert p.phase in screen[1] and marks.plain(p.title).upper() in screen[1]
     assert "Light" in screen[3] or "☀" in screen[3]
     body = [line[1:-1] for line in screen[5: 5 + hud._text_rows()]]
-    filled = [i for i, line in enumerate(body) if line.strip()]
-    if len(filled) < len(body):  # a short page: as much room above it as below, give or take a row
-        assert abs(filled[0] - (len(body) - 1 - filled[-1])) <= 1
-    left = min(len(line) - len(line.lstrip()) for line in body if line.strip())
-    right = min(len(line) - len(line.rstrip()) for line in body if line.strip())
-    assert abs(left - right) <= 2
+    assert not body[0].strip() and body[1].strip()  # a row of room above the text, then the text
+    assert all(not line.strip() or line.startswith("   ") for line in body)  # and room at its left
 
 
 def test_wind_humidity_and_pressure_stay_in_range(tmp_path):
@@ -384,3 +380,74 @@ def test_a_place_you_were_only_told_of_is_in_the_encyclopedia_with_no_more_than_
     assert ("?", "a") in e.icons and "somewhere to the" in e.side
     assert str(ws.world.landmarks[far].name) in e.title
     assert "Height" not in e.detail and "From here" not in e.detail and "heard of it" in e.detail
+
+
+def test_m_opens_the_map_from_anywhere_and_closes_it(tmp_path):
+    from read_the_sign.hud_panels import TABS
+
+    hud, g = start(tmp_path)
+    to_ground(hud, g)
+    hud.key("B")
+    hud.key("M")
+    assert len(hud.panels) == 1 and isinstance(hud.panels[0], Journal) and hud.panels[0].name == "Map"
+    hud.key("TAB")
+    assert hud.panels[0].name != "Map"
+    hud.key("M")
+    assert hud.panels[0].tab == TABS.index("Map")
+    hud.key("M")
+    assert not hud.panels
+
+
+def test_a_village_you_saw_is_on_the_map(tmp_path):
+    from read_the_sign.hud_map import cell
+
+    hud, g = start(tmp_path)
+    to_ground(hud, g)
+    ws = hud.world()
+    pos = next(p for p, lm in ws.world.landmarks.items() if lm.kind == "village" and not ws.located(p))
+    ws.learn_tiles([pos], walked=False)
+    assert ws.knows_tile(pos)
+    assert cell(ws, pos, {}, set())[0] == "v"
+
+
+def test_the_text_is_laid_out_by_what_it_is():
+    from read_the_sign.hud_text import layout
+
+    page = [marks.block("trip", "You set out for the hills (walk)."),
+            marks.block("step", "North, across the forest (2h).", "0:00"),
+            marks.block("arrive", "You reach the hills. In all, 2h.", "2:00"),
+            "You stand on the hills.",
+            marks.block("roll", "Vigor roll 3: epic failure", 0), "You fall. (-3 health)", "",
+            marks.block("alert", "Your pack is full: keep the rope, or leave it?")]
+    text = [ln.text for ln in layout(page, 70)]
+    assert text[0].startswith("◆ You set out") and text[1] == "│"
+    assert text[2].startswith("├─  0:00 ·") and text[3].startswith("╰─  2:00 ●")
+    assert "You stand on the hills." in text
+    badge = next(i for i, t in enumerate(text) if "EPIC FAILURE" in t)
+    assert "Vigor roll 3" in text[badge] and text[badge + 1].startswith("▌ You fall.")
+    assert text[-1].startswith("▲ Your pack is full")
+    assert all(len(t) <= 70 for t in text)
+    # where the text is not laid out, it reads as it always did
+    assert marks.plain(page[1]) == "    0:00  North, across the forest (2h)." and marks.plain(page[4]) == "(Vigor roll 3: epic failure)"
+
+
+def test_a_full_pack_asks_what_to_leave(tmp_path):
+    from read_the_sign import items, pack
+    from read_the_sign.game import Action
+    from read_the_sign.pack import SwapScene
+
+    hud, g = start(tmp_path)
+    to_ground(hud, g)
+    st, ws = g.state, g.scene
+    st.inventory = [i for i in st.inventory if i["id"] in ("food", "rations")]
+    while pack.has_room(st, items.make("rope", "common")):
+        st.inventory.append(items.make("rope", "common"))
+    lamp = items.make("lantern", "common")
+    g.choose(Action("Find a lantern", lambda: (pack.add_item(st, g.write, lamp), None)[1]))
+    assert isinstance(g.scene, SwapScene) and st.overflow == [lamp]
+    swap = next(a for a in g.scene.actions() if a.label.startswith("Take it, leave the worn coil of rope"))
+    g.choose(swap)
+    assert g.scene is ws and lamp in st.inventory and not st.overflow
+    assert sum(1 for i in st.inventory if i["id"] == "rope") == items.capacity(st.inventory) - 1
+    # picked up in passing: just left, nothing asked
+    assert not pack.add_item(st, g.write, items.make("rope", "common"), ask=False) and not st.overflow

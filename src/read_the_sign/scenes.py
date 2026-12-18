@@ -361,7 +361,7 @@ class WorldScene(Scene):
                     view = "\n".join(found) + "\n" + view
                 view += "\n" + "\n".join(self.saga.aim(self))
         if self.cycle and mind.on() and self.state.unsure and not self.state.over:
-            view += "\n" + mind.where(self, self.place_label(self.pos))
+            view += "\n" + marks.block("alert", mind.where(self, self.place_label(self.pos)))
         return view
 
     def view(self) -> str:
@@ -1384,10 +1384,10 @@ class WorldScene(Scene):
         picked: set[str] = set()
         dest, self._dest_name = getattr(self, "_dest_name", ""), ""
 
-        def at(hours: float) -> str:  # the exact time into the trip, as h:mm: each line starts where the last one ended
+        def at(hours: float, text: str, kind: str = "step") -> str:
+            """A line of the trip's timeline, at the exact time into the trip (h:mm): each starts where the last ended."""
             m = round(hours * 60)
-            text = f"{m // 60}:{m % 60:02d}"
-            return "  " + " " * (6 - len(text)) + marks.tag("time", text, text) + "  "
+            return marks.block(kind, text, f"{m // 60}:{m % 60:02d}")
 
         thinking = self.cycle and mind.on()
         before = set(self._walked)  # the ways you knew before this trip: walking one again tells you where you are
@@ -1407,7 +1407,7 @@ class WorldScene(Scene):
             if walked:
                 if st.energy <= (3 if eager else 1):
                     slept, enc = self._sleep_out()
-                    log.append(at(total) + slept[0])
+                    log.append(at(total, slept[0], "rest"))
                     total += slept[1]
                     rested += slept[1]
                     drained += slept[1]
@@ -1451,10 +1451,10 @@ class WorldScene(Scene):
                     here.append("You see " + ", ".join(x.split(" growing in ")[0].split(" in the ")[0] for x in saw) + ".")
                 if thinking:
                     here += self._notice(tile)
-            log.append(at(when) + f"{self._step_words(tile, prev)} ({_span(step)})." + ("" if not here else " " + " ".join(dict.fromkeys(here))))
+            log.append(at(when, f"{self._step_words(tile, prev)} ({_span(step)})." + ("" if not here else " " + " ".join(dict.fromkeys(here)))))
             rest = self._wayside(tile, path, cost, i, eager)
             if rest:
-                log.append(at(total) + rest[0])
+                log.append(at(total, rest[0], "rest"))
                 total += rest[1]
                 rested += rest[1]
                 drained += rest[1]
@@ -1478,7 +1478,7 @@ class WorldScene(Scene):
         st.last_path = [list(origin)] + [list(t) for t in walked]  # for the map
         self.state.turn = start
         how = cycle.PACES[pace][0].lower()
-        self.write(f"You set out for {dest or 'your goal'} ({how}).")
+        self.write(marks.block("trip", f"You set out for {dest or 'your goal'} ({how})."))
         for line in log:
             self.write(line)
         if not walked:
@@ -1487,7 +1487,7 @@ class WorldScene(Scene):
                 self.state.turn += 1
                 return None
             self.state.turn = start + int(total)
-            self.write(at(total) + f"You stop: {tired}.")
+            self.write(at(total, f"You stop: {tired}.", "stop"))
             self.write(self.status())
             return cycle.EncounterScene(self.state, self.write, self, enc)
         rough = sum(1 for t in walked if self.world.biome_at(*t) in ROUGH)
@@ -1498,18 +1498,18 @@ class WorldScene(Scene):
         if rested:
             hrs += f" ({_span(total - rested)} on foot, {rested}h resting)"
         if st.over:
-            self.write(at(total) + "With nothing left to eat, you fall by the way and do not get up again.")
+            self.write(at(total, "With nothing left to eat, you fall by the way and do not get up again.", "stop"))
             return None
         thought = f" You had thought it would take {mind.say(*guessed)}." if thinking and not guessed[1] else ""
         if len(walked) == len(path) and enc is None:
-            self.write(at(total) + (f"You reach {dest}. In all, {hrs}.{thought}" if dest else f"You stop. In all, {hrs}."))
+            self.write(at(total, f"You reach {dest}. In all, {hrs}.{thought}", "arrive") if dest else at(total, f"You stop. In all, {hrs}.", "stop"))
             if thinking:
                 to_name = self._leg_name(self.pos)
                 mind.note_leg(st, from_name, to_name, total - rested, sure_at_start and not st.unsure)
                 if not st.unsure and to_name:
                     st.last_sure = to_name
         else:
-            self.write(at(total) + f"You stop: {tired or 'something is in the way'}. In all, {hrs}.")
+            self.write(at(total, f"You stop: {tired or 'something is in the way'}. In all, {hrs}.", "stop"))
         self._predrained = drained
         seen = list(seen_herds.values())[:3] + list(seen_plants.values())[:2]
         if seen:
