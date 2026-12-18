@@ -255,6 +255,20 @@ def test_an_epic_success_foraging_never_eats_poison():
     assert not ws.state.over and ws.state.food == 1
 
 
+def test_a_hunt_gone_wrong_is_a_fight_not_a_death_sentence():
+    from read_the_sign.life import CombatScene
+
+    ws = land(41, 7)
+    sp = next(iter(ws.species.values()))
+    enc = cycle.hunt(ws, {"id": "q1", "species": sp.id}, "quarry")
+    hp = ws.state.hp
+    nxt = enc.options[0].resolve(0)
+    assert isinstance(nxt, CombatScene) and nxt.creature["id"] == "q1"
+    assert any(k["id"] == "q1" for k in ws.state.creatures) or ws.state.over
+    assert ws.state.hp > 0 or hp <= 7  # it strikes first, but one blow is all it gets before you can act
+    assert any(a.label.startswith("Drive it off") for a in nxt.actions())
+
+
 def test_camps_by_the_road_feed_and_rest_you():
     ws = land(41, 7)
     world = ws.world

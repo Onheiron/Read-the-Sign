@@ -2,13 +2,24 @@
 
 from __future__ import annotations
 
-from . import cards, features, items, rng
+from . import cards, features, items, marks, rng
 from .character import Character
 from .fauna import SIZES, Species
 from .game import Action, Scene, Write
 from .state import RunState
 
 FLEE_BASE = 0.5
+# Carlo (2026-12-18, "fix combat"): a fight is read, not just swung. Every move says its stat and odds; an animal that is
+# not out to kill breaks off once it is hurt badly enough (MORALE: the share of its health left when it runs); a creature that
+# is not hunting you lets you go more easily (LET_GO), and every try at running finds more of a gap; you can drive it off
+# instead of killing it (no meat, no find).
+MORALE = {"skittish": 0.34, "wary": 0.2, "aggressive": 0.0}
+LET_GO = {"skittish": 0.2, "wary": 0.1, "aggressive": 0.0}
+SCARE = {"small": 0.15, "medium": 0.0, "large": -0.15}
+
+
+def odds_word(p: float) -> str:
+    return "sure" if p >= 0.9 else "good odds" if p >= 0.6 else "even odds" if p >= 0.35 else "poor odds"
 
 
 def health_words(hp: int, hp_max: int) -> str:
@@ -33,6 +44,7 @@ class CombatScene(Scene):
         self.round = 0
         self.guarding = False
         self.edge = 0.0  # bonus to the next strike
+        self.tries = 0  # tries at running away: each finds more of a gap
         named = getattr(back, "cycle", False) and getattr(back, "codex", None) is not None and species.id != "machine"
         self.name = back._creature_name(species) if named else species.short()
         self.full = f"a {species.size} {self.name}" if named else species.look()
@@ -61,19 +73,38 @@ class CombatScene(Scene):
             state = f"It looks {health_words(self.creature['hp'], hp_max)}."
         else:
             state = "You cannot tell how hurt it is."
-        return f"You face {self.full}. {state} You are {health_words(self.state.hp, c.hp_max)}."
+        text = f"You face {self.full}. {state} You are {health_words(self.state.hp, c.hp_max)}."
+        if self.state.hp < c.hp_max * 0.4:
+            text += "\n" + marks.block("alert", "You are badly hurt. Running or driving it off may be wiser than another blow.")
+        return text
+
+    def _strike_chance(self) -> float:
+        return min(0.95, 0.55 + 0.07 * self.character.mod("Agility") + self.edge)
+
+    def _scare_chance(self) -> float:
+        c, s = self.character, self.species
+        hurt = 0.2 if self.creature["hp"] <= SIZES[s.size]["hp"] / 2 else 0.0
+        p = (0.35 + 0.08 * c.mod("Courage") + 0.05 * c.mod("Presence") + SCARE[s.size] + LET_GO[s.temperament] + hurt
+             - (0.2 if s.id == "machine" else 0.0))
+        return max(0.05, min(0.9, p))
+
+    def _flee_chance(self) -> float:
+        c = self.character
+        p = FLEE_BASE + 0.07 * c.mod("Agility") + 0.05 * c.mod("Stealth") + LET_GO[self.species.temperament] + 0.15 * self.tries
+        return max(0.1, min(0.95, p))
 
     def actions(self) -> list[Action]:
         return [
-            Action("Strike", self._strike),
-            Action("Guard and wait for an opening", self._guard),
-            Action("Try to flee", self._flee),
+            Action(f"Strike [Agility, {odds_word(self._strike_chance())}]", self._strike),
+            Action("Guard and wait for an opening [Calm]", self._guard),
+            Action(f"Drive it off [Courage, {odds_word(self._scare_chance())}]", self._scare),
+            Action(f"Try to flee [Agility, {odds_word(self._flee_chance())}]", self._flee),
         ]
 
     def _strike(self) -> Scene | None:
         c = self.character
         r = self._r("strike")
-        chance = 0.55 + 0.05 * c.mod("Agility") + self.edge
+        chance = self._strike_chance()
         self.edge = 0.0
         if r.random() < chance:
             damage = max(1, r.randint(3, 6) + c.mod("Vigor") + items.bonus(self.state.inventory, "blade"))
@@ -86,30 +117,43 @@ class CombatScene(Scene):
             self.write("You miss.")
         if self.creature["hp"] <= 0:
             return self._win()
+        if (0 < self.creature["hp"] <= SIZES[self.species.size]["hp"] * MORALE[self.species.temperament]
+                and self._r("morale").random() < 0.5):
+            return self._apart(f"The {self.name} has had enough. It breaks away and limps off, and you let it go.")
         return self._creature_turn()
 
     def _guard(self) -> Scene | None:
         self.guarding = True
-        self.edge = 0.2
+        self.edge = 0.2 + 0.05 * self.character.mod("Calm")
         self.write("You raise your guard and watch for an opening.")
         return self._creature_turn()
 
-    def _flee(self) -> Scene | None:
-        c = self.character
-        if self._r("flee").random() < FLEE_BASE + 0.07 * c.mod("Agility") + 0.05 * c.mod("Stealth"):
-            self.write("You break away and run until it stops following.")
-            self._remove_creature()
-            self.state.turn += 1
-            return self.back
-        self.write("You try to run, but it cuts you off.")
+    def _scare(self) -> Scene | None:
+        if self._r("scare").random() < self._scare_chance():
+            return self._apart(f"You rear up, shout and strike the ground. The {self.name} backs off, then turns and goes.")
+        self.write(f"You shout and wave your arms. The {self.name} does not give an inch.")
         return self._creature_turn()
+
+    def _flee(self) -> Scene | None:
+        if self._r("flee").random() < self._flee_chance():
+            return self._apart("You break away and run until it stops following.")
+        self.tries += 1
+        self.write("You try to run, but it cuts you off. Next time you will know where the gap is.")
+        return self._creature_turn()
+
+    def _apart(self, text: str) -> Scene:
+        """The fight ends with both of you alive: it runs, or you do."""
+        self.write(text)
+        self._remove_creature()
+        self.state.turn += 1
+        return self.back
 
     def _creature_turn(self) -> Scene | None:
         self.round += 1
         c = self.character
         r = self._r("creature")
         lo, hi = SIZES[self.species.size]["damage"]
-        if r.random() < 0.5 - 0.04 * c.mod("Agility"):
+        if r.random() < 0.5 - 0.05 * c.mod("Agility"):
             damage = r.randint(lo, hi)
             if self.guarding:
                 damage = max(0, damage // 2)

@@ -28,7 +28,10 @@ def read(_p):
     elif isinstance(sc,CardOfferScene): pick=labels[0]
     elif isinstance(sc,EndingScene): pick=labels[0]
     elif isinstance(sc,CombatScene):
-        pick = "Try to flee" if st.hp < sc.character.hp_max*0.3 else "Strike"
+        acts=[l for l in labels if l.startswith(("Strike","Drive it off","Try to flee"))]
+        drive=next(l for l in acts if l.startswith("Drive"))
+        pick = next(l for l in acts if l.startswith("Strike")) if st.hp >= sc.character.hp_max*0.5 else \
+            drive if ("good" in drive or "sure" in drive) else next(l for l in acts if l.startswith("Try to flee"))
     elif isinstance(sc,PackScene):
         recent=[x for o in out[-60:] for x in str(o).splitlines()]
         unsafe={l.split("  - ",1)[1].split(" (")[0] for l in recent if l.startswith("  - ") and "unknown" in l}

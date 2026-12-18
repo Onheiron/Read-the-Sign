@@ -86,7 +86,25 @@ def test_fight_to_the_end(tmp_path):
         if state.over or nxt is not fight:
             break
         nxt = fight.actions()[0].run() or fight
-    assert state.over or isinstance(nxt, CardOfferScene)
+    broke_off = nxt is scene and sp.temperament != "aggressive" and 0 < k["hp"] and k not in state.creatures
+    assert state.over or isinstance(nxt, CardOfferScene) or broke_off
+
+
+def test_a_fight_is_read_and_can_end_with_both_alive(tmp_path):
+    state, scene, out = landed(tmp_path)
+    sp = next(iter(scene.species.values()))
+    k = {"id": "c8", "species": sp.id, "pos": list(state.pos), "hp": 20}
+    state.creatures.append(k)
+    fight = CombatScene(state, out.append, k, sp, scene, ambush=False)
+    labels = [a.label for a in fight.actions()]
+    assert [x.split(" [")[0] for x in labels] == ["Strike", "Guard and wait for an opening", "Drive it off", "Try to flee"]
+    assert all("odds" in x or "sure" in x for x in labels if not x.startswith("Guard"))
+    before = fight._flee_chance()
+    fight.tries = 2
+    assert fight._flee_chance() > before  # every try at running finds more of a gap
+    fight._scare_chance = lambda: 1.0
+    assert fight._scare() is scene and k not in state.creatures and not state.over  # driven off: no find
+    assert f"killed:{k['id']}" not in state.claimed
 
 
 def test_random_play_with_life(tmp_path):

@@ -169,6 +169,18 @@ def wound(scene, n: int, cause: str) -> int:
     return n
 
 
+def turned_on(scene, creature: dict, sp, text: str):
+    """A hunt gone badly wrong: the quarry turns on you, and you fight it (life.CombatScene, it strikes first). The fight
+    decides, and you can still drive it off or run (Carlo, 2026-12-18: no hunt kills you in one line)."""
+    from .life import CombatScene
+
+    st = scene.state
+    creature = dict(creature, hp=creature.get("hp", SIZES[sp.size]["hp"]), pos=list(creature.get("pos") or scene.pos))
+    st.creatures = [k for k in st.creatures if k["id"] != creature["id"]] + [creature]
+    scene.write(text)
+    return CombatScene(st, scene.write, creature, sp, scene, ambush=True)
+
+
 def epic(scene, heavy: bool = True) -> int:
     """What an epic failure costs. Heavy (a crash, a river, a night out among hunters): half your health or more, so it
     kills you if you were already hurt. Light (picking, foraging, building): a fifth or more."""
@@ -756,13 +768,17 @@ def starving(scene) -> Encounter:
     def hunt(d: int):
         st.turn += 3
         if d <= 1:
-            scene.write("You chase shadows for hours and come back empty-handed." if d else
-                        "What you chase turns, and it is bigger than you thought.")
             st.energy = max(0, st.energy - 1)
-            if d == 0:
-                n = wound(scene, epic(scene), "Killed hunting, too hungry to be careful.")
-                scene.write(f"(-{n} health)")
-            return
+            if d:
+                scene.write("You chase shadows for hours and come back empty-handed.")
+                return None
+            near = sorted(scene.herds_near(scene.pos, 4), key=lambda t: math.dist(t[2], scene.pos))
+            if not near:
+                scene.write("You chase shadows for hours and come back empty-handed.")
+                return None
+            h, sp, p = near[0]
+            return turned_on(scene, {"id": h.id, "species": sp.id, "pos": list(p)}, sp,
+                             "What you chase turns, and it is bigger than you thought.")
         gain = {2: 2, 3: 4, 4: 6}[d]
         st.food = min(10, st.food + gain)
         scene.write(f"You bring down something small and eat it half raw. (+{gain} food)")
@@ -771,7 +787,9 @@ def starving(scene) -> Encounter:
     def or_die(resolve):
         """Carlo: starving with nothing to eat, if you cannot get food here you die here."""
         def run(d: int):
-            resolve(d)
+            fight = resolve(d)
+            if fight is not None:
+                return fight  # the quarry turned on you: the fight comes first, the hunger after
             if st.food <= 0 and not st.over:
                 st.hp, st.over = 0, True
                 scene.write("There is nothing left in you. You lie down by the way and do not get up again.")
@@ -1190,11 +1208,8 @@ def hunt(scene, c, name: str) -> Encounter:
         if d <= 1:
             if d:
                 scene.write(f"The {name} is gone before you get close.")
-            else:
-                n = epic(scene, heavy=sp.size not in ("tiny", "small"))
-                scene.write(f"The {name} turns on you, and you were too close. (-{n} health)")
-                wound(scene, n, f"Killed hunting a {name}.")
-            return
+                return None
+            return turned_on(scene, c, sp, f"The {name} turns on you, and you were too close.")
         scene._find_meat = (name, SIZES[sp.size]["hp"] // 2 + 1)
         scene._find_beast = sp
         scene.write(f"You bring down the {name}.")

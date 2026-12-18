@@ -81,7 +81,7 @@ animals magenta, peoples cyan, places/rivers/land words yellow, suns/moons bold 
 | `finds.py` | Finds (eggs): tiers, option building, `FindScene`. |
 | `items.py`, `pack.py` | Tools/supplies with rarity, pack and food bag, eating, knowledge as loot (talk). A full pack: what you chose (a find, a SOLVE's gain: `add_item` with ask on) waits in `state.overflow` and `Game.choose` puts `pack.SwapScene` first (leave it, or take it and leave something you carry); what you pick up in passing (ask off) is just left. |
 | `survival.py` | Food, energy, adaptation, effective stats. |
-| `life.py` | Combat, card rewards (`CardOfferScene`). `cards.py`: the card table. |
+| `life.py` | Combat, card rewards (`CardOfferScene`). `cards.py`: the card table. A fight is read (Carlo, 2026-12-18, "fix combat"): Strike [Agility], Guard [Calm], Drive it off [Courage, Presence; easier on small, skittish, hurt beasts; no meat, no find], Try to flee [Agility, Stealth; easier from beasts not out to kill, each failed try +15%], each with its odds; a beast that is not aggressive may break off when badly hurt (`MORALE`); an alert when you are below 40% health. Large beasts hit 2-6. In the cycle a hunt's epic failure (`cycle.hunt`, starving's hunt) is `cycle.turned_on`: the quarry attacks and the fight decides, no one-line death. Simulated sensible player: 0% deaths with small beasts, 1-5% medium, 4-15% large. |
 | `quest.py` | Quest graph: arcs, steps, endings. First visits (flag `arcs`) pick signal, feud (two peoples and a town burned in the generated history) or beast (a hunter's lair); a signal ending leads to hunters/mourning. `Story.spire` is where the ending plays, `Story.stage` its name. |
 | `questgen.py` | M6 quest engine (in the game with flag `questgen`, via `questplay.py`): one quest per run. The goal is a *problem* the planet produced (poisoned well from a toxic plant near a town, a beast raiding a town, feud from history, dark/flooded Ancient ruin, bridge down on a road, winter in a cold town, famine, fever, cracked bell, rebuilding a burned town). Each problem lists fixes = verb + stat check + needs; needs become WHATs solved by generic rules: `have` material properties (gather a plant, take an animal part, trade a people's craft, bind two materials), `trust`, `know` (tongue, Ancient word, safe food), `lair`, `past` a beast, `cross` a river / `range` / `journey` only on the real walking path and once per quest. Failed HOW = closed; same WHAT = one node; need leading back up = dilemma. `tools/quest_test.py` writes 10 quests to `quest-tests/`. |
 | `materials.py` | What plants and animals yield: materials with 18 properties (sticky, fibrous, hard, sharp, buoyant, waterproof, flammable, glowing, resonant, scented, toxic, healing, nutritious, warm, cold, soft, absorbent, elastic), values 1–9, from plant traits/texture and animal body/coat. Used by questgen as recipe ingredients, and as loot: finds offer materials (from the beast killed or the plants of the tile), gathering a quest plant packs it, and a material in the pack solves the quest's "Get something" WHATs (`Play.check_pack`). |
@@ -95,7 +95,7 @@ animals magenta, peoples cyan, places/rivers/land words yellow, suns/moons bold 
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (169). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (171). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -253,7 +253,6 @@ saga's "Since the last landing here", who came before and how it ended, what cha
 sites and the charts.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
-- Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).
 - Check the new rhythm and the finds feel right to Carlo (he has not answered yet).
 - History lines ("Year 25: settlers from X founded Y") are still raw chronicle text.
 - First release tag (offered, no answer).

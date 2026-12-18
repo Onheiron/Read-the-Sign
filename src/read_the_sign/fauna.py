@@ -12,7 +12,7 @@ from .world import WATER, World
 SIZES = {
     "small": {"hp": 6, "damage": (1, 3), "salience": 0.3, "reward": "small_creature"},
     "medium": {"hp": 12, "damage": (2, 4), "salience": 0.55, "reward": "medium_creature"},
-    "large": {"hp": 20, "damage": (3, 7), "salience": 0.8, "reward": "large_creature"},
+    "large": {"hp": 20, "damage": (2, 6), "salience": 0.8, "reward": "large_creature"},
 }
 BODIES = ["six-legged", "long-necked", "armoured", "spiny", "many-eyed", "long-tailed", "hunched", "slender", "horned"]
 COATS = ["grey fur", "striped hide", "copper scales", "pale feathers", "black plates", "mottled skin", "green fur"]
