@@ -70,6 +70,8 @@ class Env:
         self.light = climate.light(st.turn, self.weather)
         self.temp = ws.temp_at(pos)
         self.feel = climate.feel(self.temp)
+        self.real = climate.real(world, self.temp)  # the thermometer's degrees (on a world of another liquid they differ)
+        self.past = getattr(self.planet, "genesis", None)
         self.humidity = climate.humidity(world, pos, self.weather)
         self.pressure = climate.pressure(world, pos)
         self.wind, self.wind_from = climate.wind(world, pos, st.turn, st.event_seed, self.weather)
@@ -194,18 +196,22 @@ def now_rows(ws, width: int) -> list[Row]:
 
     rows.append(_rule("Warmth", width))
     tstyle = "Mi" if e.temp < 0 else "t" if e.temp < 15 else "g" if e.temp < 25 else "a" if e.temp < 32 else "Mk"
-    rows.append(line("Warmth", gauge(e.temp, 45, bar, tstyle, low=-25), f"{round(e.temp)}°", e.feel, "b"))
+    body = f"{e.feel}, to a body made for {e.past.liquid_word()}" if e.past is not None and e.past.liquid not in ("", "water") else e.feel
+    rows.append(line("Warmth", gauge(e.temp, 45, bar, tstyle, low=-25), f"{round(e.real)}°", body, "b"))
     rows.append([])
 
     rows.append(_rule("Air and weather", width))
     rows.append(line("Pressure", gauge(e.pressure, 2, bar, "Mr"), f"{e.pressure:.2f}",
-                     "of the air you knew" + (f" ({e.planet.air} air)" if e.planet is not None else "")))
+                     "bar" + (f" ({e.planet.air} air)" if e.planet is not None else "")))
     wet = "dry" if e.humidity < 0.3 else "fresh" if e.humidity < 0.55 else "damp" if e.humidity < 0.8 else "dripping"
     rows.append(line("Humidity", gauge(e.humidity, 1, bar, "Mr"), f"{round(e.humidity * 100)}%", wet))
     blow = climate.WINDS[e.wind] + ("" if e.wind == 0 else f" from the {e.wind_from}")
     rows.append(line("Wind", gauge(e.wind, len(climate.WINDS) - 1, bar, "Mm"), ARROW_FROM[e.wind_from] if e.wind else "·", blow))
     grav = "heavy" if e.gravity > 1.25 else "light" if e.gravity < 0.75 else "as at home"
     rows.append(line("Gravity", gauge(e.gravity, 2, bar, "Mh"), f"{e.gravity:.2f} g", grav))
+    if e.past is not None:  # what the air is (genesis.py)
+        for text in wrap(f"Air: {e.past.air_words(4)}. The cradle grew you lungs for it.", width - 11):
+            rows.append([(f"{'':<11}", ""), (text, "d")])
     if e.planet is not None:
         for text in wrap(f"The air smells of {e.planet.smell}; there is {e.planet.sound}.", width - 11):
             rows.append([(f"{'':<11}", ""), (text, "d")])
@@ -243,7 +249,7 @@ def header(ws, words: bool = True) -> tuple[Row, Row, Row, Row]:
     st, c = ws.state, survival.current(ws.state)
     place: Row = [(marks.plain(ws.place_title()), "L")]
     sky = [("☀", "S")] * len(e.suns()) + [("☾", "t")] * len(e.moons())
-    top: Row = [(e.moment.label(), "T"), (" · ", "d"), (e.season, "b"), (" · ", "d"), (f"{round(e.temp)}° {e.feel}", "b"),
+    top: Row = [(e.moment.label(), "T"), (" · ", "d"), (e.season, "b"), (" · ", "d"), (f"{round(e.real)}° {e.feel}", "b"),
                 (" · ", "d"), (e.weather, "")]
     if sky:
         top += [(" · ", "d")] + sky

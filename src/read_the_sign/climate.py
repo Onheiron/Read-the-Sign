@@ -107,8 +107,18 @@ def humidity(world, pos: tuple[int, int], weather: str) -> float:
 def pressure(world, pos: tuple[int, int]) -> float:
     """The weight of the air, against the sea air of your old world (1.0): the planet's air, thinner as you climb."""
     planet = world.planet
-    base = AIR_PRESSURE.get(planet.air, 1.0) if planet is not None else 1.0
+    past = getattr(planet, "genesis", None)
+    base = past.pressure if past is not None else AIR_PRESSURE.get(planet.air, 1.0) if planet is not None else 1.0
     return base * math.exp(-height(world, pos) / 8000)
+
+
+def real(world, t: float) -> float:
+    """Degrees as a thermometer reads them. `temperature` is as your skin guesses it: the body the cradle grows is made for
+    its world's liquid, so the skin's scale runs from where that liquid freezes (genesis.py)."""
+    past = getattr(world.planet, "genesis", None) if world.planet is not None else None
+    if past is None or past.liquid in ("", "water"):
+        return t
+    return past.celsius((t + 17) / 58)
 
 
 def wind(world, pos: tuple[int, int], turn: int, event_seed: int, weather: str) -> tuple[int, str]:

@@ -285,6 +285,8 @@ class ShipScene(Scene):
             rows.append(heading(str(b.name), cw))
             rows += para(marks_cap(b.blurb()) + ".", cw)
             rows += para(_facts(b) + ".", cw, "d")
+            if b.genesis is not None:
+                rows += para(b.genesis.summary()[-1], cw, "d")
             rows += para(self._visits(b), cw, "d")
         else:
             rows += para("Choose a planet to set course for it: the ship scans it from orbit for the places where help is needed.", cw, "d")
@@ -356,9 +358,12 @@ class PlanetScene(Scene):
 
     def describe(self) -> str:
         b = self.body
-        lines = [f"{b.name} turns below you: {b.blurb()}. {_facts(b)}.",
-                 f"Peoples: {', '.join(str(c.name) for c in _cultures(b))}.",
-                 "The scanner finds places where help is needed:"]
+        lines = [f"{b.name} turns below you: {b.blurb()}. {_facts(b)}."] + past_lines(b)
+        if not b.sites:
+            lines.append("No minds came out of its past: nobody down there needs your help.")
+            return "\n".join(lines)
+        lines += [f"Peoples: {', '.join(str(c.name) for c in _cultures(b))}.",
+                  "The scanner finds places where help is needed:"]
         for site in b.sites:
             sc = self.scan(site)
             lines.append(f"  {site.index + 1}. {site.name}: {sc.where}. Land: {sc.land}. Peoples: {sc.peoples}.")
@@ -418,8 +423,27 @@ class PlanetScene(Scene):
                 last = rec.history[-1]
                 rows += para(f"Last landing: {ENDING_VERBS.get(last.get('ending') or '', 'did not come back')}.", cw, "d")
         else:
-            rows += para("Choose a site: the scan shows its land, its peoples and what is wrong there.", cw, "d")
+            for line in past_lines(self.body):
+                rows += para(line, cw, "d")
+            rows.append([])
+            rows += para("Choose a site: the scan shows its land, its peoples and what is wrong there." if self.body.sites
+                         else "No minds came out of its past: nobody down there needs your help.", cw, "d")
         card(f, x + mw + 2, y, cw, h, rows)
+
+
+def past_lines(b: Body) -> list[str]:
+    """What the ship reads of a planet's past from orbit (genesis.py): its make, air, seas and life, and the eras that
+    show from above (the rest is in its rocks, and in what its peoples remember)."""
+    g = b.genesis
+    if g is None:
+        return []
+    from .genesis import when
+
+    out = list(g.summary())
+    seen = [e for e in g.eras if e.seen == "orbit"]
+    if seen:
+        out.append("From orbit: " + " ".join(f"{e.title} ({when(e.ago)})." for e in seen))
+    return out
 
 
 def _shape_word(shape: str) -> str:

@@ -34,9 +34,13 @@ KEYS = {  # the key to each topic's symbols: (symbol, style, word)
                ("?", "a", "only heard of"), ("!", "Mk", "the way on")],
     "Sky and air": [("☀", "S", "sun"), ("☾", "t", "moon"), ("≋", "Mr", "air")],
     "Materials": [("◆", "g", "in your pack"), ("▮", "a", "its strongest qualities")],
+    "Deep past": [("◎", "S", "seen from orbit"), ("▤", "a", "read in the rocks"), ("☻", "U", "what the peoples remember"),
+                  ("✝", "Mk", "a kin that died out")],
 }
 TOPICS = list(KEYS)
-STYLE = {"Plants": "P", "Animals": "A", "Peoples": "U", "Folk": "U", "Places": "L", "Sky and air": "S", "Materials": "P"}
+STYLE = {"Plants": "P", "Animals": "A", "Peoples": "U", "Folk": "U", "Places": "L", "Sky and air": "S", "Materials": "P",
+         "Deep past": "S"}
+SEEN = {"orbit": ("◎", "S"), "rocks": ("▤", "a"), "folk": ("☻", "U")}
 ICONS = 4  # the width of the symbols' column
 
 
@@ -122,8 +126,19 @@ def entries(ws) -> dict[str, list[Entry]]:
             mats[it["name"]] = Entry(f"mat:{it['name']}", "Materials", marks.plain(it["name"]), [("◆", "g"), (bar, "a")],
                                      ", ".join(f"{p} {v}" for p, v in best), material_detail(it))
     out["Materials"] = list(mats.values())
+    from .genesis import era_note, of_world, when
+
+    past = of_world(world)
+    if past is not None:  # the planet's past as far as you know it: the ship's view from orbit, the rocks, the tales
+        for i, e in enumerate(past.eras):
+            if e.seen == "orbit" or f"era:{i}" in st.knowledge:
+                out["Deep past"].append(Entry(f"era:{i}", "Deep past", e.title, [SEEN.get(e.seen, ("?", ""))], when(e.ago), era_note(e)))
+        for lin in past.lineages:
+            if f"kin:{lin.id}" in st.knowledge:
+                out["Deep past"].append(Entry(f"kin:{lin.id}", "Deep past", marks.cap(lin.name), [("✝", "Mk") if lin.extinct else ("▤", "a")],
+                                              "died out" if lin.extinct else "a kin of animals", lin.why))
     for t, es in out.items():
-        if t != "Sky and air":
+        if t not in ("Sky and air", "Deep past"):
             es.sort(key=lambda e: e.title.lower())
     return out
 

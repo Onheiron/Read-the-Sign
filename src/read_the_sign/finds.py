@@ -59,7 +59,8 @@ TOOLS = {
     "lander": ["rations", "salve", "tonic", "rope", "lantern", "bedroll"],
 }
 DEFAULT_TOOLS = ["rope", "salve", "snare", "tonic", "blade", "bedroll", "lantern", "satchel", "shield", "boots"]
-MIN_DISCOVERY = {"lore": "common", "place": "common", "heard": "common", "story": "uncommon", "trail": "rare"}
+MIN_DISCOVERY = {"lore": "common", "place": "common", "heard": "common", "story": "uncommon", "trail": "rare", "past": "common"}
+ROCKY = ("badlands", "hills", "mountain", "peak", "desert", "beach", "glacier")  # where the rock shows its layers
 FOOD_WORDS = ["handful", "bundle", "basket", "sack", "hoard", "feast"]
 
 
@@ -197,13 +198,42 @@ def _discovery(scene, rarity: str, r: random.Random, taken: set[str], source: st
             if f"story:{i}" not in state.knowledge and f"story:{i}" not in taken:
                 options.append(("story", f"story:{i}", "an old story of this land"))
                 break
+    options += _past(scene, source, taken)
     options = [o for o in options if RARITIES.index(MIN_DISCOVERY[o[0]]) <= level]
     if not options:
         return None
     # rarer finds favour the bigger discoveries
-    weights = [{"lore": 3, "place": 3, "story": 2, "trail": 4}[o[0]] * (1 + level * (o[0] in ("trail", "story"))) for o in options]
+    weights = [{"lore": 3, "place": 3, "story": 2, "trail": 4, "past": 3}[o[0]] * (1 + level * (o[0] in ("trail", "story"))) for o in options]
     kind, key, label = r.choices(options, weights=weights)[0]
     return {"kind": "discovery", "rarity": rarity, "what": kind, "key": key, "label": label}
+
+
+def _past(scene, source: str, taken: set[str]) -> list[tuple[str, str, str]]:
+    """The planet's past as a find (genesis.py): fossils where the rock shows its layers or in a ruin's cut stone, the
+    bones of a kin long dead, and from people what their oldest songs keep."""
+    from .genesis import of_world
+
+    past = of_world(scene.world)
+    if past is None:
+        return []
+    st = scene.state
+    rock = scene.world.biome_at(*scene.pos) in ROCKY or source == "ruin"
+    out = []
+    for i, e in enumerate(past.eras):
+        key = f"era:{i}"
+        if key in st.knowledge or key in taken:
+            continue
+        if e.seen == "rocks" and rock:
+            out.append(("past", key, "fossils in the rock, from long before any people"))
+            break
+        if e.seen == "folk" and source in PEOPLE and source != "ruin":
+            out.append(("past", key, "what their oldest songs say of the first people"))
+            break
+    for lin in past.lineages:
+        if rock and f"kin:{lin.id}" not in st.knowledge and f"kin:{lin.id}" not in taken and (lin.extinct or past.eras[lin.era].kind == "extinction"):
+            out.append(("past", f"kin:{lin.id}", "the bones of a kin long dead" if lin.extinct else "the bones of the first of a kin"))
+            break
+    return out
 
 
 def _goal_target(scene) -> str | None:
@@ -351,6 +381,19 @@ def take(scene, opt: dict) -> None:
         line = world.chronicle[int(key.split(":")[1])]
         write(f"You piece together an old story: {line}")
         scene._note(f"History: {line}")
+    elif what == "past":
+        from .genesis import era_note, of_world
+
+        past = of_world(world)
+        kind, n = key.split(":")
+        if kind == "era":
+            e = past.eras[int(n)]
+            write(f"You read the stone, layer by layer: {era_note(e)}")
+            scene._note(f"The deep past: {e.title}.")
+        else:
+            lin = next(x for x in past.lineages if x.id == n)
+            write(f"You find the bones of {lin.name}{', a kin that died out' if lin.extinct else ''}. {lin.why}")
+            scene._note(f"The deep past: {lin.name}.")
     elif what == "trail":
         x, y = map(int, key.split(":")[1].split(","))
         d = world.bearing(scene.pos, (x, y)) or "right here"

@@ -442,6 +442,11 @@ def explain(ws, kind: str, key: str) -> tuple[str, str]:
         lines = [f"{marks.cap(c.race.body)}." if c.race.body else "", f"They live in {c.homes}." if c.homes else "",
                  f"They dress in {c.dress}." if c.dress else "", f"Their craft: {c.craft}." if c.craft else ""]
         lines += [marks.cap(x) + "." for x in c.customs]
+        from .genesis import HOMES, minds_kin, of_world
+
+        kin = minds_kin(of_world(world))
+        if kin is not None:  # where they come from, far back (genesis.py)
+            lines.append(f"Far back, their line goes to {kin.name}, the kin that {HOMES[kin.home][1]}.")
         return f"The {c.name}", "\n".join(x for x in lines if x)
     if kind == "folk":
         from . import folk

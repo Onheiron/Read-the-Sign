@@ -78,8 +78,11 @@ class Plant:
 
 
 @lru_cache(maxsize=8)
-def _generate(seed: int, biomes: tuple[str, ...], scale: int = 1) -> tuple[Plant, ...]:
+def _generate(seed: int, biomes: tuple[str, ...], scale: int = 1, look: tuple = ()) -> tuple[Plant, ...]:
+    """`look` (genesis.plant_look): the colours a planet's plants wear against their star, the forms its gravity, air
+    and chemistry favour, the textures of their stuff. Most plants follow it; a few do not."""
     r = rng.stream(seed, "flora2")
+    colours, liked, textures = look or ((), (), ())
     out: list[Plant] = []
     traits = [f"their {part} {doing}" for part in PARTS for doing in DOINGS]
     r.shuffle(traits)
@@ -87,12 +90,15 @@ def _generate(seed: int, biomes: tuple[str, ...], scale: int = 1) -> tuple[Plant
         n *= scale
         options = [b for b in LAYER_BIOMES[layer] if b in biomes] or LAYER_BIOMES[layer][:1]
         forms = r.sample(FORMS[layer], k=min(n, len(FORMS[layer])))
+        if liked:  # the forms its world favours come first
+            forms.sort(key=lambda f: f[0] not in liked)
         for i in range(n):
             form, kind = forms[i % len(forms)]
             edible = r.random() < 0.6
             out.append(Plant(
                 id=f"p{len(out)}", index=len(out), layer=layer, form=form, kind=kind,
-                texture=r.choice(TEXTURES), colour=r.choice(COLOURS), trait=traits[len(out)],
+                texture=r.choice(textures) if textures and r.random() < 0.6 else r.choice(TEXTURES),
+                colour=r.choice(colours) if colours and r.random() < 0.75 else r.choice(COLOURS), trait=traits[len(out)],
                 biomes=tuple(r.sample(options, k=min(len(options), r.randint(1, 3)))),
                 edible=edible, food=r.randint(3, 5), harm=0 if edible else r.randint(2, 5),
             ))
@@ -107,7 +113,11 @@ def generate_flora(world) -> list[Plant]:
     if site is None:
         return list(_generate(world.seed, biomes))
     every = tuple(sorted({b for bs in LAYER_BIOMES.values() for b in bs}))
-    return [p for p in _generate(site.body.seed, every, 2) if set(p.biomes) & set(biomes)]
+    from .genesis import plant_look
+
+    look = plant_look(site.body.genesis)
+    look = tuple(tuple(x) for x in look) if look else ()
+    return [p for p in _generate(site.body.seed, every, 2, look) if set(p.biomes) & set(biomes)]
 
 
 @lru_cache(maxsize=4)

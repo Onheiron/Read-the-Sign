@@ -7,7 +7,7 @@ from read_the_sign.hud import play
 from read_the_sign.profile import Avatar, PlanetRecord, Profile
 from read_the_sign.scenes import WorldScene
 from read_the_sign.ship import AvatarScene, PlanetScene, ShipScene, after_run
-from read_the_sign.system import KINDS, PLANETS, SHAPES, site_of, system, world_for
+from read_the_sign.system import KINDS, PEOPLED, PLANETS, SHAPES, site_of, system, world_for
 from read_the_sign.world import World
 
 
@@ -16,10 +16,13 @@ def test_a_star_system_has_seven_planets_each_with_peoples_and_sites():
     assert len(s.bodies) == PLANETS
     assert len({str(b.name) for b in s.bodies}) == PLANETS
     assert all(b.kind in KINDS for b in s.bodies)
-    assert max(sum(b.kind == k for b in s.bodies) for k in KINDS) <= 2
     orbits = [b.orbit for b in s.bodies]
     assert orbits == sorted(orbits)
+    assert sum(bool(b.peoples) for b in s.bodies) >= PEOPLED  # the ship chose a system with minds on two worlds at least
     for b in s.bodies:
+        if b.genesis.life < 5:  # no minds came out of its past: nobody to help there yet
+            assert not b.peoples and not b.sites
+            continue
         assert 2 <= len(b.peoples) <= 4
         assert 1 <= len(b.sites) <= 5
         names = [str(site.name) for site in b.sites]
@@ -79,7 +82,8 @@ def test_the_first_start_makes_the_system_and_leaves_the_lone_islands_behind(tmp
 def test_from_the_bridge_to_a_site_and_back_aboard(tmp_path):
     out: list[str] = []
     ship, game = make_ship(tmp_path, out)
-    choose(game, "Set course for")
+    peopled = next(b for b in ship.system.bodies if b.sites)
+    choose(game, f"Set course for {peopled.name}")
     assert isinstance(game.scene, PlanetScene)
     body = game.scene.body
     assert "help is needed" in game.scene.describe()
@@ -107,9 +111,9 @@ def test_from_the_bridge_to_a_site_and_back_aboard(tmp_path):
 
 def test_the_bridge_and_the_scan_draw_their_maps(tmp_path):
     ship, game = make_ship(tmp_path, [])
-    h = play(game, ["DOWN", "DOWN"], 110, 34)
+    b = next(b for b in ship.system.bodies if b.sites)
+    h = play(game, ["DOWN"] * b.index, 110, 34)
     text = h.draw().text()
-    b = ship.system.bodies[2]
     assert "THE BRIDGE" in text and "Planets" in text and text.count(str(b.name)) >= 3  # list, card, label on the map
     assert "✶" in text
     h.key("ENTER")

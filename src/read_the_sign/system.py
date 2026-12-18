@@ -22,23 +22,13 @@ import math
 from dataclasses import dataclass
 from functools import lru_cache
 
-from . import alien, rng
+from . import alien, genesis, rng
 from .lang import Language
 from .noise import fractal
 from .world import World, lowland
 
 PLANETS = 7
-# kind: warmth at the equator and at the poles (0 freezing .. 1 scorching, as the world's climate map), wetness shift,
-# share of the surface under sea, its colour on the system map, what the scanner says
-KINDS = {
-    "scorched": (1.05, 0.62, -0.35, 0.12, "Mk", "a baked world of dust and bare rock, its seas long boiled away"),
-    "desert": (0.95, 0.4, -0.25, 0.3, "Ms", "a dry world of sand seas, salt pans and a few green valleys"),
-    "jungle": (0.95, 0.45, 0.25, 0.45, "Mf", "a hot, wet world under steaming forests"),
-    "temperate": (0.85, 0.12, 0.0, 0.55, "Mg", "a mild world of forests, plains and seasons"),
-    "ocean": (0.82, 0.2, 0.15, 0.8, "Mr", "a world of open sea, scattered with islands"),
-    "tundra": (0.55, 0.0, -0.05, 0.45, "Mt", "a cold world of taiga and windswept plains"),
-    "frozen": (0.35, -0.25, -0.1, 0.4, "Mi", "an icebound world; only its equator thaws"),
-}
+KINDS = genesis.KINDS  # what the bridge calls a world (genesis.py): its colour on the system map, and a line about it
 SHAPES = {
     "island": "an island in the open sea",
     "archipelago": "a scatter of islands",
@@ -46,6 +36,9 @@ SHAPES = {
     "inland": "a land far from the sea, lakes and rivers its only water",
     "highland": "a high country of hills and peaks",
 }
+# a lifeless world's land: what would be green is bare
+BARE = {"grassland": "badlands", "forest": "badlands", "jungle": "badlands", "taiga": "tundra", "swamp": "beach",
+        "savanna": "desert", "mangrove": "beach"}
 MAP_W, MAP_H = 64, 22  # the surface map: longitude across, latitude down
 
 
@@ -119,10 +112,17 @@ class Body:
     size: str  # small, medium, large
     angle: float  # where on its orbit, at the first start
     planet: alien.Planet
+    attempt: int = 0  # which of the systems the ship looked at (system())
 
     @property
     def seed(self) -> int:
+        if self.attempt:
+            return rng.derive_seed(self.system_seed, "planet", str(self.index), str(self.attempt))
         return rng.derive_seed(self.system_seed, "planet", str(self.index))
+
+    @property
+    def genesis(self) -> genesis.Genesis:
+        return self.planet.genesis
 
     @property
     def ref(self) -> str:
@@ -130,7 +130,7 @@ class Body:
         return f"{self.system_seed}:{self.index}"
 
     def blurb(self) -> str:
-        return KINDS[self.kind][5]
+        return KINDS[self.kind][1]
 
     @property
     def peoples(self) -> tuple[People, ...]:
@@ -154,61 +154,66 @@ class System:
     language_seed: int
 
 
+TRIES = 60  # systems the ship looks at before it picks one with peoples on at least `PEOPLED` of its worlds
+PEOPLED = 2
+
+
 @lru_cache(maxsize=4)
 def system(seed: int) -> System:
+    """The system your ship chose: the first of the systems it looked at whose worlds carry minds on at least two of them
+    (Carlo: you go where there is someone to help); the others stay as their past made them."""
+    best = None
+    for attempt in range(TRIES):
+        made = _system(seed, attempt)
+        n = sum(b.genesis.life >= 5 for b in made.bodies)
+        if best is None or n > best[0]:
+            best = (n, made)
+        if n >= PEOPLED:
+            break
+    return best[1]
+
+
+def _system(seed: int, attempt: int) -> System:
     language_seed = rng.derive_seed(seed, "system", "language")
     language = Language.generate(language_seed)
-    r = rng.stream(seed, "system")
+    r = rng.stream(seed, "system") if attempt == 0 else rng.stream(seed, "system", str(attempt))
     fresh = alien.namer(r, language, (2, 3), 5)
     stars = alien.make_stars(r, fresh)
     light = sum(s.brightness for s in stars if s.kind != "wide")
+    age = genesis.star_age(rng.stream(seed, "star-age", str(attempt)), stars[0].colour)
     # the orbits, inside out, each about a third further than the one before; light as at home falls on the third,
     # fourth or fifth, so a system has its mild worlds between the scorched and the frozen ones
     home = math.sqrt(light)
     at = r.choice([2, 3, 3, 4])
     orbits = [home * r.uniform(0.95, 1.05) * (1.33 + r.uniform(-0.05, 0.05)) ** (i - at) for i in range(PLANETS)]
     bodies = []
-    counts: dict[str, int] = {}
     for i, a in enumerate(orbits):
         warmth = (light / a**2) ** 0.25  # 1 = as at home
-        kind = _kind(r, warmth, counts)
-        counts[kind] = counts.get(kind, 0) + 1
         size = r.choices(["small", "medium", "large"], weights=[3, 4, 2])[0]
         gravity = round({"small": r.uniform(0.45, 0.8), "medium": r.uniform(0.8, 1.2), "large": r.uniform(1.2, 1.7)}[size], 1)
-        air = "thin" if size == "small" or kind == "scorched" else r.choices(["normal", "thick"], weights=[3, 1 + (size == "large")])[0]
         moons = r.choices([0, 1, 2], weights=[3, 3, 1])[0] if size == "small" else \
             r.choices([0, 1, 2, 3], weights=[1, 4, 3, 1])[0] if size == "medium" else r.choices([1, 2, 3, 4], weights=[2, 3, 3, 2])[0]
         year = max(8, min(90, round(22 * (a / home) ** 1.5)))
-        planet = alien.make_planet(rng.stream(seed, "planet", str(i)), stars, fresh, moons=moons, year_days=year,
-                                   gravity=gravity, air=air)
-        bodies.append(Body(seed, i, fresh(), kind, round(a / home, 2), size, r.uniform(0, 2 * math.pi), planet))
+        index_seed = rng.derive_seed(seed, "planet", str(i)) if attempt == 0 else rng.derive_seed(seed, "planet", str(i), str(attempt))
+        tilt = rng.stream(index_seed, "tilt").random()
+        past = genesis.make(index_seed, stars[0].colour, age, round(warmth, 3), size, gravity, moons, round(tilt, 3))
+        air = "thin" if past.pressure < 0.5 else "thick" if past.pressure > 2.5 else "normal"
+        planet = alien.make_planet(rng.stream(index_seed, "planet"), stars, fresh, moons=moons, year_days=year,
+                                   gravity=gravity, air=air, past=past, tilt=tilt)
+        bodies.append(Body(seed, i, fresh(), past.kind, round(a / home, 2), size, r.uniform(0, 2 * math.pi), planet, attempt))
     return System(seed, fresh(), stars, tuple(bodies), language_seed)
-
-
-def _kind(r, warmth: float, counts: dict[str, int]) -> str:
-    """What a planet is like, from the light it gets; never more than two alike in a system."""
-    if warmth > 1.3:
-        options = {"scorched": 4, "desert": 1}
-    elif warmth > 1.1:
-        options = {"desert": 3, "jungle": 3, "scorched": 1}
-    elif warmth > 0.93:
-        options = {"temperate": 3, "ocean": 2, "jungle": 2}
-    elif warmth > 0.8:
-        options = {"temperate": 2, "tundra": 3, "ocean": 1}
-    elif warmth > 0.68:
-        options = {"tundra": 3, "frozen": 2}
-    else:
-        options = {"frozen": 4, "tundra": 1}
-    allowed = {k: w for k, w in options.items() if counts.get(k, 0) < 2} or {k: 1 for k in KINDS if counts.get(k, 0) < 2}
-    return r.choices(list(allowed), weights=list(allowed.values()))[0]
 
 
 @lru_cache(maxsize=16)
 def _peoples(system_seed: int, index: int) -> tuple[People, ...]:
-    seed = rng.derive_seed(system_seed, "planet", str(index))
+    body = system(system_seed).bodies[index]
+    seed = body.seed
     r = rng.stream(seed, "peoples")
+    past = body.genesis
+    if past.life < 5:
+        return ()  # no minds came out of its past (genesis.py)
     n = r.choices([2, 3, 4], weights=[3, 3, 2])[0]
-    eq, pole, shift, *_ = KINDS[system(system_seed).bodies[index].kind]
+    eq, pole, shift, _sea = genesis.climate(past)
     out = []
     for i in range(n):
         home = (max(0.05, min(1.0, r.uniform(min(eq, pole), max(eq, pole)))), max(-0.4, min(0.4, shift + r.uniform(-0.3, 0.3))))
@@ -226,13 +231,16 @@ def _cultures(system_seed: int, index: int) -> tuple:
     from . import civ
 
     body = system(system_seed).bodies[index]
+    if not body.peoples:
+        return ()
     return tuple(civ.peoples_of(body.seed, [Language.generate(p.language_seed) for p in body.peoples]))
 
 
 @lru_cache(maxsize=16)
 def _surface(system_seed: int, index: int) -> Surface:
     body = system(system_seed).bodies[index]
-    eq, pole, shift, sea, *_ = KINDS[body.kind]
+    eq, pole, shift, sea = genesis.climate(body.genesis)
+    bare = body.genesis.life < 4  # nothing grows on its land
     raw = fractal(body.seed, "surface", MAP_W, MAP_H, cell=9, octaves=4)
     wet = fractal(body.seed, "surface-wet", MAP_W, MAP_H, cell=7, octaves=3)
     heat = fractal(body.seed, "surface-heat", MAP_W, MAP_H, cell=12, octaves=2)
@@ -260,6 +268,8 @@ def _surface(system_seed: int, index: int) -> Surface:
                 b = "hills"
             else:
                 b = lowland(max(0.0, min(1.0, t)), m, a < 0.08, True)
+                if bare:
+                    b = BARE.get(b, b)
             brow.append(b)
         alt.append(tuple(arow))
         temp.append(tuple(trow))
@@ -276,6 +286,8 @@ def _wrap(a: tuple[int, int], b: tuple[int, int]) -> float:
 @lru_cache(maxsize=16)
 def _sites(system_seed: int, index: int) -> tuple[Site, ...]:
     body = system(system_seed).bodies[index]
+    if not body.peoples:
+        return ()  # nobody to help yet: its own secrets come later (M19)
     s = body.surface
     r = rng.stream(body.seed, "sites")
     land = [(x, y) for y in range(2, MAP_H - 2) for x in range(MAP_W)

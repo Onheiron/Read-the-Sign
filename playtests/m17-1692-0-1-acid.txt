@@ -1,0 +1,2161 @@
+READ THE SIGN
+Planet seed 4112884847771522888, event seed 2546.
+
+== CRADLE ==
+[Above Roshirau, on Puqil]
+Your ship hangs in orbit above Roshirau, on the planet Puqil.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Xomou are tall and thin-boned, with skin like river stone and battle-scars worn with pride. They are bold, patient and watchful and steady, but dull of hearing and unlucky.
+- The Elailay are long and lithe, with a hard deep green shell on the back and long, quick fingers. They are quick, clever with their hands and quick to sense danger, but timid and slow of thought.
+  1. Become one of the Xomou
+  2. Become one of the Elailay
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Roshirau, on Puqil]
+You will walk among the Xomou. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Xiroi: stiff and slow-jointed, loud in everything, half deaf and reading hearts like faces
+  2. Lomou: short-sighted, half deaf, with a sixth sense for danger and calm as deep water
+  3. Vitho: tireless, with a deep chest, fast as a thrown stone, all thumbs and fearless
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Roshirau:
+  Sun: Liwechew, amber.
+  Ipopil, a far ember-red sun, drifts around the sky once a year: for part of the year it lights the night.
+  A day lasts 22 hours; a year, 8 days. The axis is nearly upright: the seasons are mild.
+  Moons: Uppero (red).
+  Gravity 0.7, light. The air is thin; the sky is yellow-white.
+
+== MOVE ==
+The lander drops out of orbit toward Roshirau.
+You carry a ration pack from the ship. It will not last long.
+The far sun has come round again, and Choxychy has had no rain since.
+Zazychu, the elder of Choxychy finds you.
+No rain has fallen on Choxychy since the far sun came. The cisterns are mud.
+New goal: Bring water to Choxychy through the dry season.
+GOAL: Bring water to Choxychy through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know. Ways: Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather ochre wire-grass fronds in the jungle, or gather black glass-lichen veins in the hills; anything like it will do.
+The lander's scanner picks up more:
+  The town of Choxychy to the west has to do with the way on; you do not know how far.
+  A place in the mountain to the northwest has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a yellow-white sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, poor odds]
+  3. Leave it to the autopilot [Luck, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Perception roll 15: success)
+You bring it down soft as a leaf.
+
+== LOOT ==
+[Find: rare]
+You go through the lander's stores before you set out. You find Supply: sturdy travel rations (+10 food, 2 left), Tool: sturdy lantern (+2 sight at night) and Supply: plain travel rations (+6 food, 2 left). Take one thing, or nothing.
+  1. Take: [rare] Supply: sturdy travel rations (+10 food, 2 left)
+  2. Take: [rare] Tool: sturdy lantern (+2 sight at night)
+  3. Take: [uncommon] Supply: plain travel rations (+6 food, 2 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sturdy travel rations.
+
+== CHOOSE ==
+[Day 1, hour 7 of 22, autumn, warm | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 60 days left]
+Lio trees crowd around you. Between them grow tao clover. The amber sun Liwechew and the far sun Ipopil are up in the yellow-white sky, and every shape casts 2 shadows. It is autumn. The lio trees have opened wide to the light. The air smells of sulphur, and all around there is far-off clicks and chimes. Each step lifts you a little too far, as if the ground does not want you. Nearby, rukho palms spread to the west. Beyond that, more lio trees spread to the east and the south.
+GOAL: Bring water to Choxychy through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather ochre wire-grass fronds in the jungle, or gather black glass-lichen veins in the hills; anything like it will do.
+  1. ↑ Walk on that way (about 4h)
+  2. ↗ Walk on that way (about 10h)
+  3. → Go deeper into the lio trees (about 7h)
+  4. ↘ Walk on that way (about 4h)
+  5. ↓ Go deeper into the lio trees (about 9h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Enter the rukho palms (about 5h)
+  8. ↖ Walk on that way (about 8h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the rukho palms]
+How do you go to the rukho palms?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the rukho palms (walk).
+    0:00  West, across the grassland (1h 48m). You see lali moss, xooshu grass in fruit, lothu cacti in fruit, shao bushes in fruit.
+    1:48  West, across the forest (2h 31m). You lose sight of anything you know: you are no longer sure where you are.
+    4:19  You reach the rukho palms. In all, 4h 19m. You had thought it would take about 5h.
+[Day 1, hour 11 of 22, autumn, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 60 days left]
+You stand among rukho palms. Between them grow tao clover. The amber sun Liwechew is a smear behind the clouds. The rukho palms are half-open under the grey light. Around you, lio trees stretch to the east and the south. A little further, a wood of tioru fungi spreads to the north.
+
+== SOLVE ==
+[Rukho palms]
+What do you do here?
+  1. Gather tao clover
+  2. Gather rukho palms
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[The rukho palms]
+You look the rukho palms over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 11: neutral)
+You pack the rukho palms pods: resonant 8, fibrous 6, sweet 6.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the rukho palms are safe to eat, Material: rukho palms pods (resonant 8, fibrous 6, sweet 6, pigmented 6, brittle 5) and Food: handful of rukho palms (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the rukho palms are safe to eat
+  2. Take: [common] Material: rukho palms pods (resonant 8, fibrous 6, sweet 6, pigmented 6, brittle 5)
+  3. Take: [common] Food: handful of rukho palms (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the rukho palms pods.
+
+== CHOOSE ==
+[Day 1, hour 14 of 22, autumn, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather ochre wire-grass fronds in the jungle, or gather black glass-lichen veins in the hills; anything like it will do.
+You are not sure where you are: the rukho palms, somewhere within 2h of where you think.
+  1. → Go back to the lio trees (about 3h)
+  2. ↑ Enter the tioru fungi (about 9h)
+  3. ↗ Walk on that way (about 4h)
+  4. ↘ Walk on that way (about 6h)
+  5. ↓ Enter the lio trees (about 3h)
+  6. ↙ Walk on that way (about 9h)
+  7. ← Walk on that way (about 4h)
+  8. ↖ Walk on that way (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the west (walk).
+    0:00  West, across the forest (2h 31m). You see rukho palms, lio trees, tao clover in fruit, vaxui moss.
+    2:31  West, across the forest (3h 30m).
+    6:01  You reach the land to the west. In all, 6h 01m. You had thought it would take about 4h.
+[Day 1, hour 20 of 22, winter, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 60 days left]
+The rukho palms are dark shapes around you. Night has fallen; you can barely see. It is winter. The rukho palms have folded shut for the night. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Rukho palms]
+What do you do here?
+  1. Work on what you carry
+  2. Gather rukho palms
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a coil of rope from the rukho palms pods (4h) [Craft, even odds]
+  2. Twist the rukho palms pods into cord (3h) [Craft, even odds]
+  3. Weave the rukho palms pods and the rukho palms pods into cloth (4h) [Agility, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Craft roll 2: failure)
+It does not come out right; you put the pieces back in your pack.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the rukho palms are safe to eat, Material: rukho palms pods (resonant 8, fibrous 6, sweet 6, pigmented 6, brittle 5) and Food: handful of rukho palms (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the rukho palms are safe to eat
+  2. Take: [common] Material: rukho palms pods (resonant 8, fibrous 6, sweet 6, pigmented 6, brittle 5)
+  3. Take: [common] Food: handful of rukho palms (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the rukho palms pods.
+
+== CHOOSE ==
+[Day 2, hour 2 of 22, winter, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, tired | 60 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. It is night, but the far sun Ipopil is up: the land lies in a ember-red half-light. The rukho palms are half-open under the grey light.
+GOAL: Bring water to Choxychy through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather ochre wire-grass fronds in the jungle, or gather black glass-lichen veins in the hills; anything like it will do.
+You are not sure where you are: the rukho palms, somewhere within 2h of where you think.
+  1. → Go back to the rukho palms (about 3h)
+  2. ↑ Walk on that way (about 10h)
+  3. ↗ Walk on that way (about 5h)
+  4. ↘ Walk on that way (about 5h)
+  5. ↓ Walk on that way (about 5h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Walk on that way (about 7h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the west (walk).
+    0:00  West, across the forest (2h 31m). You see rukho palms, lio trees, tao clover died back, vaxui moss.
+    2:31  Spent, you lie down under the trees and sleep 9 hours. (9h)
+   11:31  West, across the forest (3h 30m).
+   15:01  You reach the land to the west. In all, 15h 01m (6h 01m on foot, 9h resting). You had thought it would take about 7h.
+[Day 2, hour 17 of 22, winter, cool | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 59 days left]
+You feel your way through rukho palms in the dark. It is a black night, without a moon. The rukho palms have folded shut for the night. Nothing else stands out.
+
+== SOLVE ==
+[Rukho palms]
+What do you do here?
+  1. Work on what you carry
+  2. Gather rukho palms
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 19: epic success)
+You find rukho palms and watch a small creature eat them first. Safe. You eat your fill.
+(+5 food)
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Food: sack of rukho palms (+10 food), Material: rukho palms pods (resonant 9, fibrous 7, sweet 7, pigmented 7, brittle 6) and Material: rukho palms pods (resonant 8, fibrous 6, sweet 6, pigmented 6, brittle 5). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of rukho palms (+10 food)
+  2. Take: [rare] Material: rukho palms pods (resonant 9, fibrous 7, sweet 7, pigmented 7, brittle 6)
+  3. Take: [uncommon] Material: rukho palms pods (resonant 8, fibrous 6, sweet 6, pigmented 6, brittle 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sack of rukho palms.
+
+== CHOOSE ==
+[Day 2, hour 19 of 22, winter, cool | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 59 days left]
+Around you, nothing has changed. It is night. The red moon Uppero is up.
+GOAL: Bring water to Choxychy through the dry season.
+  Find something hard and sharp, to dig a deep well.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather ochre wire-grass fronds in the jungle, or gather black glass-lichen veins in the hills; anything like it will do.
+You are not sure where you are: the rukho palms, somewhere within 4h of where you think.
+  1. → Go back to the rukho palms (about 4h)
+  2. ↑ Walk on that way (about 4h)
+  3. ↗ Walk on that way (about 9h)
+  4. ↘ Walk on that way (about 5h)
+  5. ↓ Walk on that way (about 7h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the west (walk).
+    0:00  West, across the grassland (1h 48m). You see lali moss died back, shaumao weed died back, lothu cacti died back, thai bushes.
+    1:48  West, across the grassland (2h 30m).
+    4:18  You reach the land to the west. In all, 4h 18m. You had thought it would take about 5h.
+[Day 3, hour 1 of 22, winter, cold | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 59 days left]
+You feel your way through lali moss in the dark. Night has fallen; you can barely see. The lali moss have folded shut for the night. Nearby, a wood of rukho palms lies to the east, more lali moss spread to the northeast and the southeast, and red hills stand to the north and the west.
+
+== SOLVE ==
+[Lali moss]
+What do you do here?
+  1. Work on what you carry
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a coil of rope from the rukho palms pods (4h) [Craft, even odds]
+  2. Twist the rukho palms pods into cord (3h) [Craft, even odds]
+  3. Weave the rukho palms pods and the rukho palms pods into cloth (4h) [Agility, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Craft roll 3: failure)
+It does not come out right; you put the pieces back in your pack.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: lothu cacti roots (hard 6, sharp 5, nutritious 5, bitter 4, pigmented 4), Discovery: whether the lali moss are safe to eat and Food: handful of lothu cacti (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Material: lothu cacti roots (hard 6, sharp 5, nutritious 5, bitter 4, pigmented 4) - could help to dig a deep well
+  2. Take: [common] Discovery: whether the lali moss are safe to eat
+  3. Take: [common] Food: handful of lothu cacti (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the lothu cacti roots.
+
+== CHOOSE ==
+[Day 3, hour 5 of 22, winter, cool | Xiroi | Health 15/15 | Attention 7/7 | fed, tired | 59 days left]
+Done: find something hard and sharp. The lothu cacti roots in your pack will do to dig a deep well.
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. The amber sun Liwechew is rising, and the yellow-white sky burns at the edges. The lali moss are half-open under the grey light.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather ochre wire-grass fronds in the jungle, or gather black glass-lichen veins in the hills; anything like it will do.
+You are not sure where you are: the lali moss, somewhere within 6h of where you think.
+  1. → Go back to the rukho palms (about 3.5h)
+  2. ↑ Reach the hills (about 4h)
+  3. ← Reach the hills (about 4h)
+  4. ↗ Go deeper into the lali moss (about 7h)
+  5. ↘ Go deeper into the lali moss (about 9h)
+  6. ↓ Walk on that way (about 1.5h)
+  7. ↙ Walk on that way (about 3.5h)
+  8. ↖ Walk on that way (about 2h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the hills (stroll).
+    0:00  Northwest, across the grassland (3h 19m). You see xooshu grass died back, shaumao weed died back, lothu cacti died back, loxu flowers.
+    3:19  Spent, you lie down in the open and sleep 8 hours. (8h)
+   11:19  Southwest, across the hills (4h 18m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food)
+   15:37  You reach the hills. In all, 15h 37m (7h 37m on foot, 8h resting). You had thought it would take about 6h.
+[Day 3, hour 21 of 22, spring, cool | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 58 days left]
+The xuo grass are dark shapes around you. It is a black night, without a moon. It is spring. The xuo grass have folded shut for the night. Around you, lali moss stretch to the east, a wood of lio trees stretches to the southeast, and red hills rise to the south. A little further, red mountains rise to the northeast and the west. In the distance, a lone red peak stands to the north, and a wood of tioru fungi lies to the northeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather xuo grass
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a buckler from the rukho palms pods and the lothu cacti roots (5h) [Craft, even odds]
+  2. Make a coil of rope from the rukho palms pods (4h) [Craft, even odds]
+  3. Grind a lens for a spyglass from the rukho palms pods and the lothu cacti roots (5h) [Intellect, even odds]
+  4. Twist the rukho palms pods into cord (3h) [Craft, even odds]
+  5. Weave the rukho palms pods and the rukho palms pods into cloth (4h) [Agility, poor odds]
+  6. Grind the rukho palms pods on the lothu cacti roots (3h) [Endurance, poor odds]
+  7. Save
+  8. Save and quit
+> 3
+(Intellect roll 19: epic success)
+You make a sturdy spyglass: +2 sight by day.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Discovery: the bones of the first of a kin, Material: xuo grass seed-heads (toxic 9, corrosive 8, hard 7, fibrous 7, pigmented 7) and Discovery: whether the xuo grass are safe to eat. Take one thing, or nothing.
+  1. Take: [legendary] Discovery: the bones of the first of a kin
+  2. Take: [epic] Material: xuo grass seed-heads (toxic 9, corrosive 8, hard 7, fibrous 7, pigmented 7)
+  3. Take: [epic] Discovery: whether the xuo grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You find the bones of the fan-crests. Its kin walked the first shores after a great dying; its world runs hot, so its kind is thin and wears its blood near the skin to cool it.
+
+== CHOOSE ==
+[Day 4, hour 4 of 22, spring, cool | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather ochre wire-grass fronds in the jungle, or gather black glass-lichen veins in the hills; anything like it will do.
+You are not sure where you are: the hills, somewhere within 6h of where you think.
+  1. → Go back to the lali moss (about 4h)
+  2. ↘ Enter the lio trees (about 6h)
+  3. ↑ Walk on that way (about 5h)
+  4. ↗ Reach the hills (about 9h)
+  5. ↓ Reach the hills (about 8h)
+  6. ↙ Walk on that way (about 10h)
+  7. ← Reach the hills (about 4h)
+  8. ↖ Walk on that way (about 18h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  Southwest, across the hills (3h 19m). You see xuo grass, taoti fungi in bloom, loxu flowers, riumu shrubs.
+    3:19  Southwest, across the hills (4h 36m). You are getting tired.
+    7:54  You reach the land to the southwest. In all, 7h 54m. You had thought it would take about 10h.
+[Day 4, hour 12 of 22, spring, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, tired | 58 days left]
+The ground tilts under you: red stone, loose and sharp, with taoti fungi in the cracks. Here and there you see shuvo lichen. A sour, coloured mist rolls low over the ground. The amber sun Liwechew and the far sun Ipopil are up in the yellow-white sky, and every shape casts 2 shadows. The taoti fungi are half-open under the grey light. Close by, red hills loom to the east and the south. A short walk away, red mountains loom to the northeast and the west, and a plain of lali moss lies to the northeast and the southeast. In the distance, a lone red peak stands to the northwest.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather shuvo lichen: they could help to taste a little of each, and wait
+  2. Gather taoti fungi
+  3. Work on what you carry
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[The shuvo lichen]
+You look the shuvo lichen over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 6: failure)
+The shuvo lichen come apart in your hands; nothing worth keeping.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: the bones of a kin long dead, Food: handful of taoti fungi (+5 food, unknown) and Food: handful of shuvo lichen (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: the bones of a kin long dead
+  2. Take: [common] Food: handful of taoti fungi (+5 food, unknown)
+  3. Take: [common] Food: handful of shuvo lichen (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You find the bones of the stilt-kin, a kin that died out. Its kin came out of the seas after a great dying; its world pulls lightly, so its kind grew tall and long-limbed, and some of it glides.
+
+== CHOOSE ==
+[Day 4, hour 15 of 22, spring, mild | Xiroi | Health 15/15 | Attention 7/5 | fed, exhausted | 57 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather ochre wire-grass fronds in the jungle, or gather black glass-lichen veins in the hills; anything like it will do.
+You are not sure where you are: the hills, somewhere within 6h of where you think.
+  1. ↗ Go back to the hills (about 9h)
+  2. ← Climb the mountains (about 20h)
+  3. ↘ Walk into the lali moss (about 10h)
+  4. ↗ Walk into the lali moss (about 14h)
+  5. ↑ Walk on that way (about 3h)
+  6. → Reach the hills (about 12h)
+  7. ↓ Reach the hills (about 3h)
+  8. ↙ Walk on that way (about 7h)
+  9. ↖ Walk on that way (about 8h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northwest (walk).
+    0:00  Northwest, across the hills (3h 19m). You see xuo grass, taoti fungi in bloom, loxu flowers, riumu shrubs.
+    3:19  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   13:19  Northwest, across the hills (3h 19m). On the way you eat some of your rations. (+6 food)
+   16:37  You reach the land to the northwest. In all, 16h 37m (6h 37m on foot, 10h resting). You had thought it would take about 8h.
+[Day 5, hour 10 of 22, spring, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 57 days left]
+Red stone breaks through the ground here, between clumps of xuo grass. Here and there you see shuvo lichen. The amber sun Liwechew and the far sun Ipopil are up in the yellow-white sky, and every shape casts 2 shadows. The xuo grass have opened wide to the light. Around you, red mountains loom to the west, a pale yellow lake of sulphuric acid lies to the northwest, and red hills rise to the east and the south. A short walk away, a lone red peak stands to the north, and a plain of xooshu grass spreads to the east. Far off, tioru fungi stretch to the east.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather shuvo lichen: they could help to taste a little of each, and wait
+  2. Gather xuo grass
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The shuvo lichen]
+You look the shuvo lichen over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 8: failure)
+The shuvo lichen come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: shuvo lichen veins (pigmented 8, elastic 7, healing 4, bitter 4, insulating 3), Food: handful of shuvo lichen (+3 food, unknown) and Food: handful of xuo grass (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Material: shuvo lichen veins (pigmented 8, elastic 7, healing 4, bitter 4, insulating 3) - could help to taste a little of each, and wait
+  2. Take: [common] Food: handful of shuvo lichen (+3 food, unknown)
+  3. Take: [common] Food: handful of xuo grass (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the shuvo lichen veins.
+
+== CHOOSE ==
+[Day 5, hour 13 of 22, spring, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 57 days left]
+Done: find something healing. The shuvo lichen veins in your pack will do to taste a little of each, and wait.
+Around you, nothing has changed. The amber sun Liwechew is a smear behind the clouds. The xuo grass are half-open under the grey light.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 6h of where you think.
+  1. ↘ Go back to the hills (about 4h)
+  2. ← Climb the mountains (about 6h)
+  3. ↑ Climb the peak (about 2 days)
+  4. → Walk into the xooshu grass (about 9h)
+  5. → Enter the tioru fungi (about 26h)
+  6. ↗ Walk on that way (about 7h)
+  7. ↓ Reach the hills [they look covered in taoti fungi] (about 5h)
+  8. ↙ Walk on that way (about 5h)
+  9. ↖ Walk on that way (about 7h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northwest (walk).
+    0:00  Northwest, across the hills (3h 19m). You see xuo grass, tao clover, loxu flowers, riumu shrubs.
+    3:19  Northwest, across the hills (3h 19m).
+    6:37  You reach the land to the northwest. In all, 6h 37m. You had thought it would take about 7h.
+[Day 5, hour 20 of 22, summer, cool | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 56 days left]
+Red stone breaks through the ground here, between clumps of xuo grass. Between them grow sha lichen. It is night, but the far sun Ipopil is up: the land lies in a ember-red half-light. It is summer. Nearby, red mountains rise to the east, the south and the west, their ridges sharp against the sky, and red hills rise to the southeast. Beyond that, a lone red peak stands to the north.
+You are getting tired.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather xuo grass
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a coil of rope from the rukho palms pods (4h) [Craft, even odds]
+  2. Make a snare from the rukho palms pods and the shuvo lichen veins (5h) [Craft, even odds]
+  3. Twist the rukho palms pods into cord (3h) [Craft, even odds]
+  4. Weave the rukho palms pods and the rukho palms pods into cloth (4h) [Agility, poor odds]
+  5. Save
+  6. Save and quit
+> 1
+(Craft roll 18: epic success)
+You make a plain coil of rope: +19% on steep climbs.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the xuo grass are safe to eat, Material: xuo grass seed-heads (toxic 9, corrosive 8, hard 7, fibrous 7, pigmented 7) and Food: basket of xuo grass (+7 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the xuo grass are safe to eat
+  2. Take: [rare] Material: xuo grass seed-heads (toxic 9, corrosive 8, hard 7, fibrous 7, pigmented 7)
+  3. Take: [rare] Food: basket of xuo grass (+7 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the xuo grass seed-heads.
+
+== CHOOSE ==
+[Day 6, hour 2 of 22, summer, cool | Xiroi | Health 15/15 | Attention 7/7 | fed, tired | 56 days left]
+Around you, nothing has changed. Night has fallen; you can barely see. The xuo grass have folded shut for the night.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 8h of where you think.
+  1. ↘ Go back to the hills (about 7h)
+  2. → Climb the mountains [they look covered in tio ferns] (about 38h)
+  3. ↓ Climb the mountains [they look covered in tio ferns] (about 14h)
+  4. ← Climb the mountains (about 14h)
+  5. ↑ Climb the peak (about 18h)
+  6. ↗ Walk on that way (about 8h)
+  7. ↙ Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the northwest (stroll).
+    0:00  Northwest, across the hills (4h 18m). You are exhausted. Every step is an effort. You see tao clover in bloom, xuo grass in bloom, riumu shrubs in bloom, loxu flowers in bloom.
+    4:18  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   14:18  Northwest, across the hills (4h 18m). On the way you eat some of your rations. (+10 food)
+   18:36  You reach the land to the northwest. In all, 18h 36m (8h 36m on foot, 10h resting). You had thought it would take about 6h.
+[Day 6, hour 21 of 22, summer, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 55 days left]
+Red stone breaks through the ground here, between clumps of tao clover. Here and there you see sha lichen. It is night, but the far sun Ipopil is up: the land lies in a ember-red half-light. The tao clover are half-open under the grey light. Close by, red mountains rise to the north, the southeast and the southwest, their ridges sharp against the sky, and red hills loom to the west. A short walk away, a lone red peak stands to the northeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather tao clover
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a buckler from the xuo grass seed-heads (4h) [Craft, even odds]
+  2. Make a snare from the rukho palms pods and the shuvo lichen veins (5h) [Craft, even odds]
+  3. Twist the xuo grass seed-heads into cord (3h) [Craft, even odds]
+  4. Weave the xuo grass seed-heads and the rukho palms pods into cloth (4h) [Agility, poor odds]
+  5. Grind the shuvo lichen veins on the xuo grass seed-heads (3h) [Endurance, poor odds]
+  6. Make a coil of rope from the rukho palms pods (4h) [Craft, even odds]
+  7. Save
+  8. Save and quit
+> 1
+(Craft roll 19: epic success)
+You make a masterwork buckler: blocks 5 damage from each hit.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Food: sack of tao clover (+14 food, unknown), Discovery: fossils in the rock, from long before any people and Food: bundle of tao clover (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of tao clover (+14 food, unknown)
+  2. Take: [rare] Discovery: fossils in the rock, from long before any people
+  3. Take: [uncommon] Food: bundle of tao clover (+6 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You read the stone, layer by layer: 11.7 billion years ago: In warm pores of the sea floor, chemistry in sulphuric acid learned to copy itself. What caused it: the seas and the heat of the young crust. What it left: life.
+
+== CHOOSE ==
+[Day 7, hour 3 of 22, summer, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 55 days left]
+Around you, nothing has changed. Night has fallen; you can barely see. The tao clover have folded shut for the night.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 10h of where you think.
+  1. ↘ Go back to the hills (about 6h)
+  2. ↑ Climb the mountains [they look covered in tio ferns] (about 11h)
+  3. ↘ Climb the mountains (about 18h)
+  4. ↙ Climb the mountains (about 6h)
+  5. ↗ Climb the peak (about 5h)
+  6. → Walk on that way (about 14h)
+  7. ↓ Walk on that way (about 2h)
+  8. ← Reach the hills (about 5h)
+  9. ↖ Walk on that way (about 5h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the hills (stroll).
+    0:00  Southeast, across the hills (4h 18m). You see tao clover in bloom, xuo grass in bloom, riumu shrubs in bloom, loxu flowers in bloom.
+    4:18  Southeast, across the hills (4h 18m). You are getting tired.
+    8:36  You reach the hills. In all, 8h 36m. You had thought it would take about 8h.
+[Day 7, hour 12 of 22, summer, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, tired | 55 days left]
+Red stone breaks through the ground here, between clumps of xuo grass. Here and there you see sha lichen. The amber sun Liwechew is a smear behind the clouds. A rain of sulphuric acid falls, slow and heavy. The xuo grass are half-open under the grey light. Around you, red mountains stand to the east, the south and the west, and red hills rise to the southeast. A short walk away, a lone red peak stands to the north, streaked with snow.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather xuo grass
+  3. Gather sha lichen
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a snare from the rukho palms pods and the shuvo lichen veins (5h) [Craft, even odds]
+  2. Twist the rukho palms pods into cord (3h) [Craft, even odds]
+  3. Make a coil of rope from the rukho palms pods (4h) [Craft, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Craft roll 15: success)
+You make a worn coil of rope: +12% on steep climbs.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: sack of xuo grass (+10 food, unknown), Discovery: whether the xuo grass are safe to eat and Discovery: whether the sha lichen are safe to eat. Take one thing, or nothing.
+  1. Take: [epic] Food: sack of xuo grass (+10 food, unknown)
+  2. Take: [rare] Discovery: whether the xuo grass are safe to eat
+  3. Take: [rare] Discovery: whether the sha lichen are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 7, hour 16 of 22, summer, cool | Xiroi | Health 15/15 | Attention 7/5 | fed, exhausted | 55 days left]
+Around you, nothing has changed. The amber sun Liwechew is setting, and the yellow-white sky burns at the edges.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 12h of where you think.
+  1. ↖ Go back to the hills (about 7h)
+  2. → Climb the mountains (about 34h)
+  3. ↓ Climb the mountains (about 18h)
+  4. ← Climb the mountains (about 18h)
+  5. ↑ Climb the peak [they look covered in thoumu moss] (about 18h)
+  6. ↗ Walk on that way (about 44h)
+  7. ↘ Reach the hills (about 11h)
+  8. ↙ Walk on that way (about 26h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 24h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 34h): as you always do
+  3. Stroll (about 2 days): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2 days): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 34h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the mountains (walk).
+    0:00  Southeast, across the hills (3h 19m). You see xuo grass in fruit, tao clover in fruit, loxu flowers in fruit, riumu shrubs in fruit.
+    3:19  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   13:19  You stop: you wake from a dream. In all, 13h 19m (3h 19m on foot, 10h resting).
+[Day 8, hour 7 of 22, autumn, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 54 days left]
+Red stone breaks through the ground here, between clumps of xuo grass. Here and there you see sha lichen. The amber sun Liwechew hangs in a yellow-white sky. It is autumn. The xuo grass have opened wide to the light. Close by, red mountains rise to the west, and red hills loom to the east and the south. Beyond that, a lone red peak stands to the north.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, even odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 11: success)
+You dream of the land as a bird sees it, and far to the northwest there is the village of Ibsaixoy. You wake sure it is there.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: bundle of xuo grass (+5 food, unknown), Material: xuo grass seed-heads (toxic 8, corrosive 7, hard 6, fibrous 6, pigmented 6) and Discovery: whether the xuo grass are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of xuo grass (+5 food, unknown)
+  2. Take: [common] Material: xuo grass seed-heads (toxic 8, corrosive 7, hard 6, fibrous 6, pigmented 6)
+  3. Take: [common] Discovery: whether the xuo grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the xuo grass seed-heads.
+
+== CHOOSE ==
+[Day 8, hour 7 of 22, autumn, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 12h of where you think.
+  1. ↖ Go back to the hills (about 2h)
+  2. ← Climb the mountains (about 8h)
+  3. ↑ Climb the peak (about 20h)
+  4. ↗ Walk on that way (about 6h)
+  5. → Reach the hills (about 3.5h)
+  6. ↘ Walk on that way (about 6h)
+  7. ↓ Reach the hills (about 8h)
+  8. ↙ Walk on that way (about 10h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 2/6 | fed, rested | Health 15]
+In your pack:
+  - sturdy travel rations (+10 food, 1 left)
+  - sack of rukho palms (+10 food)
+  - sturdy spyglass (+2 sight by day)
+  - shuvo lichen veins (pigmented 8, elastic 7, healing 4, bitter 4, insulating 3)
+  - plain coil of rope (+19% on steep climbs)
+  - masterwork buckler (blocks 5 damage from each hit)
+  - worn coil of rope (+12% on steep climbs)
+  - xuo grass seed-heads (toxic 8, corrosive 7, hard 6, fibrous 6, pigmented 6)
+  1. Eat the sturdy travel rations
+  2. Eat the sack of rukho palms
+  3. Hold the sturdy spyglass
+  4. Hold the masterwork buckler
+  5. Throw away the sturdy travel rations
+  6. Throw away the sack of rukho palms
+  7. Throw away the sturdy spyglass
+  8. Throw away the shuvo lichen veins
+  9. Throw away the plain coil of rope
+  10. Throw away the masterwork buckler
+  11. Throw away the worn coil of rope
+  12. Throw away the xuo grass seed-heads
+  13. Close the pack
+  14. Save
+  15. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 1/6 | fed, rested | Health 15]
+In your pack:
+  - sack of rukho palms (+10 food)
+  - sturdy spyglass (+2 sight by day)
+  - shuvo lichen veins (pigmented 8, elastic 7, healing 4, bitter 4, insulating 3)
+  - plain coil of rope (+19% on steep climbs)
+  - masterwork buckler (blocks 5 damage from each hit)
+  - worn coil of rope (+12% on steep climbs)
+  - xuo grass seed-heads (toxic 8, corrosive 7, hard 6, fibrous 6, pigmented 6)
+  1. Eat the sack of rukho palms
+  2. Hold the sturdy spyglass
+  3. Hold the masterwork buckler
+  4. Throw away the sack of rukho palms
+  5. Throw away the sturdy spyglass
+  6. Throw away the shuvo lichen veins
+  7. Throw away the plain coil of rope
+  8. Throw away the masterwork buckler
+  9. Throw away the worn coil of rope
+  10. Throw away the xuo grass seed-heads
+  11. Close the pack
+  12. Save
+  13. Save and quit
+> 11
+
+== CHOOSE ==
+[Day 8, hour 7 of 22, autumn, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 12h of where you think.
+  1. ↖ Go back to the hills (about 2h)
+  2. ← Climb the mountains (about 8h)
+  3. ↑ Climb the peak (about 20h)
+  4. ↗ Walk on that way (about 6h)
+  5. → Reach the hills (about 3.5h)
+  6. ↘ Walk on that way (about 6h)
+  7. ↓ Reach the hills (about 8h)
+  8. ↙ Walk on that way (about 10h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  Southwest, across the mountain (7h 38m). You see tio ferns, thua lichen.
+    7:38  Southwest, across the mountain (7h 38m). You are getting tired.
+   15:16  You reach the land to the southwest. In all, 15h 16m. You had thought it would take about 10h.
+[Day 9, hour 0 of 22, autumn, cool | Xiroi | Health 15/15 | Attention 7/7 | fed, tired | 53 days left]
+The ground tilts under you: red stone, loose and sharp, with thua lichen in the cracks. Between them grow tio ferns. It is night, but the far sun Ipopil is up: the land lies in a ember-red half-light. The thua lichen are half-open under the grey light. Nearby, red mountains stand to the southwest, and red hills rise to the east and the south. A short walk away, a nui is grazing to the east, and a vuili is standing still to the southwest. Far off, a lone red peak rises to the northeast.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Work on what you carry
+  2. Gather thua lichen
+  3. Hunt the vuili
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a snare from the shuvo lichen veins and the xuo grass seed-heads (5h) [Craft, even odds]
+  2. Twist the xuo grass seed-heads into cord (3h) [Craft, even odds]
+  3. Grind the shuvo lichen veins on the xuo grass seed-heads (3h) [Endurance, poor odds]
+  4. Make a buckler from the xuo grass seed-heads (4h) [Craft, even odds]
+  5. Make a coil of rope from the xuo grass seed-heads (4h) [Craft, even odds]
+  6. Save
+  7. Save and quit
+> 4
+(Craft roll 13: success)
+You make a worn buckler: blocks 1 damage from each hit.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: thua lichen spines (resonant 7, toxic 7, flammable 5, brittle 5, healing 4), Discovery: fossils in the rock, from long before any people and Food: handful of thua lichen (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: thua lichen spines (resonant 7, toxic 7, flammable 5, brittle 5, healing 4)
+  2. Take: [uncommon] Discovery: fossils in the rock, from long before any people
+  3. Take: [common] Food: handful of thua lichen (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the thua lichen spines, or leave it?
+
+[Your pack is full]
+You found: thua lichen spines (resonant 7, toxic 7, flammable 5, brittle 5, healing 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the thua lichen spines here
+  2. Take it, leave the sturdy spyglass (+2 sight by day)
+  3. Take it, leave the shuvo lichen veins (pigmented 8, elastic 7, healing 4, bitter 4, insulating 3)
+  4. Take it, leave the plain coil of rope (+19% on steep climbs)
+  5. Take it, leave the masterwork buckler (blocks 5 damage from each hit)
+  6. Take it, leave the worn coil of rope (+12% on steep climbs)
+  7. Take it, leave the worn buckler (blocks 1 damage from each hit)
+  8. Save
+  9. Save and quit
+> 1
+You leave the thua lichen spines where you found it.
+
+== CHOOSE ==
+[Day 9, hour 4 of 22, autumn, cool | Xiroi | Health 15/15 | Attention 7/5 | fed, exhausted | 53 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. It is night, but the far sun Ipopil is up: the land lies in a ember-red half-light.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the mountain, somewhere within 12h of where you think.
+  1. ↗ Go back to the hills (about 3.5h)
+  2. ↓ Reach the hills [they look covered in taoti fungi] (about 18h)
+  3. → Reach the hills (about 3 days)
+  4. ↑ Walk on that way (about 12h)
+  5. ↘ Walk on that way (about 5h)
+  6. ↙ Climb the mountains (about 36h)
+  7. ← Walk on that way (about 12h)
+  8. ↖ Walk on that way (about 24h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 16h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 24h): as you always do
+  3. Stroll (about 30h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 34h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 24h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 42h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northwest (walk).
+    0:00  Northwest, across the mountain (7h 38m). Your stomach growls. You need to eat soon. On the way you eat the sack of rukho palms. (+10 food) You see tio ferns, thua lichen.
+    7:38  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   17:38  Northwest, across the mountain (7h 38m).
+   25:16  You reach the land to the northwest. In all, 25h 16m (15h 16m on foot, 10h resting). You had thought it would take about 24h.
+[Day 10, hour 7 of 22, winter, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 52 days left]
+Red stone breaks through the ground here, between clumps of tio ferns. Here and there you see thua lichen. The amber sun Liwechew and the far sun Ipopil are up in the yellow-white sky, and every shape casts 2 shadows. It is winter. The tio ferns have opened wide to the light. Around you, red mountains stand to the east and the southwest, and red hills rise to the northwest. A short walk away, a lone red peak stands to the northeast, loiti clover spread to the northwest, and loiti clover spread to the northwest. Far off, a town of the Elailay stands to the northwest, a village of the Elailay stands to the north, and a stretch of red dust spreads to the northwest. Also, a road runs to the northwest.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Work on what you carry
+  2. Gather thua lichen
+  3. Gather tio ferns
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[The tio ferns]
+You look the tio ferns over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 1: epic failure)
+The tio ferns sting. Your hands swell and your heart races.
+(-4 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of thua lichen (+4 food, unknown), Discovery: fossils in the rock, from long before any people and Material: thua lichen spines (resonant 7, toxic 7, flammable 5, brittle 5, healing 4). Take one thing, or nothing.
+  1. Take: [common] Food: handful of thua lichen (+4 food, unknown)
+  2. Take: [common] Discovery: fossils in the rock, from long before any people
+  3. Take: [common] Material: thua lichen spines (resonant 7, toxic 7, flammable 5, brittle 5, healing 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You read the stone, layer by layer: 9.3 billion years ago: Living films spread over the shallows and stained them; some learned to eat light.
+
+== CHOOSE ==
+[Day 10, hour 10 of 22, winter, mild | Xiroi | Health 11/15 | Attention 7/7 | fed, rested | 52 days left]
+Word on the road (day 9): The last spring by Choxychy runs thin. The trouble has grown: its ways are harder now.
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the mountain, somewhere within 12h of where you think.
+  1. ↘ Go back to the mountain (about 8h)
+  2. ↖ Go to Choxychy (about 20h)
+  3. ↑ Walk to the village (about 24h)
+  4. ↖ Reach the hills (about 5h)
+  5. ↗ Climb the peak (about 3 days)
+  6. ↖ Walk into the loiti clover (about 5h)
+  7. ↖ Walk into the vumia bushes (about 16h)
+  8. → Climb the mountains (about 20h)
+  9. ↓ Walk on that way (about 5h)
+  10. ↙ Climb the mountains (about 6h)
+  11. ← Walk on that way (about 5h)
+  12. ⟲ Look around again (1h, 1 attention, 7 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Choxychy]
+How do you go to Choxychy?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 24h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 26h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 34h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for Choxychy (walk).
+    0:00  Northwest, across the hills (3h 19m). You are getting tired. You see lavio moss died back, thaxui reeds, riumu shrubs died back, loxu flowers.
+    3:19  Northwest, across the hills (3h 19m). From the west comes a quick run of clicks, from something you do not know.
+    6:37  Spent, you lie down in the lee of a rock and sleep 9 hours. (9h)
+   15:37  Northwest, across the savanna (2h 48m). Your stomach growls. You need to eat soon.
+   18:25  Northwest, across the savanna (2h 48m). You note a town to the northwest.
+   21:13  Northwest, across the savanna (2h 48m).
+   24:01  Northwest, through Choxychy (1h 32m). You know where you are again: Choxychy.
+   25:33  You stop in Choxychy to eat and sleep. (6h)
+   31:33  You reach Choxychy. In all, 31h 33m (16h 33m on foot, 15h resting). You had thought it would take about 20h.
+[Day 11, hour 20 of 22, spring, mild | Xiroi | Health 11/15 | Attention 7/7 | fed, rested | 51 days left]
+You feel your way through loiti clover in the dark. It is night. The red moon Uppero is up. It is spring. The loiti clover have folded shut for the night. You stand in the busy streets of Choxychy, among towers of stacked stone. Most faces here are Elailay: long and lithe, in layered, many-coloured scarves. You are on a worn road. Nearby, a Elailay messenger is hurrying along to the northeast, more loiti clover spread to the east, the south and the west, and a plain of xoanou reeds stretches to the north. Also, red hills rise to the northeast, the southeast and the southwest. A little further, a plain of raixio grass lies to the south, and a stretch of red dust stretches to the west.
+
+== SOLVE ==
+[Choxychy]
+Elailay in layered, many-coloured scarves come out to meet you at the edge of Choxychy. Like all the Elailay, they sing to their dead every evening.
+  1. Greet them in their own words [Tongues, even odds]
+  2. Show open hands and wait [Calm, even odds]
+  3. Offer a gift from your pack [Empathy, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Empathy roll 8: neutral)
+You give them the shuvo lichen veins.
+They make you welcome in Choxychy, and someone runs to fetch the elders.
+(+4 health)
+
+== LOOT ==
+[Find: rare]
+They bring out gifts for the stranger. You find Tool: sturdy snare (+24% to find food when foraging), Discovery: an old story of this land and Tool: plain satchel (+3 pack slots). Take one thing, or nothing.
+  1. Take: [rare] Tool: sturdy snare (+24% to find food when foraging)
+  2. Take: [uncommon] Discovery: an old story of this land
+  3. Take: [uncommon] Tool: plain satchel (+3 pack slots)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sturdy snare.
+
+== CHOOSE ==
+[Day 11, hour 20 of 22, spring, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  1. ↘ Go back to the mountain (about 26h)
+  2. ↘ Reach the hills [they look covered in lavio moss] (about 5h)
+  3. ↙ Reach the hills (about 5h)
+  4. ↗ Reach the hills (about 12h)
+  5. ↓ Walk into the raixio grass (about 4h)
+  6. ← Walk into the vumia bushes (about 7h)
+  7. ↑ Walk into the xoanou reeds (about 2.5h)
+  8. → Go deeper into the loiti clover (about 4h)
+  9. ↖ Walk on that way (about 6h)
+  10. ↑ Follow the road north (about 6h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the hills (walk).
+    0:00  Southeast, across the savanna (2h 48m). You lose sight of anything you know: you are no longer sure where you are. You see 8 thukhuis, shashua spires in bloom, khatiu spires in bloom, loiti clover in bloom, xoanou reeds in bloom.
+    2:48  East, across the hills (2h 20m).
+    5:08  You reach the hills. In all, 5h 08m. You had thought it would take about 5h.
+[Day 12, hour 3 of 22, spring, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 51 days left]
+You feel your way through lavio moss in the dark. It is night. The red moon Uppero is up. The lavio moss have folded shut for the night. Around you, a town of the Elailay stands to the northwest, loiti clover spread to the north, the south and the west, and a plain of loiti clover spreads to the southwest. Also, a worn road winds to the northwest, and a thukhui is grazing to the west. A short walk away, red mountains loom to the northeast and the south, xooshu grass stretch to the north, and a stretch of red dust lies to the west. Also, red hills stand to the north and the west. On the horizon, a lone red peak stands to the east.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Set your snare where the thukhuis pass
+  2. Hunt the thukhui
+  3. Gather lavio moss
+  4. Save
+  5. Save and quit
+> 2
+
+== SOLVE ==
+[The thukhui]
+The thukhui has not seen you yet.
+  1. Stalk it (3h) [Stealth, poor odds]
+  2. Run it down (3h) [Agility, a snare, sure]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 15: epic success)
+You bring down the thukhui.
+
+== LOOT ==
+[Find: rare]
+What is left of the thukhui. You find Food: basket of thukhui meat (+10 food), Material: long-tailed flitter glass scales (sharp 7, hard 3, brittle 3) and Discovery: whether the sha lichen are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of thukhui meat (+10 food)
+  2. Take: [uncommon] Material: long-tailed flitter glass scales (sharp 7, hard 3, brittle 3)
+  3. Take: [uncommon] Discovery: whether the sha lichen are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the basket of thukhui meat.
+
+== CHOOSE ==
+[Day 12, hour 6 of 22, spring, warm | Xiroi | Health 15/15 | Attention 7/7 | fed, rested | 50 days left]
+Around you, nothing has changed. The amber sun Liwechew is a smear behind the clouds. The lavio moss are half-open under the grey light.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the northwest of the lio trees; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was Choxychy.
+  1. ↖ Go back to Choxychy (about 3h)
+  2. ↗ Climb the mountains (about 26h)
+  3. ↓ Climb the mountains (about 16h)
+  4. → Climb the peak (about 22h)
+  5. ↑ Walk into the loiti clover (about 6h)
+  6. ↓ Walk into the loiti clover (about 3.5h)
+  7. ← Walk into the loiti clover (about 5h)
+  8. ↙ Walk into the loiti clover (about 3.5h)
+  9. ↑ Walk into the xooshu grass (about 7h)
+  10. ← Walk into the vumia bushes (about 10h)
+  11. ↘ Walk on that way (about 3.5h)
+  12. ⟲ Look around again (1h, 1 attention, 7 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 11
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3.5h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the southeast (stroll).
+    0:00  Southeast, across the hills (4h 18m). You see lavio moss in bloom, thaxui reeds, riumu shrubs, loxu flowers.
+    4:18  Southeast, across the hills (4h 18m). You are getting tired.
+    8:36  You reach the land to the southeast. In all, 8h 36m. You had thought it would take about 4h.
+[Day 12, hour 15 of 22, spring, mild | Xiroi | Health 15/15 | Attention 7/7 | fed, tired | 50 days left]
+You stand on a hillside of red stone, patched with lavio moss. Here and there you see sha lichen. The yellow-white sky is hidden behind cloud. A rain of sulphuric acid falls, slow and heavy. Around you, a plain of loiti clover lies to the north and the west, and red hills loom to the north and the west. Beyond that, a town of the Elailay stands to the northwest, a lone red peak rises to the northeast, and red mountains loom to the southeast and the southwest. Also, a plain of loiti clover stretches to the west, and a worn road winds to the northwest. In the distance, xooshu grass spread to the north, and a stretch of red dust stretches to the northwest.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Look for food
+  2. Gather lavio moss
+  3. Gather sha lichen
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 1: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+(-5 health) (-1 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: lavio moss husks (dense 7, pigmented 7, hard 6, absorbent 6, insulating 5), Food: handful of lavio moss (+5 food, unknown) and Discovery: whether the lavio moss are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: lavio moss husks (dense 7, pigmented 7, hard 6, absorbent 6, insulating 5)
+  2. Take: [common] Food: handful of lavio moss (+5 food, unknown)
+  3. Take: [common] Discovery: whether the lavio moss are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the lavio moss husks, or leave it?
+
+[Your pack is full]
+You found: lavio moss husks (dense 7, pigmented 7, hard 6, absorbent 6, insulating 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the lavio moss husks here
+  2. Take it, leave the sturdy spyglass (+2 sight by day)
+  3. Take it, leave the plain coil of rope (+19% on steep climbs)
+  4. Take it, leave the masterwork buckler (blocks 5 damage from each hit)
+  5. Take it, leave the worn coil of rope (+12% on steep climbs)
+  6. Take it, leave the worn buckler (blocks 1 damage from each hit)
+  7. Take it, leave the sturdy snare (+24% to find food when foraging)
+  8. Save
+  9. Save and quit
+> 1
+You leave the lavio moss husks where you found it.
+
+== CHOOSE ==
+[Day 12, hour 17 of 22, spring, mild | Xiroi | Health 10/15 | Attention 7/5 | fed, exhausted | 50 days left]
+Around you, nothing has changed. It is night, but the far sun Ipopil is up: the land lies in a ember-red half-light. The lavio moss have folded shut for the night.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (the mountain, to the northeast). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was Choxychy.
+  1. ↖ Go back to the hills (about 10h)
+  2. ↖ Go to Choxychy (about 7h)
+  3. ↗ Go to the mountain (about 14h)
+  4. ↘ Climb the mountains (about 14h)
+  5. ↗ Climb the peak (about 22h)
+  6. ← Walk into the loiti clover (about 3.5h)
+  7. ↑ Walk into the loiti clover (about 5h)
+  8. → Walk on that way (about 11h)
+  9. ↓ Walk on that way (about 7h)
+  10. ↙ Reach the hills (about 5h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the mountain]
+How do you go to the mountain?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the mountain (walk).
+    0:00  Northeast, across the hills (3h 19m). You see thaxui reeds, lavio moss in bloom, riumu shrubs, loxu flowers.
+    3:19  Spent, you lie down in the lee of a rock.
+    9:19  You stop: while you slept, something came. In all, 9h 19m (3h 19m on foot, 6h resting).
+[Day 13, hour 4 of 22, spring, cool | Xiroi | Health 10/14 | Attention 7/7 | hungry, rested | 50 days left]
+You feel your way through thaxui reeds in the dark. It is night. The red moon Uppero is up. The thaxui reeds have folded shut for the night. Around you, loiti clover stretch to the southwest and the northwest, and red hills stand to the west. Beyond that, a town of the Elailay stands to the west, a lone red peak rises to the northeast, and red mountains loom to the north and the south, their ridges sharp against the sky. Also, loiti clover stretch to the west, a worn road runs to the west, and a thukhui is nibbling at the ground to the west.
+
+== SOLVE ==
+[Woken]
+You sleep 6 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, even odds]
+  2. Slip away [Stealth, poor odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Calm roll 3: failure)
+Something is on you before you are fully awake.
+(-2 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of thaxui reeds (+8 food, unknown), Material: thaxui reeds tips (dense 7, toxic 7, hard 6, buoyant 5, fibrous 5) and Food: handful of thaxui reeds (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of thaxui reeds (+8 food, unknown)
+  2. Take: [common] Material: thaxui reeds tips (dense 7, toxic 7, hard 6, buoyant 5, fibrous 5)
+  3. Take: [common] Food: handful of thaxui reeds (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the thaxui reeds tips, or leave it?
+
+[Your pack is full]
+You found: thaxui reeds tips (dense 7, toxic 7, hard 6, buoyant 5, fibrous 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the thaxui reeds tips here
+  2. Take it, leave the sturdy spyglass (+2 sight by day)
+  3. Take it, leave the plain coil of rope (+19% on steep climbs)
+  4. Take it, leave the masterwork buckler (blocks 5 damage from each hit)
+  5. Take it, leave the worn coil of rope (+12% on steep climbs)
+  6. Take it, leave the worn buckler (blocks 1 damage from each hit)
+  7. Take it, leave the sturdy snare (+24% to find food when foraging)
+  8. Save
+  9. Save and quit
+> 1
+You leave the thaxui reeds tips where you found it.
+
+== CHOOSE ==
+[Day 13, hour 4 of 22, spring, cool | Xiroi | Health 8/14 | Attention 7/7 | hungry, rested | 50 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (the mountain, to the northeast). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was Choxychy.
+  1. ↙ Go back to the hills (about 5h)
+  2. ↗ Go to the mountain (about 20h)
+  3. ← Go to Choxychy (about 6h)
+  4. ↑ Climb the mountains (about 11h)
+  5. ↓ Climb the mountains [they look covered in tio ferns] (about 18h)
+  6. ↗ Climb the peak (about 26h)
+  7. ↙ Walk into the loiti clover (about 9h)
+  8. ↖ Walk into the loiti clover (about 6h)
+  9. ← Walk into the loiti clover (about 5h)
+  10. → Walk on that way (about 7h)
+  11. ↘ Walk on that way (about 6h)
+  12. ⟲ Look around again (1h, 1 attention, 7 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 13
+
+[Pack 6/6, food bag 1/6 | hungry, rested | Health 8]
+In your pack:
+  - sturdy spyglass (+2 sight by day)
+  - plain coil of rope (+19% on steep climbs)
+  - masterwork buckler (blocks 5 damage from each hit)
+  - worn coil of rope (+12% on steep climbs)
+  - worn buckler (blocks 1 damage from each hit)
+  - sturdy snare (+24% to find food when foraging)
+  - basket of thukhui meat (+10 food)
+  1. Eat the basket of thukhui meat
+  2. Hold the sturdy spyglass
+  3. Hold the masterwork buckler
+  4. Hold the worn buckler
+  5. Throw away the sturdy spyglass
+  6. Throw away the plain coil of rope
+  7. Throw away the masterwork buckler
+  8. Throw away the worn coil of rope
+  9. Throw away the worn buckler
+  10. Throw away the sturdy snare
+  11. Throw away the basket of thukhui meat
+  12. Close the pack
+  13. Save
+  14. Save and quit
+> 1
+You eat the basket of thukhui meat.
+
+[Pack 6/6, food bag 0/6 | fed, rested | Health 8]
+In your pack:
+  - sturdy spyglass (+2 sight by day)
+  - plain coil of rope (+19% on steep climbs)
+  - masterwork buckler (blocks 5 damage from each hit)
+  - worn coil of rope (+12% on steep climbs)
+  - worn buckler (blocks 1 damage from each hit)
+  - sturdy snare (+24% to find food when foraging)
+  1. Hold the sturdy spyglass
+  2. Hold the masterwork buckler
+  3. Hold the worn buckler
+  4. Throw away the sturdy spyglass
+  5. Throw away the plain coil of rope
+  6. Throw away the masterwork buckler
+  7. Throw away the worn coil of rope
+  8. Throw away the worn buckler
+  9. Throw away the sturdy snare
+  10. Close the pack
+  11. Save
+  12. Save and quit
+> 10
+
+== CHOOSE ==
+[Day 13, hour 4 of 22, spring, cool | Xiroi | Health 8/15 | Attention 7/7 | fed, rested | 50 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (the mountain, to the northeast). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was Choxychy.
+  1. ↙ Go back to the hills (about 5h)
+  2. ↗ Go to the mountain (about 20h)
+  3. ← Go to Choxychy (about 6h)
+  4. ↑ Climb the mountains (about 11h)
+  5. ↓ Climb the mountains [they look covered in tio ferns] (about 18h)
+  6. ↗ Climb the peak (about 26h)
+  7. ↙ Walk into the loiti clover (about 9h)
+  8. ↖ Walk into the loiti clover (about 6h)
+  9. ← Walk into the loiti clover (about 5h)
+  10. → Walk on that way (about 7h)
+  11. ↘ Walk on that way (about 6h)
+  12. ⟲ Look around again (1h, 1 attention, 7 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the mountain]
+How do you go to the mountain?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 24h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 26h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 34h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the mountain (hunt).
+    0:00  Northeast, across the hills (3h 19m). You see thaxui reeds, tao clover, riumu shrubs, loxu flowers.
+    3:19  You stop: the mountain ahead rises too steeply to walk. In all, 3h 19m.
+[Day 13, hour 7 of 22, spring, warm | Xiroi | Health 8/15 | Attention 7/7 | fed, rested | 49 days left]
+Red stone breaks through the ground here, between clumps of thaxui reeds. Here and there you see sha lichen. A sour, coloured mist rolls low over the ground. The amber sun Liwechew hangs in a yellow-white sky. The thaxui reeds are half-open under the grey light. Around you, a lone red peak stands to the northeast, and red mountains loom to the north, the east and the south, their ridges sharp against the sky. A little further, a plain of loiti clover lies to the southwest and the northwest, a plain of loiti clover stretches to the west, and red hills stand to the west. Also, a road winds to the northwest. On the horizon, a town of the Elailay waits to the west.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 5: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of thaxui reeds (+5 food, unknown), Material: thaxui reeds tips (dense 7, toxic 7, hard 6, buoyant 5, fibrous 5) and Discovery: fossils in the rock, from long before any people. Take one thing, or nothing.
+  1. Take: [common] Food: handful of thaxui reeds (+5 food, unknown)
+  2. Take: [common] Material: thaxui reeds tips (dense 7, toxic 7, hard 6, buoyant 5, fibrous 5)
+  3. Take: [common] Discovery: fossils in the rock, from long before any people
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the thaxui reeds tips, or leave it?
+
+[Your pack is full]
+You found: thaxui reeds tips (dense 7, toxic 7, hard 6, buoyant 5, fibrous 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the thaxui reeds tips here
+  2. Take it, leave the sturdy spyglass (+2 sight by day)
+  3. Take it, leave the plain coil of rope (+19% on steep climbs)
+  4. Take it, leave the masterwork buckler (blocks 5 damage from each hit)
+  5. Take it, leave the worn coil of rope (+12% on steep climbs)
+  6. Take it, leave the worn buckler (blocks 1 damage from each hit)
+  7. Take it, leave the sturdy snare (+24% to find food when foraging)
+  8. Save
+  9. Save and quit
+> 1
+You leave the thaxui reeds tips where you found it.
+
+== CHOOSE ==
+[Day 13, hour 9 of 22, spring, warm | Xiroi | Health 8/15 | Attention 7/7 | fed, rested | 49 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. The amber sun Liwechew and the far sun Ipopil are up in the yellow-white sky, and every shape casts 2 shadows.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (the mountain, to the northeast). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was Choxychy.
+  1. ↙ Go back to the hills (about 7h)
+  2. ↗ Go to the mountain (about 24h)
+  3. ← Go to Choxychy (about 10h)
+  4. ↖ Go to the road (about 10h)
+  5. → Climb the mountains (about 10h)
+  6. ↑ Climb the mountains [they look covered in tio ferns] (about 9h)
+  7. ↗ Climb the peak (about 11h)
+  8. ↓ Climb the mountains (about 11h)
+  9. ↙ Walk into the loiti clover (about 9h)
+  10. ↖ Walk into the loiti clover (about 11h)
+  11. ← Walk into the loiti clover (about 14h)
+  12. ↘ Walk on that way (about 11h)
+  13. ⟲ Look around again (1h, 1 attention, 7 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to Choxychy]
+How do you go to Choxychy?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for Choxychy (walk).
+    0:00  West, across the hills (2h 20m). You are getting tired. You see thaxui reeds, lavio moss in bloom, riumu shrubs, loxu flowers.
+    2:20  West, across the hills (2h 20m).
+    4:41  West, across the hills (2h 20m). You are exhausted. Every step is an effort.
+    7:01  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   17:01  West, across the hills (2h 20m).
+   19:22  West, across the savanna (1h 59m).
+   21:20  Northwest, through Choxychy (1h 11m). You know where you are again: Choxychy.
+   22:32  You stop in Choxychy to eat and sleep. (3h)
+   25:32  You reach Choxychy. In all, 25h 32m (12h 32m on foot, 13h resting). You had thought it would take about 10h.
+[Day 14, hour 13 of 22, summer, hot | Xiroi | Health 8/15 | Attention 7/7 | fed, rested | 48 days left]
+A plain of loiti clover stretches around you. Between them grow shashua spires. The amber sun Liwechew and the far sun Ipopil are up in the yellow-white sky, and every shape casts 2 shadows. It is summer. The loiti clover hang limp in the heat. You are back in the streets of Choxychy. A road runs under your feet. Nearby, a Elailay messenger is hurrying along to the northeast, more loiti clover spread to the east, the south and the west, and xoanou reeds stretch to the north. Also, red hills rise to the northeast and the southwest. A short walk away, red mountains rise to the east, xooshu grass spread to the northeast, and raixio grass spread to the south. Also, a stretch of red dust spreads to the west. In the distance, a wood of thu trees spreads to the northeast.
+
+== SOLVE ==
+[Choxychy]
+What do you do here?
+  1. Bring water to Choxychy through the dry season
+  2. Gather shashua spires
+  3. Gather loiti clover
+  4. Talk to the townsfolk
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Bring water to Choxychy through the dry season]
+The far sun has come round again, and Choxychy has had no rain since. It is worse than when you landed. Not yet: Dig a deep well: first: find something hard and sharp. Find the springs the animals know: first: find out which plants are safe.
+  1. Try it anyway: dig a deep well (4h, very hard, minor) [Vigor, poor odds]
+  2. Leave it for now
+  3. Save
+  4. Save and quit
+> 2
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Discovery: whether the loiti clover are safe to eat, Discovery: whether the shashua spires are safe to eat and Food: handful of loiti clover (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the loiti clover are safe to eat
+  2. Take: [common] Discovery: whether the shashua spires are safe to eat
+  3. Take: [common] Food: handful of loiti clover (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 14, hour 13 of 22, summer, hot | Xiroi | Health 8/15 | Attention 7/7 | fed, rested | 48 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (the mountain, to the east). Ways: Taste a little of each, and wait [Smell, easy].
+  1. → Go back to the hills (about 18h)
+  2. → Go to the mountain (about 28h)
+  3. ↙ Reach the hills (about 9h)
+  4. ↗ Reach the hills (about 12h)
+  5. → Climb the mountains (about 22h)
+  6. ↓ Walk into the raixio grass (about 7h)
+  7. ← Walk into the vumia bushes (about 5h)
+  8. ↗ Walk into the xooshu grass (about 8h)
+  9. ↗ Enter the thu trees (about 7h)
+  10. ↑ Walk into the xoanou reeds (about 3h)
+  11. ↘ Walk on that way (about 7h)
+  12. ↖ Walk on that way (about 6h)
+  13. ↑ Follow the road north (about 6h)
+  14. ⟲ Look around again (1h, 1 attention, 7 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the mountain]
+How do you go to the mountain?
+  1. Rush (about 20h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 28h): as you always do
+  3. Stroll (about 38h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 40h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 28h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the mountain (rush).
+    0:00  East, across the savanna (1h 23m).
+    1:23  East, across the savanna (1h 23m).
+    2:46  You stop: a trap stops you. In all, 2h 46m.
+[Day 14, hour 16 of 22, summer, warm | Xiroi | Health 8/15 | Attention 7/7 | fed, rested | 48 days left]
+You wade through loiti clover. Between them grow shashua spires. The amber sun Liwechew is setting, and the yellow-white sky burns at the edges. The loiti clover are half-open under the grey light. Around you, a town of the Elailay stands to the west, a plain of xoanou reeds stretches to the north, and more loiti clover spread to the south and the west. Also, red hills loom to the southeast and the southwest, a road winds to the north and the west, and a thukhui is sniffing the air to the south. A little further, red mountains stand to the east, xooshu grass stretch to the north, and a plain of loiti clover stretches to the south.
+
+== SOLVE ==
+[A trap]
+The grass ahead lies too flat, and a sapling is bent where no wind bends it.
+  1. Look for the trigger [Instinct, even odds]
+  2. Jump clear of it [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Instinct roll 2: failure)
+A noose snaps tight round your ankle and hoists you off the ground.
+(-2 health)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of loiti clover (+10 food, unknown), Food: bundle of loiti clover (+6 food, unknown) and Material: loiti clover edges (brittle 8, pigmented 8, flammable 4, nutritious 4, sweet 4). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of loiti clover (+10 food, unknown)
+  2. Take: [uncommon] Food: bundle of loiti clover (+6 food, unknown)
+  3. Take: [uncommon] Material: loiti clover edges (brittle 8, pigmented 8, flammable 4, nutritious 4, sweet 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the loiti clover edges, or leave it?
+
+[Your pack is full]
+You found: loiti clover edges (brittle 8, pigmented 8, flammable 4, nutritious 4, sweet 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the loiti clover edges here
+  2. Take it, leave the sturdy spyglass (+2 sight by day)
+  3. Take it, leave the plain coil of rope (+19% on steep climbs)
+  4. Take it, leave the masterwork buckler (blocks 5 damage from each hit)
+  5. Take it, leave the worn coil of rope (+12% on steep climbs)
+  6. Take it, leave the worn buckler (blocks 1 damage from each hit)
+  7. Take it, leave the sturdy snare (+24% to find food when foraging)
+  8. Save
+  9. Save and quit
+> 1
+You leave the loiti clover edges where you found it.
+
+== CHOOSE ==
+[Day 14, hour 20 of 22, summer, warm | Xiroi | Health 6/15 | Attention 7/7 | fed, rested | 48 days left]
+Around you, nothing has changed. It is night, but the far sun Ipopil is up: the land lies in a ember-red half-light.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (the mountain, to the east). Ways: Taste a little of each, and wait [Smell, easy].
+  1. ← Go back to Choxychy by the way you know (2h)
+  2. → Go to the mountain (about 20h)
+  3. → Reach the hills (about 4h)
+  4. ↑ Walk into the xoanou reeds (about 4h)
+  5. ↗ Walk on that way (about 3h)
+  6. ↘ Walk on that way (about 8h)
+  7. ↓ Go deeper into the loiti clover (about 3.5h)
+  8. ↙ Walk on that way (about 3.5h)
+  9. ↖ Walk on that way (about 5h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the mountain]
+How do you go to the mountain?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 28h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 30h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 38h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the mountain (crawl).
+    0:00  Northeast, across the savanna (5h 02m). You see shashua spires in fruit, voaru towers in bloom, loiti clover in fruit, xoanou reeds in fruit.
+    5:02  East, across the hills (4h 13m). You are getting tired.
+    9:15  East, across the hills (4h 13m). You are exhausted. Every step is an effort.
+   13:28  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   23:28  East, across the mountain (9h 43m). Your stomach growls. You need to eat soon.
+   33:11  East, across the mountain (9h 43m). You are starving. Your strength is going. You are getting tired.
+   42:54  Spent, you lie down in the lee of a rock and sleep 9 hours. (9h)
+   51:54  You stop: you wake from a dream. In all, 51h 54m (32h 54m on foot, 19h resting).
+[Day 17, hour 6 of 22, autumn, mild | Xiroi | Health 4/13 | Attention 7/7 | starving, rested | 46 days left]
+Red stone breaks through the ground here, between clumps of tio ferns. Between them grow thua lichen. The amber sun Liwechew is a smear behind the clouds. It is autumn. The tio ferns are half-open under the grey light. Around you, a lone red peak rises to the east, red mountains rise to the north and the south, their ridges sharp against the sky, and red hills loom to the northwest. A short walk away, a wood of thu trees stretches to the north and the southwest, xooshu grass spread to the northwest, and a plain of loiti clover stretches to the west. Also, a road runs to the northwest. In the distance, a town of the Elailay waits to the west, a village of the Elailay stands to the northwest, and thu trees stretch to the north. Also, loiti clover spread to the southwest, and a stretch of red dust lies to the west.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, even odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 19: epic success)
+You dream of the land as a bird sees it, and far to the northwest there is the town of Obysil. You wake sure it is there.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the thua lichen are safe to eat, Discovery: fossils in the rock, from long before any people and Material: tio ferns veins (pigmented 8, waterproof 6, sticky 6, flammable 5, oily 5). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the thua lichen are safe to eat
+  2. Take: [rare] Discovery: fossils in the rock, from long before any people
+  3. Take: [uncommon] Material: tio ferns veins (pigmented 8, waterproof 6, sticky 6, flammable 5, oily 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You read the stone, layer by layer: 5.5 billion years ago: Cells began to live together as one body, with parts that did different work.
+
+== CHOOSE ==
+[Day 17, hour 6 of 22, autumn, mild | Xiroi | Health 4/13 | Attention 7/7 | starving, rested | 46 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (the mountain, to the east). Ways: Taste a little of each, and wait [Smell, easy].
+  1. ← Go back to the loiti clover by the way you know (12h)
+  2. → Go to the mountain (about 5h)
+  3. ← Go to Choxychy by the way you know (14h)
+  4. ↖ Walk to the village (about 38h)
+  5. ↖ Go to the road (about 12h)
+  6. → Climb the peak (about 10h)
+  7. ↖ Reach the hills (about 12h)
+  8. ↑ Enter the thu trees (about 20h)
+  9. ↖ Walk into the xooshu grass (about 12h)
+  10. ↙ Walk into the loiti clover (about 12h)
+  11. ← Walk into the shao bushes (about 14h)
+  12. ↙ Enter the thu trees (about 26h)
+  13. ↗ Walk on that way (about 14h)
+  14. ↘ Walk on that way (about 16h)
+  15. ↓ Climb the mountains [they look covered in tio ferns] (about 10h)
+  16. ⟲ Look around again (1h, 1 attention, 7 left)
+  17. Open your pack
+  18. Read your encyclopedia
+  19. Check yourself and your journal
+  20. Save
+  21. Save and quit
+> 11
+
+== CHOOSE ==
+[The way to the shao bushes]
+How do you go to the shao bushes?
+  1. Rush (about 10h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 20h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 20h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 26h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the shao bushes (crawl).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 17, hour 6 of 22, autumn, mild | Xiroi | Health 4/13 | Attention 7/7 | starving, rested | 46 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 11: neutral)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the thua lichen are safe to eat, Material: tio ferns veins (pigmented 8, waterproof 6, sticky 6, flammable 5, oily 5) and Food: handful of thua lichen (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the thua lichen are safe to eat
+  2. Take: [common] Material: tio ferns veins (pigmented 8, waterproof 6, sticky 6, flammable 5, oily 5)
+  3. Take: [common] Food: handful of thua lichen (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the tio ferns veins, or leave it?
+
+[Your pack is full]
+You found: tio ferns veins (pigmented 8, waterproof 6, sticky 6, flammable 5, oily 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tio ferns veins here
+  2. Take it, leave the sturdy spyglass (+2 sight by day)
+  3. Take it, leave the plain coil of rope (+19% on steep climbs)
+  4. Take it, leave the masterwork buckler (blocks 5 damage from each hit)
+  5. Take it, leave the worn coil of rope (+12% on steep climbs)
+  6. Take it, leave the worn buckler (blocks 1 damage from each hit)
+  7. Take it, leave the sturdy snare (+24% to find food when foraging)
+  8. Save
+  9. Save and quit
+> 1
+You leave the tio ferns veins where you found it.
+
+== CHOOSE ==
+[Day 17, hour 8 of 22, autumn, mild | Xiroi | Health 3/13 | Attention 7/7 | starving, rested | 46 days left]
+Around you, nothing has changed. The far sun Ipopil sets: a point of light too bright to look at. A sour, coloured mist rolls low over the ground. Amber light from Liwechew lies over everything.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (the mountain, to the east). Ways: Taste a little of each, and wait [Smell, easy].
+  1. → Go back to the mountain by the way you know (4h)
+  2. → Go to the mountain (about 8h)
+  3. ← Go to Choxychy by the way you know (10h)
+  4. ↖ Walk to the village (about 12h)
+  5. ↖ Go to the road (about 10h)
+  6. ↑ Reach the hills (about 6h)
+  7. ← Walk into the loiti clover by the way you know (5h)
+  8. ↑ Enter the thu trees (about 8h)
+  9. ↖ Walk into the xooshu grass (about 10h)
+  10. ↙ Walk into the loiti clover (about 14h)
+  11. ↙ Enter the thu trees (about 18h)
+  12. ↗ Walk on that way (about 14h)
+  13. ↘ Walk on that way (about 10h)
+  14. ↓ Climb the mountains [they look covered in tio ferns] (about 20h)
+  15. ⟲ Look around again (1h, 1 attention, 7 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the mountain]
+How do you go to the mountain?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the mountain (crawl).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 17, hour 8 of 22, autumn, mild | Xiroi | Health 3/13 | Attention 7/7 | starving, rested | 46 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 6: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of thua lichen (+4 food, unknown), Food: handful of tio ferns (+3 food, unknown) and Material: tio ferns veins (pigmented 8, waterproof 6, sticky 6, flammable 5, oily 5). Take one thing, or nothing.
+  1. Take: [common] Food: handful of thua lichen (+4 food, unknown)
+  2. Take: [common] Food: handful of tio ferns (+3 food, unknown)
+  3. Take: [common] Material: tio ferns veins (pigmented 8, waterproof 6, sticky 6, flammable 5, oily 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the tio ferns veins, or leave it?
+
+[Your pack is full]
+You found: tio ferns veins (pigmented 8, waterproof 6, sticky 6, flammable 5, oily 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tio ferns veins here
+  2. Take it, leave the sturdy spyglass (+2 sight by day)
+  3. Take it, leave the plain coil of rope (+19% on steep climbs)
+  4. Take it, leave the masterwork buckler (blocks 5 damage from each hit)
+  5. Take it, leave the worn coil of rope (+12% on steep climbs)
+  6. Take it, leave the worn buckler (blocks 1 damage from each hit)
+  7. Take it, leave the sturdy snare (+24% to find food when foraging)
+  8. Save
+  9. Save and quit
+> 1
+You leave the tio ferns veins where you found it.
+
+== CHOOSE ==
+[Day 17, hour 10 of 22, autumn, mild | Xiroi | Health 3/13 | Attention 7/7 | starving, rested | 46 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Choxychy through the dry season.
+  Find out which plants are safe, to find the springs the animals know (the mountain, to the east). Ways: Taste a little of each, and wait [Smell, easy].
+  1. → Go to the mountain (about 11h)
+  2. ← Go to Choxychy by the way you know (10h)
+  3. ↖ Walk to the village (about 12h)
+  4. ↖ Go to the road (about 10h)
+  5. ↑ Reach the hills (about 6h)
+  6. ← Walk into the loiti clover by the way you know (5h)
+  7. ↑ Enter the thu trees (about 8h)
+  8. ↖ Walk into the xooshu grass (about 10h)
+  9. ↙ Walk into the loiti clover (about 14h)
+  10. ↙ Enter the thu trees (about 18h)
+  11. ↗ Walk on that way (about 14h)
+  12. ↘ Walk on that way (about 10h)
+  13. ↓ Climb the mountains [they look covered in tio ferns] (about 20h)
+  14. ⟲ Look around again (1h, 1 attention, 7 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the mountain]
+How do you go to the mountain?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 11h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 11h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the mountain (crawl).
+    0:00  Northeast, across the mountain (13h 45m). You lose sight of anything you know: you are no longer sure where you are. You are exhausted. Every step is an effort. You see tio ferns, thua lichen.
+   13:45  With nothing left to eat, you fall by the way and do not get up again.
+Your journey on this planet is over.
+DONE saga level 2 closed [] ending None title None over True day 17
+
+=== Encyclopedia at the end of the run ===
+* Choxychy: You stand in the busy streets of Choxychy, among towers of stacked stone. Most faces here are Elailay: long and lithe, in layered, many-coloured scarves. A town of the Elailay, founded in year 100.
+* Khatiu spires: Glassy black crystal spires; their edges shed a glittering dust. Grows in: jungle, savanna, taiga.
+* Khauviu: A small dome-backed wader with chitin plates; wary; active by day. Of the shell-backs: Its kin came out of the seas when the first bodies grew; no field shields the ground from the star's wind, so its kind wears armour that turns the burn.
+* Lali moss: Brittle rust-red jelly-moss; their caps glow faintly in the shade. Grows in: grassland, jungle, tundra. Seen died back in winter.
+* Lavio moss: Knobbled ochre moss-tufts; their husks change colour as you pass. Grows in: hills, tundra. Seen in bloom in spring.
+* Lio trees: Velvety scarlet fan-trees; their seed-heads pulse slowly, as if breathing. Grows in: forest, mangrove, taiga.
+* Loiti clover: Brittle rust-red star-clover; their edges change colour as you pass. Grows in: grassland, hills, savanna. Seen in bloom in spring. Seen in fruit in summer.
+* Lothu cacti: Glassy ochre whip-cacti; their roots curl away from your hand. Grows in: desert, grassland. Seen died back in winter.
+* Loxu flowers: Brittle grey-green stone-flowers; their stems drip a slow, silver water. Grows in: badlands, grassland, hills. Seen in bloom in summer. Seen in fruit in autumn.
+* Nui: A large armoured colossus with chitin plates; skittish; active by night. Of the shell-backs: Its kin came out of the seas when the first bodies grew; no field shields the ground from the star's wind, so its kind wears armour that turns the burn.
+* Raixio grass: Brittle rust-red bead-grass; their stems are warm to the touch. Grows in: grassland, jungle.
+* Riumu shrubs: Knobbled rust-red pod-shrubs; their spines spark when you brush them. Grows in: desert, hills, tundra. Seen in bloom in summer. Seen in fruit in autumn. Seen died back in winter.
+* Rukho palms: Brittle scarlet bladder-palms; their pods hum when the wind drops. Grows in: forest. Its pods: resonant 8, fibrous 6, sweet 6. Good to eat.
+* Sha lichen: Papery rust-red rock-blisters; their pods are warm to the touch. Grows in: glacier, hills.
+* Shao bushes: Waxy ochre claw-bushes; their caps are sticky with something that tastes of salt. Grows in: beach, desert, grassland.
+* Shashua spires: Brittle black crystal spires; their veins are warm to the touch. Grows in: forest, savanna, taiga. Seen in fruit in summer.
+* Shaumao weed: Brittle rust-red ribbon-weed; their leaves turn slowly to follow you. Grows in: grassland, jungle, swamp. Seen died back in winter.
+* Shuvo lichen: Rubbery black glass-lichen; their veins change colour as you pass. Grows in: badlands, hills.
+* Tao clover: Brittle ochre star-clover; their veins hum when the wind drops. Grows in: forest, hills. Seen in fruit in autumn. Seen died back in winter. Seen in bloom in summer.
+* Taoti fungi: Rubbery black button-fungi; their edges whistle in the wind. Grows in: hills, savanna, taiga. Seen in bloom in spring.
+* Thai bushes: Rubbery black husk-bushes; their fronds turn slowly to follow you. Grows in: grassland, savanna, tundra.
+* Thaxui reeds: Knobbled ochre feather-reeds; their tips curl away from your hand. Grows in: hills, taiga.
+* The air of Roshirau: It smells of sulphur; there is far-off clicks and chimes.
+* Thoumu moss: Knobbled scarlet vein-moss; their veins shed a glittering dust. Grows in: badlands, peak.
+* Thu trees: Brittle pale green web-trees; their husks turn slowly to follow you. Grows in: forest, jungle, taiga.
+* Thua lichen: Brittle rust-red lichen plates; their spines chime when they knock together. Grows in: hills, mountain, peak.
+* Tio ferns: Waxy scarlet frost-ferns; their veins are sticky with something that tastes of salt. Grows in: glacier, hills, mountain.
+* Tioru fungi: Hairy scarlet umbrella fungi; their leaves click softly against each other. Grows in: forest, jungle, taiga.
+* Vaxui moss: Glassy black bubble-moss; their tips click softly against each other. Grows in: forest, savanna, tundra.
+* Vithoi: A small six-legged crawler with a crest of blood-vessels; wary; active by night. Of the fan-crests: Its kin walked the first shores after a great dying; its world runs hot, so its kind is thin and wears its blood near the skin to cool it.
+* Voaru towers: Glassy scarlet coral towers; their husks leak a bright, sticky sap. Grows in: savanna, taiga.
+* Vuili: A medium four-legged grazer with a crest of blood-vessels; wary; active by night. Of the fan-crests: Its kin walked the first shores after a great dying; its world runs hot, so its kind is thin and wears its blood near the skin to cool it.
+* Vumia bushes: Brittle scarlet thorn-balls; their leaves split open to show seeds like eyes. Grows in: badlands, beach, desert.
+* Xoanou reeds: Brittle silver feather-reeds; their stems split open to show seeds like eyes. Grows in: savanna, taiga. Seen in bloom in spring. Seen in fruit in summer.
+* Xooshu grass: Knobbled ochre hair-grass; their fronds spark when you brush them. Grows in: grassland. Seen died back in winter.
+* Xuo grass: Knobbled rust-red hair-grass; their seed-heads curl away from your hand. Grows in: hills, savanna, swamp. Seen in bloom in summer. Seen in fruit in autumn.
+* thukhui: Its call: a quick run of clicks. A small long-tailed flitter with glass scales; skittish; active by night. Of the glass-skins: Its kin walked the first shores when the first bodies grew; its seas are acid, so its kind is sealed in glass and salt.

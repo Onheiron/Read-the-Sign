@@ -160,11 +160,11 @@ class Codex:
         frost = ", stiff with frost" if warmth is not None and warmth < 0 else ""
         if biome in CANOPY and main:
             mood = ", hot and dripping" if biome == "jungle" and (warmth is None or warmth > 24) else \
-                ", their roots arched in salt water" if biome == "mangrove" else frost
+                f", their roots arched in {self.liquid('salt water')}" if biome == "mangrove" else frost
             out.append(r.choice([f"You stand among {self.ref(main)}{mood}.", f"{cap(self.ref(main))} crowd around you{mood}.",
                                  f"You walk under a roof of {self.ref(main)}{mood}."]))
         elif biome in GROUND and main:
-            mood = ", floating on black water" if biome == "swamp" else frost
+            mood = f", floating on {self.liquid('black water')}" if biome == "swamp" else frost
             out.append(r.choice([f"{cap(self.ref(main))} cover the ground around you{mood}.", f"You wade through {self.ref(main)}{mood}.",
                                  f"A plain of {self.ref(main)} stretches around you{mood}."]))
         elif biome in BARE:
@@ -200,6 +200,11 @@ class Codex:
                 out.append(r.choice([f"Between them grow {self.ref(under)}.", f"Here and there you see {self.ref(under)}."]))
         return out
 
+    def liquid(self, water: str) -> str:
+        """What stands in its pools and seas: water, or the planet's own liquid (genesis.py)."""
+        pl = self.planet
+        return water if pl is None or pl.liquid in ("", "water") else pl.liquid
+
     def far(self, kind: str, subject: str, tile: tuple[int, int] | None, here: bool, r: random.Random) -> tuple[str, bool] | None:
         """A noun phrase for land seen from afar, and whether it is singular."""
         pl = self.planet
@@ -216,9 +221,12 @@ class Codex:
                 return f"more {self.ref(main)}", False
             word = "wood" if subject in CANOPY else "plain" if subject in GROUND else "stretch"
             return r.choice([(f"a {word} of {self.ref(main)}", True), (self.ref(main), False)])
-        if pl and kind == "water" and subject == "ocean":
-            sea = marks.tag("land", "ocean", "sea")
-            return r.choice([f"the {pl.sea} {sea}", f"the {pl.sea} line of the {sea}"]), True
+        if pl and kind == "water" and subject in ("ocean", "lake"):
+            sea = marks.tag("land", subject, "sea" if subject == "ocean" else "lake")
+            of = f" of {pl.liquid}" if pl.liquid not in ("", "water") else ""
+            if subject == "lake":
+                return r.choice([f"a {pl.sea} {sea}{of}", f"a still {sea}{of}"]), True
+            return r.choice([f"the {pl.sea} {sea}{of}", f"the {pl.sea} line of the {sea}"]), True
         if pl and kind == "relief":
             word = {"hills": "hills", "mountain": "mountains", "peak": "peak"}[subject]
             return (f"a lone {pl.rock} " if subject == "peak" else f"{pl.rock} ") + marks.tag("land", subject, word), subject == "peak"

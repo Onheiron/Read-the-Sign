@@ -43,6 +43,7 @@ class Species:
     noun: str
     biomes: tuple[str, ...]
     active: str  # day, night, any
+    kin: str = ""  # the lineage it comes from (genesis.Lineage id), on a planet with a past
 
     def vague(self) -> str:
         return {"small": "something small", "medium": "an animal", "large": "something large"}[self.size]
@@ -70,13 +71,15 @@ def generate_species(world: World) -> list[Species]:
                  "savanna", "badlands", "mangrove", "glacier")
         from .lang import Language
 
-        pool = _species(site.body.seed, every, True, Language.generate(site.body.peoples[0].language_seed), 24)
+        pool = _species(site.body.seed, every, True, Language.generate(site.body.peoples[0].language_seed), 24, site.body.genesis)
         return [s for s in pool if set(s.biomes) & set(land)][:12]
     alien = getattr(world, "planet", None) is not None
     return list(_species(world.seed, tuple(land), alien, world.language, 10))
 
 
-def _species(seed: int, land: tuple[str, ...], alien: bool, language, count: int) -> list[Species]:
+def _species(seed: int, land: tuple[str, ...], alien: bool, language, count: int, past=None) -> list[Species]:
+    if past is not None and past.lineages:
+        return _evolved(seed, land, language, count, past)
     r = rng.stream(seed, "fauna")
     bodies, coats, nouns = (ALIEN_BODIES, ALIEN_COATS, ALIEN_NOUNS) if alien else (BODIES, COATS, NOUNS)
     land = list(land)
@@ -100,6 +103,38 @@ def _species(seed: int, land: tuple[str, ...], alien: bool, language, count: int
                 active=r.choice(["day", "day", "night", "any"]),
             )
         )
+    return out
+
+
+def _evolved(seed: int, land: tuple[str, ...], language, count: int, past) -> list[Species]:
+    """The animals of a planet with a past (genesis.py): every species belongs to a living kin, and its body, coat,
+    size, temper and hours are what its world pressed on that kin."""
+    from .genesis import HOME_LANDS
+
+    r = rng.stream(seed, "fauna", "evolved")
+    kins = [lin for lin in past.lineages if not lin.extinct] or list(past.lineages)
+    p = set(past.pressures)
+    sizes = {"small": 3 + 2 * ("heavy" in p) + ("thin" in p), "medium": 3, "large": 1 + 2 * ("light" in p) + ("dense" in p) - ("slow" in p)}
+    tempers = {"skittish": 2, "wary": 2 + ("slow" in p), "aggressive": 1 + ("oxygen" in p)}
+    nouns = {"air": {"small": ["flitter", "glider"], "medium": ["drifter", "glider"], "large": ["sky-whale", "drifter"]},
+             "sea": {"small": ["crawler", "wader"], "medium": ["wader", "strider"], "large": ["lurcher", "colossus"]},
+             "burrow": {"small": ["digger", "skitterer"], "medium": ["delver", "grazer"], "large": ["delver", "titan"]},
+             "land": ALIEN_NOUNS}
+    out = []
+    for i in range(count):
+        kin = kins[i % len(kins)] if i < len(kins) else r.choice(kins)
+        size = r.choices(list(sizes), weights=[max(0.3, w) for w in sizes.values()])[0]
+        temperament = r.choices(list(tempers), weights=list(tempers.values()))[0]
+        if size == "small" and temperament == "aggressive":
+            temperament = "wary"
+        homes = [b for b in HOME_LANDS[kin.home] if b in land]
+        options = homes + [b for b in land if b not in homes]
+        biomes = tuple(sorted(set(homes[:2]) | set(r.sample(options, k=min(len(options), r.randint(1, 3))))))
+        active = "night" if "hot" in p and r.random() < 0.5 else "any" if "dark" in p and r.random() < 0.5 else \
+            "day" if "cold" in p else r.choice(["day", "day", "night", "any"])
+        out.append(Species(
+            id=f"s{i}", name=language.name(r, 2, 3), size=size, temperament=temperament, body=r.choice(kin.bodies),
+            coat=r.choice(kin.coats), noun=r.choice(nouns[kin.home][size]), biomes=biomes, active=active, kin=kin.id))
     return out
 
 

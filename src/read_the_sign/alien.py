@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import math
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from . import marks, rng
 
@@ -119,6 +119,14 @@ class Planet:
     rock: str
     sea: str
     weather: str  # this planet's own kind of weather
+    liquid: str = "water"  # what its seas, rivers and rain are (genesis.SOLVENTS word)
+    genesis: object = field(default=None, compare=False, repr=False)  # its whole past (genesis.Genesis), on a system's planet
+
+    @property
+    def rain(self) -> str:
+        if not self.liquid:
+            return "Dust blows over everything."
+        return "Rain falls, warm and faintly oily." if self.liquid == "water" else f"A rain of {self.liquid} falls, slow and heavy."
 
     # --- time and light --------------------------------------------------
     @property
@@ -191,7 +199,8 @@ class Planet:
             if weather in ("cloudy", "rain", "snow", "fog", "sandstorm"):
                 parts.append(r.choice([f"The {self.sky} sky is hidden behind cloud.", f"{cap(main.sun())} is a smear behind the clouds."]))
                 if weather != "cloudy":
-                    parts.append({"rain": "Rain falls, warm and faintly oily.", "snow": "Snow falls, tinted the colour of the sky.",
+                    parts.append({"rain": self.rain, "snow": "Snow falls, tinted the colour of the sky." if self.liquid == "water"
+                                  else f"A snow of frozen {self.liquid} falls, tinted the colour of the sky.",
                                   "fog": "A thick fog swallows the land.", "sandstorm": "Grit whips through the air."}[weather])
             elif len(up) > 1:
                 names = " and ".join(s.sun() for s in up)
@@ -292,19 +301,28 @@ def make_stars(r: random.Random, fresh_name) -> tuple[Star, ...]:
 
 
 def make_planet(r: random.Random, stars: tuple[Star, ...], fresh_name, moons: int | None = None, year_days: int | None = None,
-                gravity: float | None = None, air: str | None = None) -> Planet:
-    """A planet under `stars`; what a star system fixes (moons, year, gravity, air) can be given."""
+                gravity: float | None = None, air: str | None = None, past=None, tilt: float | None = None) -> Planet:
+    """A planet under `stars`; what a star system fixes (moons, year, gravity, air) can be given. With `past`
+    (genesis.Genesis) its sky, smell, seas, rocks and weather are those its history made."""
     day = r.randint(16, 40)
     count = r.choices([0, 1, 2, 3], weights=[2, 4, 3, 1])[0] if moons is None else moons
     made = tuple(Moon(fresh_name(), r.choice(["white", "red", "green", "blue", "gold", "pale"]), r.uniform(5, 30), r.random())
                  for _ in range(count))
     weather = r.choice(list(ALIEN_WEATHER))
+    rolled_tilt = r.random()
+    if past is not None:
+        from . import genesis
+
+        sky, smell, sea, weather = genesis.sky_of(past, r), genesis.smell_of(past, r), genesis.sea_of(past), genesis.weather_of(past, r)
+        return Planet(stars=stars, moons=made, day_hours=day, year_days=year_days or 30, tilt=rolled_tilt if tilt is None else tilt,
+                      gravity=gravity or 1.0, air=air or "normal", sky=sky, smell=smell, sound=r.choice(SOUNDS), sand=r.choice(SANDS),
+                      rock=r.choice(ROCKS), sea=sea, weather=weather, liquid=past.liquid_word(), genesis=past)
     return Planet(
         stars=stars,
         moons=made,
         day_hours=day,
         year_days=r.randint(16, 60) if year_days is None else year_days,
-        tilt=r.random(),
+        tilt=rolled_tilt,
         gravity=round(r.uniform(0.5, 1.7), 1) if gravity is None else gravity,
         air=r.choices(["thin", "normal", "thick"], weights=[2, 3, 2])[0] if air is None else air,
         sky=r.choice(SKY_COLOURS),

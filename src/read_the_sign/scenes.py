@@ -787,8 +787,12 @@ class WorldScene(Scene):
             return
         self.state.known_species.append(sp.id)
         when = sp.active if sp.active != "any" else "day and night"
+        from .genesis import kin_of, of_world
+
+        kin = kin_of(of_world(self.world), sp.kin)
+        why = f" Of {kin.name}: {kin.why}" if kin is not None else ""  # how its world made it so (genesis.py)
         self.codex.add(f"animal:{sp.id}", marks.plain(self._creature_name(sp)).capitalize(),
-                       f"{sp.look().capitalize()}; {sp.temperament}; active by {when}.")
+                       f"{sp.look().capitalize()}; {sp.temperament}; active by {when}.{why}")
 
     def _creature_name(self, sp) -> str:
         """An animal as the text names it, marked as that animal: the one place its name is written in prose."""

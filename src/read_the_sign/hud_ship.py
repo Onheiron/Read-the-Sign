@@ -18,7 +18,7 @@ STAR_STYLE = {"white": "Mp", "yellow": "S", "orange": "Mh", "red": "Mk", "blue":
 
 
 def kind_style(body: Body) -> str:
-    return KINDS[body.kind][4]
+    return KINDS[body.kind][0]
 
 
 def where(body: Body, days: float) -> float:
