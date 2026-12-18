@@ -137,9 +137,13 @@ class CreationScene(Scene):
 
     def describe(self) -> str:
         if self.race is None:
+            site = self.world.site
+            n = len(self.races)
+            count = "One people lives" if n == 1 else f"{['Two', 'Three', 'Four'][min(n, 4) - 2]} peoples live"
             lines = [
+                f"Your ship hangs in orbit above {self.world.name}, on the planet {site.body.name}." if site is not None else
                 f"Your ship hangs in orbit above the planet {self.world.name}.",
-                "Before landing, you must choose a body to wear down there. Three peoples live below:",
+                f"Before landing, you must choose a body to wear down there. {count} below:",
             ]
             lines += [f"- {race.description()}" for race in self.races]
             return "\n".join(lines)
