@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from pathlib import Path
 
-from . import rng
+from . import features, marks, rng
 from .character import Character
 from .fauna import generate_species
 from .game import Action, Scene, Write
@@ -18,6 +18,7 @@ from .quest import ARCS, places
 from .save import load_run, save_run
 from .scenes import CreationScene, land, start_scene
 from .state import RunState
+from .system import SHAPES, Body, Site, System, site_of, system, world_for
 from .world import World
 
 SIDE_QUESTS = ("bounty", "old_stone")
@@ -79,11 +80,19 @@ def completion(world: World, record: PlanetRecord | None) -> tuple[int, int]:
     return done, total
 
 
+def planet_key(state: RunState) -> str:
+    """The planet a run was on, as reputation counts it: a site's planet, or a lone island's seed."""
+    site = site_of(state.site)
+    return site.body.ref if site is not None else str(state.build_seed)
+
+
 def record_run(profile: Profile, state: RunState, world: World, arc: str | None) -> None:
     record = profile.planet(state.build_seed)
     if record is None:
-        record = PlanetRecord(state.build_seed, world.name)
+        site = site_of(state.site)
+        record = PlanetRecord(state.build_seed, str(world.name), planet=site.body.ref if site else "")
         profile.planets.append(record)
+    profile.days += state.turn / 24
     record.visits += 1
     if state.settled.get("key") and state.settled["key"] not in record.done:
         record.done.append(state.settled["key"])
@@ -112,7 +121,7 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
         if state.earned and all(t.get("name") != state.earned.get("name") for t in avatar.tags):
             avatar.tags.append(dict(state.earned))
         gain = sum(q in state.quest_done for q in ("elder", "bounty", "old_stone"))
-        key = str(state.build_seed)
+        key = planet_key(state)
         avatar.reputation[key] = avatar.reputation.get(key, 0) + gain
 
 
@@ -129,8 +138,18 @@ class ShipScene(Scene):
         self.run_path = run_path
         self.new_seed = new_seed
         self.quit = False
+        self.system: System | None = None
+        self.courses: dict[str, int] = {}  # choice label -> planet, so the map follows the cursor
+        if features.enabled("system"):
+            if not profile.system_seed:  # the first start with a star system: the lone islands of before stay behind
+                profile.system_seed = new_seed()
+                profile.planets = [p for p in profile.planets if p.planet]
+                save_profile(profile, profile_path)
+            self.system = system(profile.system_seed)
 
     def header(self) -> str:
+        if self.system is not None:
+            return f"== SHIP ==\n[The bridge: the {self.system.name} system]"
         return "[Aboard your ship]"
 
     def _pending_run(self) -> RunState | None:
@@ -140,6 +159,8 @@ class ShipScene(Scene):
         return None if state.over else state
 
     def describe(self) -> str:
+        if self.system is not None:
+            return self._bridge()
         lines = ["Stars turn slowly past the viewport. The ship's log is open."]
         if self.profile.planets:
             lines.append("Planets visited:")
@@ -164,7 +185,17 @@ class ShipScene(Scene):
         out = []
         pending = self._pending_run()
         if pending:
-            out.append(Action(f"Resume the landing on {World(pending.build_seed).name}", self._resume(pending)))
+            out.append(Action(f"Resume the landing on {world_for(pending).name}", self._resume(pending)))
+        if self.system is not None:
+            self.courses = {}
+            for b in self.system.bodies:
+                label = f"Set course for {b.name}, the {_nth(b.index)} planet ({b.kind})"
+                self.courses[label] = b.index
+                out.append(Action(label, self._orbit(b)))
+            if any(u[0] not in self.profile.unlocks for u in UNLOCKS):
+                out.append(Action("Visit the workshop", lambda: WorkshopScene(self)))
+            out.append(Action("Leave the ship for now (quit)", self._leave))
+            return out
         out.append(Action("Set course for a new planet", self._go(None)))
         for p in self.profile.planets[-6:]:
             done, total = completion(World(p.seed), p)
@@ -173,6 +204,72 @@ class ShipScene(Scene):
             out.append(Action("Visit the workshop", lambda: WorkshopScene(self)))
         out.append(Action("Leave the ship for now (quit)", self._leave))
         return out
+
+    # --- the star system (M11) -------------------------------------------------------------------
+    def _bridge(self) -> str:
+        sysm = self.system
+        assert sysm is not None
+        lines = [f"The {sysm.name} system: {_stars(sysm)}. Seven planets circle it."]
+        for b in sysm.bodies:
+            lines.append(f"  {b.index + 1}. {b.name}, {b.blurb()}. {_facts(b)}. {self._visits(b)}")
+        alive = [a for a in self.profile.avatars if not a.lost]
+        lines.append("Avatars in the cradle: " + (", ".join(f"{a.name}, one of the {a.race}" for a in alive) or "none yet") + ".")
+        lines.append(f"Credits: {self.profile.credits}." + (f" Fitted: {', '.join(u[1] for u in UNLOCKS if u[0] in self.profile.unlocks)}."
+                                                             if self.profile.unlocks else ""))
+        pending = self._pending_run()
+        if pending:
+            lines.append(f"A landing is still in progress at {world_for(pending).name}.")
+        return "\n".join(lines)
+
+    def records(self, body: Body) -> list[PlanetRecord]:
+        return [p for p in self.profile.planets if p.planet == body.ref]
+
+    def _visits(self, body: Body) -> str:
+        recs = self.records(body)
+        n = sum(r.visits for r in recs)
+        return f"Landings: {n}." if n else "Never scanned."
+
+    def _orbit(self, body: Body):
+        def run() -> Scene:
+            return PlanetScene(self, body)
+
+        return run
+
+    def hud_top(self) -> tuple[list, list]:
+        from .hud_ship import STAR_STYLE, _colour
+
+        sysm = self.system
+        assert sysm is not None
+        star = sysm.stars[0]
+        alive = len([a for a in self.profile.avatars if not a.lost])
+        top = [("✶ ", STAR_STYLE.get(_colour(star), "S")), (_stars(sysm), ""), (f"  ·  day {int(self.profile.days) + 1} of the voyage", "d")]
+        low = [("Credits ", "d"), (str(self.profile.credits), "S"), ("  ·  avatars in the cradle ", "d"), (str(alive), "b"),
+               ("  ·  landings ", "d"), (str(sum(p.visits for p in self.profile.planets)), "b")]
+        return top, low
+
+    def hud_draw(self, f, x: int, y: int, w: int, h: int, chosen: str) -> None:
+        from .hud_ship import card, heading, kind_style, para, system_map
+
+        sysm = self.system
+        assert sysm is not None
+        cw = max(30, w * 2 // 5)
+        mw = w - cw - 3
+        pick = self.courses.get(chosen)
+        system_map(f, x, y, mw, h, sysm, self.profile.days, pick)
+        rows = [heading("Planets", cw)]
+        for b in sysm.bodies:
+            on = b.index == pick
+            rows.append([("● ", kind_style(b)), (f"{b.index + 1} {b.name}", "t" if on else ""), (f"  {b.kind}", "d")])
+        rows.append([])
+        if pick is not None:
+            b = sysm.bodies[pick]
+            rows.append(heading(str(b.name), cw))
+            rows += para(marks_cap(b.blurb()) + ".", cw)
+            rows += para(_facts(b) + ".", cw, "d")
+            rows += para(self._visits(b), cw, "d")
+        else:
+            rows += para("Choose a planet to set course for it: the ship scans it from orbit for the places where help is needed.", cw, "d")
+        card(f, x + mw + 3, y, cw, h, rows)
 
     def _resume(self, state: RunState):
         def run() -> Scene:
@@ -190,6 +287,168 @@ class ShipScene(Scene):
         save_profile(self.profile, self.profile_path)
         self.write("The ship drifts on. Until next time.")
         self.quit = True
+
+
+def _nth(i: int) -> str:
+    return ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"][i]
+
+
+def marks_cap(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
+def _stars(sysm: System) -> str:
+    near = [s for s in sysm.stars if s.kind != "wide"]
+    out = f"the {near[0].colour} star {near[0].name}"
+    if len(near) > 1:
+        out += f" and its close twin {near[1].name}"
+    wide = [s for s in sysm.stars if s.kind == "wide"]
+    if wide:
+        out += f", with the far {wide[0].colour} companion {wide[0].name}"
+    return out
+
+
+def _facts(b: Body) -> str:
+    p = b.planet
+    moons = f"{len(p.moons)} moon{'s' * (len(p.moons) != 1)}" if p.moons else "no moons"
+    return f"A {b.size} world: a year of {p.year_days} days, a day of {p.day_hours} hours, gravity {p.gravity}, {p.air} air, {moons}"
+
+
+class PlanetScene(Scene):
+    """In orbit above a planet: the ship scans it for the sites where your help is needed (Carlo, M11)."""
+
+    in_run = False
+
+    def __init__(self, ship: ShipScene, body: Body) -> None:
+        super().__init__(None, ship.write)  # type: ignore[arg-type]
+        self.ship = ship
+        self.body = body
+        self.landings: dict[str, int] = {}
+
+    def header(self) -> str:
+        return f"== SCAN ==\n[In orbit above {self.body.name}]"
+
+    def record(self, site: Site) -> PlanetRecord | None:
+        return self.ship.profile.planet(site.seed)
+
+    def scan(self, site: Site) -> Scan:
+        rec = self.record(site)
+        return scan(site, rec.visits if rec else 0, tuple(rec.done) if rec else ())
+
+    def describe(self) -> str:
+        b = self.body
+        lines = [f"{b.name} turns below you: {b.blurb()}. {_facts(b)}.",
+                 f"Peoples: {', '.join(str(c.name) for c in _cultures(b))}.",
+                 "The scanner finds places where help is needed:"]
+        for site in b.sites:
+            sc = self.scan(site)
+            lines.append(f"  {site.index + 1}. {site.name}: {sc.where}. Land: {sc.land}. Peoples: {sc.peoples}.")
+            lines.append(f"     {sc.stake}")
+        return "\n".join(lines)
+
+    def actions(self) -> list[Action]:
+        out = []
+        self.landings = {}
+        for site in self.body.sites:
+            label = f"Land at {site.name} ({site.climate()}, {_shape_word(site.shape)})"
+            self.landings[label] = site.index
+            out.append(Action(label, self._land(site)))
+        out.append(Action("Back to the bridge", lambda: self.ship))
+        return out
+
+    def _land(self, site: Site):
+        def run() -> Scene:
+            return AvatarScene(self.ship, site.seed, site)
+
+        return run
+
+    def hud_top(self) -> tuple[list, list]:
+        from .hud_ship import kind_style
+
+        b = self.body
+        top = [("● ", kind_style(b)), (f"{marks_cap(b.blurb())}", "")]
+        low = [(_facts(b), "d")]
+        return top, low
+
+    def hud_draw(self, f, x: int, y: int, w: int, h: int, chosen: str) -> None:
+        from .hud_ship import card, heading, para, surface_map
+        from .system import MAP_H, MAP_W
+
+        cw = max(28, w - MAP_W - 2)
+        mw = min(MAP_W, w - cw - 2)
+        mh = min(MAP_H, h)
+        pick = self.landings.get(chosen)
+        surface_map(f, x, y, mw, mh, self.body, pick, self.body.sites)
+        rows = [heading("Sites", cw)]
+        for site in self.body.sites:
+            on = site.index == pick
+            rows.append([(f"{site.index + 1} ", "Mu" if on else "Mq"), (str(site.name), "t" if on else ""),
+                         (f"  {site.climate()}", "d")])
+        rows.append([])
+        if pick is not None:
+            site = self.body.sites[pick]
+            sc = self.scan(site)
+            rows.append(heading(str(site.name), cw))
+            rows += para(marks_cap(sc.where) + ".", cw)
+            rows += para("Land: " + sc.land + ".", cw, "d")
+            rows += para("Peoples: " + sc.peoples + ".", cw, "d")
+            rows.append([])
+            rows += para(sc.stake, cw, "a")
+            rec = self.record(site)
+            if rec and rec.history:
+                last = rec.history[-1]
+                rows += para(f"Last landing: {ENDING_VERBS.get(last.get('ending') or '', 'did not come back')}.", cw, "d")
+        else:
+            rows += para("Choose a site: the scan shows its land, its peoples and what is wrong there.", cw, "d")
+        card(f, x + mw + 2, y, cw, h, rows)
+
+
+def _shape_word(shape: str) -> str:
+    return {"island": "an island", "archipelago": "islands", "coast": "a coast", "inland": "inland", "highland": "highlands"}[shape]
+
+
+def _cultures(body: Body) -> list:
+    from .system import planet_cultures
+
+    return planet_cultures(body)
+
+
+class Scan:
+    """What the ship's scanner tells of a site: where it lies, its land, its peoples, what is wrong there."""
+
+    def __init__(self, where: str, land: str, peoples: str, stake: str) -> None:
+        self.where, self.land, self.peoples, self.stake = where, land, peoples, stake
+
+
+BIOME_WORDS = {"grassland": "plains", "forest": "forest", "jungle": "jungle", "taiga": "taiga", "tundra": "tundra",
+               "swamp": "marsh", "desert": "desert", "beach": "shores", "hills": "hills", "mountain": "mountains",
+               "peak": "peaks", "lake": "lakes", "ice": "ice"}
+
+
+_SCANS: dict[tuple, Scan] = {}
+
+
+def scan(site: Site, visits: int, done: tuple[str, ...]) -> Scan:
+    key = (tuple(site.ref), visits, done)
+    if key not in _SCANS:
+        from . import questgen
+
+        world = World(site.seed, site)
+        counts: dict[str, int] = {}
+        for row in world.biome:
+            for b in row:
+                if b in BIOME_WORDS:
+                    counts[b] = counts.get(b, 0) + 1
+        land = ", ".join(BIOME_WORDS[b] for b, _n in sorted(counts.items(), key=lambda kv: -kv[1])[:4])
+        peoples = ", ".join(str(c.name) for c in world.cultures) or "nobody"
+        q = questgen.generate(world, generate_species(world), site.event_seed(visits), frozenset(done))
+        pr = q.problem
+        stake = pr.stake if pr is not None and pr.stake else str(q.whats[q.root].text) + "."
+        where = f"{site.climate()}, {SHAPES[site.shape]}, " + ("near the equator" if abs(site.lat) < 0.25 else
+                 f"far to the {'north' if site.lat < 0 else 'south'}" if abs(site.lat) > 0.6 else
+                 f"in the {'north' if site.lat < 0 else 'south'}")
+        _SCANS[key] = Scan(where, land, peoples, marks.plain(stake))
+    return _SCANS[key]
 
 
 class WorkshopScene(Scene):
@@ -233,18 +492,23 @@ class WorkshopScene(Scene):
 class AvatarScene(Scene):
     in_run = False
 
-    def __init__(self, ship: ShipScene, seed: int) -> None:
+    def __init__(self, ship: ShipScene, seed: int, site: Site | None = None) -> None:
         super().__init__(None, ship.write)  # type: ignore[arg-type]
         self.ship = ship
         self.seed = seed
-        self.world = World(seed)
+        self.site = site
+        self.world = World(seed, site)
         self.record = ship.profile.planet(seed)
+        self.key = site.body.ref if site is not None else str(seed)  # reputation is the planet's
 
     def header(self) -> str:
+        if self.site is not None:
+            return f"== SHIP ==\n[Above {self.site.name}, on {self.site.body.name}]"
         return f"[In orbit above {self.world.name}]"
 
     def describe(self) -> str:
-        lines = [f"{self.world.name} turns below you, blue and green and grey."]
+        lines = [f"{self.world.name} turns below you, blue and green and grey."] if self.site is None else \
+            [f"The lander is ready above {self.site.name}: {scan(self.site, self.record.visits if self.record else 0, tuple(self.record.done) if self.record else ()).stake}"]
         if self.record:
             for h in self.record.history[-3:]:
                 who = self.ship.profile.avatar(h.get("avatar"))
@@ -259,7 +523,7 @@ class AvatarScene(Scene):
     def actions(self) -> list[Action]:
         out = [Action("Grow a new avatar", self._new)]
         for a in [a for a in self.ship.profile.avatars if not a.lost]:
-            rep = a.reputation.get(str(self.seed), 0)
+            rep = a.reputation.get(self.key, 0)
             known = f", known here ({rep})" if rep else ""
             titles = ", ".join(t["name"] for t in a.tags) or ", ".join(a.titles) or "no titles"
             out.append(Action(f"Wear {a.name} ({titles}{known})", self._wear(a)))
@@ -268,7 +532,9 @@ class AvatarScene(Scene):
 
     def _state(self) -> RunState:
         history = self.record.endings() if self.record else []
-        return RunState(build_seed=self.seed, event_seed=self.ship.new_seed(), planet_history=history,
+        visits = self.record.visits if self.record else 0
+        return RunState(build_seed=self.seed, event_seed=self.site.event_seed(visits) if self.site else self.ship.new_seed(),
+                        site=self.site.ref if self.site else [], planet_history=history,
                         planet_done=list(self.record.done) if self.record else [],
                         planet_news=list(self.record.news) if self.record else [],
                         unlocks=list(self.ship.profile.unlocks))
@@ -291,7 +557,7 @@ class AvatarScene(Scene):
             state.character = c.to_dict()
             state.avatar_id = avatar.id
             state.titles = [dict(t) for t in avatar.tags]
-            state.reputation = avatar.reputation.get(str(self.seed), 0)
+            state.reputation = avatar.reputation.get(self.key, 0)
             state.pos = list(self.world.start)
             state.attention = c.attention_max
             state.journal.append(f"Landed on {self.world.name} wearing {avatar.name} again.")
@@ -303,7 +569,7 @@ class AvatarScene(Scene):
 
 def after_run(ship: ShipScene, state: RunState) -> Scene:
     """Back aboard: record the run, clear the landing, show the bridge."""
-    world = World(state.build_seed)
+    world = world_for(state)
     arc = None
     if state.ending:
         from .quest import generate

@@ -16,6 +16,7 @@ from typing import Any
 class RunState:
     build_seed: int
     event_seed: int
+    site: list[int] = field(default_factory=list)  # [system seed, planet, site] of the star system (M11), [] for a lone island
     turn: int = 0
     rerolls_used: int = 0
     log: list[str] = field(default_factory=list)
@@ -91,6 +92,7 @@ class RunState:
         return cls(
             build_seed=int(data["build_seed"]),
             event_seed=int(data["event_seed"]),
+            site=[int(x) for x in data.get("site", [])],
             turn=int(data.get("turn", 0)),
             rerolls_used=int(data.get("rerolls_used", 0)),
             log=list(data.get("log", [])),

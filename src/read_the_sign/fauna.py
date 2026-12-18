@@ -61,12 +61,26 @@ MACHINE = Species(
 
 
 def generate_species(world: World) -> list[Species]:
-    r = rng.stream(world.seed, "fauna")
-    alien = getattr(world, "planet", None) is not None
-    bodies, coats, nouns = (ALIEN_BODIES, ALIEN_COATS, ALIEN_NOUNS) if alien else (BODIES, COATS, NOUNS)
+    """The animals of a world. On a site of the star system: those of its planet that live in the site's land, at most
+    twelve (two sites alike share many)."""
     land = sorted({b for row in world.biome for b in row} - WATER - {"peak"})
+    site = getattr(world, "site", None)
+    if site is not None:
+        every = ("grassland", "forest", "jungle", "taiga", "tundra", "swamp", "desert", "beach", "hills", "mountain")
+        from .lang import Language
+
+        pool = _species(site.body.seed, every, True, Language.generate(site.body.peoples[0].language_seed), 24)
+        return [s for s in pool if set(s.biomes) & set(land)][:12]
+    alien = getattr(world, "planet", None) is not None
+    return list(_species(world.seed, tuple(land), alien, world.language, 10))
+
+
+def _species(seed: int, land: tuple[str, ...], alien: bool, language, count: int) -> list[Species]:
+    r = rng.stream(seed, "fauna")
+    bodies, coats, nouns = (ALIEN_BODIES, ALIEN_COATS, ALIEN_NOUNS) if alien else (BODIES, COATS, NOUNS)
+    land = list(land)
     out = []
-    for i in range(10):
+    for i in range(count):
         size = r.choice(["small", "small", "medium", "medium", "large"])
         temperament = r.choice(TEMPERAMENTS)
         if size == "small" and temperament == "aggressive":
@@ -75,7 +89,7 @@ def generate_species(world: World) -> list[Species]:
         out.append(
             Species(
                 id=f"s{i}",
-                name=world.language.name(r, 2, 3),
+                name=language.name(r, 2, 3),
                 size=size,
                 temperament=temperament,
                 body=r.choice(bodies),

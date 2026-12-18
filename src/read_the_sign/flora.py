@@ -78,12 +78,13 @@ class Plant:
 
 
 @lru_cache(maxsize=8)
-def _generate(seed: int, biomes: tuple[str, ...]) -> tuple[Plant, ...]:
+def _generate(seed: int, biomes: tuple[str, ...], scale: int = 1) -> tuple[Plant, ...]:
     r = rng.stream(seed, "flora2")
     out: list[Plant] = []
     traits = [f"their {part} {doing}" for part in PARTS for doing in DOINGS]
     r.shuffle(traits)
     for layer, n in COUNTS.items():
+        n *= scale
         options = [b for b in LAYER_BIOMES[layer] if b in biomes] or LAYER_BIOMES[layer][:1]
         forms = r.sample(FORMS[layer], k=min(n, len(FORMS[layer])))
         for i in range(n):
@@ -99,13 +100,19 @@ def _generate(seed: int, biomes: tuple[str, ...]) -> tuple[Plant, ...]:
 
 
 def generate_flora(world) -> list[Plant]:
+    """The plants of a world. On a site of the star system: those of its planet that grow in the site's land (the
+    planet's plants are twice as many as an island's, spread over every land; two sites alike share many)."""
     biomes = tuple(sorted({b for row in world.biome for b in row}))
-    return list(_generate(world.seed, biomes))
+    site = getattr(world, "site", None)
+    if site is None:
+        return list(_generate(world.seed, biomes))
+    every = tuple(sorted({b for bs in LAYER_BIOMES.values() for b in bs}))
+    return [p for p in _generate(site.body.seed, every, 2) if set(p.biomes) & set(biomes)]
 
 
 @lru_cache(maxsize=4)
-def _patches(seed: int, n: int, width: int, height: int) -> tuple:
-    return tuple(value_noise(seed, f"flora{i}", width, height, PATCH_CELL) for i in range(n))
+def _patches(seed: int, indices: tuple[int, ...], width: int, height: int) -> dict:
+    return {i: value_noise(seed, f"flora{i}", width, height, PATCH_CELL) for i in indices}
 
 
 def dominant(world, flora: list[Plant], tile: tuple[int, int], layer: str, rank: int = 0) -> Plant | None:
@@ -115,7 +122,7 @@ def dominant(world, flora: list[Plant], tile: tuple[int, int], layer: str, rank:
     fits = [p for p in flora if p.layer == layer and biome in p.biomes]
     if not fits:
         return None
-    patches = _patches(world.seed, len(flora), world.width, world.height)
+    patches = _patches(world.seed, tuple(p.index for p in flora), world.width, world.height)
     fits.sort(key=lambda p: -patches[p.index][y][x])
     return fits[rank] if rank < len(fits) else None
 

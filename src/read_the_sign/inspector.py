@@ -33,6 +33,7 @@ from .perception import visible_tiles
 from .profile import load_profile
 from .save import default_save_dir, load_run
 from .state import RunState
+from .system import world_for
 from .world import World
 
 TEMPLATE = Path(__file__).with_name("inspector.html")
@@ -106,7 +107,7 @@ def _routes(scene) -> list[dict]:
 
 def snapshot(state: RunState, profile=None) -> dict:
     """Everything about a run, as plain data for the page."""
-    world = World(state.build_seed)
+    world = world_for(state)
     planet = world.planet
     offset = clock.year_offset(state.event_seed)
     clock.use_planet(planet, offset)
@@ -278,7 +279,7 @@ def snapshot(state: RunState, profile=None) -> dict:
 
 def translate(state: RunState, people: int, text: str) -> list[dict]:
     """English to a people's language, word by word, with the game's own lexicon."""
-    world = World(state.build_seed)
+    world = world_for(state)
     language = world.cultures[people].language if world.cultures else world.language
     words = [w for w in "".join(ch.lower() if ch.isalnum() or ch in "-' " else " " for ch in text).split() if w]
     return [{"en": w, "word": language.word_for(w)} for w in words]
@@ -290,7 +291,7 @@ def _angle(share: float) -> float:
 
 def sky(state: RunState, turn: int) -> dict | None:
     """Where the suns, the planet and its moons are at a turn, and what the sky looks like from the ground."""
-    world = World(state.build_seed)
+    world = world_for(state)
     planet = world.planet
     if planet is None:
         return None

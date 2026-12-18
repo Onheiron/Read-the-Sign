@@ -35,6 +35,7 @@ class Page:
     phase: str
     title: str
     lines: list[str] = field(default_factory=list)
+    said: list[str] = field(default_factory=list)  # what was just written on the scene's own page (a screen that draws itself)
 
 
 class Panel:
@@ -171,7 +172,8 @@ class Hud:
         page = self._scene_page()
         if segs and (segs[-1].phase in ("", page.phase)):
             last = segs.pop()  # what just happened here leads the page of the scene
-            page.lines = [x for x in last.lines if x.strip()] + [""] + page.lines
+            page.said = [x for x in last.lines if x.strip()]
+            page.lines = page.said + [""] + page.lines
         for sg in segs:
             if not sg.phase:
                 sg.phase = self.phase
@@ -391,7 +393,20 @@ class Hud:
         top += 1
         rows = self._text_rows()
         view = max(1, rows - 2)  # a row of room above the text and below it
-        lines = self._lines()
+        drawn = self._drawn()
+        if drawn is not None:  # a screen that draws itself (the ship's bridge, a planet's scan): what was just said above it
+            from .hud_text import layout
+
+            said = layout(p.said, self.w - 4 - 2 * PAD)[: max(0, view - 8)]
+            for i, line in enumerate(said):
+                f.line(2 + PAD, top + 1 + i, line)
+            skip = len(said) + bool(said)
+            ch = self.choices()
+            chosen = ch[min(self.sel, len(ch) - 1)][0] if ch else ""
+            drawn.hud_draw(f, 2 + PAD, top + 1 + skip, self.w - 4 - 2 * PAD, view - skip, chosen)
+            lines: list[Line] = []
+        else:
+            lines = self._lines()
         self.scroll = max(0, min(self.scroll, max(0, len(lines) - view)))
         styles: dict[int, str] = {}  # explaining: the words you can ask about stand out, the chosen one most
         if self.explain is not None:
@@ -422,6 +437,11 @@ class Hud:
             panel.draw(f, self)
         return f
 
+    def _drawn(self):
+        """The scene, if it draws its own screen and its page is the one shown."""
+        s = self.game.scene if self.game else None
+        return s if len(self.pages) == 1 and hasattr(s, "hud_draw") else None
+
     def _header(self, f: Frame, p: Page) -> int:
         """The top of the screen: the phase, the page's title in capitals, the days left, the time, the season, the warmth, the weather and the sky, and your gauges with the light (hud_env.py). Returns its rows."""
         from .hud_env import header
@@ -438,7 +458,10 @@ class Hud:
             x = f.put(x, 1, f" {p.phase} ", "x") + 2
         _draw_row(f, x, 1, [(title.upper(), "t")], self.w - x - 4 - width)
         _draw_row(f, self.w - 2 - width, 1, right, width)
-        _draw_row(f, 2, 2, top if ws is not None else [(self.status(), "d")], self.w - 4)
+        drawn = self.game.scene if ws is None and self.game and hasattr(self.game.scene, "hud_top") else None
+        if drawn is not None:
+            top, gauges = drawn.hud_top()
+        _draw_row(f, 2, 2, top if ws is not None or drawn is not None else [(self.status(), "d")], self.w - 4)
         _draw_row(f, 2, 3, gauges + ([] if self.w >= 100 else days), self.w - 4)
         return 3
 

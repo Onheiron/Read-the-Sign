@@ -16,7 +16,7 @@ from .ui.frame import Frame, fit, wrap
 
 LAND = {"ocean": ("~", "Mo"), "lake": ("~", "Mr"), "beach": (".", "Ms"), "desert": (":", "Ms"), "grassland": ('"', "Mg"),
         "forest": ("%", "Mf"), "jungle": ("&", "Mf"), "taiga": ("y", "Mt"), "tundra": ("-", "Mi"), "swamp": (",", "Mx"),
-        "hills": ("n", "Mh"), "mountain": ("^", "Mm"), "peak": ("A", "Mp")}
+        "hills": ("n", "Mh"), "mountain": ("^", "Mm"), "peak": ("A", "Mp"), "ice": ("*", "Mi")}
 PLACE = {"village": "v", "town": "T", "ruin": "R", "stone": "I", "signpost": "+"}
 LEGEND_PLACES = [("@", "Mu", "you"), ("  ", "Mz", "where you may be"), ("v", "Mq", "village"), ("T", "Mq", "town"),
                  ("R", "Mq", "ruin"), ("I", "Mq", "standing stone"), ("+", "Mq", "signpost"), ("c", "Mq", "camp"),

@@ -61,13 +61,32 @@ class River:
         self.name = marks.Name(self.name, "river", str(self.name))
 
 
+def lowland(t: float, m: float, low: bool) -> str:
+    """What covers land below the hills, by warmth `t` and wetness `m` (0..1); `low`: close to the sea's level."""
+    if t < 0.3:
+        return "taiga" if m > 0.5 else "tundra"
+    if t > 0.68:
+        if m < 0.35:
+            return "desert"
+        return "jungle" if m > 0.62 else "grassland"
+    if m > 0.72 and low:
+        return "swamp"
+    return "forest" if m > 0.48 else "grassland"
+
+
 class World:
-    def __init__(self, seed: int) -> None:
+    def __init__(self, seed: int, site=None) -> None:
+        """`site`: a site of the star system (system.Site), whose region this is; None for a lone island world."""
         self.seed = seed
+        self.site = site
         self.width, self.height = WIDTH, HEIGHT
-        self.language = Language.generate(rng.derive_seed(seed, "language"))
-        r = rng.stream(seed, "world", "names")
-        self.name = self.language.name(r, 2, 3)
+        if site is None:
+            self.language = Language.generate(rng.derive_seed(seed, "language"))
+            r = rng.stream(seed, "world", "names")
+            self.name = self.language.name(r, 2, 3)
+        else:
+            self.language = site.language()  # place names are in the tongue of the people most at home here
+            self.name = site.name
         self._terrain()
         self._climate()
         self._rivers()
@@ -76,7 +95,9 @@ class World:
 
         self.civ = features.enabled("civ")
         self.planet = None
-        if features.enabled("alien"):
+        if site is not None:
+            self.planet = site.body.planet
+        elif features.enabled("alien"):
             from . import alien
 
             self.planet = alien.generate(seed, self.language)
@@ -94,27 +115,48 @@ class World:
     def _terrain(self) -> None:
         base = fractal(self.seed, "altitude", self.width, self.height, cell=16, octaves=5)
         cx, cy = (self.width - 1) / 2, (self.height - 1) / 2
+        shape = self.site.shape if self.site is not None else "island"
+        fine = fractal(self.seed, "islets", self.width, self.height, cell=7, octaves=3) if shape == "archipelago" else None
+        r = rng.stream(self.seed, "world", "shape")
+        toward = r.uniform(0, 2 * math.pi)  # a coast: where the sea lies
         self.alt = []
         for y in range(self.height):
             row = []
             for x in range(self.width):
                 d = math.hypot((x - cx) / cx, (y - cy) / cy) / math.sqrt(2)
-                if min(x, y, self.width - 1 - x, self.height - 1 - y) < 2:
-                    d = 1.0  # a ring of sea around the map edge
-                row.append(max(0.0, base[y][x] * 0.9 + 0.45 - d**1.4 * 1.1))
+                edge = min(x, y, self.width - 1 - x, self.height - 1 - y) < 2
+                if shape == "island":
+                    a = base[y][x] * 0.9 + 0.45 - (1.0 if edge else d) ** 1.4 * 1.1  # a ring of sea around the map edge
+                elif shape == "archipelago":
+                    a = (base[y][x] * 0.5 + fine[y][x] * 0.7) + 0.12 - (1.0 if edge else d) ** 1.2 * 0.75
+                elif shape == "coast":  # the sea on one side, the land running on past the map on the others
+                    u = ((x - cx) / cx * math.cos(toward) + (y - cy) / cy * math.sin(toward))
+                    a = base[y][x] * 0.9 + 0.5 - max(0.0, u + 0.25) ** 1.3 * 0.9
+                elif shape == "highland":
+                    a = base[y][x] * 1.1 + 0.42 - d**2 * 0.15
+                else:  # inland: land all round, its lakes in the hollows
+                    a = base[y][x] * 0.9 + 0.38 - d**2 * 0.1
+                row.append(max(0.0, a))
             self.alt.append(row)
 
     def _climate(self) -> None:
         heat = fractal(self.seed, "heat", self.width, self.height, cell=24, octaves=3)
         wet = fractal(self.seed, "moisture", self.width, self.height, cell=12, octaves=4)
         self.temp, self.moist = [], []
+        site = self.site
         for y in range(self.height):
             trow, mrow = [], []
             lat = y / (self.height - 1)  # north is cold, south is warm
+            if site is not None:  # the site's warmth, a little colder toward its pole
+                base = site.heat + (0.24 if site.lat < 0 else -0.24) * (lat - 0.5) - 0.1
             for x in range(self.width):
                 above = max(0.0, self.alt[y][x] - SEA_LEVEL)
-                trow.append(max(0.0, min(1.0, 0.15 + 0.6 * lat + 0.25 * heat[y][x] - above * 0.9)))
-                mrow.append(wet[y][x])
+                if site is None:
+                    trow.append(max(0.0, min(1.0, 0.15 + 0.6 * lat + 0.25 * heat[y][x] - above * 0.9)))
+                    mrow.append(wet[y][x])
+                else:
+                    trow.append(max(0.0, min(1.0, base + 0.25 * heat[y][x] - above * 0.9)))
+                    mrow.append(max(0.0, min(1.0, wet[y][x] + site.wet)))
             self.temp.append(trow)
             self.moist.append(mrow)
 
@@ -166,22 +208,15 @@ class World:
             return "mountain"
         if a > self._hill_level:
             return "hills"
-        if t < 0.3:
-            return "taiga" if m > 0.5 else "tundra"
-        if t > 0.68:
-            if m < 0.35:
-                return "desert"
-            return "jungle" if m > 0.62 else "grassland"
-        if m > 0.72 and a < SEA_LEVEL + 0.1:
-            return "swamp"
-        return "forest" if m > 0.48 else "grassland"
+        return lowland(t, m, a < SEA_LEVEL + 0.1)
 
     def _biomes(self) -> None:
         # Relief thresholds are quantiles of the land, so every planet has
         # some hills and a few peaks whatever its overall height.
         land = sorted(a for row in self.alt for a in row if a >= SEA_LEVEL) or [1.0]
         q = lambda f: land[min(len(land) - 1, int(len(land) * f))]
-        self._hill_level, self._mountain_level, self._peak_level = q(0.72), q(0.88), q(0.97)
+        high = self.site is not None and self.site.shape == "highland"
+        self._hill_level, self._mountain_level, self._peak_level = (q(0.45), q(0.75), q(0.93)) if high else (q(0.72), q(0.88), q(0.97))
         self.biome = [[self._biome_for(x, y) for x in range(self.width)] for y in range(self.height)]
 
     def _landmarks(self) -> None:
@@ -220,7 +255,7 @@ class World:
     def _civilise(self) -> None:
         from . import civ
 
-        self.cultures = civ.make_cultures(self, self.seed)
+        self.cultures = civ.make_cultures(self, self.seed) if self.site is None else civ.site_cultures(self.site)
         taken = list(self.landmarks)
         settlements, self.chronicle = civ.simulate(self, self.cultures, taken)
         self.settlements = settlements

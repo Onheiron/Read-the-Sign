@@ -46,6 +46,7 @@ class Culture:
     dress: str = ""
     customs: tuple[str, ...] = ()
     craft: str = ""
+    pid: int = -1  # which people of the planet it is (star system), -1 on a lone island world
 
     @property
     def name(self) -> marks.Name:
@@ -87,6 +88,28 @@ def make_cultures(world, seed: int) -> list[Culture]:
         c.homes, c.dress, c.craft = homes[c.index], dress[c.index], crafts[c.index]
         c.customs = tuple(customs[2 * c.index: 2 * c.index + 2])
     return cultures
+
+
+def peoples_of(seed: int, languages: list[Language]) -> list[Culture]:
+    """The peoples of a planet of the star system (one per language), the same at every site where you meet them."""
+    races = generate_races(rng.derive_seed(seed, "races"), languages[0], count=len(languages), languages=languages)
+    r = rng.stream(seed, "ways")
+    n = len(languages)
+    homes, dress, crafts = r.sample(HOMES, n), r.sample(DRESS, n), r.sample(CRAFTS, n)
+    customs = r.sample(CUSTOMS, 2 * n)
+    return [Culture(i, languages[i], races[i], homes[i], dress[i], tuple(customs[2 * i: 2 * i + 2]), crafts[i]) for i in range(n)]
+
+
+def site_cultures(site) -> list[Culture]:
+    """The peoples living at a site, numbered for its world (0 = the most at home), each still the planet's people."""
+    from .system import planet_cultures
+
+    every = planet_cultures(site.body)
+    out = []
+    for i, p in enumerate(site.peoples):
+        c = every[p]
+        out.append(Culture(i, c.language, c.race, c.homes, c.dress, c.customs, c.craft, pid=p))
+    return out
 
 
 def _site_score(world, pos) -> float:

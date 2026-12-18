@@ -42,7 +42,7 @@ class Avatar:
     stats: dict[str, int]  # as created, before titles
     sight_bonus: int = 0
     titles: list[str] = field(default_factory=list)
-    reputation: dict[str, int] = field(default_factory=dict)  # planet seed -> standing
+    reputation: dict[str, int] = field(default_factory=dict)  # planet (system.Body.ref, or a lone island's seed) -> standing
     runs: int = 0
     tags: list[dict] = field(default_factory=list)  # titles earned by mending problems (titles.Title)
     lost: bool = False  # faded when its days on a planet ran out: never worn again
@@ -71,6 +71,7 @@ class PlanetRecord:
     found: dict[str, list[str]] = field(default_factory=dict)  # things done, for completion
     done: list[str] = field(default_factory=list)  # problem keys mended or lost: they do not come up again
     news: list[str] = field(default_factory=list)  # what runs changed here, told at the next landing
+    planet: str = ""  # a site of the star system: its planet (system.Body.ref); "" for a lone island
 
     def endings(self) -> list[str]:
         return [h["ending"] for h in self.history if h.get("ending")]
@@ -90,6 +91,8 @@ class Profile:
     credits: int = 0  # earned after each run, spent in the ship's workshop
     unlocks: list[str] = field(default_factory=list)
     lost_bodies: list[str] = field(default_factory=list)  # stats of bodies lost for good: never grown again (Carlo)
+    system_seed: int = 0  # the star system the ship sails (M11), made at the first start
+    days: float = 0.0  # days spent on planets: the planets move on their orbits meanwhile
 
     def avatar(self, aid: str | None) -> Avatar | None:
         return next((a for a in self.avatars if a.id == aid), None)
@@ -122,6 +125,8 @@ class Profile:
             credits=int(data.get("credits", 0)),
             unlocks=[str(u) for u in data.get("unlocks", [])],
             lost_bodies=[str(b) for b in data.get("lost_bodies", [])],
+            system_seed=int(data.get("system_seed", 0)),
+            days=float(data.get("days", 0.0)),
         )
 
 

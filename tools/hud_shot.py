@@ -19,11 +19,13 @@ from read_the_sign.state import RunState
 
 
 def main() -> None:
-    build, event, out = int(sys.argv[1]), int(sys.argv[2]), pathlib.Path(sys.argv[3])
+    from read_the_sign.system import seeds
+
+    (build, site), event, out = seeds(sys.argv[1]), int(sys.argv[2]), pathlib.Path(sys.argv[3])
     keys = sys.argv[4:]
     out.mkdir(parents=True, exist_ok=True)
     hud = Hud(110, 34)
-    state = RunState(build_seed=build, event_seed=event)
+    state = RunState(build_seed=build, event_seed=event, site=site)
     g = Game(state, pathlib.Path(tempfile.mkdtemp()) / "run.json", scene=start_scene(state, hud.write))
     hud.start(g)
     n = 0

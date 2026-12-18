@@ -1,6 +1,7 @@
 """A crude goal-seeking bot that plays one run and prints the transcript (for playtests).
 
 Usage: python tools/playtest_agent.py BUILD_SEED EVENT_SEED MAX_STEPS
+BUILD_SEED is a lone island's number, or a site of a star system as SYSTEM:PLANET:SITE.
 Use fresh random seeds every time.
 """
 import tempfile
@@ -15,7 +16,9 @@ from read_the_sign.game import Game
 from read_the_sign.pack import PackScene
 from read_the_sign.finds import FindScene
 from read_the_sign.cycle import EncounterScene
-out=[]; st=RunState(build_seed=int(sys.argv[1]), event_seed=int(sys.argv[2]), planet_history=sys.argv[4].split(",") if len(sys.argv)>4 else []); r=random.Random(int(sys.argv[2]))
+from read_the_sign.system import seeds
+_b, _site = seeds(sys.argv[1])
+out=[]; st=RunState(build_seed=_b, site=_site, event_seed=int(sys.argv[2]), planet_history=sys.argv[4].split(",") if len(sys.argv)>4 else []); r=random.Random(int(sys.argv[2]))
 steps=[0]; MAX=int(sys.argv[3]); tries={}
 def read(_p):
     sc=g.scene; labels=[a.plain for a in g.all_actions()]; steps[0]+=1

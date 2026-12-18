@@ -1,0 +1,119 @@
+import itertools
+
+from read_the_sign import flora
+from read_the_sign.fauna import generate_species
+from read_the_sign.game import Game
+from read_the_sign.hud import play
+from read_the_sign.profile import Avatar, PlanetRecord, Profile
+from read_the_sign.scenes import WorldScene
+from read_the_sign.ship import AvatarScene, PlanetScene, ShipScene, after_run
+from read_the_sign.system import KINDS, PLANETS, SHAPES, site_of, system, world_for
+from read_the_sign.world import World
+
+
+def test_a_star_system_has_seven_planets_each_with_peoples_and_sites():
+    s = system(4242)
+    assert len(s.bodies) == PLANETS
+    assert len({str(b.name) for b in s.bodies}) == PLANETS
+    assert all(b.kind in KINDS for b in s.bodies)
+    assert max(sum(b.kind == k for b in s.bodies) for k in KINDS) <= 2
+    orbits = [b.orbit for b in s.bodies]
+    assert orbits == sorted(orbits)
+    for b in s.bodies:
+        assert 2 <= len(b.peoples) <= 4
+        assert 1 <= len(b.sites) <= 5
+        names = [str(site.name) for site in b.sites]
+        assert len(set(names)) == len(names) and all(len(n) >= 4 for n in names)
+        for site in b.sites:
+            assert site.shape in SHAPES
+            assert 1 <= len(site.peoples) <= 3 and set(site.peoples) <= {p.index for p in b.peoples}
+    assert system(4242) is s  # made once
+
+
+def test_a_site_builds_its_own_land_with_the_planets_peoples_plants_and_animals():
+    s = system(77)
+    body = max(s.bodies, key=lambda b: len(b.sites))
+    a, b = body.sites[0], body.sites[1]
+    wa, wb = World(a.seed, a), World(b.seed, b)
+    assert wa.name == a.name and wa.planet is body.planet
+    assert [c.pid for c in wa.cultures] == list(a.peoples)
+    shared = set(a.peoples) & set(b.peoples)
+    for p in shared:  # a people is the same wherever you meet it
+        ca = next(c for c in wa.cultures if c.pid == p)
+        cb = next(c for c in wb.cultures if c.pid == p)
+        assert str(ca.name) == str(cb.name) and ca.craft == cb.craft
+    pool = {p.index for p in flora._generate(body.seed, tuple(sorted({x for bs in flora.LAYER_BIOMES.values() for x in bs})), 2)}
+    plants = flora.generate_flora(wa)
+    assert plants and {p.index for p in plants} <= pool
+    land = {x for row in wa.biome for x in row}
+    assert all(set(p.biomes) & land for p in plants)
+    species = generate_species(wa)
+    assert species and all(set(sp.biomes) & land for sp in species)
+
+
+def make_ship(tmp_path, out, profile=None):
+    seeds = itertools.count(500)
+    ship = ShipScene(profile or Profile(), tmp_path / "profile.json", tmp_path / "current.json", out.append,
+                     new_seed=lambda: next(seeds))
+    game = Game(None, tmp_path / "current.json", read=lambda _p: "1", write=out.append, scene=ship,
+                after_run=lambda st: after_run(ship, st))
+    return ship, game
+
+
+def choose(game, label_start):
+    labels = [a.label for a in game.all_actions()]
+    i = next(i for i, label in enumerate(labels) if label.startswith(label_start))
+    game.read = lambda _p: str(i + 1)
+    game.step()
+
+
+def test_the_first_start_makes_the_system_and_leaves_the_lone_islands_behind(tmp_path):
+    old = Profile(avatars=[Avatar("a1", "Ka", "Oru", {"Vigor": 3})], planets=[PlanetRecord(9, "Old")])
+    ship, _game = make_ship(tmp_path, [], old)
+    assert ship.system is not None and old.system_seed
+    assert old.planets == [] and old.avatars  # living avatars stay aboard
+    assert ship.actions()[0].label.startswith("Set course for")
+    assert ship.describe().count("\n") >= PLANETS
+
+
+def test_from_the_bridge_to_a_site_and_back_aboard(tmp_path):
+    out: list[str] = []
+    ship, game = make_ship(tmp_path, out)
+    choose(game, "Set course for")
+    assert isinstance(game.scene, PlanetScene)
+    body = game.scene.body
+    assert "help is needed" in game.scene.describe()
+    choose(game, "Land at")
+    assert isinstance(game.scene, AvatarScene) and game.scene.site is body.sites[0]
+    site = game.scene.site
+    first = game.scene._state().event_seed
+    choose(game, "Grow a new avatar")
+    choose(game, "Become")
+    choose(game, "")
+    assert isinstance(game.scene, WorldScene)
+    st = game.state
+    assert st.site == site.ref and st.build_seed == site.seed and site_of(st.site) is site
+    assert world_for(st).name == site.name
+    st.turn = 48
+    st.ending = "failed"
+    st.over = True
+    back = after_run(ship, st)
+    assert back is ship
+    rec = ship.profile.planet(site.seed)
+    assert rec is not None and rec.planet == body.ref and rec.visits == 1
+    assert ship.profile.days == 2
+    assert AvatarScene(ship, site.seed, site)._state().event_seed != first  # a new adventure at the next landing
+
+
+def test_the_bridge_and_the_scan_draw_their_maps(tmp_path):
+    ship, game = make_ship(tmp_path, [])
+    h = play(game, ["DOWN", "DOWN"], 110, 34)
+    text = h.draw().text()
+    b = ship.system.bodies[2]
+    assert "THE BRIDGE" in text and "Planets" in text and text.count(str(b.name)) >= 3  # list, card, label on the map
+    assert "✶" in text
+    h.key("ENTER")
+    assert isinstance(game.scene, PlanetScene)
+    text = h.draw().text()
+    assert "IN ORBIT ABOVE" in text and "Sites" in text and "~" in text or "*" in text
+    assert str(b.sites[0].name) in text

@@ -53,7 +53,9 @@ ROUGH = {"jungle", "swamp", "mountain", "peak"}
 
 
 def start_scene(state: RunState, write: Write) -> Scene:
-    world = World(state.build_seed)
+    from .system import world_for
+
+    world = world_for(state)
     if state.character is None:
         return CreationScene(state, write, world)
     return WorldScene(state, write, world)

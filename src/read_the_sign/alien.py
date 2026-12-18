@@ -251,21 +251,28 @@ class Planet:
 cap = marks.cap
 
 
-def generate(seed: int, language) -> Planet:
-    r = rng.stream(seed, "alien")
+VOWEL_RUNS = {a + b + c for a in "aeiouy" for b in "aeiouy" for c in "aeiouy"}  # "Shaeaeae": no planet is called that
+
+
+def namer(r: random.Random, language, syllables: tuple[int, int] = (1, 2), shortest: int = 0):
+    """A maker of names in `language`, never the same twice (and never shorter than `shortest` letters, when it can)."""
     used: set[str] = set()
 
     def fresh_name() -> str:
         for _ in range(20):
-            n = language.name(r, 1, 2)
-            if n not in used:
+            n = language.name(r, *syllables)
+            if n not in used and len(n) >= shortest and (not shortest or len(set(n.lower())) * 2 > len(n)
+                                                         and not any(n.lower()[i:i + 3] in VOWEL_RUNS for i in range(len(n)))):
                 break
         used.add(n)
         return n
 
-    day = r.randint(16, 40)
+    return fresh_name
+
+
+def make_stars(r: random.Random, fresh_name) -> tuple[Star, ...]:
+    """A sun, maybe with a close twin and a far companion."""
     system = r.choices(["single", "close", "wide", "close+wide"], weights=[4, 3, 3, 1])[0]
-    stars = []
 
     def make_star(kind: str) -> Star:
         colour, light, bright, _w = r.choices(STAR_TYPES, weights=[t[3] for t in STAR_TYPES])[0]
@@ -276,22 +283,30 @@ def generate(seed: int, language) -> Planet:
                         orbit_days=r.uniform(3, 14), phase=r.random())
         return Star(fresh_name(), colour, light, 0.25, "wide", phase=r.random())
 
-    stars.append(make_star("primary"))
+    stars = [make_star("primary")]
     if "close" in system:
         stars.append(make_star("close"))
     if "wide" in system:
         stars.append(make_star("wide"))
-    moons = tuple(Moon(fresh_name(), r.choice(["white", "red", "green", "blue", "gold", "pale"]), r.uniform(5, 30), r.random())
-                  for _ in range(r.choices([0, 1, 2, 3], weights=[2, 4, 3, 1])[0]))
+    return tuple(stars)
+
+
+def make_planet(r: random.Random, stars: tuple[Star, ...], fresh_name, moons: int | None = None, year_days: int | None = None,
+                gravity: float | None = None, air: str | None = None) -> Planet:
+    """A planet under `stars`; what a star system fixes (moons, year, gravity, air) can be given."""
+    day = r.randint(16, 40)
+    count = r.choices([0, 1, 2, 3], weights=[2, 4, 3, 1])[0] if moons is None else moons
+    made = tuple(Moon(fresh_name(), r.choice(["white", "red", "green", "blue", "gold", "pale"]), r.uniform(5, 30), r.random())
+                 for _ in range(count))
     weather = r.choice(list(ALIEN_WEATHER))
     return Planet(
-        stars=tuple(stars),
-        moons=moons,
+        stars=stars,
+        moons=made,
         day_hours=day,
-        year_days=r.randint(16, 60),
+        year_days=r.randint(16, 60) if year_days is None else year_days,
         tilt=r.random(),
-        gravity=round(r.uniform(0.5, 1.7), 1),
-        air=r.choices(["thin", "normal", "thick"], weights=[2, 3, 2])[0],
+        gravity=round(r.uniform(0.5, 1.7), 1) if gravity is None else gravity,
+        air=r.choices(["thin", "normal", "thick"], weights=[2, 3, 2])[0] if air is None else air,
         sky=r.choice(SKY_COLOURS),
         smell=r.choice(SMELLS),
         sound=r.choice(SOUNDS),
@@ -299,4 +314,22 @@ def generate(seed: int, language) -> Planet:
         rock=r.choice(ROCKS),
         sea=r.choice(SEAS),
         weather=weather,
+    )
+
+
+def generate(seed: int, language) -> Planet:
+    """A lone planet of its own system (the island worlds before the star system, flag `system` off)."""
+    r = rng.stream(seed, "alien")
+    fresh_name = namer(r, language)
+    day = r.randint(16, 40)
+    stars = make_stars(r, fresh_name)
+    moons = r.choices([0, 1, 2, 3], weights=[2, 4, 3, 1])[0]
+    made = tuple(Moon(fresh_name(), r.choice(["white", "red", "green", "blue", "gold", "pale"]), r.uniform(5, 30), r.random())
+                 for _ in range(moons))
+    weather = r.choice(list(ALIEN_WEATHER))
+    return Planet(
+        stars=stars, moons=made, day_hours=day, year_days=r.randint(16, 60), tilt=r.random(),
+        gravity=round(r.uniform(0.5, 1.7), 1), air=r.choices(["thin", "normal", "thick"], weights=[2, 3, 2])[0],
+        sky=r.choice(SKY_COLOURS), smell=r.choice(SMELLS), sound=r.choice(SOUNDS), sand=r.choice(SANDS), rock=r.choice(ROCKS),
+        sea=r.choice(SEAS), weather=weather,
     )
