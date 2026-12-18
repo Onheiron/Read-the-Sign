@@ -206,7 +206,7 @@ def test_solve_comes_in_two_steps():
 def test_a_step_done_says_what_it_opens():
     for build, event in ((57, 12), (17, 4), (58, 9), (3, 21), (41, 7)):
         ws = land(build, event)
-        step = next((n for n in ws.saga.open_next() if not n.material and n.id != ws.saga.saga.goal), None)
+        step = next((n for n in ws.saga.open_next() if not n.material and not n.cause and n.id != ws.saga.saga.goal), None)
         if step is not None:
             break
     assert step is not None

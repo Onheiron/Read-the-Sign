@@ -19,7 +19,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from . import marks, questgen, rng
+from . import folk, marks, questgen, rng
 from .fauna import Species
 from .world import World
 
@@ -115,6 +115,8 @@ class Way:
     dc: int = 16
     reasons: list[str] = field(default_factory=list)  # why it needs them, as you would hear it
     anyway: bool = False
+    root: int = 0  # a way at the root of the problem: 1 + the index of its cause (causes.py); hidden until that is known
+    pos: tuple[int, int] | None = None  # a cause's ways are each where they are (a person's town, the signs)
 
 
 @dataclass
@@ -130,10 +132,15 @@ class Node:
     purpose: str = ""  # what it is for, in a few words: "to catch it in a net"
     sources: str = ""  # a material step: where such a thing might come from
     beasts: list[str] = field(default_factory=list)  # a material step: species whose bodies would do
+    learn: str = ""  # a cause: what you find out once it is done
 
     @property
     def tier(self) -> str:  # how heavy an epic failure is
-        return "critical" if self.depth <= 1 else "small"
+        return "critical" if self.depth <= 1 and not self.cause else "small"
+
+    @property
+    def cause(self) -> bool:
+        return self.key[0] == "cause"
 
     @property
     def material(self) -> bool:
@@ -147,6 +154,7 @@ class Saga:
     nodes: dict[int, Node]
     goal: int
     problem: object = None  # questgen.Problem: the stake, the ending, the title
+    causes: list[int] = field(default_factory=list)  # the steps that find out why, from the problem up to its root
 
 
 def difficulty(dc: int) -> str:
@@ -207,8 +215,13 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         pos = where(w, anchor)
         about = "" if w.key[0] == "have" else re.split(r"(?<=[.!?])\s", marks.plain(w.why).strip(), maxsplit=1)[0]  # one sentence
         if w.key[0] == "trust":  # what a people looks like is in the encyclopedia; here, why it matters
-            about = "They will not help a stranger they do not trust."
-        node = Node(nid, w.key, need_text(w.key) if w.key[0] == "have" else w.text, about, pos, depth)
+            elder = next((p for p in folk.everyone(world) if p.people == w.key[1] and p.role == "elder"), None)
+            about = (f"{elder.label()}, speaks for them, and will not help a stranger they do not trust." if elder is not None
+                     else "They will not help a stranger they do not trust.")
+        learn = ""
+        if w.key[0] == "cause":
+            about, learn = "Knowing it would show you a way at the root of the trouble, and makes every other way easier.", w.why
+        node = Node(nid, w.key, need_text(w.key) if w.key[0] == "have" else w.text, about, pos, depth, learn=learn)
         nodes[nid] = node
         if w.key[0] == "have":  # a thing to carry: no ways to roll, only word of where it might come from
             node.sources = _sources(q, w)
@@ -222,14 +235,15 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         if depth >= DEPTH:  # deep enough: keep the ways that need nothing more than things to carry
             plain = [h for h in hows if all(q.whats[b.what].key[0] == "have" for b in needs_of(h))]
             hows = plain or hows[:1]
-        hows = sorted(hows, key=lambda h: (len(needs_of(h)), h.dc, h.id))
+        hows = sorted(hows, key=lambda h: (h.root > 0, len(needs_of(h)), h.dc, h.id))
         seen = set()
         for h in hows:
-            if h.text in seen or len(node.ways) >= WAYS:
+            if h.text in seen or (not h.root and len(node.ways) >= WAYS):
                 continue
             seen.add(h.text)
-            text = it(h.text, place if wid == q.root else h.act.target)
-            way = Way(text, h.stat, dc=_dc(h.dc) + (GOAL_HARDER if wid == q.root else 0))
+            text = it(h.text, h.act.target if h.act.target.startswith("the ") or wid != q.root else place)
+            way = Way(text, h.stat, dc=_dc(h.dc) + (GOAL_HARDER if wid == q.root else 0), root=h.root,
+                      pos=h.act.pos if w.key[0] == "cause" else None)
             for b in needs_of(h):
                 if depth >= DEPTH and q.whats[b.what].key[0] != "have":
                     continue
@@ -238,12 +252,14 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
                     way.needs.append(child)
                     way.reasons.append(_first(b.text))
             node.ways.append(way)
-        if node.ways:
+        if node.ways and not node.cause:
             first = node.ways[0]
             node.ways.append(Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, dc=first.dc + ANYWAY, anyway=True))
         return nid
 
     goal = build(q.root, 0, frozenset(), world.start)
+    by_cause = {w.key: w.id for w in q.whats.values() if w.key[0] == "cause"}
+    causes = [build(by_cause[("cause", i)], 1, frozenset({q.root}), world.start) for i in range(len(by_cause))]
     for n in nodes.values():  # who needs whom, and what for
         for i, w in enumerate(n.ways):
             for c in w.needs:
@@ -253,7 +269,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         if n.material:
             n.pos = None  # a thing to carry: done wherever you get it
     root = q.whats[q.root]
-    return Saga(root.text, root.why, nodes, goal, q.problem)
+    return Saga(root.text, root.why, nodes, goal, q.problem, causes)
 
 
 # --- playing it ---------------------------------------------------------------------
@@ -316,6 +332,8 @@ class SagaPlay:
                         walk(c)
 
         walk(self.saga.goal)
+        for c in self.saga.causes:  # finding out why is always open, even when no way needs it
+            walk(c)
         return out
 
     def won(self) -> bool:
@@ -353,9 +371,40 @@ class SagaPlay:
         """Beasts whose bodies would answer a material step: species id -> the step."""
         return {b: n for n in self.open_next() if n.material for b in n.beasts}
 
+    def places(self, node: Node) -> list[tuple[int, int]]:
+        """Where a step can be tried: its place, or for a cause the places of its open ways."""
+        if node.cause:  # only where you could try now: what lies beyond the first open question, you do not know yet
+            return [w.pos for i, w in enumerate(node.ways) if w.pos is not None and not self.way_closed(node, i)
+                    and all(self.done(self.saga.nodes[c]) for c in w.needs if self.saga.nodes[c].cause)]
+        return [node.pos] if node.pos is not None else []
+
+    def way_here(self, node: Node, way: Way, pos) -> bool:
+        return way.pos is None or math.dist(way.pos, pos) <= 1.5
+
     def here(self, pos) -> list[Node]:
-        near = [n for n in self.open_next() if not n.material and n.pos is not None and math.dist(n.pos, pos) <= 1.5]
-        return sorted(near, key=lambda n: (math.dist(n.pos, pos), n.id))
+        near = [(min(math.dist(p, pos) for p in self.places(n)), n.id, n) for n in self.open_next()
+                if not n.material and self.places(n) and min(math.dist(p, pos) for p in self.places(n)) <= 1.5]
+        return [n for _d, _i, n in sorted(near)]
+
+    # -- why it is so (causes.py) --
+    def links(self) -> list:
+        pr = self.saga.problem
+        return list(getattr(pr, "chain", None) or [])
+
+    def cause_node(self, i: int) -> Node | None:
+        return self.saga.nodes.get(self.saga.causes[i]) if i < len(self.saga.causes) else None
+
+    def known_causes(self) -> int:
+        return sum(1 for c in self.saga.causes if c in self.state.saga_cleared)
+
+    def hidden(self, node: Node, way: Way) -> bool:
+        """A way at the root stays a question mark until you know the cause it acts on."""
+        c = self.cause_node(way.root - 1) if way.root else None
+        return c is not None and not self.done(c)
+
+    def way_label(self, node: Node, i: int) -> str:
+        w = node.ways[i]
+        return "A way at the root of it, once you know why" if self.hidden(node, w) else w.text
 
     def cleared_keys(self) -> set:
         return {self.saga.nodes[i].key for i in self.state.saga_cleared if i in self.saga.nodes}
@@ -368,6 +417,9 @@ class SagaPlay:
         b, why = 0, []
         if way.anyway:
             return True, 0, ""
+        if self.hidden(node, way):  # the first thing you do not know yet
+            first = next(self.saga.nodes[c] for c in self.saga.causes if not self.done(self.saga.nodes[c]))
+            return False, 0, f"first find out: {marks.uncap(first.text)}"
         for c in way.needs:
             need = self.saga.nodes[c]
             if need.material:
@@ -387,6 +439,9 @@ class SagaPlay:
                     why.append("they know you" if need.key[0] == "trust" else "you know their tongue")
                 continue
             return False, 0, f"first: {marks.uncap(need.text)}"
+        if node.id == self.saga.goal and not way.root and self.known_causes():
+            b += self.known_causes()
+            why.append("you know why")
         if way.stat == "Vigor" and items.bonus(scene.state.inventory, "blade"):
             b += 2
             why.append("a blade")
@@ -408,9 +463,20 @@ class SagaPlay:
     def intro(self) -> list[str]:
         pr = self.saga.problem
         news = ["Since the last landing here:"] + [f"  {n}" for n in self.state.planet_news[-6:]] if self.state.planet_news else []
-        stake = [pr.stake] if pr is not None and pr.stake else []
+        asker = self.asker()
+        stake = ([f"{marks.cap(asker.label())} finds you."] if asker is not None else []) + ([pr.stake] if pr is not None and pr.stake else [])
         out = news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}."]
         return out + (["Your journal holds the quest: what to do, where and why (J)."] if _hud() else self.aim(None))
+
+    def asker(self):
+        """Who brings you the trouble: the elder of the town it is in, or the keeper of songs nearest to it."""
+        pr = self.saga.problem
+        place = str(getattr(pr, "place", "") or "")
+        here = [p for p in folk.everyone(self.world) if p.town == place]
+        if here:
+            return next((p for p in here if p.role == "elder"), here[0])
+        goal = self.saga.nodes[self.saga.goal]
+        return folk.knower(self.world, "lore", goal.pos or self.world.start) if goal.pos else None
 
     def progress(self) -> tuple[int, int]:
         return len([i for i in self.state.saga_cleared if i in self.saga.nodes]), len(self.saga.nodes)
@@ -425,7 +491,7 @@ class SagaPlay:
             if n.material:
                 out.append(f"  {n.text}{why}.{n.sources}")
             else:
-                ways = "; ".join(f"{w.text} [{w.stat}, {difficulty(w.dc)}]" for i, w in enumerate(n.ways)
+                ways = "; ".join(f"{self.way_label(n, i)} [{w.stat}, {difficulty(w.dc)}]" for i, w in enumerate(n.ways)
                                  if not w.anyway and not self.way_closed(n, i))
                 where = f" ({scene.where_text(n.pos)})" if scene is not None and n.pos else ""
                 out.append(f"  {n.text}{why}{where}. Ways: {ways}.")
@@ -441,6 +507,11 @@ class SagaPlay:
         lines: list[str] = []
         if d >= 2:
             st.saga_cleared.append(nid)
+            if node.cause:
+                lines += self._learnt(node, scene)
+                return lines
+            if nid == self.saga.goal and node.ways[way].root:
+                st.saga_root = node.ways[way].root
             lines.append("You get through, but with nothing to show for it." if d == 2
                          else "It is done." if d == 3 else "It is done, and done well.")
             if d >= 3:
@@ -475,6 +546,27 @@ class SagaPlay:
                 st.journal.append(f"Died trying to {tried}.")
         return lines
 
+    def learn(self, node: Node, scene) -> list[str]:
+        """A cause found out some other way (a person told you while you talked)."""
+        if self.done(node):
+            return []
+        self.state.saga_cleared.append(node.id)
+        return self._learnt(node, scene)
+
+    def _learnt(self, node: Node, scene) -> list[str]:
+        out = [f"Now you know why: {marks.uncap(node.learn)}" if node.learn else "Now you know why."]
+        scene.state.quest_notes.append(f"Why: {node.learn}")
+        i = self.saga.causes.index(node.id) if node.id in self.saga.causes else -1
+        goal = self.saga.nodes[self.saga.goal]
+        for k, w in enumerate(goal.ways):
+            if w.root == i + 1 and not self.way_closed(goal, k):
+                where = f" at {scene.place_label(goal.pos)}" if goal.pos else ""
+                out.append(f"There is a way at the root of it: {marks.uncap(w.text)}{where}.")
+        nxt = self.cause_node(i + 1) if i >= 0 else None
+        if nxt is not None and not self.done(nxt):
+            out.append(f"But that is not the whole of it: {marks.uncap(nxt.text)}")
+        return out
+
     def _opened(self, node: Node, scene) -> list[str]:
         """What a step done opens: the ways that were waiting on it, now ready or nearer."""
         out = []
@@ -483,6 +575,9 @@ class SagaPlay:
             if self.done(parent) or self.way_closed(parent, i):
                 continue
             ok, _b, _why = self.ready(parent, w, scene)
+            if self.hidden(parent, w):
+                out.append("One thing less before you can act at the root of it, once you know why.")
+                continue
             where = f" at {scene.place_label(parent.pos)}" if parent.pos else ""
             out.append(f"Now you can {marks.uncap(w.text)}{where}." if ok else
                        f"One thing less before you can {marks.uncap(w.text)}.")

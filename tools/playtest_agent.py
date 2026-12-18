@@ -68,6 +68,7 @@ def read(_p):
                 tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
             elif any("could help" in l for l in labels): pick=next(l for l in labels if "could help" in l)
             elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<1: tries[("chal",p0,st.turn//24)]=1; pick=chal[0]
+            elif has("Talk to the") and tries.get(("talk",tuple(st.pos)),0)<1: tries[("talk",tuple(st.pos))]=1; pick=has("Talk to the")
             else: pick=r.choice([l for l in labels if l not in ("Make camp and sleep","Look for food") and not l.startswith("Save")] or labels)
         elif event and has("Wait here"): pick=has("Wait here")
         elif st.food<=5 and (has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")):

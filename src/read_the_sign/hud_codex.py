@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from . import marks, mind
+from . import folk, marks, mind
 from .ui.frame import Frame, wrap
 
 Row = list[tuple[str, str]]
@@ -28,6 +28,7 @@ KEYS = {  # the key to each topic's symbols: (symbol, style, word)
     "Animals": [("!", "Mk", "dangerous"), ("~", "a", "wary"), ("·", "d", "shy"), ("▪■█", "", "size"),
                 ("☀", "S", "day"), ("☾", "t", "night"), ("◐", "", "day and night")],
     "Peoples": [("⌂", "Mq", "towns of theirs you have been to")],
+    "Folk": [("☻", "U", "someone you have spoken to"), ("✦", "a", "they knew something of the trouble")],
     "Places": [("v", "Mq", "village"), ("T", "Mq", "town"), ("R", "Mq", "ruin"), ("I", "Mq", "standing stone"),
                ("+", "Mq", "signpost"), ("✓", "g", "been there"), ("◌", "d", "seen or shown the way"),
                ("?", "a", "only heard of"), ("!", "Mk", "the way on")],
@@ -35,7 +36,7 @@ KEYS = {  # the key to each topic's symbols: (symbol, style, word)
     "Materials": [("◆", "g", "in your pack"), ("▮", "a", "its strongest qualities")],
 }
 TOPICS = list(KEYS)
-STYLE = {"Plants": "P", "Animals": "A", "Peoples": "U", "Places": "L", "Sky and air": "S", "Materials": "P"}
+STYLE = {"Plants": "P", "Animals": "A", "Peoples": "U", "Folk": "U", "Places": "L", "Sky and air": "S", "Materials": "P"}
 ICONS = 4  # the width of the symbols' column
 
 
@@ -47,6 +48,11 @@ class Entry:
     icons: Row = field(default_factory=list)
     side: str = ""  # on the right: where it lives, who lives there, what it is good for
     detail: str = ""
+
+
+def _knowers(ws) -> set[str]:
+    play = getattr(ws, "saga", None)
+    return {lk.knower.id for lk in play.links() if lk.knower is not None} if play is not None else set()
 
 
 def entries(ws) -> dict[str, list[Entry]]:
@@ -77,6 +83,11 @@ def entries(ws) -> dict[str, list[Entry]]:
         elif key.startswith("place:"):
             pos = tuple(map(int, key.split(":", 1)[1].split(",")))
             out["Places"].append(_place(ws, pos, "been", quest, place_detail))
+        elif key.startswith("folk:"):
+            p = folk.by_id(world, key.split(":", 1)[1])
+            if p is not None:
+                icons = [("☻", "U"), ("✦", "a") if p.id in _knowers(ws) else (" ", "")]
+                out["Folk"].append(Entry(key, "Folk", title, icons, f"{p.role} of {p.town}", "\n".join(entry["notes"])))
         elif key == "air":
             out["Sky and air"].append(Entry(key, "Sky and air", title, [("≋", "Mr")], "", codex_detail(ws, key)))
     been = {e.key for e in out["Places"]}

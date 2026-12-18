@@ -81,6 +81,7 @@ class How:
     dc: int
     act: Act
     buts: list[But] = field(default_factory=list)
+    root: int = 0  # a way at the root of the problem: 1 + the index of its cause (causes.py)
 
 
 @dataclass
@@ -277,6 +278,7 @@ class Problem:
     win: str = ""  # what happens once it is done
     lose: str = ""  # what happens if every way is closed
     people: int | None = None  # whose title it is
+    chain: list = field(default_factory=list)  # why it is so: causes.Link, from the problem up to its root
 
 
 # Why a problem matters and how it ends: tag, the stake, the end when it is done, the end when it fails.
@@ -853,6 +855,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         pr = options.pop(i)
         e.reset()
         root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)
+        _with_causes(e, root, pr, probs)
         q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows, {m.id: m for m in e.f.materials}, pr)
         score = (q.cost() >= 3, len(q.whats) >= MIN_WHATS, len(q.whats))
         if best is None or score > best_score:
@@ -861,6 +864,29 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             break
     assert best is not None
     return best
+
+
+def _with_causes(e: Engine, root: int, pr: Problem, probs: list[Problem]) -> None:
+    """Why the problem is so (causes.py): a step to find out each cause, and a way at the root for each that can be acted on."""
+    from . import causes
+
+    pr.chain = causes.chain(e.f, pr, probs, e.r, e.lair)
+    for i, lk in enumerate(pr.chain):
+        first = [Need(f"First you must know: {marks.uncap(pr.chain[i - 1].question)}", ("cause", i - 1))] if i else []
+        fixes = [Fix(lk.look, lk.stat, Act("search", "the signs", lk.pos), list(first))]
+        if lk.knower is not None:
+            stat = "Presence" if lk.knower.temper in ("proud", "stubborn", "greedy") else "Empathy"
+            fixes.insert(0, Fix(f"Ask {lk.knower.label()}", stat, Act("talk", str(lk.knower.name), lk.knower.pos, lk.knower.id), list(first)))
+        cid = e.what(("cause", i), 2, (pr.key,), fixes, lk.question, lk.text)
+        if lk.fix is None:
+            continue
+        hid = len(e.hows) + 1
+        how = How(hid, lk.fix.text, lk.fix.stat.lower(), lk.fix.stat, 2 + e.r.randint(0, 2), lk.fix.act, root=i + 1)
+        e.hows[hid] = how
+        e.whats[root].hows.append(hid)
+        how.buts.append(But("You must know why first.", cid))
+        for need in list(lk.fix.needs) + e.way(lk.fix.act.pos):
+            how.buts.append(But(e.say(need.text), e.what(need.key, 1, (pr.key,))))
 
 
 def _problem_rule(e: Engine, key: tuple) -> tuple[str, str, list[Fix]]:

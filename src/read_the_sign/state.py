@@ -60,6 +60,7 @@ class RunState:
     planet_done: list[str] = field(default_factory=list)  # problem keys mended or lost on this planet before
     planet_news: list[str] = field(default_factory=list)  # what earlier runs changed here
     saga_cleared: list[int] = field(default_factory=list)
+    saga_root: int = 0  # the goal was reached at the root of the trouble: 1 + the index of the cause (causes.py)
     ending: str | None = None
     title: str | None = None
     # Ship (feature flag "ship"): who is wearing which avatar, what the planet remembers
@@ -129,6 +130,7 @@ class RunState:
             planet_done=[str(x) for x in data.get("planet_done", [])],
             planet_news=[str(x) for x in data.get("planet_news", [])],
             saga_cleared=[int(x) for x in data.get("saga_cleared", [])],
+            saga_root=int(data.get("saga_root", 0)),
             ending=data.get("ending"),
             title=data.get("title"),
             avatar_id=data.get("avatar_id"),

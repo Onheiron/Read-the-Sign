@@ -1163,12 +1163,18 @@ def challenge(scene, node) -> Encounter:
         text += f" You need it {node.purpose}."
     opts = []
     waiting: list[str] = []
+    elsewhere: list[str] = []
     for i, way in enumerate(node.ways):
         if play.way_closed(node, i):
             continue
+        if not play.way_here(node, way, scene.pos):  # a cause: each way is where it is
+            elsewhere.append(f"{marks.cap(way.text)} ({scene.place_label(way.pos)}).")
+            continue
         ok, bonus, why = play.ready(node, way, scene)
         if not ok:
-            waiting.append(f"{marks.cap(way.text)}: {why}.")
+            line = f"{marks.cap(play.way_label(node, i))}: {why}."
+            if line not in waiting:  # two ways at the root wait on the same question
+                waiting.append(line)
             continue
 
         def attempt(d: int, i=i):
@@ -1184,6 +1190,8 @@ def challenge(scene, node) -> Encounter:
                            "" if why.startswith("with the ") else why))
     if waiting:
         text += " Not yet: " + " ".join(waiting)
+    if elsewhere:
+        text += " Elsewhere: " + " ".join(elsewhere)
     if any("critical" in o.label for o in opts):
         text += " A critical way is your last chance: if it fails, the quest is lost."
     if not opts:
@@ -1348,14 +1356,16 @@ def place_encounter(scene) -> Encounter | None:
     fixed: list[Option] = []
     extra: list[Option] = []
     if scene.saga is not None and not st.over:
-        for node in scene.saga.here(scene.pos)[:1]:
+        for node in scene.saga.here(scene.pos)[:2]:
             fixed.append(Option(node.text, None, _step2(scene, challenge(scene, node))))
     if lm is not None and lm.kind in ("village", "town"):
         folk = {"village": "villagers", "town": "townsfolk"}[lm.kind]
         town_people = lm.peoples[0] if lm.peoples else lm.culture
         if scene._talk_key() not in st.claimed:
+            asks = [Option(f"Ask {p.name}, the {p.role}, {_about(scene)} ({ACT_HOURS}h)", _folk_stat(p), _talk_to(scene, p))
+                    for p in _folk_here(scene)]
             extra.append(Option(f"Talk to the {folk}", None, _step2(scene, _k("people", Encounter(
-                lm.name, f"The {folk} of {lm.name} eye the stranger.",
+                lm.name, f"The {folk} of {lm.name} eye the stranger.", asks +
                 [Option(f"Ask for news ({ACT_HOURS}h)", "Presence", lambda d: scene._talk() if d >= 2 else scene.write("Nobody has time for you.")),
                  Option(f"Listen in the square ({ACT_HOURS}h)", "Hearing",
                         lambda d: scene._talk() if d >= 2 else scene.write("You hear nothing new."))]), town_people))))
@@ -1399,6 +1409,83 @@ def place_encounter(scene) -> Encounter | None:
     k = 2 + (scene.character.mod("Perception") >= 2)
     r.shuffle(extra)
     return Encounter(scene.place_title(), "What do you do here?", fixed[:1] + extra[:k] + fixed[1:])
+
+
+# --- the folk (folk.py): persons with a name, who know some things and believe others ------------------------------
+def _folk_here(scene) -> list:
+    """Who you could ask here: those who know a cause still open first, then the others; three at most."""
+    from . import folk
+
+    here = folk.at(scene.world, scene.pos)
+    play = scene.saga
+    knowers = set()
+    if play is not None:
+        for i, lk in enumerate(play.links()):
+            node = play.cause_node(i)
+            if lk.knower is not None and node is not None and not play.done(node):
+                knowers.add(lk.knower.id)
+    return sorted(here, key=lambda p: (p.id not in knowers, p.role != "elder", p.id))[:3]
+
+
+def _folk_stat(p) -> str:
+    return "Presence" if p.temper in ("proud", "stubborn", "greedy") else "Empathy"
+
+
+def _about(scene) -> str:
+    play = scene.saga
+    if play is None or play.won() or play.lost():
+        return "about this place"
+    return "about what is wrong"
+
+
+def meet(scene, p) -> None:
+    """A person goes into the encyclopedia the first time you speak to them."""
+    if scene.codex is None:
+        return
+    c = scene.world.cultures[p.people] if scene.world.cultures else None
+    scene.codex.add(f"folk:{p.id}", str(p.name), p.look(c))
+    scene.codex.note(f"folk:{p.id}", f"They would value something {p.want}.")
+
+
+def _talk_to(scene, p) -> Callable[[int], None]:
+    from . import causes
+
+    def go(d: int) -> None:
+        st = scene.state
+        st.turn += ACT_HOURS
+        meet(scene, p)
+        if d <= 1:
+            scene.write(f"{p.name} hears you out, then turns back to their work." if d else
+                        f"{p.name} takes your questions badly, and the whole square watches you go.")
+            return
+        play = scene.saga
+        if play is None or play.won() or play.lost():
+            scene.write(f"{p.name} talks about the weather, the harvest, the roads. They would value something {p.want}, if you have it.")
+            return
+        links = play.links()
+        r = rng.stream(st.event_seed, "folk", p.id)
+        open_ = [lk.knower for i, lk in enumerate(links) if lk.knower is not None and not play.done(play.cause_node(i))]
+        said = causes.belief(scene.world, p, play.saga.problem, links, r, open_[0] if open_ else None)
+        mine = [i for i, lk in enumerate(links) if lk.knower is not None and lk.knower.id == p.id]
+        if mine:
+            scene.write(f"{p.name} tells you what they have seen.")
+            for i in mine:
+                node = play.cause_node(i)
+                if node is not None:
+                    for line in play.learn(node, scene):
+                        scene.write(line)
+                        scene._note(line)
+        else:
+            scene.write(f"{p.name} says: {said}")
+            st.quest_notes.append(f"{p.label()}, says: {said}")
+            who = open_[0] if open_ else None
+            if who is not None and who.id != p.id and who.pos != scene.pos and f"gossip:{who.pos[0]},{who.pos[1]}" not in st.knowledge:
+                st.knowledge.append(f"gossip:{who.pos[0]},{who.pos[1]}")  # you are shown the way there
+                scene.write(f"They tell you the way to {scene.place_label(who.pos)}, to the {scene.world.bearing(scene.pos, who.pos)}.")
+        if scene.codex is not None:
+            scene.codex.note(f"folk:{p.id}", f"On what is wrong: {said}")
+
+    return go
 
 
 def landing(scene) -> Encounter:

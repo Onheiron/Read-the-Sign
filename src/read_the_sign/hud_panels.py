@@ -247,15 +247,39 @@ def quest_rows(ws, width: int) -> list[Row]:
             note: Row = [(f"{w.stat} · ", "d"), (difficulty(w.dc), {"easy": "g", "fair": "", "hard": "a", "very hard": "Mk"}[difficulty(w.dc)])]
             note += [(" · ", "d"), ("⚠ critical", "a")] if crit else [(" · minor", "d")] if not closed else [(" · closed", "Mk")]
             branch = cont + ("└─ " if last else "├─ ")
-            rows.extend(note_row(branch, wm, wst, w.text, note, "d" if closed else ""))
+            hidden = sg.hidden(n, w)
+            if hidden:
+                wm, wst = "? ", "a"
+            rows.extend(note_row(branch, wm, wst, sg.way_label(n, i), note, "d" if closed else "k" if hidden else ""))
             sub = cont + ("   " if last else "│  ")
             if closed:
                 continue
-            for j, c in enumerate(w.needs):
-                lastc = j == len(w.needs) - 1
+            needs = [c for c in w.needs if sg.saga.nodes[c].cause] if hidden else w.needs  # the rest shows once you know why
+            for j, c in enumerate(needs):
+                lastc = j == len(needs) - 1
                 step(c, sub + ("└─ " if lastc else "├─ "), sub + ("   " if lastc else "│  "))
 
     step(goal.id, "", "")
+    links = sg.links()
+    if links:  # why it is so: what you found out, and what you still wonder (causes.py)
+        rows.append([])
+        rows.append(_rule("Why", width))
+        for i, lk in enumerate(links):
+            node = sg.cause_node(i)
+            if node is None:
+                continue
+            lead = "   " * i + ("└─ " if i else "")
+            if sg.done(node):
+                rows.extend(note_row(lead, "✓ ", "g", node.learn, []))
+            else:
+                rows.extend(note_row(lead, "? ", "a", node.text, [], "b"))
+                for k, w in enumerate(node.ways):
+                    if sg.way_closed(node, k):
+                        continue
+                    where = marks.plain(ws.where_text(w.pos)) if w.pos else ""
+                    note: Row = [(f"{w.stat} · {difficulty(w.dc)}", "d")] + ([(" ▸ " + where[: max(0, width // 3)], "d")] if where else [])
+                    rows.extend(note_row("   " * i + "   ├─ ", "◇ ", "t", w.text, note))
+                break  # what lies beyond the first open question, you do not know yet
     rows.append([])
     if won:
         rows.append([("★ ", "a"), ("The goal is reached.", "b")])
@@ -397,6 +421,16 @@ def explain(ws, kind: str, key: str) -> tuple[str, str]:
                  f"They dress in {c.dress}." if c.dress else "", f"Their craft: {c.craft}." if c.craft else ""]
         lines += [marks.cap(x) + "." for x in c.customs]
         return f"The {c.name}", "\n".join(x for x in lines if x)
+    if kind == "folk":
+        from . import folk
+
+        p = folk.by_id(world, key)
+        entry = st.codex.get(f"folk:{key}")
+        if p is None:
+            return "", ""
+        if entry is None:
+            return marks.plain(p.label()), f"You have not spoken to them yet. They are the {p.role} of {p.town}."
+        return marks.plain(p.label()), "\n".join(entry["notes"])
     if kind == "place":
         pos = tuple(map(int, key.split(",")))
         return ws.place_label(pos), place_detail(ws, pos)

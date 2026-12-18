@@ -935,6 +935,8 @@ class WorldScene(Scene):
                 self.write("")
                 self.write("== THE END ==")
                 self.write(pr.win if pr is not None and pr.win else f"{self.saga.saga.goal_text}: it is done.")
+                for line in self._root_news(pr, "")[2]:
+                    self.write(line)
                 self.state.ending = "mended"
                 if pr is not None and pr.tag:
                     from . import titles
@@ -947,7 +949,7 @@ class WorldScene(Scene):
                 else:
                     self.state.title = title_for(self.state, "mended")
                 self.state.journal.append(f"Ending: mended. Title: {self.state.title}.")
-                self._settle(pr, pr.win if pr is not None else "")
+                self._settle(pr, *self._root_news(pr, pr.win if pr is not None else "")[:2])
                 self.state.over = True
             elif self.saga.lost():
                 self.write("")
@@ -960,10 +962,24 @@ class WorldScene(Scene):
                 self._settle(pr, pr.lose if pr is not None else "")
                 self.state.over = True
 
-    def _settle(self, pr, news: str) -> None:
-        """What the planet will remember of this quest: it will not come up again, and the next landing hears of it."""
+    def _root_news(self, pr, news: str) -> tuple[str, list, list[str]]:
+        """A win at the root of the trouble settles it for good (and what it caused); a win on the symptom leaves the cause:
+        (the news the planet keeps, the other troubles settled, the lines to say)."""
+        links = self.saga.links() if self.saga is not None else []
+        if self.state.saga_root and self.state.saga_root <= len(links):
+            lk = links[self.state.saga_root - 1]
+            return (news + f" It was mended at the root: {lk.short}.", [list(map(str, k)) for k in lk.also],
+                    [f"And it will not come back: you went to the root of it, {lk.short}."])
+        lk = next((lk for lk in links if lk.fix is not None), None)
+        if lk is not None:
+            return news + f" But {lk.short} is still there.", [], [f"But you never went to the root of it: {lk.short} is still there."]
+        return news, [], []
+
+    def _settle(self, pr, news: str, also: list | None = None) -> None:
+        """What the planet will remember of this quest: it will not come up again, and the next landing hears of it.
+        `also`: other troubles mended with it at the root (causes.py)."""
         if pr is not None:
-            self.state.settled = {"key": "|".join(map(str, pr.key)), "news": news}
+            self.state.settled = {"key": "|".join(map(str, pr.key)), "news": news, "also": ["|".join(k) for k in (also or [])]}
 
     # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------
     def _cycle_actions(self) -> list[Action]:
@@ -1054,12 +1070,13 @@ class WorldScene(Scene):
             out.append((f"Go back to {name}", back, name))
             taken.add(back)
         if self.saga is not None:
-            for n in sorted(self.saga.open_next(), key=lambda n: math.dist(n.pos, self.pos) if n.pos else 0):
-                if n.pos is None or n.pos in taken or not self.located(n.pos):
+            spots = [p for n in self.saga.open_next() for p in self.saga.places(n)]  # a cause: every place it can be found out
+            for pos in sorted(dict.fromkeys(spots), key=lambda p: math.dist(p, self.pos)):
+                if pos in taken or not self.located(pos):
                     continue  # you leave after a SOLVE; and you cannot head for a place you do not know where it is
-                name = self.place_label(n.pos)
-                out.append((f"Go to {name}", n.pos, name))
-                taken.add(n.pos)
+                name = self.place_label(pos)
+                out.append((f"Go to {name}", pos, name))
+                taken.add(pos)
         here = self.world.biome_at(*self.pos)
         told = self.current()  # what the description told you: you can only head for what you were told of
         sights = [f for f in self._move_targets(told)

@@ -102,6 +102,7 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
         record.done.append(state.settled["key"])
         if state.settled.get("news"):
             record.news.append(state.settled["news"])
+        record.done += [k for k in state.settled.get("also", []) if k not in record.done]  # mended with it, at the root
     record.history.append({
         "avatar": state.avatar_id, "ending": state.ending, "arc": arc, "title": state.title,
         "quests": list(state.quest_done), "days": state.turn // 24 + 1,

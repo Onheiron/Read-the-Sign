@@ -28,7 +28,7 @@ CSS = {"b": "font-weight:bold", "d": "opacity:.6", "r": "background:#d8d8d8;colo
        "T": "font-weight:bold;color:#fff"}
 
 
-KIND_STYLE = {"plant": "P", "material": "P", "animal": "A", "people": "U", "place": "L", "river": "L", "sky": "S",
+KIND_STYLE = {"plant": "P", "material": "P", "animal": "A", "people": "U", "folk": "U", "place": "L", "river": "L", "sky": "S",
               "land": "L", "direction": "D", "time": "T", "gain": "B3", "loss": "B0"}  # changes to your body: badges
 ANSI["S"], CSS["S"] = "\033[0;1;33m", "color:#f0d060;font-weight:bold"  # suns and moons
 # the map (journal): land by colour, bright where you walked, dim ("X.") where you only saw it

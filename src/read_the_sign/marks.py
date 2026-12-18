@@ -29,7 +29,7 @@ from collections.abc import Callable
 from typing import Self
 
 OPEN, SEP, CLOSE = "\ue000", "\ue001", "\ue002"
-KINDS = ("plant", "animal", "material", "people", "place", "river", "sky", "land", "direction", "time", "gain", "loss")
+KINDS = ("plant", "animal", "material", "people", "folk", "place", "river", "sky", "land", "direction", "time", "gain", "loss")
 # what a change to your body is drawn with (Carlo, 2026-12-18: "not in brackets, a nice badge with an icon and colours")
 ICONS = {"health": "♥", "food": "◒", "energy": "ϟ", "attention": "◉"}
 BLOCK = "\ue003"

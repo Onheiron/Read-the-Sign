@@ -231,8 +231,10 @@ def test_the_quest_is_a_sheet_with_the_way_as_a_tree(tmp_path, size):
     assert any(r.startswith("★") for r in rows)  # the goal heads the plan
     assert any("✓" in r and marks.plain(first.text)[:20] in r for r in rows)  # a step done
     goal = ws.saga.saga.nodes[ws.saga.saga.goal]
-    for w in goal.ways:  # every way of the goal, with its stat, how hard and what is at stake
-        k = next(i for i, r in enumerate(rows) if marks.plain(w.text)[:20] in r)
+    for i, w in enumerate(goal.ways):  # every way of the goal, with its stat, how hard and what is at stake
+        label = ws.saga.way_label(goal, i)  # a way at the root is a question until you know why
+        assert ws.saga.hidden(goal, w) == (label != w.text)
+        k = next(i for i, r in enumerate(rows) if marks.plain(label)[:20] in r)
         row = rows[k] + rows[k + 1] + rows[k + 2]  # in a narrow window the note goes under the way
         assert w.stat in row and any(d in row for d in ("easy", "fair", "hard")) and ("critical" in row or "minor" in row)
     for line in hud.draw().text().splitlines():  # nothing runs over the border
