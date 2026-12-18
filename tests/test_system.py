@@ -135,3 +135,23 @@ def test_the_sites_bring_new_lands_and_every_table_knows_them():
         assert land <= set(table), land - set(table)
     assert land - {"beach"} <= set(civ.ROAD_COST)
     assert all(("land", b) in grammar.NOUNS for b in land)
+
+
+def test_the_ship_remembers_a_site_and_tells_the_planets_other_sites(tmp_path):
+    from read_the_sign.state import RunState
+
+    ship, _game = make_ship(tmp_path, [])
+    body = next(b for b in ship.system.bodies if len(b.sites) >= 2)
+    a, b = body.sites[0], body.sites[1]
+    avatar = ship.profile.new_avatar(type("C", (), {"name": "Oru", "race": "Kesh", "stats": {"Vigor": 3}, "sight_bonus": 0})())
+    st = RunState(build_seed=a.seed, event_seed=1, site=a.ref, avatar_id=avatar.id, turn=72, ending="mended",
+                  map_seen=[5, 6], map_walked=[7], codex={"place:3,4": {"title": "X"}},
+                  settled={"key": "well|X", "news": "The well of X runs clean again."})
+    after_run(ship, st)
+    again = AvatarScene(ship, a.seed, a)._state()
+    assert set(again.map_seen) == {5, 6, 7} and "noted:3,4" in again.knowledge
+    told = " ".join(again.planet_news)
+    assert "Oru mended what was broken here, after 4 days." in told and "runs clean again" in told and "charts" in told
+    elsewhere = AvatarScene(ship, b.seed, b)._state()
+    assert any(n.startswith(f"Word from {a.name}: the well of X") for n in elsewhere.planet_news)
+    assert not elsewhere.map_seen  # charts are of the land they saw

@@ -93,6 +93,10 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
         record = PlanetRecord(state.build_seed, str(world.name), planet=site.body.ref if site else "")
         profile.planets.append(record)
     profile.days += state.turn / 24
+    if state.ending != "recalled":  # the ship's charts keep what the landing saw (giving up keeps nothing)
+        record.charted = sorted(set(record.charted) | set(state.map_seen) | set(state.map_walked))
+        reached = [k.split(":", 1)[1] for k in state.codex if k.startswith("place:")]
+        record.places += [p for p in reached if p not in record.places]
     record.visits += 1
     if state.settled.get("key") and state.settled["key"] not in record.done:
         record.done.append(state.settled["key"])
@@ -534,11 +538,36 @@ class AvatarScene(Scene):
     def _state(self) -> RunState:
         history = self.record.endings() if self.record else []
         visits = self.record.visits if self.record else 0
-        return RunState(build_seed=self.seed, event_seed=self.site.event_seed(visits) if self.site else self.ship.new_seed(),
-                        site=self.site.ref if self.site else [], planet_history=history,
-                        planet_done=list(self.record.done) if self.record else [],
-                        planet_news=list(self.record.news) if self.record else [],
-                        unlocks=list(self.ship.profile.unlocks))
+        rec = self.record
+        state = RunState(build_seed=self.seed, event_seed=self.site.event_seed(visits) if self.site else self.ship.new_seed(),
+                         site=self.site.ref if self.site else [], planet_history=history,
+                         planet_done=list(rec.done) if rec else [],
+                         planet_news=self.memory() if self.site else list(rec.news) if rec else [],
+                         unlocks=list(self.ship.profile.unlocks))
+        if rec is not None and self.site is not None:  # the ship's charts: what earlier landings saw, the places they reached
+            state.map_seen = list(rec.charted)
+            state.knowledge += [f"noted:{p}" for p in rec.places]
+        return state
+
+    def memory(self) -> list[str]:
+        """What the ship's log tells at a landing on a site: who came here before and how it ended, what changed here,
+        word from the planet's other sites (the same peoples live there), and the charts it keeps."""
+        rec, site = self.record, self.site
+        assert site is not None
+        out = []
+        for h in (rec.history[-2:] if rec else []):
+            who = self.ship.profile.avatar(h.get("avatar"))
+            did = ENDING_VERBS.get(h.get("ending") or "", "did not come back")
+            out.append(f"{who.name if who else 'Someone from your ship'} {did} here, after {h.get('days', '?')} days.")
+        out += rec.news[-2:] if rec else []
+        for other in self.ship.profile.planets:
+            if other.planet == site.body.ref and other.seed != site.seed and other.news:
+                out.append(f"Word from {other.name}: {marks.uncap(other.news[-1])}")
+        if rec and (rec.charted or rec.places):
+            n = len(rec.places)
+            out.append("Your ship's charts keep the land your earlier landings saw"
+                       + (f", and {n} place{'s' * (n != 1)} they reached." if n else "."))
+        return out[:6]
 
     def _new(self) -> Scene:
         state = self._state()

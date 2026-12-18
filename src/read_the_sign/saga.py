@@ -500,7 +500,7 @@ class SagaPlay:
 
     def intro(self) -> list[str]:
         pr = self.saga.problem
-        news = ["Since the last landing here:"] + [f"  {n}" for n in self.state.planet_news[-3:]] if self.state.planet_news else []
+        news = ["Since the last landing here:"] + [f"  {n}" for n in self.state.planet_news[-6:]] if self.state.planet_news else []
         stake = [pr.stake] if pr is not None and pr.stake else []
         return news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}.",
                 f"The way there is long: {CYCLES * 3} steps, in {CYCLES} stages of three, each stage ending in a hard test.",

@@ -95,7 +95,7 @@ animals magenta, peoples cyan, places/rivers/land words yellow, suns/moons bold 
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (166). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (167). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -247,8 +247,10 @@ system screen; the ship scans it for adventures and peoples; several sites per p
 flora, fauna and peoples, few peoples met in different ways; back to the ship after every run; a real map of the system and of
 the planet"). Done so far: `system.py`, site worlds, planet pools of plants and animals, bridge and scan screens with maps,
 records per site and reputation per planet, four new biomes (glacier, savanna, badlands, mangrove) in every table (map glyphs
-* ; = $, prose, nouns, travel hours, weather, cover, quests, finds, inspector). Not done yet: the per-site memory told at the
-next landing beyond `news`.
+* ; = $, prose, nouns, travel hours, weather, cover, quests, finds, inspector), and the memory of a site: `PlanetRecord.charted`/`places` keep what landings saw and reached (not when
+recalled); the next landing there starts with them as seen tiles and noted places, and `AvatarScene.memory` tells, in the
+saga's "Since the last landing here", who came before and how it ended, what changed (`news`), word from the planet's other
+sites and the charts.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Combat balance (bot dies a lot in fights; no smarter options than strike/guard/flee).

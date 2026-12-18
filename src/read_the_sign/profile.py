@@ -72,6 +72,8 @@ class PlanetRecord:
     done: list[str] = field(default_factory=list)  # problem keys mended or lost: they do not come up again
     news: list[str] = field(default_factory=list)  # what runs changed here, told at the next landing
     planet: str = ""  # a site of the star system: its planet (system.Body.ref); "" for a lone island
+    charted: list[int] = field(default_factory=list)  # tiles earlier landings saw or walked (y*W+x): the ship's charts
+    places: list[str] = field(default_factory=list)  # "x,y" of the places earlier landings reached
 
     def endings(self) -> list[str]:
         return [h["ending"] for h in self.history if h.get("ending")]
