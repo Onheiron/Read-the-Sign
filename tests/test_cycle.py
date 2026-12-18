@@ -237,6 +237,20 @@ def test_starving_with_nothing_gained_kills():
     assert ws.state.over and ws.state.hp == 0
 
 
+def test_an_epic_success_foraging_never_eats_poison():
+    ws = land(41, 7)
+    ws.state.food = 0
+    ws.state.inventory = [i for i in ws.state.inventory if i["id"] not in ("food", "rations")]
+    poison = [p for p in ws.flora if not p.edible]
+    ws.described_plants = lambda: poison[:2]
+    hp = ws.state.hp
+    enc = cycle.starving(ws)
+    forage = next(o for o in enc.options if o.label.startswith("Forage"))
+    forage.resolve(4)
+    assert not ws.state.over and ws.state.hp == hp and ws.state.food == 2
+    assert f"poison:{poison[0].id}" in ws.state.knowledge
+
+
 def test_camps_by_the_road_feed_and_rest_you():
     ws = land(41, 7)
     world = ws.world

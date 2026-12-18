@@ -809,6 +809,14 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
         else:
             scene.write("You find nothing you dare to eat here.")
         return
+    if not good and d >= 3:  # a success tells poison by its smell: you leave it and dig for something poorer but safe
+        p = plants[0]
+        n = d - 2
+        st.food = min(10, st.food + n)
+        pack.learn_plant(st, p, safe=False, codex=scene.codex)
+        scene.write(f"Your nose warns you off the {name_of(p)}: poison. You dig instead, and find roots and grubs enough "
+                    f"to keep you going. (+{n} food)")
+        return
     if (d == 2 or not good) and desperate:
         p = plants[0]
         if p.edible:
