@@ -4,7 +4,24 @@ from __future__ import annotations
 
 import math
 
-from . import climate, clock, cycle, features, finds, grammar, items, marks, mind, pack, quest, questplay, rng, saga, survival
+from . import (
+    climate,
+    clock,
+    cycle,
+    ecology,
+    features,
+    finds,
+    grammar,
+    items,
+    marks,
+    mind,
+    pack,
+    quest,
+    questplay,
+    rng,
+    saga,
+    survival,
+)
 from . import game as game_mod
 from .character import Character
 from .codex import Codex, plant_ref
@@ -311,6 +328,7 @@ class WorldScene(Scene):
         self._slept = 0  # hours of the last action spent asleep
         self.cycle = features.enabled("cycle") and self.life and self.survive
         self.herds = cycle.place_fauna(world, list(self.species.values())) if self.cycle else []
+        self.eco = ecology.of(world, list(self.species.values()), self.flora) if self.cycle else None
         self._walked = set(state.map_walked)
         self._seen = set(state.map_seen)
         if self.cycle and not self._seen and state.pos is not None and state.character is not None:
@@ -545,7 +563,7 @@ class WorldScene(Scene):
 
     def _hours(self, path: list[tuple[int, int]], road: bool = False) -> int:
         if self.cycle and not road:
-            return cycle.hours(self.world, path, self.tile_factor, self.pos)
+            return cycle.hours(self.world, path, self.walk_factor, self.pos)
         if not self.survive:
             return max(1, len(path))
         total = sum(ROAD_HOURS if (road or t in self.world.roads) else TILE_HOURS.get(self.world.biome_at(*t), 1.0) for t in path)
@@ -1445,15 +1463,19 @@ class WorldScene(Scene):
     @property
     def quest_hours(self) -> int:
         return questplay.HOURS * (2 if self.cycle else 1)
+    def season(self) -> str:
+        return clock.season(self.state.turn, self.state.event_seed)
+
     def herds_near(self, tile: tuple[int, int], radius: float):
         period = clock.moment(self.state.turn).period
+        season = self.season()
         for h in self.herds:
             if f"killed:{h.id}" in self.state.claimed:
                 continue
             sp = self.species[h.species]
             if not cycle.awake(sp, period):
                 continue
-            p = cycle.herd_pos(self.world, h, self.state.turn)
+            p = cycle.herd_pos(self.world, h, self.state.turn, season)
             if math.dist(p, tile) <= radius:
                 yield h, sp, p
 
@@ -1465,12 +1487,15 @@ class WorldScene(Scene):
         i = self._tid(t)
         return "walked" if i in self._walked else "seen" if i in self._seen else ""
 
-    def tile_factor(self, t) -> float:
+    def walk_factor(self, t) -> float:
+        """How much longer or shorter a tile takes for what you know of it (and your boots): the hours really walked."""
         k = self.knows_tile(t)
         base = cycle.KNOWN if k == "walked" else cycle.SEEN if k == "seen" else cycle.UNKNOWN
-        if f"{t[0]},{t[1]}" in self.state.blocked:
-            base *= 30  # a slope you could not climb: go round it
         return base * (1 - items.bonus(self.state.inventory, "boots") / 100)
+
+    def tile_factor(self, t) -> float:
+        """The cost a route weighs a tile by: a slope you could not climb is shunned (×30), so ways go round it."""
+        return self.walk_factor(t) * (30 if f"{t[0]},{t[1]}" in self.state.blocked else 1)
 
     def lost_factor(self, t) -> float:
         return {"walked": 0.2, "seen": 0.8}.get(self.knows_tile(t), 1.5)
@@ -1538,7 +1563,7 @@ class WorldScene(Scene):
         drained = 0
         rested = 0  # hours of the trip spent asleep or eating, told apart from the walking
         pace = st.pace if st.pace in cycle.PACES else "walk"
-        slow = cycle.PACES[pace][1]
+        slow = cycle.PACES[pace][1] * (0.85 if cycle.companion_size(self) == "large" else 1.0)  # a big beast carries you
         eager = pace in ("stroll", "forage")  # rest as soon and as long as you can
         picked: set[str] = set()
         dest, self._dest_name = getattr(self, "_dest_name", ""), ""
@@ -1556,7 +1581,7 @@ class WorldScene(Scene):
         # hours from the start to each tile of the way: what is left decides how long you rest
         cost, acc, p0 = [], 0.0, self.pos
         for t in path:
-            acc += cycle.tile_hours(self.world, t) * self.tile_factor(t) * math.dist(p0, t) * slow
+            acc += cycle.tile_hours(self.world, t) * self.walk_factor(t) * math.dist(p0, t) * slow
             cost.append(acc)
             p0 = t
         for i, tile in enumerate(path):
@@ -1584,7 +1609,7 @@ class WorldScene(Scene):
                 tired = f"the {self.world.biome_at(*tile)} ahead rises too steeply to walk"
                 enc = cycle.slope(self, tile)
                 break
-            step = cycle.tile_hours(self.world, tile) * self.tile_factor(tile) * math.dist(prev, tile) * slow
+            step = cycle.tile_hours(self.world, tile) * self.walk_factor(tile) * math.dist(prev, tile) * slow
             when = total
             total += step
             self.state.pos = list(tile)
@@ -1600,14 +1625,20 @@ class WorldScene(Scene):
                 here += survival.drain(st, int(total) - drained)
                 drained = int(total)
                 here += pack.auto_eat(st)
+                if st.food <= 0 and st.companion:  # nothing to share: it goes to find its own
+                    sp = self.species.get(st.companion)
+                    st.companion = ""
+                    if sp is not None:
+                        here.append(f"Your {self.creature_word(sp)} wanders off to find its own food, and does not come back.")
             if eager:
                 here += self._pick_food(tile, pace, picked)
             if pace != "rush":  # rushing, you notice nothing on the way
                 before_h, before_p = set(seen_herds), set(seen_plants)
-                self._spot(tile, seen_herds, seen_plants)
-                saw = [seen_herds[k] for k in seen_herds if k not in before_h] + [seen_plants[k] for k in seen_plants if k not in before_p]
+                signs = self._spot(tile, seen_herds, seen_plants)
+                saw = [seen_herds[k] for k in seen_herds if k not in before_h and seen_herds[k]] + [seen_plants[k] for k in seen_plants if k not in before_p]
                 if saw:
                     here.append("You see " + ", ".join(x.split(" growing in ")[0].split(" in the ")[0] for x in saw) + ".")
+                here += signs
                 if thinking:
                     here += self._notice(tile)
             log.append(at(when, f"{self._step_words(tile, prev)} ({_span(step)})." + ("" if not here else " " + " ".join(dict.fromkeys(here)))))
@@ -1670,7 +1701,7 @@ class WorldScene(Scene):
         else:
             self.write(at(total, f"You stop: {tired or 'something is in the way'}. In all, {hrs}.", "stop"))
         self._predrained = drained
-        seen = list(seen_herds.values())[:3] + list(seen_plants.values())[:2]
+        seen = [v for v in seen_herds.values() if v][:3] + list(seen_plants.values())[:2]
         if seen:
             self._note("On the way: " + ", ".join(seen) + ".")
         self._arrive(h)
@@ -1920,15 +1951,76 @@ class WorldScene(Scene):
                                       self._travel(h.act.pos, "the place")))
         return out
 
-    def _spot(self, tile, herds: dict, plants: dict) -> None:
-        """What you see as you pass: herds near the way, plants you walk through."""
+    def _spot(self, tile, herds: dict, plants: dict) -> list[str]:
+        """What you see as you pass: herds near the way, plants you walk through (in bloom, in fruit); and what the land
+        tells of the beasts you do not see (ecology.py): their tracks and the marks of their ground, the empty grounds of
+        herds gone elsewhere for the season, their calls at dawn and dusk. Returns those signs, in words."""
+        season = self.season()
         for h, sp, p in self.herds_near(tile, 3):
             if h.id not in herds and sp.temperament != "aggressive":
                 name = self._creature_name(sp) if sp.id in self.state.known_species else marks.tag("animal", sp.id, sp.short())
                 herds[h.id] = f"{h.count} {cycle.plural(name)} in the {self.world.biome_at(*p)}" if h.count > 1 else f"a {name} in the {self.world.biome_at(*p)}"
         for pl in growing(self.world, self.flora, tile):
             if pl.id not in plants and len(plants) < 4:
-                plants[pl.id] = f"{plant_ref(self.codex, pl)} growing in the {self.world.biome_at(*tile)}"
+                now = self.eco.plant_now(pl.id, season) if self.eco is not None else ""
+                if now and self.codex is not None:
+                    self.codex.note(pl.id, f"Seen {now} in {season}.")
+                plants[pl.id] = f"{plant_ref(self.codex, pl)}{f' {now}' if now else ''} growing in the {self.world.biome_at(*tile)}"
+        return self._signs(tile, herds, season) if self.eco is not None else []
+
+    def _signs(self, tile, herds: dict, season: str) -> list[str]:
+        st, c, out = self.state, self.character, []
+        period = clock.moment(st.turn).period
+        for h in self.herds:
+            sp = self.species[h.species]
+            ways = self.eco.ways.get(sp.id)
+            if ways is None or f"killed:{h.id}" in st.claimed or h.id in herds or f"sign:{h.id}" in herds:
+                continue
+            ground = cycle.herd_ground(h, season)
+            name = self.creature_word(sp)
+            r = rng.stream(st.event_seed, "signs", h.id, str(st.turn))
+            knows = f"signs:{sp.id}" in st.knowledge
+            if math.dist(ground, tile) <= 1.5 and r.random() < 0.35 + 0.08 * c.mod("Perception") + 0.08 * c.mod("Smell") + 0.25 * knows:
+                herds[f"sign:{h.id}"] = ""
+                self._learn_ways(sp, "signs")
+                self._found_den(h, ground)
+                out.append(f"You cross {ways.track} and {ways.sign}: the ground of {cycle.plural(name)}" +
+                           (", and it is their breeding season." if self.eco.breeding(sp.id, season) else "."))
+            elif h.away is not None and season == h.season and math.dist(h.home, tile) <= 1.5 and r.random() < 0.5 + 0.08 * c.mod("Instinct"):
+                herds[f"sign:{h.id}"] = ""
+                self._learn_ways(sp, "ways")
+                d = self.world.bearing(h.home, h.away) or "far"
+                out.append(f"The ground of the {cycle.plural(name)} lies empty; old tracks lead off to the {d}: they spend the {season} elsewhere.")
+            elif (period in ("dawn", "dusk") and math.dist(ground, tile) <= 5 and cycle.awake(sp, period)
+                  and f"call:{h.id}:{st.turn // 24}" not in st.claimed and r.random() < 0.3 + 0.08 * c.mod("Hearing")):
+                st.claimed.append(f"call:{h.id}:{st.turn // 24}")
+                herds[f"sign:{h.id}"] = ""
+                known = f"call:{sp.id}" in st.knowledge or sp.id in st.known_species
+                d = self.world.bearing(tile, ground) or "near"
+                self._learn_ways(sp, "call")
+                out.append(f"From the {d} comes {ways.call}" + (f": {cycle.plural(name)}." if known else ", from something you do not know."))
+        return out
+
+    def _learn_ways(self, sp, what: str) -> None:
+        """What you learn of a beast's ways goes into the encyclopedia under its name."""
+        st = self.state
+        key = f"{what}:{sp.id}"
+        if key in st.knowledge:
+            return
+        st.knowledge.append(key)
+        ways = self.eco.ways[sp.id]
+        eats = self.eco.eats_text(sp.id, lambda p: plant_ref(self.codex, p), lambda a: cycle.plural(self.creature_word(a)))
+        line = {"signs": f"Its signs: {ways.track}; its ground is marked by {ways.sign}. {eats}".strip(), "call": f"Its call: {ways.call}.",
+                "ways": f"Its herds go to other grounds in {ways.away}." if ways.away else f"It breeds in {ways.breeds}."}[what]
+        if self.codex is not None:
+            self.codex.add(f"animal:{sp.id}", str(self._creature_name(sp)), line)
+
+    def _found_den(self, herd, ground) -> None:
+        """Where a beast lives, found on the land: you can go there, and a quest step that asks for it is done."""
+        st = self.state
+        for k in (f"den:{herd.species}", f"noted:{ground[0]},{ground[1]}"):
+            if k not in st.knowledge:
+                st.knowledge.append(k)
 
     def _spawn_story_creatures(self) -> None:
         """Story creatures (a guardian, silver hunters) appear when you come near their lair."""

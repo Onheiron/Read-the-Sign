@@ -348,6 +348,13 @@ def avatar_rows(ws, width: int) -> list[Row]:
         rows.append(_rule("Titles", width))
         rows += [[("✦ ", "a"), (t.name, "b"), (f"  helps with {_title_help(t)}", "d")] for t in titles]
         rows.append([])
+    if getattr(st, "companion", "") and st.companion in ws.species:  # a beast fed what it eats (ecology.py)
+        from .cycle import COMPANION
+
+        sp = ws.species[st.companion]
+        rows.append(_rule("Companion", width))
+        rows.append([("♞ ", "A"), (marks.tag("animal", sp.id, str(ws.creature_word(sp))), ""), (f"  {COMPANION[sp.size]}", "d")])
+        rows.append([])
     if mind.on() and st.legs:
         rows.append(_rule("Ways you know", width))
         rows += [[(line, "")] for line in mind.legs_text(st)]

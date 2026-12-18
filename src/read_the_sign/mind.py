@@ -64,12 +64,12 @@ def guess(scene, path, slow: float = 1.0) -> tuple[float, bool]:
         step = math.dist(prev, t) if prev != t else 1.0
         how = scene.knows_tile(t)
         if how == "walked":
-            known += cycle.tile_hours(world, t) * scene.tile_factor(t) * step
+            known += cycle.tile_hours(world, t) * scene.walk_factor(t) * step
         elif how == "seen":
-            judged += cycle.tile_hours(world, t) * scene.tile_factor(t) * step
+            judged += cycle.tile_hours(world, t) * scene.walk_factor(t) * step
             exact = False
         else:
-            judged += OPEN_GUESS * scene.tile_factor(t) * step
+            judged += OPEN_GUESS * scene.walk_factor(t) * step
             exact = False
         prev = t
     if judged:

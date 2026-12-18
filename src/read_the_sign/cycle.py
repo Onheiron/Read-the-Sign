@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, items, marks, rng
+from . import clock, ecology, items, marks, rng
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -56,6 +56,8 @@ class Herd:
     species: str
     home: tuple[int, int]
     count: int
+    away: tuple[int, int] | None = None  # its other grounds (ecology.py), where it spends `season`
+    season: str = ""
 
 
 def place_fauna(world: World, species: list[Species]) -> list[Herd]:
@@ -74,9 +76,11 @@ def place_fauna(world: World, species: list[Species]) -> list[Herd]:
                 break
             if all(math.dist(t, h) > 6 for h in homes):
                 homes.append(t)
+        gone = ecology.away_season(world, s)
         for i, h in enumerate(homes):
             n = {"small": r.randint(3, 8), "medium": r.randint(1, 4), "large": 1}[s.size]
-            out.append(Herd(f"{s.id}-{i}", s.id, h, n))
+            hid = f"{s.id}-{i}"
+            out.append(Herd(hid, s.id, h, n, ecology.away_home(world, s, hid, h) if gone else None, gone))
     return out
 
 
@@ -85,13 +89,19 @@ def awake(s: Species, period: str) -> bool:
     return s.active == "any" or (s.active == "night") == night
 
 
-def herd_pos(world: World, herd: Herd, turn: int) -> tuple[int, int]:
-    """Where a herd roams at this hour: near its home, moving every few hours."""
+def herd_ground(herd: Herd, season: str = "") -> tuple[int, int]:
+    """Where a herd lives this season: its home, or its other grounds in the season it goes there."""
+    return herd.away if herd.away is not None and season and season == herd.season else herd.home
+
+
+def herd_pos(world: World, herd: Herd, turn: int, season: str = "") -> tuple[int, int]:
+    """Where a herd roams at this hour: near its ground of the season, moving every few hours."""
     r = rng.stream(world.seed, "roam", herd.id, str(turn // 4))
-    x, y = herd.home
+    home = herd_ground(herd, season)
+    x, y = home
     for _ in range(3):
         nx, ny = x + r.randint(-1, 1), y + r.randint(-1, 1)
-        if world.inside(nx, ny) and world.walkable(nx, ny) and math.dist((nx, ny), herd.home) <= 2.5:
+        if world.inside(nx, ny) and world.walkable(nx, ny) and math.dist((nx, ny), home) <= 2.5:
             x, y = nx, ny
     return (x, y)
 
@@ -370,9 +380,14 @@ class Events:
         night = period in ("night", "dusk")
         road = tile in w.roads
         biome = w.biome_at(*tile)
-        # a hunter awake near the way
+        # a hunter awake near the way, or a wary beast guarding its young in its breeding season (ecology.py)
+        eco, season = getattr(self.s, "eco", None), self.s.season() if hasattr(self.s, "season") else ""
+        warned = 0.6 if companion_size(self.s) == "small" else 1.0  # a small beast at your heels hears them first
         for herd, sp, pos in self.s.herds_near(tile, 2):
-            if sp.temperament == "aggressive" and herd.id not in met and r.random() < (0.45 - 0.05 * c.mod("Stealth")) * quiet:
+            guarding = (eco is not None and sp.temperament == "wary" and eco.breeding(sp.id, season)
+                        and math.dist(tile, herd_ground(herd, season)) <= 2)
+            if (sp.temperament == "aggressive" or guarding) and herd.id not in met \
+                    and r.random() < (0.45 - 0.05 * c.mod("Stealth")) * quiet * warned:
                 met.add(herd.id)
                 enc = self.beast(herd, sp, pos)
                 enc.kind = "beast"
@@ -397,6 +412,8 @@ class Events:
         ]
         if pace == "rush" and biome not in WOODS and not road:  # rushing, you can lose your way anywhere
             table[3] = ("lost", 0.015 * self.s.lost_factor(tile))
+        if companion_size(self.s) == "medium":  # it knows its land, and you follow it
+            table[3] = ("lost", table[3][1] * 0.5)
         table = [(k, p * weight.get(k, 0.0 if k == "sap" else 1.0) * quiet) for k, p in table]
         day = clock.moment(st.turn).day
         for kind, p in table:
@@ -463,6 +480,8 @@ class Events:
             if d == 4:
                 self.s.write(f"From cover you mark where it beds down: its den is near {self.s.place_words(herd.home)}.")
                 self.s._note(f"The {name} has a den near {self.s.place_words(herd.home)}.")
+                if hasattr(self.s, "_found_den"):
+                    self.s._found_den(herd, herd.home)
             return None
 
         def scare(d: int):
@@ -477,8 +496,11 @@ class Events:
         loud = self.has("lantern") + 2 * (self.material("resonant") >= 5)
         d = self.world.bearing(self.s.pos, tuple(pos))
         where = f"to the {d}" if d else "right in front of you"
+        eco = getattr(self.s, "eco", None)
+        why = ("It is their breeding season, and it is guarding its young." if eco is not None and eco.breeding(sp.id, self.s.season())
+               else "It is hungry and it is not afraid.")
         return Encounter(f"A {name}", f"A {sp.size} {name} with {sp.coat} stands {where}, "
-                                      "and it has seen something move. It is hungry and it is not afraid.", [
+                                      f"and it has seen something move. {why}", [
             Option("Fight it", None, lambda d: fight(False)),
             Option("Slip away through cover", "Stealth", slip),
             Option("Stand tall and make noise", "Courage", scare, loud, "something loud" if loud else ""),
@@ -1136,7 +1158,7 @@ def _k(kind: str, enc: Encounter, people: int | None = None) -> Encounter:
     return enc
 
 
-NODE_KIND = {"trust": "people", "know": "lore", "lair": "beast", "past": "beast", "cross": "river", "range": "wild",
+NODE_KIND = {"swarm": "food", "migration": "food", "trust": "people", "know": "lore", "lair": "beast", "past": "beast", "cross": "river", "range": "wild",
              "journey": "wild", "filler": "wild", "beast": "beast", "nest": "beast", "well": "sick", "fever": "sick",
              "herd": "sick", "cold": "weather", "eclipse": "weather", "famine": "food", "drought": "food", "bell": "build",
              "bridge": "river", "rebuild": "build", "course": "build", "marsh": "build", "slide": "wild", "flooded": "ruin",
@@ -1225,6 +1247,13 @@ def gather(scene, plant) -> Encounter:
         m = materials.of_plant(scene.world.seed, plant)
         part = m.name.split()[-1]
         props = {p: min(9, v + (1 if d == 4 else 0)) for p, v in m.props.items()}
+        now = scene.eco.plant_now(plant.id, scene.season()) if getattr(scene, "eco", None) is not None else ""
+        if now == "in fruit":  # the year of the plant (ecology.py): in fruit it feeds more, in bloom it smells stronger
+            props["nutritious"] = min(9, props.get("nutritious", 0) + 2)
+            scene.write(f"The {name} are heavy with fruit: you take the best of it.")
+        elif now == "in bloom":
+            props["scented"] = min(9, props.get("scented", 0) + 2)
+            scene.write(f"The {name} are in bloom, and their scent clings to your hands.")
         item = {"id": "material", "mat": m.id, "name": f"{name} {part}", "props": props, "rarity": "uncommon", "uses": 1}
         from . import pack
 
@@ -1256,9 +1285,62 @@ def hunt(scene, c, name: str) -> Encounter:
         scene.queue_find(f"{sp.size}_creature", f"hunt:{c['id']}:{st.turn}", f"What is left of the {name}.", d - 2)
 
     snare = items.bonus(st.inventory, "snare")
+    # what you know of the land helps (ecology.py): a poisoned edge, a bait it comes to, knowing its signs
+    help_, why = 0, []
+    if best_prop(st, "toxic") >= 6:
+        help_, why = help_ + 2, why + ["a poisoned edge"]
+    if f"signs:{sp.id}" in st.knowledge:
+        help_, why = help_ + 1, why + ["you know its signs"]
+    bait = 2 if best_prop(st, "scented") >= 5 else 0
+    stalk = ", ".join(why + (["a bait"] if bait else []))
+    run = ", ".join(why + (["a snare"] if snare else []))
     return Encounter(f"The {name}", f"The {name} has not seen you yet.",
-                     [Option(f"Stalk it ({ACT_HOURS}h)", "Stealth", go), Option(f"Run it down ({ACT_HOURS}h)", "Agility", go, snare,
-                                                                                "a snare" if snare else "")])
+                     [Option(f"Stalk it ({ACT_HOURS}h)", "Stealth", go, help_ + bait, stalk),
+                      Option(f"Run it down ({ACT_HOURS}h)", "Agility", go, snare + help_, run)])
+
+
+def best_prop(st, prop: str) -> int:
+    """The most of a property any material you carry has."""
+    return max((i["props"].get(prop, 0) for i in st.inventory if i["id"] == "material"), default=0)
+
+
+def companion_size(scene) -> str:
+    """The size of the beast that follows you, or "" (ecology.py: tame)."""
+    sid = getattr(scene.state, "companion", "")
+    sp = scene.species.get(sid) if sid and hasattr(scene, "species") else None
+    return sp.size if sp is not None else ""
+
+
+COMPANION = {"small": "it hears danger before you do", "medium": "it knows its land, and you lose your way less",
+             "large": "it carries you: you go faster"}
+
+
+def tame(scene, c, name: str, sp, item: dict) -> Encounter:
+    """Feed a beast what it eats and it may follow you (ecology.py)."""
+    st = scene.state
+
+    def go(d: int):
+        st.turn += ACT_HOURS
+        if item in st.inventory:
+            st.inventory.remove(item)
+        if d <= 1:
+            if d:
+                scene.write(f"The {name} snatches the {items.name(item)} and is gone.")
+                return
+            scene.write(f"The {name} takes fright and lashes out as it bolts.")
+            wound(scene, max(1, epic(scene, heavy=False) // 2), f"Kicked to death by a {name}.")
+            return
+        if d == 2:
+            scene.write(f"The {name} eats from your hand, then wanders back to its own.")
+            return
+        st.companion = sp.id
+        scene.write(f"The {name} eats from your hand, and when you go, it follows. {marks.cap(COMPANION[sp.size])}.")
+        scene._note(f"A {name} follows you: {COMPANION[sp.size]}.")
+        st.creatures = [k for k in st.creatures if k["id"] != c["id"]]
+
+    return Encounter(f"The {name}", f"The {name} lifts its head at the smell of the {items.name(item)}: it eats those.", kind="beast",
+                     options=[Option(f"Hold it out, and wait ({ACT_HOURS}h)", "Empathy", go),
+                              Option(f"Toss it closer, bit by bit ({ACT_HOURS}h)", "Calm", go)])
 
 
 def build(scene, item_id: str, prop: str, need: int, label: str) -> Encounter:
@@ -1364,7 +1446,7 @@ def place_encounter(scene) -> Encounter | None:
         if scene._talk_key() not in st.claimed:
             asks = [Option(f"Ask {p.name}, the {p.role}, {_about(scene)} ({ACT_HOURS}h)", _folk_stat(p), _talk_to(scene, p))
                     for p in _folk_here(scene)]
-            extra.append(Option(f"Talk to the {folk}", None, _step2(scene, _k("people", Encounter(
+            fixed.append(Option(f"Talk to the {folk}", None, _step2(scene, _k("people", Encounter(  # the folk are always there to ask
                 lm.name, f"The {folk} of {lm.name} eye the stranger.", asks +
                 [Option(f"Ask for news ({ACT_HOURS}h)", "Presence", lambda d: scene._talk() if d >= 2 else scene.write("Nobody has time for you.")),
                  Option(f"Listen in the square ({ACT_HOURS}h)", "Hearing",
@@ -1376,7 +1458,10 @@ def place_encounter(scene) -> Encounter | None:
         what, stat = ("Search the ruin", "Perception") if lm.kind == "ruin" else ("Study the stone", "Intellect")
         extra.append(Option(what, None, _step2(scene, _k("ruin" if lm.kind == "ruin" else "lore", Encounter(lm.name, f"You stand before {lm.name}.", [
             Option(f"{what} ({ACT_HOURS}h)", stat, lambda d: _inspect_or_fall(scene, lm, d))])))))
+    season = scene.season() if hasattr(scene, "season") else ""
     for p in scene.described_plants():
+        if getattr(scene, "eco", None) is not None and scene.eco.plant_now(p.id, season) == "died back":
+            continue  # nothing above ground till spring
         name = plant_ref(scene.codex, p)
         from . import materials
 
@@ -1396,6 +1481,11 @@ def place_encounter(scene) -> Encounter | None:
             step = wanted.get(c["species"])
             label = f"Hunt the {name}" + (f": its body could help {step.purpose}" if step is not None else "")
             (fixed if step is not None else extra).append(Option(label, None, _step2(scene, _k("beast", hunt(scene, c, name)))))
+            meal = _food_for(scene, c["species"])
+            sp = scene.species[c["species"]]
+            if meal is not None and not st.companion and sp.temperament != "aggressive":
+                fixed.append(Option(f"Feed the {name} the {items.name(meal)}: it eats those", None,
+                                    _step2(scene, tame(scene, c, name, sp, meal))))
     for item_id, prop, need, label in BUILD:
         if any(i["id"] == "material" and i["props"].get(prop, 0) >= need for i in st.inventory):
             extra.append(Option(label, None, _step2(scene, _k("build", build(scene, item_id, prop, need, label)))))
@@ -1409,6 +1499,58 @@ def place_encounter(scene) -> Encounter | None:
     k = 2 + (scene.character.mod("Perception") >= 2)
     r.shuffle(extra)
     return Encounter(scene.place_title(), "What do you do here?", fixed[:1] + extra[:k] + fixed[1:])
+
+
+def teach(scene, p) -> list[str]:
+    """What a person shows you of the land, by what their role sees (ecology.py): a healer the uses of a plant, a hunter
+    the signs and call of a beast, a herder where a herd goes for the season. One thing each time, never twice."""
+    eco, st = getattr(scene, "eco", None), scene.state
+    if eco is None:
+        return []
+    near = [*scene.world.neighbours(*p.pos), p.pos]
+    people = scene.world.cultures[p.people].name if scene.world.cultures else "the folk here"
+    if p.role in ("healer", "keeper"):
+        land = {scene.world.biome_at(*q) for q in near}
+        plants = sorted((pl for pl in scene.flora if set(pl.biomes) & land and eco.years[pl.id].uses), key=lambda pl: pl.id)
+        for pl in plants:
+            if f"uses:{pl.id}" not in st.knowledge:
+                st.knowledge.append(f"uses:{pl.id}")
+                name = plant_ref(scene.codex, pl)
+                line = eco.uses_text(pl.id, f"the {people}")
+                if scene.codex is not None:
+                    scene.codex.add(pl.id, str(name), line)
+                    scene.codex.note(pl.id, eco.year_text(pl.id))
+                return [f"{p.name} shows you the {name}: {marks.uncap(line)} {eco.year_text(pl.id)}"]
+    if p.role in ("hunter", "herder", "ferryman"):
+        beasts = sorted((sp for sp in scene.species.values() if sp.id in eco.ways and set(sp.biomes) & {scene.world.biome_at(*q) for q in near}),
+                        key=lambda sp: (sp.temperament != "aggressive") if p.role == "hunter" else (not eco.ways[sp.id].away, sp.id))
+        for sp in beasts:
+            what = "ways" if p.role == "herder" and eco.ways[sp.id].away else "signs"
+            if f"{what}:{sp.id}" in st.knowledge:
+                continue
+            scene._learn_ways(sp, what)
+            name = scene.creature_word(sp)
+            w = eco.ways[sp.id]
+            if what == "ways":
+                herd = next((h for h in scene.herds if h.species == sp.id and h.away is not None), None)
+                if herd is not None:
+                    scene._found_den(herd, herd.away)
+                    way = scene.world.bearing(herd.home, herd.away) or "far side"
+                    return [f"{p.name} tells you where the {plural(name)} go: in {w.away} they leave for grounds to the {way}, and come back after."]
+            scene._learn_ways(sp, "call")
+            return [f"{p.name} teaches you the signs of the {name}: {w.track}, {w.sign}, and its call, {w.call}."
+                    + (f" It breeds in {w.breeds}: keep away from its young then." if sp.temperament != "skittish" else "")]
+    return []
+
+
+def _food_for(scene, sid: str):
+    """Something in your pack this beast eats (ecology.py), or None."""
+    eco = getattr(scene, "eco", None)
+    if eco is None or sid not in eco.ways:
+        return None
+    plants = {i for k, i in eco.ways[sid].eats if k == "plant"}
+    return next((it for it in scene.state.inventory if (it.get("plant") in plants) or
+                 (it["id"] == "material" and str(it.get("mat", "")).removeprefix("m:") in plants)), None)
 
 
 # --- the folk (folk.py): persons with a name, who know some things and believe others ------------------------------
@@ -1458,6 +1600,8 @@ def _talk_to(scene, p) -> Callable[[int], None]:
             scene.write(f"{p.name} hears you out, then turns back to their work." if d else
                         f"{p.name} takes your questions badly, and the whole square watches you go.")
             return
+        for line in teach(scene, p):  # what their role sees of the land (ecology.py)
+            scene.write(line)
         play = scene.saga
         if play is None or play.won() or play.lost():
             scene.write(f"{p.name} talks about the weather, the harvest, the roads. They would value something {p.want}, if you have it.")

@@ -259,7 +259,7 @@ def snapshot(state: RunState, profile=None) -> dict:
     period = now.period
     by_id = {sp.id: sp for sp in species}
     herds = [{"id": h.id, "species": h.species, "home": list(h.home), "count": h.count,
-              "pos": list(cycle.herd_pos(world, h, state.turn)), "awake": cycle.awake(by_id[h.species], period),
+              "pos": list(cycle.herd_pos(world, h, state.turn, clock.season(state.turn, state.event_seed))), "awake": cycle.awake(by_id[h.species], period),
               "killed": f"killed:{h.id}" in state.claimed}
              for h in cycle.place_fauna(world, species)]
     run = state.to_dict()

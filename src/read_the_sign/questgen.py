@@ -157,6 +157,11 @@ class Facts:
         self.species = [s for s in species if s.id != "machine"]
         self.flora = generate_flora(world)
         self.materials = planet_materials(world.seed, self.flora, self.species)
+        from . import ecology
+        from .cycle import place_fauna
+
+        self.eco = ecology.of(world, self.species, self.flora)
+        self.herds = place_fauna(world, self.species)
         self.cost, self.prev = self._walk(world.start)
         self.reach = set(self.cost)
         lms = [lm for lm in world.landmarks.values() if lm.pos in self.reach]
@@ -355,6 +360,12 @@ STORIES = {
     "tomb": ("lorekeeper", "The tombs of {place} have been broken open and the dead lie in the open. The {P} say they walk at night.",
              "The dead of {place} are laid to rest. The {P} sing for them, and sing your name at the end.",
              "The dead of {place} lie unburied. The {P} curse the place and anyone who walks there."),
+    "swarm": ("provider", "The fields of {place} are stripped in a night by swarms of {thing}. The {P} will have nothing to harvest.",
+              "The swarms leave the fields of {place}. What is left of the crop ripens, and the {P} bring it in singing.",
+              "The {thing} take the last of the crop. {place} faces a hungry year."),
+    "migration": ("provider", "The {thing} herds of {place} went to their far grounds and have not come back. The {P} live on them.",
+                  "The {thing} come back over the hill to {place}, and the whole town runs out to count them.",
+                  "The {thing} never come back. The {P} of {place} eat their seed and then their dogs."),
     "drought": ("provider", "No rain has fallen on {place} since the far sun came. The cisterns are mud.",
                 "Water reaches {place} before the last cistern dries. The {P} drink, and then they wash.",
                 "The cisterns of {place} dry out. The {P} leave for the hills."),
@@ -443,6 +454,24 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Dig a deep well", "Vigor", Act("dig", "a well", t.pos), [Need("The rock needs a hard, sharp tool.", have(("hard", 6), ("sharp", 4)))]),
                 Fix("Find the springs the animals know", "Instinct", Act("reach", "the springs", t.pos), [Need("The animals' ways are hidden.", ("know", "safe food"))]),
             ]), "drought", p, place=t.name, P=P)
+        # nature out of balance (ecology.py): a small beast with no hunter left to keep it down; herds that did not come back
+        for sp in [s_ for s_ in f.species if s_.size == "small" and s_.temperament != "aggressive" and set(s_.biomes) & f.near(t.pos, 4)
+                   and f.eco.ways[s_.id].eaten_by][:1]:
+            name = plural(sp.short())
+            add(Problem(("swarm", sp.id, t.name), f"Drive the swarms of {name} from the fields of {t.name}",
+                        f"Swarms of {name} have come down on the fields of {t.name}; they strip them bare in a night.", 0.8, [
+                Fix(f"Ring the fields of {t.name} with snares", "Craft", Act("trap", f"the {name}", t.pos), [Need("Snares want a cord that holds.", have(("fibrous", 5)))]),
+                Fix("Smoke them out of the fields", "Endurance", Act("burn", "the swarms", t.pos), [Need("You need something that burns and stinks.", have(("flammable", 5), ("scented", 4)))]),
+                Fix("Lure them away with something they love more", "Instinct", Act("lure", f"the {name}", t.pos), [Need("Something sweeter than the crop.", have(("scented", 6)))]),
+            ]), "swarm", p, place=t.name, P=P, thing=name)
+        for h in [h_ for h_ in f.herds if h_.away is not None and min(math.dist(h_.home, t.pos), math.dist(h_.away, t.pos)) <= 6][:1]:
+            sp = next(s_ for s_ in f.species if s_.id == h.species)
+            add(Problem(("migration", sp.id, t.name), f"Bring the {plural(sp.short())} back to {t.name}",
+                        f"The {plural(sp.short())} the {P} of {t.name} live on went to their {h.season} grounds, and have not come back.", 0.8, [
+                Fix("Find the herds and drive them home", "Instinct", Act("lead", f"the {plural(sp.short())}", h.away), [Need("You must find where they are.", ("lair", sp.id))]),
+                Fix("Call them home with a herders' horn", "Presence", Act("lead", "the herds", h.away), [Need("A horn needs something that rings.", have(("resonant", 6)))]),
+                Fix(f"Keep {t.name} fed until they come back", "Endurance", Act("bring", "food", t.pos), [Need("Food must be filling.", have(("nutritious", 6)))]),
+            ]), "migration", p, place=t.name, P=P, thing=sp.short())
         if biome in ("swamp", "grassland") and any(w.biome_at(*q) == "swamp" for q in f.near_tiles(t.pos, 3)):
             add(Problem(("marsh", t.name), f"Hold back the marsh from {t.name}", f"The marsh creeps up on {t.name}; the low fields are already mud.", 0.8, [
                 Fix("Soak up the worst of it", "Attention", Act("drain", "the fields", t.pos), [Need("You need something that drinks water.", have(("absorbent", 7)))]),

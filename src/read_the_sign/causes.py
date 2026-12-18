@@ -52,7 +52,7 @@ RUMOURS = {
 FAMILY = {"well": "water", "drought": "water", "fever": "sick", "herd": "sick", "beast": "beast", "nest": "beast", "last": "beast",
           "cold": "cold", "famine": "hunger", "course": "water-land", "marsh": "water-land", "flooded": "old", "dark": "old",
           "machine": "old", "map": "old", "eclipse": "old", "feud": "feud", "wedding": "feud", "rebuild": "feud", "tomb": "feud",
-          "exile": "ways", "tongue": "ways", "bell": "bell", "bridge": "road", "slide": "road"}
+          "exile": "ways", "tongue": "ways", "bell": "bell", "swarm": "hunger", "migration": "hunger", "bridge": "road", "slide": "road"}
 
 
 def plant(pl) -> str:
@@ -569,6 +569,51 @@ class Chains:
                      "lore", "Look for the old lamp-stands round the square", "Perception", t.pos,
                      Fix("Sing them the eclipse song again", "Presence", Act("talk", str(t.name), t.pos),
                          [Need("The song is in their old tongue.", ("know", f"tongue:{p}"))]), short="the forgotten song")]
+
+
+    def c_swarm(self, pr):
+        sp = next((s for s in self.f.species if s.id == pr.key[1]), None)
+        t = self.town(pr.key[2])
+        if sp is None or t is None:
+            return []
+        hunters = [h for h in self.f.species if h.id in self.f.eco.ways[sp.id].eaten_by]
+        if not hunters:
+            return []
+        h = hunters[0]
+        m = self.material_of(h)
+        P = self.P(pr.people)
+        why = f"the {P} have hunted them for their {m.name.split()[-1]}" if m else f"the {P} have hunted them out"
+        return [Link(f"Why are there so many {beast(sp, True)} this year?",
+                     f"The {beast(h, True)} that kept them down have grown few: {why}, and nothing else eats the {beast(sp, True)}.",
+                     "beasts", f"Look for the old grounds of the {beast(h, True)}", "Instinct", self.lair(h) or t.pos,
+                     Fix(f"Make the {P} spare the {beast(h, True)}", "Presence", Act("talk", str(t.name), t.pos),
+                         [Need(f"The {P} must trust you first.", ("trust", pr.people or 0))]), short=f"the {beast(h, True)} hunted out")]
+
+    def c_migration(self, pr):
+        sp = next((s for s in self.f.species if s.id == pr.key[1]), None)
+        t = self.town(pr.key[2])
+        herd = next((h for h in self.f.herds if h.species == pr.key[1] and h.away is not None), None)
+        if sp is None or t is None or herd is None:
+            return []
+        mid = ((herd.home[0] + herd.away[0]) // 2, (herd.home[1] + herd.away[1]) // 2)
+        hunters = [h for h in self.f.hunters if sp.id in self.f.eco.ways[h.id].eats]
+        if hunters:
+            h = hunters[0]
+            return [Link(f"Why have the {beast(sp, True)} not come back?",
+                         f"A {beast(h)} has made its lair on the way the {beast(sp, True)} walk between their grounds; the herds will not pass it.",
+                         "herds", "Walk the herds' way and read what is on it", "Perception", mid,
+                         Fix(f"Drive the {beast(h)} off the herds' way", "Courage", Act("scare", h.short(), mid),
+                             [Need(f"You must find where the {h.short()} lies up.", ("lair", h.id)),
+                              Need("It will not run from anything less than a great noise.", have(("resonant", 5)))]),
+                         [("beast", h.id, str(t.name))], short=f"the {beast(h)} on the herds' way")]
+        road = next((q for q in self.w.roads if math.dist(q, mid) <= 4), None)
+        if road is None:
+            return []
+        return [Link(f"Why have the {beast(sp, True)} not come back?",
+                     f"The road cuts across the way the {beast(sp, True)} walk between their grounds; the carts frighten them, and they will not cross.",
+                     "herds", "Walk the herds' way and read what is on it", "Perception", road,
+                     Fix("Show the herds a way round the road", "Instinct", Act("lead", sp.short(), road),
+                         [Need(f"You must find where the {sp.short()} are now.", ("lair", sp.id))]), short="the road across their way")]
 
 
 def chain(f: Facts, pr, probs: list, r, lair) -> list[Link]:

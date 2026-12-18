@@ -350,6 +350,10 @@ class SagaPlay:
         st = scene.state
         lines: list[str] = []
         for n in self.open_next():
+            if n.key[0] == "lair" and f"den:{n.key[1]}" in st.knowledge:  # found on the land already (ecology.py)
+                st.saga_cleared.append(n.id)
+                lines.append(f"Done: {marks.uncap(n.text)}. You found its ground yourself, reading its signs.")
+                continue
             if n.material:
                 mats = Play.covers(st.inventory, n.key[1:])
                 if mats:
@@ -439,6 +443,9 @@ class SagaPlay:
                     why.append("they know you" if need.key[0] == "trust" else "you know their tongue")
                 continue
             return False, 0, f"first: {marks.uncap(need.text)}"
+        if node.key[0] in ("lair", "past") and f"signs:{node.key[1]}" in scene.state.knowledge:
+            b += 2
+            why.append("you know its signs")
         if node.id == self.saga.goal and not way.root and self.known_causes():
             b += self.known_causes()
             why.append("you know why")
