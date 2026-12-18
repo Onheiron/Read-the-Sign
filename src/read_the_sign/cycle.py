@@ -158,10 +158,35 @@ def degree(margin: int) -> int:
     return 4
 
 
+BODY = ("health", "food", "energy", "attention")  # what a SOLVE can change, told as badges (marks.change)
+
+
+def _body_now(st) -> dict[str, int]:
+    return {"health": st.hp, "food": st.food, "energy": st.energy, "attention": st.attention}
+
+
+def tell_changes(scene) -> None:
+    """Tell, as one line of badges, what has changed in your body since the SOLVE began (`scene._ledger`), and start
+    counting again from here. Outside a SOLVE there is no ledger and nothing is told."""
+    before = getattr(scene, "_ledger", None)
+    if before is None:
+        return
+    now = _body_now(scene.state)
+    told = [marks.change(k, now[k] - before[k]) for k in BODY if now[k] != before[k]]
+    if told:
+        scene.write(" ".join(told))
+    scene._ledger = now
+
+
 def wound(scene, n: int, cause: str) -> int:
-    """Lose health; at zero the run is over."""
+    """Lose health, told as a badge (in a SOLVE with everything else it changed so far); at zero the run is over."""
     st = scene.state
     st.hp -= n
+    if getattr(scene, "_ledger", None) is None:
+        if n:
+            scene.write(marks.change("health", -n))
+    elif st.hp <= 0:  # in a SOLVE the badges come after what happened, but before you fall
+        tell_changes(scene)
     if st.hp <= 0 and not st.over:
         st.hp, st.over = 0, True
         scene.write("It is too much. You fall and do not get up.")
@@ -267,7 +292,12 @@ class EncounterScene(Scene):
             finds_before = len(self.state.pending_finds)
             self.back._slept = 0
             self._degree = 2
-            nxt = self._resolve(o)
+            self.back._ledger = _body_now(self.state)  # what the outcome changes is told as badges after it
+            try:
+                nxt = self._resolve(o)
+                tell_changes(self.back)
+            finally:
+                self.back._ledger = None
             if self.state.hp <= 0 and not self.state.over:
                 wound(self.back, 0, f"Died: {marks.lower(self.enc.title)}.")
             if (len(self.state.pending_finds) == finds_before and not self.state.over
@@ -381,8 +411,6 @@ class Events:
 
     # helpers -----------------------------------------------------------------------
     def hurt(self, n: int, cause: str) -> None:
-        if n:
-            self.s.write(f"(-{n} health)")
         wound(self.s, n, cause)
 
     def lose_item(self, what: str) -> None:
@@ -746,7 +774,7 @@ def starving(scene) -> Encounter:
             st.inventory.remove(item)
             if plant is None or plant.edible:
                 st.food = min(10, st.food + item["food"])
-                scene.write(f"You eat the {items.name(item)}. It stays down. (+{item['food']} food)")
+                scene.write(f"You eat the {items.name(item)}. It stays down.")
                 if plant is not None:
                     pack.learn_plant(st, plant, safe=True, codex=scene.codex)
                 return
@@ -755,7 +783,7 @@ def starving(scene) -> Encounter:
             else:
                 harm = plant.harm + epic(scene, heavy=False) if d == 0 else plant.harm if d == 1 else max(1, plant.harm // 2)
                 st.food = min(10, st.food + 1)
-                scene.write(f"The {items.name(item)} burn in your throat. You retch and shake. (-{harm} health)")
+                scene.write(f"The {items.name(item)} burn in your throat. You retch and shake.")
                 wound(scene, harm, f"Poisoned by {plant.look()} on the road.")
             pack.learn_plant(st, plant, safe=False, codex=scene.codex)
             return
@@ -781,7 +809,7 @@ def starving(scene) -> Encounter:
                              "What you chase turns, and it is bigger than you thought.")
         gain = {2: 2, 3: 4, 4: 6}[d]
         st.food = min(10, st.food + gain)
-        scene.write(f"You bring down something small and eat it half raw. (+{gain} food)")
+        scene.write("You bring down something small and eat it half raw.")
         return
 
     def or_die(resolve):
@@ -821,7 +849,7 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
     if d <= 1 or (not plants and d == 2):
         if d == 0:
             n = epic(scene, heavy=False)
-            scene.write(f"Something under the leaves bites your hand, and the bite swells and burns. (-{n} health)")
+            scene.write("Something under the leaves bites your hand, and the bite swells and burns.")
             st.energy = max(0, st.energy - 1)
             wound(scene, n, "Bitten by something under the leaves, looking for food.")
         else:
@@ -833,19 +861,19 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
         if plants:
             pack.learn_plant(st, plants[0], safe=False, codex=scene.codex)
             scene.write(f"Your nose warns you off the {name_of(plants[0])}: poison. You dig instead, and find roots and grubs "
-                        f"enough to keep you going. (+{n} food)")
+                        f"enough to keep you going.")
         else:
-            scene.write(f"Nothing that grows here is safe, but you dig, and find roots and grubs enough to keep you going. (+{n} food)")
+            scene.write("Nothing that grows here is safe, but you dig, and find roots and grubs enough to keep you going.")
         return
     if (d == 2 or not good) and desperate:
         p = plants[0]
         if p.edible:
             st.food = min(10, st.food + p.food)
-            scene.write(f"Too hungry to wait, you eat some {name_of(p)}. They stay down. (+{p.food} food)")
+            scene.write(f"Too hungry to wait, you eat some {name_of(p)}. They stay down.")
             pack.learn_plant(st, p, safe=True, codex=scene.codex)
         else:
             st.food = min(10, st.food + 1)
-            scene.write(f"Too hungry to wait, you eat some {name_of(p)}. They burn in your throat. (-{p.harm} health)")
+            scene.write(f"Too hungry to wait, you eat some {name_of(p)}. They burn in your throat.")
             pack.learn_plant(st, p, safe=False, codex=scene.codex)
             wound(scene, p.harm, f"Poisoned by {p.look()} on the road.")
         return
@@ -887,7 +915,7 @@ def slope(scene, tile) -> Encounter:
             scene.write("Halfway up the stones give under your feet and you slide back down. Not this way.")
             return
         n = epic(scene, heavy=peak)
-        scene.write(f"A hold breaks. You fall, and hit every rock on the way down. (-{n} health)")
+        scene.write("A hold breaks. You fall, and hit every rock on the way down.")
         wound(scene, n, "Fell from a cliff.")
 
     def round_it(d: int):
@@ -897,7 +925,7 @@ def slope(scene, tile) -> Encounter:
                     "You lose hours along the foot of the rock. There is no easy way up here: you will have to go round.")
         if d == 0:
             n = epic(scene, heavy=False)
-            scene.write(f"Loose stones come down on you while you search. (-{n} health)")
+            scene.write("Loose stones come down on you while you search.")
             wound(scene, n, "Crushed by falling stones.")
 
     rope = items.bonus(st.inventory, "rope")
@@ -918,7 +946,7 @@ def woken(scene, why: str) -> Encounter:
                         marks.cap(what) + " goes, and leaves its tracks behind: you learn its ways.")
             return
         n = epic(scene, heavy=bool(hunters)) if d == 0 else 2 + len(hunters)
-        scene.write(marks.cap(what) + f" is on you before you are fully awake. (-{n} health)")
+        scene.write(marks.cap(what) + " is on you before you are fully awake.")
         wound(scene, n, f"Killed in your sleep by {what}.")
 
     return Encounter("Woken", f"{why} You wake: {what} is moving close.", [
@@ -939,7 +967,7 @@ def exhausted(scene) -> Encounter:
             hunters = [sp for _h, sp, _p in scene.herds_near(scene.pos, 4) if sp.temperament == "aggressive"]
             what = f"A {scene.creature_word(hunters[0])}" if hunters else "Something"
             n = epic(scene)
-            scene.write(f"{what} finds you in the dark. You wake under its weight, and fight it off half-blind. (-{n} health)")
+            scene.write(f"{what} finds you in the dark. You wake under its weight, and fight it off half-blind.")
             wound(scene, n, f"Killed in your sleep by {marks.lower(what)}.")
             if not st.over:
                 scene._sleep_outdoors(2)
@@ -947,7 +975,7 @@ def exhausted(scene) -> Encounter:
         if d == 1:
             st.turn += 8
             scene._slept = 8
-            scene.write("Cold creeps up from the ground and things move around you all night. You hardly close your eyes. (-2 health)")
+            scene.write("Cold creeps up from the ground and things move around you all night. You hardly close your eyes.")
             wound(scene, 2, "Died of cold in the night.")
             if not st.over:
                 scene._sleep_outdoors(3)
@@ -1179,7 +1207,7 @@ def gather(scene, plant) -> Encounter:
                 scene.write(f"The {name} come apart in your hands; nothing worth keeping.")
             else:
                 n = epic(scene, heavy=False)
-                scene.write(f"The {name} sting. Your hands swell and your heart races. (-{n} health)")
+                scene.write(f"The {name} sting. Your hands swell and your heart races.")
                 wound(scene, n, f"Stung to death by {name}.")
             return
         m = materials.of_plant(scene.world.seed, plant)
@@ -1235,7 +1263,7 @@ def build(scene, item_id: str, prop: str, need: int, label: str) -> Encounter:
             if d == 0:
                 st.inventory.remove(mat)
                 n = epic(scene, heavy=False)
-                scene.write(f"It snaps and lays your arm open; the material is ruined. (-{n} health)")
+                scene.write("It snaps and lays your arm open; the material is ruined.")
                 wound(scene, n, "Bled out from a careless cut.")
             return
         st.inventory.remove(mat)
@@ -1263,7 +1291,7 @@ def trade(scene, lm) -> Encounter | None:
         st.turn += ACT_HOURS
         if d <= 1:
             scene.write(f"The {c.name} will not deal with you today." if d else
-                        f"You insult a {c.name} trader without knowing it; his friends walk you out of the market with their fists. (-3 health)")
+                        f"You insult a {c.name} trader without knowing it; his friends walk you out of the market with their fists.")
             if d == 0:
                 wound(scene, 3, f"Beaten to death in the market of {lm.name}.")
             return
@@ -1295,8 +1323,8 @@ def _inspect_or_fall(scene, lm, d: int) -> None:
         scene.write("You find only dust.")
     else:
         n = epic(scene, heavy=lm.kind == "ruin")
-        scene.write(("A wall gives way and comes down on you." if lm.kind == "ruin" else
-                     "You climb the stone for a better look, and fall.") + f" (-{n} health)")
+        scene.write("A wall gives way and comes down on you." if lm.kind == "ruin" else
+                     "You climb the stone for a better look, and fall.")
         wound(scene, n, f"Crushed at {lm.name}." if lm.kind == "ruin" else f"Fell from {lm.name}.")
 
 
@@ -1376,11 +1404,11 @@ def landing(scene) -> Encounter:
     def down(d: int):
         if d == 0:
             n = epic(scene) + 2
-            scene.write(f"The lander hits hard, rolls and breaks open. You come to in the wreck, bleeding. (-{n} health)")
+            scene.write("The lander hits hard, rolls and breaks open. You come to in the wreck, bleeding.")
             wound(scene, n, "Died in the wreck of the lander.")
         elif d == 1:
             wound(scene, 3, "Died in a rough landing.")
-            scene.write("A rough landing: the hull groans, a crate splits open, your head hits the frame. (-3 health)")
+            scene.write("A rough landing: the hull groans, a crate splits open, your head hits the frame.")
         elif d == 2:
             scene.write("The lander settles with a lurch. Nothing broken.")
         else:

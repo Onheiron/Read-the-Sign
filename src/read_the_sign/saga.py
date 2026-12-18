@@ -579,7 +579,7 @@ class SagaPlay:
                 from .cycle import epic
 
                 n = epic(scene, heavy=node.tier == "critical" and node.cycle >= 2)  # the first stage's test only bruises
-                lines.append(f"You come out of it badly hurt. (-{n} health)")
+                lines.append("You come out of it badly hurt.")
                 st.hp -= n
                 if st.hp <= 0:
                     st.hp, st.over = 0, True

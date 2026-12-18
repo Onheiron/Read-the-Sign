@@ -109,10 +109,10 @@ def auto_eat(state: RunState, hungry_at: int = 3) -> list[str]:
             it["uses"] -= 1
             if it["uses"] <= 0:
                 state.inventory.remove(it)
-            out.append(f"On the way you eat some of your rations (+{amount} food).")
+            out.append(f"On the way you eat some of your rations. {marks.change('food', amount)}")
         else:
             state.inventory.remove(it)
-            out.append(f"On the way you eat the {items.name(it)} (+{amount} food).")
+            out.append(f"On the way you eat the {items.name(it)}. {marks.change('food', amount)}")
     return out
 
 

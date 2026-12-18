@@ -451,3 +451,15 @@ def test_a_full_pack_asks_what_to_leave(tmp_path):
     assert sum(1 for i in st.inventory if i["id"] == "rope") == items.capacity(st.inventory) - 1
     # picked up in passing: just left, nothing asked
     assert not pack.add_item(st, g.write, items.make("rope", "common"), ask=False) and not st.overflow
+
+
+def test_changes_to_your_body_are_badges_not_brackets():
+    from read_the_sign.hud_text import layout
+    from read_the_sign.ui.frame import KIND_STYLE
+
+    line = marks.change("health", -3) + " " + marks.change("food", 2)
+    assert marks.plain(line) == "(-3 health) (+2 food)"  # the bot and the plain terminal read it as before
+    text, spans = marks.spans(line)
+    assert "♥ −3 health" in text and "◒ +2 food" in text
+    assert [KIND_STYLE[k] for _s, _e, k, _key in spans] == ["B0", "B3"]  # a loss in red, a gain in green
+    assert "♥ −3 health" in layout([line], 60)[0].text

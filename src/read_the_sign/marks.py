@@ -29,7 +29,9 @@ from collections.abc import Callable
 from typing import Self
 
 OPEN, SEP, CLOSE = "\ue000", "\ue001", "\ue002"
-KINDS = ("plant", "animal", "material", "people", "place", "river", "sky", "land", "direction", "time")
+KINDS = ("plant", "animal", "material", "people", "place", "river", "sky", "land", "direction", "time", "gain", "loss")
+# what a change to your body is drawn with (Carlo, 2026-12-18: "not in brackets, a nice badge with an icon and colours")
+ICONS = {"health": "♥", "food": "◒", "energy": "ϟ", "attention": "◉"}
 BLOCK = "\ue003"
 # how a block line reads where it is not laid out (the bot, the tests, the plain terminal)
 FORMAT = {"trip": "{text}", "step": "  {arg:>6}  {text}", "rest": "  {arg:>6}  {text}", "arrive": "  {arg:>6}  {text}",
@@ -99,7 +101,22 @@ def plain(text: str) -> str:
     text = unblock(text)
     if OPEN not in text:
         return text
-    return _MARK.sub(lambda m: m.group(3), text)
+    return _MARK.sub(_reads, text)
+
+
+def _reads(m: re.Match) -> str:
+    """How a marked word reads plainly: its text; a change to your body as it always read, "(-3 health)"."""
+    if m.group(1) in ("gain", "loss"):
+        what, n = m.group(2).split("=")
+        return f"({n} {what})"
+    return m.group(3)
+
+
+def change(what: str, n: int) -> str:
+    """A change to your body (health, food, energy, attention) as a badge: icon, sign and amount, green for a gain and
+    red for a loss in the HUD; "(+2 food)", "(-3 health)" everywhere else."""
+    sign = "+" if n > 0 else "-"
+    return tag("gain" if n > 0 else "loss", f"{what}={sign}{abs(n)}", f" {ICONS.get(what, '•')} {'+' if n > 0 else '−'}{abs(n)} {what} ")
 
 
 def spans(text: str) -> tuple[str, list[tuple[int, int, str, str]]]:

@@ -29,7 +29,7 @@ CSS = {"b": "font-weight:bold", "d": "opacity:.6", "r": "background:#d8d8d8;colo
 
 
 KIND_STYLE = {"plant": "P", "material": "P", "animal": "A", "people": "U", "place": "L", "river": "L", "sky": "S",
-              "land": "L", "direction": "D", "time": "T"}
+              "land": "L", "direction": "D", "time": "T", "gain": "B3", "loss": "B0"}  # changes to your body: badges
 ANSI["S"], CSS["S"] = "\033[0;1;33m", "color:#f0d060;font-weight:bold"  # suns and moons
 # the map (journal): land by colour, bright where you walked, dim ("X.") where you only saw it
 MAP_STYLES = {"Mo": ("34", "#5a7fd0"), "Mr": ("36", "#6fc6e0"), "Ms": ("33", "#d8c07a"), "Mg": ("32", "#8fd18f"),
