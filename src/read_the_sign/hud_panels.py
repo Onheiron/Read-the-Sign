@@ -489,6 +489,10 @@ def explain(ws, kind: str, key: str) -> tuple[str, str]:
         for star in planet.stars if planet else ():
             if star.name == key:
                 return str(star.name), f"A sun of this world, its light {star.light}. {SUN_KIND[star.kind]}"
+        hole = getattr(planet, "hole", None) if planet else None
+        if hole is not None and hole.name == key:
+            return str(hole.name), ("A black hole far out in the system: a ring of fire round nothing. It gives no light; it bends the stars "
+                                    "round it, and drifts round the sky once a year. Near it, they say, time runs slow.")
         for moon in planet.moons if planet else ():
             if moon.name == key:
                 return str(moon.name), f"A {moon.colour} moon of this world; it goes round in about {round(moon.month_days)} days."

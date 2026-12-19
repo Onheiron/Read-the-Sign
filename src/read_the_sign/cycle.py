@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, deeds, ecology, eras, items, marks, moods, rng, transport, troubles
+from . import clock, deeds, ecology, eras, items, marks, moods, perils, rng, transport, troubles
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -1242,6 +1242,7 @@ NODE_KIND = {"swarm": "food", "migration": "food", "trust": "people", "know": "l
              "smog": "sick", "reactor": "build", "rogue": "lore", "warmachine": "ruin",
              "ore": "build", "lights": "lore", "time": "ruin", "ice": "wild", "message": "lore", "works": "ruin", "cloud": "lore", "crystal": "lore"}
 NODE_KIND.update(troubles.NODE_KIND)  # Carlo (2026-12-19): the troubles of troubles.py
+NODE_KIND.update(perils.NODE_KIND)
 
 
 def _step2(scene, enc: Encounter):

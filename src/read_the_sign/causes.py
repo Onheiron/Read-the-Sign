@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from . import folk, marks
+from . import folk, marks, perils
 from .questgen import CRAFT_GIVES, Act, Facts, Fix, Need, have
 
 plural = marks.plural
@@ -58,6 +58,9 @@ FAMILY = {"well": "water", "drought": "water", "fever": "sick", "herd": "sick", 
           "exile": "ways", "tongue": "ways", "bell": "bell", "swarm": "hunger", "migration": "hunger", "bridge": "road", "slide": "road",
           "smog": "works", "reactor": "works", "rogue": "engine", "warmachine": "war",
           "ore": "old", "lights": "old", "time": "old", "ice": "old", "message": "old", "works": "old", "cloud": "old", "crystal": "old"}
+
+
+FAMILY.update(perils.FAMILY)
 
 
 def plant(pl) -> str:
@@ -136,6 +139,8 @@ class Chains:
     # -- the chain --
     def chain(self, pr) -> list[Link]:
         rule = getattr(self, "c_" + pr.key[0], None)
+        if rule is None and pr.key[0] in perils.CHAINS:  # Carlo's perils (perils.py)
+            rule = lambda pr: perils.CHAINS[pr.key[0]](self, pr)
         links = [lk for lk in (rule(pr) if rule else []) if lk is not None]
         for lk in links:
             if lk.pos is not None and lk.pos not in self.f.reach:  # the signs are where you can walk to

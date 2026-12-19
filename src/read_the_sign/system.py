@@ -154,6 +154,7 @@ class System:
     stars: tuple[alien.Star, ...]
     bodies: tuple[Body, ...]
     language_seed: int
+    hole: alien.Star | None = None  # a black hole far out (alien.make_hole), rarely
 
 
 TRIES = 60  # systems the ship looks at before it picks one with peoples on at least `PEOPLED` of its worlds
@@ -182,6 +183,7 @@ def _system(seed: int, attempt: int) -> System:
     fresh = alien.namer(r, language, (2, 3), 5)
     stars = alien.make_stars(r, fresh)
     light = sum(s.brightness for s in stars if s.kind != "wide")
+    hole = alien.make_hole(rng.stream(seed, "hole", str(attempt)), language)
     age = genesis.star_age(rng.stream(seed, "star-age", str(attempt)), stars[0].colour)
     # the orbits, inside out, each about a third further than the one before; light as at home falls on the third,
     # fourth or fifth, so a system has its mild worlds between the scorched and the frozen ones
@@ -201,9 +203,9 @@ def _system(seed: int, attempt: int) -> System:
         past = genesis.make(index_seed, stars[0].colour, age, round(warmth, 3), size, gravity, moons, round(tilt, 3))
         air = "thin" if past.pressure < 0.5 else "thick" if past.pressure > 2.5 else "normal"
         planet = alien.make_planet(rng.stream(index_seed, "planet"), stars, fresh, moons=moons, year_days=year,
-                                   gravity=gravity, air=air, past=past, tilt=tilt)
+                                   gravity=gravity, air=air, past=past, tilt=tilt, hole=hole)
         bodies.append(Body(seed, i, fresh(), past.kind, round(a / home, 2), size, r.uniform(0, 2 * math.pi), planet, attempt))
-    return System(seed, fresh(), stars, tuple(bodies), language_seed)
+    return System(seed, fresh(), stars, tuple(bodies), language_seed, hole)
 
 
 @lru_cache(maxsize=16)

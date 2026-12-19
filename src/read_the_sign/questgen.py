@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import marks, mysteries, rng, tech, troubles
+from . import marks, mysteries, perils, rng, tech, troubles
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -418,6 +418,7 @@ STORIES = {
                 "The cisterns of {place} dry out. The {P} leave for the hills."),
 }
 STORIES.update(troubles.STORIES)
+STORIES.update(perils.STORIES)  # Carlo (2026-12-19): his own list of perils
 
 
 def _tell(pr: Problem, kind: str, people: int | None = None, **ctx: str) -> Problem:
@@ -459,6 +460,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Dig a new well upstream", "Endurance", Act("dig", "a well", t.pos), [Need("The ground is stone; you need a hard tool.", have(("hard", 6), ("sharp", 3)))]),
             ]), "well", p, place=t.name, P=P)
         troubles.town(f, t, add)  # Carlo (2026-12-19): many more troubles, read from the town, its land and its age
+        perils.town(f, t, add)  # and his own list: wagers, gods, cults, monsters, the trapped, the lost...
         add(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
             Fix("Make a healing draught", "Intellect", Act("bring", "the draught", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
             Fix("Ease the pain of the sick", "Empathy", Act("tend", "the sick", t.pos), [Need("You need something that numbs.", have(("numbing", 5)))]),
@@ -580,6 +582,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Rope a path across the slide", "Agility", Act("build", "a rope path", road[0]), [Need("The rope must be strong and stretch.", have(("fibrous", 5), ("elastic", 4)))]),
                 Fix("Find another way through the slopes", "Instinct", Act("reach", t.name, road[0]), [Need("Only the old ones remember the high paths.", ("know", "the ford"))]),
             ]), "slide", p, place=t.name, P=P)
+    perils.world(f, add)  # the perils of the whole land: sickness on every road, a waking mountain, falling stars and moons
     past = getattr(planet, "genesis", None) if planet is not None else None
     wars = any(s.fallen_to is not None for s in w.settlements)
     for t in f.towns:  # M18: the troubles of a people's age, and of the age they fell from

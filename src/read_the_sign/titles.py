@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
+from . import perils
+
 # tag: (title word, the stats it leans on, the kinds of SOLVE it is about, what it is good for)
 TAGS = {
     "healer": ("Healer", ("Empathy", "Craft", "Intellect", "Calm"), {"sick", "food"}, "sickness, poison, the hurt"),
@@ -63,6 +65,7 @@ TAGS = {
     "oathbreaker": ("Oathbreaker", ("Calm",), set(), "nothing: those you failed remember"),
     "outcast": ("Outcast", ("Stealth",), {"wild"}, "living on the edges"),
 }
+TAGS.update(perils.TAGS)  # Carlo (2026-12-19): the perils' titles (perils.py)
 BAD = {"thief", "liar", "runner", "butcher", "oathbreaker", "outcast"}
 
 

@@ -43,6 +43,8 @@ def system_map(f: Frame, x: int, y: int, w: int, h: int, sysm: System, days: flo
     wide = next((s for s in sysm.stars if s.kind == "wide"), None)
     if wide is not None:  # a far companion, out past the last orbit
         f.put(x + w - 3, y, "✧", STAR_STYLE.get(_colour(wide), "S"))
+    if getattr(sysm, "hole", None) is not None:  # a black hole, out past everything: a ring round nothing
+        f.put(x + 2, y + h - 1, "◯", "a")
     label = None
     for i, b in enumerate(sysm.bodies):
         t = (i + 1.2) / (n + 0.2)

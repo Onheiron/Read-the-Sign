@@ -334,6 +334,8 @@ def _stars(sysm: System) -> str:
     wide = [s for s in sysm.stars if s.kind == "wide"]
     if wide:
         out += f", with the far {wide[0].colour} companion {wide[0].name}"
+    if getattr(sysm, "hole", None) is not None:
+        out += f"; and far out, the black hole {sysm.hole.name}, a ring of fire round nothing"
     return out
 
 

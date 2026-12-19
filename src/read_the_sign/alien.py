@@ -77,11 +77,13 @@ class Star:
     def noon_shift(self, days: float, year: float) -> float:
         if self.kind == "close":
             return self.swing * math.sin(2 * math.pi * (days / self.orbit_days + self.phase))
-        if self.kind == "wide":
+        if self.kind in ("wide", "hole"):
             return (year + self.phase) % 1.0
         return 0.0
 
     def sun(self) -> str:
+        if self.kind == "hole":
+            return f"the black star {self.name}"
         if self.kind == "wide":
             return f"the far sun {self.name}"
         return f"the {self.light} sun {self.name}"
@@ -121,6 +123,7 @@ class Planet:
     weather: str  # this planet's own kind of weather
     liquid: str = "water"  # what its seas, rivers and rain are (genesis.SOLVENTS word)
     genesis: object = field(default=None, compare=False, repr=False)  # its whole past (genesis.Genesis), on a system's planet
+    hole: object = field(default=None, compare=False, repr=False)  # a black hole far out in the system (Star of kind "hole"): no light
 
     @property
     def rain(self) -> str:
@@ -164,6 +167,9 @@ class Planet:
 
     def suns_up(self, turn: int, offset: float = 0.0) -> list[Star]:
         return [s for s in self.stars if self.up(s, turn + 0.5, offset)]
+
+    def hole_up(self, turn: int, offset: float = 0.0) -> bool:
+        return self.hole is not None and self.up(self.hole, turn + 0.5, offset)
 
     def moons_up(self, turn: int) -> list[Moon]:
         d = self.days(turn + 0.5)
@@ -222,6 +228,10 @@ class Planet:
                     parts.append(f"It is night. {cap(names)} {'is' if len(moons) == 1 else 'are'} up.")
                 else:
                     parts.append(r.choice(["It is a black night, without a moon.", "Night has fallen; you can barely see."]))
+            if self.hole_up(turn, offset) and weather in ("clear", "cloudy"):  # a hole in the sky, ringed with fire
+                parts.append(r.choice([f"Low in the sky hangs {self.hole.sun()}: a round of nothing in a ring of fire, the stars round it bent out of place.",
+                                       f"Where {self.hole.sun()} stands, the stars are pulled into arcs round a black eye.",
+                                       f"{cap(self.hole.sun())} is up: a thin ring of light round a dark that swallows everything behind it."]))
         return " ".join(parts)
 
     def air_sentence(self, r: random.Random) -> str:
@@ -247,6 +257,9 @@ class Planet:
             else:
                 lines.append(f"{st.name}, a far {st.light} sun, drifts around the sky once a year: for part of the year "
                              "it lights the night.")
+        if self.hole is not None:
+            lines.append(f"{self.hole.name}, a black hole, circles far out: a ring of fire round nothing. It gives no light, but it bends "
+                         "the stars round it, and near it time runs slow.")
         lines.append(f"A day lasts {self.day_hours} hours; a year, {self.year_days} days. "
                      + ("The axis is steep: long summer days, long winter nights." if self.tilt > 0.6 else
                         "The axis is nearly upright: the seasons are mild." if self.tilt < 0.25 else "The seasons are moderate."))
@@ -300,8 +313,18 @@ def make_stars(r: random.Random, fresh_name) -> tuple[Star, ...]:
     return tuple(stars)
 
 
+HOLE_CHANCE = 0.07  # Carlo (2026-12-19): now and then a system has a black hole
+
+
+def make_hole(r: random.Random, language) -> Star | None:
+    """A black hole far out in a system, rarely: its own stream and its own name, so the rest of a system stays as it was."""
+    if r.random() >= HOLE_CHANCE:
+        return None
+    return Star(namer(r, language, (2, 3), 5)(), "black", "no", 0.0, "hole", phase=r.random())
+
+
 def make_planet(r: random.Random, stars: tuple[Star, ...], fresh_name, moons: int | None = None, year_days: int | None = None,
-                gravity: float | None = None, air: str | None = None, past=None, tilt: float | None = None) -> Planet:
+                gravity: float | None = None, air: str | None = None, past=None, tilt: float | None = None, hole=None) -> Planet:
     """A planet under `stars`; what a star system fixes (moons, year, gravity, air) can be given. With `past`
     (genesis.Genesis) its sky, smell, seas, rocks and weather are those its history made."""
     day = r.randint(16, 40)
@@ -316,7 +339,7 @@ def make_planet(r: random.Random, stars: tuple[Star, ...], fresh_name, moons: in
         sky, smell, sea, weather = genesis.sky_of(past, r), genesis.smell_of(past, r), genesis.sea_of(past), genesis.weather_of(past, r)
         return Planet(stars=stars, moons=made, day_hours=day, year_days=year_days or 30, tilt=rolled_tilt if tilt is None else tilt,
                       gravity=gravity or 1.0, air=air or "normal", sky=sky, smell=smell, sound=r.choice(SOUNDS), sand=r.choice(SANDS),
-                      rock=r.choice(ROCKS), sea=sea, weather=weather, liquid=past.liquid_word(), genesis=past)
+                      rock=r.choice(ROCKS), sea=sea, weather=weather, liquid=past.liquid_word(), genesis=past, hole=hole)
     return Planet(
         stars=stars,
         moons=made,

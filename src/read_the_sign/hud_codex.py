@@ -116,6 +116,9 @@ def entries(ws) -> dict[str, list[Entry]]:
         for star in planet.stars:
             _t, text = explain(ws, "sky", str(star.name))
             out["Sky and air"].append(Entry(f"sky:{star.name!s}", "Sky and air", str(star.name), [("☀", "S")], "a sun", text))
+        if getattr(planet, "hole", None) is not None:
+            _t, text = explain(ws, "sky", str(planet.hole.name))
+            out["Sky and air"].append(Entry(f"sky:{planet.hole.name!s}", "Sky and air", str(planet.hole.name), [("◯", "a")], "a black hole", text))
         for moon in planet.moons:
             _t, text = explain(ws, "sky", str(moon.name))
             out["Sky and air"].append(Entry(f"sky:{moon.name!s}", "Sky and air", str(moon.name), [("☾", "t")], "a moon", text))
