@@ -1,0 +1,1583 @@
+M23 playtest: site 61838:2:0, first landing. Quest: an outlaw who moves every 30 hours (roam).
+The bot asks in towns, finds fresh tracks, catches them on day 7: Tracker of Waenepib.
+
+READ THE SIGN
+Planet seed 7547690717036603291, event seed 1452829332805701258.
+
+== CRADLE ==
+[Above Theiqleiseik, on Meuwae]
+Your ship hangs in orbit above Theiqleiseik, on the planet Meuwae.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Rasgeiwaq are short and round, with a coat of blue-black bristles and a high, domed head. They are sharp-minded, quick to sense danger and keen-nosed, but cold to others and easily distracted.
+- The Aepae are long and lithe, with smooth violet skin and a head that stays still while the eyes move. They are patient and watchful, quick and commanding, but timid and dull of smell.
+  1. Become one of the Rasgeiwaq
+  2. Become one of the Aepae
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Theiqleiseik, on Meuwae]
+You will walk among the Rasgeiwaq. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Eiqsaw: able to smell rain a day away, with a sixth sense for danger, brilliant and never forgetting a face or a word
+  2. Aiwyuq: able to smell rain a day away, cold to others, light in the shoulder and short of breath on a climb
+  3. Eiskeis: tireless, with a deep chest, with a sixth sense for danger, brilliant and light in the shoulder
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Theiqleiseik:
+  Sun: Iteme, amber.
+  A day lasts 29 hours; a year, 23 days. The axis is steep: long summer days, long winter nights.
+  Moons: Aifaiw (blue), Aeshioshim (green), Qoatiqom (gold).
+  Gravity 1.5, heavy. The air is thick; the sky is ochre.
+
+== MOVE ==
+The lander drops out of orbit toward Theiqleiseik.
+You carry a ration pack from the ship. It will not last long.
+The outlaw Khiqaewlin and their band rob the roads round Waenepib, and never camp twice in one place.
+Webe, the mayor of Waenepib finds you.
+The outlaw Khiqaewlin robs the roads round Waenepib and never sleeps two nights in one camp.
+New goal: Bring the outlaw Khiqaewlin to justice.
+Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up. Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue. Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first. Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+  Find something stretchy and tough-fibred, to take them asleep in their camp. Word is that you could gather black scale-weed pods in the hills; anything like it will do.
+The lander's scanner picks up more:
+  A place in the forest to the southwest has to do with the way on; you do not know how far.
+  The town of Waenepib to the southwest has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under an ochre sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, poor odds]
+  3. Leave it to the autopilot [Luck, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Perception roll 10: neutral)
+The lander settles with a lurch. Nothing broken.
+
+== LOOT ==
+[Find: common]
+You go through the lander's stores before you set out. You find Tool: worn coil of rope (+12% on steep climbs), Discovery: the charts mark the ruin of Hikaiqaik to the northwest (not how far, nor the way) and Tool: worn bedroll (+2 energy when sleeping outdoors). Take one thing, or nothing.
+  1. Take: [common] Tool: worn coil of rope (+12% on steep climbs)
+  2. Take: [common] Discovery: the charts mark the ruin of Hikaiqaik to the northwest (not how far, nor the way)
+  3. Take: [common] Tool: worn bedroll (+2 energy when sleeping outdoors)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the worn coil of rope.
+
+== CHOOSE ==
+[Day 1, hour 10 of 29, autumn, mild | Eiqsaw | Health 15/15 | Attention 3/3 | fed, rested | 60 days left]
+You stand among biwthaiq trees. Here and there you see wuquk clover. The amber sun Iteme hangs in a ochre sky. It is autumn. The biwthaiq trees have opened wide to the light. The air smells of hot metal, and all around there is a low hum that never stops. Your limbs feel heavy; every step costs more than it should. Close by, more biwthaiq trees spread to the east, and pale chalky hills loom to the southwest. Beyond that, pale chalky mountains stand to the north and the west, and qais vines stretch to the south.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+  Find something stretchy and tough-fibred, to take them asleep in their camp. Word is that you could gather black scale-weed pods in the hills; anything like it will do.
+  1. ↙ Reach the hills (about 5h)
+  2. ↑ Climb the mountains (about 9h)
+  3. ← Climb the mountains (about 10h)
+  4. ↓ Walk into the qais vines (about 9h)
+  5. ↗ Walk on that way (about 4h)
+  6. → Go deeper into the biwthaiq trees (about 4h)
+  7. ↘ Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the hills (rush).
+    0:00  West, across the forest (1h 46m). You lose sight of anything you know: you are no longer sure where you are.
+    1:46  Southwest, across the hills (2h 19m).
+    4:05  You reach the hills. In all, 4h 05m. You had thought it would take about 3.5h.
+[Day 1, hour 14 of 29, autumn, cool | Eiqsaw | Health 15/15 | Attention 3/3 | fed, rested | 60 days left]
+Pale chalky stone breaks through the ground here, between clumps of sawiq reeds. Between them grow eiqeik moss. The amber sun Iteme hangs in a ochre sky. The sawiq reeds have opened wide to the light. Far to the south, pylons stride across the land toward Waenepib, their wires singing. Nearby, pale chalky mountains rise to the north and the south, biwthaiq trees stretch to the east, and pale chalky hills stand to the southeast and the southwest. A little further, qais vines stretch to the southeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather eiqeik moss
+  2. Gather sawiq reeds
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[The sawiq reeds]
+You look the sawiq reeds over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 15: success)
+You pack the sawiq reeds veins: pigmented 8, toxic 8, waterproof 6.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5), Food: bundle of eiqeik moss (+5 food, unknown) and Discovery: whether the sawiq reeds are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  2. Take: [uncommon] Food: bundle of eiqeik moss (+5 food, unknown)
+  3. Take: [common] Discovery: whether the sawiq reeds are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the eiqeik moss husks.
+
+== CHOOSE ==
+[Day 1, hour 17 of 29, autumn, cool | Eiqsaw | Health 15/15 | Attention 3/3 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+  Find something stretchy and tough-fibred, to take them asleep in their camp. Word is that you could gather black scale-weed pods in the hills; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think.
+  1. ↗ Go back to the biwthaiq trees (about 4h)
+  2. ↑ Climb the mountains (about 6h)
+  3. ↓ Climb the mountains (about 12h)
+  4. → Enter the biwthaiq trees (about 9h)
+  5. ↘ Walk into the qais vines (about 6h)
+  6. ↙ Reach the hills (about 8h)
+  7. ← Walk on that way (about 11h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the hills (stroll).
+    0:00  Southwest, across the hills (4h 18m). You see sawiq reeds, eiqguk weed, thas bushes, hasqaq bushes.
+    4:18  Southwest, across the hills (4h 18m).
+    8:36  You reach the hills. In all, 8h 36m. You had thought it would take about 11h.
+[Day 1, hour 26 of 29, autumn, freezing | Eiqsaw | Health 15/15 | Attention 3/3 | fed, rested | 60 days left]
+The sawiq reeds are dark shapes around you. It is a black night, without a moon. The sawiq reeds have curled tight against the frost. Far off, the lights of a town pulse slowly, like breathing. Close by, pale chalky mountains stand to the north, the southeast and the west, their ridges sharp against the sky, and pale chalky hills stand to the east and the south. A short walk away, a plain of qais vines lies to the east, biwthaiq trees stretch to the northeast, and gaw sponges stretch to the south.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather sawiq reeds
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[The sawiq reeds]
+You look the sawiq reeds over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 7: failure)
+The sawiq reeds come apart in your hands; nothing worth keeping.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the sawiq reeds are safe to eat, Material: sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5) and Food: handful of sawiq reeds (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the sawiq reeds are safe to eat
+  2. Take: [common] Material: sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  3. Take: [common] Food: handful of sawiq reeds (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the sawiq reeds veins.
+
+== CHOOSE ==
+[Day 2, hour 0 of 29, autumn, freezing | Eiqsaw | Health 15/15 | Attention 3/3 | fed, tired | 60 days left]
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+  Find something stretchy and tough-fibred, to take them asleep in their camp. Word is that you could gather black scale-weed pods in the hills; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think.
+  1. ↗ Go back to the hills (about 7h)
+  2. ↑ Climb the mountains (about 7h)
+  3. ← Climb the mountains [they look covered in eiwleik lichen] (about 4h)
+  4. ↘ Climb the mountains (about 16h)
+  5. → Walk into the qais vines (about 11h)
+  6. ↓ Enter the gaw sponges (about 7h)
+  7. ↗ Enter the biwthaiq trees (about 12h)
+  8. ↙ Walk on that way (about 11h)
+  9. ↖ Walk on that way (about 20h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 11h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 22h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the mountains (walk).
+    0:00  Southeast, across the hills (3h 19m). You see eiqguk weed, sawiq reeds, hasqaq bushes, thaiq cacti in fruit.
+    3:19  You stop: something off the path catches your eye. In all, 3h 19m.
+[Day 2, hour 3 of 29, autumn, cold | Eiqsaw | Health 15/15 | Attention 3/3 | fed, tired | 60 days left]
+You feel your way through eiqguk weed in the dark. It is night. The blue moon Aifaiw is up. The eiqguk weed have folded shut for the night. Lights move along a line to the south: carts with lamps, all running to Waenepib. Far off, the lights of a town pulse slowly, like breathing. Around you, pale chalky mountains rise to the southeast, the southwest and the northwest, and pale chalky hills stand to the east and the south. A short walk away, a wood of biwthaiq trees stretches to the northeast, qais vines stretch to the northeast, and a wood of gaw sponges stretches to the south.
+
+== SOLVE ==
+[Something off the path]
+Something catches the light a little way off the path.
+  1. Search for it (2h) [Perception, poor odds]
+  2. Leave it
+  3. Save
+  4. Save and quit
+> 2
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Food: sack of eiqguk weed (+18 food, unknown), Food: basket of eiqguk weed (+12 food, unknown) and Discovery: whether the eiqguk weed are safe to eat. Take one thing, or nothing.
+  1. Take: [epic] Food: sack of eiqguk weed (+18 food, unknown)
+  2. Take: [rare] Food: basket of eiqguk weed (+12 food, unknown)
+  3. Take: [rare] Discovery: whether the eiqguk weed are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 2, hour 3 of 29, autumn, cold | Eiqsaw | Health 15/15 | Attention 3/3 | fed, tired | 60 days left]
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+  Find something stretchy and tough-fibred, to take them asleep in their camp. Word is that you could gather black scale-weed pods in the hills; anything like it will do.
+You are not sure where you are: the hills, somewhere within 4h of where you think.
+  1. ↖ Go back to the hills (about 3.5h)
+  2. ↖ Climb the mountains (about 6h)
+  3. ↘ Climb the mountains (about 7h)
+  4. ↙ Climb the mountains (about 20h)
+  5. ↗ Walk into the qais vines (about 12h)
+  6. ↓ Enter the gaw sponges (about 9h)
+  7. ↗ Enter the biwthaiq trees (about 11h)
+  8. ↑ Walk on that way (about 4h)
+  9. → Reach the hills (about 7h)
+  10. ← Walk on that way (about 9h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the qais vines]
+How do you go to the qais vines?
+  1. Rush (about 8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 16h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the qais vines (walk).
+    0:00  Northeast, across the hills (3h 19m). You see eiqguk weed, sawiq reeds, hasqaq bushes, eiqthiw cacti.
+    3:19  Spent, you lie down in the lee of a rock.
+    9:19  You stop: while you slept, something came. In all, 9h 19m (3h 19m on foot, 6h resting).
+[Day 2, hour 12 of 29, autumn, cool | Eiqsaw | Health 15/14 | Attention 3/3 | hungry, rested | 59 days left]
+The ground tilts under you: pale chalky stone, loose and sharp, with eiqguk weed in the cracks. Between them grow eiqeik moss. Amber light from Iteme lies over everything. The eiqguk weed have opened wide to the light. Close by, pale chalky mountains loom to the north and the south, and a wood of biwthaiq trees spreads to the northeast. In the distance, a lone pale chalky peak rises to the west.
+
+== SOLVE ==
+[Woken]
+You sleep 6 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, poor odds]
+  2. Slip away [Stealth, poor odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Calm roll 16: success)
+You drive something off into the dark, and sleep no more that night.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5), Food: bundle of eiqeik moss (+5 food, unknown) and Food: handful of eiqeik moss (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5) - could help to take them asleep in their camp
+  2. Take: [uncommon] Food: bundle of eiqeik moss (+5 food, unknown)
+  3. Take: [common] Food: handful of eiqeik moss (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the eiqguk weed pods.
+
+== CHOOSE ==
+[Day 2, hour 12 of 29, autumn, cool | Eiqsaw | Health 14/14 | Attention 3/3 | hungry, rested | 59 days left]
+Done: find something stretchy and tough-fibred. The eiqguk weed pods in your pack will do to take them asleep in their camp.
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the hills, somewhere within 6h of where you think.
+  1. ↙ Go back to the hills (about 7h)
+  2. ↓ Climb the mountains (about 12h)
+  3. ↑ Climb the mountains (about 18h)
+  4. ← Climb the peak (about 28h)
+  5. ↗ Enter the biwthaiq trees (about 5h)
+  6. → Walk on that way (about 7h)
+  7. ↘ Walk on that way (about 10h)
+  8. ↖ Walk on that way (about 12h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 5/6, food bag 1/6 | hungry, rested | Health 14]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - worn coil of rope (+12% on steep climbs)
+  - sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  - eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  - sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  - eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the worn coil of rope
+  4. Throw away the sawiq reeds veins
+  5. Throw away the eiqeik moss husks
+  6. Throw away the sawiq reeds veins
+  7. Throw away the eiqguk weed pods
+  8. Close the pack
+  9. Save
+  10. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 5/6, food bag 1/6 | fed, rested | Health 14]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - worn coil of rope (+12% on steep climbs)
+  - sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  - eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  - sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  - eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the worn coil of rope
+  4. Throw away the sawiq reeds veins
+  5. Throw away the eiqeik moss husks
+  6. Throw away the sawiq reeds veins
+  7. Throw away the eiqguk weed pods
+  8. Close the pack
+  9. Save
+  10. Save and quit
+> 8
+
+== CHOOSE ==
+[Day 2, hour 12 of 29, autumn, cool | Eiqsaw | Health 14/15 | Attention 3/3 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the hills, somewhere within 6h of where you think.
+  1. ↙ Go back to the hills (about 7h)
+  2. ↓ Climb the mountains (about 12h)
+  3. ↑ Climb the mountains (about 18h)
+  4. ← Climb the peak (about 28h)
+  5. ↗ Enter the biwthaiq trees (about 5h)
+  6. → Walk on that way (about 7h)
+  7. ↘ Walk on that way (about 10h)
+  8. ↖ Walk on that way (about 12h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the southeast (hunt).
+    0:00  Southeast, across the hills (3h 19m). You see eiqguk weed, sawiq reeds, hasqaq bushes, eiqthiw cacti.
+    3:19  Southeast, across the hills (4h 36m).
+    7:54  You reach the land to the southeast. In all, 7h 54m. You had thought it would take about 10h.
+[Day 2, hour 20 of 29, autumn, cold | Eiqsaw | Health 14/15 | Attention 3/3 | fed, rested | 59 days left]
+The ground tilts under you: pale chalky stone, loose and sharp, with eiqguk weed in the cracks. Between them grow eiqeik moss. The amber sun Iteme is setting, and the ochre sky burns at the edges. The eiqguk weed are half-open under the grey light. Something flies over Zuqize to the south, too fast and too straight for a bird. A mast stands in the hills, blinking to itself. Around you, gaw sponges spread to the east and the south, and pale chalky hills loom to the south. A little further, pale chalky mountains stand to the northwest, and biwthaiq trees spread to the north.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather eiqeik moss
+  3. Gather eiqguk weed
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[The eiqguk weed]
+You look the eiqguk weed over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 11: neutral)
+You pack the eiqguk weed pods: fibrous 7, numbing 7, toxic 6.
+You are getting tired.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: bundle of eiqguk weed (+8 food, unknown), Discovery: whether the eiqguk weed are safe to eat and Food: handful of eiqguk weed (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of eiqguk weed (+8 food, unknown)
+  2. Take: [common] Discovery: whether the eiqguk weed are safe to eat
+  3. Take: [common] Food: handful of eiqguk weed (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 2, hour 23 of 29, autumn, freezing | Eiqsaw | Health 14/15 | Attention 3/3 | fed, tired | 59 days left]
+Around you, nothing has changed. It is night. The green moon Aeshioshim is up. The eiqguk weed have curled tight against the frost.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the hills, somewhere within 6h of where you think.
+  1. ↖ Go back to the hills (about 11h)
+  2. ↖ Climb the mountains (about 18h)
+  3. → Enter the gaw sponges (about 2h)
+  4. ↑ Enter the biwthaiq trees (about 9h)
+  5. ↗ Walk on that way (about 20h)
+  6. ↘ Walk on that way (about 7h)
+  7. ↓ Reach the hills (about 4h)
+  8. ↙ Walk on that way (about 14h)
+  9. ← Walk on that way (about 11h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 10h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 20h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  South, across the hills (2h 20m). You see eiqguk weed, sawiq reeds, hasqaq bushes, eiqthiw cacti.
+    2:20  Southwest, across the hills (4h 36m).
+    6:56  Spent, you lie down in the lee of a rock and sleep 9 hours. (9h)
+   15:56  West, across the hills (2h 20m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food)
+   18:17  You reach the land to the southwest. In all, 18h 17m (9h 17m on foot, 9h resting). You had thought it would take about 14h.
+[Day 3, hour 12 of 29, autumn, cold | Eiqsaw | Health 14/15 | Attention 3/3 | fed, rested | 58 days left]
+Pale chalky stone breaks through the ground here, between clumps of eiqguk weed. Here and there you see eiqeik moss. The ochre sky is hidden behind cloud. The eiqguk weed are half-open under the grey light. Something flies over Zuqize to the south, too fast and too straight for a bird. Close by, gaw sponges stretch to the southeast and the west, and pale chalky hills rise to the east and the southwest. Beyond that, pale chalky mountains stand to the northwest. On the horizon, figures on the road are walking in single file to the south, and a paved road under humming wires leads away to the south.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather eiqeik moss
+  3. Gather eiqguk weed
+  4. Save
+  5. Save and quit
+> 2
+
+== SOLVE ==
+[The eiqeik moss]
+You look the eiqeik moss over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 16: success)
+Your pack is full: keep the eiqeik moss husks, or leave it?
+
+[Your pack is full]
+You found: eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the eiqeik moss husks here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  4. Take it, leave the eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  5. Take it, leave the eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  6. Save
+  7. Save and quit
+> 1
+You leave the eiqeik moss husks where you found it.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5), Food: handful of eiqeik moss (+3 food, unknown) and Discovery: whether the eiqguk weed are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  2. Take: [common] Food: handful of eiqeik moss (+3 food, unknown)
+  3. Take: [common] Discovery: whether the eiqguk weed are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the eiqeik moss husks, or leave it?
+
+[Your pack is full]
+You found: eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the eiqeik moss husks here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  4. Take it, leave the eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  5. Take it, leave the eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  6. Save
+  7. Save and quit
+> 1
+You leave the eiqeik moss husks where you found it.
+
+== CHOOSE ==
+[Day 3, hour 15 of 29, winter, cold | Eiqsaw | Health 14/15 | Attention 3/3 | fed, rested | 58 days left]
+Around you, nothing has changed. The ochre sky is hidden behind cloud. It is winter.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the hills, somewhere within 10h of where you think.
+  1. ↗ Go back to the hills (about 3h)
+  2. ↓ Go to the road (about 26h)
+  3. ↖ Climb the mountains (about 10h)
+  4. ← Enter the gaw sponges (about 11h)
+  5. ↘ Enter the gaw sponges (about 8h)
+  6. ↑ Walk on that way (about 14h)
+  7. → Reach the hills [they look covered in eiqguk weed] (about 11h)
+  8. ↙ Reach the hills (about 16h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the hills (stroll).
+    0:00  West, across the hills (3h 03m). You see eiqguk weed died back, sawiq reeds died back, hasqaq bushes died back, eiqthiw cacti died back.
+    3:03  West, across the forest (3h 17m).
+    6:19  Southwest, across the forest (4h 38m). You cross prints you do not know and scratched trunks and old bones: the ground of ruseiqs.
+   10:57  West, across the forest (3h 17m). You are getting tired.
+   14:14  Spent, you lie down under the trees and sleep 7 hours. (7h)
+   21:14  You stop: you wake from a dream. In all, 21h 14m (14h 14m on foot, 7h resting).
+[Day 4, hour 7 of 29, winter, cold | Eiqsaw | Health 14/15 | Attention 3/3 | fed, rested | 57 days left]
+Biwthaiq trees crowd around you. Here and there you see wuquk clover. The amber sun Iteme is rising, and the ochre sky burns at the edges. The biwthaiq trees are half-open under the grey light. Close by, a wood of gaw sponges spreads to the east and the south, and pale chalky hills loom to the north and the west.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, good odds]
+  2. Follow where it leads [Instinct, good odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 1: failure)
+It slips away as you wake, and leaves you tired and afraid.
+(-1 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the biwthaiq trees are safe to eat, Food: handful of biwthaiq trees (+5 food, unknown) and Material: biwthaiq trees husks (flammable 6, toxic 6, waterproof 5, healing 5, pigmented 5). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the biwthaiq trees are safe to eat
+  2. Take: [common] Food: handful of biwthaiq trees (+5 food, unknown)
+  3. Take: [common] Material: biwthaiq trees husks (flammable 6, toxic 6, waterproof 5, healing 5, pigmented 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the biwthaiq trees husks, or leave it?
+
+[Your pack is full]
+You found: biwthaiq trees husks (flammable 6, toxic 6, waterproof 5, healing 5, pigmented 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the biwthaiq trees husks here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  4. Take it, leave the eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  5. Take it, leave the eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  6. Save
+  7. Save and quit
+> 1
+You leave the biwthaiq trees husks where you found it.
+
+== CHOOSE ==
+[Day 4, hour 7 of 29, winter, cold | Eiqsaw | Health 14/15 | Attention 3/3 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the biwthaiq trees, somewhere within 12h of where you think.
+  1. → Go back to the hills (about 7h)
+  2. ↑ Reach the hills (about 7h)
+  3. ← Reach the hills (about 2.5h)
+  4. ↗ Walk on that way (about 4h)
+  5. ↘ Walk on that way (about 12h)
+  6. ↓ Enter the gaw sponges (about 5h)
+  7. ↙ Walk on that way (about 4h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the hills (forage).
+    0:00  East, across the forest (3h 32m). Your stomach growls. You need to eat soon. You take some gaw sponges along. You take some biwthaiq trees along. You take some wuquk clover along. You take some haikhus grass along. You see gaw sponges, biwthaiq trees, wuquk clover, haikhus grass. You cross prints you do not know and scratched trunks and old bones: the ground of ruseiqs.
+    3:32  You stop: a ruseiq stops you. In all, 3h 32m.
+[Day 4, hour 11 of 29, winter, cold | Eiqsaw | Health 14/14 | Attention 3/3 | hungry, rested | 57 days left]
+Gaw sponges crowd around you. Between them grow wuquk clover. The ochre sky is hidden behind cloud. The gaw sponges are half-open under the grey light. The towers of Waenepib stand to the south, glass catching the light. Something small and quick flies over you, turns, and comes back for a second look. Close by, more gaw sponges spread to the east and the south, and pale chalky hills loom to the northeast and the southwest. A short walk away, pale chalky mountains stand to the northwest.
+
+== SOLVE ==
+[A ruseiq]
+A medium ruseiq with black plates stands to the north, and it has seen something move. It is hungry and it is not afraid.
+  1. Fight it
+  2. Slip away through cover [Stealth, poor odds]
+  3. Stand tall and make noise [Courage, poor odds]
+  4. Save
+  5. Save and quit
+> 2
+(Stealth roll 7: failure)
+A stone turns under your foot. The ruseiq has you.
+The ruseiq lunges at you!
+The ruseiq hits you.
+(-3 health)
+
+[Fight | Eiqsaw | Health 11/14]
+You face a medium ruseiq. It looks unhurt. You are lightly hurt.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, poor odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 1
+You hit the ruseiq.
+The ruseiq hits you.
+
+[Fight | Eiqsaw | Health 8/14]
+You face a medium ruseiq. It looks lightly hurt. You are wounded.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, poor odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 1
+You hit the ruseiq.
+The ruseiq misses.
+
+[Fight | Eiqsaw | Health 8/14]
+You face a medium ruseiq. It looks wounded. You are wounded.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, even odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 1
+You hit the ruseiq.
+The ruseiq hits you.
+
+[Fight | Eiqsaw | Health 5/14]
+You face a medium ruseiq. It looks wounded. You are wounded.
+You are badly hurt. Running or driving it off may be wiser than another blow.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, even odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 4
+You try to run, but it cuts you off. Next time you will know where the gap is.
+The ruseiq hits you.
+
+[Fight | Eiqsaw | Health 2/14]
+You face a medium ruseiq. It looks wounded. You are badly wounded.
+You are badly hurt. Running or driving it off may be wiser than another blow.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, even odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 4
+You break away and run until it stops following.
+
+== CHOOSE ==
+[Day 4, hour 12 of 29, winter, cold | Eiqsaw | Health 2/14 | Attention 3/3 | hungry, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the gaw sponges, somewhere within 12h of where you think.
+  1. ← Go back to the biwthaiq trees (about 5h)
+  2. ↙ Reach the hills (about 3h)
+  3. ↗ Reach the hills (about 3.5h)
+  4. ↖ Climb the mountains (about 3.5h)
+  5. ↑ Walk on that way (about 9h)
+  6. → Go deeper into the gaw sponges (about 4h)
+  7. ↘ Walk on that way (about 11h)
+  8. ↓ Go deeper into the gaw sponges (about 1h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 4/6 | hungry, rested | Health 2]
+In your pack:
+  - worn coil of rope (+12% on steep climbs)
+  - sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  - eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  - sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  - eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  - eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  - handful of gaw sponges (+3 food, unknown)
+  - handful of biwthaiq trees (+5 food, unknown)
+  - handful of wuquk clover (+4 food, unknown)
+  - handful of haikhus grass (+4 food, unknown)
+Your purse: an empty purse.
+  1. Eat the handful of gaw sponges
+  2. Eat the handful of biwthaiq trees
+  3. Eat the handful of wuquk clover
+  4. Eat the handful of haikhus grass
+  5. Throw away the worn coil of rope
+  6. Throw away the sawiq reeds veins
+  7. Throw away the eiqeik moss husks
+  8. Throw away the sawiq reeds veins
+  9. Throw away the eiqguk weed pods
+  10. Throw away the eiqguk weed pods
+  11. Throw away the handful of gaw sponges
+  12. Throw away the handful of biwthaiq trees
+  13. Throw away the handful of wuquk clover
+  14. Throw away the handful of haikhus grass
+  15. Close the pack
+  16. Save
+  17. Save and quit
+> 15
+
+== CHOOSE ==
+[Day 4, hour 12 of 29, winter, cold | Eiqsaw | Health 2/14 | Attention 3/3 | hungry, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the gaw sponges, somewhere within 12h of where you think.
+  1. ← Go back to the biwthaiq trees (about 5h)
+  2. ↙ Reach the hills (about 3h)
+  3. ↗ Reach the hills (about 3.5h)
+  4. ↖ Climb the mountains (about 3.5h)
+  5. ↑ Walk on that way (about 9h)
+  6. → Go deeper into the gaw sponges (about 4h)
+  7. ↘ Walk on that way (about 11h)
+  8. ↓ Go deeper into the gaw sponges (about 1h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the gaw sponges]
+How do you go to the gaw sponges?
+  1. Rush (about 1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 1h): as you always do
+  3. Stroll (about 1.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 1.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 1h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the gaw sponges (crawl).
+    0:00  South, across the forest (4h 32m). Hungry, but all the food you carry is food you are not sure of. You leave it be. You see gaw sponges, eiqqik fungi, wuquk clover, haikhus grass. You cross prints you do not know and scratched trunks and old bones: the ground of ruseiqs.
+    4:32  South, across the forest (4h 32m). Hungry, but all the food you carry is food you are not sure of. You leave it be.
+    9:04  You reach the gaw sponges. In all, 9h 04m. You had thought it would take about 2h.
+[Day 4, hour 21 of 29, winter, cold | Eiqsaw | Health 2/14 | Attention 3/3 | hungry, rested | 56 days left]
+The gaw sponges are dark shapes around you. It is a black night, without a moon. The gaw sponges have folded shut for the night. To the southwest Waenepib is a lake of light on the horizon; the stars are fewer over it. You can make out nothing further from here.
+
+== SOLVE ==
+[Gaw sponges]
+What do you do here?
+  1. Gather gaw sponges: they could help to filter the water of Waenepib
+  2. Work on what you carry
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of gaw sponges [Smell, good odds]
+  2. Taste the handful of biwthaiq trees [Smell, good odds]
+  3. Forage along the way (2h) [Smell, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 17: epic success)
+You find gaw sponges and watch a small creature eat them first. Safe. You eat your fill.
+(+5 food)
+You are getting tired.
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Food: hoard of gaw sponges (+15 food), Food: sack of gaw sponges (+10 food) and Food: basket of gaw sponges (+7 food). Take one thing, or nothing.
+  1. Take: [legendary] Food: hoard of gaw sponges (+15 food)
+  2. Take: [epic] Food: sack of gaw sponges (+10 food)
+  3. Take: [rare] Food: basket of gaw sponges (+7 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the hoard of gaw sponges.
+
+== CHOOSE ==
+[Day 4, hour 23 of 29, winter, cold | Eiqsaw | Health 2/15 | Attention 3/3 | fed, tired | 56 days left]
+Around you, nothing has changed. It is night. The blue moon Aifaiw and the green moon Aeshioshim and the gold moon Qoatiqom are up.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the gaw sponges, somewhere within 12h of where you think.
+  1. ↑ Go back to the gaw sponges (about 0.5h)
+  2. ↗ Walk on that way (about 5h)
+  3. → Walk on that way (about 3.5h)
+  4. ↘ Walk on that way (about 5h)
+  5. ↓ Walk on that way (about 5h)
+  6. ↙ Walk on that way (about 16h)
+  7. ← Walk on that way (about 8h)
+  8. ↖ Walk on that way (about 3.5h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 11h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 20h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 22h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 28h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southwest (crawl).
+    0:00  Southwest, across the forest (6h 25m). You see gaw sponges, biwthaiq trees, haikhus grass, wuquk clover.
+    6:25  Spent, you lie down under the trees and sleep 9 hours. (9h)
+   15:25  You stop: you wake from a dream. In all, 15h 25m (6h 25m on foot, 9h resting).
+[Day 5, hour 9 of 29, winter, cold | Eiqsaw | Health 2/14 | Attention 3/3 | hungry, rested | 56 days left]
+You walk under a roof of gaw sponges. Between them grow haikhus grass. The amber sun Iteme is rising, and the ochre sky burns at the edges. The gaw sponges are half-open under the grey light. Far to the south, pylons stride across the land toward Waenepib, their wires singing. Nothing else stands out.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, good odds]
+  2. Follow where it leads [Instinct, good odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 16: epic success)
+You dream of bring the outlaw Khiqaewlin to justice, and in the dream you walk to the southeast. You wake sure it lies that way.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: gaw sponges veins (sweet 9, nutritious 7, absorbent 6, buoyant 6, scented 6), Discovery: whether the haikhus grass are safe to eat and Material: gaw sponges veins (sweet 8, nutritious 6, absorbent 5, buoyant 5, scented 5). Take one thing, or nothing.
+  1. Take: [rare] Material: gaw sponges veins (sweet 9, nutritious 7, absorbent 6, buoyant 6, scented 6) - could help to filter the water of Waenepib
+  2. Take: [rare] Discovery: whether the haikhus grass are safe to eat
+  3. Take: [uncommon] Material: gaw sponges veins (sweet 8, nutritious 6, absorbent 5, buoyant 5, scented 5) - could help to filter the water of Waenepib
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the gaw sponges veins, or leave it?
+
+[Your pack is full]
+You found: gaw sponges veins (sweet 9, nutritious 7, absorbent 6, buoyant 6, scented 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the gaw sponges veins here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  4. Take it, leave the eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  5. Take it, leave the eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  6. Save
+  7. Save and quit
+> 1
+You leave the gaw sponges veins where you found it.
+
+== CHOOSE ==
+[Day 5, hour 9 of 29, winter, cold | Eiqsaw | Health 2/14 | Attention 3/3 | hungry, rested | 56 days left]
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the gaw sponges, somewhere within 12h of where you think.
+  1. ↗ Go back to the gaw sponges (about 2.5h)
+  2. ↑ Walk on that way (about 12h)
+  3. → Walk on that way (about 6h)
+  4. ↘ Walk on that way (about 9h)
+  5. ↓ Walk on that way (about 9h)
+  6. ↙ Walk on that way (about 6h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 5/6 | hungry, rested | Health 2]
+In your pack:
+  - worn coil of rope (+12% on steep climbs)
+  - sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  - eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  - sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  - eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  - eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  - handful of gaw sponges (+3 food, unknown)
+  - handful of biwthaiq trees (+5 food, unknown)
+  - handful of wuquk clover (+4 food, unknown)
+  - handful of haikhus grass (+4 food, unknown)
+  - hoard of gaw sponges (+15 food)
+Your purse: an empty purse.
+  1. Eat the handful of gaw sponges
+  2. Eat the handful of biwthaiq trees
+  3. Eat the handful of wuquk clover
+  4. Eat the handful of haikhus grass
+  5. Eat the hoard of gaw sponges
+  6. Throw away the worn coil of rope
+  7. Throw away the sawiq reeds veins
+  8. Throw away the eiqeik moss husks
+  9. Throw away the sawiq reeds veins
+  10. Throw away the eiqguk weed pods
+  11. Throw away the eiqguk weed pods
+  12. Throw away the handful of gaw sponges
+  13. Throw away the handful of biwthaiq trees
+  14. Throw away the handful of wuquk clover
+  15. Throw away the handful of haikhus grass
+  16. Throw away the hoard of gaw sponges
+  17. Close the pack
+  18. Save
+  19. Save and quit
+> 5
+You eat the hoard of gaw sponges.
+
+[Pack 6/6, food bag 4/6 | fed, rested | Health 2]
+In your pack:
+  - worn coil of rope (+12% on steep climbs)
+  - sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  - eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  - sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  - eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  - eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  - handful of gaw sponges (+3 food, unknown)
+  - handful of biwthaiq trees (+5 food, unknown)
+  - handful of wuquk clover (+4 food, unknown)
+  - handful of haikhus grass (+4 food, unknown)
+Your purse: an empty purse.
+  1. Eat the handful of gaw sponges
+  2. Eat the handful of biwthaiq trees
+  3. Eat the handful of wuquk clover
+  4. Eat the handful of haikhus grass
+  5. Throw away the worn coil of rope
+  6. Throw away the sawiq reeds veins
+  7. Throw away the eiqeik moss husks
+  8. Throw away the sawiq reeds veins
+  9. Throw away the eiqguk weed pods
+  10. Throw away the eiqguk weed pods
+  11. Throw away the handful of gaw sponges
+  12. Throw away the handful of biwthaiq trees
+  13. Throw away the handful of wuquk clover
+  14. Throw away the handful of haikhus grass
+  15. Close the pack
+  16. Save
+  17. Save and quit
+> 15
+
+== CHOOSE ==
+[Day 5, hour 9 of 29, winter, cold | Eiqsaw | Health 2/15 | Attention 3/3 | fed, rested | 56 days left]
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the gaw sponges, somewhere within 12h of where you think.
+  1. ↗ Go back to the gaw sponges (about 2.5h)
+  2. ↑ Walk on that way (about 12h)
+  3. → Walk on that way (about 6h)
+  4. ↘ Walk on that way (about 9h)
+  5. ↓ Walk on that way (about 9h)
+  6. ↙ Walk on that way (about 6h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southeast (crawl).
+    0:00  Southeast, across the forest (6h 25m). You see gaw sponges, eiqqik fungi, haikhus grass, wuquk clover.
+    6:25  Southeast, across the forest (6h 25m).
+   12:50  You reach the land to the southeast. In all, 12h 50m. You had thought it would take about 16h.
+[Day 5, hour 22 of 29, winter, freezing | Eiqsaw | Health 2/15 | Attention 3/3 | fed, rested | 55 days left]
+You feel your way through gaw sponges in the dark. It is night. The blue moon Aifaiw and the green moon Aeshioshim and the gold moon Qoatiqom are up. The gaw sponges have curled tight against the frost. Lights move along a line to the west: carts with lamps, all running to Waenepib. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Gaw sponges]
+What do you do here?
+  1. Gather gaw sponges: they could help to filter the water of Waenepib
+  2. Work on what you carry
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The gaw sponges]
+You look the gaw sponges over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 18: epic success)
+Your pack is full: keep the gaw sponges veins, or leave it?
+
+[Your pack is full]
+You found: gaw sponges veins (sweet 9, nutritious 7, absorbent 6, buoyant 6, scented 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the gaw sponges veins here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  4. Take it, leave the eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  5. Take it, leave the eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  6. Save
+  7. Save and quit
+> 1
+You leave the gaw sponges veins where you found it.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of gaw sponges (+7 food), Material: gaw sponges veins (sweet 9, nutritious 7, absorbent 6, buoyant 6, scented 6) and Food: bundle of gaw sponges (+5 food). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of gaw sponges (+7 food)
+  2. Take: [rare] Material: gaw sponges veins (sweet 9, nutritious 7, absorbent 6, buoyant 6, scented 6) - could help to filter the water of Waenepib
+  3. Take: [uncommon] Food: bundle of gaw sponges (+5 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the gaw sponges veins, or leave it?
+
+[Your pack is full]
+You found: gaw sponges veins (sweet 9, nutritious 7, absorbent 6, buoyant 6, scented 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the gaw sponges veins here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  4. Take it, leave the eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  5. Take it, leave the eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  6. Save
+  7. Save and quit
+> 1
+You leave the gaw sponges veins where you found it.
+
+== CHOOSE ==
+[Day 5, hour 25 of 29, winter, freezing | Eiqsaw | Health 2/15 | Attention 3/3 | fed, rested | 55 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (somewhere to the southwest of the biwthaiq trees; you do not know where). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the gaw sponges, somewhere within 12h of where you think.
+  1. ↖ Go back to the gaw sponges (about 20h)
+  2. ↑ Walk on that way (about 11h)
+  3. ↗ Walk on that way (about 8h)
+  4. → Walk on that way (about 18h)
+  5. ↘ Walk on that way (about 5h)
+  6. ↓ Walk on that way (about 3h)
+  7. ↙ Walk on that way (about 6h)
+  8. ← Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the west (crawl).
+    0:00  West, across the forest (4h 32m). You are getting tired. You see gaw sponges, eiqqik fungi, haikhus grass, sawiq reeds died back.
+    4:32  West, across the forest (4h 32m). You see 7 finned crawlers.
+    9:04  You reach the land to the west. In all, 9h 04m. You had thought it would take about 8h.
+[Day 6, hour 5 of 29, winter, cold | Eiqsaw | Health 2/15 | Attention 3/3 | fed, tired | 55 days left]
+The gaw sponges are dark shapes around you. Night has fallen; you can barely see. The gaw sponges have folded shut for the night. A pylon stands over you, humming; the air smells sharp beneath it. Far off, the lights of a town pulse slowly, like breathing. Close by, a town of the Aepae stands to the southwest.
+
+== SOLVE ==
+[Gaw sponges]
+What do you do here?
+  1. Win the trust of the Aepae
+  2. Learn the Aepae tongue
+  3. Gather gaw sponges: they could help to filter the water of Waenepib
+  4. Work on what you carry
+  5. Look for food
+  6. Save
+  7. Save and quit
+> 5
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of gaw sponges [Smell, good odds]
+  2. Taste the handful of biwthaiq trees [Smell, good odds]
+  3. Forage along the way (2h) [Smell, good odds]
+  4. Hunt something (3h) [Instinct, good odds]
+  5. Save
+  6. Save and quit
+> 3
+(Smell roll 11: success)
+You find gaw sponges and watch a small creature eat them first. Safe. You eat your fill.
+(+3 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: gaw sponges veins (sweet 9, nutritious 7, absorbent 6, buoyant 6, scented 6), Food: basket of gaw sponges (+7 food) and Food: bundle of gaw sponges (+5 food). Take one thing, or nothing.
+  1. Take: [rare] Material: gaw sponges veins (sweet 9, nutritious 7, absorbent 6, buoyant 6, scented 6) - could help to filter the water of Waenepib
+  2. Take: [rare] Food: basket of gaw sponges (+7 food)
+  3. Take: [uncommon] Food: bundle of gaw sponges (+5 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the gaw sponges veins, or leave it?
+
+[Your pack is full]
+You found: gaw sponges veins (sweet 9, nutritious 7, absorbent 6, buoyant 6, scented 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the gaw sponges veins here
+  2. Take it, leave the worn coil of rope (+12% on steep climbs)
+  3. Take it, leave the sawiq reeds veins (pigmented 8, toxic 8, waterproof 6, buoyant 5, corrosive 5)
+  4. Take it, leave the eiqeik moss husks (cold 8, pigmented 7, hard 5, insulating 5, nutritious 5)
+  5. Take it, leave the eiqguk weed pods (fibrous 7, numbing 7, toxic 6, insulating 5, elastic 5)
+  6. Save
+  7. Save and quit
+> 1
+You leave the gaw sponges veins where you found it.
+
+== CHOOSE ==
+[Day 6, hour 7 of 29, winter, cold | Eiqsaw | Health 2/15 | Attention 3/3 | fed, tired | 55 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  Nobody has told you yet where the outlaw Khiqaewlin is: ask in the towns.
+  Win the trust of the Aepae, to talk them into giving themselves up (Waenepib, to the southwest). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (Waenepib, to the southwest). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (Waenepib, to the southwest). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+You are not sure where you are: the gaw sponges, somewhere within 14h of where you think.
+  1. → Go back to the gaw sponges (about 14h)
+  2. ↙ Go to Waenepib (about 1h)
+  3. ↑ Walk on that way (about 11h)
+  4. ↗ Walk on that way (about 2.5h)
+  5. ↘ Walk on that way (about 5h)
+  6. ↓ Walk on that way (about 6h)
+  7. ← Walk on that way (about 3.5h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Waenepib]
+How do you go to Waenepib?
+  1. Rush (about 0.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 1h): as you always do
+  3. Stroll (about 1.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 1.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 1h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Waenepib (crawl).
+    0:00  Southwest, through Waenepib (2h 45m). You know where you are again: the road. You are exhausted. Every step is an effort. You see 7 finned crawlers, gaw sponges, kaw trees, haikhus grass, sawiq reeds died back.
+    2:45  You stop in Waenepib to eat and sleep. (11h)
+   13:45  You reach Waenepib. In all, 13h 45m (2h 45m on foot, 11h resting). You had thought it would take about 2h.
+There: the outlaw Khiqaewlin, to the north. They have not seen you.
+[Day 6, hour 21 of 29, winter, cold | Eiqsaw | Health 2/15 | Attention 3/3 | fed, rested | 54 days left]
+The gaw sponges are dark shapes around you. Night has fallen; you can barely see. The streets of Waenepib are paved and lit; posters cover the walls of the tall blocks with lights on every floor, and a loudspeaker on a pole reads out the news. Most faces here are Aepae: long and lithe, in close coats of shining cloth. You are on a worn road. Painted lines and a sign: Waenepib, and a number. Off to the north, the outlaw Khiqaewlin moves. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Waenepib]
+At the gate of Waenepib you are stopped by a clerk behind a window, who wants your name and your papers. Behind, Aepae in close coats of shining cloth turn to look. Like all the Aepae, they wear a token of each ancestor.
+  1. Greet them in their own words [Tongues, poor odds]
+  2. Show open hands and wait [Calm, even odds]
+  3. Offer a gift from your pack [Empathy, poor odds]
+  4. Save
+  5. Save and quit
+> 2
+(Calm roll 20: epic success)
+They make you welcome in Waenepib, and someone runs to fetch the elders.
+They tell you of the village of Uweiq, to the east.
+(+13 health)
+
+== LOOT ==
+[Find: rare]
+They bring out gifts for the stranger. You find Discovery: the way to a town, to the southeast, Discovery: the way to a ruin, to the north and Discovery: the way to a village, to the east. Take one thing, or nothing.
+  1. Take: [rare] Discovery: the way to a town, to the southeast
+  2. Take: [rare] Discovery: the way to a ruin, to the north
+  3. Take: [uncommon] Discovery: the way to a village, to the east
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You learn of the town of Eikqas: it lies a long way to the southeast.
+
+== CHOOSE ==
+[Day 6, hour 21 of 29, winter, cold | Eiqsaw | Health 15/15 | Attention 3/3 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Bring the outlaw Khiqaewlin to justice.
+  You know where the outlaw Khiqaewlin is now: the biwthaiq trees.
+  Win the trust of the Aepae, to talk them into giving themselves up (right here). Ways: Speak to the Aepae in their tongue [Tongues, easy]; Help Waenepib first [Endurance, fair].
+  Learn the Aepae tongue, to speak to the Aepae in their tongue (right here). Ways: Listen in the market of Waenepib for days [Hearing, hard]; Travel with a Aepae caravan [Presence, hard].
+  Find something glowing, to travel with a Aepae caravan. Word is that you could search Yukiwais for a spent Ancient cell, or gather ochre bubble-moss fronds in the taiga; anything like it will do.
+  Clean the poisoned well of Waenepib, to help Waenepib first (right here). Ways: Dig a new well upstream [Endurance, fair]; Filter the water of Waenepib [Craft, fair].
+  Find something hard and sharp, to dig a new well upstream. Word is that you could gather rust-red fungi seed-heads in the forest, or gather scarlet salt-bush edges in the savanna; anything like it will do.
+  Find something able to soak up water, to filter the water of Waenepib. Word is that you could gather bone-white bottle-plant tips in the tundra, or gather pink stalk-tree stems in the forest; anything like it will do.
+  1. ↗ Go back to the gaw sponges (about 2.5h)
+  2. ↑ Go to the biwthaiq trees (about 6h)
+  3. ↘ Walk to Eikqas (about 3 days)
+  4. → Walk on that way (about 1.5h)
+  5. ↓ Walk on that way (about 5h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Walk on that way (about 3.5h)
+  8. ↖ Walk on that way (about 7h)
+  9. ↙ Follow the road southwest (about 1h)
+  10. → Follow the road east (about 1h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the biwthaiq trees]
+How do you go to the biwthaiq trees?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the biwthaiq trees (walk).
+    0:00  North, across the forest (2h 31m). You see 7 finned crawlers, gaw sponges, biwthaiq trees, haikhus grass, sawiq reeds died back.
+    2:31  North, across the forest (2h 31m).
+    5:02  North, across the forest (2h 31m).
+    7:34  You reach the biwthaiq trees. In all, 7h 34m. You had thought it would take about 6h.
+[Day 7, hour 0 of 29, winter, cold | Eiqsaw | Health 15/15 | Attention 3/3 | fed, rested | 54 days left]
+The biwthaiq trees are dark shapes around you. Night has fallen; you can barely see. The biwthaiq trees have folded shut for the night. To the south Waenepib is a lake of light on the horizon; the stars are fewer over it. Close by, the outlaw Khiqaewlin moves. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Biwthaiq trees]
+What do you do here?
+  1. Bring the outlaw Khiqaewlin to justice
+  2. Gather biwthaiq trees
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Bring the outlaw Khiqaewlin to justice]
+The outlaw Khiqaewlin and their band rob the roads round Waenepib, and never camp twice in one place. You know where the outlaw Khiqaewlin is now: the biwthaiq trees.
+  1. Talk them into giving themselves up (4h, hard, minor) [Presence, they know you, even odds]
+  2. Take them asleep in their camp with the eiqguk weed pods (4h, very hard, minor) [Stealth, poor odds]
+  3. Try it anyway: talk them into giving themselves up (4h, very hard, minor) [Presence, poor odds]
+  4. Leave it for now
+  5. Save
+  6. Save and quit
+> 1
+(Presence roll 9: neutral)
+You get through, but with nothing to show for it.
+Those you helped press a purse on you: 16 Ae credits.
+
+== THE END ==
+Khiqaewlin is brought to Waenepib, and the roads are safe again; the carters drink to you in every inn.
+They will call you Tracker of Waenepib from now on. The title stays with this body: it helps with following what does not want to be found, more on this planet, most among the people who gave it.
+Your journey on this planet is over.
+DONE saga level 2 closed [] ending mended title Tracker of place:30,45Waenepib over True day 7
+
+=== Encyclopedia at the end of the run ===
+* Biwthaiq trees: Waxy ochre bell-trees; their husks drip a slow, silver water. Grows in: forest, savanna, taiga.
+* Eiqeik moss: Knobbled scarlet crust-moss; their husks are cold as ice. Grows in: hills, mountain, peak.
+* Eiqguk weed: Hairy black scale-weed; their pods are covered in fine, stinging hairs. Grows in: grassland, hills. Its pods: fibrous 7, numbing 7, toxic 6. Seen died back in winter.
+* Eiqqik fungi: Glassy black umbrella fungi; their pods split open to show seeds like eyes. Grows in: forest, jungle.
+* Eiqthiw cacti: Hairy rust-red whip-cacti; their seed-heads are sticky with something that tastes of salt. Grows in: beach, grassland, hills. Seen died back in winter.
+* Eiwleik lichen: Brittle rust-red glass-lichen; their husks split open to show seeds like eyes. Grows in: mountain, peak.
+* Gaw sponges: Spongy rust-red pillar-sponges; their veins ooze a sweet-smelling resin. Grows in: forest. Good to eat.
+* Haikhus grass: Papery black bead-grass; their caps whistle in the wind. Grows in: forest, swamp.
+* Hasqaq bushes: Waxy scarlet claw-bushes; their edges steam faintly in the cold. Grows in: badlands, hills, savanna. Seen died back in winter.
+* Hiqkaw: A medium four-legged drifter with a coat that changes with the season; wary; active by day. Of the sleepers: Its kin walked the first shores when the first bodies grew; its seasons are harsh, so its kind stores fat, sleeps through the bad months, or walks far to the good ones.
+* Ikuw moss: Brittle scarlet moss-tufts; their veins rattle like dry bones. Grows in: grassland, savanna, swamp.
+* Iqiw fungi: Glassy rust-red umbrella fungi; their seed-heads fold up flat at your shadow. Grows in: forest, jungle, taiga.
+* Kaw trees: Waxy black stalk-trees; their roots are covered in fine, stinging hairs. Grows in: forest, jungle, mangrove.
+* Qais vines: Scaled rust-red thread-vines; their stems are cold as ice. Grows in: grassland, jungle.
+* Qeis palms: Knobbled scarlet bladder-palms; their stems turn slowly to follow you. Grows in: jungle.
+* Sawiq reeds: Slick scarlet feather-reeds; their veins whistle in the wind. Grows in: forest, hills, tundra. Its veins: pigmented 8, toxic 8, waterproof 6. Seen died back in winter.
+* Thaiq cacti: Knobbled ochre whip-cacti; their caps shed a glittering dust. Grows in: hills, tundra. Seen in fruit in autumn.
+* Thas bushes: Velvety scarlet thorn-balls; their pods leak a bright, sticky sap. Grows in: hills.
+* The air of Theiqleiseik: It smells of hot metal; there is a low hum that never stops.
+* Waenepib: The streets of Waenepib are paved and lit; posters cover the walls of the tall blocks with lights on every floor, and a loudspeaker on a pole reads out the news. Most faces here are Aepae: long and lithe, in close coats of shining cloth. A town of the Aepae, founded in year 150.
+* Wikas lichen: Slick copper glass-lichen; their fronds chime when they knock together. Grows in: hills, mountain, peak.
+* Wuquk clover: Slick copper star-clover; their seed-heads whistle in the wind. Grows in: forest.
+* ruseiq: Its signs: prints you do not know; its ground is marked by scratched trunks and old bones. It eats thuws, uqaws and uqleiks. A medium thick-legged grazer with black plates; aggressive; active by day. Of the low-walkers: Its kin dug down and lived when life first came ashore; its world's pull is heavy, so its kind stays low and spreads its weight on many legs.

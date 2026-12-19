@@ -713,7 +713,7 @@ def line(scene) -> str:
         near = [t for t in _ring(pos, 9) if fr.covers(t, days)]
         if near:
             t = min(near, key=lambda x: (math.dist(x, pos), x))
-            return f"{marks.cap(FRONT_WORDS[fr.kind][1])} to the {scene.world.bearing(pos, t) or 'side'}: {FRONT_WORDS[fr.kind][0]}, {round(math.dist(t, pos))} tiles off and coming."
+            return f"{marks.cap(FRONT_WORDS[fr.kind][1])} to the {scene.world.bearing(pos, t) or 'side'}: {FRONT_WORDS[fr.kind][0]}, {_off(math.dist(t, pos))} and coming."
     if "roam" in of(play):
         now = stop_pos(play)
         if math.dist(now, pos) <= 4 and scene.knows_tile(now):
@@ -721,6 +721,11 @@ def line(scene) -> str:
             way = scene.world.bearing(pos, now)
             return f"{'Off to the ' + way if way else 'Close by'}, {of(play)['roam']['what']} moves."
     return ""
+
+
+def _off(tiles: float) -> str:
+    hours = round(tiles * 2)
+    return "a short walk off" if hours <= 2 else f"about {hours} hours' walk off"
 
 
 def _ring(pos, r: int):

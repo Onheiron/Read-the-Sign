@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
-from . import perils, twists
+from . import marks, perils, twists
 
 # tag: (title word, the stats it leans on, the kinds of SOLVE it is about, what it is good for)
 TAGS = {
@@ -89,7 +89,7 @@ class Title:
 
 
 def make(tag: str, place: str, planet: int, people: int | None) -> Title:
-    return Title(tag, f"{TAGS[tag][0]} of {place}", planet, people)
+    return Title(tag, f"{TAGS[tag][0]} of {marks.plain(str(place))}", planet, people)  # data never holds marks
 
 
 def bonus(titles: list[Title], stat: str | None, kind: str, planet: int, people: int | None = None) -> tuple[int, str]:
