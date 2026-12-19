@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, deeds, ecology, eras, items, marks, moods, rng, tech, troubles
+from . import clock, deeds, ecology, eras, items, marks, moods, rng, tech, transport, troubles
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -359,6 +359,7 @@ PACES = {
     "hunt": ("Hunt", 1.0, "you go after every creature you see: it takes hours, and it can hurt you"),
     "crawl": ("Crawl", 1.8, "much slower, but little ever finds you"),
 }
+PACES.update(transport.PACES)  # M21: riding, driving, and the fares (transport.py)
 # Which events each pace draws more (or less) of
 PACE_EVENTS = {
     "rush": {"lost": 3.0, "stumble": 4.0},
@@ -366,6 +367,7 @@ PACE_EVENTS = {
     "hunt": {"stumble": 3.0},
     "crawl": {"*": 0.25},
 }
+PACE_EVENTS.update(transport.PACE_EVENTS)
 
 
 class Events:
@@ -432,6 +434,7 @@ class Events:
         table[3] = ("lost", table[3][1] * (1 - items.bonus(st.inventory, "compass") / 100))  # a needle that points north
         table += [(k, moods.chance(self.s, k, road, night)) for k in moods.EVENTS]  # M18: what this site's mood brings
         table += [(k, eras.chance(self.s, k, road, night)) for k in eras.EVENTS]  # M20: what the roads of their age bring
+        table += [(k, transport.chance(self.s, k, pace) / max(quiet, 0.01)) for k in transport.EVENTS]  # M21: your mount, your vehicle
         mw = moods.WEIGHT.get(moods.name(w), {})
         table = [(k, p * weight.get(k, 0.0 if k == "sap" else 1.0) * quiet * mw.get(k, 1.0)) for k, p in table]
         day = clock.moment(st.turn).day
@@ -445,7 +448,7 @@ class Events:
                     continue
                 enc.kind = {"robbers": "people", "travellers": "people", "trap": "wild", "lost": "wild", "weather": "weather",
                             "sickness": "sick", "glint": "wild", "stumble": "wild", "sap": "sick", "stranger": "people",
-                            "thief": "people", **moods.EVENTS, **eras.EVENTS}[kind]
+                            "thief": "people", **moods.EVENTS, **eras.EVENTS, **transport.EVENTS}[kind]
                 return enc
         return None
 
@@ -731,6 +734,12 @@ class Events:
         return deeds.stranger(self)
 
     # M18: the events of a site's mood (moods.py)
+    def thrown(self) -> Encounter:  # M21 (transport.py)
+        return transport.thrown(self)
+
+    def breakdown(self) -> Encounter:
+        return transport.breakdown(self)
+
     def patrol(self) -> Encounter:  # M20 (eras.py)
         return eras.patrol(self)
 
@@ -1514,6 +1523,10 @@ def trade(scene, lm) -> Encounter | None:
 
         options.append(Option(f"Bargain for a {tname} ({ACT_HOURS}h)", "Presence", buy, -1))
         text += f" On one stall lies a {tname}, of their own make."
+    if c.pid >= 0:  # M21: something to ride or drive
+        more, said = transport.market_options(scene, lm, c, Option)
+        options += more
+        text += said
     return Encounter(f"The market of {lm.name}", text, options)
 
 
@@ -1625,6 +1638,9 @@ def place_encounter(scene) -> Encounter | None:
             if meal is not None and not st.companion and sp.temperament != "aggressive":
                 fixed.append(Option(f"Feed the {name} the {items.name(meal)}: it eats those", None,
                                     _step2(scene, tame(scene, c, name, sp, meal))))
+    tame_ride = transport.break_in(scene) if st.companion and not st.mount else None
+    if tame_ride is not None:  # M21: the beast that follows you could carry you
+        fixed.append(Option(f"Break your {tame_ride.title[4:]} to ride", None, _step2(scene, tame_ride)))
     from . import crafting
 
     crafts = crafting.possible(scene)

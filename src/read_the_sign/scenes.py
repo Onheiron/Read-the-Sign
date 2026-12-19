@@ -26,6 +26,7 @@ from . import (
     saga,
     survival,
     tech,
+    transport,
 )
 from . import game as game_mod
 from .character import Character
@@ -1620,7 +1621,7 @@ class WorldScene(Scene):
         # hours from the start to each tile of the way: what is left decides how long you rest
         cost, acc, p0 = [], 0.0, self.pos
         for t in path:
-            acc += cycle.tile_hours(self.world, t) * self.walk_factor(t) * math.dist(p0, t) * slow
+            acc += cycle.tile_hours(self.world, t) * self.walk_factor(t) * math.dist(p0, t) * slow * transport.factor(self, t, pace)
             cost.append(acc)
             p0 = t
         for i, tile in enumerate(path):
@@ -1644,11 +1645,11 @@ class WorldScene(Scene):
                     tired = "you have nothing left to eat and no strength to go on"
                     enc = cycle.starving(self)
                     break
-            if not self._step_ok(tile):
+            if pace not in transport.PASSENGER and not self._step_ok(tile):  # carried, someone else finds the way
                 tired = f"the {self.world.biome_at(*tile)} ahead rises too steeply to walk"
                 enc = cycle.slope(self, tile)
                 break
-            step = cycle.tile_hours(self.world, tile) * self.walk_factor(tile) * math.dist(prev, tile) * slow
+            step = cycle.tile_hours(self.world, tile) * self.walk_factor(tile) * math.dist(prev, tile) * slow * transport.factor(self, tile, pace)
             when = total
             total += step
             self.state.pos = list(tile)
@@ -1668,6 +1669,7 @@ class WorldScene(Scene):
                 here += survival.drain(st, int(total) - drained)
                 drained = int(total)
                 here += pack.auto_eat(st)
+                here += transport.on_tile(self, tile, pace, step)  # M21: your mount grazes, your vehicle burns
                 if st.food <= 0 and st.companion:  # nothing to share: it goes to find its own
                     sp = self.species.get(st.companion)
                     st.companion = ""
@@ -1743,6 +1745,8 @@ class WorldScene(Scene):
                     st.last_sure = to_name
         else:
             self.write(at(total, f"You stop: {tired or 'something is in the way'}. In all, {hrs}.", "stop"))
+        for line in transport.arrived(self, pace, total - rested):  # M21: what carrying you did
+            self.write(line)
         self._predrained = drained
         seen = [v for v in seen_herds.values() if v][:3] + list(seen_plants.values())[:2]
         if seen:
@@ -2619,13 +2623,43 @@ class PaceScene(Scene):
                 continue
             if dead and pid == "stroll":
                 what = "slower; you rest whenever you can"
+            if pid in transport.PACES:
+                continue  # offered below, when you have one or there is one to take
             when = mind.say(*mind.guess(self.back, self.path, slow)) if mind.on() else f"{max(1, math.ceil(base * slow))}h"
             out.append(Action(f"{name} ({when}): {what}", self._go(pid)))
+        out = self._carried() + out
         out.append(Action("Choose another place", lambda: self.back))
+        return out
+
+    def _carried(self) -> list[Action]:
+        """M21: ride, drive, or pay a fare (transport.py)."""
+        ws, st = self.back, self.state
+        dest_lm = ws.world.landmarks.get(tuple(self.path[-1])) if self.path else None
+        ways = []
+        if st.mount and transport.mount_of(ws) is not None:
+            ways.append(("ride", f"Ride your {transport.mount_word(ws)}", cycle.PACES["ride"][2]))
+        if st.vehicle:
+            v = st.vehicle
+            dry = v.get("fuel_need") and v.get("fuel", 0) <= 0
+            ways.append(("drive", f"Drive the {v['name']}", "its tank is dry: you would push it" if dry else cycle.PACES["drive"][2]))
+        for sid in transport.services(ws, self.path, dest_lm):
+            label, what = transport.SERVICES[sid][0], transport.SERVICES[sid][1]
+            c = transport._people(ws, ws.world.landmarks.get(ws.pos))
+            ways.append((sid, label.format(P=c.name if c else "locals"), f"{what}; {transport.fare_text(ws)}"))
+        out = []
+        p0 = ws.pos
+        for pid, label, what in ways:
+            h, prev = 0.0, p0
+            for t in self.path:
+                h += cycle.tile_hours(ws.world, t) * ws.walk_factor(t) * math.dist(prev, t) * transport.factor(ws, t, pid)
+                prev = t
+            out.append(Action(f"{label} (about {max(1, round(h))}h): {what}", self._go(pid)))
         return out
 
     def _go(self, pace: str):
         def run() -> Scene:
+            if not transport.board(self.back, pace, self.dest or "the place"):  # a fare is paid before you go
+                return self
             self.state.pace = pace
             self.back._dest_name = self.dest
             return self.back._then_resume(lambda: self.back._walk(self.path))() or self.back

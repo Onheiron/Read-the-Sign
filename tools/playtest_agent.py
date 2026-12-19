@@ -46,7 +46,9 @@ def read(_p):
         if st.hp<0.5*hpmax: want="Crawl"
         elif st.food<=5 and not safe_food: want="Forage"
         else: want=r.choice(["Walk","Walk","Walk","Rush","Stroll","Hunt"])
-        pick=next(l for l in labels if l.startswith(want))
+        carried=[l for l in labels if l.startswith(("Ride your","Drive the","Take the","Join a caravan","Hire a cab","Fly ","Ride on"))
+                 and "nothing to pay" not in l and "dry" not in l]
+        pick=carried[0] if carried and st.hp>=0.5*hpmax else next(l for l in labels if l.startswith(want))
     elif isinstance(sc,FindScene):
         # a careful player: food known to be safe first; learning which food is safe when the bag holds unknown food
         nfood=sum(1 for i in st.inventory if i["id"] in ("food","rations"))

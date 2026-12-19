@@ -305,6 +305,10 @@ GROUPS = [("Body", ["Vigor", "Endurance", "Agility", "Stealth"]), ("Senses", ["P
 COLUMN = 35  # width of one group of stats: three side by side in the usual window
 
 
+RIDE = ["badly", "well enough", "well", "as if born to it"]
+DRIVE = ["badly", "well enough", "well", "blind"]
+
+
 def avatar_rows(ws, width: int) -> list[Row]:
     """The body as a sheet (Carlo: "my stats with a bar, all in order, a real layout"): who it is, how it is now,
     its stats by group with a bar each (what hunger or tiredness take away for now in amber), its titles."""
@@ -369,6 +373,14 @@ def avatar_rows(ws, width: int) -> list[Row]:
         sp = ws.species[st.companion]
         rows.append(_rule("Companion", width))
         rows.append([("♞ ", "A"), (marks.tag("animal", sp.id, str(ws.creature_word(sp))), ""), (f"  {COMPANION[sp.size]}", "d")])
+        if st.mount == sp.id:
+            rows.append([("  ", ""), (f"you ride it {RIDE[st.ride]}", "b")])
+        rows.append([])
+    if st.vehicle:  # M21 (transport.py)
+        v = st.vehicle
+        fuel = f", fuel {v.get('fuel', 0)}/6 ({v['fuel_need']})" if v.get("fuel_need") else ""
+        rows.append(_rule("Vehicle", width))
+        rows.append([("⛭ ", "a"), (v["name"], ""), (f"  you drive it {DRIVE[st.drive]}{fuel}", "d")])
         rows.append([])
     if mind.on() and st.legs:
         rows.append(_rule("Ways you know", width))

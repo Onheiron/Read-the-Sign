@@ -61,6 +61,10 @@ class RunState:
     planet_news: list[str] = field(default_factory=list)  # what earlier runs changed here
     saga_cleared: list[int] = field(default_factory=list)
     companion: str = ""  # the species of a beast that follows you (ecology.py: fed what it eats)
+    mount: str = ""  # M21: the species of the beast you ride (transport.py)
+    ride: int = 0  # how well you ride, 0-3
+    vehicle: dict = field(default_factory=dict)  # M21: what you drive: id, name, kind, fuel_need, speed, fuel
+    drive: int = 0  # how well you drive, 0-3
     saga_root: int = 0  # the goal was reached at the root of the trouble: 1 + the index of the cause (causes.py)
     deeds: list[str] = field(default_factory=list)  # what you did, as deeds.py counts it: "kind" or "kind:people:Name"
     standing: dict[str, int] = field(default_factory=dict)  # people index -> how they take you (deeds.py)
@@ -143,6 +147,10 @@ class RunState:
             saga_cleared=[int(x) for x in data.get("saga_cleared", [])],
             saga_root=int(data.get("saga_root", 0)),
             companion=str(data.get("companion", "")),
+            mount=str(data.get("mount", "")),
+            ride=int(data.get("ride", 0)),
+            vehicle=dict(data.get("vehicle", {})),
+            drive=int(data.get("drive", 0)),
             deeds=[str(x) for x in data.get("deeds", [])],
             standing={str(k): int(v) for k, v in data.get("standing", {}).items()},
             ill_until=int(data.get("ill_until", 0)),
