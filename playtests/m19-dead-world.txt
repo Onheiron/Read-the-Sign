@@ -1,0 +1,762 @@
+READ THE SIGN
+Planet seed 6912252150279150260, event seed 7729.
+
+== CRADLE ==
+[Above Uchsa, on Shotomi]
+Your ship hangs in orbit above Uchsa, on the planet Shotomi.
+Before landing, you must choose a body to wear down there. Nobody lives down there; the cradle offers bodies of its own making, shaped for this world. Three kinds are below:
+- The Azpe are short and round, with slate-blue skin dusted with spots and a crest that bristles at threat. They are quick to sense danger, sharp of hearing and keen-eyed, but forgetful and unlucky.
+- The Lukhok are short and round, with overlapping silver scales and a straight, unflinching gaze. They are bold, keen-nosed and patient and watchful, but hot-tempered and short-sighted.
+- The Echpaxeo are broad and heavy, with a soft silver hide and a high, domed head. They are sharp-minded, strong and long of memory, but timid and blind to danger.
+  1. Take a body of the Azpe kind
+  2. Take a body of the Lukhok kind
+  3. Take a body of the Echpaxeo kind
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[Above Uchsa, on Shotomi]
+You will wear a body of the Azpe kind. The cradle grows three; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Mimo: with a sixth sense for danger, deaf to other tongues, unlucky and scatterbrained
+  2. Ezuk: able to hear a heart beat, with a sixth sense for danger, unlucky and light in the shoulder
+  3. Pokhui: fast as a thrown stone, able to hear a heart beat, with a sixth sense for danger and all thumbs
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Uchsa:
+  Sun: Shesthob, amber.
+  Missue, ember-red, circles Shesthob every 9 days: the two rise and set almost together, one a little ahead of the other.
+  A day lasts 34 hours; a year, 14 days. The seasons are moderate.
+  Moons: Seithuesot (gold), Tueguo (pale).
+  Gravity 1.1, close to what you know. The air is thick; the sky is yellow-white.
+
+== MOVE ==
+The lander drops out of orbit toward Uchsa.
+You carry a ration pack from the ship. It will not last long.
+Nothing down there can be eaten. The cradle grew this body to live on very little, and the ship packed what rations it could spare, with foil and a charge-pack to work with: make them last.
+The ship needs a crystal the ship's drive can grow new cores from.
+The ship's scan has found drive-crystal near Muasa. The ship needs it, and nothing else in the system has it.
+New goal: Bring the ship drive-crystal from near Muasa.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something sharp, to split the drive-crystal free along its grain. Word is that you could search the wild for anything sharp 7+; anything like it will do.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  Why is there it here at all?, to take what the Siukhekhai had already dug, from their stores under Ekxauzach. Ways: Look for the Siukhekhai workings in Ekxauzach [Perception, fair].
+  Find something glowing, to take what the Siukhekhai had already dug, from their stores under Ekxauzach. Word is that you could use the ship's charge-pack the lander carries; anything like it will do.
+The lander's scanner picks up more:
+  A place in the mountain to the north has to do with the way on; you do not know how far.
+  The ruin of Ekxauzach to the northwest has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a yellow-white sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, poor odds]
+  3. Leave it to the autopilot [Luck, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Perception roll 7: neutral)
+The lander settles with a lurch. Nothing broken.
+
+== LOOT ==
+[Find: uncommon]
+You go through the lander's stores before you set out. You find Tool: plain bedroll (+3 energy when sleeping outdoors), Discovery: the charts mark the ruin of Pelea to the southeast (not how far, nor the way) and Tool: worn lantern (+1 sight at night). Take one thing, or nothing.
+  1. Take: [uncommon] Tool: plain bedroll (+3 energy when sleeping outdoors)
+  2. Take: [uncommon] Discovery: the charts mark the ruin of Pelea to the southeast (not how far, nor the way)
+  3. Take: [common] Tool: worn lantern (+1 sight at night)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the plain bedroll.
+
+== CHOOSE ==
+[Day 1, hour 11 of 34, winter, warm | Mimo | Health 18/18 | Attention 3/3 | fed, rested | 60 days left]
+Done: find something glowing. The ship's charge-pack in your pack will do to take what the Siukhekhai had already dug, from their stores under Ekxauzach.
+A plain of ekea crystals stretches around you. Between them grow ach bushes. The ember-red sun Missue rises, just ahead of Shesthob. The amber sun Shesthob and the ember-red sun Missue are up in the yellow-white sky, and every shape casts 2 shadows. It is winter. The ekea crystals flash in the light; it hurts to look along them. The air smells of sulphur, and all around there is far-off clicks and chimes. Around you, crumbling stonework waits to the southwest, more ekea crystals stretch to the north, the east and the south, and a plain of ekea crystals lies to the northeast and the south. Also, a wood of meiwae spires stretches to the west. Beyond that, red hills stand to the south. In the distance, a stretch of black glass grit spreads to the east.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something sharp, to split the drive-crystal free along its grain. Word is that you could search the wild for anything sharp 7+; anything like it will do.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  Why is there it here at all?, to take what the Siukhekhai had already dug, from their stores under Ekxauzach (somewhere to the northwest; you do not know where). Ways: Look for the Siukhekhai workings in Ekxauzach [Perception, fair].
+  1. ↙ Go to the ruin (about 5h)
+  2. ↓ Reach the hills [they look covered in uzi needles] (about 9h)
+  3. ← Enter the meiwae spires (about 7h)
+  4. ↗ Walk into the ekea crystals (about 8h)
+  5. ↓ Walk into the ekea crystals (about 8h)
+  6. → Walk into the zae fans (about 16h)
+  7. ↑ Go deeper into the ekea crystals (about 3h)
+  8. ↘ Walk on that way (about 6h)
+  9. ↖ Walk on that way (about 8h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the ekea crystals]
+How do you go to the ekea crystals?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the ekea crystals (rush).
+    0:00  North, across the grassland (1h 16m).
+    1:16  North, across the grassland (1h 16m).
+    2:31  You reach the ekea crystals. In all, 2h 31m. You had thought it would take about 2h.
+[Day 1, hour 14 of 34, winter, warm | Mimo | Health 18/18 | Attention 3/3 | fed, rested | 60 days left]
+A plain of ekea crystals stretches around you. Between them grow ach bushes. Close by, more ekea crystals stretch to the north and the south, ekea crystals stretch to the northeast, the southeast and the northwest, and meiwae spires stretch to the west. Beyond that, the broken walls of a ruin stand to the south, a stretch of black glass grit stretches to the northeast and the northwest, and red hills stand to the south. On the horizon, a ruin stands to the northwest.
+
+== SOLVE ==
+[Ekea crystals]
+What do you do here?
+  1. Work on what you carry
+  2. Gather ach bushes
+  3. Gather ekea crystals
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[The ekea crystals]
+You look the ekea crystals over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 12: success)
+You pack the ekea crystals veins: brittle 7, bitter 5, hard 4.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: basket of ekea crystals (+0 food, unknown), Food: bundle of ach bushes (+0 food, unknown) and Food: handful of ekea crystals (+0 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of ekea crystals (+0 food, unknown)
+  2. Take: [uncommon] Food: bundle of ach bushes (+0 food, unknown)
+  3. Take: [common] Food: handful of ekea crystals (+0 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 1, hour 17 of 34, winter, warm | Mimo | Health 18/18 | Attention 3/3 | fed, rested | 60 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. The amber sun Shesthob and the ember-red sun Missue are up in the yellow-white sky, and every shape casts 2 shadows. The ekea crystals hold a dull gleam under the grey light.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something sharp, to split the drive-crystal free along its grain. Word is that you could search the wild for anything sharp 7+; anything like it will do.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  Why is there it here at all?, to take what the Siukhekhai had already dug, from their stores under Ekxauzach (the ruin of Ekxauzach, to the northwest). Ways: Look for the Siukhekhai workings in Ekxauzach [Perception, fair].
+  1. ↓ Go back to the ekea crystals (about 3h)
+  2. ↖ Go to the ruin of Ekxauzach (about 14h)
+  3. ↓ Go to the ruin (about 5h)
+  4. ↓ Reach the hills (about 9h)
+  5. ← Enter the meiwae spires (about 8h)
+  6. ↗ Walk into the ekea crystals (about 6h)
+  7. ↖ Walk into the ekea crystals (about 12h)
+  8. ↑ Go deeper into the ekea crystals (about 4h)
+  9. → Walk on that way (about 4h)
+  10. ↘ Walk on that way (about 5h)
+  11. ↙ Walk on that way (about 9h)
+  12. ⟲ Look around again (1h, 1 attention, 3 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the ruin of Ekxauzach]
+How do you go to the ruin of Ekxauzach?
+  1. Rush (about 10h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 20h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 26h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the ruin of Ekxauzach (rush).
+    0:00  North, across the grassland (1h 16m).
+    1:16  Northwest, across the grassland (1h 47m).
+    3:03  Northwest, across the grassland (1h 47m).
+    4:49  Northwest, across the savanna (1h 58m).
+    6:47  North, across the desert (1h 53m).
+    8:40  Northwest, past an old ruin (2h 40m). You are getting tired.
+   11:21  You reach the ruin of Ekxauzach. In all, 11h 21m. You had thought it would take about 10h.
+[Day 1, hour 28 of 34, winter, cool | Mimo | Health 18/18 | Attention 3/3 | fed, tired | 60 days left]
+The zae fans are dark shapes around you. It is night. The gold moon Seithuesot and the pale moon Tueguo are up. The zae fans are dark and still; now and then one of them ticks. Broken walls rise around you: you stand inside an old ruin. Close by, a plain of ekea crystals lies to the east and the south, and a stretch of black glass grit stretches to the north and the west. A short walk away, a plain of ekea crystals lies to the south, and red hills loom to the northeast.
+
+== SOLVE ==
+[Ruin of Ekxauzach]
+What do you do here?
+  1. Why is there it here at all?
+  2. Gather zae fans
+  3. Search the ruin
+  4. Go down under Ekxauzach
+  5. Work on what you carry
+  6. Save
+  7. Save and quit
+> 1
+
+== SOLVE ==
+[Why is there it here at all?]
+Knowing it would show you a way at the root of the trouble, and makes every other way easier. You need it to take what the Siukhekhai had already dug, from their stores under Ekxauzach.
+  1. Look for the Siukhekhai workings in Ekxauzach (4h, fair, minor) [Perception, even odds]
+  2. Leave it for now
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 19: epic success)
+Now you know why: the Siukhekhai mined it here; their workings still run under Ekxauzach, and some of what they dug never left.
+There is a way at the root of it: take what the Siukhekhai had already dug, from their stores under Ekxauzach at the mountain.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: fossils in the rock, from long before any people, Food: basket of zae fans (+0 food, unknown) and Material: zae fans faces (sharp 6, brittle 6, resonant 6, toxic 5, hard 4). Take one thing, or nothing.
+  1. Take: [rare] Discovery: fossils in the rock, from long before any people
+  2. Take: [rare] Food: basket of zae fans (+0 food, unknown)
+  3. Take: [uncommon] Material: zae fans faces (sharp 6, brittle 6, resonant 6, toxic 5, hard 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You read the stone, layer by layer: 7.9 billion years ago: Life came out of the seas and spread over the land; the rocks are full of it. What caused it: seas, and a kinder sky. What it left: a living world.
+
+== CHOOSE ==
+[Day 1, hour 32 of 34, winter, cool | Mimo | Health 18/18 | Attention 3/3 | fed, tired | 60 days left]
+Around you, nothing has changed.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something sharp, to split the drive-crystal free along its grain. Word is that you could search the wild for anything sharp 7+; anything like it will do.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  1. ↘ Go back to the ekea crystals (about 12h)
+  2. ↗ Reach the hills (about 6h)
+  3. → Walk into the ekea crystals (about 5h)
+  4. ↓ Walk into the ekea crystals (about 3.5h)
+  5. ↑ Go deeper into the zae fans (about 8h)
+  6. ↙ Walk on that way (about 4h)
+  7. ← Go deeper into the zae fans (about 6h)
+  8. ↖ Walk on that way (about 11h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the zae fans]
+How do you go to the zae fans?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the zae fans (walk).
+    0:00  North, across the desert (2h 42m). You see zae fans.
+    2:42  Spent, you lie down in the open, rolled in your bedroll, and sleep 9 hours. (9h)
+   11:42  North, across the desert (2h 42m).
+   14:24  You reach the zae fans. In all, 14h 24m (5h 24m on foot, 9h resting). You had thought it would take about 8h.
+[Day 2, hour 12 of 34, winter, warm | Mimo | Health 18/18 | Attention 3/3 | fed, rested | 59 days left]
+Black glass grit shifts under your feet, among scattered zae fans. The amber sun Shesthob is a smear behind the clouds. The zae fans hold a dull gleam under the grey light. Around you, the broken walls of a ruin stand to the south, a stretch of black glass grit stretches to the north, the south and the west, and a plain of ekea crystals lies to the southeast and the southwest. Also, red hills loom to the east. A short walk away, a lone red peak stands to the north, and a plain of ekea crystals spreads to the south. Far off, meiwae spires spread to the south.
+
+== SOLVE ==
+[Desert]
+What do you do here?
+  1. Work on what you carry
+  2. Gather zae fans
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make walking boots from the roll of ship's foil and the ekea crystals veins (5h) [Craft, even odds]
+  2. Bind the roll of ship's foil with the ship's charge-pack (3h) [Craft, even odds]
+  3. Tan the roll of ship's foil with the ekea crystals veins (5h) [Endurance, even odds]
+  4. Make a bedroll from the roll of ship's foil (4h) [Craft, even odds]
+  5. Save
+  6. Save and quit
+> 2
+(Craft roll 11: success)
+You make some roll of ship's foil bound with ship's charge-pack: insulating 7, flammable 7, waterproof 6.
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Discovery: fossils in the rock, from long before any people, Discovery: fossils in the rock, from long before any people and Material: zae fans faces (sharp 7, brittle 7, resonant 7, toxic 6, hard 5). Take one thing, or nothing.
+  1. Take: [legendary] Discovery: fossils in the rock, from long before any people
+  2. Take: [rare] Discovery: fossils in the rock, from long before any people
+  3. Take: [rare] Material: zae fans faces (sharp 7, brittle 7, resonant 7, toxic 6, hard 5) - could help to split the drive-crystal free along its grain
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the zae fans faces.
+
+== CHOOSE ==
+[Day 2, hour 15 of 34, winter, warm | Mimo | Health 18/18 | Attention 3/3 | fed, rested | 59 days left]
+Done: find something sharp. The zae fans faces in your pack will do to split the drive-crystal free along its grain.
+Around you, nothing has changed.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  1. ↓ Go back to the ruin of Ekxauzach by the way you know (4h)
+  2. → Reach the hills (about 4h)
+  3. ↑ Climb the peak (about 26h)
+  4. ↘ Walk into the ekea crystals (about 6h)
+  5. ↙ Walk into the ekea crystals (about 8h)
+  6. ↓ Walk into the ekea crystals (about 10h)
+  7. ↓ Enter the meiwae spires (about 14h)
+  8. ↗ Walk on that way (about 10h)
+  9. ← Go deeper into the zae fans (about 3.5h)
+  10. ↖ Walk on that way (about 12h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 18h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 26h): as you always do
+  3. Stroll (about 34h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 36h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 26h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 46h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  North, across the desert (2h 42m). You see zae fans.
+    2:42  Northeast, across the hills (3h 19m). You see uzi needles, khiewo geodes.
+    6:01  North, across the hills (3h 15m).
+    9:16  Northeast, across the mountain (7h 38m). You are getting tired. You see ozu crusts.
+   16:54  You stop: the peak ahead rises too steeply to walk. In all, 16h 54m.
+[Day 2, hour 32 of 34, spring, cold | Mimo | Health 18/18 | Attention 3/3 | fed, tired | 58 days left]
+The ozu crusts are dark shapes around you. It is a black night, without a moon. It is spring. The ozu crusts are dark and still; now and then one of them ticks. Nearby, a lone red peak rises to the north, red mountains loom to the east and the south, and a stretch of black glass grit stretches to the southeast, the southwest and the northwest. Also, red hills rise to the west. Beyond that, a plain of ekea crystals spreads to the east and the south, and a plain of ekea crystals spreads to the southeast. Far off, crumbling stonework waits to the south.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Perception roll 2: epic failure)
+You lose hours along the foot of the rock. There is no easy way up here: you will have to go round.
+Loose stones come down on you while you search.
+(-5 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of ozu crusts (+0 food, unknown), Material: ozu crusts veins (brittle 7, pigmented 7, toxic 7, flammable 4, corrosive 4) and Discovery: fossils in the rock, from long before any people. Take one thing, or nothing.
+  1. Take: [common] Food: handful of ozu crusts (+0 food, unknown)
+  2. Take: [common] Material: ozu crusts veins (brittle 7, pigmented 7, toxic 7, flammable 4, corrosive 4)
+  3. Take: [common] Discovery: fossils in the rock, from long before any people
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the ozu crusts veins.
+
+== CHOOSE ==
+[Day 3, hour 1 of 34, spring, cold | Mimo | Health 13/18 | Attention 3/3 | fed, tired | 58 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. It is a black night, without a moon.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  1. ↙ Go back to the desert by the way you know (9h)
+  2. ↓ Go to the ruin of Ekxauzach by the way you know (14h)
+  3. ↑ Climb the peak (about 16h)
+  4. ← Reach the hills (about 6h)
+  5. ↙ Walk into the zae fans (about 5h)
+  6. ↓ Walk into the ekea crystals (about 11h)
+  7. ↘ Walk into the ekea crystals (about 10h)
+  8. ↗ Walk on that way (about 14h)
+  9. → Climb the mountains (about 14h)
+  10. ↖ Walk on that way (about 20h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 11h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 22h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 3, hour 1 of 34, spring, cold | Mimo | Health 13/18 | Attention 3/3 | fed, tired | 58 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Perception roll 5: failure)
+You lose hours along the foot of the rock. There is no easy way up here: you will have to go round.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: ozu crusts veins (brittle 7, pigmented 7, toxic 7, flammable 4, corrosive 4), Food: handful of ozu crusts (+0 food, unknown) and Discovery: fossils in the rock, from long before any people. Take one thing, or nothing.
+  1. Take: [uncommon] Material: ozu crusts veins (brittle 7, pigmented 7, toxic 7, flammable 4, corrosive 4)
+  2. Take: [common] Food: handful of ozu crusts (+0 food, unknown)
+  3. Take: [common] Discovery: fossils in the rock, from long before any people
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the ozu crusts veins.
+
+== CHOOSE ==
+[Day 3, hour 4 of 34, spring, cold | Mimo | Health 13/18 | Attention 3/3 | fed, exhausted | 58 days left]
+Around you, nothing has changed.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  1. ↓ Go to the ruin of Ekxauzach by the way you know (14h)
+  2. ↑ Climb the peak (about 18h)
+  3. ← Reach the hills (about 6h)
+  4. ↙ Walk into the zae fans (about 5h)
+  5. ↓ Walk into the ekea crystals (about 11h)
+  6. ↘ Walk into the ekea crystals (about 9h)
+  7. ↗ Walk on that way (about 14h)
+  8. → Climb the mountains (about 16h)
+  9. ↖ Walk on that way (about 22h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 18h): as you always do
+  3. Stroll (about 24h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 26h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 18h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 34h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the peak (hunt).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 3, hour 4 of 34, spring, cold | Mimo | Health 13/18 | Attention 3/3 | fed, exhausted | 58 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 17: success)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: fossils in the rock, from long before any people and Discovery: fossils in the rock, from long before any people. Take one thing, or nothing.
+  1. Take: [rare] Discovery: fossils in the rock, from long before any people
+  2. Take: [rare] Discovery: fossils in the rock, from long before any people
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+You read the stone, layer by layer: 4 million years ago: One kin of the land began to make things, to speak, to remember. What it left: minds.
+
+== CHOOSE ==
+[Day 3, hour 6 of 34, spring, cold | Mimo | Health 13/18 | Attention 3/3 | fed, exhausted | 58 days left]
+Around you, nothing has changed. It is night. The gold moon Seithuesot and the pale moon Tueguo are up.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  1. ↙ Go back to the mountain by the way you know (6h)
+  2. ↙ Go to the ruin of Ekxauzach by the way you know (20h)
+  3. → Climb the mountains (about 3h)
+  4. ↓ Climb the mountains (about 18h)
+  5. ↙ Walk into the zae fans (about 12h)
+  6. ↘ Walk into the ekea crystals (about 28h)
+  7. ↖ Walk into the zae fans (about 42h)
+  8. ↑ Climb the peak (about 11h)
+  9. ↗ Walk on that way (about 11h)
+  10. ← Walk on that way (about 24h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 18h): as you always do
+  3. Stroll (about 24h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 26h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 18h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 32h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the mountains (hunt).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 3, hour 6 of 34, spring, cold | Mimo | Health 13/18 | Attention 3/3 | fed, exhausted | 58 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 10: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: fossils in the rock, from long before any people. Take one thing, or nothing.
+  1. Take: [rare] Discovery: fossils in the rock, from long before any people
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+You read the stone, layer by layer: 2 million years ago: A people of the land found that some stones bleed metal in a hot fire. What caused it: fire and the ores of the land. What it left: the age of metal.
+
+== CHOOSE ==
+[Day 3, hour 8 of 34, spring, cold | Mimo | Health 13/18 | Attention 3/3 | fed, exhausted | 58 days left]
+Around you, nothing has changed. The amber sun Shesthob is rising, and the yellow-white sky burns at the edges.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  1. ↙ Go to the ruin of Ekxauzach by the way you know (20h)
+  2. → Climb the mountains (about 3h)
+  3. ↓ Climb the mountains (about 18h)
+  4. ↙ Walk into the zae fans (about 12h)
+  5. ↘ Walk into the ekea crystals (about 30h)
+  6. ↖ Walk into the zae fans (about 42h)
+  7. ↑ Climb the peak (about 11h)
+  8. ↗ Walk on that way (about 11h)
+  9. ← Walk on that way (about 24h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 11h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 11h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the peak (rush).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 3, hour 8 of 34, spring, cold | Mimo | Health 13/18 | Attention 3/3 | fed, exhausted | 58 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 3: epic failure)
+A hold breaks. You fall, and hit every rock on the way down.
+(-11 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 3, hour 10 of 34, spring, mild | Mimo | Health 2/18 | Attention 3/3 | fed, exhausted | 58 days left]
+Around you, nothing has changed. The amber sun Shesthob and the ember-red sun Missue are up in the yellow-white sky, and every shape casts 2 shadows.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  1. ↙ Go to the ruin of Ekxauzach by the way you know (20h)
+  2. ↓ Climb the mountains (about 18h)
+  3. ↙ Walk into the zae fans (about 12h)
+  4. ↘ Walk into the ekea crystals (about 30h)
+  5. ↖ Walk into the zae fans (about 42h)
+  6. ↑ Climb the peak (about 16h)
+  7. ↗ Walk on that way (about 11h)
+  8. → Climb the peak (about 58h)
+  9. ← Walk on that way (about 24h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 11h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 20h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 22h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 28h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the peak (crawl).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 3, hour 10 of 34, spring, mild | Mimo | Health 2/18 | Attention 3/3 | fed, exhausted | 58 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 8: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 3, hour 12 of 34, spring, mild | Mimo | Health 2/18 | Attention 3/3 | fed, exhausted | 58 days left]
+Around you, nothing has changed.
+GOAL: Bring the ship drive-crystal from near Muasa.
+  Find something hard and sharp, to dig the drive-crystal out of the rock.
+  1. ↙ Go to the ruin of Ekxauzach by the way you know (20h)
+  2. ↓ Climb the mountains (about 18h)
+  3. ↙ Walk into the zae fans (about 12h)
+  4. ↘ Walk into the ekea crystals (about 30h)
+  5. ↖ Walk into the zae fans (about 42h)
+  6. ↑ Climb the peak (about 16h)
+  7. ↗ Walk on that way (about 11h)
+  8. → Climb the peak (about 58h)
+  9. ← Walk on that way (about 24h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 11h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 20h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 22h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 28h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the peak (crawl).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 3, hour 12 of 34, spring, mild | Mimo | Health 2/18 | Attention 3/3 | fed, exhausted | 58 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 5: epic failure)
+A hold breaks. You fall, and hit every rock on the way down.
+(-2 health)
+It is too much. You fall and do not get up.
+Your journey on this planet is over.
+DONE saga level 3 closed [] ending None title None over True day 3
+
+=== Encyclopedia at the end of the run ===
+* Ach bushes: Scaled teal quartz bushes; their edges hum in the heat of the day. Grows in: grassland.
+* Ekea crystals: Brittle silver bead-crystals; their veins ring like a bell when struck. Grows in: grassland, savanna, tundra. Its veins: brittle 7, bitter 5, hard 4.
+* Ekxauzach: Broken walls rise around you: you stand inside an old ruin.
+* Khiewo geodes: Knobbled grey-green geode clusters; their tips bleed a bright salt when broken. Grows in: hills, savanna.
+* Meiwae spires: Glassy violet crystal spires; their veins split along clean lines when touched. Grows in: forest, jungle, taiga.
+* Ozu crusts: Brittle rust-red crystal crusts; their veins ring like a bell when struck. Grows in: badlands, glacier, mountain.
+* The air of Uchsa: It smells of sulphur; there is far-off clicks and chimes.
+* Uzi needles: Scaled ochre needle-beds; their faces leave seeds of themselves in your boot-prints. Grows in: hills, jungle.
+* Zae fans: Glassy amber splinter-fans; their faces chime when the wind moves them. Grows in: desert, hills.
