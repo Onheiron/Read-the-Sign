@@ -12,7 +12,7 @@ the same journey (`WorldScene._journey`), tile by tile, with `factor` on each ti
   down (`breakdown`, less as you drive better: `state.drive` 0-3);
 - **a fare** (`SERVICES`): from a town to another, a caravan (slow, safe, they feed you), a coach, a train on the line of
   one people, a cab within reach of a city, an airship between their towns; a bred hauler or grown flier on the growth path.
-  Paid with something from your pack (`fare`) until there is money (M22). Nothing finds you on a train or in the air.
+  Paid in the money of those who run it (`fare_text`, `pay`, economy.py), or with something from your pack if you have none. Nothing finds you on a train or in the air.
 """
 
 from __future__ import annotations
@@ -134,30 +134,45 @@ def _price_items(st) -> list[dict]:
     return sorted(goods, key=lambda i: (items.RARITIES.index(i.get("rarity", "common")), str(i.get("name", i["id"]))))
 
 
-def fare_text(scene, value: int = 1) -> str:
+def fare_text(scene, pace: str = "", path=()) -> str:
+    """M22: a fare in the money of those who run it; with no money they take the least thing you carry."""
+    from . import economy
+
+    c = _people(scene, scene.world.landmarks.get(scene.pos))
+    if c is not None:
+        n = economy.fare(c, pace, path)
+        if economy.can_pay(scene.world, scene.state, c, n):
+            return f"{economy.money(c, n)}"
     goods = _price_items(scene.state)
-    if not goods:
-        return "you have nothing to pay with"
-    return f"for your {marks.plain(str(items.name(goods[0])))}" if value <= 1 else f"for {value} things from your pack"
+    return f"for your {marks.plain(str(items.name(goods[0])))}, as you have no money" if goods else "you have nothing to pay with"
 
 
-def pay(scene, value: int = 1) -> bool:
-    """Until there is money (M22), a fare or a price is the least of what you carry."""
+def pay(scene, pace: str = "", path=()) -> bool:
+    """A fare: in money if you have it, else the least of what you carry."""
+    from . import economy
+
     st = scene.state
+    c = _people(scene, scene.world.landmarks.get(scene.pos))
+    if c is not None:
+        n = economy.fare(c, pace, path)
+        if economy.can_pay(scene.world, st, c, n):
+            for line in economy.spend(scene.world, st, c, n):
+                scene.write(line)
+            scene.write(f"You pay {economy.money(c, n)}.")
+            return True
     goods = _price_items(st)
-    if len(goods) < value:
+    if not goods:
         return False
-    for g in goods[:value]:
-        st.inventory.remove(g)
-        scene.write(f"You pay with your {items.name(g)}.")
+    st.inventory.remove(goods[0])
+    scene.write(f"You have no money; they take your {items.name(goods[0])} instead.")
     return True
 
 
-def board(scene, pace: str, dest: str) -> bool:
+def board(scene, pace: str, dest: str, path=()) -> bool:
     """Before a fare: pay it. False if you cannot."""
     if pace not in SERVICES:
         return True
-    if not pay(scene):
+    if not pay(scene, pace, path):
         scene.write("You have nothing they will take for the fare.")
         return False
     scene.write({"caravan": f"The caravan master takes you on; you walk beside the beasts toward {dest}.",
@@ -219,7 +234,13 @@ def refuel(scene, v: dict) -> bool:
     st = scene.state
     lm = scene.world.landmarks.get(scene.pos)
     c = _people(scene, lm) if lm is not None and lm.kind in ("village", "town") else None
-    if c is not None and tech.level(c) >= 2:
+    if c is not None and tech.level(c) >= 2:  # M22: fuel is bought, in their money (free if you have none: they take pity)
+        from . import economy
+
+        n = max(1, round((FULL - v.get("fuel", 0)) / 2 / economy.rate(c)))
+        if economy.can_pay(scene.world, st, c, n):
+            economy.spend(scene.world, st, c, n)
+            scene.write(f"You fill the {v['name']} for {economy.money(c, n)}.")
         v["fuel"] = FULL
         return True
     need = v.get("fuel_need")
@@ -236,7 +257,7 @@ FULL = 6
 
 # --- getting one --------------------------------------------------------------------------------------------------------
 def for_sale(scene, lm, c) -> list[tuple[str, str, int]]:
-    """What a market sells to ride or drive: (kind "mount"/"vehicle", id, price in things from your pack)."""
+    """What a market sells to ride or drive: (kind "mount"/"vehicle", id, a rough price; economy.stall_price sets it)."""
     out = []
     lv, path = tech.level(c), tech.path_of(c)
     if not scene.state.vehicle and not tech.fallen(c):
@@ -258,52 +279,6 @@ def vehicle(path: str, vid: str) -> dict:
             if v[0] == vid:
                 return {"id": v[0], "name": v[1], "kind": v[2], "fuel_need": v[3], "speed": v[4], "fuel": FULL if v[3] else 0}
     return {}
-
-
-def market_options(scene, lm, c, Option) -> tuple[list, str]:
-    """The market's stalls for mounts and vehicles (cycle.trade)."""
-    from . import cycle
-
-    st = scene.state
-    opts, text = [], ""
-    for kind, what, price in for_sale(scene, lm, c):
-        if kind == "vehicle":
-            v = vehicle(tech.path_of(c), what)
-
-            def buy_v(d: int, v=v, price=price):
-                st.turn += cycle.ACT_HOURS
-                if d <= 1:
-                    scene.write(f"The {v['name']} is not for a stranger." if d else f"You haggle so badly over the {v['name']} that they laugh you out.")
-                    return
-                if not pay(scene, max(1, price - (d == 4))):
-                    scene.write("You do not have enough to give for it.")
-                    return
-                st.vehicle = dict(v)
-                scene.write(f"The {v['name']} is yours." + (f" It runs on anything {v['fuel_need']}: towns of its age fill it." if v["fuel_need"] else "")
-                            + " You have never driven one; you will learn on the way.")
-                scene._note(f"Bought a {v['name']} in {lm.name}.")
-
-            opts.append(Option(f"Bargain for the {v['name']} ({fare_text(scene, price)})", "Presence", buy_v))
-            text += f" Outside, a {v['name']} stands for sale."
-        else:
-            sp = scene.species[what]
-            name = scene.creature_word(sp) if hasattr(scene, "creature_word") else sp.short()
-
-            def buy_m(d: int, sp=sp, name=name, price=price):
-                st.turn += cycle.ACT_HOURS
-                if d <= 1:
-                    scene.write(f"The {name} is not for a stranger." if d else f"The {name} takes against you, and its owner will not sell.")
-                    return
-                if not pay(scene, max(1, price - (d == 4))):
-                    scene.write("You do not have enough to give for it.")
-                    return
-                st.mount, st.companion = sp.id, sp.id
-                scene.write(f"The {name} is yours, broken to the saddle. It follows its new rider out of {lm.name}.")
-                scene._note(f"Bought a {name} to ride in {lm.name}.")
-
-            opts.append(Option(f"Buy a {name} to ride ({fare_text(scene, price)})", "Empathy", buy_m))
-            text += f" In a pen, {marks.plural(name) if hasattr(marks, 'plural') else name} broken to the saddle wait for buyers."
-    return opts, text
 
 
 def break_in(scene):

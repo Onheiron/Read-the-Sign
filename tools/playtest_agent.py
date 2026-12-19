@@ -79,6 +79,14 @@ def read(_p):
         elif rated and (rated[0][0]<=2 or event): pick=rated[0][1]
         elif st.energy<=3 and has("Take a bed"): pick=has("Take a bed")
         else: pick=next((l for l in labels if l.startswith(("Ask the","Walk the streets","Search the","Study","Walk on","Leave","Go down","Walk round","Just pass","Move on","Climb back"))), rated[0][1] if rated else labels[0])
+    elif type(sc).__name__=="MarketScene":  # M22: buy food when it runs low, sell a thing when the pack is full, then leave
+        food=[l for l in labels if l.startswith("Buy ") and " of the " in l and "food" not in l.lower()[:4]]
+        sell=[l for l in labels if l.startswith("Sell your")]
+        full=len(st.inventory)>=10
+        if st.food<=12 and food and tries.get(("buy",st.turn),0)<1: tries[("buy",st.turn)]=1; pick=food[0]
+        elif full and sell and tries.get(("sell",st.turn),0)<2: tries[("sell",st.turn)]=tries.get(("sell",st.turn),0)+1; pick=sell[-1]
+        elif has("Haggle") and tries.get(("hag",st.turn//24),0)<1: tries[("hag",st.turn//24)]=1; pick=has("Haggle")
+        else: pick=labels[0]
     elif not isinstance(sc,WorldScene): pick=labels[0]
     else:
         p=tuple(st.pos)

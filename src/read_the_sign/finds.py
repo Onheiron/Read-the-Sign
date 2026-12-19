@@ -262,6 +262,7 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
         kinds["material"] = {"village": 1, "road": 0.5, "traveller": 1.5, "lander": 0}.get(source, 3)
         if source not in PEOPLE and source != "lander":
             kinds["tool"] = 0  # nobody left tools out in the wild for you
+        kinds["money"] = {"village": 0.6, "traveller": 1, "road": 0.25}.get(source, 0)  # a purse: a gift, a thanks, a robber's bundle
     kinds["discovery"] *= max(0.5, 1 + 0.25 * c.mod("Intellect"))
     out: list[dict] = []
     seen: set[str] = set()
@@ -279,6 +280,10 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
                     name_tool(opt["item"], scene.world, scene.pos)
             elif kind == "material":
                 opt = _material(scene, source, rar, r)
+            elif kind == "money":  # M22 (economy.py)
+                from .economy import purse_find
+
+                opt = purse_find(scene, source, rar, r)
             else:
                 opt = _discovery(scene, rar, r, seen, source)
             if opt is None:
@@ -299,6 +304,8 @@ def describe(opt: dict) -> str:
         return f"Food: {items.name(it)} (+{it['food']} food{'' if it['safe'] else ', unknown'})"
     if opt["kind"] == "material":
         return f"Material: {items.describe(opt['item'])}"
+    if opt["kind"] == "money":
+        return f"Money: {opt['label']}"
     if opt["kind"] == "tool":
         kind = "Tool" if items.BY_ID[opt["item"]["id"]].kind == "tool" else "Supply"
         return f"{kind}: {items.describe(opt['item'])}"
@@ -364,6 +371,12 @@ def take(scene, opt: dict) -> None:
         item = opt["item"]
         if pack.add_item(state, write, item):
             write(f"You take the {items.name(item)}.")
+        return
+    if opt["kind"] == "money":
+        from .economy import add
+
+        add(state, opt["people"], opt["n"])
+        write(f"You take {opt['label']}.")
         return
     what, key = opt["what"], opt["key"]
     state.knowledge.append(key)

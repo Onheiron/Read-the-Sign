@@ -1,0 +1,2961 @@
+READ THE SIGN
+Planet seed 5592832924117252241, event seed 2179.
+
+== CRADLE ==
+[Above Owchicho, on Toxit]
+Your ship hangs in orbit above Owchicho, on the planet Toxit.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Shushidith are low and narrow, with a soft deep green hide and a crest that rises when they speak. They are commanding, silent-footed and keen-eyed, but slow with words and blind to danger.
+- The Ichtua are deep-chested and sturdy, with a hard copper shell on the back and a broad chest. They are tireless, strong and sharp-minded, but awkward with tools and blind to danger.
+  1. Become one of the Shushidith
+  2. Become one of the Ichtua
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Owchicho, on Toxit]
+You will walk among the Shushidith. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Ichdu: thin-armed and slight, silent as a shadow, deaf to other tongues and with a voice that fills a hall
+  2. Ichqu: blind to danger, deaf to other tongues, with a voice that fills a hall and short of breath on a climb
+  3. Othiw: silent as a shadow, half deaf, blind to danger and with a voice that fills a hall
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Owchicho:
+  Sun: Ethutox, ember-red.
+  A day lasts 31 hours; a year, 22 days. The seasons are moderate.
+  Gravity 1.0, close to what you know. The air is thin; the sky is dark blue, almost black.
+
+== MOVE ==
+The lander drops out of orbit toward Owchicho.
+You carry a ration pack from the ship. It will not last long.
+The bridge near Thithu fell in the spring flood; Thithu is cut off.
+Iwowgi, the elder of Thithu finds you.
+Thithu is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.
+New goal: Rebuild the bridge over the Wigoch.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of. Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts. Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town. Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  Find something light enough to float, to run a ferry until it is rebuilt. Word is that you could take the lung-sac of a barrel-chested grazer; anything like it will do.
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood. Ways: Ask Othiw, the ferryman of Thithu [Empathy, easy]; Walk up the Wigoch and look at its banks [Perception, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could gather indigo husk-bush stems in the grassland, or gather silver salt-bush seed-heads in the beach; anything like it will do.
+The lander's scanner picks up more:
+  The town of Thithu to the south has to do with the way on; you do not know how far.
+  A place in the grassland to the south has to do with the way on; you do not know how far.
+  The town of Wiku to the southeast has to do with the way on; you do not know how far.
+  A place in the hills to the south has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a dark blue, almost black sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 13: success)
+You bring it down soft as a leaf.
+
+== LOOT ==
+[Find: epic]
+You go through the lander's stores before you set out. You find Supply: fine travel rations (+14 food, 2 left), Discovery: the charts mark the ruin of Shesich to the southwest (not how far, nor the way) and Tool: fine coil of rope (+42% on steep climbs). Take one thing, or nothing.
+  1. Take: [epic] Supply: fine travel rations (+14 food, 2 left)
+  2. Take: [epic] Discovery: the charts mark the ruin of Shesich to the southwest (not how far, nor the way)
+  3. Take: [epic] Tool: fine coil of rope (+42% on steep climbs)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the fine travel rations.
+
+== CHOOSE ==
+[Day 1, hour 10 of 31, autumn, cool | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 60 days left]
+A plain of uch moss stretches around you. Between them grow uchoch bushes. Ember-red light from Ethutox lies over everything. It is autumn. The uch moss have opened wide to the light. The air smells of brine and iron, and all around there is a crackle like distant fire. Close by, a plain of cho weed lies to the east, more uch moss spread to the north and the south, and pale chalky hills loom to the south and the northwest. Beyond that, a lone pale chalky peak rises to the southwest, a stretch of black glass grit spreads to the east, and a river winds to the southeast. Also, a tall carved stone waits to the east. Far off, the blue line of the sea glitters to the east.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (somewhere to the southeast; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (somewhere to the southeast; you do not know where). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  Find something light enough to float, to run a ferry until it is rebuilt. Word is that you could take the lung-sac of a barrel-chested grazer; anything like it will do.
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (somewhere to the south; you do not know where). Ways: Ask Othiw, the ferryman of Thithu [Empathy, easy]; Walk up the Wigoch and look at its banks [Perception, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could gather indigo husk-bush stems in the grassland, or gather silver salt-bush seed-heads in the beach; anything like it will do.
+  1. → Go to the standing stone (about 6h)
+  2. ↘ Go to the Wogu (about 14h)
+  3. ↖ Reach the hills (about 5h)
+  4. ↓ Reach the hills (about 10h)
+  5. ↙ Climb the peak (about 24h)
+  6. → Walk into the och bushes (about 7h)
+  7. ↑ Go deeper into the uch moss (about 6h)
+  8. ↗ Walk on that way (about 4h)
+  9. ← Walk on that way (about 8h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the hills (hunt).
+    0:00  South, across the grassland (1h 48m). You see uch moss in fruit, ith grass in fruit, uchoch bushes, iwgo bushes in fruit.
+    1:48  South, across the grassland (1h 48m).
+    3:36  Southwest, across the grassland (2h 33m). You note a ruin to the south.
+    6:09  South, across the hills (2h 20m).
+    8:29  You reach the hills. In all, 8h 29m. You had thought it would take about 10h.
+[Day 1, hour 18 of 31, autumn, cool | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 60 days left]
+The ground tilts under you: pale chalky stone, loose and sharp, with uch moss in the cracks. Here and there you see ichuth lichen. Nearby, pale chalky mountains loom to the west, the broken walls of a ruin stand to the south, and a plain of uch moss stretches to the north, the east and the south. Also, the glint of a river winds to the south, bright between its banks, and pale chalky hills rise to the north and the south. A short walk away, a iwdi is grazing to the east. In the distance, a town of the Shushidith with its halls walled with giant shells stands to the east, the blue sea glitters to the east, and a stretch of black glass grit lies to the east. Also, a lone standing stone stands to the northeast, and a dirt track winds to the east.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather uch moss: they could help to run a ferry until it is rebuilt
+  2. Hunt the iwdi
+  3. Gather ichuth lichen
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The uch moss]
+You look the uch moss over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 4: failure)
+The uch moss come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the ichuth lichen are safe to eat, Food: handful of uch moss (+3 food, unknown) and Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the ichuth lichen are safe to eat
+  2. Take: [common] Food: handful of uch moss (+3 food, unknown)
+  3. Take: [common] Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5) - could help to run a ferry until it is rebuilt
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the uch moss husks.
+
+== CHOOSE ==
+[Day 1, hour 21 of 31, autumn, cold | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 60 days left]
+Done: find something light enough to float. The uch moss husks in your pack will do to run a ferry until it is rebuilt.
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. Ember-red light from Ethutox lies over everything. The uch moss are half-open under the grey light.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the east). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the east). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (somewhere to the south of the uch moss; you do not know where). Ways: Ask Othiw, the ferryman of Thithu [Empathy, easy]; Walk up the Wigoch and look at its banks [Perception, fair].
+  Find something sharp, to clear the jam upstream before the next flood. Word is that you could gather indigo husk-bush stems in the grassland, or gather silver salt-bush seed-heads in the beach; anything like it will do.
+  1. ↑ Go back to the uch moss (about 7h)
+  2. → Go to Wiku (about 20h)
+  3. ↓ Go to the ruin (about 1h)
+  4. ↓ Go to the Wogu (about 1h)
+  5. ← Climb the mountains (about 8h)
+  6. → Walk into the uch moss (about 3.5h)
+  7. ↓ Walk into the uch moss (about 5h)
+  8. → Walk into the goqi bushes (about 11h)
+  9. ↗ Walk on that way (about 4h)
+  10. ↘ Walk on that way (about 4h)
+  11. ↙ Walk on that way (about 9h)
+  12. ↖ Walk on that way (about 5h)
+  13. ⟲ Look around again (1h, 1 attention, 4 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the Wogu]
+How do you go to the Wogu?
+  1. Rush (about 0.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 1h): as you always do
+  3. Stroll (about 1h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 1.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 1h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 1.5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the Wogu (stroll).
+    0:00  South, past an old ruin, wading the Wogu (2h 20m). You see uch moss in fruit, ith grass in fruit, uchoch bushes, iwgo bushes in fruit.
+    2:20  You reach the Wogu. In all, 2h 20m. You had thought it would take about 1h.
+[Day 1, hour 23 of 31, autumn, cold | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 60 days left]
+Uch moss cover the ground around you. Here and there you see uchoch bushes. A sour, coloured mist rolls low over the ground. The ember-red sun Ethutox is setting, and the dark blue, almost black sky burns at the edges. Broken walls rise around you: you stand inside an old ruin. The Wogu murmurs beside you. Close by, pale chalky mountains stand to the west, their ridges sharp against the sky, more uch moss stretch to the north, the east and the south, and pale chalky hills loom to the south.
+
+== SOLVE ==
+[Ruin of Owuchshu]
+What do you do here?
+  1. Go down under Owuchshu
+  2. Search the ruin
+  3. Gather uch moss
+  4. Gather uchoch bushes: they could help to clear the jam upstream before the next flood
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[The uchoch bushes]
+You look the uchoch bushes over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 12: neutral)
+You pack the uchoch bushes stems: pigmented 6, nutritious 6, hard 5.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: uch moss husks (absorbent 9, pigmented 8, buoyant 7, flammable 7, nutritious 6), Food: bundle of uch moss (+5 food, unknown) and Discovery: whether the uch moss are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Material: uch moss husks (absorbent 9, pigmented 8, buoyant 7, flammable 7, nutritious 6)
+  2. Take: [uncommon] Food: bundle of uch moss (+5 food, unknown)
+  3. Take: [uncommon] Discovery: whether the uch moss are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the uch moss husks.
+
+== CHOOSE ==
+[Day 1, hour 26 of 31, autumn, cold | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 60 days left]
+Done: find something sharp. The uchoch bushes stems in your pack will do to clear the jam upstream before the next flood.
+Around you, nothing has changed. It is a black night, without a moon. The uch moss have folded shut for the night.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the east). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the east). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (somewhere to the south of the uch moss; you do not know where). Ways: Ask Othiw, the ferryman of Thithu [Empathy, easy]; Walk up the Wigoch and look at its banks [Perception, fair].
+  1. ↑ Go back to the hills by the way you know (2h)
+  2. → Go to Wiku (about 18h)
+  3. ↓ Reach the hills (about 6h)
+  4. ← Climb the mountains [they look covered in chothich lichen] (about 6h)
+  5. ↗ Walk on that way (about 5h)
+  6. ↘ Walk on that way (about 8h)
+  7. ↙ Walk on that way (about 9h)
+  8. ↖ Walk on that way (about 12h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the hills (hunt).
+    0:00  South, across the hills (2h 20m). You see uch moss in fruit, thoqoch clover, ithchu bushes in fruit, oth shrubs in fruit.
+    2:20  South, across the hills (2h 20m). You lose sight of anything you know: you are no longer sure where you are.
+    4:41  You reach the hills. In all, 4h 41m. You had thought it would take about 6h.
+[Day 2, hour 0 of 31, autumn, cold | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 60 days left]
+The uch moss are dark shapes around you. Close by, a ruin stands to the north, uch moss stretch to the north, the east and the south, and a river winds to the northwest, bright between its banks. Also, pale chalky hills rise to the north and the south. A little further, a lone pale chalky peak rises to the northwest, and the glint of a river runs to the west.
+You are getting tired.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather uch moss
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 12: success)
+You find uch moss and watch a small creature eat them first. Safe. You eat your fill.
+(+3 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5) and Food: handful of uch moss (+3 food). Take one thing, or nothing.
+  1. Take: [uncommon] Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  2. Take: [common] Food: handful of uch moss (+3 food)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 2
+You take the handful of uch moss.
+
+== CHOOSE ==
+[Day 2, hour 2 of 31, autumn, freezing | Ichdu | Health 15/15 | Attention 4/4 | fed, tired | 60 days left]
+Around you, nothing has changed. It is a black night, without a moon. The uch moss have curled tight against the frost.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the east). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the east). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (somewhere to the south of the uch moss; you do not know where). Ways: Ask Othiw, the ferryman of Thithu [Empathy, easy]; Walk up the Wigoch and look at its banks [Perception, fair].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the ruin of Owuchshu.
+  1. ↑ Go back to the ruin of Owuchshu (about 3h)
+  2. → Go to Wiku (about 26h)
+  3. ↖ Go to the Wogu (about 6h)
+  4. ← Go to the Owuch (about 16h)
+  5. ↖ Climb the peak (about 42h)
+  6. → Walk into the uch moss (about 5h)
+  7. ↓ Walk into the uch moss (about 8h)
+  8. ↗ Walk on that way (about 4h)
+  9. ↘ Walk on that way (about 5h)
+  10. ↙ Walk on that way (about 4h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the uch moss]
+How do you go to the uch moss?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the uch moss (walk).
+    0:00  Southeast, across the grassland (2h 33m). You see uch moss in fruit, ith grass in fruit, uchoch bushes, iwgo bushes in fruit.
+    2:33  South, across the grassland (1h 48m).
+    4:21  Spent, you lie down in the open and sleep 9 hours. (9h)
+   13:21  South, across the grassland (1h 48m). You note a town to the southwest.
+   15:09  You reach the uch moss. In all, 15h 09m (6h 09m on foot, 9h resting). You had thought it would take about 8h.
+[Day 2, hour 17 of 31, autumn, cool | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 59 days left]
+You wade through uch moss. Between them grow uchoch bushes. Ember-red light from Ethutox lies over everything. The uch moss have opened wide to the light. Close by, more uch moss spread to the east and the southwest, othich towers spread to the south, and a dirt track leads away to the southeast and the southwest. A short walk away, a town of the Shushidith stands to the southwest, pale chalky mountains stand to the northwest, and the glint of a river runs to the southwest, bright between its banks. Also, pale chalky hills rise to the north and the southwest, and a weathered signpost waits to the southeast. In the distance, the glint of a river flows to the west.
+
+== SOLVE ==
+[Uch moss]
+What do you do here?
+  1. Work on what you carry
+  2. Gather uch moss
+  3. Gather uchoch bushes
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 4: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of uch moss (+5 food), Food: handful of uch moss (+3 food) and Discovery: whether the uchoch bushes are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of uch moss (+5 food)
+  2. Take: [common] Food: handful of uch moss (+3 food)
+  3. Take: [common] Discovery: whether the uchoch bushes are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the bundle of uch moss.
+
+== CHOOSE ==
+[Day 2, hour 19 of 31, autumn, cool | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (the hills, to the west). Ways: Ask Othiw, the ferryman of Thithu [Empathy, easy]; Walk up the Wigoch and look at its banks [Perception, fair].
+You are not sure where you are: the uch moss, somewhere within 6h of where you think. The last place you were sure of was the ruin of Owuchshu.
+  1. ↑ Go back to the hills (about 9h)
+  2. ↙ Go to Thithu (about 3h)
+  3. ← Go to the hills (about 6h)
+  4. ↗ Go to Wiku (about 16h)
+  5. ↘ Go to the signpost (about 3.5h)
+  6. ↙ Go to the road (about 3h)
+  7. ↘ Go to the road (about 3.5h)
+  8. ← Go to the Owuch (about 10h)
+  9. ↙ Reach the hills (about 6h)
+  10. ↖ Climb the mountains (about 10h)
+  11. ↓ Enter the othich towers (about 5h)
+  12. ↑ Walk to the ruin of Owuchshu (about 7h)
+  13. → Go deeper into the uch moss (about 2h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the hills (rush).
+    0:00  West, across the grassland (1h 16m).
+    1:16  Southwest, across the grassland (1h 47m).
+    3:03  You stop: a storm stops you. In all, 3h 03m.
+[Day 2, hour 22 of 31, autumn, cold | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 59 days left]
+Uch moss cover the ground around you. Here and there you see uchoch bushes. The ember-red sun Ethutox is setting, and the dark blue, almost black sky burns at the edges. The uch moss are half-open under the grey light. Close by, a town of the Shushidith stands to the south, a caravan of Shushidith merchants is moving slowly to the east, and more uch moss stretch to the east. Also, a plain of ithuth grass spreads to the south, a wood of othich towers spreads to the southeast, and the glint of a river winds to the west, bright between its banks. Also, pale chalky hills loom to the southwest, and a worn road leads away to the east and the southwest. A short walk away, pale chalky mountains stand to the northwest, the glint of a river runs to the northwest, and a river runs to the north. Also, a wooden signpost waits to the east.
+
+== SOLVE ==
+[A storm]
+The sky goes black and a storm breaks over you.
+  1. Find shelter [Instinct, poor odds]
+  2. Push on through it [Endurance, even odds]
+  3. Sit tight and wait [Calm, poor odds]
+  4. Save
+  5. Save and quit
+> 2
+(Endurance roll 5: failure)
+The storm beats you back. You stagger on, spent.
+(-2 health) (-3 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: basket of uch moss (+7 food), Discovery: whether the uchoch bushes are safe to eat and Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of uch moss (+7 food)
+  2. Take: [uncommon] Discovery: whether the uchoch bushes are safe to eat
+  3. Take: [common] Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the basket of uch moss.
+
+== CHOOSE ==
+[Day 2, hour 22 of 31, autumn, cold | Ichdu | Health 13/15 | Attention 4/4 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (the hills, to the west). Ways: Ask Othiw, the ferryman of Thithu [Empathy, easy]; Walk up the Wigoch and look at its banks [Perception, fair].
+You are not sure where you are: the uch moss, somewhere within 6h of where you think. The last place you were sure of was the ruin of Owuchshu.
+  1. ↗ Go back to the uch moss (about 3.5h)
+  2. ↓ Go to Thithu (about 1h)
+  3. ← Go to the hills (about 2h)
+  4. ↗ Go to Wiku (about 16h)
+  5. → Go to the signpost (about 9h)
+  6. → Go to the road (about 2.5h)
+  7. ↙ Go to the road (about 4h)
+  8. ↖ Go to the Owuch (about 14h)
+  9. ↑ Go to the Wogu (about 24h)
+  10. ↙ Reach the hills (about 3.5h)
+  11. ↖ Climb the mountains (about 5h)
+  12. ↘ Enter the othich towers (about 6h)
+  13. ↑ Walk to the ruin of Owuchshu (about 9h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 15
+
+[Pack 3/6, food bag 5/6 | fed, rested | Health 13]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - fine travel rations (+14 food, 2 left)
+  - uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  - uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  - uch moss husks (absorbent 9, pigmented 8, buoyant 7, flammable 7, nutritious 6)
+  - handful of uch moss (+3 food)
+  - bundle of uch moss (+5 food)
+  - basket of uch moss (+7 food)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the fine travel rations
+  3. Eat the handful of uch moss
+  4. Eat the bundle of uch moss
+  5. Eat the basket of uch moss
+  6. Throw away the plain travel rations
+  7. Throw away the fine travel rations
+  8. Throw away the uch moss husks
+  9. Throw away the uchoch bushes stems
+  10. Throw away the uch moss husks
+  11. Throw away the handful of uch moss
+  12. Throw away the bundle of uch moss
+  13. Throw away the basket of uch moss
+  14. Close the pack
+  15. Save
+  16. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 3/6, food bag 5/6 | fed, rested | Health 13]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - fine travel rations (+14 food, 2 left)
+  - uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  - uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  - uch moss husks (absorbent 9, pigmented 8, buoyant 7, flammable 7, nutritious 6)
+  - handful of uch moss (+3 food)
+  - bundle of uch moss (+5 food)
+  - basket of uch moss (+7 food)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the fine travel rations
+  3. Eat the handful of uch moss
+  4. Eat the bundle of uch moss
+  5. Eat the basket of uch moss
+  6. Throw away the plain travel rations
+  7. Throw away the fine travel rations
+  8. Throw away the uch moss husks
+  9. Throw away the uchoch bushes stems
+  10. Throw away the uch moss husks
+  11. Throw away the handful of uch moss
+  12. Throw away the bundle of uch moss
+  13. Throw away the basket of uch moss
+  14. Close the pack
+  15. Save
+  16. Save and quit
+> 14
+
+== CHOOSE ==
+[Day 2, hour 22 of 31, autumn, cold | Ichdu | Health 13/15 | Attention 4/4 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (the hills, to the west). Ways: Ask Othiw, the ferryman of Thithu [Empathy, easy]; Walk up the Wigoch and look at its banks [Perception, fair].
+You are not sure where you are: the uch moss, somewhere within 6h of where you think. The last place you were sure of was the ruin of Owuchshu.
+  1. ↗ Go back to the uch moss (about 3.5h)
+  2. ↓ Go to Thithu (about 1h)
+  3. ← Go to the hills (about 2h)
+  4. ↗ Go to Wiku (about 16h)
+  5. → Go to the signpost (about 9h)
+  6. → Go to the road (about 2.5h)
+  7. ↙ Go to the road (about 4h)
+  8. ↖ Go to the Owuch (about 14h)
+  9. ↑ Go to the Wogu (about 24h)
+  10. ↙ Reach the hills (about 3.5h)
+  11. ↖ Climb the mountains (about 5h)
+  12. ↘ Enter the othich towers (about 6h)
+  13. ↑ Walk to the ruin of Owuchshu (about 9h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2h): as you always do
+  3. Stroll (about 3h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 4h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the hills (walk).
+    0:00  West, across the hills, wading the Wigoch (2h 20m). You see uch moss in fruit, shu moss in fruit, ithchu bushes in fruit, oth shrubs in fruit.
+    2:20  You reach the hills. In all, 2h 20m. You had thought it would take about 2h.
+[Day 2, hour 24 of 31, autumn, cold | Ichdu | Health 13/15 | Attention 4/4 | fed, rested | 59 days left]
+You feel your way through uch moss in the dark. It is a black night, without a moon. The uch moss have folded shut for the night. The Wigoch runs past your feet. Nearby, a town of the Shushidith with its halls walled with giant shells waits to the southeast, uch moss stretch to the east, and a plain of ithuth grass stretches to the south. Also, pale chalky hills stand to the northeast, and a dirt track leads away to the southeast. A little further, a lone pale chalky peak rises to the northwest, pale chalky mountains loom to the north and the west, and othich towers spread to the southeast. Also, a winding river winds to the northwest, and a river flows to the north. Far off, a wooden signpost stands to the east.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. What brought the bridge over the Wigoch down?
+  2. Gather uch moss
+  3. Rebuild the bridge over the Wigoch
+  4. Work on what you carry
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[What brought the bridge over the Wigoch down?]
+Knowing it would show you a way at the root of the trouble, and makes every other way easier. You need it to clear the jam upstream before the next flood.
+  1. Ask Othiw, the ferryman of Thithu (4h, easy, minor) [Empathy, even odds]
+  2. Walk up the Wigoch and look at its banks (4h, fair, minor) [Perception, even odds]
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 1
+(Empathy roll 7: failure)
+You try to ask Othiw, the ferryman of Thithu. You misread them, and they close up.
+That way is closed to you now. 1 other way to what brought the bridge over the Wigoch down? remain.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: fossils in the rock, from long before any people (the ship's archive pays for it), Discovery: fossils in the rock, from long before any people (the ship's archive pays for it) and Discovery: fossils in the rock, from long before any people (the ship's archive pays for it). Take one thing, or nothing.
+  1. Take: [common] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  2. Take: [common] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  3. Take: [common] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You read the stone, layer by layer: 9.2 billion years ago: Rain fell on the bare rock for an age and carried the carbon of the air into the seas, where it settled as stone; the air cleared and the world cooled. What caused it: seas and rock. What it left: an air of nitrogen, and a climate that stays mild.
+
+== CHOOSE ==
+[Day 2, hour 28 of 31, autumn, cold | Ichdu | Health 13/15 | Attention 4/4 | fed, tired | 58 days left]
+Around you, nothing has changed. It is a black night, without a moon.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (right here). Ways: Walk up the Wigoch and look at its banks [Perception, fair].
+You are not sure where you are: the hills, somewhere within 6h of where you think. The last place you were sure of was the ruin of Owuchshu.
+  1. → Go back to the uch moss (about 3.5h)
+  2. ↘ Go to Thithu (about 2.5h)
+  3. ↗ Go to Wiku (about 20h)
+  4. → Go to the signpost (about 2.5h)
+  5. ↘ Go to the road (about 3h)
+  6. ↖ Go to the Owuch (about 26h)
+  7. ↑ Go to the Wogu (about 34h)
+  8. ↑ Climb the mountains (about 9h)
+  9. ↖ Climb the peak (about 22h)
+  10. ← Climb the mountains (about 30h)
+  11. ↓ Walk into the ithuth grass (about 3h)
+  12. ↘ Enter the othich towers (about 4h)
+  13. ↑ Walk to the ruin of Owuchshu (about 10h)
+  14. ↙ Walk on that way (about 1.5h)
+  15. ⟲ Look around again (1h, 1 attention, 4 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Thithu]
+How do you go to Thithu?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for Thithu (hunt).
+    0:00  Southeast, through Thithu (1h 32m). You know where you are again: Thithu. You see uch moss in fruit, ithuth grass, uchoch bushes, iwgo bushes in fruit.
+    1:32  You stop in Thithu to sleep. (8h)
+    9:32  You reach Thithu. In all, 9h 32m (1h 32m on foot, 8h resting). You had thought it would take about 2.5h.
+[Day 3, hour 7 of 31, autumn, cold | Ichdu | Health 13/15 | Attention 4/4 | fed, rested | 58 days left]
+A plain of uch moss stretches around you. Between them grow uchoch bushes. The ember-red sun Ethutox is rising, and the dark blue, almost black sky burns at the edges. The uch moss are half-open under the grey light. You stand in the busy streets of Thithu, among halls walled with giant shells. Most faces here are Shushidith: low and narrow, in paint and little else. The Wigoch murmurs beside you. You are on a worn road. Around you, othich towers stretch to the east and the south, more uch moss stretch to the northeast, and a plain of ithuth grass lies to the south. Also, pale chalky hills loom to the west. Beyond that, pale chalky mountains loom to the northwest, a winding river winds to the northwest, and a weathered signpost waits to the east.
+
+== SOLVE ==
+[Thithu]
+Shushidith in paint and little else come out to meet you at the edge of Thithu. Like all the Shushidith, they sing to their dead every evening.
+  1. Greet them in their own words [Tongues, poor odds]
+  2. Show open hands and wait [Calm, poor odds]
+  3. Offer a gift from your pack [Empathy, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Empathy roll 9: neutral)
+You give them the uch moss husks.
+They make you welcome in Thithu, and someone runs to fetch the elders.
+(+2 health)
+
+== LOOT ==
+[Find: uncommon]
+They bring out gifts for the stranger. You find Tool: plain bedroll (+3 energy when sleeping outdoors), Discovery: the way to a ruin, to the south and Discovery: whether the uchoch bushes are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Tool: plain bedroll (+3 energy when sleeping outdoors)
+  2. Take: [common] Discovery: the way to a ruin, to the south
+  3. Take: [common] Discovery: whether the uchoch bushes are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the plain bedroll.
+
+== CHOOSE ==
+[Day 3, hour 7 of 31, autumn, cold | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (the hills, to the northwest). Ways: Walk up the Wigoch and look at its banks [Perception, fair].
+  1. ↖ Go back to the hills (about 3h)
+  2. ↗ Go to Wiku (about 28h)
+  3. → Go to the signpost (about 7h)
+  4. ↖ Go to the Owuch (about 8h)
+  5. ← Reach the hills [they look covered in uch moss] (about 8h)
+  6. ↖ Climb the mountains (about 16h)
+  7. → Enter the othich towers (about 2.5h)
+  8. ↓ Enter the othich towers (about 5h)
+  9. ↑ Walk to the ruin of Owuchshu (about 14h)
+  10. ↘ Walk on that way (about 8h)
+  11. ↙ Walk on that way (about 2.5h)
+  12. ← Follow the road west (about 1.5h)
+  13. → Follow the road east (about 7h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 11
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  West, along the road through the grassland (1h 05m). You see uch moss in fruit, ithuth grass, uchoch bushes, iwgo bushes in fruit.
+    1:05  Southwest, along the road through the grassland (1h 32m).
+    2:36  South, across the grassland (1h 48m).
+    4:24  You reach the land to the southwest. In all, 4h 24m. You had thought it would take about 2.5h.
+[Day 3, hour 11 of 31, winter, cool | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 58 days left]
+You wade through ithuth grass. Here and there you see iwgo bushes. The dark blue, almost black sky is hidden behind cloud. It is winter. The ithuth grass are half-open under the grey light. Close by, more ithuth grass spread to the east, the south and the west, and a worn road runs to the northeast and the southwest. A little further, a town of the Shushidith stands to the northeast, pale chalky mountains loom to the north, and the blue sea lies to the southwest. Also, a ruin stands to the southeast, pilgrims of the Shushidith are walking in single file to the southwest, and othich towers spread to the southeast and the northwest. Also, a stretch of black glass grit lies to the south, uth weed stretch to the southeast and the southwest, and the glint of a river winds to the west. Also, the glint of a river flows to the northeast, bright between its banks, a ochow is prowling to the southeast, and pale chalky hills stand to the northeast.
+
+== SOLVE ==
+[Ithuth grass]
+What do you do here?
+  1. Work on what you carry
+  2. Gather ithuth grass
+  3. Hunt the ochow
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a fire kit from the uchoch bushes stems and the uch moss husks (5h) [Craft, even odds]
+  2. Grind the uch moss husks on the uchoch bushes stems (3h) [Endurance, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Endurance roll 8: neutral)
+You make some powdered uch moss husks: absorbent 9, pigmented 9, buoyant 7.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the iwgo bushes are safe to eat, Discovery: whether the ithuth grass are safe to eat and Food: handful of ithuth grass (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the iwgo bushes are safe to eat
+  2. Take: [common] Discovery: whether the ithuth grass are safe to eat
+  3. Take: [common] Food: handful of ithuth grass (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 3, hour 14 of 31, winter, cool | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (the hills, to the north). Ways: Walk up the Wigoch and look at its banks [Perception, fair].
+  1. ↗ Go back to Thithu by the way you know (3h)
+  2. ↑ Go to the hills (about 5h)
+  3. ↗ Go to Wiku (about 16h)
+  4. ↘ Go to the ruin (about 7h)
+  5. ↗ Go to the road by the way you know (2h)
+  6. ← Go to the Owuch (about 2h)
+  7. ↙ Go to the road (about 9h)
+  8. ↗ Reach the hills (about 10h)
+  9. ↑ Climb the mountains (about 10h)
+  10. ↘ Enter the othich towers (about 6h)
+  11. ↑ Walk to the ruin of Owuchshu (about 18h)
+  12. → Go deeper into the ithuth grass (about 5h)
+  13. ↓ Go deeper into the ithuth grass (about 2.5h)
+  14. ↖ Enter the othich towers (about 7h)
+  15. ⟲ Look around again (1h, 1 attention, 4 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the hills (stroll).
+    0:00  North, along the road through the grassland (1h 06m). You pick uch moss as you go, and eat. You see ithuth grass, uch moss died back, iwgo bushes died back, uchoch bushes.
+    1:06  Northeast, along the road through the grassland (1h 33m). You pick uch moss as you go, and eat.
+    2:38  You stop: someone by the way stops you. In all, 2h 38m.
+[Day 3, hour 17 of 31, winter, cool | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 58 days left]
+You wade through uch moss. Here and there you see uchoch bushes. The dark blue, almost black sky is hidden behind cloud. The uch moss are half-open under the grey light. You are on a worn road. Nearby, a town of the Shushidith with its halls walled with giant shells waits to the east, a caravan of Shushidith merchants is moving slowly to the southwest, and more uch moss stretch to the east. Also, a plain of ithuth grass spreads to the south, a winding river flows to the north, bright between its banks, and pale chalky hills rise to the northeast. A short walk away, pale chalky mountains rise to the northwest, uth weed stretch to the south, and othich towers spread to the southeast. Also, the glint of a river winds to the northwest, and a uthgu is sniffing the air to the east. In the distance, the blue line of the sea lies to the south, the glint of a river flows to the north, and a wooden signpost stands to the east.
+
+== SOLVE ==
+[Someone by the way]
+By the way sits a Shushidith traveller in paint and little else, holding a wound that will not stop bleeding.
+  1. Heal their wound [Empathy, even odds]
+  2. Guide them to their own (3h) [Instinct, poor odds]
+  3. Take what they carry [Stealth, good odds]
+  4. Walk on
+  5. Save
+  6. Save and quit
+> 3
+(Stealth roll 6: neutral)
+You take what they carry and leave them there.
+
+== LOOT ==
+[Find: uncommon]
+What they carried. You find Supply: plain bitter tonic (+5 energy, 1 left), Supply: worn healing salve (heals 4 health, 1 left) and Discovery: the way to a town, to the southeast. Take one thing, or nothing.
+  1. Take: [uncommon] Supply: plain bitter tonic (+5 energy, 1 left)
+  2. Take: [common] Supply: worn healing salve (heals 4 health, 1 left)
+  3. Take: [common] Discovery: the way to a town, to the southeast
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the plain bitter tonic.
+
+== CHOOSE ==
+[Day 3, hour 17 of 31, winter, cool | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  What brought the bridge over the Wigoch down?, to clear the jam upstream before the next flood (the hills, to the north). Ways: Walk up the Wigoch and look at its banks [Perception, fair].
+  1. ↙ Go back to the ithuth grass by the way you know (3h)
+  2. → Go to Thithu by the way you know (1h)
+  3. ↑ Go to the hills (about 3h)
+  4. ↗ Go to Wiku (about 14h)
+  5. → Go to the signpost (about 5h)
+  6. ↖ Go to the Owuch (about 4h)
+  7. ↑ Go to the Wogu (about 18h)
+  8. ↗ Reach the hills (about 3.5h)
+  9. ↖ Climb the mountains (about 12h)
+  10. ↘ Enter the othich towers (about 4h)
+  11. ↓ Walk into the uth weed (about 9h)
+  12. ↑ Walk to the ruin of Owuchshu (about 16h)
+  13. ← Walk on that way (about 6h)
+  14. ↙ Follow the road southwest by the way you know (1h)
+  15. → Follow the road east, to Thithu by the way you know (1h)
+  16. ⟲ Look around again (1h, 1 attention, 4 left)
+  17. Open your pack
+  18. Read your encyclopedia
+  19. Check yourself and your journal
+  20. Save
+  21. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 3.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the hills (walk).
+    0:00  North, across the hills, wading the Wigoch (2h 20m). You see uch moss died back, shu moss, ithchu bushes died back, oth shrubs.
+    2:20  You reach the hills. In all, 2h 20m. You had thought it would take about 3h.
+[Day 3, hour 19 of 31, winter, cool | Ichdu | Health 15/15 | Attention 4/4 | fed, rested | 58 days left]
+You stand on a hillside of pale chalky stone, patched with uch moss. Between them grow ichuth lichen. Ember-red light from Ethutox lies over everything. The uch moss have opened wide to the light. The Wigoch runs past your feet. Nearby, a town of the Shushidith stands to the southeast, a plain of uch moss lies to the east, and a plain of ithuth grass lies to the south. Also, pale chalky hills rise to the northeast, and a worn road leads away to the southeast. A little further, a lone pale chalky peak stands to the northwest, pale chalky mountains rise to the north and the west, and a wood of othich towers spreads to the southeast. Also, a winding river flows to the northwest, a river flows to the north, and a uthgu is sniffing the air to the southeast. On the horizon, the blue sea glitters to the south, a stretch of black glass grit stretches to the southeast, and uth weed spread to the southeast. Also, a wooden signpost waits to the east.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. What brought the bridge over the Wigoch down?
+  2. Gather ichuth lichen
+  3. Hunt the uthgu
+  4. Rebuild the bridge over the Wigoch
+  5. Work on what you carry
+  6. Save
+  7. Save and quit
+> 1
+
+== SOLVE ==
+[What brought the bridge over the Wigoch down?]
+Knowing it would show you a way at the root of the trouble, and makes every other way easier. You need it to clear the jam upstream before the next flood.
+  1. Walk up the Wigoch and look at its banks (4h, fair, minor) [Perception, even odds]
+  2. Leave it for now
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 4: epic failure)
+You try to walk up the Wigoch and look at its banks. You never see what hits you.
+There is no way left to what brought the bridge over the Wigoch down?; your goal can still be reached another way.
+You come out of it badly hurt.
+(-8 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the ichuth lichen are safe to eat, Food: handful of uch moss (+3 food) and Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the ichuth lichen are safe to eat
+  2. Take: [common] Food: handful of uch moss (+3 food)
+  3. Take: [common] Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the uch moss husks.
+
+== CHOOSE ==
+[Day 3, hour 23 of 31, winter, cold | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 57 days left]
+Around you, nothing has changed. The ember-red sun Ethutox is setting, and the dark blue, almost black sky burns at the edges. The uch moss are half-open under the grey light.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↓ Go back to the uch moss by the way you know (1h)
+  2. ↘ Go to Thithu by the way you know (1h)
+  3. ↗ Go to Wiku (about 18h)
+  4. → Go to the signpost (about 9h)
+  5. ↘ Go to the road (about 2h)
+  6. ↖ Go to the Owuch (about 10h)
+  7. ↑ Go to the Wogu (about 20h)
+  8. ↑ Climb the mountains (about 11h)
+  9. ↖ Climb the peak (about 20h)
+  10. ← Climb the mountains (about 24h)
+  11. → Walk into the uch moss (about 4h)
+  12. ↓ Walk into the ithuth grass (about 2h)
+  13. ↘ Enter the othich towers (about 5h)
+  14. ↘ Walk into the uth weed (about 14h)
+  15. ↑ Walk to the ruin of Owuchshu (about 16h)
+  16. ↙ Walk on that way (about 3.5h)
+  17. ⟲ Look around again (1h, 1 attention, 4 left)
+  18. Open your pack
+  19. Read your encyclopedia
+  20. Check yourself and your journal
+  21. Save
+  22. Save and quit
+> 14
+
+== CHOOSE ==
+[The way to the uth weed]
+How do you go to the uth weed?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the uth weed (crawl).
+    0:00  Southeast, through Thithu (2h 08m). You see uch moss died back, ithuth grass, uchoch bushes, iwgo bushes died back.
+    2:08  You stop in Thithu to sleep, then go on. (6h)
+    8:08  East, along the road through the grassland (1h 57m).
+   10:05  Northeast, along the road through the grassland (2h 45m).
+   12:50  East, along the road through the grassland (1h 57m).
+   14:47  Southeast, along the road through the grassland (2h 45m). A signpost points west to Thithu: 6h by the road.
+   17:31  Southeast, along the road through the grassland (2h 45m).
+   20:16  South, across the grassland (3h 14m).
+   23:31  South, across the grassland (3h 14m). Your stomach growls. You need to eat soon. On the way you eat the basket of uch moss. (+7 food) You see 3 uthgus.
+   26:45  South, across the grassland (3h 14m). You are getting tired. You see 3 iwdis.
+   30:00  South, across the savanna, wading the Wigoch (3h 34m).
+   33:33  You reach the uth weed. In all, 33h 33m (27h 33m on foot, 6h resting). You had thought it would take about 24h.
+[Day 4, hour 26 of 31, winter, cool | Ichdu | Health 7/15 | Attention 4/4 | fed, tired | 56 days left]
+The uth weed are dark shapes around you. It is a black night, without a moon. The uth weed have folded shut for the night. The Wigoch runs past your feet. Around you, the blue line of the sea lies to the southeast, more uth weed spread to the east and the southwest, and a plain of uch moss lies to the northeast and the northwest. Also, a wood of othich towers lies to the northwest, a stretch of black glass grit lies to the south, and thigoch moss spread to the southwest. A short walk away, a stretch of black glass grit spreads to the east, and a road runs to the north and the east.
+
+== SOLVE ==
+[Uth weed]
+What do you do here?
+  1. Work on what you carry
+  2. Gather uth weed
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a fire kit from the uchoch bushes stems and the powdered uch moss husks (5h) [Craft, even odds]
+  2. Grind the powdered uch moss husks on the uchoch bushes stems (3h) [Endurance, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Endurance roll 6: failure)
+It does not come out right; you put the pieces back in your pack.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of uth weed (+3 food, unknown), Discovery: whether the uth weed are safe to eat and Material: uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5). Take one thing, or nothing.
+  1. Take: [common] Food: handful of uth weed (+3 food, unknown)
+  2. Take: [common] Discovery: whether the uth weed are safe to eat
+  3. Take: [common] Material: uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the uth weed stems.
+
+== CHOOSE ==
+[Day 4, hour 29 of 31, winter, mild | Ichdu | Health 7/15 | Attention 4/4 | fed, tired | 56 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. It is a black night, without a moon.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↖ Go back to the hills by the way you know (13h)
+  2. ↖ Go to Thithu by the way you know (10h)
+  3. ↗ Go to Wiku (about 12h)
+  4. ↑ Walk to the ruin of Owuchshu (about 24h)
+  5. → Walk on that way (about 2h)
+  6. ↘ Walk on that way (about 4h)
+  7. ↓ Walk on that way (about 6h)
+  8. ↙ Walk on that way (about 3.5h)
+  9. ← Walk on that way (about 2.5h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southeast (crawl).
+    0:00  East, across the savanna (3h 34m). You lose sight of anything you know: you are no longer sure where you are. You are exhausted. Every step is an effort. You see kogith pines, chowich trees, uth weed, ochuth vines died back. You note a town to the east.
+    3:34  Spent, you lie down in the open, rolled in your bedroll, and sleep 10 hours. (10h)
+   13:34  Southeast, across the beach (4h 35m). You see 7 koshuws, 3 iwdis, 5 eyeless skitterers. You cross prints you do not know and scratched trunks and old bones: the ground of uthdis.
+   18:09  South, across the beach (3h 14m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food)
+   21:23  You reach the land to the southeast. In all, 21h 23m (11h 23m on foot, 10h resting). You had thought it would take about 7h.
+[Day 5, hour 19 of 31, winter, mild | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 55 days left]
+Black glass grit shifts under your feet at the edge of the blue sea, among scattered uchsho plants. A sour, coloured mist rolls low over the ground. The ember-red sun Ethutox hangs in a dark blue, almost black sky. The uchsho plants are half-open under the grey light. Around you, the blue line of the sea glitters to the east, the south and the west, uth weed stretch to the north and the west, and a stretch of black glass grit lies to the northeast. Also, a stretch of black glass grit spreads to the northeast and the west, a uthdi is prowling to the north, and a othoch is pacing slowly to the north. A little further, a town of the Shushidith with its halls walled with giant shells waits to the northeast, ich moss spread to the north, and thigoch moss stretch to the west. Also, a river winds to the northwest, and a road winds to the northeast.
+
+== SOLVE ==
+[Beach]
+What do you do here?
+  1. Hunt the othoch: its body could help to travel with a Shushidith caravan
+  2. Gather uchsho plants
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The othoch]
+The othoch has not seen you yet.
+  1. Stalk it (3h) [Stealth, good odds]
+  2. Run it down (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Stealth roll 20: epic success)
+You bring down the othoch.
+
+== LOOT ==
+[Find: legendary]
+What is left of the othoch. You find Discovery: whether the uchsho plants are safe to eat, Food: basket of othoch meat (+10 food) and Discovery: fossils in the rock, from long before any people (the ship's archive pays for it). Take one thing, or nothing.
+  1. Take: [legendary] Discovery: whether the uchsho plants are safe to eat
+  2. Take: [rare] Food: basket of othoch meat (+10 food)
+  3. Take: [rare] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You read the stone, layer by layer: 9.0 billion years ago: In warm pores of the sea floor, chemistry in water learned to copy itself. What caused it: the seas and the heat of the young crust. What it left: life.
+
+== CHOOSE ==
+[Day 5, hour 22 of 31, winter, mild | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 55 days left]
+Around you, nothing has changed. The ember-red sun Ethutox is setting, and the dark blue, almost black sky burns at the edges.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the north). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the north). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+You are not sure where you are: the beach, somewhere within 2h of where you think. The last place you were sure of was the uth weed (south of your lander).
+  1. ↖ Go back to the uth weed (about 5h)
+  2. ↖ Go to Thithu (about 11h)
+  3. ↑ Go to Wiku (about 32h)
+  4. ↗ Walk to the town (about 7h)
+  5. ↗ Go to the road (about 7h)
+  6. ↑ Walk into the uth weed (about 4h)
+  7. ← Walk into the uth weed (about 9h)
+  8. ↑ Walk into the ich moss (about 3.5h)
+  9. ← Walk into the thigoch moss (about 12h)
+  10. ↖ Walk to the ruin of Owuchshu (about 28h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Thithu]
+How do you go to Thithu?
+  1. Rush (about 8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 11h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 16h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 11h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Thithu (crawl).
+    0:00  North, across the beach (3h 14m). You see uchsho plants, goqi bushes. You cross prints you do not know and dung heaps at the edge of its ground: the ground of koshuws. You cross prints that wander, nosing at every stone and dung heaps at the edge of its ground: the ground of othoches. You cross prints you do not know and scratched trunks and old bones: the ground of uthdis.
+    3:14  North, across the savanna (3h 34m). You see kogith pines, chowich trees.
+    6:48  Northeast, along the road through the savanna (2h 45m). You know where you are again: the road.
+    9:33  Northwest, along the road through the grassland (2h 45m). You are getting tired.
+   12:18  Northwest, along the road through the grassland (2h 45m).
+   15:03  Northwest, along the road through the grassland (2h 08m).
+   17:11  Spent, you lie down in the open, rolled in your bedroll, and sleep 9 hours. (9h)
+   26:11  Northwest, along the road through the grassland (2h 08m). On the way you eat the bundle of uch moss. (+5 food)
+   28:20  Northwest, along the road through the grassland (2h 08m).
+   30:28  West, along the road through the grassland (1h 31m).
+   31:59  Southwest, along the road through the grassland (2h 08m).
+   34:07  West, through Thithu (1h 31m).
+   35:38  You stop in Thithu to eat and sleep. (4h)
+   39:38  You reach Thithu. In all, 39h 38m (26h 38m on foot, 13h resting). You had thought it would take about 20h.
+[Day 7, hour 0 of 31, winter, cold | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 53 days left]
+You feel your way through uch moss in the dark. Night has fallen; you can barely see. The uch moss have folded shut for the night. You are in Thithu, among halls walled with giant shells. The Wigoch murmurs beside you. You stand on a road of packed earth. Around you, pilgrims of the Shushidith are walking in single file to the east, a wood of othich towers spreads to the east and the south, and more uch moss spread to the northeast. Also, a plain of ithuth grass stretches to the south, and pale chalky hills rise to the north and the west.
+
+== SOLVE ==
+[Judged at Thithu]
+The Shushidith of Thithu take hold of you: you are accused of robbing one of their own on the road.
+  1. Speak for yourself [Presence, they think ill of you, even odds]
+  2. Make amends with your fine travel rations [Empathy, they think ill of you, even odds]
+  3. Tell them a better story [Tongues, they think ill of you, poor odds]
+  4. Slip away while they argue [Stealth, they think ill of you, even odds]
+  5. Save
+  6. Save and quit
+> 2
+(Empathy roll 14: success)
+You give them your fine travel rations.
+They take what you give and call it even.
+
+== LOOT ==
+[Find: uncommon]
+By the side of the way lies something. You find Money: 2 Ich shells and Food: handful of uch moss (+3 food). Take one thing, or nothing.
+  1. Take: [uncommon] Money: 2 Ich shells
+  2. Take: [common] Food: handful of uch moss (+3 food)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 2
+You take the handful of uch moss.
+
+== CHOOSE ==
+[Day 7, hour 3 of 31, winter, cold | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↘ Go back to the beach (about 11h)
+  2. ↗ Go to Wiku (about 16h)
+  3. ↑ Reach the hills [they look covered in uch moss] (about 5h)
+  4. ← Reach the hills (about 2h)
+  5. → Enter the othich towers (about 2.5h)
+  6. ↓ Enter the othich towers (about 6h)
+  7. ↑ Walk to the ruin of Owuchshu (about 11h)
+  8. ↘ Walk to Iwdishuth (about 10h)
+  9. ↙ Walk on that way by the way you know (3h)
+  10. ↖ Walk on that way (about 6h)
+  11. ← Follow the road west by the way you know (1h)
+  12. → Follow the road east by the way you know (3h)
+  13. ⟲ Look around again (1h, 1 attention, 4 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the hills (crawl).
+    0:00  North, across the grassland (3h 14m). You see uch moss died back, ith grass died back, uchoch bushes, iwgo bushes died back.
+    3:14  North, across the hills (4h 13m). You lose sight of anything you know: you are no longer sure where you are. You see 3 uthgus.
+    7:27  You reach the hills. In all, 7h 27m. You had thought it would take about 9h.
+[Day 7, hour 10 of 31, winter, cool | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 53 days left]
+You stand on a hillside of pale chalky stone, patched with uch moss. Between them grow ichuth lichen. The ember-red sun Ethutox hangs in a dark blue, almost black sky. The uch moss have opened wide to the light. Close by, a town of the Shushidith with its halls walled with giant shells stands to the south, uch moss stretch to the east and the south, and the glint of a river flows to the southwest. Also, pale chalky hills loom to the northeast and the southwest, and a dirt track winds to the east and the south. A short walk away, a lone pale chalky peak stands to the northwest, pale chalky mountains stand to the north and the west, their ridges sharp against the sky, and a wood of othich towers lies to the southeast. Also, a river runs to the west, a river winds to the north, and a uthgu is grazing to the south. Also, a wooden signpost waits to the southeast, its arm pointing west. Far off, the blue sea glitters to the south, crumbling stonework waits to the south, and a stretch of black glass grit spreads to the south. Also, a plain of uth weed spreads to the southeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather ichuth lichen
+  3. Hunt the uthgu
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a lamp from the uth weed stems (4h) [Craft, even odds]
+  2. Sew a satchel from the uth weed stems (4h) [Craft, even odds]
+  3. Make a sealed vessel from the uchoch bushes stems and the uth weed stems (5h) [Craft, even odds]
+  4. Make a fire kit from the uchoch bushes stems and the powdered uch moss husks (5h) [Craft, even odds]
+  5. Twist the uth weed stems into cord (3h) [Craft, even odds]
+  6. Grind the powdered uch moss husks on the uchoch bushes stems (3h) [Endurance, even odds]
+  7. Save
+  8. Save and quit
+> 6
+(Endurance roll 14: success)
+You make some powdered powdered uch moss husks: absorbent 9, pigmented 9, buoyant 7.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: sack of ichuth lichen (+18 food, unknown), Food: basket of uch moss (+7 food) and Food: handful of ichuth lichen (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of ichuth lichen (+18 food, unknown)
+  2. Take: [rare] Food: basket of uch moss (+7 food)
+  3. Take: [common] Food: handful of ichuth lichen (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the basket of uch moss.
+
+== CHOOSE ==
+[Day 7, hour 13 of 31, winter, cool | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the east). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the east). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was Thithu.
+  1. ↓ Go back to Thithu (about 2h)
+  2. → Go to Wiku (about 20h)
+  3. ↘ Go to the signpost (about 6h)
+  4. ↓ Go to the ruin (about 20h)
+  5. ↙ Go to the Wigoch (about 2.5h)
+  6. ← Go to the Owuch (about 9h)
+  7. → Go to the road (about 5h)
+  8. ↑ Go to the Wogu (about 7h)
+  9. ↑ Climb the mountains (about 9h)
+  10. ← Climb the mountains [they look covered in chothich lichen] (about 14h)
+  11. ↖ Climb the peak (about 24h)
+  12. → Walk into the uch moss (about 3h)
+  13. ↑ Walk to the ruin of Owuchshu (about 14h)
+  14. ↘ Walk to Iwdishuth (about 12h)
+  15. ↗ Reach the hills (about 4h)
+  16. ⟲ Look around again (1h, 1 attention, 4 left)
+  17. Open your pack
+  18. Read your encyclopedia
+  19. Check yourself and your journal
+  20. Save
+  21. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the ruin]
+How do you go to the ruin?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 28h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 30h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 38h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the ruin (crawl).
+    0:00  South, across the grassland (2h 31m). You know where you are again: a way you walked before. You see 3 uthgus, uch moss died back, ith grass died back, uchoch bushes, iwgo bushes died back.
+    2:31  Southwest, along the road through the grassland (2h 08m).
+    4:39  Southwest, along the road through the grassland (2h 08m).
+    6:48  South, across the grassland (2h 31m). You are getting tired.
+    9:19  South, across the grassland (3h 14m).
+   12:33  Southeast, across the grassland (4h 35m). You lose sight of anything you know: you are no longer sure where you are. Your stomach growls. You need to eat soon. You are exhausted. Every step is an effort. On the way you eat the basket of uch moss. (+7 food)
+   17:08  Spent, you lie down in the open, rolled in your bedroll, and sleep 10 hours. (10h)
+   27:08  South, across the savanna (3h 34m). You note a ruin to the southeast.
+   30:42  Southeast, across the savanna (5h 02m).
+   35:45  Southeast, past an old ruin (4h 35m). You know where you are again: Widuw.
+   40:19  You reach the ruin. In all, 40h 19m (30h 19m on foot, 10h resting). You had thought it would take about 38h.
+[Day 8, hour 22 of 31, winter, mild | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 51 days left]
+Black glass grit shifts under your feet at the edge of the blue sea, among scattered uchsho plants. The ember-red sun Ethutox is setting, and the dark blue, almost black sky burns at the edges. The uchsho plants are half-open under the grey light. Broken walls rise around you: you stand inside an old ruin. Nearby, the blue sea shines to the east, the south and the west, a stretch of black glass grit stretches to the east, and a wood of othich towers lies to the north. Also, a plain of ithuth grass lies to the northeast and the northwest. A short walk away, a plain of uth weed stretches to the east and the northwest, and a winding river winds to the northeast.
+
+== SOLVE ==
+[Ruin of Widuw]
+What do you do here?
+  1. Go down under Widuw
+  2. Gather uchsho plants
+  3. Search the ruin
+  4. Work on what you carry
+  5. Look for food
+  6. Save
+  7. Save and quit
+> 5
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 4: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of uchsho plants (+8 food, unknown), Food: handful of uchsho plants (+5 food, unknown) and Material: uchsho plants pods (nutritious 7, hard 4, absorbent 4, healing 4, waterproof 3). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of uchsho plants (+8 food, unknown)
+  2. Take: [common] Food: handful of uchsho plants (+5 food, unknown)
+  3. Take: [common] Material: uchsho plants pods (nutritious 7, hard 4, absorbent 4, healing 4, waterproof 3)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the uchsho plants pods, or leave it?
+
+[Your pack is full]
+You found: uchsho plants pods (nutritious 7, hard 4, absorbent 4, healing 4, waterproof 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the uchsho plants pods here
+  2. Take it, leave the uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  3. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  4. Take it, leave the plain bitter tonic (+5 energy, 1 left)
+  5. Take it, leave the uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  6. Take it, leave the uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  7. Take it, leave the powdered powdered uch moss husks (absorbent 9, pigmented 9, buoyant 7, flammable 7, nutritious 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the uchsho plants pods where you found it.
+
+== CHOOSE ==
+[Day 8, hour 24 of 31, winter, mild | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 51 days left]
+Word on the road (day 10): Thithu trades by ford now, and the ford is rising. The trouble has grown: its ways are harder now.
+Around you, nothing has changed. Night has fallen; you can barely see. The uchsho plants have folded shut for the night.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↑ Go back to the hills (about 12h)
+  2. ↑ Go to Thithu (about 14h)
+  3. ↗ Go to Wiku (about 34h)
+  4. ↑ Enter the othich towers (about 4h)
+  5. ↗ Walk into the thigoch moss (about 3.5h)
+  6. ↖ Walk into the uth weed (about 7h)
+  7. → Walk to Iwdishuth (about 14h)
+  8. ↑ Walk to the ruin of Owuchshu (about 20h)
+  9. ↘ Walk on that way (about 3h)
+  10. ← Walk on that way (about 1.5h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Thithu]
+How do you go to Thithu?
+  1. Rush (about 10h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 20h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Thithu (crawl).
+    0:00  Northwest, across the savanna (5h 02m). You lose sight of anything you know: you are no longer sure where you are. Your stomach growls. You need to eat soon. On the way you eat the handful of uch moss. (+3 food) You see kiqo reeds, chi fungi in bloom, uth weed, thigoch moss.
+    5:02  Northwest, across the savanna (5h 02m). You are getting tired.
+   10:05  North, across the grassland (3h 14m).
+   13:19  Spent, you lie down in the open, rolled in your bedroll.
+   21:19  You stop: while you slept, something came. In all, 21h 19m (13h 19m on foot, 8h resting).
+[Day 9, hour 14 of 31, spring, mild | Ichdu | Health 7/15 | Attention 4/4 | hungry, rested | 50 days left]
+Ithuth grass cover the ground around you. Between them grow iwgo bushes. The dark blue, almost black sky is hidden behind cloud. It is spring. The ithuth grass are half-open under the grey light. Around you, the blue sea shines to the southeast and the southwest, more ithuth grass stretch to the north and the west, and othich towers spread to the northeast. Also, a plain of uth weed stretches to the south, and a ichtho is standing still to the northwest. Beyond that, a stretch of black glass grit spreads to the south, and a road runs to the west.
+
+== SOLVE ==
+[Woken]
+You sleep 8 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, even odds]
+  2. Slip away [Stealth, good odds]
+  3. Lie still and wait [Calm, poor odds]
+  4. Save
+  5. Save and quit
+> 2
+(Stealth roll 10: success)
+You drive something off into the dark, and sleep no more that night.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: basket of iwgo bushes (+10 food, unknown), Discovery: whether the ithuth grass are safe to eat and Food: handful of ithuth grass (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of iwgo bushes (+10 food, unknown)
+  2. Take: [uncommon] Discovery: whether the ithuth grass are safe to eat
+  3. Take: [common] Food: handful of ithuth grass (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 9, hour 14 of 31, spring, mild | Ichdu | Health 7/15 | Attention 4/4 | hungry, rested | 50 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+You are not sure where you are: the ithuth grass, somewhere within 2h of where you think. The last place you were sure of was the ruin of Widuw.
+  1. ↘ Go back to the ruin of Widuw (about 5h)
+  2. ↑ Go to Thithu (about 6h)
+  3. ↗ Go to Wiku (about 24h)
+  4. ← Go to the road (about 11h)
+  5. ↓ Walk into the uth weed (about 8h)
+  6. ↗ Enter the othich towers (about 6h)
+  7. ↓ Walk into the uchsho plants (about 6h)
+  8. → Walk to Iwdishuth (about 16h)
+  9. ↑ Walk to the ruin of Owuchshu (about 22h)
+  10. ↙ Walk on that way (about 2h)
+  11. ↖ Walk on that way (about 3.5h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 13
+
+[Pack 6/6, food bag 1/6 | hungry, rested | Health 7]
+In your pack:
+  - uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  - plain bedroll (+3 energy when sleeping outdoors)
+  - plain bitter tonic (+5 energy, 1 left)
+  - uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  - uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  - handful of uch moss (+3 food)
+  - powdered powdered uch moss husks (absorbent 9, pigmented 9, buoyant 7, flammable 7, nutritious 6)
+Your purse: an empty purse.
+  1. Use the plain bitter tonic
+  2. Eat the handful of uch moss
+  3. Throw away the uchoch bushes stems
+  4. Throw away the plain bedroll
+  5. Throw away the plain bitter tonic
+  6. Throw away the uch moss husks
+  7. Throw away the uth weed stems
+  8. Throw away the handful of uch moss
+  9. Throw away the powdered powdered uch moss husks
+  10. Close the pack
+  11. Save
+  12. Save and quit
+> 2
+You eat the handful of uch moss.
+
+[Pack 6/6, food bag 0/6 | fed, rested | Health 7]
+In your pack:
+  - uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  - plain bedroll (+3 energy when sleeping outdoors)
+  - plain bitter tonic (+5 energy, 1 left)
+  - uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  - uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  - powdered powdered uch moss husks (absorbent 9, pigmented 9, buoyant 7, flammable 7, nutritious 6)
+Your purse: an empty purse.
+  1. Use the plain bitter tonic
+  2. Throw away the uchoch bushes stems
+  3. Throw away the plain bedroll
+  4. Throw away the plain bitter tonic
+  5. Throw away the uch moss husks
+  6. Throw away the uth weed stems
+  7. Throw away the powdered powdered uch moss husks
+  8. Close the pack
+  9. Save
+  10. Save and quit
+> 1
+You drink the tonic. It tastes of rust, but you feel awake.
+
+[Pack 5/6, food bag 0/6 | fed, rested | Health 7]
+In your pack:
+  - uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  - plain bedroll (+3 energy when sleeping outdoors)
+  - uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  - uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  - powdered powdered uch moss husks (absorbent 9, pigmented 9, buoyant 7, flammable 7, nutritious 6)
+Your purse: an empty purse.
+  1. Throw away the uchoch bushes stems
+  2. Throw away the plain bedroll
+  3. Throw away the uch moss husks
+  4. Throw away the uth weed stems
+  5. Throw away the powdered powdered uch moss husks
+  6. Close the pack
+  7. Save
+  8. Save and quit
+> 6
+
+== CHOOSE ==
+[Day 9, hour 14 of 31, spring, mild | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 50 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+You are not sure where you are: the ithuth grass, somewhere within 2h of where you think. The last place you were sure of was the ruin of Widuw.
+  1. ↘ Go back to the ruin of Widuw (about 5h)
+  2. ↑ Go to Thithu (about 6h)
+  3. ↗ Go to Wiku (about 24h)
+  4. ← Go to the road (about 11h)
+  5. ↓ Walk into the uth weed (about 8h)
+  6. ↗ Enter the othich towers (about 6h)
+  7. ↓ Walk into the uchsho plants (about 6h)
+  8. → Walk to Iwdishuth (about 16h)
+  9. ↑ Walk to the ruin of Owuchshu (about 22h)
+  10. ↙ Walk on that way (about 2h)
+  11. ↖ Walk on that way (about 3.5h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Thithu]
+How do you go to Thithu?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Thithu (crawl).
+    0:00  Northwest, across the grassland (3h 34m). You know where you are again: a way you walked before. You see 3 ichthos, ithuth grass in bloom, cho weed in bloom, iwgo bushes, uchoch bushes in bloom.
+    3:34  North, across the grassland (2h 31m). You see 3 uthgus.
+    6:05  North, along the road through the grassland (1h 31m).
+    7:36  Northeast, along the road through the grassland (2h 08m).
+    9:44  East, through Thithu (1h 31m).
+   11:15  You stop in Thithu to eat and sleep. (4h)
+   15:15  You reach Thithu. In all, 15h 15m (11h 15m on foot, 4h resting). You had thought it would take about 11h.
+[Day 9, hour 29 of 31, spring, cold | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 49 days left]
+You feel your way through uch moss in the dark. Night has fallen; you can barely see. The uch moss have folded shut for the night. You are back in the streets of Thithu. You stand on the bank of the Wigoch. You are on a worn road. Close by, othich towers stretch to the east and the south, more uch moss spread to the northeast, and ithuth grass stretch to the south. Also, pale chalky hills stand to the north and the west.
+
+== SOLVE ==
+[Thithu]
+What do you do here?
+  1. Rebuild the bridge over the Wigoch
+  2. Look for paid work
+  3. Gather uch moss
+  4. Talk to the townsfolk
+  5. Go to the market
+  6. Work on what you carry
+  7. Save
+  8. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Rebuild the bridge over the Wigoch]
+The bridge near Thithu fell in the spring flood; Thithu is cut off. It is worse than when you landed. Not yet: Find the old ford the elders speak of: first: find out about the ford.
+  1. Run a ferry until it is rebuilt with the uch moss husks (4h, very hard, minor) [Intellect, poor odds]
+  2. Try it anyway: find the old ford the elders speak of (4h, very hard, minor) [Memory, poor odds]
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 3
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Food: handful of uch moss (+3 food), Money: 1 Ich shell and Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5). Take one thing, or nothing.
+  1. Take: [common] Food: handful of uch moss (+3 food)
+  2. Take: [common] Money: 1 Ich shell
+  3. Take: [common] Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the handful of uch moss.
+
+== CHOOSE ==
+[Day 9, hour 29 of 31, spring, cold | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 49 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↓ Go back to the ithuth grass (about 7h)
+  2. ↗ Go to Wiku (about 22h)
+  3. ↑ Reach the hills (about 4h)
+  4. ← Reach the hills (about 4h)
+  5. → Enter the othich towers (about 3h)
+  6. ↓ Enter the othich towers (about 7h)
+  7. ↑ Walk to the ruin of Owuchshu (about 10h)
+  8. ↓ Walk to the ruin of Widuw (about 12h)
+  9. ↘ Walk to Iwdishuth (about 11h)
+  10. ↙ Walk on that way by the way you know (3h)
+  11. ↖ Walk on that way (about 9h)
+  12. ← Follow the road west by the way you know (1h)
+  13. → Follow the road east by the way you know (3h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to Iwdishuth]
+How do you go to Iwdishuth?
+  1. Join a caravan of the Shushidith (about 9h): slow but safe; they feed you on the way; for your uch moss husks, as you have no money
+  2. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 11h): as you always do
+  4. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 11h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 20h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 7
+== MOVE ==
+You set out for Iwdishuth (crawl).
+    0:00  East, along the road through the grassland (1h 31m). You see uch moss, ithuth grass in bloom, uchoch bushes in bloom, iwgo bushes.
+    1:31  Northeast, along the road through the grassland (2h 08m).
+    3:39  East, along the road through the grassland (1h 31m).
+    5:10  Southeast, along the road through the grassland (2h 08m).
+    7:18  Southeast, along the road through the grassland (2h 08m). You see 3 uthgus.
+    9:26  Southeast, along the road through the grassland (2h 08m). You see 5 othoches.
+   11:35  Southeast, along the road through the grassland (2h 08m).
+   13:43  Southeast, along the road through the savanna (2h 08m). You cross prints you do not know and scratched trunks and old bones: the ground of uthdis.
+   15:51  Southeast, through Iwdishuth (2h 45m). You see 7 koshuws, 4 blind-snouted skitterers.
+   18:36  You stop in Iwdishuth to eat and sleep. (7h)
+   25:36  You reach Iwdishuth. In all, 25h 36m (18h 36m on foot, 7h resting). You had thought it would take about 20h.
+[Day 10, hour 24 of 31, spring, mild | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 48 days left]
+You feel your way through uchsho plants in the dark. Night has fallen; you can barely see. The uchsho plants have folded shut for the night. You stand in the busy streets of Iwdishuth, among halls walled with giant shells. Most faces here are Shushidith: low and narrow, in paint and little else. You also see Ichtua among the crowd. You stand on a road of packed earth. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Iwdishuth]
+Shushidith in paint and little else come out to meet you at the edge of Iwdishuth. Like all the Shushidith, they sing to their dead every evening.
+  1. Greet them in their own words [Tongues, you know their tongue, even odds]
+  2. Show open hands and wait [Calm, poor odds]
+  3. Offer a gift from your pack [Empathy, even odds]
+  4. Save
+  5. Save and quit
+> 1
+(Tongues roll 1: epic failure)
+Your words come out as an insult. They close their doors on you.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Money: 3 Ich shells, Discovery: whether the uchsho plants are safe to eat and Food: handful of uchsho plants (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Money: 3 Ich shells
+  2. Take: [common] Discovery: whether the uchsho plants are safe to eat
+  3. Take: [common] Food: handful of uchsho plants (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take 3 Ich shells.
+
+== CHOOSE ==
+[Day 10, hour 24 of 31, spring, mild | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 48 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the north). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the north). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↖ Go back to Thithu by the way you know (10h)
+  2. ↑ Go to Wiku (about 14h)
+  3. ← Walk to the ruin of Widuw (about 14h)
+  4. ↖ Walk to the ruin of Owuchshu (about 16h)
+  5. ↗ Walk on that way (about 7h)
+  6. ↙ Walk on that way (about 5h)
+  7. ↖ Follow the road northwest by the way you know (1h)
+  8. ↗ Follow the road northeast (about 1h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the road to the northwest]
+How do you go to the road to the northwest?
+  1. Rush (1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (1h): as you always do
+  3. Stroll (2h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (2h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (1h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (2h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the road to the northwest (crawl).
+    0:00  Northwest, along the road through the savanna (2h 08m). You see kogith pines, chowich trees, uth weed, ochuth vines in bloom. You cross prints that wander, nosing at every stone and dung heaps at the edge of its ground: the ground of othoches, and it is their breeding season.
+    2:08  You reach the road to the northwest. In all, 2h 08m.
+[Day 10, hour 26 of 31, spring, mild | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 48 days left]
+You feel your way through uth weed in the dark. A sour, coloured mist rolls low over the ground. Night has fallen; you can barely see. The uth weed have folded shut for the night. A road runs under your feet. Nearby, a town of the Shushidith stands to the southeast.
+
+== SOLVE ==
+[Uth weed]
+What do you do here?
+  1. Work on what you carry
+  2. Gather uth weed
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a lamp from the uth weed stems (4h) [Craft, even odds]
+  2. Sew a satchel from the uth weed stems (4h) [Craft, even odds]
+  3. Make a sealed vessel from the uchoch bushes stems and the uth weed stems (5h) [Craft, even odds]
+  4. Make a fire kit from the uchoch bushes stems and the uch moss husks (5h) [Craft, even odds]
+  5. Twist the uth weed stems into cord (3h) [Craft, even odds]
+  6. Grind the powdered powdered uch moss husks on the uchoch bushes stems (3h) [Endurance, even odds]
+  7. Save
+  8. Save and quit
+> 6
+(Endurance roll 2: failure)
+It does not come out right; you put the pieces back in your pack.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Money: 4 Ich shells, Discovery: whether the uth weed are safe to eat and Food: handful of uth weed (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Money: 4 Ich shells
+  2. Take: [common] Discovery: whether the uth weed are safe to eat
+  3. Take: [common] Food: handful of uth weed (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take 4 Ich shells.
+
+== CHOOSE ==
+[Day 10, hour 29 of 31, spring, mild | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 48 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the north). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the north). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↘ Go back to Iwdishuth by the way you know (1h)
+  2. ↖ Go to Thithu by the way you know (9h)
+  3. ↑ Go to Wiku (about 14h)
+  4. ↙ Walk to the ruin of Widuw (about 12h)
+  5. ↖ Walk to the ruin of Owuchshu (about 12h)
+  6. ↗ Walk on that way (about 3.5h)
+  7. → Walk on that way (about 3h)
+  8. ↓ Walk on that way (about 3.5h)
+  9. ← Walk on that way (about 3.5h)
+  10. ↖ Follow the road northwest by the way you know (2h)
+  11. ↘ Follow the road southeast, to Iwdishuth by the way you know (1h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Thithu]
+How do you go to Thithu?
+  1. Rush (6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (9h): as you always do
+  3. Stroll (11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Thithu (crawl).
+    0:00  Northwest, along the road through the grassland (2h 08m). You see uch moss, ich moss, uchoch bushes in bloom, iwgo bushes.
+    2:08  Northwest, along the road through the grassland (2h 08m).
+    4:17  Northwest, along the road through the grassland (2h 08m).
+    6:25  Northwest, along the road through the grassland (2h 08m).
+    8:33  Northwest, along the road through the grassland (2h 08m).
+   10:41  West, along the road through the grassland (1h 31m). You see 3 uthgus.
+   12:12  Southwest, along the road through the grassland (2h 08m).
+   14:21  West, through Thithu (1h 31m). You are getting tired.
+   15:51  You stop in Thithu to eat and sleep. (8h)
+   23:51  You reach Thithu. In all, 23h 51m (15h 51m on foot, 8h resting).
+[Day 11, hour 22 of 31, spring, cool | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 47 days left]
+A plain of uch moss stretches around you. Between them grow uchoch bushes. The ember-red sun Ethutox is setting, and the dark blue, almost black sky burns at the edges. The uch moss are half-open under the grey light. You are in Thithu, among halls walled with giant shells. The Wigoch murmurs beside you. A road runs under your feet. Nearby, othich towers stretch to the east and the south, more uch moss stretch to the northeast, and a plain of ithuth grass stretches to the south. Also, pale chalky hills stand to the west. Beyond that, pale chalky mountains loom to the northwest, a winding river runs to the northwest, and a weathered signpost waits to the east.
+
+== SOLVE ==
+[Thithu]
+What do you do here?
+  1. Rebuild the bridge over the Wigoch
+  2. Gather uchoch bushes
+  3. Look for paid work
+  4. Talk to the townsfolk
+  5. Go to the market
+  6. Work on what you carry
+  7. Save
+  8. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Rebuild the bridge over the Wigoch]
+The bridge near Thithu fell in the spring flood; Thithu is cut off. It is worse than when you landed. Not yet: Find the old ford the elders speak of: first: find out about the ford.
+  1. Run a ferry until it is rebuilt with the uch moss husks (4h, very hard, minor) [Intellect, poor odds]
+  2. Try it anyway: find the old ford the elders speak of (4h, very hard, minor) [Memory, poor odds]
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 3
+
+== LOOT ==
+[Find: uncommon]
+By the side of the way lies something. You find Money: 3 Ich shells, Discovery: whether the uchoch bushes are safe to eat and Material: uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4). Take one thing, or nothing.
+  1. Take: [uncommon] Money: 3 Ich shells
+  2. Take: [uncommon] Discovery: whether the uchoch bushes are safe to eat
+  3. Take: [common] Material: uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take 3 Ich shells.
+
+== CHOOSE ==
+[Day 11, hour 22 of 31, spring, cool | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 47 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Find something ringing, to travel with a Shushidith caravan. Word is that you could take the feelers of an eyeless skitterer, or gather rust-red reed husks in the forest; anything like it will do.
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↘ Go back to the uth weed by the way you know (9h)
+  2. ↗ Go to Wiku (about 20h)
+  3. → Go to the signpost by the way you know (5h)
+  4. ↖ Go to the Owuch (about 5h)
+  5. ← Reach the hills (about 7h)
+  6. ↖ Climb the mountains (about 16h)
+  7. → Enter the othich towers (about 3h)
+  8. ↓ Enter the othich towers (about 4h)
+  9. ↑ Walk to the ruin of Owuchshu (about 14h)
+  10. ↓ Walk to the ruin of Widuw (about 14h)
+  11. ↘ Walk to Iwdishuth by the way you know (10h)
+  12. ↙ Walk on that way by the way you know (3h)
+  13. ← Follow the road west by the way you know (1h)
+  14. → Follow the road east by the way you know (5h)
+  15. ⟲ Look around again (1h, 1 attention, 4 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the othich towers]
+How do you go to the othich towers?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the othich towers (crawl).
+    0:00  East, along the road through the grassland (1h 31m). You see uch moss, ithuth grass in bloom, uchoch bushes in bloom, iwgo bushes.
+    1:31  East, across the forest (4h 32m). You lose sight of anything you know: you are no longer sure where you are.
+    6:03  You reach the othich towers. In all, 6h 03m. You had thought it would take about 5h.
+[Day 11, hour 28 of 31, spring, cool | Ichdu | Health 7/15 | Attention 4/4 | fed, rested | 47 days left]
+You feel your way through othich towers in the dark. Night has fallen; you can barely see. The othich towers have folded shut for the night. Close by, the glint of a river runs to the southwest.
+
+== SOLVE ==
+[Othich towers]
+What do you do here?
+  1. Gather othich towers: they could help to travel with a Shushidith caravan
+  2. Work on what you carry
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The othich towers]
+You look the othich towers over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 3: epic failure)
+The othich towers sting. Your hands swell and your heart races.
+(-4 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the othich towers are safe to eat, Material: othich towers caps (brittle 8, resonant 8, toxic 7, dense 6, pigmented 6) and Food: handful of othich towers (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the othich towers are safe to eat
+  2. Take: [uncommon] Material: othich towers caps (brittle 8, resonant 8, toxic 7, dense 6, pigmented 6) - could help to travel with a Shushidith caravan
+  3. Take: [common] Food: handful of othich towers (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the othich towers caps.
+
+== CHOOSE ==
+[Day 12, hour 0 of 31, spring, cool | Ichdu | Health 3/15 | Attention 4/4 | fed, rested | 47 days left]
+Done: find something ringing. The othich towers caps in your pack will do to travel with a Shushidith caravan.
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+You are not sure where you are: the othich towers, somewhere within 2h of where you think. The last place you were sure of was Thithu.
+  1. ← Go back to Thithu (about 1.5h)
+  2. ↗ Go to Wiku (about 28h)
+  3. ↙ Go to the Wigoch (about 2h)
+  4. ↑ Walk to the ruin of Owuchshu (about 11h)
+  5. ↓ Walk to the ruin of Widuw (about 9h)
+  6. ↘ Walk to Iwdishuth (about 8h)
+  7. → Walk on that way (about 2.5h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to Thithu]
+How do you go to Thithu?
+  1. Rush (about 1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 1.5h): as you always do
+  3. Stroll (about 2h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 1.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Thithu (crawl).
+    0:00  West, along the road through the grassland (1h 31m). You know where you are again: a way you walked before. You see uch moss, ithuth grass in bloom, uchoch bushes in bloom, iwgo bushes.
+    1:31  West, through Thithu (1h 31m).
+    3:01  You stop in Thithu to sleep. (4h)
+    7:01  You reach Thithu. In all, 7h 01m (3h 01m on foot, 4h resting). You had thought it would take about 3h.
+[Day 12, hour 7 of 31, spring, cool | Ichdu | Health 3/15 | Attention 4/4 | fed, rested | 46 days left]
+Uch moss cover the ground around you. Here and there you see uchoch bushes. A sour, coloured mist rolls low over the ground. The ember-red sun Ethutox is rising, and the dark blue, almost black sky burns at the edges. The uch moss are half-open under the grey light. You are in Thithu, among halls walled with giant shells. You stand on the bank of the Wigoch. You are on a worn road. Nearby, a wood of othich towers stretches to the east and the south, more uch moss spread to the northeast, and a plain of ithuth grass spreads to the south. Also, pale chalky hills loom to the north and the west.
+
+== SOLVE ==
+[Thithu]
+What do you do here?
+  1. Rebuild the bridge over the Wigoch
+  2. Gather uchoch bushes
+  3. Gather uch moss
+  4. Talk to the townsfolk
+  5. A rite of the Shushidith
+  6. Go to the market
+  7. Work on what you carry
+  8. Save
+  9. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Rebuild the bridge over the Wigoch]
+The bridge near Thithu fell in the spring flood; Thithu is cut off. It is worse than when you landed. Not yet: Find the old ford the elders speak of: first: find out about the ford.
+  1. Run a ferry until it is rebuilt with the uch moss husks (4h, very hard, minor) [Intellect, poor odds]
+  2. Try it anyway: find the old ford the elders speak of (4h, very hard, minor) [Memory, poor odds]
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 3
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Discovery: whether the uchoch bushes are safe to eat, Money: 1 Ich shell and Food: handful of uchoch bushes (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the uchoch bushes are safe to eat
+  2. Take: [common] Money: 1 Ich shell
+  3. Take: [common] Food: handful of uchoch bushes (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take 1 Ich shell.
+
+== CHOOSE ==
+[Day 12, hour 7 of 31, spring, cool | Ichdu | Health 3/15 | Attention 4/4 | fed, rested | 46 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. → Go back to the othich towers (about 3h)
+  2. ↗ Go to Wiku (about 20h)
+  3. ↑ Reach the hills (about 3h)
+  4. ← Reach the hills (about 3.5h)
+  5. ↓ Enter the othich towers (about 8h)
+  6. ↑ Walk to the ruin of Owuchshu (about 12h)
+  7. ↓ Walk to the ruin of Widuw (about 14h)
+  8. ↘ Walk to Iwdishuth by the way you know (10h)
+  9. ↙ Walk on that way by the way you know (3h)
+  10. ↖ Walk on that way (about 6h)
+  11. ← Follow the road west by the way you know (1h)
+  12. → Follow the road east by the way you know (3h)
+  13. ⟲ Look around again (1h, 1 attention, 4 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the ruin of Owuchshu]
+How do you go to the ruin of Owuchshu?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the ruin of Owuchshu (crawl).
+    0:00  East, along the road through the grassland (1h 31m). You see uch moss, ithuth grass in bloom, uchoch bushes in bloom, iwgo bushes.
+    1:31  Northeast, along the road through the grassland (2h 08m). You see 3 uthgus.
+    3:39  North, across the grassland (3h 14m).
+    6:53  North, across the grassland (3h 14m).
+   10:08  North, across the grassland (3h 14m). Your stomach growls. You need to eat soon. On the way you eat the handful of uch moss. (+3 food)
+   13:22  North, across the grassland (3h 14m).
+   16:37  North, across the grassland (3h 14m).
+   19:51  Northwest, past the ruin of Owuchshu, wading the Wogu (3h 34m). You are getting tired.
+   23:25  You reach the ruin of Owuchshu. In all, 23h 25m. You had thought it would take about 24h.
+[Day 12, hour 30 of 31, spring, cold | Ichdu | Health 3/15 | Attention 4/4 | fed, tired | 45 days left]
+You feel your way through uch moss in the dark. Night has fallen; you can barely see. The uch moss have folded shut for the night. You are at the ruin of Owuchshu. The Wogu murmurs beside you. Nearby, pale chalky mountains loom to the west, more uch moss spread to the north, the east and the south, and pale chalky hills loom to the south.
+
+== SOLVE ==
+[Ruin of Owuchshu]
+What do you do here?
+  1. Go down under Owuchshu
+  2. Search the ruin
+  3. Gather uch moss
+  4. Work on what you carry
+  5. Look for food
+  6. Save
+  7. Save and quit
+> 5
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 3: failure)
+You find nothing you dare to eat here.
+Your stomach growls. You need to eat soon.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of uch moss (+5 food), Food: handful of uch moss (+3 food) and Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of uch moss (+5 food)
+  2. Take: [common] Food: handful of uch moss (+3 food)
+  3. Take: [common] Material: uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the bundle of uch moss.
+
+== CHOOSE ==
+[Day 13, hour 1 of 31, spring, cold | Ichdu | Health 3/15 | Attention 4/4 | hungry, tired | 45 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the east). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the east). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↓ Go back to Thithu by the way you know (10h)
+  2. → Go to Wiku (about 20h)
+  3. ↓ Reach the hills [they look covered in uch moss] (about 4h)
+  4. ← Climb the mountains (about 9h)
+  5. ↓ Walk to the ruin of Widuw (about 28h)
+  6. ↘ Walk to Iwdishuth by the way you know (16h)
+  7. ↑ Go deeper into the uch moss by the way you know (3h)
+  8. ↗ Walk on that way (about 5h)
+  9. ↙ Walk on that way (about 11h)
+  10. ↖ Walk on that way (about 12h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 12
+
+[Pack 6/6, food bag 1/6 | hungry, tired | Health 3]
+In your pack:
+  - uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  - plain bedroll (+3 energy when sleeping outdoors)
+  - uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  - uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  - powdered powdered uch moss husks (absorbent 9, pigmented 9, buoyant 7, flammable 7, nutritious 6)
+  - othich towers caps (brittle 8, resonant 8, toxic 7, dense 6, pigmented 6)
+  - bundle of uch moss (+5 food)
+Your purse: 11 Ich shells.
+  1. Eat the bundle of uch moss
+  2. Throw away the uchoch bushes stems
+  3. Throw away the plain bedroll
+  4. Throw away the uch moss husks
+  5. Throw away the uth weed stems
+  6. Throw away the powdered powdered uch moss husks
+  7. Throw away the othich towers caps
+  8. Throw away the bundle of uch moss
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat the bundle of uch moss.
+
+[Pack 6/6, food bag 0/6 | fed, tired | Health 3]
+In your pack:
+  - uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  - plain bedroll (+3 energy when sleeping outdoors)
+  - uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  - uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  - powdered powdered uch moss husks (absorbent 9, pigmented 9, buoyant 7, flammable 7, nutritious 6)
+  - othich towers caps (brittle 8, resonant 8, toxic 7, dense 6, pigmented 6)
+Your purse: 11 Ich shells.
+  1. Throw away the uchoch bushes stems
+  2. Throw away the plain bedroll
+  3. Throw away the uch moss husks
+  4. Throw away the uth weed stems
+  5. Throw away the powdered powdered uch moss husks
+  6. Throw away the othich towers caps
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 13, hour 1 of 31, spring, cold | Ichdu | Health 3/15 | Attention 4/4 | fed, tired | 45 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the east). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the east). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↓ Go back to Thithu by the way you know (10h)
+  2. → Go to Wiku (about 20h)
+  3. ↓ Reach the hills [they look covered in uch moss] (about 4h)
+  4. ← Climb the mountains (about 9h)
+  5. ↓ Walk to the ruin of Widuw (about 28h)
+  6. ↘ Walk to Iwdishuth by the way you know (16h)
+  7. ↑ Go deeper into the uch moss by the way you know (3h)
+  8. ↗ Walk on that way (about 5h)
+  9. ↙ Walk on that way (about 11h)
+  10. ↖ Walk on that way (about 12h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the ruin of Widuw]
+How do you go to the ruin of Widuw?
+  1. Rush (about 20h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 28h): as you always do
+  3. Stroll (about 36h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 38h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 28h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 48h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the ruin of Widuw (crawl).
+    0:00  Southeast, across the grassland (3h 34m). You see uch moss, ith grass, uchoch bushes in bloom, iwgo bushes.
+    3:34  Spent, you lie down in the open, rolled in your bedroll, and sleep 9 hours. (9h)
+   12:34  You stop: you wake from a dream. In all, 12h 34m (3h 34m on foot, 9h resting).
+[Day 13, hour 14 of 31, spring, mild | Ichdu | Health 3/15 | Attention 4/4 | fed, rested | 45 days left]
+Uch moss cover the ground around you. Here and there you see uchoch bushes. The dark blue, almost black sky is hidden behind cloud. The uch moss are half-open under the grey light. Around you, a ruin waits to the northwest, more uch moss stretch to the north, the east and the south, and a winding river flows to the northwest. Also, pale chalky hills loom to the north and the southwest. Beyond that, a lone pale chalky peak stands to the west, and pale chalky mountains rise to the northwest.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, poor odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 1
+(Memory roll 13: success)
+You dream of the land as a bird sees it, and far to the southeast there is the town of Guthith. You wake sure it is there.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Discovery: whether the uchoch bushes are safe to eat, Food: sack of uchoch bushes (+10 food, unknown) and Material: uchoch bushes stems (pigmented 7, nutritious 7, hard 6, sharp 6, brittle 5). Take one thing, or nothing.
+  1. Take: [epic] Discovery: whether the uchoch bushes are safe to eat
+  2. Take: [epic] Food: sack of uchoch bushes (+10 food, unknown)
+  3. Take: [rare] Material: uchoch bushes stems (pigmented 7, nutritious 7, hard 6, sharp 6, brittle 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the uchoch bushes stems, or leave it?
+
+[Your pack is full]
+You found: uchoch bushes stems (pigmented 7, nutritious 7, hard 6, sharp 6, brittle 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the uchoch bushes stems here
+  2. Take it, leave the uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  3. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  4. Take it, leave the uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  5. Take it, leave the uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  6. Take it, leave the powdered powdered uch moss husks (absorbent 9, pigmented 9, buoyant 7, flammable 7, nutritious 6)
+  7. Take it, leave the othich towers caps (brittle 8, resonant 8, toxic 7, dense 6, pigmented 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the uchoch bushes stems where you found it.
+
+== CHOOSE ==
+[Day 13, hour 14 of 31, spring, mild | Ichdu | Health 3/15 | Attention 4/4 | fed, rested | 45 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the east). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the east). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↖ Go back to the ruin of Owuchshu by the way you know (2h)
+  2. ↓ Go to Thithu by the way you know (8h)
+  3. → Go to Wiku (about 16h)
+  4. ↙ Reach the hills [they look covered in uch moss] (about 4h)
+  5. ↖ Climb the mountains (about 11h)
+  6. ↑ Reach the hills (about 10h)
+  7. ← Climb the peak (about 18h)
+  8. ↓ Walk to the ruin of Widuw (about 18h)
+  9. ↘ Walk to Iwdishuth by the way you know (14h)
+  10. ↗ Walk on that way (about 8h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Thithu]
+How do you go to Thithu?
+  1. Rush (6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (8h): as you always do
+  3. Stroll (11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (15h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Thithu (crawl).
+    0:00  South, across the grassland (2h 31m). You see uch moss, ith grass, uchoch bushes in bloom, iwgo bushes.
+    2:31  South, across the grassland (2h 31m).
+    5:02  South, across the grassland (2h 31m).
+    7:34  South, across the grassland (2h 31m).
+   10:05  South, along the road through the grassland (1h 31m).
+   11:36  Southwest, along the road through the grassland (2h 08m). Your stomach growls. You need to eat soon.
+   13:44  West, through Thithu (1h 31m).
+   15:15  You stop in Thithu to eat and sleep. (6h)
+   21:15  You reach Thithu. In all, 21h 15m (15h 15m on foot, 6h resting).
+[Day 14, hour 4 of 31, spring, cool | Ichdu | Health 3/15 | Attention 4/4 | fed, rested | 44 days left]
+You feel your way through uch moss in the dark. It is a black night, without a moon. The uch moss have folded shut for the night. You are back in the streets of Thithu. You stand on the bank of the Wigoch. You are on a worn road. Nearby, othich towers spread to the east and the south, more uch moss stretch to the northeast, and ithuth grass stretch to the south. Also, pale chalky hills loom to the north and the west.
+
+== SOLVE ==
+[Thithu]
+What do you do here?
+  1. Rebuild the bridge over the Wigoch
+  2. Gather uch moss
+  3. Look for paid work
+  4. Talk to the townsfolk
+  5. Go to the market
+  6. Work on what you carry
+  7. Save
+  8. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Rebuild the bridge over the Wigoch]
+The bridge near Thithu fell in the spring flood; Thithu is cut off. It is much worse than when you landed. Not yet: Find the old ford the elders speak of: first: find out about the ford.
+  1. Run a ferry until it is rebuilt with the uch moss husks (4h, very hard, minor) [Intellect, poor odds]
+  2. Try it anyway: find the old ford the elders speak of (4h, very hard, minor) [Memory, poor odds]
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 3
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Money: 1 Ich shell and Food: handful of uch moss (+3 food). Take one thing, or nothing.
+  1. Take: [common] Money: 1 Ich shell
+  2. Take: [common] Food: handful of uch moss (+3 food)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 2
+You take the handful of uch moss.
+
+== CHOOSE ==
+[Day 14, hour 4 of 31, spring, cool | Ichdu | Health 3/15 | Attention 4/4 | fed, rested | 44 days left]
+Word on the road (day 17): A cart was lost in the ford by Thithu. The trouble has grown: its ways are harder now.
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↑ Go back to the uch moss by the way you know (9h)
+  2. ↗ Go to Wiku (about 14h)
+  3. ↑ Reach the hills (about 5h)
+  4. ← Reach the hills (about 3.5h)
+  5. → Enter the othich towers (about 3.5h)
+  6. ↓ Enter the othich towers (about 5h)
+  7. ↑ Walk to the ruin of Owuchshu by the way you know (11h)
+  8. ↓ Walk to the ruin of Widuw (about 12h)
+  9. ↘ Walk to Iwdishuth by the way you know (10h)
+  10. ↙ Walk on that way by the way you know (3h)
+  11. ↖ Walk on that way (about 6h)
+  12. ← Follow the road west by the way you know (1h)
+  13. → Follow the road east by the way you know (3h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the ruin of Widuw]
+How do you go to the ruin of Widuw?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the ruin of Widuw (crawl).
+    0:00  West, along the road through the grassland (1h 31m). You see uch moss, ithuth grass in bloom, uchoch bushes in bloom, iwgo bushes.
+    1:31  Southwest, along the road through the grassland (2h 08m). You see 3 uthgus. From the southwest comes a soft trill: ichthos.
+    3:39  South, across the grassland (2h 31m).
+    6:10  South, across the grassland (2h 31m). You see 3 ichthos.
+    8:41  Southeast, across the grassland (4h 35m).
+   13:16  South, across the savanna (3h 34m). You lose sight of anything you know: you are no longer sure where you are.
+   16:50  Southeast, across the savanna (5h 02m). You are getting tired.
+   21:53  Southeast, past the ruin of Widuw (3h 34m). You know where you are again: Widuw.
+   25:26  You reach the ruin of Widuw. In all, 25h 26m. You had thought it would take about 24h.
+[Day 14, hour 29 of 31, summer, warm | Ichdu | Health 3/15 | Attention 4/4 | fed, tired | 43 days left]
+The uchsho plants are dark shapes around you. Night has fallen; you can barely see. It is summer. The uchsho plants have folded shut for the night. You are at the ruin of Widuw. Close by, the blue line of the sea glitters to the south and the west, a stretch of black glass grit lies to the east, and othich towers spread to the north. Also, a plain of thigoch moss lies to the northeast.
+
+== SOLVE ==
+[Ruin of Widuw]
+What do you do here?
+  1. Go down under Widuw
+  2. Search the ruin
+  3. Gather uchsho plants
+  4. Work on what you carry
+  5. Look for food
+  6. Save
+  7. Save and quit
+> 5
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 19: epic success)
+You find uchsho plants and watch a small creature eat them first. Safe. You eat your fill.
+(+6 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: uchsho plants pods (nutritious 8, hard 5, absorbent 5, healing 5, waterproof 4), Material: uchsho plants pods (nutritious 7, hard 4, absorbent 4, healing 4, waterproof 3) and Food: bundle of uchsho plants (+8 food). Take one thing, or nothing.
+  1. Take: [rare] Material: uchsho plants pods (nutritious 8, hard 5, absorbent 5, healing 5, waterproof 4)
+  2. Take: [uncommon] Material: uchsho plants pods (nutritious 7, hard 4, absorbent 4, healing 4, waterproof 3)
+  3. Take: [uncommon] Food: bundle of uchsho plants (+8 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the bundle of uchsho plants.
+
+== CHOOSE ==
+[Day 15, hour 0 of 31, summer, warm | Ichdu | Health 3/15 | Attention 4/4 | fed, tired | 43 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↑ Go back to Thithu (about 14h)
+  2. ↗ Go to Wiku (about 42h)
+  3. ↑ Enter the othich towers (about 2.5h)
+  4. ↗ Walk into the thigoch moss (about 6h)
+  5. → Walk to Iwdishuth (about 12h)
+  6. ↑ Walk to the ruin of Owuchshu (about 24h)
+  7. ↘ Walk on that way (about 4h)
+  8. ← Walk on that way (about 2.5h)
+  9. ↖ Walk on that way (about 3.5h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the ruin of Owuchshu]
+How do you go to the ruin of Owuchshu?
+  1. Rush (about 18h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 24h): as you always do
+  3. Stroll (about 32h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 34h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 24h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 44h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the ruin of Owuchshu (crawl).
+    0:00  Northeast, across the grassland (4h 35m). You are exhausted. Every step is an effort. You see ithuth grass in fruit, thigoch moss in bloom, iwgo bushes in bloom, uchoch bushes in fruit.
+    4:35  Spent, you lie down in the open, rolled in your bedroll, and sleep 10 hours. (10h)
+   14:35  Northeast, across the grassland (4h 35m). You lose sight of anything you know: you are no longer sure where you are. You see 3 iwdis, 3 uthgus.
+   19:10  Northeast, across the grassland, wading the Wigoch (4h 35m).
+   23:45  Northeast, across the grassland (3h 34m). You know where you are again: a way you walked before.
+   27:19  North, across the grassland (2h 31m).
+   29:50  North, along the road through the grassland (1h 31m). Your stomach growls. You need to eat soon. On the way you eat the handful of uch moss. (+3 food)
+   31:21  Northwest, along the road through the grassland (2h 08m).
+   33:29  Northwest, along the road through the grassland (2h 08m). You are getting tired.
+   35:37  Northwest, across the grassland (3h 34m).
+   39:11  North, across the grassland (2h 31m).
+   41:42  Spent, you lie down in the open, rolled in your bedroll, and sleep 9 hours. (9h)
+   50:42  You stop: you wake from a dream. In all, 50h 42m (31h 42m on foot, 19h resting).
+[Day 16, hour 20 of 31, summer, mild | Ichdu | Health 3/15 | Attention 4/4 | hungry, rested | 41 days left]
+A plain of uch moss stretches around you. Between them grow uchoch bushes. The ember-red sun Ethutox hangs in a dark blue, almost black sky. The uch moss have opened wide to the light. Nearby, a Shushidith messenger is hurrying along to the southeast, more uch moss stretch to the north, the east and the south, and pale chalky hills rise to the north and the southwest. Also, a worn road winds to the south. Beyond that, a town of the Shushidith waits to the southwest, pale chalky mountains loom to the northwest, and crumbling stonework stands to the north. Also, a wood of othich towers stretches to the south, a winding river flows to the west, and a winding river winds to the southwest. Also, a river flows to the northwest, and a wooden signpost stands to the southeast.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, poor odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 1
+(Memory roll 16: success)
+You dream of the land as a bird sees it, and far to the southwest there is the ruin of Shesich. You wake sure it is there.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: basket of uchoch bushes (+7 food, unknown), Food: bundle of uchoch bushes (+5 food, unknown) and Material: uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of uchoch bushes (+7 food, unknown)
+  2. Take: [uncommon] Food: bundle of uchoch bushes (+5 food, unknown)
+  3. Take: [common] Material: uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the uchoch bushes stems, or leave it?
+
+[Your pack is full]
+You found: uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the uchoch bushes stems here
+  2. Take it, leave the uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  3. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  4. Take it, leave the uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  5. Take it, leave the uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  6. Take it, leave the powdered powdered uch moss husks (absorbent 9, pigmented 9, buoyant 7, flammable 7, nutritious 6)
+  7. Take it, leave the othich towers caps (brittle 8, resonant 8, toxic 7, dense 6, pigmented 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the uchoch bushes stems where you found it.
+
+== CHOOSE ==
+[Day 16, hour 20 of 31, summer, mild | Ichdu | Health 3/15 | Attention 4/4 | hungry, rested | 41 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the east). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the east). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↓ Go back to the ruin of Widuw (about 16h)
+  2. ↙ Go to Thithu by the way you know (4h)
+  3. → Go to Wiku (about 14h)
+  4. ↑ Go to the ruin of Owuchshu by the way you know (6h)
+  5. ↘ Go to the signpost by the way you know (5h)
+  6. ↓ Go to the road by the way you know (2h)
+  7. ↖ Go to the Wogu (about 7h)
+  8. ← Go to the Owuch (about 18h)
+  9. ↙ Reach the hills [they look covered in uch moss] (about 9h)
+  10. ↖ Climb the mountains (about 11h)
+  11. ↑ Reach the hills by the way you know (8h)
+  12. ↘ Walk to Iwdishuth by the way you know (10h)
+  13. ↗ Walk on that way (about 5h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 15
+
+[Pack 6/6, food bag 1/6 | hungry, rested | Health 3]
+In your pack:
+  - uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  - plain bedroll (+3 energy when sleeping outdoors)
+  - uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  - uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  - powdered powdered uch moss husks (absorbent 9, pigmented 9, buoyant 7, flammable 7, nutritious 6)
+  - othich towers caps (brittle 8, resonant 8, toxic 7, dense 6, pigmented 6)
+  - bundle of uchsho plants (+8 food)
+Your purse: 11 Ich shells.
+  1. Eat the bundle of uchsho plants
+  2. Throw away the uchoch bushes stems
+  3. Throw away the plain bedroll
+  4. Throw away the uch moss husks
+  5. Throw away the uth weed stems
+  6. Throw away the powdered powdered uch moss husks
+  7. Throw away the othich towers caps
+  8. Throw away the bundle of uchsho plants
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat the bundle of uchsho plants.
+
+[Pack 6/6, food bag 0/6 | fed, rested | Health 3]
+In your pack:
+  - uchoch bushes stems (pigmented 6, nutritious 6, hard 5, sharp 5, brittle 4)
+  - plain bedroll (+3 energy when sleeping outdoors)
+  - uch moss husks (absorbent 8, pigmented 7, buoyant 6, flammable 6, nutritious 5)
+  - uth weed stems (waterproof 7, sweet 6, flammable 5, oily 5, fibrous 5)
+  - powdered powdered uch moss husks (absorbent 9, pigmented 9, buoyant 7, flammable 7, nutritious 6)
+  - othich towers caps (brittle 8, resonant 8, toxic 7, dense 6, pigmented 6)
+Your purse: 11 Ich shells.
+  1. Throw away the uchoch bushes stems
+  2. Throw away the plain bedroll
+  3. Throw away the uch moss husks
+  4. Throw away the uth weed stems
+  5. Throw away the powdered powdered uch moss husks
+  6. Throw away the othich towers caps
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 16, hour 20 of 31, summer, mild | Ichdu | Health 3/15 | Attention 4/4 | fed, rested | 41 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the east). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the east). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ↓ Go back to the ruin of Widuw (about 16h)
+  2. ↙ Go to Thithu by the way you know (4h)
+  3. → Go to Wiku (about 14h)
+  4. ↑ Go to the ruin of Owuchshu by the way you know (6h)
+  5. ↘ Go to the signpost by the way you know (5h)
+  6. ↓ Go to the road by the way you know (2h)
+  7. ↖ Go to the Wogu (about 7h)
+  8. ← Go to the Owuch (about 18h)
+  9. ↙ Reach the hills [they look covered in uch moss] (about 9h)
+  10. ↖ Climb the mountains (about 11h)
+  11. ↑ Reach the hills by the way you know (8h)
+  12. ↘ Walk to Iwdishuth by the way you know (10h)
+  13. ↗ Walk on that way (about 5h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to Wiku]
+How do you go to Wiku?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Wiku (crawl).
+    0:00  East, across the grassland (3h 14m). You see uch moss in bloom, cho weed in fruit, uchoch bushes in fruit, iwgo bushes in bloom.
+    3:14  East, across the grassland (3h 14m).
+    6:29  East, across the grassland (3h 14m). You lose sight of anything you know: you are no longer sure where you are.
+    9:43  East, across the grassland (3h 14m).
+   12:58  East, across the grassland (3h 14m).
+   16:12  Northeast, across the grassland (4h 35m). You are getting tired. You note a town to the northeast.
+   20:47  Northeast, across the grassland (4h 35m). You see 3 iwdis, 4 ichthos, 5 fast waders.
+   25:22  Northeast, through Wiku (2h 45m). You know where you are again: Wiku. Your stomach growls. You need to eat soon.
+   28:07  You stop in Wiku to eat and sleep. (10h)
+   38:07  You reach Wiku. In all, 38h 07m (28h 07m on foot, 10h resting). You had thought it would take about 24h.
+[Day 17, hour 27 of 31, summer, mild | Ichdu | Health 3/15 | Attention 4/4 | fed, rested | 39 days left]
+You feel your way through cho weed in the dark. A sour, coloured mist rolls low over the ground. Night has fallen; you can barely see. The cho weed have folded shut for the night. You stand in the busy streets of Wiku, among halls walled with giant shells. Most faces here are Shushidith: low and narrow, in paint and little else. You also see Ichtua among the crowd. You stand on a road of packed earth. Nearby, a river winds to the northwest.
+
+== SOLVE ==
+[Wiku]
+Shushidith in paint and little else come out to meet you at the edge of Wiku. Like all the Shushidith, they sing to their dead every evening.
+  1. Greet them in their own words [Tongues, you know their tongue, even odds]
+  2. Show open hands and wait [Calm, poor odds]
+  3. Offer a gift from your pack [Empathy, even odds]
+  4. Save
+  5. Save and quit
+> 1
+(Tongues roll 7: failure)
+They are polite, but no more.
+
+== LOOT ==
+[Find: uncommon]
+They bring out gifts for the stranger. You find Tool: plain satchel (+3 pack slots), Tool: plain coil of rope (+19% on steep climbs) and Discovery: whether the cho weed are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Tool: plain satchel (+3 pack slots)
+  2. Take: [uncommon] Tool: plain coil of rope (+19% on steep climbs)
+  3. Take: [common] Discovery: whether the cho weed are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the plain satchel.
+
+== CHOOSE ==
+[Day 17, hour 27 of 31, summer, mild | Ichdu | Health 3/15 | Attention 4/4 | fed, rested | 39 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (right here). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (right here). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+  1. ← Go back to the uch moss (about 14h)
+  2. ↙ Go to Thithu (about 18h)
+  3. ↖ Go to the Wogu (about 5h)
+  4. ← Walk to the ruin of Owuchshu (about 18h)
+  5. ↓ Walk to Iwdishuth (about 22h)
+  6. ↙ Walk to the ruin of Widuw (about 18h)
+  7. ↑ Walk on that way (about 1h)
+  8. → Walk on that way (about 1.5h)
+  9. ↘ Walk on that way (about 11h)
+  10. ↓ Follow the road south (about 1h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the ruin of Widuw]
+How do you go to the ruin of Widuw?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 18h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 18h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 32h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the ruin of Widuw (crawl).
+    0:00  South, along the road through the grassland (1h 57m). You see cho weed in fruit, uch moss in bloom, uchoch bushes in fruit, iwgo bushes in bloom. You cross prints you do not know and dung heaps at the edge of its ground: the ground of uchiths.
+    1:57  Southwest, across the grassland (4h 35m).
+    6:32  South, across the grassland (3h 14m). You lose sight of anything you know: you are no longer sure where you are.
+    9:46  Southwest, across the grassland (4h 35m).
+   14:21  Southwest, across the grassland (4h 35m).
+   18:56  Southwest, across the grassland (4h 35m). You are getting tired.
+   23:31  Southwest, along the road through the grassland (2h 08m). You know where you are again: a way you walked before.
+   25:39  South, across the grassland (2h 31m). Your stomach growls. You need to eat soon.
+   28:10  Spent, you lie down in the open, rolled in your bedroll, and sleep 9 hours. (9h)
+   37:10  South, across the grassland (2h 31m).
+   39:41  Southwest, across the grassland, wading the Wigoch (4h 35m). You lose sight of anything you know: you are no longer sure where you are. You see 7 koshuws, 3 iwdis.
+   44:16  You stop: the Wigoch stops you. In all, 44h 16m (35h 16m on foot, 9h resting).
+[Day 19, hour 9 of 31, summer, hot | Ichdu | Health 3/15 | Attention 4/4 | hungry, rested | 37 days left]
+Thigoch moss cover the ground around you. Here and there you see uchoch bushes. The ember-red sun Ethutox hangs in a dark blue, almost black sky. The thigoch moss hang limp in the heat. The Wigoch murmurs beside you. Close by, a plain of ich moss spreads to the east, uth weed stretch to the east and the south, and a wood of othich towers lies to the north and the west. Also, a stretch of black glass grit lies to the southeast and the southwest, and more thigoch moss spread to the southwest. Beyond that, a town of the Shushidith stands to the northwest, a town of the Shushidith stands to the east, and the blue line of the sea glitters to the southeast and the southwest. Also, the broken walls of a ruin stand to the southwest, a stretch of black glass grit spreads to the east, and uch moss stretch to the north. Also, a ochow is stalking something to the southwest, a road leads away to the northeast and the northwest, and a wooden signpost waits to the north.
+
+== SOLVE ==
+[The Wigoch]
+The Wigoch runs fast and deep across your way, and there is no bridge here.
+  1. Wade across [Endurance, even odds]
+  2. Look for stepping stones [Perception, even odds]
+  3. Tie a line and cross on it [Agility, a line, good odds]
+  4. Float across on what you carry [Agility, something that floats, good odds]
+  5. Walk round (6h)
+  6. Save
+  7. Save and quit
+> 4
+(Agility roll 4: failure)
+The Wigoch takes your legs. You come out far downstream, bruised.
+(-2 health)
+You are starving. Your strength is going.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of uchoch bushes (+3 food, unknown), Discovery: whether the uchoch bushes are safe to eat and Discovery: whether the thigoch moss are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of uchoch bushes (+3 food, unknown)
+  2. Take: [common] Discovery: whether the uchoch bushes are safe to eat
+  3. Take: [common] Discovery: whether the thigoch moss are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 19, hour 13 of 31, summer, hot | Ichdu | Health 1/15 | Attention 4/4 | starving, rested | 37 days left]
+Around you, nothing has changed.
+GOAL: Rebuild the bridge over the Wigoch.
+  Find out about the ford, to find the old ford the elders speak of (somewhere to the south of the uch moss; you do not know where). Ways: Search the old maps of the signposts [Memory, easy]; Ask the oldest in the nearest town [Empathy, fair].
+  Learn the Shushidith tongue, to search the old maps of the signposts (Wiku, to the northeast). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Travel with a Shushidith caravan [Presence, easy].
+  Win the trust of the Shushidith, to ask the oldest in the nearest town (Wiku, to the northeast). Ways: Help Wiku first [Endurance, easy]; Bring the Shushidith a gift [Empathy, fair].
+You are not sure where you are: the thigoch moss, somewhere within 2h of where you think. The last place you were sure of was the uch moss (south of your lander).
+  1. ↗ Go back to Wiku (about 16h)
+  2. ↖ Go to Thithu (about 9h)
+  3. ↑ Go to the signpost (about 4h)
+  4. ↙ Go to the ruin of Widuw (about 6h)
+  5. → Walk to Iwdishuth (about 7h)
+  6. ↗ Go to the road (about 3h)
+  7. ↖ Go to the road (about 9h)
+  8. ↑ Enter the othich towers (about 8h)
+  9. ↓ Walk into the uth weed (about 3h)
+  10. ↘ Walk into the uchsho plants (about 5h)
+  11. → Walk into the uth weed (about 12h)
+  12. ↑ Walk to the ruin of Owuchshu (about 16h)
+  13. ← Enter the othich towers (about 24h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Thithu]
+How do you go to Thithu?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Thithu (crawl).
+    0:00  Northeast, across the grassland (3h 34m). You know where you are again: a way you walked before. You see 5 othoches, uch moss in bloom, thigoch moss in bloom, uchoch bushes in fruit, iwgo bushes in bloom.
+    3:34  With nothing left to eat, you fall by the way and do not get up again.
+Your journey on this planet is over.
+DONE saga level 3 closed [] ending None title None over True day 19
+
+=== Encyclopedia at the end of the run ===
+* Chi fungi: Brittle black umbrella fungi; their husks shiver at loud sounds. Grows in: savanna.
+* Cho weed: Waxy violet scale-weed; their seed-heads fold up flat at your shadow. Grows in: forest, grassland, hills. Seen in bloom in spring. Seen in fruit in summer.
+* Chothich lichen: Velvety black rock-blisters; their fronds are cold as ice. Grows in: glacier, mountain, peak.
+* Chowich trees: Waxy black stalk-trees; their roots steam faintly in the cold. Grows in: savanna.
+* Chowoth plants: Hairy indigo bottle-plants; their seed-heads crawl with tiny six-legged things. Grows in: badlands, savanna, tundra.
+* Goqi bushes: Knobbled indigo thorn-balls; their leaves turn slowly to follow you. Grows in: beach, hills, tundra.
+* Ich moss: Waxy indigo moss-tufts; their tips turn slowly to follow you. Grows in: grassland, jungle.
+* Ichtho: A small horned crawler with striped hide; wary; active by day. Of the runners: Its kin came out of the seas after the white world; the air is rich, so its kind burns fast, runs fast and hunts. Its call: a soft trill.
+* Ichuth lichen: Velvety indigo lichen plates; their roots are covered in fine, stinging hairs. Grows in: badlands, hills, peak.
+* Ith grass: Hairy rust-red hair-grass; their roots spark when you brush them. Grows in: grassland, jungle, savanna. Seen in fruit in autumn. Seen died back in winter.
+* Ithchu bushes: Hairy violet salt-bushes; their roots shiver at loud sounds. Grows in: hills. Seen in fruit in autumn. Seen died back in winter.
+* Ithuth grass: Velvety black wire-grass; their tips steam faintly in the cold. Grows in: forest, grassland. Seen in bloom in spring. Seen in fruit in summer.
+* Iwdi: A medium fast strider with striped hide; skittish; active by day. Of the runners: Its kin came out of the seas after the white world; the air is rich, so its kind burns fast, runs fast and hunts.
+* Iwdishuth: You stand in the busy streets of Iwdishuth, among halls walled with giant shells. Most faces here are Shushidith: low and narrow, in paint and little else. You also see Ichtua among the crowd. A town of the Shushidith, founded in year 125. The Ichtua live there too now.
+* Iwgo bushes: Brittle rust-red husk-bushes; their fronds smell of hot metal. Grows in: grassland. Seen in fruit in autumn. Seen died back in winter. Seen in bloom in summer.
+* Kiqo reeds: Spongy ochre giant glass reeds; their caps taste of pepper on the air. Grows in: forest, savanna.
+* Kogith pines: Slick black knot-pines; their husks are cold as ice. Grows in: jungle, savanna, taiga.
+* Koshuw: A small fast crawler with copper scales; wary; active by day. Of the runners: Its kin came out of the seas after the white world; the air is rich, so its kind burns fast, runs fast and hunts. Its signs: prints you do not know; its ground is marked by dung heaps at the edge of its ground. It eats goqi bushes and och bushes.
+* Och bushes: Glassy silver salt-bushes; their seed-heads steam faintly in the cold. Grows in: badlands, beach.
+* Ochow: A medium long-tailed strider with striped hide; aggressive; active by day. Of the runners: Its kin came out of the seas after the white world; the air is rich, so its kind burns fast, runs fast and hunts.
+* Ochuth vines: Slick rust-red thread-vines; their leaves click softly against each other. Grows in: hills, savanna, tundra. Seen in bloom in spring.
+* Oth shrubs: Velvety indigo pod-shrubs; their spines spark when you brush them. Grows in: desert, hills, tundra. Seen in fruit in autumn.
+* Othich towers: Brittle black coral towers; their caps chime when they knock together. Grows in: forest.
+* Othoch: A small eyeless skitterer with dense fur; wary; active by day. Of the wrapped: Its kin dug down and lived when life first came ashore; its world is cold for its blood, so its kind is round and thickly wrapped. Its signs: prints that wander, nosing at every stone; its ground is marked by dung heaps at the edge of its ground. It eats othow shrubs and och bushes.
+* Othow shrubs: Scaled gold pod-shrubs; their veins are covered in fine, stinging hairs. Grows in: desert.
+* Owuchshu: Broken walls rise around you: you stand inside an old ruin.
+* Shu moss: Glassy indigo moss-tufts; their husks leak a bright, sticky sap. Grows in: forest, hills.
+* The air of Owchicho: It smells of brine and iron; there is a crackle like distant fire.
+* Thigoch moss: Slick black jelly-moss; their fronds turn slowly to follow you. Grows in: grassland, savanna, tundra. Seen in bloom in summer.
+* Thithu: You stand in the busy streets of Thithu, among halls walled with giant shells. Most faces here are Shushidith: low and narrow, in paint and little else. A town of the Shushidith, founded in year 100.
+* Thoqoch clover: Slick black star-clover; their husks pulse slowly, as if breathing. Grows in: grassland, hills, tundra.
+* Uch moss: Spongy ochre jelly-moss; their husks spark when you brush them. Grows in: grassland, hills, taiga. Seen in fruit in autumn. Good to eat. Seen died back in winter. Seen in bloom in summer.
+* Uchoch bushes: Glassy indigo husk-bushes; their stems drip a slow, silver water. Grows in: grassland. Its stems: pigmented 6, nutritious 6, hard 5. Seen in bloom in spring. Seen in fruit in summer.
+* Uchsho plants: Scaled pale green bottle-plants; their pods drip a slow, silver water. Grows in: beach, savanna. Good to eat.
+* Uth weed: Waxy black scale-weed; their stems whistle in the wind. Grows in: forest, jungle, savanna.
+* Uthgu: A medium barrel-chested strider with a ribbed hide; skittish; active by day. Of the deep-chests: Its kin walked the first shores when the first bodies grew; the air is thin, so its kind has deep chests and moves in bursts.
+* Widuw: Broken walls rise around you: you stand inside an old ruin.
+* Wiku: You stand in the busy streets of Wiku, among halls walled with giant shells. Most faces here are Shushidith: low and narrow, in paint and little else. You also see Ichtua among the crowd. A town of the Shushidith, founded in year 75. The Ichtua live there too now.
+* uchith: Its signs: prints you do not know; its ground is marked by dung heaps at the edge of its ground. It eats thigoch moss and oth shrubs.
+* uthdi: Its signs: prints you do not know; its ground is marked by scratched trunks and old bones. It eats uthwus, shos and othoches. A medium broad-nostrilled drifter with dense down; aggressive; active by day. Of the deep-chests: Its kin walked the first shores when the first bodies grew; the air is thin, so its kind has deep chests and moves in bursts.

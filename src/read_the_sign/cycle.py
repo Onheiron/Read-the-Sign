@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, deeds, ecology, eras, items, marks, moods, rng, tech, transport, troubles
+from . import clock, deeds, ecology, eras, items, marks, moods, rng, transport, troubles
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -458,6 +458,12 @@ class Events:
 
     def lose_item(self, what: str) -> None:
         st = self.s.state
+        from . import economy
+
+        if economy.purse(st):  # M22: what they want first is your money
+            n = economy.take_half(st)
+            self.s.write(f"You lose {n} of your coins and tokens: {what}.")
+            return
         goods = [i for i in st.inventory if i["id"] not in ("food",)] or list(st.inventory)
         if not goods:
             st.food = max(0, st.food - 2)
@@ -1480,56 +1486,6 @@ def work(scene, crafts=None) -> Encounter:
         Option(f"{c.label}{f': it could help {c.use}' if c.use else ''} ({c.hours}h)", c.stat, do(c), c.bonus, c.why) for c in shown])
 
 
-def trade(scene, lm) -> Encounter | None:
-    from . import pack
-    from .questgen import CRAFT_GIVES
-
-    st = scene.state
-    peoples = lm.peoples or ([lm.culture] if lm.culture is not None else [])
-    if not peoples or not scene.world.cultures:
-        return None
-    c = scene.world.cultures[peoples[0]]
-    gives = CRAFT_GIVES.get(c.craft, [])
-
-    def deal(d: int):
-        st.turn += ACT_HOURS
-        if d <= 1:
-            scene.write(f"The {c.name} will not deal with you today." if d else
-                        f"You insult a {c.name} trader without knowing it; his friends walk you out of the market with their fists.")
-            if d == 0:
-                wound(scene, 3, f"Beaten to death in the market of {lm.name}.")
-            return
-        props = {p: 5 + d for p in gives} or {"hard": 4}
-        item = {"id": "material", "mat": f"craft:{c.craft}", "name": c.craft, "props": props, "rarity": "uncommon", "uses": 1}
-        if pack.add_item(st, scene.write, item):
-            scene.write(f"You come away with {c.craft}: " + ", ".join(f"{p} {v}" for p, v in props.items()) + ".")
-
-    options = [Option(f"Haggle ({ACT_HOURS}h)", "Presence", deal), Option(f"Trade on what they need ({ACT_HOURS}h)", "Empathy", deal)]
-    made = tech.tools(c) if c.pid >= 0 else []  # M18: what their age makes, under the name it has here (site worlds)
-    text = f"The {c.name} here sell {c.craft}."
-    if made:
-        tid, tname = made[rng.stream(scene.world.seed, "market", str(lm.name), str(st.turn // 24)).randrange(len(made))]
-        rarity = items.RARITIES[min(4, max(0, c.tech - 1))]
-
-        def buy(d: int):
-            st.turn += ACT_HOURS
-            if d <= 1:
-                scene.write(f"The {tname} is not for strangers." if d else f"You haggle too hard over the {tname}, and the {c.name} close their stall to you.")
-                return
-            item = items.make(tid, items.RARITIES[min(5, items.RARITIES.index(rarity) + (d == 4))])
-            item["name"] = tname
-            if pack.add_item(st, scene.write, item):
-                scene.write(f"You come away with {items.describe(item)}.")
-
-        options.append(Option(f"Bargain for a {tname} ({ACT_HOURS}h)", "Presence", buy, -1))
-        text += f" On one stall lies a {tname}, of their own make."
-    if c.pid >= 0:  # M21: something to ride or drive
-        more, said = transport.market_options(scene, lm, c, Option)
-        options += more
-        text += said
-    return Encounter(f"The market of {lm.name}", text, options)
-
-
 def camp(scene) -> Encounter:
     """Sleeping anywhere: in the open, or somewhere sheltered if you can find it."""
     enc = exhausted(scene)
@@ -1598,9 +1554,14 @@ def place_encounter(scene) -> Encounter | None:
         rite = deeds.ceremony(scene, lm)
         if rite is not None:
             fixed.append(Option(rite.title, None, _step2(scene, rite)))
-        market = trade(scene, lm) if f"banned:{lm.name!s}" not in st.claimed else None
-        if market is not None:
-            extra.append(Option("Go to the market", None, _step2(scene, _k("people", market, town_people))))
+        market = scene.world.cultures[town_people] if town_people is not None and scene.world.cultures and f"banned:{lm.name!s}" not in st.claimed else None
+        if market is not None:  # M22: a market of prices and money (economy.py)
+            from . import economy
+
+            fixed.append(Option("Go to the market", None, economy.open_market(scene, lm, market)))  # always there
+            hired = economy.hire(scene, lm, market)
+            if hired is not None:
+                extra.append(Option("Look for paid work", None, _step2(scene, hired)))
     elif lm is not None and lm.kind in ("ruin", "stone"):
         what, stat = ("Search the ruin", "Perception") if lm.kind == "ruin" else ("Study the stone", "Intellect")
         extra.append(Option(what, None, _step2(scene, _k("ruin" if lm.kind == "ruin" else "lore", Encounter(lm.name, f"You stand before {lm.name}.", [

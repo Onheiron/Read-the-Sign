@@ -144,9 +144,13 @@ class PackScene(Scene):
                 f"Health {self.state.hp}]")
 
     def describe(self) -> str:
+        from . import economy
+
+        world = getattr(getattr(self.back, "world", None), "cultures", None) and self.back.world
+        cash = f"\nYour purse: {economy.purse_text(world, self.state)}." if world else ""
         if not self.state.inventory:
-            return "Your pack is empty."
-        return "In your pack:\n" + "\n".join(f"  - {items.describe(i)}" for i in self.state.inventory)
+            return "Your pack is empty." + cash
+        return "In your pack:\n" + "\n".join(f"  - {items.describe(i)}" for i in self.state.inventory) + cash
 
     def actions(self) -> list[Action]:
         out = []

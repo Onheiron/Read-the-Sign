@@ -2645,7 +2645,7 @@ class PaceScene(Scene):
         for sid in transport.services(ws, self.path, dest_lm):
             label, what = transport.SERVICES[sid][0], transport.SERVICES[sid][1]
             c = transport._people(ws, ws.world.landmarks.get(ws.pos))
-            ways.append((sid, label.format(P=c.name if c else "locals"), f"{what}; {transport.fare_text(ws)}"))
+            ways.append((sid, label.format(P=c.name if c else "locals"), f"{what}; {transport.fare_text(ws, sid, self.path)}"))
         out = []
         p0 = ws.pos
         for pid, label, what in ways:
@@ -2658,7 +2658,7 @@ class PaceScene(Scene):
 
     def _go(self, pace: str):
         def run() -> Scene:
-            if not transport.board(self.back, pace, self.dest or "the place"):  # a fare is paid before you go
+            if not transport.board(self.back, pace, self.dest or "the place", self.path):  # a fare is paid before you go
                 return self
             self.state.pace = pace
             self.back._dest_name = self.dest

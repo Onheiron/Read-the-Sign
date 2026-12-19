@@ -363,6 +363,11 @@ def avatar_rows(ws, width: int) -> list[Row]:
         rows += [[("● " if n > 0 else "○ ", "g" if n > 0 else "Mk"), (str(ws.world.cultures[p].name), "U"), (f"  {words[n]}", "d")]
                  for p, n in sorted(known)]
         rows.append([])
+    from . import economy
+
+    rows.append(_rule("Purse", width))  # M22 (economy.py)
+    rows.append([("¤ ", "a"), (economy.purse_text(ws.world, st).capitalize(), "b" if economy.purse(st) else "d")])
+    rows.append([])
     hands = items.held(st.inventory)
     rows.append(_rule("Hands", width))
     rows.append([("✋ ", "a"), (", ".join(items.name(i) for i in hands) if hands else "Both hands free", "b" if hands else "d")])
@@ -649,6 +654,11 @@ class Backpack(ListView):
                     ("     Food bag ", "")] + _gauge(food, items.FOOD_BAG, items.FOOD_BAG * 2, "g" if food < items.FOOD_BAG else "a") + \
             [(f" {food}/{items.FOOD_BAG}", "b")] + [("     ✋ ", "a"), (", ".join(items.name(i) for i in hands) or "hands free", "b" if hands else "d")]
         _draw_row(f, x + 3, y + 2, row, w - 6)
+        ws = hud.world()
+        if ws is not None:  # M22: what you carry in money (economy.py)
+            from . import economy
+
+            _draw_row(f, x + 3, y + 3, [("¤ ", "a"), (economy.purse_text(ws.world, st).capitalize(), "b" if economy.purse(st) else "d")], w - 6)
         gs = self.groups(hud)
         lw = max(30, min(46, (w - 8) * 2 // 5))
         rw = w - 8 - lw - 3
@@ -749,6 +759,14 @@ def item_detail(it: dict, count: int, hud) -> str:
     lines = [items.describe(it), f"How many: {count}.", f"Rarity: {it.get('rarity', 'common')}."]
     if "uses" in it:
         lines.append(f"Uses left: {it['uses']}.")
+    ws = hud.world()
+    people = ws.nearest_people(ws.pos) if ws is not None and getattr(ws, "world", None) is not None and ws.world.cultures else None
+    if people is not None:  # M22: what a market would give for it (economy.py)
+        from . import economy
+
+        c = ws.world.cultures[people]
+        n = int(economy.worth(it) * 0.5 / economy.rate(c))
+        lines.append(f"A market of the {c.name} would give about {economy.money(c, n)} for it." if n else "Nobody would pay for it.")
     if it["id"] == "food":
         st = hud.game.state
         plant = it.get("plant")

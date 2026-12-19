@@ -130,12 +130,16 @@ def test_the_market_sells_what_their_age_makes():
     ws = land(s)
     lm = next(lm for lm in ws.world.landmarks.values() if lm.kind in ("village", "town") and ws.world.cultures[lm.peoples[0]].tech >= 2)
     c = ws.world.cultures[lm.peoples[0]]
-    enc = cycle.trade(ws, lm)
-    buy = next(o for o in enc.options if o.label.startswith("Bargain for a "))  # M21: the stall of their tools, not the vehicle
+    from read_the_sign import economy
+
     ws.write = lambda _t: None
-    buy.resolve(4)
+    ws.state.money[str(c.index)] = 999  # M22: a market of prices (economy.py)
+    m = economy.MarketScene(ws.state, ws.write, ws, lm, c)
+    names = [n for _i, n in tech.tools(c)]
+    buy = next(a for a in m.actions() if a.plain.startswith("Buy ") and any(n in a.plain for n in names))
+    buy.run()
     tool = ws.state.inventory[-1]
-    assert tool.get("name") in [n for _i, n in tech.tools(c)] and tool["name"] in items.name(tool)
+    assert tool.get("name") in names and tool["name"] in items.name(tool)
 
 
 def test_mood_comes_from_the_world():

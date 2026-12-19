@@ -537,6 +537,11 @@ class SagaPlay:
                 scene.queue_find(source, f"saga:{nid}", "What you won along the way.", d - 3)
             if node.depth in REWARD:
                 st.pending_rewards.append([REWARD[node.depth], f"saga-card:{nid}"])
+            from . import economy  # M22: those you helped pay you
+
+            paid = economy.reward(scene, node, nid == self.saga.goal, bool(node.ways[way].root)) if hasattr(scene, "nearest_people") else ""
+            if paid:
+                lines.append(paid)
             if nid != self.saga.goal:
                 lines += self._opened(node, scene)
             return lines

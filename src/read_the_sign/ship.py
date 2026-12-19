@@ -53,6 +53,11 @@ def recap(state: RunState) -> list[tuple[str, int]]:
     past = len([k for k in state.knowledge if k.startswith(("era:", "kin:"))])
     if past:
         out.append((f"The deep past, for the ship's archive: {past}", 2 * past))
+    from . import economy
+
+    cash = economy.recap_credits(state)
+    if cash:
+        out.append((f"Money brought back, sold to the ship's traders: {sum(economy.purse(state).values())}", cash))
     places = len([k for k in state.codex if k.startswith("place:")])
     if places >= 2:
         out.append((f"Places reached: {places}", places // 2))
