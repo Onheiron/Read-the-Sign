@@ -375,7 +375,7 @@ def test_a_place_you_were_only_told_of_is_in_the_encyclopedia_with_no_more_than_
     to_ground(hud, g)
     ws, st = hud.world(), g.state
     far = next(p for p, lm in sorted(ws.world.landmarks.items(), key=lambda kv: -abs(kv[0][0] - st.pos[0]) - abs(kv[0][1] - st.pos[1]))
-               if lm.kind in ("village", "town") and not ws.located(p))
+               if lm.kind in ("village", "town") and not ws.located(p) and mind.heard_from(st, p) is None)
     assert mind.hear(st, far, st.pos)
     e = next(e for e in entries(ws)["Places"] if e.key == f"place:{far[0]},{far[1]}")
     assert ("?", "a") in e.icons and "somewhere to the" in e.side

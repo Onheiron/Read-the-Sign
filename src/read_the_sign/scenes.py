@@ -1012,11 +1012,13 @@ class WorldScene(Scene):
             elif self.saga.lost():
                 self.write("")
                 self.write("== THE END ==")
-                self.write("No way on is left open to you.")
+                late = twists.overdue(self.saga)  # M23: the day it had to be done by
+                self.write(f"Time has run out: it had to be done {twists.of(self.saga).get('until') or 'by now'}." if late
+                           else "No way on is left open to you.")
                 if pr is not None and pr.lose:
                     self.write(pr.lose)
                 self.state.ending = "failed"
-                self.state.journal.append("Ending: failed. No way left.")
+                self.state.journal.append("Ending: failed. " + ("Time ran out." if late else "No way left."))
                 self._settle(pr, pr.lose if pr is not None else "")
                 self.state.over = True
 

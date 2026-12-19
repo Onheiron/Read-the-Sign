@@ -167,8 +167,8 @@ def town(f, t, add) -> None:
             Fix("Win the contest of wits", "Intellect", Act("talk", "the judges", f.town_pos(o) or t.pos), [Need(f"The riddles are in the {Q} tongue.", ("know", f"tongue:{o}"))]),
             Fix("Win the contest of nerve", "Calm", Act("wait", "the long night", f.town_pos(o) or t.pos), [Need("You need something to keep you awake.", have(("bitter", 5)))]),
         ]), "champion", p, place=t.name, P=P, Q=Q)
-    rivers = [tile for tile in f.near_tiles(t.pos, 2) if tile in w.river_at]
-    if rivers:
+    rivers = sorted((tile for tile in f.near_tiles(t.pos, 2) if tile in w.river_at), key=lambda x: (x not in f.reach, x))
+    if rivers and rivers[0] in f.reach:  # the bank is built where you can stand
         rv = w.river_at[rivers[0]]
         add(Problem(("flood", t.name), f"Hold back the flood at {t.name}", f"The {rv} rises every night at {t.name}.", 1.0, [
             Fix("Raise a bank of filled sacks", "Vigor", Act("build", "a bank", rivers[0]),

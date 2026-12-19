@@ -97,7 +97,7 @@ SPREAD = {
     "crystal": {},
     "sickness": {},
 }
-SLOW = {"fire": 5.0, "blight": 4.0, "crystal": 1.0, "sickness": 1.0}
+SLOW = {"fire": 14.0, "blight": 10.0, "crystal": 1.0, "sickness": 1.0}  # sand, ice, stone: it barely crosses them
 FRONT_WORDS = {  # what it is, what its ground looks like, what it does to you, its glyph on the map
     "fire": ("the fire", "smoke stands over the land", "the burning ground scorches you", "▒"),
     "blight": ("the blight", "the land is black with the blight", "", "▒"),
@@ -241,7 +241,7 @@ def town(f, t, add, lair) -> None:
                 Fix("Find the one sapling of the old tree's line", "Perception", Act("search", "the grove", grove), [Need("You must know what grows here, to tell it.", ("know", "safe food"))])]
         add(Problem(("seedling", t.name), f"Bring a sapling of the first grove to {t.name}",
                     f"The old tree of {t.name} has died; only a sapling of the first grove can take its place.", 0.8, [
-            Fix("Plant it in the square", "Craft", Act("build", "the planting", t.pos), [need_charge("The sapling"), Need("Rich earth to set it in.", have(("nutritious", 5)))]),
+            Fix("Plant the sapling in the square", "Craft", Act("build", "the planting", t.pos), [need_charge("The sapling"), Need("Rich earth to set it in.", have(("nutritious", 5)))]),
             Fix(f"Sing it in, as the {P} do", "Tongues", Act("tend", "the sapling", t.pos), [need_charge("The sapling"), Need(f"The {P} tongue.", ("know", f"tongue:{p}"))]),
         ], twist={"days": _days(f, 10, grove, t.pos), "until": "before the sapling dries out",
                   "charge": {"name": "the sapling", "kind": "cargo", "at": grove, "text": "Lift a sapling of the first grove",
@@ -380,9 +380,15 @@ def begin(play) -> None:
         st.twist["start"] = st.turn
         ch = of(play).get("charge")
         if ch and isinstance(getattr(st, "knowledge", None), list):  # who brings you the trouble tells you where to go first
-            key = f"gossip:{ch['at'][0]},{ch['at'][1]}"
-            if key not in st.knowledge:
-                st.knowledge.append(key)
+            at = tuple(ch["at"])
+            if at in play.world.landmarks:  # a town, a ruin: they show you the way
+                key = f"gossip:{at[0]},{at[1]}"
+                if key not in st.knowledge:
+                    st.knowledge.append(key)
+            else:  # out on the land: which way, not where
+                from . import mind
+
+                mind.hear(st, at, tuple(st.pos) if st.pos else tuple(play.world.start))
 
 
 def _elapsed(play) -> float:
@@ -675,7 +681,7 @@ def on_tile(scene, tile, pace: str, step: float) -> list[str]:
     fr = front(play)
     if fr is not None and fr.kind in ("fire", "crystal") and fr.covers(tile, _elapsed(play)) and st.hp > 1 and r.random() < 0.5:
         st.hp -= 1
-        out.append(f"{marks.cap(FRONT_WORDS[fr.kind][2])} {marks.change('health', -1)}")
+        out.append(f"{marks.cap(FRONT_WORDS[fr.kind][2])}. {marks.change('health', -1)}")
         if ch is not None:
             out += hurt_charge(scene, 1, f"{marks.cap(ch['name'])} suffers it too.")
     return out
