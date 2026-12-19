@@ -163,9 +163,9 @@ def board(scene, pace: str, dest: str) -> bool:
     scene.write({"caravan": f"The caravan master takes you on; you walk beside the beasts toward {dest}.",
                  "coach": f"You squeeze into the coach for {dest}.", "train": f"You find a seat on the train for {dest}; the whistle goes.",
                  "cab": f"The driver nods at {dest} and pulls out into the street.",
-                 "airship": f"You climb the mast and step aboard; the ropes are cast off and the ground falls away under you.",
+                 "airship": "You climb the mast and step aboard; the ropes are cast off and the ground falls away under you.",
                  "hauler": f"You climb onto the back of the hauler, among the bales, for {dest}.",
-                 "flier": f"The flier kneels for you, and then the ground is gone."}[pace])
+                 "flier": "The flier kneels for you, and then the ground is gone."}[pace])
     return True
 
 
@@ -381,16 +381,16 @@ def breakdown(ev):
     def mend(d: int):
         if d <= 1:
             s.write(f"You make it worse; the {v['name']} will not go another step, and you leave it by the way." if d == 0 else
-                    f"Hours of work, and it coughs back to life, barely.")
+                    "Hours of work, and it coughs back to life, barely.")
             if d == 0:
                 s.state.vehicle = {}
                 s._note(f"Left the broken {v['name']} by the way.")
             ev.wait(4)
             return
-        s.write(f"You find what came loose and put it back. The {v['name']} runs again." if d < 4 else f"You fix it better than it was made.")
+        s.write(f"You find what came loose and put it back. The {v['name']} runs again." if d < 4 else "You fix it better than it was made.")
 
     def push(d: int):
-        s.write(f"You push the {v['name']} on, cursing it." if d else f"You push it until your back gives.")
+        s.write(f"You push the {v['name']} on, cursing it." if d else "You push it until your back gives.")
         s.state.energy = max(0, s.state.energy - (2 if d else 4))
         ev.wait(2)
 
