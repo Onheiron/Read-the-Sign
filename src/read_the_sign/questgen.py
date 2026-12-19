@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import marks, mysteries, rng, tech
+from . import marks, mysteries, rng, tech, troubles
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -417,6 +417,7 @@ STORIES = {
                 "Water reaches {place} before the last cistern dries. The {P} drink, and then they wash.",
                 "The cisterns of {place} dry out. The {P} leave for the hills."),
 }
+STORIES.update(troubles.STORIES)
 
 
 def _tell(pr: Problem, kind: str, people: int | None = None, **ctx: str) -> Problem:
@@ -457,6 +458,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix(f"Brew a cure for the sick of {t.name}", "Intellect", Act("bring", "the cure", t.pos), [Need("A cure needs a healing herb.", have(("healing", 5)))]),
                 Fix("Dig a new well upstream", "Endurance", Act("dig", "a well", t.pos), [Need("The ground is stone; you need a hard tool.", have(("hard", 6), ("sharp", 3)))]),
             ]), "well", p, place=t.name, P=P)
+        troubles.town(f, t, add)  # Carlo (2026-12-19): many more troubles, read from the town, its land and its age
         add(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
             Fix("Make a healing draught", "Intellect", Act("bring", "the draught", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
             Fix("Ease the pain of the sick", "Empathy", Act("tend", "the sick", t.pos), [Need("You need something that numbs.", have(("numbing", 5)))]),
@@ -999,6 +1001,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         raise ValueError("this planet offers no problem to build a quest on")
     e.problem_keys = {pr.key for pr in probs}
     e.problem_by = {pr.key: pr for pr in probs}
+    seen = {str(k).split("|", 1)[0] for k in done}
     kinds: dict[str, int] = {}
     for pr in probs:
         kinds[pr.key[0]] = kinds.get(pr.key[0], 0) + 1
@@ -1008,7 +1011,10 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
     least = 2 if mysteries.dead(world) else 3  # a dead world's troubles are short walks to strange places; no one to win over
     while options:
         first = [j for j, pr in enumerate(options) if pushed(pr, push)]  # what grew from a problem left undone comes first
-        i = first[0] if first else e.r.choices(range(len(options)), weights=[pr.weight / kinds[pr.key[0]] for pr in options])[0]
+        # Carlo (2026-12-19, "always the same ones"): every kind of trouble is as likely as any other, and the kinds this site
+        # has already seen come up far less
+        i = first[0] if first else e.r.choices(range(len(options)), weights=[
+            (0.15 if pr.key[0] in seen else 1.0) / kinds[pr.key[0]] for pr in options])[0]
         pr = options.pop(i)
         e.reset()
         root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)

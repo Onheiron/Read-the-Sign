@@ -203,7 +203,7 @@ def _discovery(scene, rarity: str, r: random.Random, taken: set[str], source: st
     if not options:
         return None
     # rarer finds favour the bigger discoveries
-    weights = [{"lore": 3, "place": 3, "story": 2, "trail": 4, "past": 3}[o[0]] * (1 + level * (o[0] in ("trail", "story"))) for o in options]
+    weights = [{"lore": 3, "place": 3, "story": 2, "trail": 4, "past": 1}[o[0]] * (1 + level * (o[0] in ("trail", "story"))) for o in options]
     kind, key, label = r.choices(options, weights=weights)[0]
     return {"kind": "discovery", "rarity": rarity, "what": kind, "key": key, "label": label}
 
@@ -218,22 +218,28 @@ def _past(scene, source: str, taken: set[str]) -> list[tuple[str, str, str]]:
         return []
     st = scene.state
     rock = scene.world.biome_at(*scene.pos) in ROCKY or source == "ruin"
-    out = []
+    # Carlo (2026-12-19, "riddled with fossils, pure spam"): a piece of the deep past is a rare find, one at a time, and the
+    # ship's archive pays for it after the run (ship.recap)
+    from . import rng
+
+    if rng.stream(scene.world.seed, "past-find", str(st.turn), str(source)).random() > PAST_CHANCE:
+        return []
+    pay = " (the ship's archive pays for it)"
     for i, e in enumerate(past.eras):
         key = f"era:{i}"
         if key in st.knowledge or key in taken:
             continue
         if e.seen == "rocks" and rock:
-            out.append(("past", key, "fossils in the rock, from long before any people"))
-            break
+            return [("past", key, "fossils in the rock, from long before any people" + pay)]
         if e.seen == "folk" and source in PEOPLE and source != "ruin":
-            out.append(("past", key, "what their oldest songs say of the first people"))
-            break
+            return [("past", key, "what their oldest songs say of the first people" + pay)]
     for lin in past.lineages:
         if rock and f"kin:{lin.id}" not in st.knowledge and f"kin:{lin.id}" not in taken and (lin.extinct or past.eras[lin.era].kind == "extinction"):
-            out.append(("past", f"kin:{lin.id}", "the bones of a kin long dead" if lin.extinct else "the bones of the first of a kin"))
-            break
-    return out
+            return [("past", f"kin:{lin.id}", ("the bones of a kin long dead" if lin.extinct else "the bones of the first of a kin") + pay)]
+    return []
+
+
+PAST_CHANCE = 0.15
 
 
 def _goal_target(scene) -> str | None:

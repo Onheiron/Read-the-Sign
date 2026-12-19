@@ -50,6 +50,9 @@ def recap(state: RunState) -> list[tuple[str, int]]:
     species = len([s for s in state.known_species if s != "machine"])
     if species >= 3:
         out.append((f"Creatures known: {species}", species // 3))
+    past = len([k for k in state.knowledge if k.startswith(("era:", "kin:"))])
+    if past:
+        out.append((f"The deep past, for the ship's archive: {past}", 2 * past))
     places = len([k for k in state.codex if k.startswith("place:")])
     if places >= 2:
         out.append((f"Places reached: {places}", places // 2))
