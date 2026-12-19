@@ -112,7 +112,6 @@ def town(f, t, add) -> None:
     q = _q()
     Fix, Act, Need, Problem, have = q.Fix, q.Act, q.Need, q.Problem, q.have
     w = f.world
-    n = len(f.peoples)
     p = f.people_of(t)
     P = f.name(p)
     c = f.peoples[p] if p < len(f.peoples) else None
