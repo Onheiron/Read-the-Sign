@@ -1012,9 +1012,9 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
     while options:
         first = [j for j, pr in enumerate(options) if pushed(pr, push)]  # what grew from a problem left undone comes first
         # Carlo (2026-12-19, "always the same ones"): every kind of trouble is as likely as any other, and the kinds this site
-        # has already seen come up far less
+        # has already seen come up far less (a weight above 1 no longer makes a kind rule)
         i = first[0] if first else e.r.choices(range(len(options)), weights=[
-            (0.15 if pr.key[0] in seen else 1.0) / kinds[pr.key[0]] for pr in options])[0]
+            (0.15 if pr.key[0] in seen else 1.0) * min(1.0, pr.weight) / kinds[pr.key[0]] for pr in options])[0]
         pr = options.pop(i)
         e.reset()
         root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)

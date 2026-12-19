@@ -25,7 +25,7 @@ def test_the_quest_is_the_tree_of_what_the_goal_needs(build):
     assert goal.depth == 0 and goal.ways and goal.ways[-1].anyway
     for n in s.nodes.values():
         assert n.depth <= saga.DEPTH + 1 and len([w for w in n.ways if not w.anyway and not w.root]) <= saga.WAYS
-        if n.id != s.goal:
+        if n.id != s.goal and n.key[0] != "cause":  # a cause is there to tell you why
             assert n.serves and n.purpose.startswith("to ")  # every step is there for a way that needs it
         if n.material:
             assert not n.ways and n.pos is None

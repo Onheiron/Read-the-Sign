@@ -104,7 +104,8 @@ def test_the_skin_and_the_thermometer():
     assert climate.real(w, 12.0) == 12.0
 
 
-def test_fossils_in_the_rock_open_the_deep_past():
+def test_fossils_in_the_rock_open_the_deep_past(monkeypatch):
+    monkeypatch.setattr(finds, "PAST_CHANCE", 1.0)  # rare in play; here every find may show it
     from read_the_sign.scenes import start_scene
 
     b = next(b for b in system.system(4242).bodies if b.peoples)
