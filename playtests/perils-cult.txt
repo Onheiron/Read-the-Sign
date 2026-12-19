@@ -1,0 +1,1597 @@
+READ THE SIGN
+Planet seed 6208396188100106857, event seed 3867.
+
+== CRADLE ==
+[Above Ikezech, on Lasarai]
+Your ship hangs in orbit above Ikezech, on the planet Lasarai.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Orei are slender, with long jointed legs, with a soft rust-red hide and an unblinking stare. They are patient and watchful, quick and warm to strangers, but timid and easy to overlook.
+- The Vukob are long-necked and narrow, with smooth deep green skin and eyes of two colours. They are strangely lucky, sharp-minded and clever with their hands, but slow with words and dull of hearing.
+  1. Become one of the Orei
+  2. Become one of the Vukob
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Ikezech, on Lasarai]
+You will walk among the Orei. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Keiro: fast as a thrown stone, with eyes that miss nothing, easy to overlook and light in the shoulder
+  2. Eihech: half deaf, deaf to other tongues, with a mind like a held breath and slow to tire
+  3. Rechar: thin-armed and slight, able to pick up a language in a day, timid and with a mind like a held breath
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Ikezech:
+  Sun: Olikhia, amber.
+  A day lasts 20 hours; a year, 53 days. The seasons are moderate.
+  Moons: Dilio (green).
+  Gravity 1.0, close to what you know. The air is normal; the sky is rose.
+
+== MOVE ==
+The lander drops out of orbit toward Ikezech.
+You carry a ration pack from the ship. It will not last long.
+People vanish from Komi on the nights the Ancients' door is honoured.
+Arrome, the elder of Komi finds you.
+People vanish from Komi on the nights the the Ancients' door is honoured, and nobody will say where they go.
+New goal: Find the secret cult of Komi.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them. Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first. Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something quick to burn, to burn the rust-red rib-tree veins out around the well. Word is that you could gather copper bead-grass tips in the grassland, or gather black star-clover edges in the taiga; anything like it will do.
+  Find something able to soak up water, to filter the water of Chasar. Word is that you could gather rust-red frost-fern veins in the mountain, or gather ochre salt-bush roots in the hills; anything like it will do.
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house. Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+The lander's scanner picks up more:
+  The town of Komi to the northeast has to do with the way on; you do not know how far.
+  The village of Chasar to the northeast has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a rose sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, good odds]
+  2. Fly it down by hand [Agility, good odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 14: epic success)
+A perfect landing, and the hold opens without a scratch.
+
+== LOOT ==
+[Find: epic]
+You go through the lander's stores before you set out. You find Discovery: the charts mark the village of Rurai to the east (not how far, nor the way), Tool: fine bedroll (+7 energy when sleeping outdoors), Supply: sturdy healing salve (heals 10 health, 1 left) and Tool: plain bedroll (+3 energy when sleeping outdoors). Take one thing, or nothing.
+  1. Take: [epic] Discovery: the charts mark the village of Rurai to the east (not how far, nor the way)
+  2. Take: [epic] Tool: fine bedroll (+7 energy when sleeping outdoors)
+  3. Take: [rare] Supply: sturdy healing salve (heals 10 health, 1 left)
+  4. Take: [uncommon] Tool: plain bedroll (+3 energy when sleeping outdoors)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+The lander's charts mark the village of Rurai to the east. They say nothing of how far, nor of the way.
+
+== CHOOSE ==
+[Day 1, hour 7 of 20, spring, cool | Keiro | Health 14/14 | Attention 5/5 | fed, rested | 60 days left]
+You wade through acha moss. Here and there you see zerei bushes. The amber sun Olikhia hangs in a rose sky. It is spring. The acha moss have opened wide to the light. The air smells of brine and iron, and all around there is a whistling in the air. Nearby, more acha moss spread to the north, the east and the south, and a plain of humi grass lies to the west. A little further, a wood of izir trees spreads to the north, and uch trees spread to the west.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something quick to burn, to burn the rust-red rib-tree veins out around the well. Word is that you could gather copper bead-grass tips in the grassland, or gather black star-clover edges in the taiga; anything like it will do.
+  Find something able to soak up water, to filter the water of Chasar. Word is that you could gather rust-red frost-fern veins in the mountain, or gather ochre salt-bush roots in the hills; anything like it will do.
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+  1. ↑ Enter the izir trees (about 6h)
+  2. ← Enter the uch trees (about 9h)
+  3. ↗ Walk on that way (about 5h)
+  4. → Go deeper into the acha moss (about 2.5h)
+  5. ↘ Walk on that way (about 4h)
+  6. ↓ Go deeper into the acha moss (about 3h)
+  7. ↙ Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northeast (walk).
+    0:00  Northeast, across the grassland (2h 33m). You see acha moss, eri grass in bloom, zerei bushes in bloom, ihur shrubs.
+    2:33  Northeast, across the grassland (2h 33m).
+    5:05  You reach the land to the northeast. In all, 5h 05m. You had thought it would take about 5h.
+[Day 1, hour 12 of 20, spring, cool | Keiro | Health 14/14 | Attention 5/5 | fed, rested | 60 days left]
+A plain of acha moss stretches around you. Between them grow ochech bushes. The rose sky is hidden behind cloud. The acha moss are half-open under the grey light. The bones of a big beast lie picked clean among the acha moss; the flies are busy. Nearby, more acha moss spread to the east, the south and the west, a wood of rei trees spreads to the northeast, and a wood of izir trees spreads to the northwest. Beyond that, a maka is watching you to the southeast.
+
+== SOLVE ==
+[Acha moss]
+What do you do here?
+  1. Hunt the maka
+  2. Gather ochech bushes
+  3. Gather acha moss
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The maka]
+The maka has not seen you yet.
+  1. Stalk it (3h) [Stealth, even odds]
+  2. Run it down (3h) [Agility, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 18: epic success)
+You bring down the maka.
+
+== LOOT ==
+[Find: rare]
+What is left of the maka. You find Food: basket of maka meat (+10 food), Material: six-legged skitterer hide (soft 7, warm 6, insulating 3), Food: bundle of maka meat (+6 food) and Discovery: whether the acha moss are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of maka meat (+10 food)
+  2. Take: [rare] Material: six-legged skitterer hide (soft 7, warm 6, insulating 3)
+  3. Take: [uncommon] Food: bundle of maka meat (+6 food)
+  4. Take: [uncommon] Discovery: whether the acha moss are safe to eat
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You take the basket of maka meat.
+
+== CHOOSE ==
+[Day 1, hour 15 of 20, spring, cool | Keiro | Health 14/14 | Attention 5/5 | fed, rested | 60 days left]
+Around you, nothing has changed. The amber sun Olikhia is setting, and the rose sky burns at the edges.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something quick to burn, to burn the rust-red rib-tree veins out around the well. Word is that you could gather copper bead-grass tips in the grassland, or gather black star-clover edges in the taiga; anything like it will do.
+  Find something able to soak up water, to filter the water of Chasar. Word is that you could gather rust-red frost-fern veins in the mountain, or gather ochre salt-bush roots in the hills; anything like it will do.
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+  1. ↙ Go back to the acha moss (about 4h)
+  2. ↗ Enter the rei trees (about 6h)
+  3. ↖ Enter the izir trees (about 6h)
+  4. ↑ Walk on that way (about 5h)
+  5. → Go deeper into the acha moss (about 6h)
+  6. ↘ Walk on that way (about 5h)
+  7. ↓ Go deeper into the acha moss (about 2.5h)
+  8. ← Go deeper into the acha moss (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the rei trees]
+How do you go to the rei trees?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the rei trees (walk).
+    0:00  East, across the grassland (1h 48m). You see acha moss, eri grass in bloom, ochech bushes in bloom, ihur shrubs.
+    1:48  Northeast, across the forest (3h 34m).
+    5:22  You reach the rei trees. In all, 5h 22m. You had thought it would take about 6h.
+[Day 2, hour 0 of 20, spring, cold | Keiro | Health 14/14 | Attention 5/5 | fed, rested | 60 days left]
+The rei trees are dark shapes around you. It is a black night, without a moon. The rei trees have folded shut for the night. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Rei trees]
+What do you do here?
+  1. Gather rei trees
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The rei trees]
+You look the rei trees over: what could they be good for?
+  1. Pick them with care (3h) [Perception, good odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 1: failure)
+The rei trees come apart in your hands; nothing worth keeping.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the rei trees are safe to eat, Food: bundle of rei trees (+5 food, unknown) and Material: rei trees veins (elastic 7, scented 6, insulating 5, hard 5, sticky 5). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the rei trees are safe to eat
+  2. Take: [uncommon] Food: bundle of rei trees (+5 food, unknown)
+  3. Take: [common] Material: rei trees veins (elastic 7, scented 6, insulating 5, hard 5, sticky 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the rei trees veins.
+
+== CHOOSE ==
+[Day 2, hour 3 of 20, spring, cold | Keiro | Health 14/14 | Attention 5/5 | fed, tired | 60 days left]
+Around you, nothing has changed. It is a black night, without a moon.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something quick to burn, to burn the rust-red rib-tree veins out around the well. Word is that you could gather copper bead-grass tips in the grassland, or gather black star-clover edges in the taiga; anything like it will do.
+  Find something able to soak up water, to filter the water of Chasar. Word is that you could gather rust-red frost-fern veins in the mountain, or gather ochre salt-bush roots in the hills; anything like it will do.
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+  1. ↙ Go back to the acha moss by the way you know (3h)
+  2. ↑ Walk on that way (about 6h)
+  3. ↗ Walk on that way (about 7h)
+  4. → Walk on that way (about 3.5h)
+  5. ↘ Walk on that way (about 5h)
+  6. ↓ Walk on that way (about 4h)
+  7. ← Walk on that way (about 4h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the land to the north]
+How do you go to the land to the north?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the north (hunt).
+    0:00  North, across the forest (2h 31m). You see rei trees, izir trees in bloom, mei flowers in bloom, rukar fungi in bloom.
+    2:31  Spent, you lie down under the trees and sleep 9 hours. (9h)
+   11:31  North, across the forest (2h 31m).
+   14:02  You reach the land to the north. In all, 14h 02m (5h 02m on foot, 9h resting). You had thought it would take about 6h.
+[Day 2, hour 17 of 20, spring, cold | Keiro | Health 14/14 | Attention 5/5 | fed, rested | 59 days left]
+The rei trees are dark shapes around you. Night has fallen; you can barely see. You can make out nothing further from here.
+
+== SOLVE ==
+[Rei trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather rei trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 14: neutral)
+Too hungry to wait, you eat some rei trees. They burn in your throat.
+(-3 health) (+1 food)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: rei trees veins (elastic 7, scented 6, insulating 5, hard 5, sticky 5). Take one thing, or nothing.
+  1. Take: [common] Material: rei trees veins (elastic 7, scented 6, insulating 5, hard 5, sticky 5)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+You take the rei trees veins.
+
+== CHOOSE ==
+[Day 2, hour 19 of 20, spring, cold | Keiro | Health 11/14 | Attention 5/5 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something quick to burn, to burn the rust-red rib-tree veins out around the well. Word is that you could gather copper bead-grass tips in the grassland, or gather black star-clover edges in the taiga; anything like it will do.
+  Find something able to soak up water, to filter the water of Chasar. Word is that you could gather rust-red frost-fern veins in the mountain, or gather ochre salt-bush roots in the hills; anything like it will do.
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+  1. ↓ Go back to the rei trees by the way you know (4h)
+  2. ↑ Walk on that way (about 6h)
+  3. ↗ Walk on that way (about 5h)
+  4. → Walk on that way (about 5h)
+  5. ↘ Walk on that way (about 8h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northeast (walk).
+    0:00  Northeast, across the forest (3h 34m). You lose sight of anything you know: you are no longer sure where you are. You see rei trees, icheir fungi, mei flowers in bloom, rukar fungi in bloom.
+    3:34  Northeast, across the grassland (2h 33m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food)
+    6:07  You reach the land to the northeast. In all, 6h 07m. You had thought it would take about 5h.
+[Day 3, hour 5 of 20, spring, cool | Keiro | Health 11/14 | Attention 5/5 | fed, rested | 59 days left]
+A plain of acha moss stretches around you. Between them grow ochech bushes. A sour, coloured mist rolls low over the ground. Amber light from Olikhia lies over everything. The acha moss are half-open under the grey light. Nearby, more acha moss spread to the north and the east, a wood of rei trees stretches to the north and the west, and red hills loom to the northeast and the southeast.
+
+== SOLVE ==
+[Acha moss]
+What do you do here?
+  1. Work on what you carry
+  2. Gather acha moss
+  3. Gather ochech bushes
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a snare from the rei trees veins (4h) [Craft, even odds]
+  2. Bind the rei trees veins with the rei trees veins (3h) [Craft, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Craft roll 15: success)
+You make some rei trees veins bound with rei trees veins: elastic 7, scented 6, hard 6.
+You are getting tired.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of acha moss (+10 food, unknown), Material: acha moss tips (toxic 8, soft 7, brittle 6, resonant 6, hard 5) and Food: bundle of acha moss (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of acha moss (+10 food, unknown)
+  2. Take: [rare] Material: acha moss tips (toxic 8, soft 7, brittle 6, resonant 6, hard 5)
+  3. Take: [uncommon] Food: bundle of acha moss (+6 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the acha moss tips.
+
+== CHOOSE ==
+[Day 3, hour 8 of 20, spring, cool | Keiro | Health 11/14 | Attention 5/5 | fed, tired | 59 days left]
+Around you, nothing has changed. The amber sun Olikhia is a smear behind the clouds.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something quick to burn, to burn the rust-red rib-tree veins out around the well. Word is that you could gather copper bead-grass tips in the grassland, or gather black star-clover edges in the taiga; anything like it will do.
+  Find something able to soak up water, to filter the water of Chasar. Word is that you could gather rust-red frost-fern veins in the mountain, or gather ochre salt-bush roots in the hills; anything like it will do.
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the acha moss, somewhere within 2h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↙ Go back to the rei trees (about 5h)
+  2. ↗ Reach the hills (about 7h)
+  3. ↘ Reach the hills [they look covered in acha moss] (about 5h)
+  4. ↑ Enter the rei trees (about 3.5h)
+  5. ← Enter the rei trees (about 4h)
+  6. → Go deeper into the acha moss (about 3.5h)
+  7. ↓ Walk on that way (about 7h)
+  8. ↖ Walk on that way (about 11h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the hills (walk).
+    0:00  Northeast, across the grassland (2h 33m). You see acha moss, humi grass in bloom, ochech bushes in bloom, eiru plants in bloom.
+    2:33  East, across the hills (2h 20m).
+    4:53  You reach the hills. In all, 4h 53m. You had thought it would take about 7h.
+[Day 3, hour 13 of 20, spring, cool | Keiro | Health 11/14 | Attention 5/5 | fed, tired | 59 days left]
+You stand on a hillside of red stone, patched with acha moss. Between them grow mizi lichen. Amber light from Olikhia lies over everything. The acha moss have opened wide to the light. Blood dries black on the stones; something was dragged off that way. Nearby, a plain of acha moss lies to the north, the east, the south and the west, a wood of rei trees stretches to the southwest and the northwest, and red hills stand to the east and the south. Far off, a lone red peak rises to the northeast, red mountains rise to the north, and rei trees stretch to the north. Also, a plain of chei weed lies to the northeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather acha moss
+  3. Gather mizi lichen
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the acha moss tips (4h) [Intellect, poor odds]
+  2. Make a bedroll from the rei trees veins bound with rei trees veins and the acha moss tips (5h) [Craft, even odds]
+  3. Make a snare from the rei trees veins bound with rei trees veins (4h) [Craft, even odds]
+  4. Grind the acha moss tips on the rei trees veins bound with rei trees veins (3h) [Endurance, poor odds]
+  5. Save
+  6. Save and quit
+> 2
+(Craft roll 16: success)
+You make a fine bedroll: +7 energy when sleeping outdoors.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: basket of acha moss (+10 food, unknown), Material: acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4) and Discovery: whether the acha moss are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of acha moss (+10 food, unknown)
+  2. Take: [uncommon] Material: acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4)
+  3. Take: [common] Discovery: whether the acha moss are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the acha moss tips.
+
+== CHOOSE ==
+[Day 3, hour 18 of 20, spring, cold | Keiro | Health 11/14 | Attention 5/3 | fed, exhausted | 58 days left]
+Around you, nothing has changed. It is night. The green moon Dilio is up. The acha moss have folded shut for the night.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something quick to burn, to burn the rust-red rib-tree veins out around the well. Word is that you could gather copper bead-grass tips in the grassland, or gather black star-clover edges in the taiga; anything like it will do.
+  Find something able to soak up water, to filter the water of Chasar. Word is that you could gather rust-red frost-fern veins in the mountain, or gather ochre salt-bush roots in the hills; anything like it will do.
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↙ Go back to the acha moss (about 2.5h)
+  2. → Walk into the acha moss (about 2.5h)
+  3. ← Walk into the acha moss (about 3h)
+  4. ↖ Enter the rei trees (about 3h)
+  5. ↙ Enter the rei trees (about 6h)
+  6. ↑ Walk into the acha moss (about 6h)
+  7. ↓ Walk into the acha moss (about 6h)
+  8. ↗ Walk on that way (about 5h)
+  9. ↘ Walk on that way (about 7h)
+  10. ⟲ Look around again (1h, 1 attention, 5 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the northeast (hunt).
+    0:00  Northeast, across the grassland (2h 33m). You see acha moss, humi grass in bloom, ochech bushes in bloom, eiru plants in bloom.
+    2:33  Spent, you lie down in the open, rolled in your bedroll, and sleep 10 hours. (10h)
+   12:33  Northeast, across the hills (3h 19m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food)
+   15:51  You reach the land to the northeast. In all, 15h 51m (5h 51m on foot, 10h resting). You had thought it would take about 5h.
+[Day 4, hour 14 of 20, spring, cool | Keiro | Health 11/14 | Attention 5/5 | fed, rested | 58 days left]
+You stand on a hillside of red stone, patched with acha moss. Here and there you see eiker moss. The amber sun Olikhia hangs in a rose sky. The acha moss have opened wide to the light. Around you, a plain of acha moss lies to the east, the south and the west, a plain of eri grass lies to the north, and red hills loom to the southeast and the west. Beyond that, arer moss spread to the east, chei weed spread to the north, and a wood of rei trees lies to the west. On the horizon, a lone red peak rises to the northeast, a wood of rei trees stretches to the north, and uhar sponges spread to the southeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather eiker moss: they could help to filter the water of Chasar
+  2. Gather acha moss
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The eiker moss]
+You look the eiker moss over: what could they be good for?
+  1. Pick them with care (3h) [Perception, good odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 5: neutral)
+The eiker moss are in bloom, and their scent clings to your hands.
+You pack the eiker moss fronds: absorbent 8, buoyant 6, pigmented 6.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: fossils in the rock, from long before any people (the ship's archive pays for it), Food: basket of acha moss (+10 food, unknown), Discovery: whether the acha moss are safe to eat and Material: acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4). Take one thing, or nothing.
+  1. Take: [epic] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  2. Take: [rare] Food: basket of acha moss (+10 food, unknown)
+  3. Take: [rare] Discovery: whether the acha moss are safe to eat
+  4. Take: [uncommon] Material: acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You read the stone, layer by layer: 8.5 billion years ago: In warm pores of the sea floor, chemistry in water learned to copy itself. What caused it: the seas and the heat of the young crust. What it left: life.
+
+== CHOOSE ==
+[Day 4, hour 17 of 20, spring, cold | Keiro | Health 11/14 | Attention 5/5 | fed, rested | 58 days left]
+Done: find something able to soak up water. The eiker moss fronds in your pack will do to filter the water of Chasar.
+Around you, nothing has changed. It is night. The green moon Dilio is up. The acha moss have folded shut for the night.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something quick to burn, to burn the rust-red rib-tree veins out around the well. Word is that you could gather copper bead-grass tips in the grassland, or gather black star-clover edges in the taiga; anything like it will do.
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↙ Go back to the hills (about 7h)
+  2. → Walk into the acha moss (about 5h)
+  3. ↑ Walk into the eri grass (about 5h)
+  4. ↓ Walk into the acha moss (about 5h)
+  5. ← Walk into the acha moss (about 6h)
+  6. ↑ Walk into the chei weed (about 7h)
+  7. ← Enter the rei trees (about 8h)
+  8. → Walk into the arer moss (about 10h)
+  9. ↑ Enter the rei trees (about 20h)
+  10. ↗ Walk on that way (about 4h)
+  11. ↘ Reach the hills [they look covered in acha moss] (about 2.5h)
+  12. ↖ Walk on that way (about 5h)
+  13. ⟲ Look around again (1h, 1 attention, 5 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 10
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the northeast (stroll).
+    0:00  Northeast, across the grassland (3h 19m). You see acha moss, eri grass in bloom, ihur shrubs, eiru plants in bloom.
+    3:19  Northeast, across the grassland (3h 19m).
+    6:37  You reach the land to the northeast. In all, 6h 37m. You had thought it would take about 5h.
+[Day 5, hour 4 of 20, spring, cold | Keiro | Health 11/14 | Attention 5/5 | fed, rested | 57 days left]
+Eri grass cover the ground around you. Between them grow ihur shrubs. A sour, coloured mist rolls low over the ground. The amber sun Olikhia is rising, and the rose sky burns at the edges. The eri grass are half-open under the grey light. Nearby, arer moss stretch to the east, a plain of acha moss spreads to the east and the south, and more eri grass stretch to the west. Also, red hills stand to the northeast, the southeast, the southwest and the northwest. A short walk away, red mountains stand to the north.
+You are getting tired.
+
+== SOLVE ==
+[Eri grass]
+What do you do here?
+  1. Gather eri grass: they could help to burn the rust-red rib-tree veins out around the well
+  2. Gather ihur shrubs
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The eri grass]
+You look the eri grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 12: success)
+The eri grass are in bloom, and their scent clings to your hands.
+You pack the eri grass tips: flammable 8, toxic 7, pigmented 6.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the eri grass are safe to eat, Material: ihur shrubs caps (toxic 8, soft 7, resonant 6, insulating 5, fibrous 5) and Food: handful of ihur shrubs (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the eri grass are safe to eat
+  2. Take: [common] Material: ihur shrubs caps (toxic 8, soft 7, resonant 6, insulating 5, fibrous 5)
+  3. Take: [common] Food: handful of ihur shrubs (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the ihur shrubs caps.
+
+== CHOOSE ==
+[Day 5, hour 7 of 20, spring, cool | Keiro | Health 11/14 | Attention 5/5 | fed, tired | 57 days left]
+Done: find something quick to burn. The eri grass tips in your pack will do to burn the rust-red rib-tree veins out around the well.
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. The amber sun Olikhia hangs in a rose sky.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the eri grass, somewhere within 6h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↙ Go back to the hills (about 2.5h)
+  2. ↖ Reach the hills (about 6h)
+  3. ↘ Reach the hills (about 4h)
+  4. ↑ Climb the peak (about 9h)
+  5. → Walk into the arer moss (about 4h)
+  6. ↗ Walk on that way (about 7h)
+  7. ↓ Walk into the acha moss (about 1.5h)
+  8. ← Go deeper into the eri grass (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 5 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northeast (walk).
+    0:00  Northeast, across the tundra (2h 33m). You see chei weed in bloom, eimuch reeds in bloom, leser bushes in bloom, che cacti in bloom.
+    2:33  Spent, you lie down in the open, rolled in your bedroll, and sleep 9 hours. (9h)
+   11:33  Northeast, across the hills (3h 19m).
+   14:51  You reach the land to the northeast. In all, 14h 51m (5h 51m on foot, 9h resting). You had thought it would take about 7h.
+[Day 6, hour 2 of 20, spring, cold | Keiro | Health 11/14 | Attention 5/5 | fed, rested | 57 days left]
+The acha moss are dark shapes around you. It is night. The green moon Dilio is up. The acha moss have folded shut for the night. Out in the dark something screams, then stops. Then the eating starts. Around you, a lone red peak stands to the north, streaked with snow, red mountains stand to the northeast and the west, their ridges sharp against the sky, and a plain of arer moss stretches to the south. Also, a plain of eri grass lies to the southwest, and red hills rise to the east and the south. A little further, a plain of acha moss spreads to the southeast, a wood of izir trees stretches to the west, and chei weed spread to the west.
+Your stomach growls. You need to eat soon.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather acha moss
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 2: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+The wound is deep: you can see what is under the skin, and it is not the colour it should be.
+(-4 health) (-1 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of eiker moss (+3 food, unknown), Food: handful of acha moss (+4 food, unknown) and Material: eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4). Take one thing, or nothing.
+  1. Take: [common] Food: handful of eiker moss (+3 food, unknown)
+  2. Take: [common] Food: handful of acha moss (+4 food, unknown)
+  3. Take: [common] Material: eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the eiker moss fronds.
+
+== CHOOSE ==
+[Day 6, hour 4 of 20, spring, cold | Keiro | Health 7/13 | Attention 5/5 | hungry, rested | 56 days left]
+Around you, nothing has changed. The amber sun Olikhia is rising, and the rose sky burns at the edges. The acha moss are half-open under the grey light.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the hills, somewhere within 6h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↙ Go back to the eri grass (about 6h)
+  2. ↑ Climb the peak [they look covered in ekech lichen] (about 5h)
+  3. ↗ Climb the mountains (about 12h)
+  4. ← Climb the mountains [they look covered in are lichen] (about 14h)
+  5. ↓ Walk into the arer moss (about 2h)
+  6. ↘ Walk into the acha moss (about 6h)
+  7. ← Walk into the chei weed (about 18h)
+  8. ← Enter the izir trees (about 14h)
+  9. → Reach the hills [they look covered in acha moss] (about 4h)
+  10. ↖ Walk on that way (about 18h)
+  11. ⟲ Look around again (1h, 1 attention, 5 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 12
+
+[Pack 6/6, food bag 1/6 | hungry, rested | Health 7]
+In your pack:
+  - basket of maka meat (+10 food)
+  - fine bedroll (+7 energy when sleeping outdoors)
+  - acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4)
+  - eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4, scented 2)
+  - eri grass tips (flammable 8, toxic 7, pigmented 6, fibrous 5, bitter 5, scented 2)
+  - ihur shrubs caps (toxic 8, soft 7, resonant 6, insulating 5, fibrous 5)
+  - eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4)
+Your purse: an empty purse.
+  1. Eat the basket of maka meat
+  2. Throw away the basket of maka meat
+  3. Throw away the fine bedroll
+  4. Throw away the acha moss tips
+  5. Throw away the eiker moss fronds
+  6. Throw away the eri grass tips
+  7. Throw away the ihur shrubs caps
+  8. Throw away the eiker moss fronds
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat the basket of maka meat.
+
+[Pack 6/6, food bag 0/6 | fed, rested | Health 7]
+In your pack:
+  - fine bedroll (+7 energy when sleeping outdoors)
+  - acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4)
+  - eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4, scented 2)
+  - eri grass tips (flammable 8, toxic 7, pigmented 6, fibrous 5, bitter 5, scented 2)
+  - ihur shrubs caps (toxic 8, soft 7, resonant 6, insulating 5, fibrous 5)
+  - eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4)
+Your purse: an empty purse.
+  1. Throw away the fine bedroll
+  2. Throw away the acha moss tips
+  3. Throw away the eiker moss fronds
+  4. Throw away the eri grass tips
+  5. Throw away the ihur shrubs caps
+  6. Throw away the eiker moss fronds
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 6, hour 4 of 20, spring, cold | Keiro | Health 7/14 | Attention 5/5 | fed, rested | 56 days left]
+Around you, nothing has changed.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the hills, somewhere within 6h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↙ Go back to the eri grass (about 6h)
+  2. ↑ Climb the peak [they look covered in ekech lichen] (about 5h)
+  3. ↗ Climb the mountains (about 12h)
+  4. ← Climb the mountains [they look covered in are lichen] (about 14h)
+  5. ↓ Walk into the arer moss (about 2h)
+  6. ↘ Walk into the acha moss (about 6h)
+  7. ← Walk into the chei weed (about 18h)
+  8. ← Enter the izir trees (about 14h)
+  9. → Reach the hills [they look covered in acha moss] (about 4h)
+  10. ↖ Walk on that way (about 18h)
+  11. ⟲ Look around again (1h, 1 attention, 5 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the mountains (stroll).
+    0:00  West, across the hills (3h 03m). You see acha moss, mirur grass, eiru plants in bloom, ochech bushes in bloom.
+    3:03  West, across the hills (3h 03m). You are getting tired.
+    6:05  Spent, you lie down in the lee of a rock, rolled in your bedroll, and sleep 7 hours. (7h)
+   13:05  You stop: the mountain ahead rises too steeply to walk. In all, 13h 05m (6h 05m on foot, 7h resting).
+[Day 6, hour 17 of 20, summer, freezing | Keiro | Health 7/14 | Attention 5/5 | fed, rested | 56 days left]
+You feel your way through acha moss in the dark. It is night. The green moon Dilio is up. It is summer. The acha moss have curled tight against the frost. Around you, red mountains loom to the north, eri grass stretch to the south and the west, and red hills rise to the east, the south and the west. A short walk away, arer moss spread to the southeast, izir trees spread to the west, and chei weed spread to the west.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, good odds]
+  2. Look for a way round [Perception, good odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 17: epic success)
+You go up the rock as if you had always lived on it, and see far from the top.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Discovery: fossils in the rock, from long before any people (the ship's archive pays for it), Material: are lichen pods (oily 7, pigmented 6, waterproof 5, nutritious 5, healing 4), Discovery: fossils in the rock, from long before any people (the ship's archive pays for it) and Food: bundle of are lichen (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  2. Take: [rare] Material: are lichen pods (oily 7, pigmented 6, waterproof 5, nutritious 5, healing 4)
+  3. Take: [uncommon] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  4. Take: [uncommon] Food: bundle of are lichen (+6 food, unknown)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You read the stone, layer by layer: 6.9 billion years ago: Living films spread over the shallows and stained them; some learned to eat light.
+
+== CHOOSE ==
+[Day 6, hour 19 of 20, summer, freezing | Keiro | Health 7/14 | Attention 5/5 | fed, rested | 56 days left]
+Around you, nothing has changed. It is night. The green moon Dilio is up. The are lichen have curled tight against the frost.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the mountain, somewhere within 6h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. → Go back to the hills (about 6h)
+  2. ← Reach the hills (about 3.5h)
+  3. ↓ Walk into the eri grass (about 5h)
+  4. ↘ Walk into the chei weed (about 11h)
+  5. ← Enter the izir trees (about 9h)
+  6. ← Walk into the eri grass (about 10h)
+  7. ↑ Walk on that way (about 9h)
+  8. ↗ Walk on that way (about 12h)
+  9. ↙ Walk on that way (about 12h)
+  10. ↖ Walk on that way (about 5h)
+  11. ⟲ Look around again (1h, 1 attention, 5 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the chei weed]
+How do you go to the chei weed?
+  1. Rush (about 8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 11h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 16h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 11h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the chei weed (rush).
+    0:00  Southeast, across the hills (2h 19m).
+    2:19  Southeast, across the tundra (1h 47m).
+    4:06  You reach the chei weed. In all, 4h 06m. You had thought it would take about 8h.
+[Day 7, hour 3 of 20, summer, cold | Keiro | Health 7/14 | Attention 5/5 | fed, rested | 56 days left]
+You feel your way through chei weed in the dark. It is night. The green moon Dilio is up. The chei weed have folded shut for the night. Close by, red mountains rise to the northeast and the northwest, their ridges sharp against the sky, acha moss stretch to the east and the south, and a plain of arer moss spreads to the southeast. Also, a plain of eri grass stretches to the west, and red hills stand to the east and the south. Beyond that, a lone red peak stands to the north.
+
+== SOLVE ==
+[Chei weed]
+What do you do here?
+  1. Work on what you carry
+  2. Gather chei weed
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Twist the ihur shrubs caps into cord (3h) [Craft, even odds]
+  2. Weave the ihur shrubs caps and the eri grass tips into cloth (4h) [Agility, good odds]
+  3. Make a bedroll from the ihur shrubs caps (4h) [Craft, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 10: success)
+You make some cloth of ihur shrubs caps and eri grass tips: toxic 8, soft 8, flammable 8.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: chei weed leaves (fermentable 9, insulating 7, pigmented 7, fibrous 6, warm 5), Food: basket of leser bushes (+12 food, unknown), Discovery: whether the chei weed are safe to eat and Food: basket of chei weed (+7 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Material: chei weed leaves (fermentable 9, insulating 7, pigmented 7, fibrous 6, warm 5)
+  2. Take: [rare] Food: basket of leser bushes (+12 food, unknown)
+  3. Take: [rare] Discovery: whether the chei weed are safe to eat
+  4. Take: [rare] Food: basket of chei weed (+7 food, unknown)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You take the chei weed leaves.
+
+== CHOOSE ==
+[Day 7, hour 7 of 20, summer, cool | Keiro | Health 7/14 | Attention 5/5 | fed, rested | 55 days left]
+Around you, nothing has changed. The amber sun Olikhia is a smear behind the clouds. The chei weed are half-open under the grey light.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the chei weed, somewhere within 10h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↖ Go back to the mountain (about 12h)
+  2. → Reach the hills (about 3h)
+  3. ↗ Climb the mountains [they look covered in are lichen] (about 20h)
+  4. ↖ Climb the mountains (about 7h)
+  5. ↑ Climb the peak (about 20h)
+  6. ↓ Reach the hills (about 10h)
+  7. ↓ Walk into the acha moss (about 1h)
+  8. ← Walk into the eri grass (about 3.5h)
+  9. → Walk into the acha moss (about 8h)
+  10. ↘ Walk into the arer moss (about 6h)
+  11. ↙ Walk on that way (about 8h)
+  12. ⟲ Look around again (1h, 1 attention, 5 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 28h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 30h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 38h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the mountains (forage).
+    0:00  Northeast, across the hills (4h 38m). You are getting tired. You take some acha moss along. You take some mirur grass along. You take some eiru plants along. You take some ochech bushes along. You take some eiker moss along. You take some mizi lichen along. You see acha moss in bloom, mirur grass in bloom, eiru plants in fruit, ochech bushes in fruit.
+    4:38  Spent, you lie down in the lee of a rock, rolled in your bedroll, and sleep 8 hours. (8h)
+   12:38  North, across the mountain (7h 34m). Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   20:12  You reach the mountains. In all, 20h 12m (12h 12m on foot, 8h resting). You had thought it would take about 30h.
+[Day 8, hour 7 of 20, summer, cool | Keiro | Health 7/13 | Attention 5/5 | hungry, rested | 55 days left]
+The ground tilts under you: red stone, loose and sharp, with are lichen in the cracks. Here and there you see cheror ferns. Amber light from Olikhia lies over everything. The are lichen have opened wide to the light. Nearby, red mountains stand to the northeast and the northwest, chei weed stretch to the southwest, and red hills stand to the east and the south. Beyond that, acha moss spread to the southeast, and a plain of eri grass lies to the southwest. On the horizon, a wood of uler palms stretches to the northeast, a wood of uhar sponges lies to the southeast, and a wood of rei trees lies to the southwest. Also, a dirt track winds to the southeast, a wooden signpost waits to the southeast, and a heima is watching you to the south.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Work on what you carry
+  2. Gather are lichen
+  3. Hunt the heima
+  4. Gather cheror ferns
+  5. Look for food
+  6. Save
+  7. Save and quit
+> 5
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of acha moss [Smell, poor odds]
+  2. Taste the handful of mirur grass [Smell, poor odds]
+  3. Forage along the way (2h) [Smell, poor odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 9: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: basket of are lichen (+10 food, unknown), Discovery: whether the cheror ferns are safe to eat, Food: bundle of cheror ferns (+8 food, unknown) and Food: handful of are lichen (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of are lichen (+10 food, unknown)
+  2. Take: [rare] Discovery: whether the cheror ferns are safe to eat
+  3. Take: [uncommon] Food: bundle of cheror ferns (+8 food, unknown)
+  4. Take: [common] Food: handful of are lichen (+4 food, unknown)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 5
+
+== CHOOSE ==
+[Day 8, hour 9 of 20, summer, cool | Keiro | Health 7/13 | Attention 5/5 | hungry, rested | 55 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. Amber light from Olikhia lies over everything. The are lichen are half-open under the grey light.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the mountain, somewhere within 10h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↙ Go back to the chei weed (about 5h)
+  2. ↘ Go to the road (about 36h)
+  3. → Reach the hills (about 16h)
+  4. ↓ Reach the hills (about 3.5h)
+  5. ↙ Walk into the eri grass (about 5h)
+  6. ↘ Walk into the acha moss (about 3h)
+  7. ↘ Enter the uhar sponges (about 24h)
+  8. ↗ Enter the uler palms (about 16h)
+  9. ↙ Enter the rei trees (about 2 days)
+  10. ↑ Walk on that way (about 16h)
+  11. ← Walk on that way (about 7h)
+  12. ↖ Climb the mountains (about 18h)
+  13. ⟲ Look around again (1h, 1 attention, 5 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 14
+
+[Pack 6/6, food bag 6/6 | hungry, rested | Health 7]
+In your pack:
+  - fine bedroll (+7 energy when sleeping outdoors)
+  - acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4)
+  - eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4, scented 2)
+  - eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4)
+  - cloth of ihur shrubs caps and eri grass tips (toxic 8, soft 8, flammable 8, insulating 7, resonant 6)
+  - chei weed leaves (fermentable 9, insulating 7, pigmented 7, fibrous 6, warm 5)
+  - handful of acha moss (+4 food, unknown)
+  - handful of mirur grass (+3 food, unknown)
+  - handful of eiru plants (+3 food, unknown)
+  - handful of ochech bushes (+4 food, unknown)
+  - handful of eiker moss (+3 food, unknown)
+  - handful of mizi lichen (+3 food, unknown)
+Your purse: an empty purse.
+  1. Eat the handful of acha moss
+  2. Eat the handful of mirur grass
+  3. Eat the handful of eiru plants
+  4. Eat the handful of ochech bushes
+  5. Eat the handful of eiker moss
+  6. Eat the handful of mizi lichen
+  7. Throw away the fine bedroll
+  8. Throw away the acha moss tips
+  9. Throw away the eiker moss fronds
+  10. Throw away the eiker moss fronds
+  11. Throw away the cloth of ihur shrubs caps and eri grass tips
+  12. Throw away the chei weed leaves
+  13. Throw away the handful of acha moss
+  14. Throw away the handful of mirur grass
+  15. Throw away the handful of eiru plants
+  16. Throw away the handful of ochech bushes
+  17. Throw away the handful of eiker moss
+  18. Throw away the handful of mizi lichen
+  19. Close the pack
+  20. Save
+  21. Save and quit
+> 19
+
+== CHOOSE ==
+[Day 8, hour 9 of 20, summer, cool | Keiro | Health 7/13 | Attention 5/5 | hungry, rested | 55 days left]
+Around you, nothing has changed.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the mountain, somewhere within 10h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↙ Go back to the chei weed (about 5h)
+  2. ↘ Go to the road (about 36h)
+  3. → Reach the hills (about 16h)
+  4. ↓ Reach the hills (about 3.5h)
+  5. ↙ Walk into the eri grass (about 5h)
+  6. ↘ Walk into the acha moss (about 3h)
+  7. ↘ Enter the uhar sponges (about 24h)
+  8. ↗ Enter the uler palms (about 16h)
+  9. ↙ Enter the rei trees (about 2 days)
+  10. ↑ Walk on that way (about 16h)
+  11. ← Walk on that way (about 7h)
+  12. ↖ Climb the mountains (about 18h)
+  13. ⟲ Look around again (1h, 1 attention, 5 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the eri grass]
+How do you go to the eri grass?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the eri grass (forage).
+    0:00  Southwest, across the hills (4h 38m). You are starving. Your strength is going. You are getting tired. Hungry, but all the food you carry is food you are not sure of. You leave it be. You see acha moss in bloom, mirur grass in bloom, eiru plants in fruit, ochech bushes in fruit.
+    4:38  Spent, you lie down in the lee of a rock, rolled in your bedroll, and sleep 7 hours. (7h)
+   11:38  You stop: you wake from a dream. In all, 11h 38m (4h 38m on foot, 7h resting).
+[Day 9, hour 1 of 20, summer, cold | Keiro | Health 6/13 | Attention 5/5 | starving, rested | 54 days left]
+The acha moss are dark shapes around you. It is night. The green moon Dilio is up. The acha moss have folded shut for the night. Out in the dark something screams, then stops. Then the eating starts. Nearby, a lone red peak stands to the north, streaked with snow, red mountains loom to the northwest, their ridges sharp against the sky, and eri grass spread to the south and the west. Also, arer moss stretch to the southeast, and red hills rise to the east, the south and the west. Beyond that, a wood of izir trees spreads to the west, and chei weed stretch to the west.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, even odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 1: epic failure)
+It holds on to you instead. You wake screaming, with nothing left in you.
+(-3 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4), Food: handful of acha moss (+4 food, unknown) and Discovery: whether the acha moss are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4)
+  2. Take: [common] Food: handful of acha moss (+4 food, unknown)
+  3. Take: [common] Discovery: whether the acha moss are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You learn that the acha moss are poison.
+
+== CHOOSE ==
+[Day 9, hour 1 of 20, summer, cold | Keiro | Health 6/13 | Attention 5/5 | starving, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the hills, somewhere within 10h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↗ Go back to the mountain (about 7h)
+  2. ↑ Climb the peak [they look covered in ekech lichen] (about 12h)
+  3. ↖ Climb the mountains [they look covered in are lichen] (about 11h)
+  4. ↓ Walk into the eri grass (about 2h)
+  5. ↘ Walk into the arer moss (about 2h)
+  6. ← Walk into the eri grass (about 3h)
+  7. ← Walk into the chei weed (about 20h)
+  8. ← Enter the izir trees (about 6h)
+  9. → Reach the hills (about 2h)
+  10. ↙ Walk on that way (about 5h)
+  11. ⟲ Look around again (1h, 1 attention, 5 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 12
+
+[Pack 6/6, food bag 6/6 | starving, rested | Health 6]
+In your pack:
+  - fine bedroll (+7 energy when sleeping outdoors)
+  - acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4)
+  - eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4, scented 2)
+  - eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4)
+  - cloth of ihur shrubs caps and eri grass tips (toxic 8, soft 8, flammable 8, insulating 7, resonant 6)
+  - chei weed leaves (fermentable 9, insulating 7, pigmented 7, fibrous 6, warm 5)
+  - handful of acha moss (+4 food, unknown)
+  - handful of mirur grass (+3 food, unknown)
+  - handful of eiru plants (+3 food, unknown)
+  - handful of ochech bushes (+4 food, unknown)
+  - handful of eiker moss (+3 food, unknown)
+  - handful of mizi lichen (+3 food, unknown)
+Your purse: an empty purse.
+  1. Eat the handful of acha moss
+  2. Eat the handful of mirur grass
+  3. Eat the handful of eiru plants
+  4. Eat the handful of ochech bushes
+  5. Eat the handful of eiker moss
+  6. Eat the handful of mizi lichen
+  7. Throw away the fine bedroll
+  8. Throw away the acha moss tips
+  9. Throw away the eiker moss fronds
+  10. Throw away the eiker moss fronds
+  11. Throw away the cloth of ihur shrubs caps and eri grass tips
+  12. Throw away the chei weed leaves
+  13. Throw away the handful of acha moss
+  14. Throw away the handful of mirur grass
+  15. Throw away the handful of eiru plants
+  16. Throw away the handful of ochech bushes
+  17. Throw away the handful of eiker moss
+  18. Throw away the handful of mizi lichen
+  19. Close the pack
+  20. Save
+  21. Save and quit
+> 19
+
+== CHOOSE ==
+[Day 9, hour 1 of 20, summer, cold | Keiro | Health 6/13 | Attention 5/5 | starving, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the hills, somewhere within 10h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↗ Go back to the mountain (about 7h)
+  2. ↑ Climb the peak [they look covered in ekech lichen] (about 12h)
+  3. ↖ Climb the mountains [they look covered in are lichen] (about 11h)
+  4. ↓ Walk into the eri grass (about 2h)
+  5. ↘ Walk into the arer moss (about 2h)
+  6. ← Walk into the eri grass (about 3h)
+  7. ← Walk into the chei weed (about 20h)
+  8. ← Enter the izir trees (about 6h)
+  9. → Reach the hills (about 2h)
+  10. ↙ Walk on that way (about 5h)
+  11. ⟲ Look around again (1h, 1 attention, 5 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the izir trees]
+How do you go to the izir trees?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the izir trees (crawl).
+    0:00  Southwest, across the grassland (4h 35m). Hungry, but all the food you carry is food you are not sure of. You leave it be. You see eri grass in fruit, acha moss in bloom, ihur shrubs in bloom, eiru plants in fruit.
+    4:35  You stop: something off the path catches your eye. In all, 4h 35m.
+[Day 9, hour 6 of 20, summer, cool | Keiro | Health 5/13 | Attention 5/5 | starving, rested | 54 days left]
+A plain of eri grass stretches around you. Between them grow ihur shrubs. The amber sun Olikhia is a smear behind the clouds. The eri grass are half-open under the grey light. Around you, red mountains rise to the north, their ridges sharp against the sky, acha moss spread to the east and the south, and a plain of arer moss lies to the southeast. Also, more eri grass spread to the west, and red hills stand to the east, the south and the west. A short walk away, a lone red peak rises to the northeast, streaked with snow, and a wood of izir trees spreads to the west.
+
+== SOLVE ==
+[Something off the path]
+Something catches the light a little way off the path.
+  1. Search for it (2h) [Perception, even odds]
+  2. Leave it
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 11: success)
+There it is, half buried under the leaves.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+What you turned up. You find Food: handful of ihur shrubs (+5 food, unknown), Material: eri grass tips (flammable 8, toxic 7, pigmented 6, fibrous 5, bitter 5) and Discovery: whether the eri grass are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of ihur shrubs (+5 food, unknown)
+  2. Take: [common] Material: eri grass tips (flammable 8, toxic 7, pigmented 6, fibrous 5, bitter 5)
+  3. Take: [common] Discovery: whether the eri grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the eri grass tips, or leave it?
+
+[Your pack is full]
+You found: eri grass tips (flammable 8, toxic 7, pigmented 6, fibrous 5, bitter 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the eri grass tips here
+  2. Take it, leave the fine bedroll (+7 energy when sleeping outdoors)
+  3. Take it, leave the acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4)
+  4. Take it, leave the eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4, scented 2)
+  5. Take it, leave the eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4)
+  6. Take it, leave the cloth of ihur shrubs caps and eri grass tips (toxic 8, soft 8, flammable 8, insulating 7, resonant 6)
+  7. Take it, leave the chei weed leaves (fermentable 9, insulating 7, pigmented 7, fibrous 6, warm 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the eri grass tips where you found it.
+
+== CHOOSE ==
+[Day 9, hour 8 of 20, summer, cool | Keiro | Health 4/13 | Attention 5/5 | starving, tired | 54 days left]
+Around you, nothing has changed.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the eri grass, somewhere within 12h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↗ Go back to the hills (about 2h)
+  2. → Reach the hills [they look covered in acha moss] (about 3h)
+  3. ↑ Climb the mountains [they look covered in are lichen] (about 10h)
+  4. ← Reach the hills [they look covered in acha moss] (about 6h)
+  5. ↗ Climb the peak [they look covered in ekech lichen] (about 8h)
+  6. ↓ Reach the hills [they look covered in acha moss] (about 9h)
+  7. ↘ Walk into the arer moss (about 3.5h)
+  8. ← Enter the izir trees (about 3h)
+  9. ↙ Walk on that way (about 6h)
+  10. ↖ Walk on that way (about 8h)
+  11. ⟲ Look around again (1h, 1 attention, 5 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 12
+
+[Pack 6/6, food bag 6/6 | starving, tired | Health 4]
+In your pack:
+  - fine bedroll (+7 energy when sleeping outdoors)
+  - acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4)
+  - eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4, scented 2)
+  - eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4)
+  - cloth of ihur shrubs caps and eri grass tips (toxic 8, soft 8, flammable 8, insulating 7, resonant 6)
+  - chei weed leaves (fermentable 9, insulating 7, pigmented 7, fibrous 6, warm 5)
+  - handful of acha moss (+4 food, unknown)
+  - handful of mirur grass (+3 food, unknown)
+  - handful of eiru plants (+3 food, unknown)
+  - handful of ochech bushes (+4 food, unknown)
+  - handful of eiker moss (+3 food, unknown)
+  - handful of mizi lichen (+3 food, unknown)
+Your purse: an empty purse.
+  1. Eat the handful of acha moss
+  2. Eat the handful of mirur grass
+  3. Eat the handful of eiru plants
+  4. Eat the handful of ochech bushes
+  5. Eat the handful of eiker moss
+  6. Eat the handful of mizi lichen
+  7. Throw away the fine bedroll
+  8. Throw away the acha moss tips
+  9. Throw away the eiker moss fronds
+  10. Throw away the eiker moss fronds
+  11. Throw away the cloth of ihur shrubs caps and eri grass tips
+  12. Throw away the chei weed leaves
+  13. Throw away the handful of acha moss
+  14. Throw away the handful of mirur grass
+  15. Throw away the handful of eiru plants
+  16. Throw away the handful of ochech bushes
+  17. Throw away the handful of eiker moss
+  18. Throw away the handful of mizi lichen
+  19. Close the pack
+  20. Save
+  21. Save and quit
+> 19
+
+== CHOOSE ==
+[Day 9, hour 8 of 20, summer, cool | Keiro | Health 4/13 | Attention 5/5 | starving, tired | 54 days left]
+Around you, nothing has changed.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the eri grass, somewhere within 12h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ↗ Go back to the hills (about 2h)
+  2. → Reach the hills [they look covered in acha moss] (about 3h)
+  3. ↑ Climb the mountains [they look covered in are lichen] (about 10h)
+  4. ← Reach the hills [they look covered in acha moss] (about 6h)
+  5. ↗ Climb the peak [they look covered in ekech lichen] (about 8h)
+  6. ↓ Reach the hills [they look covered in acha moss] (about 9h)
+  7. ↘ Walk into the arer moss (about 3.5h)
+  8. ← Enter the izir trees (about 3h)
+  9. ↙ Walk on that way (about 6h)
+  10. ↖ Walk on that way (about 8h)
+  11. ⟲ Look around again (1h, 1 attention, 5 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the peak (crawl).
+    0:00  East, across the tundra (3h 14m). Hungry, but all the food you carry is food you are not sure of. You leave it be. You see chei weed in fruit, eimuch reeds in fruit, leser bushes in fruit, che cacti in fruit.
+    3:14  You stop: you have nothing left to eat and no strength to go on. In all, 3h 14m.
+[Day 9, hour 11 of 20, summer, cool | Keiro | Health 3/13 | Attention 5/5 | starving, tired | 54 days left]
+A plain of chei weed stretches around you. Here and there you see leser bushes. The rose sky is hidden behind cloud. The chei weed are half-open under the grey light. Nearby, red mountains rise to the northeast and the northwest, a plain of acha moss spreads to the east and the south, and a plain of arer moss spreads to the southeast. Also, eri grass spread to the west, and red hills loom to the east, the south and the west. Beyond that, a lone red peak stands to the north, streaked with snow.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Taste the handful of acha moss [Smell, poor odds]
+  2. Taste the handful of mirur grass [Smell, poor odds]
+  3. Forage along the way (2h) [Smell, poor odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 20: epic success)
+You find chei weed and watch a small creature eat them first. Safe. You eat your fill.
+(+5 food)
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Material: chei weed leaves (fermentable 9, insulating 7, pigmented 7, fibrous 6, warm 5), Food: basket of leser bushes (+12 food, unknown) and Material: leser bushes fronds (pigmented 7, hard 6, bitter 6, flammable 5, nutritious 5). Take one thing, or nothing.
+  1. Take: [epic] Material: chei weed leaves (fermentable 9, insulating 7, pigmented 7, fibrous 6, warm 5)
+  2. Take: [rare] Food: basket of leser bushes (+12 food, unknown)
+  3. Take: [uncommon] Material: leser bushes fronds (pigmented 7, hard 6, bitter 6, flammable 5, nutritious 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the chei weed leaves, or leave it?
+
+[Your pack is full]
+You found: chei weed leaves (fermentable 9, insulating 7, pigmented 7, fibrous 6, warm 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chei weed leaves here
+  2. Take it, leave the fine bedroll (+7 energy when sleeping outdoors)
+  3. Take it, leave the acha moss tips (toxic 7, soft 6, brittle 5, resonant 5, hard 4)
+  4. Take it, leave the eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4, scented 2)
+  5. Take it, leave the eiker moss fronds (absorbent 8, buoyant 6, pigmented 6, nutritious 5, insulating 4)
+  6. Take it, leave the cloth of ihur shrubs caps and eri grass tips (toxic 8, soft 8, flammable 8, insulating 7, resonant 6)
+  7. Take it, leave the chei weed leaves (fermentable 9, insulating 7, pigmented 7, fibrous 6, warm 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the chei weed leaves where you found it.
+
+== CHOOSE ==
+[Day 9, hour 13 of 20, summer, mild | Keiro | Health 3/14 | Attention 5/5 | fed, tired | 54 days left]
+Around you, nothing has changed. The amber sun Olikhia hangs in a rose sky. The chei weed have opened wide to the light.
+GOAL: Find the secret cult of Komi.
+  Win the trust of the Orei, to turn the town against them (somewhere to the northeast of the acha moss; you do not know where). Ways: Speak to the Orei in their tongue [Tongues, hard]; Help Chasar first [Endurance, hard].
+  Clean the poisoned well of Chasar, to help Chasar first (somewhere to the northeast of the acha moss; you do not know where). Ways: Burn the rust-red rib-tree veins out around the well [Vigor, fair]; Filter the water of Chasar [Craft, hard].
+  Find something glowing, to find where they meet, or to show the town what Kuleize keeps in their house. Word is that you could gather scarlet fan-tree fronds in the forest; anything like it will do.
+  Who leads the cult of Komi?, to show the town what Kuleize keeps in their house (somewhere to the northeast of the acha moss; you do not know where). Ways: Ask Kuleize, the keeper of Komi [Empathy, easy]; Watch who goes out on the cult's nights [Stealth, fair].
+You are not sure where you are: the chei weed, somewhere within 12h of where you think. The last place you were sure of was the rei trees (northeast of your lander).
+  1. ← Go back to the eri grass (about 1h)
+  2. → Reach the hills (about 5h)
+  3. ↗ Climb the mountains (about 9h)
+  4. ↖ Climb the mountains (about 4h)
+  5. ↑ Climb the peak [they look covered in ekech lichen] (about 14h)
+  6. ↓ Reach the hills (about 8h)
+  7. ← Reach the hills (about 4h)
+  8. ↓ Walk into the acha moss (about 3h)
+  9. → Walk into the acha moss (about 7h)
+  10. ↘ Walk into the arer moss (about 3h)
+  11. ↙ Walk on that way (about 8h)
+  12. ⟲ Look around again (1h, 1 attention, 5 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the mountains (crawl).
+    0:00  Northeast, across the hills (5h 57m). Your stomach growls. You need to eat soon. You are exhausted. Every step is an effort. Hungry, but all the food you carry is food you are not sure of. You leave it be. You see acha moss in bloom, mirur grass in bloom, eiru plants in fruit, ochech bushes in fruit.
+    5:57  Spent, you lie down in the lee of a rock, rolled in your bedroll, and sleep 10 hours. (10h)
+   15:57  North, across the mountain (9h 43m). You are starving. Your strength is going. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   25:41  You reach the mountains. In all, 25h 41m (15h 41m on foot, 10h resting). You had thought it would take about 16h.
+[Day 10, hour 19 of 20, summer, freezing | Keiro | Health 3/13 | Attention 5/5 | starving, rested | 52 days left]
+You feel your way through are lichen in the dark. It is a black night, without a moon. The are lichen have curled tight against the frost. Nearby, red mountains rise to the northeast and the northwest, chei weed spread to the southwest, and red hills loom to the east and the south. A little further, acha moss spread to the southeast, and a plain of eri grass stretches to the southwest. On the horizon, a wood of uhar sponges lies to the southeast.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Work on what you carry
+  2. Gather are lichen
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of acha moss [Smell, poor odds]
+  2. Taste the handful of mirur grass [Smell, poor odds]
+  3. Forage along the way (2h) [Smell, poor odds]
+  4. Save
+  5. Save and quit
+> 3
+(Smell roll 1: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+(-2 health) (-1 energy)
+It is too much. You fall, and the first of the scavengers are there before you stop breathing.
+Your journey on this planet is over.
+DONE saga level 2 closed [] ending None title None over True day 11
+
+=== Encyclopedia at the end of the run ===
+* Acha moss: Brittle black moss-tufts; their tips hum when the wind drops. Grows in: grassland, hills, swamp. Seen in bloom in summer. Poison: never eat it.
+* Are lichen: Slick blue lichen plates; their pods shiver at loud sounds. Grows in: badlands, glacier, mountain.
+* Arer moss: Scaled rust-red bubble-moss; their tips whistle in the wind. Grows in: savanna, swamp, tundra.
+* Che cacti: Velvety grey-green whip-cacti; their leaves pulse slowly, as if breathing. Grows in: tundra. Seen in fruit in summer.
+* Chei weed: Hairy scarlet scale-weed; their leaves steam faintly in the cold. Grows in: forest, swamp, tundra. Seen in bloom in spring. Seen in fruit in summer. Good to eat.
+* Cheror ferns: Spongy rust-red frost-ferns; their veins are sticky with something that tastes of salt. Grows in: badlands, mountain, peak.
+* Eiker moss: Spongy scarlet vein-moss; their fronds crawl with tiny six-legged things. Grows in: badlands, hills. Its fronds: absorbent 8, buoyant 6, pigmented 6.
+* Eimuch reeds: Spongy rust-red feather-reeds; their veins shiver at loud sounds. Grows in: hills, savanna, tundra. Seen in fruit in summer.
+* Eiru plants: Rubbery rust-red bottle-plants; their veins rattle like dry bones. Grows in: grassland, hills. Seen in bloom in spring. Seen in fruit in summer.
+* Ekech lichen: Knobbled indigo glass-lichen; their pods change colour as you pass. Grows in: peak.
+* Eri grass: Papery copper bead-grass; their tips change colour as you pass. Grows in: grassland, jungle. Seen in bloom in spring. Its tips: flammable 8, toxic 7, pigmented 6. Seen in fruit in summer.
+* Heima: A small six-legged flitter with striped hide; wary; active by day. Of the runners: Its kin walked the first shores after a great dying; the air is rich, so its kind burns fast, runs fast and hunts.
+* Humi grass: Velvety teal wire-grass; their roots leak a bright, sticky sap. Grows in: grassland, jungle, swamp. Seen in bloom in spring.
+* Icheir fungi: Scaled ochre umbrella fungi; their veins smell of hot metal. Grows in: forest, jungle, taiga.
+* Ihur shrubs: Velvety black pod-shrubs; their caps rattle like dry bones. Grows in: beach, grassland. Seen in bloom in summer.
+* Izir trees: Waxy black rib-trees; their husks taste of pepper on the air. Grows in: forest, jungle, savanna. Seen in bloom in spring.
+* Leser bushes: Knobbled ochre claw-bushes; their fronds taste of pepper on the air. Grows in: beach, savanna, tundra. Seen in fruit in summer.
+* Maka: A small six-legged skitterer with striped hide; wary; active by day. Of the runners: Its kin walked the first shores after a great dying; the air is rich, so its kind burns fast, runs fast and hunts.
+* Mei flowers: Rubbery rust-red cup-flowers; their leaves are covered in fine, stinging hairs. Grows in: forest, savanna, swamp. Seen in bloom in spring.
+* Mirur grass: Spongy scarlet hair-grass; their stems ooze a sweet-smelling resin. Grows in: hills, swamp. Seen in bloom in summer.
+* Mizi lichen: Waxy black lichen plates; their caps shed a glittering dust. Grows in: hills, mountain.
+* Ochech bushes: Rubbery ochre salt-bushes; their seed-heads crawl with tiny six-legged things. Grows in: badlands, grassland, hills. Seen in bloom in spring. Seen in fruit in summer.
+* Rei trees: Rubbery rust-red rib-trees; their veins ooze a sweet-smelling resin. Grows in: forest, jungle, taiga. Poison: never eat it.
+* Rukar fungi: Glassy black button-fungi; their pods spark when you brush them. Grows in: forest. Seen in bloom in spring.
+* The air of Ikezech: It smells of brine and iron; there is a whistling in the air.
+* Uch trees: Waxy scarlet lantern-trees; their husks turn slowly to follow you. Grows in: forest.
+* Uhar sponges: Knobbled black pillar-sponges; their husks are warm to the touch. Grows in: forest, jungle, savanna.
+* Uler palms: Velvety rust-red bladder-palms; their leaves change colour as you pass. Grows in: jungle, savanna, taiga.
+* Zerei bushes: Spongy black thorn-balls; their husks are covered in fine, stinging hairs. Grows in: grassland. Seen in bloom in spring.
