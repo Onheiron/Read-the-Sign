@@ -422,7 +422,7 @@ class Events:
             ("glint", 0.02 if not road else 0.0),
             ("stumble", 0.006 if not road else 0.002),
             ("sap", 0.03 if not road and growing(w, self.s.flora, tile) else 0.0),
-            ("stranger", (0.03 if road else 0.01) if not night else 0.0),  # deeds.py
+            ("stranger", (0.03 if road else 0.01) if not night and w.cultures else 0.0),  # deeds.py
             ("thief", 0.03 if road and near_town and st.inventory else 0.0),
         ]
         if pace == "rush" and biome not in WOODS and not road:  # rushing, you can lose your way anywhere
@@ -1206,7 +1206,8 @@ NODE_KIND = {"swarm": "food", "migration": "food", "trust": "people", "know": "l
              "bridge": "river", "rebuild": "build", "course": "build", "marsh": "build", "slide": "wild", "flooded": "ruin",
              "dark": "ruin", "machine": "ruin", "map": "lore", "tomb": "lore", "tongue": "lore", "feud": "people",
              "wedding": "people", "exile": "people", "last": "beast",
-             "smog": "sick", "reactor": "build", "rogue": "lore", "warmachine": "ruin"}
+             "smog": "sick", "reactor": "build", "rogue": "lore", "warmachine": "ruin",
+             "ore": "build", "lights": "lore", "time": "ruin", "ice": "wild", "message": "lore", "works": "ruin", "cloud": "lore", "crystal": "lore"}
 
 
 def _step2(scene, enc: Encounter):
@@ -1332,7 +1333,7 @@ def hunt(scene, c, name: str) -> Encounter:
                 scene.write(f"The {name} is gone before you get close.")
                 return None
             return turned_on(scene, c, sp, f"The {name} turns on you, and you were too close.")
-        scene._find_meat = (name, SIZES[sp.size]["hp"] // 2 + 1)
+        scene._find_meat = (name, SIZES[sp.size]["hp"] // 2 + 1) if not sp.machine else None
         scene._find_beast = sp
         deeds.did(st, "hunted")
         scene.write(f"You bring down the {name}.")
@@ -1693,7 +1694,7 @@ def held_verbs(scene, lm) -> list[Option]:
                     if not d:
                         wound(scene, epic(scene, heavy=False), "Torn apart beside a snare.")
                     return
-                scene._find_meat = (name, SIZES[sp.size]["hp"] // 2 + 1)
+                scene._find_meat = (name, SIZES[sp.size]["hp"] // 2 + 1) if not sp.machine else None
                 scene._find_beast = sp
                 scene.write(f"A {name} walks into your snare.")
                 scene.queue_find(f"{sp.size}_creature", f"snare:{h.id}:{st.turn}", "What the snare caught.", d - 2)

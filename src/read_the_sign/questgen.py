@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import marks, rng, tech
+from . import marks, mysteries, rng, tech
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -174,6 +174,8 @@ class Facts:
             from .materials import ancient
 
             self.materials += ancient(world.seed)
+        if mysteries.dead(world):  # M19: what the lander carries is all there is to work with, with what lies in the ruins
+            self.materials += mysteries.kit_materials()
         self.stones = [lm for lm in lms if lm.kind == "stone"]
         self.signs = [lm for lm in lms if lm.kind == "signpost"]
         self.fallen = [s for s in world.settlements if s.fallen is not None and s.pos in self.reach]
@@ -295,6 +297,31 @@ class Problem:
 
 # Why a problem matters (M18: the troubles of a people's age weigh more: on a world of engines, they are what is wrong) and how it ends: tag, the stake, the end when it is done, the end when it fails.
 STORIES = {
+    # M19: what a world with nobody left asks of you (mysteries.py)
+    "ore": ("prospector", "The ship's scan has found {thing} near {place}. The ship needs it, and nothing else in the system has it.",
+            "The {thing} is aboard. The ship's engineers will be at it for weeks; the drive already runs smoother.",
+            "The {thing} stays in the rock near {place}. The ship marks the place for some other landing."),
+    "lights": ("seeker", "Lights gather over {place} at night: they part, rejoin, and turn towards the ship as it passes over.",
+               "You know what the lights over {place} are now, and so does the ship: it has never logged anything like them.",
+               "The lights over {place} go out one night, all at once, and do not come back while you are there."),
+    "time": ("seeker", "After a night near {place} the ship's clock and the lander's disagree by hours. Something there is wrong with time.",
+             "Time runs true at {place} again. The ship's clock agrees with yours, and you are not sure that you like it.",
+             "Time still runs wrong at {place}. The ship will not let another lander down within a day's walk of it."),
+    "ice": ("seeker", "Something sings under the ice near {place}: the lander's microphones pick it up through the hull.",
+            "You know what sings under the ice near {place}. The ship plays the recording over and over, and nobody aboard speaks.",
+            "The song under the ice near {place} stops. Whatever made it has gone deeper, or stopped."),
+    "message": ("scholar", "The ones before left something in {place}: one long message, carved and recorded, for whoever came after.",
+                "You read the last message of the {P}. The ship keeps it, and now somebody remembers them.",
+                "The message in {place} stays unread. Nobody will ever know what the {P} wanted to say."),
+    "works": ("machinist", "The machines of the ones before still work round {place}: they dig, build and tear down, for nobody, and they are spreading.",
+              "The machines round {place} stop, one after another, and stand where they stopped.",
+              "The machines round {place} go on building for nobody, and the land goes under what they build."),
+    "cloud": ("listener", "Over {place} the clouds hold still against the wind, and flicker in patterns the ship cannot stop counting.",
+              "The cloud over {place} answered you. The ship has a recording of it, and something that might be a name.",
+              "The cloud over {place} breaks up in the wind like any other. Whatever was in it is gone."),
+    "crystal": ("seeker", "The crystals round {place} grow, seed and spread like living things. The ship wants to know whether they are.",
+                "You know how the crystals of {place} grow, and the ship has a name for what they are: not life, and not nothing.",
+                "The crystals round {place} keep their secret."),
     # M18: troubles of a people's age (tech.py)
     "smog": ("healer", "The {P} of {place} cough black in the mornings; the harvests round the works come up grey. The old die first.",
              "The air over {place} clears. For the first time in years the {P} can see the hills from their doors.",
@@ -615,6 +642,8 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Seal a pocket of air and dive", "Courage", Act("search", rn.name, rn.pos), [Need("The seal must keep water out.", have(("waterproof", 7)))]),
             ]), "flooded", place=rn.name)
         P = f.name(f.people_of(f.nearest(f.towns, rn.pos))) if f.towns else "locals"
+        if not f.towns and w.site is not None:  # nobody here to say what the dead do (M19 has its own mysteries)
+            continue
         add(Problem(("dark", rn.name), f"Find what calls from the depths of {rn.name}",
                     "Your ship picked up a faint, patterned signal from the dark under the ruin.", 1.0, [
             Fix("Light your way down", "Perception", Act("search", rn.name, rn.pos), [Need("Fire dies down there: you need a cold light.", have(("glowing", 6)))]),
@@ -636,6 +665,9 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Rub the worn half onto cloth", "Craft", Act("copy", st.name, st.pos), [Need("You need soft cloth and something that stains.", have(("soft", 5), ("pigmented", 4)))]),
                 Fix(f"Ask the {f.name(p)} what their grandmothers said", "Memory", Act("talk", t.name, t.pos), [Need(f"The {f.name(p)} must trust you.", ("trust", p))]),
             ]), "map", p, place=st.name, P=f.name(p))
+    if not f.towns and mysteries.of_world(w) is not None:
+        for pr, kind, ctx in mysteries.problems(f):
+            add(pr, kind, None, **ctx)
     pairs: dict[tuple[int, int], list] = {}
     for s in w.settlements:
         if s.fallen is not None and s.fallen_to is not None and s.fallen_to != s.culture:
@@ -807,6 +839,8 @@ class Engine:
                 needs.append(Need(f"A {s.short()} hunts where they grow.", ("past", s.id)))
             biome = self.world.biome_at(*pos)
             return Fix(f"Gather {m.name} in the {biome}", "Perception", Act("gather", m.name, pos, m.id), needs)
+        if m.kind == "kit":
+            return Fix(f"Use the {m.name} the lander carries", "Craft", Act("take", m.name, self.world.start, m.id))
         if m.kind == "ancient":
             rn = f.ancient[0]
             return Fix(f"Search {rn.name} for a {m.name}", "Perception", Act("search", rn.name, rn.pos))
@@ -882,6 +916,8 @@ class Engine:
                     [Need("One of them might kill you: keep a remedy at hand.", have(("healing", 4)))]),
                 Fix("Watch what the grazers eat", "Perception", Act("wait", "near a herd")),
             ]
+        if not f.peoples:  # nobody to ask (a dead world): only what you find for yourself
+            return f"Find out about {what}", "Nobody is left to tell you.", [Fix("Walk the land until you find it", "Perception", Act("search", "the land"))]
         return f"Find out about {what}", "Only the old ones remember.", [
             Fix("Ask the oldest in the nearest town", "Empathy", Act("talk", "the elders", f.town_pos(self.people_near())),
                 [Need("The elders talk only to friends.", ("trust", self.people_near()))]),
@@ -908,7 +944,7 @@ class Engine:
             fixes.append(Fix(f"Bait the {s.short()} with something it loves", "Instinct", Act("wait", "by the bait", lair),
                              [Need(f"The {s.short()} follows its nose before its eyes.|Bait needs a smell that carries.|"
                                   f"Meat alone will not draw a {s.short()}: it wants something sharper on the wind.", have(("scented", 4)))]))
-        else:
+        elif self.f.towns:  # nobody to ask on a dead world
             fixes.append(Fix(f"Ask the herders where the {s.short()} beds down", "Presence", Act("talk", "the herders", self.f.town_pos(self.people_near())),
                              [Need(f"Herders keep the {s.short()} grounds to themselves.", ("trust", self.people_near()))]))
         return f"Find where the {s.short()} sleeps", f"It roams the {', '.join(s.biomes)} {hours}.", fixes
@@ -969,6 +1005,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
     best: Quest | None = None
     best_score: tuple = ()
     options = list(probs)
+    least = 2 if mysteries.dead(world) else 3  # a dead world's troubles are short walks to strange places; no one to win over
     while options:
         first = [j for j, pr in enumerate(options) if pushed(pr, push)]  # what grew from a problem left undone comes first
         i = first[0] if first else e.r.choices(range(len(options)), weights=[pr.weight / kinds[pr.key[0]] for pr in options])[0]
@@ -977,7 +1014,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)
         _with_causes(e, root, pr, probs)
         q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows, {m.id: m for m in e.f.materials}, pr)
-        score = (q.cost() >= 3, len(q.whats) >= MIN_WHATS, len(q.whats))
+        score = (q.cost() >= least, len(q.whats) >= MIN_WHATS, len(q.whats))
         if pushed(pr, push):  # what grew from what was left undone is the quest, however small (deeds.ESCALATE)
             best = q
             break

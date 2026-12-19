@@ -23,6 +23,12 @@ class Mood:
     name: str = "wonder"
     why: list[str] = field(default_factory=list)  # what makes it so, in words
     second: str = ""
+    feel: str = ""  # what the scan says, when the usual words (FEEL) would not fit: a world where nobody lives
+
+
+def feel(world) -> str:
+    m = of(world)
+    return m.feel or FEEL[m.name]
 
 
 def of(world) -> Mood:
@@ -43,8 +49,10 @@ def _weigh(world) -> Mood:
 
     past = of_world(world)
     cultures = [c for c in getattr(world, "cultures", []) if getattr(c, "pid", -1) >= 0]
-    if past is None or not cultures:
+    if past is None:
         return Mood()
+    if not cultures:
+        return _dead(world, past)
     score = {m: 0.0 for m in MOODS}
     why: dict[str, list[str]] = {m: [] for m in MOODS}
 
@@ -90,6 +98,32 @@ def _weigh(world) -> Mood:
         return Mood("wonder", [])
     second = ranked[1] if score[ranked[1]] >= 3 else ""
     return Mood(best, why[best], second)
+
+
+DEAD = {  # M19: a world where nobody lives: what moves there, and how the ones before died, give its mood
+    "machine": ("scifi", "machines still at work for nobody", "The scan is full of the chatter of machines, and of no one at all: "
+                "the works of the ones before still run, and nothing answers them."),
+    "cloud": ("horror", "a sky that thinks", "Something in the scan is wrong: the clouds hold their shape against the wind, "
+              "and turn as the ship passes over."),
+    "crystal": ("wonder", "stone that grows", "The scan reads life where there is only rock: the stone is growing, slowly, in patterns."),
+    "plasma": ("wonder", "lights that live", "The scan finds lights over the high ground that move against the wind and feed on the field."),
+}
+DEATHS = {"war": ("horror", "a world its makers burned"), "bleed": ("horror", "the air bled out of a living world"),
+          "boil": ("dark", "a world that boiled"), "freeze": ("dark", "a world that froze")}
+
+
+def _dead(world, past) -> Mood:
+    """Nobody lives here (mysteries.dead): what is left of the ones before and what moves in their place make the mood."""
+    if past.strange in DEAD:
+        m, why, feel = DEAD[past.strange]
+        if past.gone in DEATHS:
+            return Mood(m, [why, DEATHS[past.gone][1]], feel=feel)
+        return Mood(m, [why], feel=feel)
+    if past.gone in DEATHS:
+        m, why = DEATHS[past.gone]
+        return Mood("horror" if m == "horror" else "wonder", [why], feel="The scan finds cities and no one in them: "
+                    f"{why}, long ago, and the ruins are all that answers.")
+    return Mood("wonder", [], feel="The scan finds nobody at all; the land is quiet and keeps whatever it keeps.")
 
 
 # --- words ---------------------------------------------------------------------------------------------------------

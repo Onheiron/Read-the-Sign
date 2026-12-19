@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import random
 from dataclasses import dataclass
+from functools import lru_cache
 
 from . import rng
 from .world import WATER, World
@@ -44,6 +45,7 @@ class Species:
     biomes: tuple[str, ...]
     active: str  # day, night, any
     kin: str = ""  # the lineage it comes from (genesis.Lineage id), on a planet with a past
+    machine: bool = False  # M19: a machine of the ones before that keeps making itself: no meat, it eats nothing
 
     def vague(self) -> str:
         return {"small": "something small", "medium": "an animal", "large": "something large"}[self.size]
@@ -71,10 +73,35 @@ def generate_species(world: World) -> list[Species]:
                  "savanna", "badlands", "mangrove", "glacier")
         from .lang import Language
 
-        pool = _species(site.body.seed, every, True, Language.generate(site.body.peoples[0].language_seed), 24, site.body.genesis)
+        past = site.body.genesis
+        if not site.peoples and past.life < 4:  # a dead world (M19): machines, if anything moves at all
+            pool = _machines(site.body.seed, every) if past.strange == "machine" else []
+        elif not site.peoples:
+            pool = _species(site.body.seed, every, True, site.language(), 24, past)
+        else:
+            pool = _species(site.body.seed, every, True, Language.generate(site.body.peoples[0].language_seed), 24, past)
         return [s for s in pool if set(s.biomes) & set(land)][:12]
     alien = getattr(world, "planet", None) is not None
     return list(_species(world.seed, tuple(land), alien, world.language, 10))
+
+
+MACHINE_BODIES = [("six-legged", "crawler", "small", "wary"), ("many-jointed", "digger", "medium", "calm"),
+                  ("long-legged", "strider", "large", "calm"), ("squat", "builder", "large", "calm"), ("armoured", "warden", "medium", "aggressive"),
+                  ("many-jointed", "cutter", "medium", "aggressive"), ("six-legged", "scavenger", "small", "skittish"), ("long-legged", "watcher", "medium", "wary")]
+MACHINE_COATS = ["rust-streaked plates", "plates and glowing seams", "a skin of fine wire", "glass panels gone milky", "black plates"]
+
+
+@lru_cache(maxsize=8)
+def _machines(seed: int, land: tuple[str, ...]) -> tuple[Species, ...]:
+    """The machines of the ones before, still making themselves: diggers, builders, wardens that keep watch for nobody."""
+    r = rng.stream(seed, "machines")
+    out = []
+    for i, (body, noun, size, temper) in enumerate(r.sample(MACHINE_BODIES, 6)):
+        if temper not in TEMPERAMENTS:
+            temper = "wary"
+        out.append(Species(f"mc{i}", f"{body} {noun}", size, temper, body, r.choice(MACHINE_COATS), noun,
+                           tuple(sorted(r.sample(list(land), k=r.randint(3, 6)))), r.choice(["day", "night", "any", "any"]), machine=True))
+    return tuple(out)
 
 
 def _species(seed: int, land: tuple[str, ...], alien: bool, language, count: int, past=None) -> list[Species]:

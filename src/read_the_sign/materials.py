@@ -90,7 +90,8 @@ COAT_PARTS = {"blubber": ("blubber", {"oily": 7, "insulating": 6, "flammable": 4
               "lights": ("light organs", {"glowing": 7, "conductive": 3}), "moss": ("living moss", {"soft": 5, "healing": 4}),
               "spines": ("spines", {"sharp": 6}), "fur": ("fur", {"warm": 6, "soft": 4, "insulating": 6}), "hide": ("hide", {"waterproof": 4, "soft": 3}),
               "scales": ("scales", {"hard": 5, "waterproof": 4, "dense": 3}), "feathers": ("feathers", {"warm": 5, "buoyant": 3, "insulating": 5}),
-              "plates": ("plates", {"hard": 7}), "skin": ("skin", {"waterproof": 4})}
+              "plates": ("plates", {"hard": 7}), "skin": ("skin", {"waterproof": 4}),
+              "wire": ("wire skin", {"conductive": 7, "elastic": 3}), "milky": ("glass panels", {"brittle": 6, "glowing": 3, "hard": 4})}
 
 
 @dataclass(frozen=True)
@@ -161,8 +162,11 @@ def of_species(seed: int, s: Species) -> list[Material]:
             if key in words:
                 out.append(Material(f"m:{s.id}:{part}", f"{s.body} {s.noun} {part}", s.id, "animal", _finish(dict(props), r)))
                 break
-    meat = {"nutritious": {"small": 3, "medium": 5, "large": 7}[s.size]}
-    out.append(Material(f"m:{s.id}:meat", f"{s.body} {s.noun} meat", s.id, "animal", _finish(meat, r)))
+    if getattr(s, "machine", False):  # M19: a machine gives parts, not meat
+        out.append(Material(f"m:{s.id}:works", f"{s.noun}'s works", s.id, "animal", _finish({"conductive": 6, "hard": 4, "magnetic": 3}, r)))
+    else:
+        meat = {"nutritious": {"small": 3, "medium": 5, "large": 7}[s.size]}
+        out.append(Material(f"m:{s.id}:meat", f"{s.body} {s.noun} meat", s.id, "animal", _finish(meat, r)))
     return out
 
 

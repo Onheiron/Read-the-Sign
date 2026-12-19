@@ -121,6 +121,10 @@ class Genesis:
     peak: int = 0
     path: str = ""
     fall: str = ""
+    gone: str = ""  # M19: how the ones before died (mysteries.DEATHS), how far they had come, by which path; what moves there now
+    gone_peak: int = 0
+    gone_path: str = ""
+    strange: str = ""
 
     # --- in words ------------------------------------------------------------
     @property
@@ -405,8 +409,16 @@ def make(seed: int, colour: str, age: float, warmth: float, size: str, gravity: 
                                                      land - minds, age > 0.8 * STARS[colour][1])
         civ = (now, peak, path, fall)
         eras += [Era(ago, title, text, cause=cause, effect=effect, kind=kind, seen="folk") for ago, title, text, cause, effect, kind in steps]
+    dead = ("", 0, "", "")
+    if life < 5:  # nobody now: maybe the ones before, maybe something that is not life (mysteries.py)
+        from . import mysteries
+
+        gone, gpeak, gpath, strange, more = mysteries.past(rng.stream(seed, "genesis", "dead"), age, temp, pressure, fld, volcanic, stuff)
+        dead = (gone, gpeak, gpath, strange)
+        eras += [Era(ago, title, text, cause=cause, effect=effect, kind=kind, seen=seen) for ago, title, text, cause, effect, kind, seen in more]
+        eras.sort(key=lambda e: -e.ago)
     g = Genesis(round(age, 1), colour, stuff, fld, volcanic, round(pressure, 3), gases_t, round(temp, 1), liquid, sea, life, chem,
-                round(light, 2), tuple(eras), lineages, pressures, "", *civ)
+                round(light, 2), tuple(eras), lineages, pressures, "", *civ, *dead)
     return Genesis(**{**g.__dict__, "kind": _kind(g)})
 
 

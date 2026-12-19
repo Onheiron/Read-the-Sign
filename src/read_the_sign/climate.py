@@ -60,6 +60,19 @@ def feel(t: float) -> str:
     return "hot"
 
 
+def crystals(thing: str, lit: float, t: float) -> str:
+    """M19: how crystals answer to the light and the warmth: they do not move, they ring, frost and shine."""
+    if t < 0:
+        return f"Rime has grown over the {thing}; they creak as they cool."
+    if lit < 0.1:
+        return f"The {thing} are dark and still; now and then one of them ticks."
+    if t > 32:
+        return f"The {thing} tick and ring in the heat."
+    if lit < 0.5:
+        return f"The {thing} hold a dull gleam under the grey light."
+    return f"The {thing} flash in the light; it hurts to look along them."
+
+
 def plants(thing: str, lit: float, t: float) -> str:
     """How the plants around you answer to the light and the warmth."""
     if t < 0:

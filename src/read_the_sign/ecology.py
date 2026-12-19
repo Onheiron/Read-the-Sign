@@ -19,6 +19,7 @@ import math
 from dataclasses import dataclass, field
 
 from . import marks, rng
+from .flora import is_crystal
 from .materials import of_plant
 
 SEASONS = ("spring", "summer", "autumn", "winter")
@@ -83,8 +84,10 @@ class Ecology:
         size = {"small": 0, "medium": 1, "large": 2}
         for s in self.species.values():
             w = self.ways[s.id]
+            if getattr(s, "machine", False):  # M19: a machine eats nothing, and nothing eats it
+                continue
             if s.temperament == "aggressive":
-                prey = sorted(o.id for o in self.species.values() if o.id != s.id and o.temperament != "aggressive"
+                prey = sorted(o.id for o in self.species.values() if o.id != s.id and o.temperament != "aggressive" and not getattr(o, "machine", False)
                               and set(o.biomes) & set(s.biomes) and size[o.size] <= size[s.size])
                 w.eats = [("animal", o) for o in prey[:3]]
                 for o in prey[:3]:
@@ -102,6 +105,9 @@ class Ecology:
             uses = [(u, say) for u, prop, n, say in USES if m.props.get(prop, 0) >= n]
             if not p.edible and m.props.get("toxic", 0) < 6 and m.props.get("scented", 0) >= 3 and "rite" not in [u for u, _s in uses]:
                 uses.append(("rite", "chew it at their rites, for visions"))
+            if is_crystal(p):  # M19: stone that grows keeps no seasons
+                self.years[p.id] = Year(p.id, "", "", False, uses[:3])
+                continue
             self.years[p.id] = Year(p.id, blooms, fruits, p.layer in ("ground", "shrub") and r.random() < 0.5, uses[:3])
 
     # -- the year --

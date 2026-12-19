@@ -71,6 +71,7 @@ class RunState:
     pressure_told: int = 0  # how many times you heard the trouble grow (changes.grows)
     depths: dict[str, int] = field(default_factory=dict)  # ruin "x,y" -> the deepest room you reached under it (depths.py)
     below: dict = field(default_factory=dict)  # where you are under a ruin now: {"ruin": "x,y", "room": i, "lost": bool}
+    food_hours: int = 0  # M19: hours per food point when the body was grown for a world with nothing to eat (0 = survival.FOOD_HOURS)
     ending: str | None = None
     title: str | None = None
     # Ship (feature flag "ship"): who is wearing which avatar, what the planet remembers
@@ -151,6 +152,7 @@ class RunState:
             pressure_told=int(data.get("pressure_told", 0)),
             depths={str(k): int(v) for k, v in data.get("depths", {}).items()},
             below=dict(data.get("below", {})),
+            food_hours=int(data.get("food_hours", 0)),
             ending=data.get("ending"),
             title=data.get("title"),
             avatar_id=data.get("avatar_id"),

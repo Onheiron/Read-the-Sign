@@ -28,6 +28,8 @@ TAGS = {
     "lorekeeper": ("Lorekeeper", ("Memory", "Tongues", "Intellect"), {"lore", "people"}, "tongues, stones, old words"),
     "lightbringer": ("Lightbringer", ("Craft", "Presence", "Courage"), {"weather", "people", "ruin"}, "the dark and the fearful"),
     "machinist": ("Machinist", ("Intellect", "Craft", "Calm", "Courage"), {"build", "ruin", "lore"}, "engines, and what they do"),
+    "seeker": ("Seeker", ("Perception", "Intellect", "Calm", "Hearing"), {"lore", "wild", "ruin"}, "strange things, and what they are"),
+    "prospector": ("Prospector", ("Endurance", "Craft", "Perception"), {"wild", "build"}, "finding and digging out what is useful"),
     "pathfinder": ("Pathfinder", ("Instinct", "Memory", "Endurance"), {"wild", "river", "landing"}, "finding the way"),
     # earned by deeds (deeds.py)
     "slayer": ("Slayer", ("Vigor", "Courage"), {"beast"}, "great beasts"),

@@ -17,6 +17,7 @@ from . import (
     marks,
     mind,
     moods,
+    mysteries,
     pack,
     quest,
     questplay,
@@ -29,7 +30,7 @@ from . import game as game_mod
 from .character import Character
 from .codex import Codex, plant_ref
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
-from .flora import generate_flora, growing
+from .flora import generate_flora, growing, is_crystal
 from .game import Action, Scene, Write
 from .life import CombatScene, reward_scene
 from .narration import describe, short_name
@@ -116,6 +117,14 @@ def land(state: RunState, write: Write, world: World) -> Scene:
     if (scene.loot or scene.survive) and not state.inventory:
         state.inventory.append(items.make("rations", "uncommon"))
         write("You carry a ration pack from the ship. It will not last long.")
+    if state.turn == 0 and mysteries.dead(world) and not state.food_hours:  # M19: nothing to eat down there
+        from .mysteries import FOOD_HOURS
+
+        state.food_hours = FOOD_HOURS
+        state.inventory.append(items.make("rations", "rare"))
+        state.inventory += mysteries.kit_items()  # nothing down there to work with, either
+        write("Nothing down there can be eaten. The cradle grew this body to live on very little, and the ship packed "
+              "what rations it could spare, with foil and a charge-pack to work with: make them last.")
     if state.turn == 0 and "unlocks-applied" not in state.claimed:
         state.claimed.append("unlocks-applied")
         _apply_unlocks(state, write, world)
@@ -193,7 +202,8 @@ class CreationScene(Scene):
                 on = race is pick
                 left.append([("▸ " if on else "  ", "t"), (self._people(race), "t" if on else "")])
             left.append([])
-            left += para(("One people lives" if n == 1 else f"{n} peoples live") + " down there. You will be born as one of them: "
+            left += para("Nobody lives down there. The cradle offers bodies of its own making, shaped for this world." if self._dead() else
+                         ("One people lives" if n == 1 else f"{n} peoples live") + " down there. You will be born as one of them: "
                          "their body, their tongue, their place among the others.", lw, "d")
             if isinstance(pick, Race):
                 c = self._culture(pick)
@@ -237,24 +247,32 @@ class CreationScene(Scene):
         card(f, x, y, lw, h, left)
         card(f, x + lw + 3, y, rw, h, right)
 
+    def _dead(self) -> bool:
+        return mysteries.dead(self.world)
+
     def describe(self) -> str:
         if self.race is None:
             site = self.world.site
             n = len(self.races)
             count = "One people lives" if n == 1 else f"{['Two', 'Three', 'Four'][min(n, 4) - 2]} peoples live"
+            if self._dead():  # M19: nobody to be born among
+                count = "Nobody lives down there; the cradle offers bodies of its own making, shaped for this world. They come"
             lines = [
                 f"Your ship hangs in orbit above {self.world.name}, on the planet {site.body.name}." if site is not None else
                 f"Your ship hangs in orbit above the planet {self.world.name}.",
-                f"Before landing, you must choose a body to wear down there. {count} below:",
+                f"Before landing, you must choose a body to wear down there. {count} {'in these kinds' if self._dead() else 'below'}:",
             ]
             lines += [f"- {race.description()}" for race in self.races]
             return "\n".join(lines)
+        if self._dead():
+            return (f"You will wear a body of the {self.race.name} kind. The cradle grows three; every one is different, "
+                    "and none is stronger than another, only shaped otherwise. Which will you wear?")
         return (f"You will walk among the {self.race.name}. The cradle grows three bodies; every one is different, "
                 "and none is stronger than another, only shaped otherwise. Which will you wear?")
 
     def actions(self) -> list[Action]:
         if self.race is None:
-            self.picks = {f"Become one of the {race.name}": race for race in self.races}
+            self.picks = {(f"Take a body of the {race.name} kind" if self._dead() else f"Become one of the {race.name}"): race for race in self.races}
             return [Action(label, self._pick_race(race)) for label, race in self.picks.items()]
         r = rng.stream(self.state.event_seed, "avatar-names", self.race.name)
         names = [self.world.language.name(r, 2, 2) for _ in range(3)]
@@ -545,7 +563,8 @@ class WorldScene(Scene):
         if main is None:
             return ""
         lit = climate.light(self.state.turn, self._weather())
-        return climate.plants(self.codex.ref(main), lit, self.temp_at(self.pos))
+        tell = climate.crystals if is_crystal(main) else climate.plants
+        return tell(self.codex.ref(main), lit, self.temp_at(self.pos))
 
     def _place_here(self, lm, r) -> str:
         """Standing at a landmark: in full the first time, briefly after that."""
@@ -2591,7 +2610,12 @@ class PaceScene(Scene):
     def actions(self) -> list[Action]:
         base = self.back._hours(self.path)
         out = []
+        dead = mysteries.dead(self.back.world)
         for pid, (name, slow, what) in cycle.PACES.items():
+            if dead and pid in ("forage", "hunt"):  # M19: nothing out there to eat or to hunt for meat
+                continue
+            if dead and pid == "stroll":
+                what = "slower; you rest whenever you can"
             when = mind.say(*mind.guess(self.back, self.path, slow)) if mind.on() else f"{max(1, math.ceil(base * slow))}h"
             out.append(Action(f"{name} ({when}): {what}", self._go(pid)))
         out.append(Action("Choose another place", lambda: self.back))

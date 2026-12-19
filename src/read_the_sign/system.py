@@ -79,6 +79,8 @@ class Site:
         return [self.system_seed, self.planet, self.index]
 
     def language(self) -> Language:
+        if not self.peoples:  # a dead world (M19)
+            return dead_language(self.body)
         return Language.generate(self.body.peoples[self.peoples[0]].language_seed)
 
     def climate(self) -> str:
@@ -221,6 +223,29 @@ def _peoples(system_seed: int, index: int) -> tuple[People, ...]:
     return tuple(out)
 
 
+def dead_language(body: Body) -> Language:
+    """The tongue of the ones before (M19): what is carved in their ruins, and what the sites of a dead world are called."""
+    return Language.generate(rng.derive_seed(body.seed, "gone", "language"))
+
+
+@lru_cache(maxsize=16)
+def gone_culture(system_seed: int, index: int):
+    """The ones before of a dead world as a civ.Culture (pid -2: nobody of theirs is alive), or None."""
+    from . import civ
+    from .races import generate_races
+
+    body = system(system_seed).bodies[index]
+    g = body.genesis
+    if not g.gone:
+        return None
+    lang = dead_language(body)
+    race = generate_races(rng.derive_seed(body.seed, "gone", "race"), lang, count=1, languages=[lang])[0]
+    from . import tech
+
+    homes, dress, craft = tech.ways(rng.stream(body.seed, "gone", "ways"), g.gone_path or "fire", g.gone_peak, g.gone_peak, {})
+    return civ.Culture(0, lang, race, homes, dress, (), craft, pid=-2, tech=g.gone_peak, peak=g.gone_peak, path=g.gone_path or "fire")
+
+
 def planet_cultures(body: Body) -> list:
     """The planet's peoples as civ.Cultures (index = the planet's own numbering)."""
     return list(_cultures(body.system_seed, body.index))
@@ -286,8 +311,9 @@ def _wrap(a: tuple[int, int], b: tuple[int, int]) -> float:
 @lru_cache(maxsize=16)
 def _sites(system_seed: int, index: int) -> tuple[Site, ...]:
     body = system(system_seed).bodies[index]
-    if not body.peoples:
-        return ()  # nobody to help yet: its own secrets come later (M19)
+    dead = not body.peoples
+    if dead and not (body.genesis.gone or body.genesis.strange):
+        return ()  # nothing down there but rock: no reason to land (M19: the ones before, or something strange, are)
     s = body.surface
     r = rng.stream(body.seed, "sites")
     land = [(x, y) for y in range(2, MAP_H - 2) for x in range(MAP_W)
@@ -296,7 +322,7 @@ def _sites(system_seed: int, index: int) -> tuple[Site, ...]:
         land = sorted(((x, y) for y in range(MAP_H) for x in range(MAP_W) if s.alt[y][x] >= 0),
                       key=lambda c: -s.temp[c[1]][c[0]])[:40]
     r.shuffle(land)
-    n = r.choice([3, 4, 4, 5])
+    n = r.choice([2, 3, 3]) if dead else r.choice([3, 4, 4, 5])
     picked: list[tuple[int, int]] = []
     for _ in range(n):
         def score(c):  # far from the others, and of a climate unlike theirs
@@ -314,6 +340,13 @@ def _sites(system_seed: int, index: int) -> tuple[Site, ...]:
     out = []
     for i, (x, y) in enumerate(picked):
         heat, wet = max(0.03, min(1.0, s.temp[y][x] + 0.45 * max(0.0, s.alt[y][x]))), s.wet[y][x] - 0.5  # as at the sea's level
+        if dead:  # named in the tongue of the ones before, or in the ship's own words for what it found
+            fresh = namers.setdefault(-1, alien.namer(r, dead_language(body), (2, 3), 4))
+            name = next((n for n in (fresh() for _ in range(8)) if n not in used), "")
+            used.add(name)
+            out.append(Site(system_seed, index, i, name, (x, y), round((y - (MAP_H - 1) / 2) / ((MAP_H - 1) / 2), 2),
+                            round(heat, 3), round(wet, 3), _shape(s, x, y), ()))
+            continue
         near = sorted(peoples, key=lambda p: abs(p.home[0] - heat) + 0.6 * abs(p.home[1] - wet) + r.uniform(0, 0.15))
         count = min(len(near), r.choices([1, 2, 3], weights=[3, 4, 2])[0])
         fresh = namers.setdefault(near[0].index, alien.namer(r, Language.generate(near[0].language_seed), (2, 3), 4))

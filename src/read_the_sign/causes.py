@@ -56,7 +56,8 @@ FAMILY = {"well": "water", "drought": "water", "fever": "sick", "herd": "sick", 
           "cold": "cold", "famine": "hunger", "course": "water-land", "marsh": "water-land", "flooded": "old", "dark": "old",
           "machine": "old", "map": "old", "eclipse": "old", "feud": "feud", "wedding": "feud", "rebuild": "feud", "tomb": "feud",
           "exile": "ways", "tongue": "ways", "bell": "bell", "swarm": "hunger", "migration": "hunger", "bridge": "road", "slide": "road",
-          "smog": "works", "reactor": "works", "rogue": "engine", "warmachine": "war"}
+          "smog": "works", "reactor": "works", "rogue": "engine", "warmachine": "war",
+          "ore": "old", "lights": "old", "time": "old", "ice": "old", "message": "old", "works": "old", "cloud": "old", "crystal": "old"}
 
 
 def plant(pl) -> str:
@@ -640,6 +641,82 @@ class Chains:
                          [Need("The old post is deep and dark: you need a light.", have(("glowing", 4))),
                           Need("It answers only to its makers' words.", ("know", "the makers' words"))]),
                      short="a war nobody ended")]
+
+    # -- M19: why a dead world is as it is (mysteries.py); nobody is left to ask: you see for yourself --
+    def _ruin(self, name):
+        return next((x for x in self.f.ancient + self.f.stones if str(x.name) == str(name)), None)
+
+    def c_ore(self, pr):
+        gone = getattr(self.w, "gone", None)
+        lm = self._ruin(pr.key[1])
+        if gone is not None and self.f.ancient:
+            rn = self.f.ancient[0]
+            return [Link(f"Why is there {pr.key[0] and 'it'} here at all?",
+                         f"The {gone.name} mined it here; their workings still run under {rn.name}, and some of what they dug never left.",
+                         "history", f"Look for the {gone.name} workings in {rn.name}", "Perception", rn.pos,
+                         Fix(f"Take what the {gone.name} had already dug, from their stores under {rn.name}", "Courage", Act("search", rn.name, rn.pos),
+                             [Need("Their stores are deep and dark: you need a light.", have(("glowing", 4)))]),
+                         short="their old workings")]
+        pos = lm.pos if lm is not None else None
+        return [Link("Why is there any of it here?", "A stone from the sky struck here long ago; what it carried is still in the rock round the crater.",
+                     "history", "Read the rocks round the old crater", "Intellect", pos, None, short="a stone from the sky")]
+
+    def c_lights(self, pr):
+        lm = self._ruin(pr.key[1])
+        return [Link("What are the lights?", "They gather where the field brings the star's wind down into the air; each knot of them holds itself "
+                     "together by its own charge, and comes back to where it was first struck.", "history",
+                     "Watch where the lights come down to the ground", "Perception", lm.pos if lm else None, None, short="the star's wind")]
+
+    def c_time(self, pr):
+        rn = self._ruin(pr.key[1])
+        gone = getattr(self.w, "gone", None)
+        if rn is None or gone is None:
+            return []
+        return [Link(f"What makes time drift at {rn.name}?",
+                     f"An engine of the {gone.name} still turns under {rn.name}: it was built to hold something still, and it holds time a little with it.",
+                     "history", f"Follow the hum down under {rn.name}", "Hearing", rn.pos,
+                     Fix(f"Go down to the engine under {rn.name} and turn it off", "Courage", Act("mend", "the engine", rn.pos),
+                         [Need("Its controls are in their signs.", ("know", "the Ancient word"))]), short="an engine that holds things still")]
+
+    def c_ice(self, pr):
+        lm = self._ruin(pr.key[1])
+        return [Link("What sings under the ice?", "Far down there is water still, kept liquid by the heat of the core; something moves in it, "
+                     "and the ice carries its voice.", "history", "Lay your ear to the ice where it is thinnest", "Hearing", lm.pos if lm else None,
+                     None, short="a sea under the ice")]
+
+    def c_message(self, pr):
+        gone = getattr(self.w, "gone", None)
+        g = self.w.planet.genesis
+        death = next((e for e in g.eras if e.kind == "death"), None)
+        if gone is None or death is None:
+            return []
+        rn = self._ruin(pr.key[1])
+        return [Link(f"Why did the {gone.name} leave a message", f"They knew their world was dying: {marks.lower(death.text)} "
+                     "They wrote down who they had been, for whoever came after.", "history",
+                     f"Read the walls round the message in {rn.name}" if rn else "Read the walls", "Intellect", rn.pos if rn else None,
+                     None, short="a world they knew was dying")]
+
+    def c_works(self, pr):
+        rn = self._ruin(pr.key[1])
+        gone = getattr(self.w, "gone", None)
+        if rn is None or gone is None:
+            return []
+        return [Link("Why do the machines go on?", f"Their last order was to build shelter for the {gone.name} until every one of them was safe. "
+                     "None of them is left to be safe.", "history", f"Read the orders on the works of {rn.name}", "Intellect", rn.pos,
+                     Fix("Show them that the last of their makers is dead", "Empathy", Act("talk", "the machines", rn.pos),
+                         [Need("They answer only in their makers' signs.", ("know", "the Ancient word"))]), short="an order nobody can finish")]
+
+    def c_cloud(self, pr):
+        lm = self._ruin(pr.key[1])
+        return [Link("What is the cloud?", "Patterns of charge in the deep air, older than the rocks under it; it has been thinking about the same "
+                     "thing for a very long time, and it has noticed you.", "history", "Watch the flickers until you see them repeat", "Calm",
+                     lm.pos if lm else None, None, short="a thought in the air")]
+
+    def c_crystal(self, pr):
+        lm = self._ruin(pr.key[1])
+        return [Link("What makes the crystals grow?", "Heat comes up through the rock; the crystals grow along it, split, and their pieces "
+                     "start again wherever they fall: nothing else in them is alive.", "history", "Trace where the warm ground runs", "Instinct",
+                     lm.pos if lm else None, None, short="the heat in the rock")]
 
     def c_dark(self, pr):
         rn = next((x for x in self.f.ancient if str(x.name) == str(pr.key[1])), None)

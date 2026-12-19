@@ -269,9 +269,37 @@ class World:
             self.landmarks[pos] = Landmark("signpost", "signpost", pos, inscription, target.pos)
             signs += 1
 
+    def _dead_cities(self) -> None:
+        """A dead world (M19): nobody lives here. The towns the ones before built in their history all stand as ruins now,
+        their roads under the dust; every one of them is an Ancient ruin, with its depths."""
+        from . import civ
+        from .genesis import when
+        from .system import gone_culture
+
+        self.cultures, self.roads, self.road_ways, self.village = [], set(), [], None
+        g = self.site.body.genesis
+        gone = gone_culture(self.site.system_seed, self.site.planet)
+        self.gone = gone
+        if gone is None:
+            self.settlements = []
+            return
+        death = next((e.ago for e in g.eras if e.kind == "death"), 0.0)
+        settlements, self.chronicle = civ.simulate(self, [gone], list(self.landmarks))
+        self.settlements = []
+        for st in settlements:
+            st.fallen, st.fallen_to = st.fallen if st.fallen is not None else civ.YEARS, None
+            self.settlements.append(st)
+            kind = "city" if st.size >= 4 else "town"
+            story = f"Once {st.name}, a {kind} of the {gone.name}. It died with them and with their world, {when(death)}."
+            self.landmarks[st.pos] = Landmark("ruin", st.name, st.pos, culture=None, ancient=True, story=story)
+
     def _civilise(self) -> None:
         from . import civ
 
+        self.gone = None  # M19: the ones before, on a dead world (system.gone_culture)
+        if self.site is not None and not self.site.peoples:
+            self._dead_cities()
+            return
         self.cultures = civ.make_cultures(self, self.seed) if self.site is None else civ.site_cultures(self.site)
         taken = list(self.landmarks)
         settlements, self.chronicle = civ.simulate(self, self.cultures, taken)

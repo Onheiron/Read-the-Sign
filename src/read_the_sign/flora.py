@@ -113,11 +113,46 @@ def generate_flora(world) -> list[Plant]:
     if site is None:
         return list(_generate(world.seed, biomes))
     every = tuple(sorted({b for bs in LAYER_BIOMES.values() for b in bs}))
+    past = site.body.genesis
+    if not site.peoples and past.life < 4:  # a dead world (M19): nothing grows; crystals may, as if they lived
+        return [p for p in _crystals(site.body.seed, every) if set(p.biomes) & set(biomes)] if past.strange == "crystal" else []
     from .genesis import plant_look
 
     look = plant_look(site.body.genesis)
     look = tuple(tuple(x) for x in look) if look else ()
     return [p for p in _generate(site.body.seed, every, 2, look) if set(p.biomes) & set(biomes)]
+
+
+CRYSTALS = {"canopy": [("crystal spires", "spires"), ("glass trees", "trees"), ("salt pillars", "pillars")],
+            "ground": [("needle-beds", "needles"), ("crystal frost", "frost"), ("glass moss", "moss"), ("bead-crystals", "crystals")],
+            "shrub": [("geode clusters", "geodes"), ("quartz bushes", "bushes"), ("splinter-fans", "fans")],
+            "rock": [("crystal crusts", "crusts"), ("rime-lattices", "lattices")], "water": [("salt rafts", "rafts")]}
+CRYSTAL_TRAITS = ["chime when the wind moves them", "grow a hair's breadth while you watch", "glow when the suns go down",
+                  "split along clean lines when touched", "hum in the heat of the day", "leave seeds of themselves in your boot-prints",
+                  "turn slowly to face the light", "crack and mend in the cold of the night", "are warm inside, cold outside",
+                  "ring like a bell when struck", "bleed a bright salt when broken", "carry a spark from tip to tip"]
+
+
+CRYSTAL_FORMS = frozenset(f for forms in CRYSTALS.values() for f, _k in forms)
+
+
+def is_crystal(p: Plant) -> bool:
+    """M19: a crystal that grows on a dead world: no seasons, no flowers, no fruit."""
+    return p.form in CRYSTAL_FORMS
+
+
+@lru_cache(maxsize=4)
+def _crystals(seed: int, biomes: tuple[str, ...]) -> tuple[Plant, ...]:
+    """M19: crystals that grow and seed on a dead world. Nothing in them feeds you; their edges cut."""
+    r = rng.stream(seed, "crystals")
+    out: list[Plant] = []
+    for layer, forms in CRYSTALS.items():
+        options = [b for b in LAYER_BIOMES[layer] if b in biomes] or LAYER_BIOMES[layer][:1]
+        for form, kind in forms:
+            out.append(Plant(f"p{len(out)}", len(out), layer, form, kind, r.choice(["glassy", "brittle", "scaled", "knobbled"]),
+                             r.choice(COLOURS), f"their {r.choice(['tips', 'edges', 'veins', 'faces'])} {r.choice(CRYSTAL_TRAITS)}",
+                             tuple(r.sample(options, k=min(len(options), r.randint(1, 3)))), False, 0, r.randint(1, 3)))
+    return tuple(out)
 
 
 @lru_cache(maxsize=4)

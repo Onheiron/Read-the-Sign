@@ -513,7 +513,7 @@ def scan(site: Site, visits: int, done: tuple[str, ...], push: tuple[str, ...] =
                  f"in the {'north' if site.lat < 0 else 'south'}")
         from . import moods, tech
 
-        _SCANS[key] = Scan(where, land, peoples, stake, tech.summary(world.cultures) if world.cultures else "", moods.FEEL[moods.name(world)])
+        _SCANS[key] = Scan(where, land, peoples, stake, tech.summary(world.cultures) if world.cultures else "", moods.feel(world))
     return _SCANS[key]
 
 
