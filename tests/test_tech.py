@@ -131,8 +131,7 @@ def test_the_market_sells_what_their_age_makes():
     lm = next(lm for lm in ws.world.landmarks.values() if lm.kind in ("village", "town") and ws.world.cultures[lm.peoples[0]].tech >= 2)
     c = ws.world.cultures[lm.peoples[0]]
     enc = cycle.trade(ws, lm)
-    buy = enc.options[-1]
-    assert buy.label.startswith("Bargain for a ")
+    buy = next(o for o in enc.options if o.label.startswith("Bargain for a "))  # M21: the stall of their tools, not the vehicle
     ws.write = lambda _t: None
     buy.resolve(4)
     tool = ws.state.inventory[-1]
