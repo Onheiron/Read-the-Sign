@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import math
 
-from . import marks, perils, rng, troubles
+from . import marks, perils, rng, troubles, twists
 
 DAYS = 8  # the trouble grows every so many days
 STAGES = 3
@@ -64,6 +64,7 @@ GROWS = {
 }
 GROWS.update(troubles.GROWS)  # Carlo (2026-12-19): the troubles of troubles.py
 GROWS.update(perils.GROWS)
+GROWS.update(twists.GROWS)  # M23
 GROW_ANY = ["Things are worse at {place}.", "They have stopped hoping at {place}.", "{place} cannot hold out much longer."]
 
 

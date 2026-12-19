@@ -27,6 +27,7 @@ from . import (
     survival,
     tech,
     transport,
+    twists,
 )
 from . import game as game_mod
 from .character import Character
@@ -525,7 +526,7 @@ class WorldScene(Scene):
                 self.state.shown_roll = entry["n"]
                 mood = moods.line(self, rng.stream(self.state.event_seed, "mood", str(entry["n"])), period)
                 age = eras.horizon(self, rng.stream(self.state.event_seed, "era", str(entry["n"])), period)  # M20
-                mood = " ".join(x for x in (age, mood) if x)
+                mood = " ".join(x for x in (age, mood, twists.line(self)) if x)  # M23: the front, the target
                 return grammar.describe(self.current(), self.world, r, extra, period, self.codex, self.pos, self._place_here, mood)
             return grammar.describe(self.current(), self.world, r, extra, period)
         return describe(self.current(), self.world, r)
@@ -643,6 +644,8 @@ class WorldScene(Scene):
 
     def resume(self) -> Scene:
         """Back in the world: hand over waiting finds and rewards, or the ending."""
+        if self.saga is not None and self.cycle and not self.state.pending_finds:
+            self._saga_check()  # M23: time runs out wherever it is spent
         if self.play is not None and not self.state.pending_finds:
             for line in self.play.check_pack():
                 self.write(line)
@@ -1071,6 +1074,9 @@ class WorldScene(Scene):
 
     def located(self, pos) -> bool:
         """You know where a place is (not just that it exists): seen, walked, noted, read on a sign, or shown the way."""
+        moving = twists.located(self.saga, pos) if getattr(self, "saga", None) is not None else None  # M23: a target that moves
+        if moving is not None:
+            return moving
         return mind.knows_place(self.state, pos) or bool(self.knows_tile(pos))
 
     def kind_of(self, pos) -> str:
@@ -1621,7 +1627,7 @@ class WorldScene(Scene):
         # hours from the start to each tile of the way: what is left decides how long you rest
         cost, acc, p0 = [], 0.0, self.pos
         for t in path:
-            acc += cycle.tile_hours(self.world, t) * self.walk_factor(t) * math.dist(p0, t) * slow * transport.factor(self, t, pace)
+            acc += cycle.tile_hours(self.world, t) * self.walk_factor(t) * math.dist(p0, t) * slow * transport.factor(self, t, pace) * twists.factor(self)
             cost.append(acc)
             p0 = t
         for i, tile in enumerate(path):
@@ -1649,7 +1655,7 @@ class WorldScene(Scene):
                 tired = f"the {self.world.biome_at(*tile)} ahead rises too steeply to walk"
                 enc = cycle.slope(self, tile)
                 break
-            step = cycle.tile_hours(self.world, tile) * self.walk_factor(tile) * math.dist(prev, tile) * slow * transport.factor(self, tile, pace)
+            step = cycle.tile_hours(self.world, tile) * self.walk_factor(tile) * math.dist(prev, tile) * slow * transport.factor(self, tile, pace) * twists.factor(self)
             when = total
             total += step
             self.state.pos = list(tile)
@@ -1670,6 +1676,7 @@ class WorldScene(Scene):
                 drained = int(total)
                 here += pack.auto_eat(st)
                 here += transport.on_tile(self, tile, pace, step)  # M21: your mount grazes, your vehicle burns
+                here += twists.on_tile(self, tile, pace, step)  # M23: your charge eats and knocks, the front burns
                 if st.food <= 0 and st.companion:  # nothing to share: it goes to find its own
                     sp = self.species.get(st.companion)
                     st.companion = ""
@@ -1752,6 +1759,11 @@ class WorldScene(Scene):
         if seen:
             self._note("On the way: " + ", ".join(seen) + ".")
         self._arrive(h)
+        if self.state.over:
+            return None
+        for line in twists.arrive(self):  # M23: word of the target, the sickness in town
+            self.write(line)
+        self._saga_check()  # the day it had to be done by may have come
         if self.state.over:
             return None
         if enc is None:

@@ -6,7 +6,7 @@ the quest from the saga, the avatar from the character sheet, the log from what 
 
 from __future__ import annotations
 
-from . import climate, items, marks, mind
+from . import climate, items, marks, mind, twists
 from .hud import Panel
 from .ui.frame import Frame, Line, fit, wrap
 
@@ -188,6 +188,8 @@ def quest_rows(ws, width: int) -> list[Row]:
     pr = sg.saga.problem
     if pr is not None and pr.stake:
         rows += [[("      ", ""), (line, "d")] for line in wrap(pr.stake, width - 6)]
+    for said in twists.status(sg, ws):  # M23: the days left, the one in your care, the target, the front
+        rows += [[("      ", ""), (line, "a" if said.startswith("⧗") else "b")] for line in wrap(said, width - 6)]
     rows.append([])
     bar = max(8, min(42, width - 30))
     rows.append([(f"{'Steps':<9}", "")] + _gauge(done, total, bar, "g") + [(f" {done}/{total}", "b")])
@@ -380,6 +382,10 @@ def avatar_rows(ws, width: int) -> list[Row]:
         rows.append([("♞ ", "A"), (marks.tag("animal", sp.id, str(ws.creature_word(sp))), ""), (f"  {COMPANION[sp.size]}", "d")])
         if st.mount == sp.id:
             rows.append([("  ", ""), (f"you ride it {RIDE[st.ride]}", "b")])
+        rows.append([])
+    if twists.charge(st) is not None:  # M23: someone or something in your care
+        rows.append(_rule("In your care", width))
+        rows.append([("◈ ", "a"), (twists.charge_text(st), "b")])
         rows.append([])
     if st.vehicle:  # M21 (transport.py)
         v = st.vehicle

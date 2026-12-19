@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import math
 
-from . import marks, mind
+from . import marks, mind, twists
 from .ui.frame import Frame, fit, wrap
 
 LAND = {"ocean": ("~", "Mo"), "lake": ("~", "Mr"), "beach": (".", "Ms"), "desert": (":", "Ms"), "grassland": ('"', "Mg"),
@@ -21,7 +21,8 @@ LAND = {"ocean": ("~", "Mo"), "lake": ("~", "Mr"), "beach": (".", "Ms"), "desert
 PLACE = {"village": "v", "town": "T", "ruin": "R", "stone": "I", "signpost": "+"}
 LEGEND_PLACES = [("@", "Mu", "you"), ("  ", "Mz", "where you may be"), ("v", "Mq", "village"), ("T", "Mq", "town"),
                  ("R", "Mq", "ruin"), ("I", "Mq", "standing stone"), ("+", "Mq", "signpost"), ("c", "Mq", "camp"),
-                 ("L", "Mq", "your lander"), ("!", "Mk", "the way on (quest)"), ("x", "Mk", "a slope you could not climb")]
+                 ("L", "Mq", "your lander"), ("!", "Mk", "the way on (quest)"), ("x", "Mk", "a slope you could not climb"),
+                 ("▒", "Mk", "what spreads over the land (quest)")]
 LEGEND_LAND = [("~", "Mo", "sea"), ("~", "Mr", "river, lake"), ("#", "Mn", "road"), ('"', "Mg", "grassland"),
                ("%", "Mf", "forest"), ("&", "Mf", "jungle"), ("y", "Mt", "taiga"), ("-", "Mi", "tundra"), (",", "Mx", "swamp"),
                (".", "Ms", "shore"), (":", "Ms", "desert"), ("n", "Mh", "hills"), ("^", "Mm", "mountains"), ("A", "Mp", "peaks"),
@@ -57,6 +58,9 @@ def cell(ws, pos, quest: dict, last: set) -> tuple[str, str]:
         return PLACE.get(lm.kind, "?"), "Mq"
     if not known:
         return " ", ""
+    spread = twists.map_glyph(ws, pos)  # M23: the fire, the blight, the crystal, where you have seen the land
+    if spread is not None:
+        return spread
     if f"{x},{y}" in st.blocked:
         return "x", "Mk"
     if pos in world.camps:

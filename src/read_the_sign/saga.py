@@ -19,7 +19,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from . import folk, marks, questgen, rng
+from . import folk, marks, questgen, rng, twists
 from .fauna import Species
 from .world import World
 
@@ -285,6 +285,8 @@ class SagaPlay:
         self.state = state
         self.species = {s.id: s for s in species}
         self.saga = generate(world, species, state.event_seed, frozenset(state.planet_done), frozenset(getattr(state, "planet_push", [])))
+        self._front = None
+        twists.begin(self)  # M23: the clock, the charge, the target, the front
 
     # -- the state of the tree --
     def done(self, node: Node) -> bool:
@@ -320,6 +322,7 @@ class SagaPlay:
 
     def open_next(self) -> list[Node]:
         """The steps still to do that some open way to the goal needs (the goal among them)."""
+        twists.tick(self)  # M23: a target that moves, a front that spreads
         dead = self._dead()
         out, seen = [], set()
 
@@ -345,7 +348,7 @@ class SagaPlay:
         return self.saga.goal in self.state.saga_cleared
 
     def lost(self) -> bool:
-        return not self.won() and self.saga.goal in self._dead()
+        return not self.won() and (self.saga.goal in self._dead() or twists.overdue(self))
 
     def dc(self, node: Node, way: Way) -> int:
         """How hard a way is now: the goal's ways get harder as the trouble grows while you are away (changes.py)."""
@@ -388,6 +391,8 @@ class SagaPlay:
 
     def places(self, node: Node) -> list[tuple[int, int]]:
         """Where a step can be tried: its place, or for a cause the places of its open ways."""
+        if node.id == self.saga.goal:
+            twists.tick(self)
         if node.cause:  # only where you could try now: what lies beyond the first open question, you do not know yet
             return [w.pos for i, w in enumerate(node.ways) if w.pos is not None and not self.way_closed(node, i)
                     and all(self.done(self.saga.nodes[c]) for c in w.needs if self.saga.nodes[c].cause)]
@@ -432,6 +437,9 @@ class SagaPlay:
         b, why = 0, []
         if way.anyway:
             return True, 0, ""
+        if any(self.saga.nodes[c].key[0] == "charge" for c in way.needs) and not twists.charge_ok(self) and \
+                any(self.done(self.saga.nodes[c]) for c in way.needs if self.saga.nodes[c].key[0] == "charge"):
+            return False, 0, "first: what was in your care is lost"
         if self.hidden(node, way):  # the first thing you do not know yet
             first = next(self.saga.nodes[c] for c in self.saga.causes if not self.done(self.saga.nodes[c]))
             return False, 0, f"first find out: {marks.uncap(first.text)}"
@@ -483,7 +491,7 @@ class SagaPlay:
         news = ["Since the last landing here:"] + [f"  {n}" for n in self.state.planet_news[-6:]] if self.state.planet_news else []
         asker = self.asker()
         stake = ([f"{marks.cap(asker.label())} finds you."] if asker is not None else []) + ([pr.stake] if pr is not None and pr.stake else [])
-        out = news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}."]
+        out = news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}."] + twists.status(self)
         return out + (["Your journal holds the quest: what to do, where and why (J)."] if _hud() else self.aim(None))
 
     def asker(self):
@@ -501,7 +509,7 @@ class SagaPlay:
 
     def aim(self, scene) -> list[str]:
         """The goal and the steps still open, each with why and how hard (the plain text's quest sheet)."""
-        out = [f"GOAL: {self.saga.goal_text}."]
+        out = [f"GOAL: {self.saga.goal_text}."] + [f"  {x}" for x in twists.status(self, scene)]
         for n in self.open_next():
             if n.id == self.saga.goal:
                 continue
@@ -532,6 +540,10 @@ class SagaPlay:
                 return lines
             if nid == self.saga.goal and node.ways[way].root:
                 st.saga_root = node.ways[way].root
+            if node.key[0] == "charge":  # M23: in your care from now on
+                lines += twists.take(self, node, scene)
+            elif nid == self.saga.goal and twists.charge(st) is not None:
+                lines.append(f"{marks.cap(twists.charge(st)['name'])} is safe at last, out of your care.")
             lines.append("You get through, but with nothing to show for it." if d == 2
                          else "It is done." if d == 3 else "It is done, and done well.")
             if d >= 3:

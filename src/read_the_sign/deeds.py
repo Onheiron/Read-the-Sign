@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from . import items, marks, perils, rng, troubles
+from . import items, marks, perils, rng, troubles, twists
 
 # A problem left undone becomes this one at the next landing, in the same place: (kind, what you are told)
 ESCALATE = {
@@ -42,6 +42,7 @@ ESCALATE = {
 }
 ESCALATE.update(troubles.ESCALATE)  # Carlo (2026-12-19): the troubles of troubles.py
 ESCALATE.update(perils.ESCALATE)
+ESCALATE.update(twists.ESCALATE)  # M23
 
 
 def did(st, kind: str, people: int | None = None, name: str = "") -> None:

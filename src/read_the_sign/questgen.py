@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import marks, mysteries, perils, rng, tech, troubles
+from . import marks, mysteries, perils, rng, tech, troubles, twists
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -293,6 +293,7 @@ class Problem:
     lose: str = ""  # what happens if every way is closed
     people: int | None = None  # whose title it is
     chain: list = field(default_factory=list)  # why it is so: causes.Link, from the problem up to its root
+    twist: dict = field(default_factory=dict)  # M23: a deadline, a charge, a target that moves, a front (twists.py)
 
 
 # Why a problem matters (M18: the troubles of a people's age weigh more: on a world of engines, they are what is wrong) and how it ends: tag, the stake, the end when it is done, the end when it fails.
@@ -419,6 +420,7 @@ STORIES = {
 }
 STORIES.update(troubles.STORIES)
 STORIES.update(perils.STORIES)  # Carlo (2026-12-19): his own list of perils
+STORIES.update(twists.STORIES)  # M23: troubles with a twist
 
 
 def _tell(pr: Problem, kind: str, people: int | None = None, **ctx: str) -> Problem:
@@ -461,6 +463,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
             ]), "well", p, place=t.name, P=P)
         troubles.town(f, t, add)  # Carlo (2026-12-19): many more troubles, read from the town, its land and its age
         perils.town(f, t, add)  # and his own list: wagers, gods, cults, monsters, the trapped, the lost...
+        twists.town(f, t, add, lair)  # M23: someone in your care, a target that moves, a front that spreads
         add(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
             Fix("Make a healing draught", "Intellect", Act("bring", "the draught", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
             Fix("Ease the pain of the sick", "Empathy", Act("tend", "the sick", t.pos), [Need("You need something that numbs.", have(("numbing", 5)))]),
@@ -671,7 +674,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix(f"Ask the {f.name(p)} what their grandmothers said", "Memory", Act("talk", t.name, t.pos), [Need(f"The {f.name(p)} must trust you.", ("trust", p))]),
             ]), "map", p, place=st.name, P=f.name(p))
     if not f.towns and mysteries.of_world(w) is not None:
-        for pr, kind, ctx in mysteries.problems(f):
+        for pr, kind, ctx in mysteries.problems(f) + twists.dead(f):
             add(pr, kind, None, **ctx)
     pairs: dict[tuple[int, int], list] = {}
     for s in w.settlements:
@@ -712,6 +715,8 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Seal the tombs again", "Craft", Act("seal", "the tombs", s.pos), [Need("The seal must set hard.", have(("hard", 5), ("sticky", 5)))]),
                 Fix(f"Sing the {P} dead-songs over them", "Tongues", Act("talk", "the dead", s.pos), [Need(f"You need the {P} tongue.", ("know", f"tongue:{s.culture}"))]),
             ]), "tomb", s.culture, place=s.name, P=P)
+    for pr in out:  # M23: the races against time and the fronts among the old troubles
+        twists.shape(f, pr)
     return out
 
 
@@ -721,6 +726,7 @@ class Engine:
         self.world = world
         self.f = Facts(world, species)
         self.r = rng.stream(event_seed, "questgen")
+        self.twist: dict = {}  # M23: the problem's twist, for rule_charge
         self.reset()
         self.lairs: dict[str, tuple[int, int] | None] = {}
 
@@ -984,6 +990,11 @@ class Engine:
             Fix("Rope up the cliff", "Agility", Act("craft", "a rope"), [Need("A rope must be strong and give a little.", have(("fibrous", 5), ("elastic", 4)))]),
         ]
 
+    def rule_charge(self) -> tuple[str, str, list[Fix]]:
+        """M23: someone or something put in your care (twists.py)."""
+        ch = self.twist.get("charge") or {}
+        return ch.get("text", "Take it into your care"), ch.get("why", ""), list(ch.get("take", []))
+
     def rule_journey(self) -> tuple[str, str, list[Fix]]:
         return "Get ready for a long road", "Food and strength run out on the way.", [
             Fix("Carry food that keeps", "Perception", Act("gather", "food"), [Need("It must be filling.", have(("nutritious", 6)))]),
@@ -1020,6 +1031,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             (0.15 if pr.key[0] in seen else 1.0) * min(1.0, pr.weight) / kinds[pr.key[0]] for pr in options])[0]
         pr = options.pop(i)
         e.reset()
+        e.twist = pr.twist
         root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)
         _with_causes(e, root, pr, probs)
         q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows, {m.id: m for m in e.f.materials}, pr)

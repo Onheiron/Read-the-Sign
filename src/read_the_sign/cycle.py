@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, deeds, ecology, eras, items, marks, moods, perils, rng, transport, troubles
+from . import clock, deeds, ecology, eras, items, marks, moods, perils, rng, transport, troubles, twists
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -207,6 +207,9 @@ def wound(scene, n: int, cause: str) -> int:
         said = moods.hurt(scene, rng.stream(scene.state.event_seed, "hurt", str(st.turn)))
         if said:
             scene.write(said)
+    if world is not None and 0 < st.hp:
+        for line in twists.shared_wound(scene, n):  # M23: the one you guard may be caught in it too
+            scene.write(line)
     if st.hp <= 0 and not st.over:
         st.over = True
         scene.write(moods.death(scene) if world is not None else "It is too much. You fall and do not get up.")
@@ -1243,6 +1246,7 @@ NODE_KIND = {"swarm": "food", "migration": "food", "trust": "people", "know": "l
              "ore": "build", "lights": "lore", "time": "ruin", "ice": "wild", "message": "lore", "works": "ruin", "cloud": "lore", "crystal": "lore"}
 NODE_KIND.update(troubles.NODE_KIND)  # Carlo (2026-12-19): the troubles of troubles.py
 NODE_KIND.update(perils.NODE_KIND)
+NODE_KIND.update(twists.NODE_KIND)  # M23
 
 
 def _step2(scene, enc: Encounter):
@@ -1267,6 +1271,8 @@ def challenge(scene, node) -> Encounter:
     if goal and changes.pressure(st):  # the trouble grew while you were on your way (changes.py)
         text += " " + ["", "It is worse than when you landed.", "It is much worse than when you landed.",
                        "It has grown as bad as it can be."][changes.pressure(st)]
+    if goal:  # M23: the days left, the one in your care, the target, the front
+        text += "".join(" " + x for x in twists.status(play, scene))
     opts = []
     waiting: list[str] = []
     elsewhere: list[str] = []

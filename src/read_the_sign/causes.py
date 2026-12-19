@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from . import folk, marks, perils
+from . import folk, marks, perils, twists
 from .questgen import CRAFT_GIVES, Act, Facts, Fix, Need, have
 
 plural = marks.plural
@@ -61,6 +61,7 @@ FAMILY = {"well": "water", "drought": "water", "fever": "sick", "herd": "sick", 
 
 
 FAMILY.update(perils.FAMILY)
+FAMILY.update(twists.FAMILY)  # M23
 
 
 def plant(pl) -> str:

@@ -72,6 +72,7 @@ class RunState:
     deeds: list[str] = field(default_factory=list)  # what you did, as deeds.py counts it: "kind" or "kind:people:Name"
     standing: dict[str, int] = field(default_factory=dict)  # people index -> how they take you (deeds.py)
     ill_until: int = 0  # a long fever: the turn it lets go of you (deeds.py)
+    twist: dict = field(default_factory=dict)  # M23: the quest's clock, charge and target, as this run has them (twists.py)
     earned_more: list[dict] = field(default_factory=list)  # titles earned by deeds this run (titles.Title)
     planet_push: list[str] = field(default_factory=list)  # problems that grew from what was left undone (deeds.ESCALATE)
     site_changes: list[dict] = field(default_factory=list)  # what earlier landings left on the land here (changes.py)
@@ -143,6 +144,7 @@ class RunState:
             quest_notes=[str(x) for x in data.get("quest_notes", [])],
             titles=[dict(x) for x in data.get("titles", [])],
             earned=dict(data.get("earned", {})),
+            twist=dict(data.get("twist", {})),
             settled=dict(data.get("settled", {})),
             unlocks=[str(x) for x in data.get("unlocks", [])],
             planet_done=[str(x) for x in data.get("planet_done", [])],
