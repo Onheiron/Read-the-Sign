@@ -10,6 +10,7 @@ from . import (
     clock,
     cycle,
     ecology,
+    eras,
     features,
     finds,
     grammar,
@@ -522,6 +523,8 @@ class WorldScene(Scene):
                     return " ".join(["Around you, nothing has changed."] + extra)
                 self.state.shown_roll = entry["n"]
                 mood = moods.line(self, rng.stream(self.state.event_seed, "mood", str(entry["n"])), period)
+                age = eras.horizon(self, rng.stream(self.state.event_seed, "era", str(entry["n"])), period)  # M20
+                mood = " ".join(x for x in (age, mood) if x)
                 return grammar.describe(self.current(), self.world, r, extra, period, self.codex, self.pos, self._place_here, mood)
             return grammar.describe(self.current(), self.world, r, extra, period)
         return describe(self.current(), self.world, r)

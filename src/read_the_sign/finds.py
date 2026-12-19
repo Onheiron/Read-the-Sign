@@ -273,6 +273,10 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
                 opt = _food(scene, source, rar, r)
             elif kind == "tool":
                 opt = _tool(source, rar, r)
+                if source in PEOPLE and source != "ruin":  # M20: made by hands of an age, named by it
+                    from .eras import name_tool
+
+                    name_tool(opt["item"], scene.world, scene.pos)
             elif kind == "material":
                 opt = _material(scene, source, rar, r)
             else:

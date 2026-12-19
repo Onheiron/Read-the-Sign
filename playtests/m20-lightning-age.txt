@@ -1,0 +1,2468 @@
+READ THE SIGN
+Planet seed 3398128257553961699, event seed 5079.
+
+== CRADLE ==
+[Above Kazuyvum, on Padep]
+Your ship hangs in orbit above Kazuyvum, on the planet Padep.
+Before landing, you must choose a body to wear down there. One people lives below:
+- The Kuqoqu are hulking and slow-moving, with smooth sand-coloured skin and battle-scars worn with pride. They are bold, keen-nosed and strong, but hot-tempered and clumsy.
+  1. Become one of the Kuqoqu
+  2. Save
+  3. Save and quit
+> 1
+
+== CRADLE ==
+[Above Kazuyvum, on Padep]
+You will walk among the Kuqoqu. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Vuchuy: tireless, with a deep chest, heavy-shouldered, heavy-footed and sharp-eyed
+  2. Amuw: with a sixth sense for danger, slow of thought, able to pick up a language in a day and short of breath on a climb
+  3. Oyqum: quick to tire, stiff and slow-jointed, able to pick up a language in a day and fearless
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Kazuyvum:
+  Sun: Iqopoi, ember-red.
+  Odshee, a far amber sun, drifts around the sky once a year: for part of the year it lights the night.
+  A day lasts 32 hours; a year, 51 days. The axis is steep: long summer days, long winter nights.
+  Moons: Eshidzie (gold).
+  Gravity 1.1, close to what you know. The air is normal; the sky is rose.
+
+== MOVE ==
+The lander drops out of orbit toward Kazuyvum.
+You carry a ration pack from the ship. It will not last long.
+The far sun has come round again, and Imchikum has had no rain since.
+Namo, the mayor of Imchikum finds you.
+No rain has fallen on Imchikum since the far sun came. The cisterns are mud.
+New goal: Bring water to Imchikum through the dry season.
+GOAL: Bring water to Imchikum through the dry season.
+  Find something proof against water, to carry water in from the hills. Word is that you could gather rust-red float-pad fronds in the mangrove; anything like it will do.
+  Find out which plants are safe, to find the springs the animals know. Ways: Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could find where the violet bladder-reed pods grow, or gather indigo ribbon-weed roots in the hills; anything like it will do.
+The lander's scanner picks up more:
+  The village of Imchikum to the southwest has to do with the way on; you do not know how far.
+  A place in the mangrove to the southwest has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a rose sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 4: failure)
+A rough landing: the hull groans, a crate splits open, your head hits the frame.
+(-3 health)
+
+== LOOT ==
+[Find: common]
+You go through the lander's stores before you set out. You find Tool: plain coil of rope (+19% on steep climbs), Supply: worn bitter tonic (+3 energy, 1 left) and Tool: worn lantern (+1 sight at night). Take one thing, or nothing.
+  1. Take: [uncommon] Tool: plain coil of rope (+19% on steep climbs)
+  2. Take: [common] Supply: worn bitter tonic (+3 energy, 1 left)
+  3. Take: [common] Tool: worn lantern (+1 sight at night)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the plain coil of rope.
+
+== CHOOSE ==
+[Day 1, hour 11 of 32, autumn, cool | Vuchuy | Health 16/19 | Attention 4/4 | fed, rested | 60 days left]
+You walk under a roof of sha palms. Between them grow uychoy grass. Ember-red light from Iqopoi lies over everything. It is autumn. The sha palms have opened wide to the light. The air smells of ozone, and all around there is a whistling in the air. Far to the southeast, pylons stride across the land toward Uychamoy, their wires singing. A thin light crosses the sky in a straight line and is gone. Nearby, more sha palms spread to the north and the east, and banded hills stand to the southwest. A short walk away, banded mountains rise to the northwest, and a plain of imaw fungi spreads to the north and the east.
+GOAL: Bring water to Imchikum through the dry season.
+  Find something proof against water, to carry water in from the hills. Word is that you could gather rust-red float-pad fronds in the mangrove; anything like it will do.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could find where the violet bladder-reed pods grow, or gather indigo ribbon-weed roots in the hills; anything like it will do.
+  1. ↙ Reach the hills (about 4h)
+  2. ↖ Climb the mountains (about 14h)
+  3. → Walk into the imaw fungi (about 6h)
+  4. ↑ Walk into the imaw fungi (about 11h)
+  5. ↗ Walk on that way (about 6h)
+  6. ↘ Walk on that way (about 8h)
+  7. ↓ Walk on that way (about 6h)
+  8. ← Walk on that way (about 3.5h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the hills (rush).
+    0:00  Southwest, across the hills (2h 19m).
+    2:19  South, across the hills (1h 38m).
+    3:57  You reach the hills. In all, 3h 57m. You had thought it would take about 3h.
+[Day 1, hour 15 of 32, autumn, cool | Vuchuy | Health 16/19 | Attention 4/4 | fed, rested | 60 days left]
+You stand on a hillside of banded stone, patched with yonim weed. Here and there you see komi ferns. Ember-red light from Iqopoi lies over everything. The yonim weed have opened wide to the light. Close by, banded mountains stand to the north and the west, their ridges sharp against the sky, sha palms spread to the north, and a wood of imwo reeds stretches to the southeast. Also, banded hills rise to the east, and a omwu is pacing slowly to the southwest. A little further, a lone banded peak rises to the south, and imaw fungi spread to the northeast and the southeast. On the horizon, imno sponges stretch to the north, imshi fungi spread to the north, and a awmu is pacing slowly to the north.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather yonim weed: they could help to carry water in from the hills
+  2. Gather komi ferns
+  3. Hunt the omwu
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The yonim weed]
+You look the yonim weed over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 7: neutral)
+You pack the yonim weed roots: pigmented 7, nutritious 7, waterproof 6.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the yonim weed are safe to eat, Food: bundle of komi ferns (+5 food, unknown) and Discovery: whether the komi ferns are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the yonim weed are safe to eat
+  2. Take: [uncommon] Food: bundle of komi ferns (+5 food, unknown)
+  3. Take: [uncommon] Discovery: whether the komi ferns are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 1, hour 18 of 32, autumn, cool | Vuchuy | Health 16/19 | Attention 4/4 | fed, rested | 60 days left]
+Done: find something proof against water. The yonim weed roots in your pack will do to carry water in from the hills.
+Done: find something healing. The yonim weed roots in your pack will do to taste a little of each, and wait.
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  1. ↗ Go back to the sha palms (about 6h)
+  2. ← Climb the mountains (about 12h)
+  3. ↓ Climb the peak (about 16h)
+  4. ↑ Climb the mountains [they look covered in omko moss] (about 18h)
+  5. ↑ Enter the sha palms (about 4h)
+  6. ↘ Enter the imwo reeds (about 9h)
+  7. ↗ Walk into the imaw fungi (about 8h)
+  8. ↑ Walk into the imshi fungi (about 12h)
+  9. ↑ Enter the imno sponges (about 18h)
+  10. ↘ Walk into the imaw fungi (about 22h)
+  11. → Reach the hills (about 2.5h)
+  12. ↙ Walk on that way (about 16h)
+  13. ↖ Walk on that way (about 9h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 12
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 11h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 20h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 22h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 28h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the southwest (rush).
+    0:00  Southwest, across the mountain (5h 21m).
+    5:21  You stop: the mountain ahead rises too steeply to walk. In all, 5h 21m.
+[Day 1, hour 23 of 32, autumn, freezing | Vuchuy | Health 16/19 | Attention 4/4 | fed, rested | 60 days left]
+You stand on a mountainside of banded stone, patched with omko moss. Between them grow yimiy ferns. The ember-red sun Iqopoi is setting, and the rose sky burns at the edges. The omko moss have curled tight against the frost. Close by, a lone banded peak stands to the south and the west, streaked with snow, banded mountains rise to the southeast and the northwest, their ridges sharp against the sky, and banded hills loom to the northeast. A short walk away, a wood of sha palms lies to the northeast, and a wood of aytoy pines spreads to the southeast. Far off, a plain of imaw fungi spreads to the north and the east, imshi fungi stretch to the north, and zuviw fungi spread to the northwest. Also, zuviw fungi spread to the northwest.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 2: epic failure)
+A hold breaks. You fall, and hit every rock on the way down.
+(-6 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the omko moss are safe to eat, Material: omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5) and Food: handful of omko moss (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the omko moss are safe to eat
+  2. Take: [common] Material: omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  3. Take: [common] Food: handful of omko moss (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the omko moss husks.
+
+== CHOOSE ==
+[Day 1, hour 25 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/4 | fed, rested | 60 days left]
+Around you, nothing has changed. The far sun Odshee rises: a point of light too bright to look at. It is night, but the far sun Odshee is up: the land lies in a amber half-light.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  1. ↗ Go back to the hills by the way you know (3h)
+  2. ↓ Climb the peak [they look covered in shuvum lichen] (about 10h)
+  3. ← Climb the peak (about 16h)
+  4. ↗ Enter the sha palms (about 7h)
+  5. ↘ Enter the aytoy pines (about 12h)
+  6. → Walk into the imaw fungi (about 14h)
+  7. ↑ Walk into the imaw fungi (about 18h)
+  8. ↖ Enter the zuviw fungi (about 32h)
+  9. ↑ Walk into the imshi fungi (about 20h)
+  10. ↙ Walk on that way (about 16h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 10
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the southwest (hunt).
+    0:00  West, across the mountain (5h 24m). You see omko moss, yimiy ferns.
+    5:24  Southwest, across the mountain (7h 38m). You lose sight of anything you know: you are no longer sure where you are. You are getting tired. You see amqa lichen.
+   13:02  You stop: the peak ahead rises too steeply to walk. In all, 13h 02m.
+[Day 2, hour 6 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/4 | fed, tired | 59 days left]
+Banded stone breaks through the ground here, between clumps of omko moss. Here and there you see amqa lichen. It is night, but the far sun Odshee is up: the land lies in a amber half-light. The towers of Umwuzoy stand to the south, glass catching the light. Nearby, a lone banded peak stands to the south and the west, and banded mountains loom to the east and the northwest. A little further, a wood of zuviw fungi stretches to the northwest.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 5: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+Your stomach growls. You need to eat soon.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of omko moss (+5 food, unknown), Discovery: whether the omko moss are safe to eat and Food: handful of amqa lichen (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Food: handful of omko moss (+5 food, unknown)
+  2. Take: [common] Discovery: whether the omko moss are safe to eat
+  3. Take: [common] Food: handful of amqa lichen (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 2, hour 8 of 32, autumn, freezing | Vuchuy | Health 10/18 | Attention 4/4 | hungry, tired | 59 days left]
+Around you, nothing has changed. The far sun Odshee sets: a point of light too bright to look at. The ember-red sun Iqopoi is rising, and the rose sky burns at the edges.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the mountain, somewhere within 2h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↗ Go back to the mountain (about 10h)
+  2. ↓ Climb the peak (about 14h)
+  3. ← Climb the peak (about 12h)
+  4. ↖ Enter the zuviw fungi (about 11h)
+  5. ↑ Walk on that way (about 4h)
+  6. → Climb the mountains (about 14h)
+  7. ↘ Walk on that way (about 32h)
+  8. ↙ Walk on that way (about 22h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 3/6, food bag 1/6 | hungry, tired | Health 10]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - plain coil of rope (+19% on steep climbs)
+  - yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  - omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the plain coil of rope
+  4. Throw away the yonim weed roots
+  5. Throw away the omko moss husks
+  6. Close the pack
+  7. Save
+  8. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 3/6, food bag 1/6 | fed, tired | Health 10]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - plain coil of rope (+19% on steep climbs)
+  - yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  - omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the plain coil of rope
+  4. Throw away the yonim weed roots
+  5. Throw away the omko moss husks
+  6. Close the pack
+  7. Save
+  8. Save and quit
+> 6
+
+== CHOOSE ==
+[Day 2, hour 8 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/4 | fed, tired | 59 days left]
+Around you, nothing has changed. The far sun Odshee sets: a point of light too bright to look at. The ember-red sun Iqopoi is rising, and the rose sky burns at the edges.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the mountain, somewhere within 2h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↗ Go back to the mountain (about 10h)
+  2. ↓ Climb the peak (about 14h)
+  3. ← Climb the peak (about 12h)
+  4. ↖ Enter the zuviw fungi (about 11h)
+  5. ↑ Walk on that way (about 4h)
+  6. → Climb the mountains (about 14h)
+  7. ↘ Walk on that way (about 32h)
+  8. ↙ Walk on that way (about 22h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 22h): as you always do
+  3. Stroll (about 28h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 30h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 22h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 38h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 2, hour 8 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/4 | fed, tired | 59 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 20: epic success)
+You go up the rock as if you had always lived on it, and see far from the top.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Food: sack of amqa lichen (+10 food, unknown), Discovery: whether the amqa lichen are safe to eat and Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of amqa lichen (+10 food, unknown)
+  2. Take: [uncommon] Discovery: whether the amqa lichen are safe to eat
+  3. Take: [uncommon] Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the movu moss fronds.
+
+== CHOOSE ==
+[Day 2, hour 10 of 32, autumn, cool | Vuchuy | Health 10/19 | Attention 4/4 | fed, tired | 59 days left]
+Around you, nothing has changed. Clouds of drifting spores glitter in the air. Ember-red light from Iqopoi lies over everything. The movu moss have opened wide to the light.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the mountain, somewhere within 2h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↗ Go back to the mountain (about 9h)
+  2. → Climb the peak (about 32h)
+  3. ↓ Climb the peak (about 7h)
+  4. ← Climb the peak (about 14h)
+  5. ↖ Enter the zuviw fungi (about 22h)
+  6. ↑ Walk on that way (about 14h)
+  7. ↘ Walk on that way (about 14h)
+  8. ↙ Walk on that way (about 16h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the southwest (stroll).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 2, hour 10 of 32, autumn, cool | Vuchuy | Health 10/19 | Attention 4/4 | fed, tired | 59 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 19: epic success)
+You go up the rock as if you had always lived on it, and see far from the top.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Material: movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7), Food: sack of chiwi lichen (+18 food, unknown) and Material: chiwi lichen veins (sweet 8, flammable 6, brittle 6, pigmented 6, scented 6). Take one thing, or nothing.
+  1. Take: [epic] Material: movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  2. Take: [epic] Food: sack of chiwi lichen (+18 food, unknown)
+  3. Take: [rare] Material: chiwi lichen veins (sweet 8, flammable 6, brittle 6, pigmented 6, scented 6)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the movu moss fronds.
+
+== CHOOSE ==
+[Day 2, hour 12 of 32, autumn, cool | Vuchuy | Health 10/19 | Attention 4/4 | fed, tired | 59 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the peak, somewhere within 2h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↗ Go back to the mountain (about 6h)
+  2. ↓ Climb the mountains (about 3.5h)
+  3. ↑ Walk on that way (about 4h)
+  4. → Climb the peak (about 20h)
+  5. ↘ Walk on that way (about 6h)
+  6. ↙ Walk on that way (about 22h)
+  7. ← Climb the peak (about 12h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 16h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 22h): as you always do
+  3. Stroll (about 30h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 32h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 22h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 42h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 2, hour 12 of 32, autumn, cool | Vuchuy | Health 10/19 | Attention 4/4 | fed, tired | 59 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 9: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5), Food: handful of movu moss (+4 food, unknown) and Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6). Take one thing, or nothing.
+  1. Take: [common] Material: chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  2. Take: [common] Food: handful of movu moss (+4 food, unknown)
+  3. Take: [common] Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the chiwi lichen veins.
+
+== CHOOSE ==
+[Day 2, hour 14 of 32, autumn, cold | Vuchuy | Health 10/19 | Attention 4/3 | fed, exhausted | 59 days left]
+Around you, nothing has changed. The ember-red sun Iqopoi is a smear behind the clouds. Snow falls, tinted the colour of the sky. The movu moss are half-open under the grey light.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the peak, somewhere within 2h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↓ Climb the mountains (about 3.5h)
+  2. ↑ Walk on that way (about 4h)
+  3. ↗ Walk on that way (about 20h)
+  4. → Climb the peak (about 22h)
+  5. ↘ Walk on that way (about 6h)
+  6. ↙ Walk on that way (about 8h)
+  7. ← Climb the peak (about 16h)
+  8. ↖ Walk on that way (about 8h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the land to the north]
+How do you go to the land to the north?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the north (walk).
+    0:00  North, across the mountain (7h 30m). You see 5 omwus, a horned grazer, movu moss in fruit, amqa lichen.
+    7:30  You stop: a oynaw stops you. In all, 7h 30m.
+[Day 2, hour 22 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/3 | fed, exhausted | 59 days left]
+You stand on a mountainside of banded stone, patched with movu moss. Here and there you see amqa lichen. The ember-red sun Iqopoi is setting, and the rose sky burns at the edges. The movu moss have curled tight against the frost. Something flies over Awzoqo to the southwest, too fast and too straight for a bird. Something small and quick flies over you, turns, and comes back for a second look. Around you, a lone banded peak rises to the east and the west, streaked with snow, and banded mountains loom to the north. Far off, a wood of zuviw fungi stretches to the north, and a wood of zuviw fungi spreads to the north.
+
+== SOLVE ==
+[A oynaw]
+A medium oynaw with copper scales stands right in front of you, and it has seen something move. It is their breeding season, and it is guarding its young.
+  1. Fight it
+  2. Slip away through cover [Stealth, poor odds]
+  3. Stand tall and make noise [Courage, poor odds]
+  4. Save
+  5. Save and quit
+> 2
+(Stealth roll 14: neutral)
+The oynaw watches you go a long way round.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: bundle of movu moss (+6 food, unknown), Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6) and Food: handful of movu moss (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of movu moss (+6 food, unknown)
+  2. Take: [uncommon] Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  3. Take: [common] Food: handful of movu moss (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the movu moss fronds, or leave it?
+
+[Your pack is full]
+You found: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the movu moss fronds here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  7. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the movu moss fronds where you found it.
+
+== CHOOSE ==
+[Day 2, hour 26 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/3 | fed, exhausted | 59 days left]
+Around you, nothing has changed. The far sun Odshee rises: a point of light too bright to look at. It is night, but the far sun Odshee is up: the land lies in a amber half-light.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the mountain, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↓ Go back to the peak (about 6h)
+  2. → Climb the peak [they look covered in movu moss] (about 16h)
+  3. ← Climb the peak (about 11h)
+  4. ↑ Enter the zuviw fungi (about 28h)
+  5. ↗ Walk on that way (about 20h)
+  6. ↘ Walk on that way (about 10h)
+  7. ↙ Walk on that way (about 12h)
+  8. ↖ Walk on that way (about 10h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 22h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 2, hour 26 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/3 | fed, exhausted | 59 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 15: neutral)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7), Discovery: whether the movu moss are safe to eat and Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6). Take one thing, or nothing.
+  1. Take: [rare] Material: movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  2. Take: [uncommon] Discovery: whether the movu moss are safe to eat
+  3. Take: [common] Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the movu moss fronds, or leave it?
+
+[Your pack is full]
+You found: movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the movu moss fronds here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  7. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the movu moss fronds where you found it.
+
+== CHOOSE ==
+[Day 2, hour 28 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/3 | fed, exhausted | 58 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the mountain, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. → Go back to the mountain (about 4h)
+  2. ↑ Climb the mountains (about 6h)
+  3. ↗ Walk on that way (about 12h)
+  4. ↘ Walk on that way (about 12h)
+  5. ↓ Walk on that way (about 9h)
+  6. ↙ Walk on that way (about 10h)
+  7. ← Climb the mountains (about 5h)
+  8. ↖ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 1/6 | fed, exhausted | Health 10]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - plain coil of rope (+19% on steep climbs)
+  - yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  - omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  - movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  - movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  - chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the plain coil of rope
+  4. Throw away the yonim weed roots
+  5. Throw away the omko moss husks
+  6. Throw away the movu moss fronds
+  7. Throw away the movu moss fronds
+  8. Throw away the chiwi lichen veins
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 0/6 | fed, exhausted | Health 10]
+In your pack:
+  - plain coil of rope (+19% on steep climbs)
+  - yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  - omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  - movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  - movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  - chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  1. Throw away the plain coil of rope
+  2. Throw away the yonim weed roots
+  3. Throw away the omko moss husks
+  4. Throw away the movu moss fronds
+  5. Throw away the movu moss fronds
+  6. Throw away the chiwi lichen veins
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 2, hour 28 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/3 | fed, exhausted | 58 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the mountain, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. → Go back to the mountain (about 4h)
+  2. ↑ Climb the mountains (about 6h)
+  3. ↗ Walk on that way (about 12h)
+  4. ↘ Walk on that way (about 12h)
+  5. ↓ Walk on that way (about 9h)
+  6. ↙ Walk on that way (about 10h)
+  7. ← Climb the mountains (about 5h)
+  8. ↖ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  West, across the peak (7h 12m). You see movu moss in fruit, chiwi lichen.
+    7:12  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   17:12  Southwest, across the peak (10h 11m).
+   27:23  South, across the peak (10h). Your stomach growls. You need to eat soon.
+   37:23  You reach the land to the southwest. In all, 37h 23m (27h 23m on foot, 10h resting). You had thought it would take about 10h.
+[Day 4, hour 1 of 32, autumn, freezing | Vuchuy | Health 10/18 | Attention 4/4 | hungry, rested | 57 days left]
+The ground tilts under you: banded stone, loose and sharp, with movu moss in the cracks. Here and there you see chiwi lichen. A thin light crosses the sky in a straight line and is gone. Close by, a lone banded peak rises to the northeast and the southeast, streaked with snow, and banded mountains rise to the north, the south and the west, their ridges sharp against the sky. A little further, a wood of zuviw fungi spreads to the northwest, a wood of qimay trees lies to the south, and the glint of a river runs to the south. On the horizon, a village of the Kuqoqu with its tall blocks with lights on every floor waits to the southwest, a wood of zuviw fungi spreads to the north, and a river flows to the southwest. Also, a lone standing stone stands to the southeast, and a paved road lined with pylons winds to the southwest.
+
+== SOLVE ==
+[Peak]
+What do you do here?
+  1. Work on what you carry
+  2. Gather movu moss
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 14: success)
+You find movu moss and watch a small creature eat them first. Safe. You eat your fill.
+(+4 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: bundle of movu moss (+6 food), Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6) and Food: handful of movu moss (+4 food). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of movu moss (+6 food)
+  2. Take: [uncommon] Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  3. Take: [common] Food: handful of movu moss (+4 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the bundle of movu moss.
+
+== CHOOSE ==
+[Day 4, hour 3 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/4 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the peak, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↗ Go back to the mountain (about 14h)
+  2. ↙ Walk to the village (about 22h)
+  3. ↘ Go to the standing stone (about 42h)
+  4. ↓ Go to the Kitiwi (about 14h)
+  5. ↙ Go to the Miqi (about 22h)
+  6. ↙ Go to the road (about 22h)
+  7. ↑ Climb the mountains [they look covered in movu moss] (about 8h)
+  8. ↓ Climb the mountains [they look covered in movu moss] (about 16h)
+  9. ← Climb the mountains (about 16h)
+  10. ↖ Enter the zuviw fungi (about 8h)
+  11. ↓ Enter the qimay trees (about 22h)
+  12. ↑ Enter the zuviw fungi (about 48h)
+  13. → Walk on that way (about 7h)
+  14. ⟲ Look around again (1h, 1 attention, 4 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the road]
+How do you go to the road?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 22h): as you always do
+  3. Stroll (about 28h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 30h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 22h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 38h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the road (rush).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 4, hour 3 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/4 | fed, rested | 57 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, a rope, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 17: epic success)
+You go up the rock as if you had always lived on it, and see far from the top.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of movu moss (+10 food), Food: bundle of movu moss (+6 food) and Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of movu moss (+10 food)
+  2. Take: [uncommon] Food: bundle of movu moss (+6 food)
+  3. Take: [uncommon] Material: movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the basket of movu moss.
+
+== CHOOSE ==
+[Day 4, hour 5 of 32, autumn, freezing | Vuchuy | Health 10/19 | Attention 4/4 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the mountain, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↗ Go back to the peak (about 14h)
+  2. ↓ Go to the Kitiwi (about 10h)
+  3. ↖ Enter the zuviw fungi (about 9h)
+  4. ↓ Enter the qimay trees (about 12h)
+  5. ↑ Climb the mountains [they look covered in movu moss] (about 8h)
+  6. → Walk on that way (about 10h)
+  7. ↘ Climb the mountains (about 14h)
+  8. ↙ Walk on that way (about 9h)
+  9. ← Walk on that way (about 4h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  Southwest, across the hills (3h 19m). You are getting tired. You see 6 omwus, shakim flowers, mowaw moss, zuza cacti, aywom plants in fruit.
+    3:19  Southwest, across the hills (3h 19m).
+    6:37  You reach the land to the southwest. In all, 6h 37m. You had thought it would take about 9h.
+[Day 4, hour 12 of 32, autumn, cool | Vuchuy | Health 10/19 | Attention 4/4 | fed, tired | 56 days left]
+The ground tilts under you: banded stone, loose and sharp, with shakim flowers in the cracks. Here and there you see tushu lichen. Clouds of drifting spores glitter in the air. The ember-red sun Iqopoi hangs in a rose sky. The shakim flowers have opened wide to the light. Around you, banded mountains rise to the east, the south and the northwest, a river flows to the southeast, and banded hills loom to the north, the southeast and the west. Beyond that, a lone banded peak stands to the northeast, streaked with snow, qimay trees spread to the southeast and the southwest, and a omwu is pacing slowly to the northeast.
+Your stomach growls. You need to eat soon.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather tushu lichen
+  3. Hunt the omwu
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 19: epic success)
+You find shakim flowers and watch a small creature eat them first. Safe. You eat your fill.
+(+5 food)
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Discovery: whether the tushu lichen are safe to eat, Food: sack of shakim flowers (+10 food) and Food: sack of tushu lichen (+18 food, unknown). Take one thing, or nothing.
+  1. Take: [legendary] Discovery: whether the tushu lichen are safe to eat
+  2. Take: [epic] Food: sack of shakim flowers (+10 food)
+  3. Take: [epic] Food: sack of tushu lichen (+18 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the sack of shakim flowers.
+
+== CHOOSE ==
+[Day 4, hour 14 of 32, autumn, cool | Vuchuy | Health 10/19 | Attention 4/4 | fed, tired | 56 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↗ Go back to the mountain (about 10h)
+  2. ↘ Go to the Kitiwi (about 8h)
+  3. ↓ Climb the mountains (about 7h)
+  4. → Climb the mountains (about 10h)
+  5. ↗ Climb the peak [they look covered in movu moss] (about 16h)
+  6. ↖ Climb the mountains (about 28h)
+  7. ↙ Enter the qimay trees (about 5h)
+  8. ↘ Enter the qimay trees (about 8h)
+  9. ↑ Reach the hills [they look covered in shakim flowers] (about 7h)
+  10. ← Reach the hills [they look covered in shakim flowers] (about 9h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the qimay trees]
+How do you go to the qimay trees?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the qimay trees (hunt).
+    0:00  Southwest, across the hills (3h 19m). You see shakim flowers, mowaw moss, aywom plants in fruit, zuza cacti. You note a village to the southwest.
+    3:19  Spent, you lie down in the lee of a rock and sleep 9 hours. (9h)
+   12:19  You stop: you wake from a dream. In all, 12h 19m (3h 19m on foot, 9h resting).
+[Day 4, hour 26 of 32, autumn, cold | Vuchuy | Health 10/19 | Attention 4/4 | fed, rested | 56 days left]
+The shakim flowers are dark shapes around you. Night has fallen; you can barely see. The shakim flowers have folded shut for the night. Lights move along a line to the southwest: carts with lamps, all running to Awzoqo. Nearby, a village of the Kuqoqu with its tall blocks with lights on every floor waits to the southwest, aytoy pines stretch to the west, and a river winds to the southwest. Also, banded hills loom to the north and the south, and a straight paved road leads away to the southwest. A short walk away, a lone banded peak rises to the northeast, banded mountains stand to the east and the northwest, their ridges sharp against the sky, and a river runs to the east.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, poor odds]
+  2. Follow where it leads [Instinct, poor odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 7: failure)
+It slips away as you wake, and leaves you tired and afraid.
+(-1 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of shakim flowers (+5 food), Discovery: fossils in the rock, from long before any people (the ship's archive pays for it) and Discovery: fossils in the rock, from long before any people (the ship's archive pays for it). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of shakim flowers (+5 food)
+  2. Take: [common] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  3. Take: [common] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the bundle of shakim flowers.
+
+== CHOOSE ==
+[Day 4, hour 26 of 32, autumn, cold | Vuchuy | Health 10/19 | Attention 4/4 | fed, rested | 56 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the hills (southwest of your lander).
+  1. ↗ Go back to the hills (about 2h)
+  2. ↙ Walk to the village (about 5h)
+  3. ↙ Go to the Miqi (about 5h)
+  4. ↙ Go to the road (about 5h)
+  5. → Go to the Kitiwi (about 6h)
+  6. → Climb the mountains [they look covered in movu moss] (about 14h)
+  7. ↗ Climb the peak (about 50h)
+  8. ↖ Climb the mountains (about 24h)
+  9. ← Enter the aytoy pines (about 3.5h)
+  10. ↑ Reach the hills (about 5h)
+  11. ↘ Walk on that way (about 6h)
+  12. ↓ Reach the hills (about 4h)
+  13. ⟲ Look around again (1h, 1 attention, 4 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the Miqi]
+How do you go to the Miqi?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the Miqi (walk).
+    0:00  South, across the hills (2h 20m). You see shakim flowers, mowaw moss, aywom plants in fruit, zuza cacti.
+    2:20  Southwest, through Awzoqo (1h 32m). You know where you are again: Awzoqo.
+    3:52  You stop in Awzoqo to eat and sleep. (2h)
+    5:52  You reach the Miqi. In all, 5h 52m (3h 52m on foot, 2h resting). You had thought it would take about 5h.
+[Day 5, hour 0 of 32, autumn, cold | Vuchuy | Health 10/19 | Attention 4/4 | fed, rested | 56 days left]
+Qimay trees crowd around you. Between them grow amiy reeds. Clouds of drifting spores glitter in the air. It is night, but the far sun Odshee is up: the land lies in a amber half-light. The qimay trees are half-open under the grey light. Awzoqo is louder than any town you have seen: machines in every yard, wires overhead, a tram ringing its bell down the street. Most faces here are Kuqoqu: hulking and slow-moving, in suits with wires sewn in the seams. You stand on the bank of the Miqi. A road runs under your feet. Painted lines and a sign: Awzoqo, and a number. A voice with nobody behind it greets you by a name it has guessed. You can make out nothing further from here.
+
+== SOLVE ==
+[Awzoqo]
+At the gate of Awzoqo you are stopped by a clerk behind a window, who wants your name and your papers. Behind, Kuqoqu in suits with wires sewn in the seams turn to look. Like all the Kuqoqu, they trade only by barter, never by coin.
+  1. Greet them in their own words [Tongues, even odds]
+  2. Show open hands and wait [Calm, poor odds]
+  3. Offer a gift from your pack [Empathy, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Tongues roll 14: success)
+They make you welcome in Awzoqo, and someone runs to fetch the elders.
+(+9 health)
+
+== LOOT ==
+[Find: rare]
+They bring out gifts for the stranger. You find Discovery: the way to a town, to the southeast, Discovery: the way to a town, to the southeast and Supply: plain healing salve (heals 6 health, 1 left). Take one thing, or nothing.
+  1. Take: [rare] Discovery: the way to a town, to the southeast
+  2. Take: [rare] Discovery: the way to a town, to the southeast
+  3. Take: [uncommon] Supply: plain healing salve (heals 6 health, 1 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You learn of the town of Tachizim: it lies a long way to the southeast.
+
+== CHOOSE ==
+[Day 5, hour 0 of 32, autumn, cold | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 56 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  1. ↗ Go back to the hills (about 8h)
+  2. ↘ Walk to Tachizim (about 62h)
+  3. ↑ Walk on that way (about 5h)
+  4. → Walk on that way (about 10h)
+  5. ↓ Walk on that way (about 3.5h)
+  6. ↙ Walk on that way (about 7h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 5h)
+  9. ↓ Follow the road south (about 1.5h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the land to the north]
+How do you go to the land to the north?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the north (rush).
+    0:00  North, across the forest (1h 46m). You lose sight of anything you know: you are no longer sure where you are.
+    1:46  North, across the hills (1h 38m).
+    3:24  You reach the land to the north. In all, 3h 24m. You had thought it would take about 3.5h.
+[Day 5, hour 3 of 32, autumn, cold | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 55 days left]
+Banded stone breaks through the ground here, between clumps of shakim flowers. Between them grow tushu lichen. It is night, but the far sun Odshee is up: the land lies in a amber half-light. The shakim flowers are half-open under the grey light. A mast stands in the hills, blinking to itself. Nearby, a village of the Kuqoqu with its tall blocks with lights on every floor stands to the south, banded mountains rise to the southeast and the northwest, their ridges sharp against the sky, and a wood of qimay trees stretches to the south. Also, a winding river winds to the south, and a paved road lined with pylons runs to the south. A little further, a wood of aytoy pines stretches to the northwest, and the glint of a river winds to the east, bright between its banks. On the horizon, a lone banded peak stands to the northeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather shakim flowers
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[The shakim flowers]
+You look the shakim flowers over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 18: epic success)
+Your pack is full: keep the shakim flowers spines, or leave it?
+
+[Your pack is full]
+You found: shakim flowers spines (scented 8, pigmented 8, sweet 8, healing 8, elastic 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the shakim flowers spines here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  7. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the shakim flowers spines where you found it.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: shakim flowers spines (scented 8, pigmented 8, sweet 8, healing 8, elastic 6), Food: basket of shakim flowers (+7 food) and Material: shakim flowers spines (scented 7, pigmented 7, sweet 7, healing 7, elastic 5). Take one thing, or nothing.
+  1. Take: [rare] Material: shakim flowers spines (scented 8, pigmented 8, sweet 8, healing 8, elastic 6)
+  2. Take: [rare] Food: basket of shakim flowers (+7 food)
+  3. Take: [uncommon] Material: shakim flowers spines (scented 7, pigmented 7, sweet 7, healing 7, elastic 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the shakim flowers spines, or leave it?
+
+[Your pack is full]
+You found: shakim flowers spines (scented 8, pigmented 8, sweet 8, healing 8, elastic 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the shakim flowers spines here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  7. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the shakim flowers spines where you found it.
+
+== CHOOSE ==
+[Day 5, hour 6 of 32, autumn, cold | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 55 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was Awzoqo.
+  1. ↓ Go back to Awzoqo (about 3.5h)
+  2. → Go to the Kitiwi (about 7h)
+  3. ↘ Climb the mountains [they look covered in movu moss] (about 11h)
+  4. ↖ Climb the mountains (about 16h)
+  5. ↗ Climb the peak (about 20h)
+  6. ↖ Enter the aytoy pines (about 5h)
+  7. ↘ Walk to Tachizim (about 48h)
+  8. ↑ Walk on that way (about 5h)
+  9. ↙ Walk on that way (about 4h)
+  10. ← Walk on that way (about 5h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  Southwest, across the forest (3h 34m). You see aytoy pines, awuw pines, amiy reeds, awiw weed.
+    3:34  Southwest, across the forest (3h 34m).
+    7:08  You reach the land to the southwest. In all, 7h 08m. You had thought it would take about 4h.
+[Day 5, hour 13 of 32, autumn, mild | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 55 days left]
+You stand among aytoy pines. Between them grow amiy reeds. Ember-red light from Iqopoi lies over everything. The aytoy pines have opened wide to the light. Something flies over Awzoqo to the east, too fast and too straight for a bird. Around you, a village of the Kuqoqu waits to the east, a wood of qimay trees spreads to the east, and more aytoy pines spread to the north and the west. Also, tukow trees stretch to the south, a winding river flows to the southeast, and a straight paved road runs to the east. A short walk away, amay trees spread to the southwest, and banded hills stand to the northeast.
+
+== SOLVE ==
+[Aytoy pines]
+What do you do here?
+  1. Work on what you carry
+  2. Gather aytoy pines
+  3. Gather amiy reeds
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the yonim weed roots and the chiwi lichen veins (5h) [Intellect, even odds]
+  2. Make a bedroll from the omko moss husks (4h) [Craft, even odds]
+  3. Make walking boots from the yonim weed roots and the omko moss husks (5h) [Craft, even odds]
+  4. Make a sealed vessel from the yonim weed roots (4h) [Craft, even odds]
+  5. Make a lodestone needle from the omko moss husks (4h) [Intellect, even odds]
+  6. Grind the movu moss fronds on the yonim weed roots (3h) [Endurance, good odds]
+  7. Save
+  8. Save and quit
+> 6
+(Endurance roll 16: epic success)
+You make some powdered movu moss fronds: pigmented 9, insulating 7, scented 7.
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Material: aytoy pines veins (flammable 9, pigmented 9, toxic 9, numbing 9, oily 7), Material: amiy reeds veins (resonant 8, pigmented 8, fibrous 7, insulating 7, nutritious 7) and Food: basket of amiy reeds (+10 food, unknown). Take one thing, or nothing.
+  1. Take: [legendary] Material: aytoy pines veins (flammable 9, pigmented 9, toxic 9, numbing 9, oily 7)
+  2. Take: [epic] Material: amiy reeds veins (resonant 8, pigmented 8, fibrous 7, insulating 7, nutritious 7)
+  3. Take: [rare] Food: basket of amiy reeds (+10 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the aytoy pines veins, or leave it?
+
+[Your pack is full]
+You found: aytoy pines veins (flammable 9, pigmented 9, toxic 9, numbing 9, oily 7).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the aytoy pines veins here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  7. Take it, leave the powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  8. Save
+  9. Save and quit
+> 1
+You leave the aytoy pines veins where you found it.
+
+== CHOOSE ==
+[Day 5, hour 16 of 32, autumn, mild | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 55 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the aytoy pines, somewhere within 6h of where you think. The last place you were sure of was Awzoqo.
+  1. ↗ Go back to the hills (about 8h)
+  2. → Walk to Awzoqo (about 3h)
+  3. ↘ Go to the Miqi (about 2h)
+  4. → Go to the road (about 3h)
+  5. ↙ Enter the amay trees (about 22h)
+  6. ↘ Walk to Tachizim (about 36h)
+  7. ↑ Go deeper into the aytoy pines (about 12h)
+  8. ↓ Enter the tukow trees (about 6h)
+  9. ← Go deeper into the aytoy pines (about 5h)
+  10. ↖ Walk on that way (about 12h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Awzoqo]
+How do you go to Awzoqo?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for Awzoqo (walk).
+    0:00  East, across the forest (2h 31m). You see aytoy pines, qimay trees in fruit, amiy reeds, imta grass.
+    2:31  East, through Awzoqo (50m). You know where you are again: Awzoqo.
+    3:22  You stop in Awzoqo to eat and sleep. (6h)
+    9:22  You reach Awzoqo. In all, 9h 22m (3h 22m on foot, 6h resting). You had thought it would take about 3h.
+[Day 5, hour 25 of 32, autumn, cold | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 55 days left]
+The qimay trees are dark shapes around you. Night has fallen; you can barely see. The qimay trees have folded shut for the night. You are in Awzoqo, among tall blocks with lights on every floor. The Miqi murmurs beside you. You are on a worn road. Broken glass and a crushed tin lie in the grass, left by somebody from Awzoqo. Far off, the lights of a town pulse slowly, like breathing. You can make out nothing further from here.
+
+== SOLVE ==
+[Awzoqo]
+What do you do here?
+  1. Talk to the villagers
+  2. Go to the market
+  3. Gather qimay trees
+  4. Work on what you carry
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Awzoqo]
+The villagers of Awzoqo eye the stranger.
+  1. Ask Yimomqo, the mayor, about what is wrong (3h) [Presence, even odds]
+  2. Ask Tukiy, the pilot, about what is wrong (3h) [Empathy, poor odds]
+  3. Ask Uwtuna, the dealer, about what is wrong (3h) [Empathy, poor odds]
+  4. Ask for news (3h) [Presence, even odds]
+  5. Listen in the square (3h) [Hearing, poor odds]
+  6. Save
+  7. Save and quit
+> 1
+(Presence roll 4: failure)
+Yimomqo hears you out, then turns back to their work.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Food: bundle of qimay trees (+8 food, unknown), Discovery: whether the qimay trees are safe to eat and Material: qimay trees roots (scented 8, absorbent 7, pigmented 7, toxic 7, hard 6). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of qimay trees (+8 food, unknown)
+  2. Take: [common] Discovery: whether the qimay trees are safe to eat
+  3. Take: [common] Material: qimay trees roots (scented 8, absorbent 7, pigmented 7, toxic 7, hard 6)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the qimay trees roots, or leave it?
+
+[Your pack is full]
+You found: qimay trees roots (scented 8, absorbent 7, pigmented 7, toxic 7, hard 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the qimay trees roots here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  7. Take it, leave the powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  8. Save
+  9. Save and quit
+> 1
+You leave the qimay trees roots where you found it.
+
+== CHOOSE ==
+[Day 5, hour 28 of 32, autumn, cold | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 54 days left]
+Around you, nothing has changed. The far sun Odshee rises: a point of light too bright to look at. It is night, but the far sun Odshee is up: the land lies in a amber half-light. The qimay trees are half-open under the grey light.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  1. ← Go back to the aytoy pines (about 6h)
+  2. ↘ Walk to Tachizim (about 62h)
+  3. ↑ Walk on that way (about 5h)
+  4. ↗ Walk on that way (about 12h)
+  5. → Walk on that way (about 10h)
+  6. ↓ Walk on that way (about 3.5h)
+  7. ↙ Walk on that way (about 7h)
+  8. ↖ Walk on that way (about 5h)
+  9. ↓ Follow the road south (about 1.5h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  Southwest, across the forest, wading the Miqi (3h 34m). You lose sight of anything you know: you are no longer sure where you are. You see tukow trees, aytoy pines, amiy reeds, imta grass.
+    3:34  You stop: a blast stops you. In all, 3h 34m.
+[Day 6, hour 0 of 32, autumn, cold | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 54 days left]
+You stand among tukow trees. Between them grow amiy reeds. It is night, but the far sun Odshee is up: the land lies in a amber half-light. The tukow trees are half-open under the grey light. The Miqi murmurs beside you. Something small and quick flies over you, turns, and comes back for a second look. Around you, a village of the Kuqoqu stands to the northeast, and pilgrims of the Kuqoqu are walking in single file to the east.
+
+== SOLVE ==
+[A blast]
+A boom rolls over you; to one side a works has blown open, steam and screams coming out of it.
+  1. Run to help [Courage, poor odds]
+  2. Keep away [Calm, poor odds]
+  3. Save
+  4. Save and quit
+> 2
+(Calm roll 9: failure)
+You keep away from it, and walk on with the smoke behind you.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the tukow trees are safe to eat, Food: handful of tukow trees (+3 food, unknown) and Material: tukow trees roots (pigmented 6, flammable 5, buoyant 5, brittle 5, nutritious 5). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the tukow trees are safe to eat
+  2. Take: [common] Food: handful of tukow trees (+3 food, unknown)
+  3. Take: [common] Material: tukow trees roots (pigmented 6, flammable 5, buoyant 5, brittle 5, nutritious 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the tukow trees roots, or leave it?
+
+[Your pack is full]
+You found: tukow trees roots (pigmented 6, flammable 5, buoyant 5, brittle 5, nutritious 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tukow trees roots here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  7. Take it, leave the powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  8. Save
+  9. Save and quit
+> 1
+You leave the tukow trees roots where you found it.
+
+== CHOOSE ==
+[Day 6, hour 0 of 32, autumn, cold | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the tukow trees, somewhere within 2h of where you think. The last place you were sure of was Awzoqo.
+  1. ↗ Go back to Awzoqo (about 1h)
+  2. ↘ Walk to Tachizim (about 60h)
+  3. ↑ Walk on that way (about 5h)
+  4. → Walk on that way (about 3h)
+  5. ↓ Walk on that way (about 2.5h)
+  6. ↙ Walk on that way (about 6h)
+  7. ← Walk on that way (about 3.5h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the south (walk).
+    0:00  South, across the forest (2h 31m). You see tukow trees, qimay trees in fruit, amiy reeds, mowaw moss.
+    2:31  South, across the forest (3h 30m).
+    6:01  You reach the land to the south. In all, 6h 01m. You had thought it would take about 2.5h.
+[Day 6, hour 6 of 32, autumn, cold | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 54 days left]
+You stand among tukow trees. Between them grow amiy reeds. Nearby, a winding river winds to the northwest.
+
+== SOLVE ==
+[Tukow trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather tukow trees
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the yonim weed roots and the chiwi lichen veins (5h) [Intellect, even odds]
+  2. Make a bedroll from the omko moss husks (4h) [Craft, even odds]
+  3. Make walking boots from the yonim weed roots and the omko moss husks (5h) [Craft, even odds]
+  4. Make a sealed vessel from the yonim weed roots (4h) [Craft, even odds]
+  5. Make a lodestone needle from the omko moss husks (4h) [Intellect, even odds]
+  6. Grind the powdered movu moss fronds on the yonim weed roots (3h) [Endurance, good odds]
+  7. Save
+  8. Save and quit
+> 6
+(Endurance roll 19: epic success)
+You make some powdered powdered movu moss fronds: pigmented 9, insulating 7, scented 7.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: sack of amiy reeds (+14 food, unknown), Food: sack of tukow trees (+10 food, unknown) and Material: tukow trees roots (pigmented 7, flammable 6, buoyant 6, brittle 6, nutritious 6). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of amiy reeds (+14 food, unknown)
+  2. Take: [epic] Food: sack of tukow trees (+10 food, unknown)
+  3. Take: [rare] Material: tukow trees roots (pigmented 7, flammable 6, buoyant 6, brittle 6, nutritious 6)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the tukow trees roots, or leave it?
+
+[Your pack is full]
+You found: tukow trees roots (pigmented 7, flammable 6, buoyant 6, brittle 6, nutritious 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tukow trees roots here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  7. Take it, leave the powdered powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  8. Save
+  9. Save and quit
+> 1
+You leave the tukow trees roots where you found it.
+
+== CHOOSE ==
+[Day 6, hour 9 of 32, autumn, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 54 days left]
+Around you, nothing has changed. The ember-red sun Iqopoi is rising, and the rose sky burns at the edges.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the tukow trees, somewhere within 6h of where you think. The last place you were sure of was Awzoqo.
+  1. ↑ Go back to the tukow trees (about 3h)
+  2. ↖ Go to the Miqi (about 3.5h)
+  3. ↑ Walk to Awzoqo (about 3.5h)
+  4. → Walk to Tachizim (about 2 days)
+  5. ↗ Walk on that way (about 5h)
+  6. ↘ Walk on that way (about 9h)
+  7. ↓ Walk on that way (about 5h)
+  8. ↙ Walk on that way (about 5h)
+  9. ← Walk on that way (about 3h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 3.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the west (hunt).
+    0:00  West, across the forest (2h 31m). You see 4 chis, tukow trees, aytoy pines, amiy reeds, imta grass.
+    2:31  You stop: you see game near the way and go after it. In all, 2h 31m.
+[Day 6, hour 12 of 32, winter, mild | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 54 days left]
+You walk under a roof of tukow trees. Here and there you see amiy reeds. Ember-red light from Iqopoi lies over everything. It is winter. The tukow trees have opened wide to the light. A mast stands in the forest, blinking to itself. Nearby, more tukow trees spread to the east and the west, a wood of aytoy pines lies to the north, and a winding river flows to the north. A short walk away, a village of the Kuqoqu waits to the northeast, iytay trees spread to the southwest, and a wood of amay trees stretches to the west. Also, banded hills rise to the northeast, and a straight paved road leads away to the northeast.
+
+== SOLVE ==
+[The chi]
+The chi has not seen you yet.
+  1. Stalk it (3h) [Stealth, a bait, even odds]
+  2. Run it down (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 20: epic success)
+You bring down the chi.
+
+== LOOT ==
+[Find: rare]
+What is left of the chi. You find Discovery: whether the amiy reeds are safe to eat, Material: four-legged skitterer hide (waterproof 6, soft 3) and Food: bundle of chi meat (+6 food). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the amiy reeds are safe to eat
+  2. Take: [rare] Material: four-legged skitterer hide (waterproof 6, soft 3)
+  3. Take: [uncommon] Food: bundle of chi meat (+6 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the bundle of chi meat.
+
+== CHOOSE ==
+[Day 6, hour 15 of 32, winter, mild | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the tukow trees, somewhere within 6h of where you think. The last place you were sure of was Awzoqo.
+  1. → Go back to the tukow trees (about 1.5h)
+  2. ↗ Walk to Awzoqo (about 5h)
+  3. ↑ Go to the Miqi (about 3h)
+  4. ↗ Go to the road (about 4h)
+  5. ↗ Reach the hills (about 8h)
+  6. ← Enter the amay trees (about 11h)
+  7. ↙ Enter the iytay trees (about 11h)
+  8. → Walk to Tachizim (about 3 days)
+  9. ↘ Walk on that way (about 4h)
+  10. ↓ Walk on that way (about 3h)
+  11. ↖ Walk on that way (about 5h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 10
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the south (rush).
+    0:00  South, across the forest (1h 46m).
+    1:46  You stop: a watching machine stops you. In all, 1h 46m.
+[Day 6, hour 17 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 54 days left]
+Tukow trees crowd around you. Here and there you see amiy reeds. The ember-red sun Iqopoi is a smear behind the clouds. A thick fog swallows the land. The tukow trees are half-open under the grey light. Far to the northeast, pylons stride across the land toward Awzoqo, their wires singing. Nearby, a river runs to the northwest.
+
+== SOLVE ==
+[A watching machine]
+Something small hums down out of the sky and hangs in the air in front of you, turning a glass eye.
+  1. Stand still and let it look [Calm, poor odds]
+  2. Get under cover [Stealth, poor odds]
+  3. Save
+  4. Save and quit
+> 2
+(Stealth roll 19: success)
+You keep under cover until it gives up.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of tukow trees (+7 food, unknown), Food: basket of amiy reeds (+10 food, unknown) and Food: bundle of tukow trees (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of tukow trees (+7 food, unknown)
+  2. Take: [rare] Food: basket of amiy reeds (+10 food, unknown)
+  3. Take: [uncommon] Food: bundle of tukow trees (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 6, hour 17 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the tukow trees, somewhere within 8h of where you think. The last place you were sure of was Awzoqo.
+  1. ↑ Go back to the tukow trees (about 3.5h)
+  2. ↖ Go to the Miqi (about 2.5h)
+  3. ↗ Walk to Awzoqo (about 5h)
+  4. → Walk to Tachizim (about 2 days)
+  5. ↘ Walk on that way (about 6h)
+  6. ↓ Walk on that way (about 5h)
+  7. ↙ Walk on that way (about 11h)
+  8. ← Walk on that way (about 2.5h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 5/6 | fed, rested | Health 19]
+In your pack:
+  - plain coil of rope (+19% on steep climbs)
+  - yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  - omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  - movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  - chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  - bundle of movu moss (+6 food)
+  - basket of movu moss (+10 food)
+  - sack of shakim flowers (+10 food)
+  - bundle of shakim flowers (+5 food)
+  - powdered powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  - bundle of chi meat (+6 food)
+  1. Eat the bundle of movu moss
+  2. Eat the basket of movu moss
+  3. Eat the sack of shakim flowers
+  4. Eat the bundle of shakim flowers
+  5. Eat the bundle of chi meat
+  6. Throw away the plain coil of rope
+  7. Throw away the yonim weed roots
+  8. Throw away the omko moss husks
+  9. Throw away the movu moss fronds
+  10. Throw away the chiwi lichen veins
+  11. Throw away the bundle of movu moss
+  12. Throw away the basket of movu moss
+  13. Throw away the sack of shakim flowers
+  14. Throw away the bundle of shakim flowers
+  15. Throw away the powdered powdered movu moss fronds
+  16. Throw away the bundle of chi meat
+  17. Close the pack
+  18. Save
+  19. Save and quit
+> 5
+You eat the bundle of chi meat.
+
+[Pack 6/6, food bag 4/6 | fed, rested | Health 19]
+In your pack:
+  - plain coil of rope (+19% on steep climbs)
+  - yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  - omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  - movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  - chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  - bundle of movu moss (+6 food)
+  - basket of movu moss (+10 food)
+  - sack of shakim flowers (+10 food)
+  - bundle of shakim flowers (+5 food)
+  - powdered powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  1. Eat the bundle of movu moss
+  2. Eat the basket of movu moss
+  3. Eat the sack of shakim flowers
+  4. Eat the bundle of shakim flowers
+  5. Throw away the plain coil of rope
+  6. Throw away the yonim weed roots
+  7. Throw away the omko moss husks
+  8. Throw away the movu moss fronds
+  9. Throw away the chiwi lichen veins
+  10. Throw away the bundle of movu moss
+  11. Throw away the basket of movu moss
+  12. Throw away the sack of shakim flowers
+  13. Throw away the bundle of shakim flowers
+  14. Throw away the powdered powdered movu moss fronds
+  15. Close the pack
+  16. Save
+  17. Save and quit
+> 15
+
+== CHOOSE ==
+[Day 6, hour 17 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the tukow trees, somewhere within 8h of where you think. The last place you were sure of was Awzoqo.
+  1. ↑ Go back to the tukow trees (about 3.5h)
+  2. ↖ Go to the Miqi (about 2.5h)
+  3. ↗ Walk to Awzoqo (about 5h)
+  4. → Walk to Tachizim (about 2 days)
+  5. ↘ Walk on that way (about 6h)
+  6. ↓ Walk on that way (about 5h)
+  7. ↙ Walk on that way (about 11h)
+  8. ← Walk on that way (about 2.5h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the tukow trees]
+How do you go to the tukow trees?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3.5h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the tukow trees (stroll).
+    0:00  North, across the forest (3h 17m). You see tukow trees, aytoy pines, amiy reeds, imta grass.
+    3:17  You reach the tukow trees. In all, 3h 17m. You had thought it would take about 5h.
+[Day 6, hour 20 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 53 days left]
+You stand among tukow trees. Between them grow amiy reeds. Far to the northeast, pylons stride across the land toward Awzoqo, their wires singing. Around you, a winding river flows to the north.
+
+== SOLVE ==
+[Tukow trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather tukow trees
+  3. Gather amiy reeds
+  4. Save
+  5. Save and quit
+> 2
+
+== SOLVE ==
+[The tukow trees]
+You look the tukow trees over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 14: success)
+Your pack is full: keep the tukow trees roots, or leave it?
+You are getting tired.
+
+[Your pack is full]
+You found: tukow trees roots (pigmented 6, flammable 5, buoyant 5, brittle 5, nutritious 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tukow trees roots here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  7. Take it, leave the powdered powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  8. Save
+  9. Save and quit
+> 1
+You leave the tukow trees roots where you found it.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: amiy reeds veins (resonant 8, pigmented 8, fibrous 7, insulating 7, nutritious 7), Food: bundle of amiy reeds (+6 food, unknown) and Food: handful of amiy reeds (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Material: amiy reeds veins (resonant 8, pigmented 8, fibrous 7, insulating 7, nutritious 7)
+  2. Take: [uncommon] Food: bundle of amiy reeds (+6 food, unknown)
+  3. Take: [common] Food: handful of amiy reeds (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the amiy reeds veins, or leave it?
+
+[Your pack is full]
+You found: amiy reeds veins (resonant 8, pigmented 8, fibrous 7, insulating 7, nutritious 7).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the amiy reeds veins here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  7. Take it, leave the powdered powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  8. Save
+  9. Save and quit
+> 1
+You leave the amiy reeds veins where you found it.
+
+== CHOOSE ==
+[Day 6, hour 23 of 32, winter, cold | Vuchuy | Health 19/19 | Attention 4/4 | fed, tired | 53 days left]
+Around you, nothing has changed. The ember-red sun Iqopoi is setting, and the rose sky burns at the edges.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the tukow trees, somewhere within 10h of where you think. The last place you were sure of was Awzoqo.
+  1. ↓ Go back to the tukow trees (about 1.5h)
+  2. ↑ Go to the Miqi (about 3h)
+  3. ↗ Walk to Awzoqo (about 5h)
+  4. → Walk to Tachizim (about 4 days)
+  5. ↘ Walk on that way (about 3h)
+  6. ↙ Walk on that way (about 9h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to Tachizim]
+How do you go to Tachizim?
+  1. Rush (about 2 days): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4 days): as you always do
+  3. Stroll (about 5 days): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5 days): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4 days): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for Tachizim (walk).
+    0:00  East, across the forest (2h 31m). You see tukow trees, qimay trees, amiy reeds, mowaw moss died back.
+    2:31  East, across the forest (2h 31m).
+    5:02  Northeast, along the road through the forest (2h 07m). You know where you are again: the road.
+    7:10  Spent, you lie down under the trees and sleep 9 hours. (9h)
+   16:10  Southeast, along the road through the forest (2h 07m).
+   18:17  Southeast, along the road through the forest (2h 07m). You see 7 six-legged crawlers.
+   20:24  You stop: a fallen wire stops you. In all, 20h 24m (11h 24m on foot, 9h resting).
+[Day 7, hour 11 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 52 days left]
+Tukow trees crowd around you. Here and there you see imshi fungi. The ember-red sun Iqopoi hangs in a rose sky. The tukow trees have opened wide to the light. A road runs under your feet. Something flies over Umwuzoy to the east, too fast and too straight for a bird. Something small and quick flies over you, turns, and comes back for a second look. Around you, more tukow trees stretch to the south and the west, a wood of uwshu spires lies to the southwest, and a umay is pacing slowly to the southwest.
+
+== SOLVE ==
+[A fallen wire]
+A wire has come down across the way, writhing a little and humming, sparks where it touches wet ground.
+  1. Step over it [Agility, even odds]
+  2. Find a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Perception roll 15: success)
+You find a way round.
+
+== LOOT ==
+[Find: rare]
+By the side of the way lies something. You find Food: basket of imshi fungi (+10 food, unknown), Food: bundle of imshi fungi (+6 food, unknown) and Discovery: whether the imshi fungi are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of imshi fungi (+10 food, unknown)
+  2. Take: [uncommon] Food: bundle of imshi fungi (+6 food, unknown)
+  3. Take: [uncommon] Discovery: whether the imshi fungi are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 7, hour 11 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 52 days left]
+Word on the road (day 9): The last spring by Imchikum runs thin. The trouble has grown: its ways are harder now.
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  1. ← Go back to the tukow trees (about 14h)
+  2. ↙ Enter the uwshu spires (about 9h)
+  3. ↖ Walk to Awzoqo (about 4h)
+  4. → Walk to Tachizim (about 54h)
+  5. ↑ Walk on that way (about 4h)
+  6. ↗ Walk on that way (about 8h)
+  7. ↘ Walk on that way (about 7h)
+  8. ↓ Go deeper into the tukow trees (about 5h)
+  9. ↖ Follow the road northwest by the way you know (1h)
+  10. → Follow the road east (about 1h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the uwshu spires]
+How do you go to the uwshu spires?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the uwshu spires (walk).
+    0:00  South, across the forest (2h 31m). You see 7 umays, tukow trees, uwshu spires, imshi fungi died back, shachu grass.
+    2:31  Southwest, across the jungle (5h 05m). You lose sight of anything you know: you are no longer sure where you are. Your stomach growls. You need to eat soon. On the way you eat the bundle of movu moss. (+6 food) You see 4 chis.
+    7:37  You reach the uwshu spires. In all, 7h 37m. You had thought it would take about 9h.
+[Day 7, hour 19 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 52 days left]
+You walk under a roof of uwshu spires. Here and there you see imshi fungi. The rose sky is hidden behind cloud. A thick fog swallows the land. The uwshu spires are half-open under the grey light. Something flies over Amiwsha to the south, too fast and too straight for a bird. A mast stands in the jungle, blinking to itself. Nothing else stands out.
+
+== SOLVE ==
+[Uwshu spires]
+What do you do here?
+  1. Work on what you carry
+  2. Gather uwshu spires
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the yonim weed roots and the chiwi lichen veins (5h) [Intellect, even odds]
+  2. Make a bedroll from the omko moss husks (4h) [Craft, even odds]
+  3. Make walking boots from the yonim weed roots and the omko moss husks (5h) [Craft, even odds]
+  4. Make a sealed vessel from the yonim weed roots (4h) [Craft, even odds]
+  5. Make a lodestone needle from the omko moss husks (4h) [Intellect, even odds]
+  6. Grind the powdered powdered movu moss fronds on the yonim weed roots (3h) [Endurance, good odds]
+  7. Save
+  8. Save and quit
+> 6
+(Endurance roll 16: epic success)
+You make some powdered powdered powdered movu moss fronds: pigmented 9, insulating 7, scented 7.
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Material: imshi fungi roots (fermentable 9, toxic 9, magnetic 8, waterproof 7, oily 6), Discovery: whether the uwshu spires are safe to eat and Material: imshi fungi roots (fermentable 8, toxic 8, magnetic 7, waterproof 6, oily 5). Take one thing, or nothing.
+  1. Take: [legendary] Material: imshi fungi roots (fermentable 9, toxic 9, magnetic 8, waterproof 7, oily 6)
+  2. Take: [epic] Discovery: whether the uwshu spires are safe to eat
+  3. Take: [epic] Material: imshi fungi roots (fermentable 8, toxic 8, magnetic 7, waterproof 6, oily 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the imshi fungi roots, or leave it?
+
+[Your pack is full]
+You found: imshi fungi roots (fermentable 9, toxic 9, magnetic 8, waterproof 7, oily 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the imshi fungi roots here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  7. Take it, leave the powdered powdered powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  8. Save
+  9. Save and quit
+> 1
+You leave the imshi fungi roots where you found it.
+
+== CHOOSE ==
+[Day 7, hour 22 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 52 days left]
+Around you, nothing has changed. The ember-red sun Iqopoi is setting, and the rose sky burns at the edges.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the uwshu spires, somewhere within 2h of where you think. The last place you were sure of was the qimay trees (southwest of your lander).
+  1. ↗ Go back to the tukow trees (about 3.5h)
+  2. ↑ Walk to Awzoqo (about 8h)
+  3. → Walk to Tachizim (about 44h)
+  4. ↘ Walk on that way (about 7h)
+  5. ↓ Walk on that way (about 3.5h)
+  6. ↙ Walk on that way (about 7h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 10h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southwest (walk).
+    0:00  West, across the jungle (3h 36m). You see imwo reeds, uwshu spires, imshi fungi died back, ammu flowers. You cross rows of small six-toed prints and dung heaps at the edge of its ground: the ground of umays.
+    3:36  Southwest, along the road through the jungle (2h 07m). You know where you are again: the road.
+    5:43  South, across the mangrove (5h 38m).
+   11:21  You reach the land to the southwest. In all, 11h 21m. You had thought it would take about 7h.
+[Day 8, hour 1 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 52 days left]
+Tukow trees crowd around you, their roots arched in salt water. Here and there you see shu weed. It is night, but the far sun Odshee is up: the land lies in a amber half-light. The tukow trees have folded shut for the night. A mast stands in the mangrove, blinking to itself. Nothing else stands out.
+You are getting tired.
+
+== SOLVE ==
+[Tukow trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather tukow trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the yonim weed roots and the chiwi lichen veins (5h) [Intellect, even odds]
+  2. Make a bedroll from the omko moss husks (4h) [Craft, even odds]
+  3. Make walking boots from the yonim weed roots and the omko moss husks (5h) [Craft, even odds]
+  4. Make a sealed vessel from the yonim weed roots (4h) [Craft, even odds]
+  5. Make a lodestone needle from the omko moss husks (4h) [Intellect, even odds]
+  6. Grind the powdered powdered powdered movu moss fronds on the yonim weed roots (3h) [Endurance, good odds]
+  7. Save
+  8. Save and quit
+> 6
+(Endurance roll 1: failure)
+It does not come out right; you put the pieces back in your pack.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of tukow trees (+3 food, unknown), Discovery: whether the tukow trees are safe to eat and Material: tukow trees roots (pigmented 6, flammable 5, buoyant 5, brittle 5, nutritious 5). Take one thing, or nothing.
+  1. Take: [common] Food: handful of tukow trees (+3 food, unknown)
+  2. Take: [common] Discovery: whether the tukow trees are safe to eat
+  3. Take: [common] Material: tukow trees roots (pigmented 6, flammable 5, buoyant 5, brittle 5, nutritious 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the tukow trees roots, or leave it?
+
+[Your pack is full]
+You found: tukow trees roots (pigmented 6, flammable 5, buoyant 5, brittle 5, nutritious 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tukow trees roots here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  7. Take it, leave the powdered powdered powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  8. Save
+  9. Save and quit
+> 1
+You leave the tukow trees roots where you found it.
+
+== CHOOSE ==
+[Day 8, hour 4 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, tired | 51 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+  1. ↗ Go back to the uwshu spires (about 6h)
+  2. ↑ Walk to Awzoqo (about 18h)
+  3. → Walk to Tachizim (about 56h)
+  4. ↘ Walk on that way (about 7h)
+  5. ↓ Walk on that way (about 3.5h)
+  6. ← Walk on that way (about 8h)
+  7. ↖ Walk on that way (about 5h)
+  8. ⟲ Look around again (1h, 1 attention, 4 left)
+  9. Open your pack
+  10. Read your encyclopedia
+  11. Check yourself and your journal
+  12. Save
+  13. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the west (rush).
+    0:00  Northwest, along the road through the jungle (1h 04m).
+    1:04  West, along the road through the mangrove (1h 03m).
+    2:07  South, across the mangrove (3h 56m). You lose sight of anything you know: you are no longer sure where you are. Your stomach growls. You need to eat soon. You are exhausted. Every step is an effort. On the way you eat the bundle of shakim flowers. (+5 food)
+    6:03  You reach the land to the west. In all, 6h 03m. You had thought it would take about 6h.
+[Day 8, hour 10 of 32, winter, mild | Vuchuy | Health 19/19 | Attention 4/3 | fed, exhausted | 51 days left]
+You walk under a roof of tukow trees, their roots arched in salt water. Between them grow shu weed. The ember-red sun Iqopoi is rising, and the rose sky burns at the edges. The tukow trees are half-open under the grey light. Far to the southwest, pylons stride across the land toward Imchikum, their wires singing. A thin light crosses the sky in a straight line and is gone. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Tukow trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather tukow trees
+  3. Gather shu weed
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the yonim weed roots and the chiwi lichen veins (5h) [Intellect, even odds]
+  2. Make a bedroll from the omko moss husks (4h) [Craft, even odds]
+  3. Make walking boots from the yonim weed roots and the omko moss husks (5h) [Craft, even odds]
+  4. Make a sealed vessel from the yonim weed roots (4h) [Craft, even odds]
+  5. Make a lodestone needle from the omko moss husks (4h) [Intellect, even odds]
+  6. Grind the powdered powdered powdered movu moss fronds on the yonim weed roots (3h) [Endurance, good odds]
+  7. Save
+  8. Save and quit
+> 6
+(Endurance roll 15: epic success)
+You make some powdered powdered powdered powdered movu moss fronds: pigmented 9, insulating 7, scented 7.
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Discovery: whether the shu weed are safe to eat, Material: tukow trees roots (pigmented 7, flammable 6, buoyant 6, brittle 6, nutritious 6) and Discovery: whether the tukow trees are safe to eat. Take one thing, or nothing.
+  1. Take: [legendary] Discovery: whether the shu weed are safe to eat
+  2. Take: [epic] Material: tukow trees roots (pigmented 7, flammable 6, buoyant 6, brittle 6, nutritious 6)
+  3. Take: [epic] Discovery: whether the tukow trees are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the tukow trees roots, or leave it?
+
+[Your pack is full]
+You found: tukow trees roots (pigmented 7, flammable 6, buoyant 6, brittle 6, nutritious 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tukow trees roots here
+  2. Take it, leave the plain coil of rope (+19% on steep climbs)
+  3. Take it, leave the yonim weed roots (pigmented 7, nutritious 7, waterproof 6, hard 5, healing 5)
+  4. Take it, leave the omko moss husks (absorbent 6, soft 6, insulating 6, magnetic 6, buoyant 5)
+  5. Take it, leave the movu moss fronds (pigmented 8, insulating 6, scented 6, sweet 6, nutritious 6)
+  6. Take it, leave the chiwi lichen veins (sweet 7, flammable 5, brittle 5, pigmented 5, scented 5)
+  7. Take it, leave the powdered powdered powdered powdered movu moss fronds (pigmented 9, insulating 7, scented 7, sweet 7, nutritious 7)
+  8. Save
+  9. Save and quit
+> 1
+You leave the tukow trees roots where you found it.
+
+== CHOOSE ==
+[Day 8, hour 13 of 32, winter, mild | Vuchuy | Health 19/19 | Attention 4/3 | fed, exhausted | 51 days left]
+Around you, nothing has changed. The rose sky is hidden behind cloud.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (somewhere to the southwest of the sha palms; you do not know where). Ways: Taste a little of each, and wait [Smell, easy].
+You are not sure where you are: the tukow trees, somewhere within 2h of where you think. The last place you were sure of was the tukow trees (southwest of your lander).
+  1. → Go back to the tukow trees (about 5h)
+  2. ↑ Walk to Awzoqo (about 14h)
+  3. → Walk to Tachizim (about 64h)
+  4. ↗ Walk on that way (about 6h)
+  5. ← Walk on that way (about 8h)
+  6. ↖ Walk on that way (about 5h)
+  7. ⟲ Look around again (1h, 1 attention, 4 left)
+  8. Open your pack
+  9. Read your encyclopedia
+  10. Check yourself and your journal
+  11. Save
+  12. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northwest (walk).
+    0:00  Northwest, along the road through the mangrove (1h 32m). You know where you are again: the road. You see 4 chis, tukow trees, iytay trees, shu weed, iyvoy reeds.
+    1:32  Spent, you lie down under the trees and sleep 10 hours. (10h)
+   11:32  Northwest, across the mangrove (7h 57m).
+   19:29  You reach the land to the northwest. In all, 19h 29m (9h 29m on foot, 10h resting). You had thought it would take about 5h.
+[Day 9, hour 0 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 50 days left]
+You stand among tukow trees, their roots arched in salt water. Here and there you see shu weed. It is night, but the far sun Odshee is up: the land lies in a amber half-light. A pylon stands over you, humming; the air smells sharp beneath it. You can make out nothing further from here.
+
+== SOLVE ==
+[Tukow trees]
+What do you do here?
+  1. Find out which plants are safe
+  2. Gather tukow trees
+  3. Work on what you carry
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 7: neutral)
+Too hungry to wait, you eat some tukow trees. They stay down.
+(+3 food)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: tukow trees roots (pigmented 6, flammable 5, buoyant 5, brittle 5, nutritious 5) and Food: handful of tukow trees (+3 food). Take one thing, or nothing.
+  1. Take: [common] Material: tukow trees roots (pigmented 6, flammable 5, buoyant 5, brittle 5, nutritious 5)
+  2. Take: [common] Food: handful of tukow trees (+3 food)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 2
+You take the handful of tukow trees.
+
+== CHOOSE ==
+[Day 9, hour 2 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 50 days left]
+Around you, nothing has changed.
+GOAL: Bring water to Imchikum through the dry season.
+  Find out which plants are safe, to find the springs the animals know (the tukow trees, to the north). Ways: Taste a little of each, and wait [Smell, easy].
+  1. ↘ Go back to the tukow trees (about 6h)
+  2. ↑ Go to the tukow trees (about 3.5h)
+  3. ↗ Walk to Awzoqo (about 14h)
+  4. → Walk to Tachizim (about 3 days)
+  5. ↓ Walk on that way (about 6h)
+  6. ↙ Walk on that way (about 14h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 8h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the south (stroll).
+    0:00  Southeast, along the road through the mangrove (1h 33m). You pick tukow trees as you go, and eat. You see tukow trees, iytay trees, shu weed, iyvoy reeds.
+    1:33  Southwest, along the road through the mangrove (2h 45m). You pick tukow trees as you go, and eat. You note a village to the south.
+    4:18  You reach the land to the south. In all, 4h 18m. You had thought it would take about 7h.
+[Day 9, hour 6 of 32, winter, cool | Vuchuy | Health 19/19 | Attention 4/4 | fed, rested | 50 days left]
+You stand among tukow trees, their roots arched in salt water. Here and there you see shu weed. It is night, but the far sun Odshee is up: the land lies in a amber half-light. The tukow trees have folded shut for the night. A road runs under your feet. Nearby, a village of the Kuqoqu waits to the south.
+
+== SOLVE ==
+[Tukow trees]
+What do you do here?
+  1. Bring water to Imchikum through the dry season
+  2. Gather tukow trees
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Bring water to Imchikum through the dry season]
+The far sun has come round again, and Imchikum has had no rain since. It is worse than when you landed. Not yet: Find the springs the animals know: first: find out which plants are safe.
+  1. Carry water in from the hills with the yonim weed roots (4h, very hard, minor) [Endurance, even odds]
+  2. Try it anyway: carry water in from the hills (4h, very hard, minor) [Endurance, poor odds]
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 1
+(Endurance roll 13: success)
+It is done.
+
+== THE END ==
+Water reaches Imchikum before the last cistern dries. The Kuqoqu drink, and then they wash.
+They will call you Provider of Imchikum from now on. The title stays with this body: it helps with finding food, more on this planet, most among the people who gave it.
+Your journey on this planet is over.
+DONE saga level 3 closed [] ending mended title Provider of place:18,56Imchikum over True day 9
+
+=== Encyclopedia at the end of the run ===
+* Amay trees: Knobbled silver web-trees; their seed-heads are covered in fine, stinging hairs. Grows in: forest, jungle, taiga.
+* Amiy reeds: Hairy indigo feather-reeds; their veins whistle in the wind. Grows in: forest, jungle.
+* Ammu flowers: Glassy rust-red cup-flowers; their husks click softly against each other. Grows in: jungle, savanna, taiga.
+* Amqa lichen: Velvety black lichen plates; their pods chime when they knock together. Grows in: hills, mountain.
+* Awiw weed: Rubbery black ribbon-weed; their edges steam faintly in the cold. Grows in: forest, taiga.
+* Awmu: A medium thick-necked strider with a blubber hide; wary; active by day. Of the wrapped: Its kin walked the first shores when the first bodies grew; its world is cold for its blood, so its kind is round and thickly wrapped.
+* Awuw pines: Spongy black knot-pines; their veins spark when you brush them. Grows in: forest, mangrove.
+* Awzoqo: Awzoqo is louder than any town you have seen: machines in every yard, wires overhead, a tram ringing its bell down the street. Most faces here are Kuqoqu: hulking and slow-moving, in suits with wires sewn in the seams. A village of the Kuqoqu, founded in year 225.
+* Aytoy pines: Papery indigo knot-pines; their veins are covered in fine, stinging hairs. Grows in: forest, savanna.
+* Aywom plants: Scaled indigo bottle-plants; their caps shed a glittering dust. Grows in: hills. Seen in fruit in autumn.
+* Chi: A small four-legged skitterer with striped hide; skittish; active by day. Of the runners: Its kin walked the first shores when life first came ashore; the air is rich, so its kind burns fast, runs fast and hunts.
+* Chiwi lichen: Brittle black rock-blisters; their veins ooze a sweet-smelling resin. Grows in: hills, mountain, peak.
+* Imaw fungi: Rubbery black button-fungi; their fronds crawl with tiny six-legged things. Grows in: grassland, hills, swamp.
+* Imno sponges: Brittle violet pillar-sponges; their fronds click softly against each other. Grows in: taiga.
+* Imshi fungi: Slick copper button-fungi; their roots turn slowly to follow you. Grows in: forest, jungle, tundra. Seen died back in winter.
+* Imta grass: Spongy violet filaments; their edges leak a bright, sticky sap. Grows in: forest, grassland.
+* Imwo reeds: Waxy indigo giant glass reeds; their seed-heads curl away from your hand. Grows in: forest, jungle, savanna.
+* Iytay trees: Waxy black rib-trees; their pods steam faintly in the cold. Grows in: forest, mangrove.
+* Iyvoy reeds: Brittle black bladder-reeds; their seed-heads crawl with tiny six-legged things. Grows in: mangrove, swamp.
+* Komi ferns: Glassy gold frost-ferns; their husks steam faintly in the cold. Grows in: badlands, hills.
+* Mimay grass: Spongy pale green hair-grass; their caps click softly against each other. Grows in: jungle, taiga.
+* Movu moss: Papery indigo vein-moss; their fronds ooze a sweet-smelling resin. Grows in: mountain, peak. Seen in fruit in autumn. Good to eat.
+* Mowaw moss: Velvety rust-red moss-tufts; their caps glow faintly in the shade. Grows in: forest, hills. Seen died back in winter.
+* Omko moss: Spongy violet crust-moss; their husks turn slowly to follow you. Grows in: mountain.
+* Omwu: A small four-legged flitter with a blubber hide; wary; active by day. Of the wrapped: Its kin walked the first shores when the first bodies grew; its world is cold for its blood, so its kind is round and thickly wrapped.
+* Qimay trees: Spongy violet spiral trunks; their roots smell of hot metal. Grows in: forest, savanna. Seen in fruit in autumn.
+* Sha palms: Velvety violet bladder-palms; their veins crawl with tiny six-legged things. Grows in: forest.
+* Shachu grass: Hairy indigo filaments; their veins chime when they knock together. Grows in: forest, taiga.
+* Shakim flowers: Rubbery pink cup-flowers; their spines split open to show seeds like eyes. Grows in: grassland, hills, swamp. Good to eat.
+* Shu weed: Brittle black drift-weed; their seed-heads shiver at loud sounds. Grows in: mangrove, swamp.
+* Shuvum lichen: Velvety rust-red glass-lichen; their pods split open to show seeds like eyes. Grows in: badlands, mountain, peak.
+* The air of Kazuyvum: It smells of ozone; there is a whistling in the air.
+* Tukow trees: Papery indigo lantern-trees; their roots drip a slow, silver water. Grows in: forest, mangrove. Good to eat.
+* Tushu lichen: Knobbled black lichen plates; their spines spark when you brush them. Grows in: hills.
+* Umay: A small six-legged crawler with mirror-bright bristles; wary; active by day. Of the shell-backs: Its kin walked the first shores after a great dying; no field shields the ground from the star's wind, so its kind wears armour that turns the burn. Its signs: rows of small six-toed prints; its ground is marked by dung heaps at the edge of its ground. It eats mimay grass and vota trees.
+* Uwshu spires: Hairy black crystal spires; their leaves spark when you brush them. Grows in: forest, jungle, savanna.
+* Uychoy grass: Knobbled indigo bead-grass; their stems split open to show seeds like eyes. Grows in: forest, taiga.
+* Vota trees: Spongy scarlet rib-trees; their stems spark when you brush them. Grows in: mangrove, savanna, taiga.
+* Yimiy ferns: Glassy black frost-ferns; their roots whistle in the wind. Grows in: mountain.
+* Yimomqo: Hulking and slow-moving, in suits with wires sewn in the seams, who has made up their mind about most things long ago. As mayor, they keeps the law and the memory of the town. They would value something nutritious.
+* Yonim weed: Scaled indigo ribbon-weed; their roots change colour as you pass. Grows in: hills. Its roots: pigmented 7, nutritious 7, waterproof 6.
+* Zuviw fungi: Hairy rust-red umbrella fungi; their caps are covered in fine, stinging hairs. Grows in: forest, savanna, taiga.
+* Zuza cacti: Knobbled indigo whip-cacti; their edges fold up flat at your shadow. Grows in: badlands, beach, hills.

@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, deeds, ecology, items, marks, moods, rng, tech, troubles
+from . import clock, deeds, ecology, eras, items, marks, moods, rng, tech, troubles
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -431,6 +431,7 @@ class Events:
             table[3] = ("lost", table[3][1] * 0.5)
         table[3] = ("lost", table[3][1] * (1 - items.bonus(st.inventory, "compass") / 100))  # a needle that points north
         table += [(k, moods.chance(self.s, k, road, night)) for k in moods.EVENTS]  # M18: what this site's mood brings
+        table += [(k, eras.chance(self.s, k, road, night)) for k in eras.EVENTS]  # M20: what the roads of their age bring
         mw = moods.WEIGHT.get(moods.name(w), {})
         table = [(k, p * weight.get(k, 0.0 if k == "sap" else 1.0) * quiet * mw.get(k, 1.0)) for k, p in table]
         day = clock.moment(st.turn).day
@@ -444,7 +445,7 @@ class Events:
                     continue
                 enc.kind = {"robbers": "people", "travellers": "people", "trap": "wild", "lost": "wild", "weather": "weather",
                             "sickness": "sick", "glint": "wild", "stumble": "wild", "sap": "sick", "stranger": "people",
-                            "thief": "people", **moods.EVENTS}[kind]
+                            "thief": "people", **moods.EVENTS, **eras.EVENTS}[kind]
                 return enc
         return None
 
@@ -730,6 +731,18 @@ class Events:
         return deeds.stranger(self)
 
     # M18: the events of a site's mood (moods.py)
+    def patrol(self) -> Encounter:  # M20 (eras.py)
+        return eras.patrol(self)
+
+    def wire(self) -> Encounter:
+        return eras.wire(self)
+
+    def blast(self) -> Encounter:
+        return eras.blast(self)
+
+    def train(self) -> Encounter:
+        return eras.train(self)
+
     def watcher(self) -> Encounter:
         return moods.watcher(self)
 
@@ -1100,6 +1113,9 @@ def village_greeting(scene, lm) -> Encounter:
     people = lm.peoples[0] if lm.peoples else lm.culture
     c = scene.world.cultures[people] if people is not None and scene.world.cultures else None
     who = f"{c.name} in {c.dress}" if c else "People"
+    from .eras import gate
+
+    at_gate = gate(scene.world, lm)  # M20: who meets a stranger at the gate of their age
     key = f"village:{lm.pos}"
 
     def greet(d: int):
@@ -1136,7 +1152,9 @@ def village_greeting(scene, lm) -> Encounter:
 
         opts.append(Option("Offer a gift from your pack", "Empathy", give))
     custom = f" Like all the {c.name}, they {c.customs[0]}." if c else ""
-    return Encounter(lm.name, f"{who} come out to meet you at the edge of {lm.name}.{custom}", opts, kind="people", people=people)
+    meet = (f"At the gate of {lm.name} you are stopped by {at_gate}. Behind, {who} turn to look." if at_gate else
+            f"{who} come out to meet you at the edge of {lm.name}.")
+    return Encounter(lm.name, f"{meet}{custom}", opts, kind="people", people=people)
 
 
 def stone_riddle(scene, lm) -> Encounter | None:

@@ -203,6 +203,13 @@ def _noun(g: Group, here: str, world: World, r: random.Random, codex=None, here_
     key = (g.kind, "*" if g.kind == "river" else g.subject)
     choice = r.choice(NOUNS.get(key, [g.subject]))
     pos = g.facts[0].pos
+    if pos is not None and getattr(world, "site", None) is not None:  # M20: the road and the town as their age made them
+        from . import eras
+
+        if g.kind == "road":
+            choice = eras.road_noun(world, pos, r) or choice
+        elif g.kind == "landmark" and pos in world.landmarks and eras.town_word(world.landmarks[pos], world) == "city":
+            choice = r.choice(["the towers of a city+", "a city of glass and lights", "the sprawl of a city+"])
     if g.kind == "river":  # you know a river's name the moment you see it
         word = marks.tag("river", g.subject, choice.rstrip("+"))
     elif g.kind == "landmark" and pos is not None:
@@ -271,13 +278,16 @@ def settlement_here(lm, world: World, r: random.Random) -> str:
     main = world.cultures[lm.peoples[0]]
     founders = world.cultures[lm.culture] if lm.culture is not None else main
     busy = "busy streets" if lm.kind == "town" else "lanes"
-    text = f"You stand in the {busy} of {lm.name}, among {main.homes}."
+    from .eras import town_scene
+
+    aged = town_scene(lm, world, r)  # M20: as their age built it
+    text = aged or f"You stand in the {busy} of {lm.name}, among {main.homes}."
     if founders.index != main.index:
         text += f" The {founders.name} built it; the {main.name} rule it now."
     text += f" Most faces here are {main.name}: {main.look()}."
     from .tech import street
 
-    if getattr(main, "pid", -1) >= 0 and (said := street(main, r)):  # M18: their streets show their age
+    if getattr(main, "pid", -1) >= 0 and not aged and (said := street(main, r)):  # M18: their streets show their age
         text += " " + said
     others = [world.cultures[p] for p in lm.peoples[1:] if p != main.index]
     if others:
