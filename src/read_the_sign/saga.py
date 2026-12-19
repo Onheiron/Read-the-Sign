@@ -506,13 +506,15 @@ class SagaPlay:
             if n.id == self.saga.goal:
                 continue
             why = f", {n.purpose}" if n.purpose else ""
+            if n.text.endswith("?") and n.purpose:  # a question: what knowing it would let you do
+                why = f" Knowing it would let you {n.purpose.removeprefix('to ')}"
             if n.material:
                 out.append(f"  {n.text}{why}.{n.sources}")
             else:
                 ways = "; ".join(f"{self.way_label(n, i)} [{w.stat}, {difficulty(w.dc)}]" for i, w in enumerate(n.ways)
                                  if not w.anyway and not self.way_closed(n, i))
                 where = f" ({scene.where_text(n.pos)})" if scene is not None and n.pos else ""
-                out.append(f"  {n.text}{why}{where}. Ways: {ways}.")
+                out.append(f"  {n.text}{why}{where}{'' if n.text.endswith('?') and not why else '.'} Ways: {ways}.")
         return out
 
     def goals(self, pos) -> list[str]:

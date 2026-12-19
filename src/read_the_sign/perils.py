@@ -27,7 +27,7 @@ STORIES = {
     "mutation": ("healer", "The {P} of {place} are changing: skin, eyes, temper. The changed ones no longer know their own.",
                  "The changing stops in {place}. Those who changed do not change back, but they know their own again.",
                  "{place} is left to the changed. The others are gone, and nobody goes near it."),
-    "cult": ("unmasker", "People vanish from {place} on the nights the {thing} is honoured, and nobody will say where they go.",
+    "cult": ("unmasker", "People vanish from {place} on the nights {thing} is honoured, and nobody will say where they go.",
              "The cult of {place} is broken; those it took come home, thin and silent, but home.",
              "The cult of {place} grows in the dark, until it is the town."),
     "pandemic": ("healer", "A sickness walks the roads from town to town; it began near {place}, and it is everywhere now.",
