@@ -21,7 +21,7 @@ def _advanced():
 
 
 def test_the_land_and_the_towns_show_their_age():
-    site, w = _advanced()
+    _site, w = _advanced()
     r = random.Random(1)
     town = next(lm for lm in w.landmarks.values() if lm.kind in ("village", "town") and eras.level(w, lm.pos)[1] >= 3)
     assert eras.town_scene(town, w, r) and town.name in eras.town_scene(town, w, r)
@@ -34,7 +34,7 @@ def test_the_land_and_the_towns_show_their_age():
 
 
 def test_the_roads_of_an_age_have_their_own_events():
-    site, w = _advanced()
+    site, _w = _advanced()
     state = RunState(build_seed=site.seed, event_seed=5, site=site.ref)
     scene = start_scene(state, lambda _t: None)
     scene = scene.actions()[0].run() or scene
