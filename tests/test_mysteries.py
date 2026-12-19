@@ -26,7 +26,7 @@ def test_dead_worlds_have_sites_without_peoples():
 
 
 def test_dead_world_has_ruins_and_no_towns():
-    b, site = _dead_sites()[0]
+    _b, site = _dead_sites()[0]
     w = World(site.seed, site)
     assert mysteries.dead(w)
     assert not w.cultures
@@ -35,7 +35,7 @@ def test_dead_world_has_ruins_and_no_towns():
 
 def test_dead_world_quests_vary():
     kinds = Counter()
-    for b, site in _dead_sites(4)[:12]:
+    for _b, site in _dead_sites(4)[:12]:
         w = World(site.seed, site)
         q = questgen.generate(w, generate_species(w), 1)
         kinds[q.problem.key[0]] += 1

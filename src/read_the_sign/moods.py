@@ -101,10 +101,10 @@ def _weigh(world) -> Mood:
 
 
 DEAD = {  # M19: a world where nobody lives: what moves there, and how the ones before died, give its mood
-    "machine": ("scifi", "machines still at work for nobody", "The scan is full of the chatter of machines, and of no one at all: "
-                "the works of the ones before still run, and nothing answers them."),
-    "cloud": ("horror", "a sky that thinks", "Something in the scan is wrong: the clouds hold their shape against the wind, "
-              "and turn as the ship passes over."),
+    "machine": ("scifi", "machines still at work for nobody", ("The scan is full of the chatter of machines, and of no one at all: "
+                "the works of the ones before still run, and nothing answers them.")),
+    "cloud": ("horror", "a sky that thinks", ("Something in the scan is wrong: the clouds hold their shape against the wind, "
+              "and turn as the ship passes over.")),
     "crystal": ("wonder", "stone that grows", "The scan reads life where there is only rock: the stone is growing, slowly, in patterns."),
     "plasma": ("wonder", "lights that live", "The scan finds lights over the high ground that move against the wind and feed on the field."),
 }
