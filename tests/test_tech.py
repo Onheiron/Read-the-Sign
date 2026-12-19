@@ -24,7 +24,7 @@ def flags(monkeypatch):
 
 
 def peopled():
-    return [b for sd in SEEDS for b in system.system(sd).bodies if b.sites]
+    return [b for sd in SEEDS for b in system.system(sd).bodies if b.peoples]
 
 
 def sites(test=lambda w: True):

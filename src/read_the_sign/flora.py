@@ -69,6 +69,7 @@ class Plant:
     edible: bool
     food: int  # food points when eaten
     harm: int  # health lost if it is poison
+    crystal: bool = False  # M19: stone that grows on a dead world
 
     def look(self) -> str:
         return f"{self.texture} {self.colour} {self.form}"
@@ -133,12 +134,9 @@ CRYSTAL_TRAITS = ["chime when the wind moves them", "grow a hair's breadth while
                   "ring like a bell when struck", "bleed a bright salt when broken", "carry a spark from tip to tip"]
 
 
-CRYSTAL_FORMS = frozenset(f for forms in CRYSTALS.values() for f, _k in forms)
-
-
 def is_crystal(p: Plant) -> bool:
     """M19: a crystal that grows on a dead world: no seasons, no flowers, no fruit."""
-    return p.form in CRYSTAL_FORMS
+    return p.crystal
 
 
 @lru_cache(maxsize=4)
@@ -151,7 +149,7 @@ def _crystals(seed: int, biomes: tuple[str, ...]) -> tuple[Plant, ...]:
         for form, kind in forms:
             out.append(Plant(f"p{len(out)}", len(out), layer, form, kind, r.choice(["glassy", "brittle", "scaled", "knobbled"]),
                              r.choice(COLOURS), f"their {r.choice(['tips', 'edges', 'veins', 'faces'])} {r.choice(CRYSTAL_TRAITS)}",
-                             tuple(r.sample(options, k=min(len(options), r.randint(1, 3)))), False, 0, r.randint(1, 3)))
+                             tuple(r.sample(options, k=min(len(options), r.randint(1, 3)))), False, 0, r.randint(1, 3), True))
     return tuple(out)
 
 

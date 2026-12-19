@@ -57,14 +57,16 @@ def test_light_eaters_change_the_air_of_a_living_water_world():
 def test_the_ship_picks_a_system_with_peoples_and_the_dead_worlds_have_no_sites():
     for sd in SEEDS:
         s = system.system(sd)
-        assert sum(bool(b.sites) for b in s.bodies) >= system.PEOPLED
+        assert sum(bool(b.peoples) for b in s.bodies) >= system.PEOPLED
         for b in s.bodies:
-            assert bool(b.sites) == (b.genesis.life >= 5)
+            assert bool(b.peoples) == (b.genesis.life >= 5)
+            if b.sites and not b.peoples:  # M19: a dead world has sites only for what the ones before left, or what is strange
+                assert b.genesis.gone or b.genesis.strange
             assert b.kind in genesis.KINDS
 
 
 def test_animals_descend_from_kins_shaped_by_their_world():
-    b = next(b for b in bodies() if b.sites)
+    b = next(b for b in bodies() if b.peoples)
     w = World(b.sites[0].seed, b.sites[0])
     g = b.genesis
     kins = {lin.id: lin for lin in g.lineages}
@@ -79,14 +81,14 @@ def test_animals_descend_from_kins_shaped_by_their_world():
 
 
 def test_plants_wear_their_stars_colours():
-    for b in [b for b in bodies() if b.sites][:4]:
+    for b in [b for b in bodies() if b.peoples][:4]:
         colours, _forms, _tex = genesis.plant_look(b.genesis)
         plants = generate_flora(World(b.sites[0].seed, b.sites[0]))
         assert sum(p.colour in colours for p in plants) >= len(plants) * 0.5
 
 
 def test_heavy_worlds_breed_small_beasts_and_light_ones_tall():
-    heavy = [b for b in bodies() if b.sites and "heavy" in b.genesis.pressures]
+    heavy = [b for b in bodies() if b.peoples and "heavy" in b.genesis.pressures]
     for b in heavy[:2]:
         sp = generate_species(World(b.sites[0].seed, b.sites[0]))
         assert sum(s.size == "small" for s in sp) >= sum(s.size == "large" for s in sp)
@@ -105,7 +107,7 @@ def test_the_skin_and_the_thermometer():
 def test_fossils_in_the_rock_open_the_deep_past():
     from read_the_sign.scenes import start_scene
 
-    b = next(b for b in system.system(4242).bodies if b.sites)
+    b = next(b for b in system.system(4242).bodies if b.peoples)
     site = b.sites[0]
     state = RunState(build_seed=site.seed, event_seed=3, site=site.ref)
     scene = start_scene(state, lambda _t: None)
@@ -126,8 +128,7 @@ def test_fossils_in_the_rock_open_the_deep_past():
 def test_a_dead_world_is_told_from_orbit():
     from read_the_sign.ship import PlanetScene
 
-    s = system.system(4242)
-    dead = next(b for b in s.bodies if not b.sites)
+    dead = next(b for sd in range(4242, 4300) for b in system.system(sd).bodies if not b.sites)
 
     text = PlanetScene.describe(type("P", (), {"body": dead, "scan": lambda self, site: None})())
     assert "No minds came out of its past" in text and "Age" in text

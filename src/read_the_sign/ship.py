@@ -362,11 +362,15 @@ class PlanetScene(Scene):
         if not b.sites:
             lines.append("No minds came out of its past: nobody down there needs your help.")
             return "\n".join(lines)
-        lines += [f"Peoples: {', '.join(str(c.name) for c in _cultures(b))}.",
-                  "The scanner finds places where help is needed:"]
+        if not b.peoples:  # M19: nobody lives there, but something is worth going down for
+            lines += ["Nobody lives there now. The scanner finds places worth going down to:"]
+        else:
+            lines += [f"Peoples: {', '.join(str(c.name) for c in _cultures(b))}.",
+                      "The scanner finds places where help is needed:"]
         for site in b.sites:
             sc = self.scan(site)
-            lines.append(f"  {site.index + 1}. {site.name}: {sc.where}. Land: {sc.land}. Peoples: {sc.peoples}.")
+            who = f" Peoples: {sc.peoples}." if site.peoples else ""
+            lines.append(f"  {site.index + 1}. {site.name}: {sc.where}. Land: {sc.land}.{who}")
             if sc.ages:
                 lines.append(f"     {marks_cap(sc.ages)}. {sc.feel}")
             lines.append(f"     {sc.stake}")
@@ -431,8 +435,9 @@ class PlanetScene(Scene):
             for line in past_lines(self.body):
                 rows += para(line, cw, "d")
             rows.append([])
-            rows += para("Choose a site: the scan shows its land, its peoples and what is wrong there." if self.body.sites
-                         else "No minds came out of its past: nobody down there needs your help.", cw, "d")
+            rows += para("Choose a site: the scan shows its land, its peoples and what is wrong there." if self.body.peoples
+                         else "Nobody lives there now. Choose a site: the scan shows its land and what is strange there."
+                         if self.body.sites else "No minds came out of its past: nobody down there needs your help.", cw, "d")
         card(f, x + mw + 2, y, cw, h, rows)
 
 

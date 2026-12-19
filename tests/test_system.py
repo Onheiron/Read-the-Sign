@@ -20,8 +20,8 @@ def test_a_star_system_has_seven_planets_each_with_peoples_and_sites():
     assert orbits == sorted(orbits)
     assert sum(bool(b.peoples) for b in s.bodies) >= PEOPLED  # the ship chose a system with minds on two worlds at least
     for b in s.bodies:
-        if b.genesis.life < 5:  # no minds came out of its past: nobody to help there yet
-            assert not b.peoples and not b.sites
+        if b.genesis.life < 5:  # no minds came out of its past: nobody to help there; sites only for what is left or strange (M19)
+            assert not b.peoples and (bool(b.sites) == bool(b.genesis.gone or b.genesis.strange))
             continue
         assert 2 <= len(b.peoples) <= 4
         assert 1 <= len(b.sites) <= 5
@@ -82,7 +82,7 @@ def test_the_first_start_makes_the_system_and_leaves_the_lone_islands_behind(tmp
 def test_from_the_bridge_to_a_site_and_back_aboard(tmp_path):
     out: list[str] = []
     ship, game = make_ship(tmp_path, out)
-    peopled = next(b for b in ship.system.bodies if b.sites)
+    peopled = next(b for b in ship.system.bodies if b.peoples)
     choose(game, f"Set course for {peopled.name}")
     assert isinstance(game.scene, PlanetScene)
     body = game.scene.body
@@ -145,7 +145,7 @@ def test_the_ship_remembers_a_site_and_tells_the_planets_other_sites(tmp_path):
     from read_the_sign.state import RunState
 
     ship, _game = make_ship(tmp_path, [])
-    body = next(b for b in ship.system.bodies if len(b.sites) >= 2)
+    body = next(b for b in ship.system.bodies if b.peoples and len(b.sites) >= 2)
     a, b = body.sites[0], body.sites[1]
     avatar = ship.profile.new_avatar(type("C", (), {"name": "Oru", "race": "Kesh", "stats": {"Vigor": 3}, "sight_bonus": 0})())
     st = RunState(build_seed=a.seed, event_seed=1, site=a.ref, avatar_id=avatar.id, turn=72, ending="mended",
