@@ -72,7 +72,7 @@ def test_works_come_from_the_land():
 
 
 def test_parts_are_kept_with_how_well_they_were_done():
-    _w, play, st, sc = _play("works")
+    _w, play, _st, sc = _play("works")
     goal = play.saga.nodes[play.saga.goal]
     assert goal.ways[0].text.startswith("Finish")
     parts = [n for n in play.saga.nodes.values() if n.part]
@@ -85,7 +85,7 @@ def test_parts_are_kept_with_how_well_they_were_done():
 
 
 def test_a_paid_way_needs_the_money_and_takes_it():
-    w, play, st, sc = _play("works")
+    _w, play, st, sc = _play("works")
     node = next(n for n in play.saga.nodes.values() if n.part and any(x.cost for x in n.ways))
     i = next(k for k, x in enumerate(node.ways) if x.cost)
     assert not play.ready(node, node.ways[i], sc)[0]
@@ -109,7 +109,7 @@ def test_a_work_built_stays_on_the_land():
 
 
 def test_prices_move_from_day_to_day():
-    w, play, st, sc = _play("works")
+    w, _p, st, sc = _play("works")
     town = next(lm for lm in w.landmarks.values() if lm.kind in ("village", "town"))
     c = w.cultures[0]
     food = {"id": "food", "food": 6, "name": "bread"}
