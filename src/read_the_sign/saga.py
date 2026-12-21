@@ -19,7 +19,8 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from . import folk, inquiry, marks, people, questgen, rng, timing, twists, works
+from . import folk, inquiry, marks, questgen, rng, timing, twists, works
+from . import people as folkways  # M27 (inside functions `people` is often a local name)
 from .fauna import Species
 from .world import World
 
@@ -506,7 +507,7 @@ class SagaPlay:
         if way.when and not timing.now(scene, way.when):  # M26: its hour has not come
             return False, 0, timing.wait_text(scene, way.when)
         wb, wwhy = works.bonus(self, node)  # M25: the parts of the work, done well or in haste
-        pb, pwhy = people.bonus(self, node)  # M27: what you found, at a trial
+        pb, pwhy = folkways.bonus(self, node)  # M27: what you found, at a trial
         wb, wwhy = wb + pb, ", ".join(x for x in (wwhy, pwhy) if x)
         if wb or wwhy:
             b += wb
@@ -596,7 +597,7 @@ class SagaPlay:
             if node.part:  # M25: how well it was done is kept
                 lines += works.done_part(self, node, d)
             if node.key[0] == "garb":  # M27: the garb is in your pack
-                lines += people.got_garb(self, node, scene)
+                lines += folkways.got_garb(self, node, scene)
             if nid == self.saga.goal and node.ways[way].root:
                 st.saga_root = node.ways[way].root
             if node.key[0] == "charge":  # M23: in your care from now on
