@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import marks, mysteries, perils, rng, tech, troubles, twists
+from . import inquiry, marks, mysteries, perils, rng, tech, troubles, twists
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -421,6 +421,7 @@ STORIES = {
 STORIES.update(troubles.STORIES)
 STORIES.update(perils.STORIES)  # Carlo (2026-12-19): his own list of perils
 STORIES.update(twists.STORIES)  # M23: troubles with a twist
+STORIES.update(inquiry.STORIES)  # M24: troubles that come as a choice
 
 
 def _tell(pr: Problem, kind: str, people: int | None = None, **ctx: str) -> Problem:
@@ -464,6 +465,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
         troubles.town(f, t, add)  # Carlo (2026-12-19): many more troubles, read from the town, its land and its age
         perils.town(f, t, add)  # and his own list: wagers, gods, cults, monsters, the trapped, the lost...
         twists.town(f, t, add, lair)  # M23: someone in your care, a target that moves, a front that spreads
+        inquiry.town(f, t, add, lair)  # M24: suspects, two truths, sides, a dilemma
         add(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
             Fix("Make a healing draught", "Intellect", Act("bring", "the draught", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
             Fix("Ease the pain of the sick", "Empathy", Act("tend", "the sick", t.pos), [Need("You need something that numbs.", have(("numbing", 5)))]),
@@ -715,8 +717,9 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Seal the tombs again", "Craft", Act("seal", "the tombs", s.pos), [Need("The seal must set hard.", have(("hard", 5), ("sticky", 5)))]),
                 Fix(f"Sing the {P} dead-songs over them", "Tongues", Act("talk", "the dead", s.pos), [Need(f"You need the {P} tongue.", ("know", f"tongue:{s.culture}"))]),
             ]), "tomb", s.culture, place=s.name, P=P)
-    for pr in out:  # M23: the races against time and the fronts among the old troubles
+    for pr in out:  # M23: the races against time and the fronts among the old troubles; M24: the thief's suspects
         twists.shape(f, pr)
+        inquiry.shape(f, pr)
     return out
 
 
@@ -775,17 +778,19 @@ class Engine:
         self.whats[wid] = node
         self.by_key[key] = wid
         fixes = list(fixes)
-        self.r.shuffle(fixes)
-        if depth <= 1:  # near the goal every way asks for something first: no two-step wins
+        choice = key[0] in ("culprit", "chose")  # M24: a choice keeps every option, as it is
+        if not choice:
+            self.r.shuffle(fixes)
+        if depth <= 1 and not choice:  # near the goal every way asks for something first: no two-step wins
             hard = [fx for fx in fixes if fx.needs or (fx.act.pos and self.f.cost.get(fx.act.pos, 0) > 30)]
             if len(hard) >= 2 - depth:
                 fixes = hard
-        for fix in fixes[:HOWS_PER_WHAT[min(depth, MAX_DEPTH)]]:
+        for fix in fixes if choice else fixes[:HOWS_PER_WHAT[min(depth, MAX_DEPTH)]]:
             hid = len(self.hows) + 1
             how = How(hid, fix.text, fix.stat.lower(), fix.stat, (3 if depth == 0 else 2) + self.r.randint(0, 2), fix.act)
             self.hows[hid] = how
             node.hows.append(hid)
-            needs = list(fix.needs) + (self.way(fix.act.pos) if depth <= 3 else [])
+            needs = list(fix.needs) + (self.way(fix.act.pos) if depth <= 3 and not choice else [])
             for need in needs:
                 if depth >= MAX_DEPTH:
                     break
@@ -995,6 +1000,18 @@ class Engine:
         ch = self.twist.get("charge") or {}
         return ch.get("text", "Take it into your care"), ch.get("why", ""), list(ch.get("take", []))
 
+    def rule_culprit(self) -> tuple[str, str, list[Fix]]:
+        """M24: who did it, one of the suspects (inquiry.py): accusing is a choice, not a roll."""
+        ch = self.twist.get("choice") or {}
+        return ch.get("text", "Find who did it"), ch.get("why", ""), [
+            Fix(o["label"], "", Act("accuse", o["name"], ch["at"])) for o in ch.get("options", [])]
+
+    def rule_chose(self, k: str) -> tuple[str, str, list[Fix]]:
+        """M24: one option of a choice (inquiry.py): what you believe, whose side you take, what you save."""
+        ch = self.twist.get("choice") or {}
+        o = next(o for o in ch["options"] if o["key"] == k)
+        return o["text"], o["about"], [Fix(o["act"], "", Act("decide", o["label"], ch["at"]))]
+
     def rule_journey(self) -> tuple[str, str, list[Fix]]:
         return "Get ready for a long road", "Food and strength run out on the way.", [
             Fix("Carry food that keeps", "Perception", Act("gather", "food"), [Need("It must be filling.", have(("nutritious", 6)))]),
@@ -1034,6 +1051,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         e.twist = pr.twist
         root = e.what(pr.key, 0, (), pr.fixes, pr.text, pr.why)
         _with_causes(e, root, pr, probs)
+        _with_clues(e, pr)
         q = Quest(world.seed, event_seed, pr.why, root, e.whats, e.hows, {m.id: m for m in e.f.materials}, pr)
         score = (q.cost() >= least, len(q.whats) >= MIN_WHATS, len(q.whats))
         if pushed(pr, push):  # what grew from what was left undone is the quest, however small (deeds.ESCALATE)
@@ -1070,6 +1088,12 @@ def _with_causes(e: Engine, root: int, pr: Problem, probs: list[Problem]) -> Non
             how.buts.append(But(e.say(need.text), e.what(need.key, 1, (pr.key,))))
 
 
+def _with_clues(e: Engine, pr: Problem) -> None:
+    """M24: what you can find out before you choose (inquiry.py): a step for each clue, asked or looked for."""
+    for i, cl in enumerate((pr.twist or {}).get("choice", {}).get("clues", [])):
+        e.what(("clue", i), 2, (pr.key,), cl["fixes"], cl["q"], cl["a"])
+
+
 def _problem_rule(e: Engine, key: tuple) -> tuple[str, str, list[Fix]]:
     pr = e.problem_by[key]
     return pr.text, pr.why, pr.fixes
@@ -1097,7 +1121,7 @@ def simulate(q: Quest, stats: dict[str, int], seed: int) -> tuple[bool, list[str
         if wid in failed:
             return False
         w = q.whats[wid]
-        order = sorted(w.hows, key=lambda h: (-chance(stats[q.hows[h].stat], q.hows[h].dc), len(q.hows[h].buts)))
+        order = sorted(w.hows, key=lambda h: (-chance(stats.get(q.hows[h].stat, 5), q.hows[h].dc), len(q.hows[h].buts)))
         for hid in order:
             h = q.hows[hid]
             ok = True
@@ -1114,11 +1138,11 @@ def simulate(q: Quest, stats: dict[str, int], seed: int) -> tuple[bool, list[str
                     break
             if not ok:
                 continue
-            if r.random() < chance(stats[h.stat], h.dc):
-                log.append(f"{'  ' * depth}+ {h.text} [{h.stat} {stats[h.stat]} vs {h.dc}]: done")
+            if r.random() < chance(stats.get(h.stat, 5), h.dc):
+                log.append(f"{'  ' * depth}+ {h.text} [{h.stat} {stats.get(h.stat, 5)} vs {h.dc}]: done")
                 solved.add(wid)
                 return True
-            log.append(f"{'  ' * depth}x {h.text} [{h.stat} {stats[h.stat]} vs {h.dc}]: failed, closed")
+            log.append(f"{'  ' * depth}x {h.text} [{h.stat} {stats.get(h.stat, 5)} vs {h.dc}]: failed, closed")
         failed.add(wid)
         log.append(f"{'  ' * depth}! no way left to: {w.text}")
         return False

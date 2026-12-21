@@ -248,6 +248,8 @@ def quest_rows(ws, width: int) -> list[Row]:
             crit = not closed and sg.critical(n, i)
             dc = sg.dc(n, w)
             note: Row = [(f"{w.stat} · ", "d"), (difficulty(dc), {"easy": "g", "fair": "", "hard": "a", "very hard": "Mk"}[difficulty(dc)])]
+            if not w.stat:  # M24: a choice, not a roll
+                note = [("your choice", "t")]
             note += [(" · ", "d"), ("⚠ critical", "a")] if crit else [(" · minor", "d")] if not closed else [(" · closed", "Mk")]
             branch = cont + ("└─ " if last else "├─ ")
             hidden = sg.hidden(n, w)
@@ -283,6 +285,28 @@ def quest_rows(ws, width: int) -> list[Row]:
                     note: Row = [(f"{w.stat} · {difficulty(w.dc)}", "d")] + ([(" ▸ " + where[: max(0, width // 3)], "d")] if where else [])
                     rows.extend(note_row("   " * i + "   ├─ ", "◇ ", "t", w.text, note))
                 break  # what lies beyond the first open question, you do not know yet
+    if sg.saga.clues:  # M24: what you can find out before you choose
+        from . import inquiry
+
+        rows.append([])
+        rows.append(_rule("What you can find out", width))
+        for line in inquiry.board(sg, ws):
+            rows.extend([[("   ", "d"), (x, "b")] for x in wrap(line, max(10, width - 3))])
+        decided = inquiry.decided(sg)
+        for c in sg.saga.clues:
+            node = sg.saga.nodes[c]
+            if sg.done(node):
+                rows.extend(note_row("", "✓ ", "g", node.learn, []))
+                continue
+            if decided or sg.closed(node):
+                continue
+            rows.extend(note_row("", "? ", "a", node.text, [], "b"))
+            for k, w in enumerate(node.ways):
+                if sg.way_closed(node, k):
+                    continue
+                where = marks.plain(ws.where_text(w.pos)) if w.pos else ""
+                note = [(f"{w.stat} · {difficulty(w.dc)}", "d")] + ([(" ▸ " + where[: max(0, width // 3)], "d")] if where else [])
+                rows.extend(note_row("   ├─ ", "◇ ", "t", w.text, note))
     rows.append([])
     if won:
         rows.append([("★ ", "a"), ("The goal is reached.", "b")])

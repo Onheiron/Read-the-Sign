@@ -14,6 +14,7 @@ from . import (
     features,
     finds,
     grammar,
+    inquiry,
     items,
     marks,
     mind,
@@ -993,7 +994,7 @@ class WorldScene(Scene):
                 self.write("")
                 self.write("== THE END ==")
                 self.write(pr.win if pr is not None and pr.win else f"{self.saga.saga.goal_text}: it is done.")
-                for line in self._root_news(pr, "")[2]:
+                for line in self._root_news(pr, "")[2] + inquiry.after_win(self.saga):  # M24: if you believed the wrong story
                     self.write(line)
                 self.state.ending = "mended"
                 if pr is not None and pr.tag:
@@ -1014,7 +1015,7 @@ class WorldScene(Scene):
                 self.write("== THE END ==")
                 late = twists.overdue(self.saga)  # M23: the day it had to be done by
                 self.write(f"Time has run out: it had to be done {twists.of(self.saga).get('until') or 'by now'}." if late
-                           else "No way on is left open to you.")
+                           else inquiry.lost_line(self.saga) or "No way on is left open to you.")
                 if pr is not None and pr.lose:
                     self.write(pr.lose)
                 self.state.ending = "failed"
@@ -1042,7 +1043,8 @@ class WorldScene(Scene):
             people = list(pr.key[1:3]) if pr.key[0] in ("feud", "wedding") else pr.people
             pos = next((list(f.act.pos) for f in pr.fixes if f.act.pos is not None), None)  # where it was (changes.py)
             self.state.settled = {"key": "|".join(map(str, pr.key)), "news": news, "also": ["|".join(k) for k in (also or [])],
-                                  "people": people, "pos": pos}
+                                  "people": people, "pos": pos,
+                                  "chose": list(self.state.twist.get("after", []))}  # M24: what your choices left
 
     # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------
     def _cycle_actions(self) -> list[Action]:

@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, deeds, ecology, eras, items, marks, moods, perils, rng, transport, troubles, twists
+from . import clock, deeds, ecology, eras, inquiry, items, marks, moods, perils, rng, transport, troubles, twists
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -1247,6 +1247,7 @@ NODE_KIND = {"swarm": "food", "migration": "food", "trust": "people", "know": "l
 NODE_KIND.update(troubles.NODE_KIND)  # Carlo (2026-12-19): the troubles of troubles.py
 NODE_KIND.update(perils.NODE_KIND)
 NODE_KIND.update(twists.NODE_KIND)  # M23
+NODE_KIND.update(inquiry.NODE_KIND)  # M24
 
 
 def _step2(scene, enc: Encounter):
@@ -1273,6 +1274,10 @@ def challenge(scene, node) -> Encounter:
                        "It has grown as bad as it can be."][changes.pressure(st)]
     if goal:  # M23: the days left, the one in your care, the target, the front
         text += "".join(" " + x for x in twists.status(play, scene))
+    elif node.choice or node.clue:  # M24: what you know before you choose
+        from . import inquiry
+
+        text += "".join(" " + x for x in inquiry.board(play, scene))
     opts = []
     waiting: list[str] = []
     elsewhere: list[str] = []
@@ -1296,6 +1301,16 @@ def challenge(scene, node) -> Encounter:
                 scene._note(line)
             scene._saga_check()
 
+        if not way.stat:  # M24: a choice, not a roll
+            def decide(_d: int, i=i):
+                st.turn += 1
+                for line in play.choose(node, i, scene):
+                    scene.write(line)
+                    scene._note(line)
+                scene._saga_check()
+
+            opts.append(Option(f"{way.text} ({play.stake(node, i)})", None, decide))
+            continue
         label = way.text + (f" {why}" if why.startswith("with the ") else "")
         stake = "⚠ critical" if play.critical(node, i) else "minor"
         dc = play.dc(node, way)

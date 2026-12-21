@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from . import items, marks, perils, rng, troubles, twists
+from . import inquiry, items, marks, perils, rng, troubles, twists
 
 # A problem left undone becomes this one at the next landing, in the same place: (kind, what you are told)
 ESCALATE = {
@@ -43,6 +43,7 @@ ESCALATE = {
 ESCALATE.update(troubles.ESCALATE)  # Carlo (2026-12-19): the troubles of troubles.py
 ESCALATE.update(perils.ESCALATE)
 ESCALATE.update(twists.ESCALATE)  # M23
+ESCALATE.update(inquiry.ESCALATE)  # M24
 
 
 def did(st, kind: str, people: int | None = None, name: str = "") -> None:
@@ -163,6 +164,13 @@ def settle_site(record, state) -> list[str]:
                 news.append(text.format(town=town))
         if kind == "feud":
             news.append("The feud you could not mend has become a war.")
+    for after in s.get("chose") or []:  # M24: what your choices left (a side taken, a valley flooded, the wrong one named)
+        if state.ending != "mended" and not after.get("always"):
+            continue
+        if after.get("news"):
+            news.append(after["news"])
+        if after.get("push") and after["push"] not in record.push:
+            record.push.append(after["push"])
     return news
 
 
