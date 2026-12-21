@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from . import inquiry, items, marks, perils, rng, timing, troubles, twists, works
+from . import inquiry, items, marks, people, perils, rng, timing, troubles, twists, works
 
 # A problem left undone becomes this one at the next landing, in the same place: (kind, what you are told)
 ESCALATE = {
@@ -46,6 +46,7 @@ ESCALATE.update(twists.ESCALATE)  # M23
 ESCALATE.update(inquiry.ESCALATE)  # M24
 ESCALATE.update(works.ESCALATE)  # M25
 ESCALATE.update(timing.ESCALATE)  # M26
+ESCALATE.update(people.ESCALATE)  # M27
 
 
 def did(st, kind: str, people: int | None = None, name: str = "") -> None:
@@ -347,6 +348,11 @@ def trial(scene, lm) -> object | None:
     if c is None or standing(st, people) >= 0 or key in st.claimed:
         return None
     st.claimed.append(key)
+    from . import people as people_mod
+
+    if people_mod.passes(scene, people):  # M27: in their garb they take you for one of their own
+        scene.write(f"In the garb of the {c.name}, nobody in {lm.name} looks at you twice.")
+        return None
     wrong = next((d.split(":", 1)[0] for d in reversed(st.deeds) if d.split(":")[1:2] == [str(people)]), "")
     charge = {"robbed": "of robbing one of their own on the road", "lied": "of lying to their elders",
               "offended": "of mocking their rites", "condemned": "of coming back where you were cast out"}.get(

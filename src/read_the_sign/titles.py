@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
-from . import marks, perils, twists, works
+from . import marks, people, perils, twists, works
 
 # tag: (title word, the stats it leans on, the kinds of SOLVE it is about, what it is good for)
 TAGS = {
@@ -68,6 +68,7 @@ TAGS = {
 TAGS.update(perils.TAGS)  # Carlo (2026-12-19): the perils' titles (perils.py)
 TAGS.update(twists.TAGS)  # M23: Guardian, Tracker
 TAGS.update(works.TAGS)  # M25: Merchant, Defender
+TAGS.update(people.TAGS)  # M27: Envoy, Go-between, Advocate, Mask
 BAD = {"thief", "liar", "runner", "butcher", "oathbreaker", "outcast"}
 
 

@@ -308,18 +308,18 @@ def of(play) -> dict:
 
 
 def is_choice(node) -> bool:
-    return node.key[0] in ("culprit", "chose")
+    return node.key[0] in ("culprit", "chose", "terms")
 
 
 def option(play, node, i: int) -> dict:
     ch = of(play)
-    if node.key[0] == "culprit":
+    if node.key[0] in ("culprit", "terms"):
         return ch["options"][i]
     return next(o for o in ch["options"] if o["key"] == node.key[1])
 
 
 def decided(play) -> bool:
-    return bool(play.state.twist.get("chose") or play.state.twist.get("accused")) or any(n.key[0] == "culprit" and n.id in play.state.saga_cleared for n in play.saga.nodes.values())
+    return bool(play.state.twist.get("chose") or play.state.twist.get("accused")) or any(n.key[0] in ("culprit", "terms") and n.id in play.state.saga_cleared for n in play.saga.nodes.values())
 
 
 def choose(play, node, i: int, scene) -> list[str]:
@@ -327,6 +327,10 @@ def choose(play, node, i: int, scene) -> list[str]:
     from . import deeds
 
     ch, st = of(play), play.state
+    if node.key[0] == "terms":  # M27: terms, a way to meet them (people.py)
+        from . import people
+
+        return people.choose_terms(play, node, i, scene)
     opt = option(play, node, i)
     st.twist.setdefault("after", [])
     lines: list[str] = []
@@ -391,7 +395,7 @@ def learnt(play, node, scene) -> list[str]:
 def after_win(play) -> list[str]:
     """A win on a wrong belief: it was not what you thought."""
     ch, st = of(play), play.state
-    if ch.get("kind") != "truth" or not st.twist.get("chose") or st.twist["chose"] == ch["real"]:
+    if ch.get("kind") != "truth" or ch.get("defend") or not st.twist.get("chose") or st.twist["chose"] == ch["real"]:
         return []
     real = next(o for o in ch["options"] if o["key"] == ch["real"])
     st.twist.setdefault("after", []).append({"news": f"But it was {real['believe']} all along, and it is still there."})
@@ -403,6 +407,8 @@ def lost_line(play) -> str:
     ch, st = of(play), play.state
     if ch.get("kind") == "suspect" and st.twist.get("accused") and st.twist["accused"] != ch["real"]:
         return f"You named the wrong one, and {ch['what']} is gone where nobody will find them."
+    if ch.get("kind") == "terms" and st.twist.get("accused") and st.twist["accused"] != ch["real"]:
+        return "What you put to them was not what they needed, and they will not hear you again."
     return ""
 
 
@@ -412,6 +418,17 @@ def board(play, scene=None) -> list[str]:
     if not ch:
         return []
     found = set(st.twist.get("clues", []))
+    if ch["kind"] == "terms":  # M27
+        if st.twist.get("accused"):
+            o = next(o for o in ch["options"] if o["key"] == st.twist["accused"])
+            return [f"You chose: {marks.uncap(o['label'])}" + ("." if o["key"] == ch["real"] else ", and it was wrong.")]
+        cleared = {ch["clues"][i].get("clears") for i in found} - {None}
+        pointed = {ch["clues"][i].get("points") for i in found} - {None}
+        if not cleared and not pointed:
+            return ["What to put to them: nothing you found yet says which."]
+        return ["What to put to them: " + "; ".join(
+            f"{marks.uncap(o['label'])}: {'ruled out' if o['key'] in cleared else 'the clues point to it' if o['key'] in pointed else 'not ruled out'}"
+            for o in ch["options"]) + "."]
     if ch["kind"] == "suspect":
         if st.twist.get("accused"):
             o = next(o for o in ch["options"] if o["key"] == st.twist["accused"])
@@ -444,6 +461,8 @@ def stake(play, node, i: int) -> str:
     ch = of(play)
     if node.key[0] == "culprit":
         return "a choice: name the wrong one and the one who did it is gone for good"
+    if node.key[0] == "terms":
+        return "a choice: the wrong one closes this way, and they remember"
     opt = option(play, node, i)
     if ch.get("kind") == "dilemma":
         return f"a choice: {opt['about']}"

@@ -47,6 +47,8 @@ ITEMS = [
     ItemDef("vessel", "sealed vessel", "tool", "in hand, lets you boil things down and collect sap; +{n} on distilling", 1.0),
     ItemDef("firekit", "fire kit", "tool", "lets you make a fire anywhere; +{n} warmth sleeping out", 1.0),
     ItemDef("compass", "lodestone needle", "tool", "-{n}% chance to lose your way", 15),
+    # M27: dressed as one of them (people.py)
+    ItemDef("garb", "garb", "tool", "worn in their towns, you may pass for one of them; +{n} on passing unseen", 2.0),
 ]
 BY_ID = {d.id: d for d in ITEMS}
 

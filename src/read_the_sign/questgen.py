@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import inquiry, marks, mysteries, perils, rng, tech, timing, troubles, twists, works
+from . import inquiry, marks, mysteries, people, perils, rng, tech, timing, troubles, twists, works
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -428,6 +428,7 @@ STORIES.update(twists.STORIES)  # M23: troubles with a twist
 STORIES.update(inquiry.STORIES)  # M24: troubles that come as a choice
 STORIES.update(works.STORIES)  # M25: great works and prices that move
 STORIES.update(timing.STORIES)  # M26: the hour, the season, the way
+STORIES.update(people.STORIES)  # M27: the people
 
 
 def _tell(pr: Problem, kind: str, people: int | None = None, **ctx: str) -> Problem:
@@ -474,6 +475,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
         inquiry.town(f, t, add, lair)  # M24: suspects, two truths, sides, a dilemma
         works.town(f, t, add, lair)  # M25: works, debts, convoys, false coin, hoards, sieges
         timing.town(f, t, add, lair)  # M26: a vigil, a bloom, a pass, a pilgrimage
+        people.town(f, t, add, lair)  # M27: favours, terms, a trial, a spy, someone held where you may not go
         add(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
             Fix("Make a healing draught", "Intellect", Act("bring", "the draught", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
             Fix("Ease the pain of the sick", "Empathy", Act("tend", "the sick", t.pos), [Need("You need something that numbs.", have(("numbing", 5)))]),
@@ -595,6 +597,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Rope a path across the slide", "Agility", Act("build", "a rope path", road[0]), [Need("The rope must be strong and stretch.", have(("fibrous", 5), ("elastic", 4)))]),
                 Fix("Find another way through the slopes", "Instinct", Act("reach", t.name, road[0]), [Need("Only the old ones remember the high paths.", ("know", "the ford"))]),
             ]), "slide", p, place=t.name, P=P)
+    people.world(f, add)  # M27: the people nobody has met
     perils.world(f, add)  # the perils of the whole land: sickness on every road, a waking mountain, falling stars and moons
     past = getattr(planet, "genesis", None) if planet is not None else None
     wars = any(s.fallen_to is not None for s in w.settlements)
@@ -789,8 +792,8 @@ class Engine:
         self.whats[wid] = node
         self.by_key[key] = wid
         fixes = list(fixes)
-        choice = key[0] in ("culprit", "chose")  # M24: a choice keeps every option, as it is
-        whole = choice or key[0] in ("part", "stop")  # M25: a part of a work keeps every way to do it
+        choice = key[0] in ("culprit", "chose", "terms")  # M24: a choice keeps every option, as it is
+        whole = choice or key[0] in ("part", "stop", "favour", "garb")  # M25: a part of a work keeps every way to do it
         if not choice:
             self.r.shuffle(fixes)
         if depth <= 1 and not whole and not any(fx.act.verb == "pay" for fx in fixes):  # near the goal every way asks for something first (paying is enough)
@@ -1018,6 +1021,21 @@ class Engine:
         ch = self.twist.get("choice") or {}
         return ch.get("text", "Find who did it"), ch.get("why", ""), [
             Fix(o["label"], "", Act("accuse", o["name"], ch["at"])) for o in ch.get("options", [])]
+
+    def rule_terms(self) -> tuple[str, str, list[Fix]]:
+        """M27: terms to offer, a way to meet them (people.py): a choice, not a roll."""
+        ch = self.twist.get("choice") or {}
+        return ch.get("text", "Find the terms"), ch.get("why", ""), [
+            Fix(o["label"], "", Act("decide", o["label"], ch["at"])) for o in ch.get("options", [])]
+
+    def rule_favour(self, k: int) -> tuple[str, str, list[Fix]]:
+        """M27: a link of a chain of favours (people.py)."""
+        st = self.twist.get("favours", [])[k]
+        return st["text"], st["about"], list(st["fixes"])
+
+    def rule_garb(self, people_: int) -> tuple[str, str, list[Fix]]:
+        """M27: the garb of a people, to pass for one of them (people.py)."""
+        return people.rule_garb(self.f, people_)
 
     def rule_chose(self, k: str) -> tuple[str, str, list[Fix]]:
         """M24: one option of a choice (inquiry.py): what you believe, whose side you take, what you save."""

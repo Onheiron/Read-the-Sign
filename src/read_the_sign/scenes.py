@@ -21,6 +21,7 @@ from . import (
     moods,
     mysteries,
     pack,
+    people,
     quest,
     questplay,
     rng,
@@ -1810,7 +1811,8 @@ class WorldScene(Scene):
         t = tuple(tile)
         lm = self.world.landmarks.get(t)
         if lm is not None and lm.kind in SETTLEMENTS:
-            return "" if f"banned:{lm.name!s}" in self.state.claimed else lm.name  # cast out by a trial (deeds.py)
+            banned = f"banned:{lm.name!s}" in self.state.claimed and not people.passes(self, lm.peoples[0] if lm.peoples else lm.culture)
+            return "" if banned else lm.name  # cast out by a trial (deeds.py), unless they take you for one of their own (M27)
         if t in self.world.camps and (not known_only or self.knows_tile(t)):
             return "a camp by the road"
         return ""

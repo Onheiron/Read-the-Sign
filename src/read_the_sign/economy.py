@@ -260,6 +260,10 @@ def stock(scene, lm, c) -> list[tuple[str, dict]]:
         it = items.roll_item("village", r)
         if all(o[1].get("id") != it["id"] for o in out):
             out.append(("item", it))
+    if c.pid >= 0 and r.random() < 0.6:  # M27: what they wear, to pass for one of them
+        from . import people
+
+        out.append(("item", people.garb(c)))
     if c.pid >= 0:
         from . import transport
 

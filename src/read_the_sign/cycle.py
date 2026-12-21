@@ -27,7 +27,24 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, deeds, ecology, eras, inquiry, items, marks, moods, perils, rng, timing, transport, troubles, twists, works
+from . import (
+    clock,
+    deeds,
+    ecology,
+    eras,
+    inquiry,
+    items,
+    marks,
+    moods,
+    people,
+    perils,
+    rng,
+    timing,
+    transport,
+    troubles,
+    twists,
+    works,
+)
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -1251,6 +1268,8 @@ NODE_KIND.update(twists.NODE_KIND)  # M23
 NODE_KIND.update(inquiry.NODE_KIND)  # M24
 NODE_KIND.update(works.NODE_KIND)  # M25
 NODE_KIND.update(timing.NODE_KIND)  # M26
+NODE_KIND.update(people.NODE_KIND)  # M27
+garb_passes = people.passes  # M27: inside functions `people` is often a local name
 
 
 def _step2(scene, enc: Encounter):
@@ -1373,7 +1392,7 @@ def _decide(scene, play, node, i: int, way) -> Option:
             scene._note(line)
         scene._saga_check()
 
-    label = way.text if node.key[0] == "culprit" else f"{marks.cap(node.text)}: {marks.uncap(way.text)}"
+    label = way.text if node.key[0] in ("culprit", "terms") else f"{marks.cap(node.text)}: {marks.uncap(way.text)}"
     return Option(f"{label} ({play.stake(node, i)})", None, decide)
 
 
@@ -1641,7 +1660,8 @@ def place_encounter(scene) -> Encounter | None:
         rite = deeds.ceremony(scene, lm)
         if rite is not None:
             fixed.append(Option(rite.title, None, _step2(scene, rite)))
-        market = scene.world.cultures[town_people] if town_people is not None and scene.world.cultures and f"banned:{lm.name!s}" not in st.claimed else None
+        market = scene.world.cultures[town_people] if town_people is not None and scene.world.cultures and \
+            (f"banned:{lm.name!s}" not in st.claimed or garb_passes(scene, town_people)) else None  # M27: in their garb
         if market is not None:  # M22: a market of prices and money (economy.py)
             from . import economy
 

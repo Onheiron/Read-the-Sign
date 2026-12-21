@@ -773,9 +773,9 @@ def status(play, scene=None) -> list[str]:
             out.append(f"{marks.cap(word)} is in {n} town{'s' * (n != 1)} now.")
         else:
             out.append(f"{marks.cap(word)} has taken {sum(1 for d in fr.dist.values() if d <= fr.reach(_elapsed(play)))} tiles of land; meet it where it comes next.")
-    from . import inquiry, timing, works
+    from . import inquiry, people, timing, works
 
-    return out + inquiry.board(play, scene) + works.status(play, scene) + timing.status(play, scene)  # M24: suspects, the two stories, the side you took; M25: the work
+    return out + inquiry.board(play, scene) + works.status(play, scene) + timing.status(play, scene) + people.status(play, scene)  # M24: suspects, the two stories, the side you took; M25: the work
 
 
 def _target_name(play, scene) -> str:

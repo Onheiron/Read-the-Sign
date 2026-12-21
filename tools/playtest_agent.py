@@ -74,7 +74,14 @@ def read(_p):
             board=" ".join(inquiry.board(sc.back.saga)) if getattr(sc.back,"saga",None) else ""
             pointed=[l for l in choices if any(f"{n}: the trace points" in board for n in [l.split(",")[0].removeprefix("Accuse ")])]
             open_=[l for l in choices if not any(f"{n}: cleared" in board for n in [l.split(",")[0].removeprefix("Accuse ")])]
-            pick=(pointed or open_ or choices)[0] if choices[0].startswith("Accuse") else r.choice(choices)
+            if choices[0].startswith("Accuse"):
+                pick=(pointed or open_ or choices)[0]
+            elif "What to put to them" in P(board):  # M27: terms, a way to meet them: what the clues point to, or what is not ruled out
+                low=lambda l: l.split(" (a choice:")[0].lower()
+                pick=next((l for l in choices if f"{low(l)}: the clues point" in P(board).lower()), None) or \
+                    next((l for l in choices if f"{low(l)}: ruled out" not in P(board).lower()), choices[0])
+            else:
+                pick=r.choice(choices)
         elif step1:
             if st.food<=5 and has("Look for food"): pick=has("Look for food")
             elif st.energy<=3 or (st.hp<0.9*sc.back.character.hp_max and tries.get(("heal",st.turn//12),0)<1):

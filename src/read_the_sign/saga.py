@@ -19,7 +19,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from . import folk, inquiry, marks, questgen, rng, timing, twists, works
+from . import folk, inquiry, marks, people, questgen, rng, timing, twists, works
 from .fauna import Species
 from .world import World
 
@@ -158,7 +158,7 @@ class Node:
 
     @property
     def choice(self) -> bool:  # M24: a choice, not a roll: who did it, what is true, whose side
-        return self.key[0] in ("culprit", "chose")
+        return self.key[0] in ("culprit", "chose", "terms")
 
     @property
     def material(self) -> bool:
@@ -245,7 +245,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             about, learn = "Knowing it would help you choose.", w.why
         elif w.key[0] == "part":
             about = marks.plain(w.why)
-        choice = w.key[0] in ("culprit", "chose")
+        choice = w.key[0] in ("culprit", "chose", "terms")
         node = Node(nid, w.key, need_text(w.key) if w.key[0] == "have" else w.text, about, pos, depth, learn=learn)
         nodes[nid] = node
         if w.key[0] == "have":  # a thing to carry: no ways to roll, only word of where it might come from
@@ -279,7 +279,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
                     way.needs.append(child)
                     way.reasons.append(_first(b.text))
             node.ways.append(way)
-        if node.ways and not node.cause and not node.clue and not choice and not node.part and node.key[0] != "stop" and node.ways[0].stat and \
+        if node.ways and not node.cause and not node.clue and not choice and not node.part and node.key[0] not in ("stop", "favour", "garb") and node.ways[0].stat and \
                 not any(nodes[c].choice for c in node.ways[0].needs):  # no trying anyway what you must choose first
             first = node.ways[0]
             node.ways.append(Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, dc=first.dc + ANYWAY, anyway=True))
@@ -506,6 +506,8 @@ class SagaPlay:
         if way.when and not timing.now(scene, way.when):  # M26: its hour has not come
             return False, 0, timing.wait_text(scene, way.when)
         wb, wwhy = works.bonus(self, node)  # M25: the parts of the work, done well or in haste
+        pb, pwhy = people.bonus(self, node)  # M27: what you found, at a trial
+        wb, wwhy = wb + pb, ", ".join(x for x in (wwhy, pwhy) if x)
         if wb or wwhy:
             b += wb
             if wwhy:
@@ -593,6 +595,8 @@ class SagaPlay:
                 return lines + inquiry.learnt(self, node, scene)
             if node.part:  # M25: how well it was done is kept
                 lines += works.done_part(self, node, d)
+            if node.key[0] == "garb":  # M27: the garb is in your pack
+                lines += people.got_garb(self, node, scene)
             if nid == self.saga.goal and node.ways[way].root:
                 st.saga_root = node.ways[way].root
             if node.key[0] == "charge":  # M23: in your care from now on
