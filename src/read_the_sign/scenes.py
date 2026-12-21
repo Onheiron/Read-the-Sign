@@ -718,7 +718,7 @@ class WorldScene(Scene):
         if self.play is not None and not self.state.over:
             for hid in self.play.here(self.pos):
                 h = self.play.q.hows[hid]
-                odds = questplay.Play.odds(self.character.stats[h.stat], h.dc)
+                odds = questplay.Play.odds(self.character.stats.get(h.stat, 5), h.dc)
                 out.append(Action(f"{h.text} [{h.stat}, {odds}]{self._h(self.quest_hours)}", self._quest_try(hid)))
         here = {f.kind: f for f in facts if f.distance == 0}
         if "landmark_here" in here:

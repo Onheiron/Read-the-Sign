@@ -160,7 +160,7 @@ class Play:
                     self.state.qg_closed.append(hid)
                     lines.append(f"{b.text.split(' But ')[0]} You go round in circles, and this way is closed to you.")
                     return lines
-        if r.random() < questgen.chance(stats[h.stat], h.dc):
+        if r.random() < (1.0 if not h.stat else questgen.chance(stats[h.stat], h.dc)):
             same = [o.id for o in self.q.hows.values() if o.text == h.text and o.act.pos == h.act.pos and self.how_ready(o.id)]
             done = [w for w in dict.fromkeys(self.what_of(o) for o in same) if w not in self.solved]
             self.state.qg_solved.extend(done)
