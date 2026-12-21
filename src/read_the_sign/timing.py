@@ -24,7 +24,7 @@ STORIES = {
     "vigil": ("lorekeeper", "Nobody has spoken the old word at {thing} for a generation; the {P} of {place} say the land has felt it.",
               "The old word is spoken at {thing}, at its hour. The {P} of {place} say the land breathes easier.",
               "The hour passes with no word spoken at {thing}. The {P} of {place} stop going there."),
-    "bloom": ("healer", "The sick of {place} can be cured only by the {thing}, and it opens only by night, once a year.",
+    "bloom": ("healer", "The sick of {place} can be cured only by the {thing}, and they open only by night, once a year.",
               "The cure from the {thing} is brewed, and the sick of {place} get up.",
               "The {thing} close again before anyone takes them. The sick of {place} wait another year, those who can."),
     "pass": ("pathfinder", "The halls of {thing} lie beyond the high pass, and the pass is open only in summer.",
@@ -130,6 +130,24 @@ def words(when: str, scene=None) -> str:
             out.append("on the day it comes")
         elif part:
             out.append(WORDS.get(part, part))
+    return " and ".join(out)
+
+
+UNTIL = {"dawn": "dawn", "dusk": "dusk", "night": "night falls", "day": "it is day", "moons": "both moons are up",
+         "moon": "the moon is up at night", "farsun": "the far sun lights the night"}
+
+
+def until_words(when: str) -> str:
+    """For "Wait here until ...": "night falls and summer comes"."""
+    out = []
+    for part in when.split(","):
+        part = part.strip()
+        if part.startswith("season:"):
+            out.append(f"{part.split(':', 1)[1]} comes")
+        elif part.startswith("at:"):
+            out.append("the day comes")
+        elif part:
+            out.append(UNTIL.get(part, part))
     return " and ".join(out)
 
 
@@ -315,7 +333,7 @@ def shape(f, pr) -> None:
     if kind == "eclipse" and goal is not None and not (pr.twist or {}).get("days"):  # it comes on its day
         day = 4 + rng.stream(f.world.seed, "eclipse", marks.plain(str(pr.place))).randrange(5)
         for fx in pr.fixes:
-            fx.when = f"at:{day * 24}"
+            fx.when = f"at:{day * 24}"  # in hours from landing, as the deadline counts them (twists.deadline)
         pr.twist = {**(pr.twist or {}), "days": day + 1, "until": "before the eclipse is over"}
     elif kind in SLOW and goal is not None:
         text, stat, verb, need, days = SLOW[kind]

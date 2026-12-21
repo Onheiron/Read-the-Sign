@@ -1361,7 +1361,7 @@ def _wait(scene, node, when: str, hours: int) -> Option:
             return None
         return EncounterScene(scene.state, scene.write, scene, challenge(scene, node))
 
-    return Option(f"Wait here until {timing.words(when)} (about {timing.span(hours)})", None, wait)
+    return Option(f"Wait here until {timing.until_words(when)} (about {timing.span(hours)})", None, wait)
 
 
 def _decide(scene, play, node, i: int, way) -> Option:

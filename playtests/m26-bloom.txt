@@ -1,0 +1,1846 @@
+READ THE SIGN
+Planet seed 6119205211275590601, event seed 5990800240906070052.
+
+== CRADLE ==
+[Above Ubiwuv, on Fasdainshan]
+Your ship hangs in orbit above Ubiwuv, on the planet Fasdainshan.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Khikuve are long and lithe, with overlapping deep green scales and a head that stays still while the eyes move. They are patient and watchful, bold and quick, but unlucky and dull of hearing.
+- The Eviqei are short and round, with smooth ochre skin and a lucky mark on the brow. They are strangely lucky, keen-nosed and quick with tongues, but short-sighted and easily distracted.
+  1. Become one of the Khikuve
+  2. Become one of the Eviqei
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Ubiwuv, on Fasdainshan]
+You will walk among the Khikuve. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Khukhi: built like a cart-ox, short-sighted, half deaf and cold to others
+  2. Gukog: half deaf, cold to others, fearless and with a mind like a held breath
+  3. Evak: fast as a thrown stone, blind to danger, with a mind like a held breath and slow to tire
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Ubiwuv:
+  Sun: Shuta, golden.
+  A day lasts 16 hours; a year, 90 days. The seasons are moderate.
+  Moons: Shofo (gold), Pefpo (red), Pitei (green).
+  Gravity 1.3, heavy. The air is thick; the sky is rust-brown.
+
+== MOVE ==
+The lander drops out of orbit toward Ubiwuv.
+You carry a ration pack from the ship. It will not last long.
+The sick of Igkhukhvi wait for the pink lantern-tree tips to open.
+Bukvu, the elder of Igkhukhvi finds you.
+The sick of Igkhukhvi can be cured only by the pink lantern-tree tips, and it opens only by night, once a year.
+New goal: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Find something proof against water, to catch the dew of the pink lantern-tree tips while they flower. Word is that you could take the bark-hide of a thick-legged wader, or gather black frost-fern pods in the hills; anything like it will do.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+The lander's scanner picks up more:
+  A place in the forest to the west has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a rust-brown sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, poor odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 16: success)
+You bring it down soft as a leaf.
+
+== LOOT ==
+[Find: uncommon]
+You go through the lander's stores before you set out. You find Discovery: the charts mark the village of Eideipu to the east (not how far, nor the way), Supply: plain travel rations (+6 food, 2 left) and Supply: worn travel rations (+4 food, 2 left). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: the charts mark the village of Eideipu to the east (not how far, nor the way)
+  2. Take: [uncommon] Supply: plain travel rations (+6 food, 2 left)
+  3. Take: [common] Supply: worn travel rations (+4 food, 2 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+The lander's charts mark the village of Eideipu to the east. They say nothing of how far, nor of the way.
+
+== CHOOSE ==
+[Day 1, hour 5 of 16, winter, cold | Khukhi | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+You walk under a roof of uxov trees. Between them grow ukhke flowers. The golden sun Shuta is a smear behind the clouds. A thick fog swallows the land. It is winter. The uxov trees are half-open under the grey light. The air smells of ammonia, sharp as smelling salts, and all around there is a crackle like distant fire. Your limbs feel heavy; every step costs more than it should. You can make out nothing further from here.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 9 days.
+  Find something proof against water, to catch the dew of the pink lantern-tree tips while they flower. Word is that you could take the bark-hide of a thick-legged wader, or gather black frost-fern pods in the hills; anything like it will do.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+  1. ↑ Walk on that way (about 8h)
+  2. ↗ Walk on that way (about 3h)
+  3. → Walk on that way (about 6h)
+  4. ↘ Walk on that way (about 3h)
+  5. ↓ Walk on that way (about 5h)
+  6. ↙ Walk on that way (about 12h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 3h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the west (walk).
+    0:00  West, across the hills (2h 20m). You see gikhov moss died back, ukho plants died back, bogwekh bushes, wekik moss.
+    2:20  West, across the hills (3h 15m). You lose sight of anything you know: you are no longer sure where you are.
+    5:35  You reach the land to the west. In all, 5h 35m. You had thought it would take about 6h.
+[Day 1, hour 11 of 16, winter, freezing | Khukhi | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+Black glassy stone breaks through the ground here, between clumps of gikhov moss. Here and there you see wekik moss. The golden sun Shuta is setting, and the rust-brown sky burns at the edges. The gikhov moss have curled tight against the frost. Close by, black glassy mountains rise to the southwest, uxov trees spread to the east, and black glassy hills stand to the north and the southeast. Beyond that, a lone black glassy peak stands to the west, streaked with snow, okhi reeds spread to the east, and a dirt track runs to the east.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather wekik moss: they could help to catch the dew of the pink lantern-tree tips while they flower
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The wekik moss]
+You look the wekik moss over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 17: success)
+You pack the wekik moss caps: waterproof 7, resonant 7, absorbent 6.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of gikhov moss (+7 food, unknown), Discovery: whether the gikhov moss are safe to eat and Material: gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of gikhov moss (+7 food, unknown)
+  2. Take: [uncommon] Discovery: whether the gikhov moss are safe to eat
+  3. Take: [common] Material: gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the gikhov moss edges.
+
+== CHOOSE ==
+[Day 1, hour 14 of 16, winter, freezing | Khukhi | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+Done: find something proof against water. The wekik moss caps in your pack will do to catch the dew of the pink lantern-tree tips while they flower.
+Around you, nothing has changed. It is night. The red moon Pefpo and the green moon Pitei are up.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 9 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think.
+  1. → Go back to the uxov trees (about 3h)
+  2. ↙ Climb the mountains (about 12h)
+  3. ← Climb the peak [they look covered in kobo moss] (about 20h)
+  4. ↑ Reach the hills (about 3h)
+  5. ↗ Walk on that way (about 5h)
+  6. ↘ Reach the hills [they look covered in gikhov moss] (about 7h)
+  7. ↓ Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 20h): as you always do
+  3. Stroll (about 26h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 26h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  West, across the hills (2h 20m). You see gikhov moss died back, ukho plants died back, bogwekh bushes, wekik moss.
+    2:20  You stop: the mountain ahead rises too steeply to walk. In all, 2h 20m.
+[Day 2, hour 0 of 16, winter, freezing | Khukhi | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+You feel your way through gikhov moss in the dark. It is night. The gold moon Shofo and the red moon Pefpo and the green moon Pitei are up. Around you, a lone black glassy peak stands to the southwest and the northwest, black glassy mountains rise to the north and the south, and black glassy hills rise to the east. A little further, a wood of uxov trees spreads to the east.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 8: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4), Discovery: whether the gikhov moss are safe to eat and Food: handful of gikhov moss (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  2. Take: [uncommon] Discovery: whether the gikhov moss are safe to eat
+  3. Take: [common] Food: handful of gikhov moss (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the gikhov moss edges.
+
+== CHOOSE ==
+[Day 2, hour 2 of 16, winter, freezing | Khukhi | Health 17/17 | Attention 7/7 | fed, tired | 60 days left]
+Around you, nothing has changed.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 9 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think.
+  1. → Go back to the hills (about 2.5h)
+  2. ↓ Climb the mountains (about 5h)
+  3. ↙ Climb the peak (about 10h)
+  4. ↑ Climb the mountains (about 2 days)
+  5. ↖ Climb the peak (about 26h)
+  6. → Enter the uxov trees (about 9h)
+  7. ↗ Walk on that way (about 7h)
+  8. ↘ Walk on that way (about 5h)
+  9. ← Walk on that way (about 2.5h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the west (rush).
+    0:00  West, across the mountain (3h 47m).
+    3:47  Spent, you lie down in the lee of a rock.
+    8:47  You stop: while you slept, something came. In all, 8h 47m (3h 47m on foot, 5h resting).
+[Day 2, hour 11 of 16, winter, freezing | Khukhi | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+Black glassy stone breaks through the ground here, between clumps of wugev ferns. Between them grow lig lichen. The golden sun Shuta is setting, and the rust-brown sky burns at the edges. The wugev ferns have curled tight against the frost. Around you, a lone black glassy peak rises to the north, the south and the west, streaked with snow, black glassy mountains stand to the southeast, and black glassy hills rise to the east. A little further, uxov trees spread to the east, and a road runs to the northeast. On the horizon, okhi reeds spread to the east.
+
+== SOLVE ==
+[Woken]
+You sleep 5 hours. You wake: a lekh is moving close.
+  1. Stand and fight it off [Courage, good odds]
+  2. Slip away [Stealth, even odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 1
+(Courage roll 20: epic success)
+A lekh goes, and leaves its tracks behind: you learn its ways.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of lig lichen (+10 food, unknown), Material: lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5) and Discovery: whether the lig lichen are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of lig lichen (+10 food, unknown)
+  2. Take: [rare] Material: lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  3. Take: [uncommon] Discovery: whether the lig lichen are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the lig lichen pods.
+
+== CHOOSE ==
+[Day 2, hour 11 of 16, winter, freezing | Khukhi | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 8 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 4h of where you think.
+  1. → Go back to the hills (about 3.5h)
+  2. ↗ Go to the road (about 7h)
+  3. ← Climb the peak [they look covered in kobo moss] (about 14h)
+  4. ↑ Climb the peak (about 26h)
+  5. ↓ Climb the peak (about 20h)
+  6. → Enter the uxov trees (about 20h)
+  7. → Walk into the okhi reeds (about 12h)
+  8. ↘ Climb the mountains (about 14h)
+  9. ↙ Walk on that way (about 14h)
+  10. ↖ Walk on that way (about 11h)
+  11. ⟲ Look around again (1h, 1 attention, 7 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 2, hour 11 of 16, winter, freezing | Khukhi | Health 17/17 | Attention 7/7 | fed, rested | 60 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 16: success)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Discovery: whether the wugev ferns are safe to eat, Food: bundle of wugev ferns (+6 food, unknown) and Material: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4). Take one thing, or nothing.
+  1. Take: [epic] Discovery: whether the wugev ferns are safe to eat
+  2. Take: [uncommon] Food: bundle of wugev ferns (+6 food, unknown)
+  3. Take: [uncommon] Material: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the wugev ferns roots.
+
+== CHOOSE ==
+[Day 2, hour 13 of 16, winter, bitter cold | Khukhi | Health 17/17 | Attention 7/7 | fed, rested | 59 days left]
+Around you, nothing has changed. It is night. The green moon Pitei is up.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 8 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 4h of where you think.
+  1. → Go back to the mountain (about 4h)
+  2. → Reach the hills (about 9h)
+  3. ↑ Climb the peak (about 16h)
+  4. ↗ Walk on that way (about 6h)
+  5. ↘ Climb the mountains (about 20h)
+  6. ↓ Walk on that way (about 24h)
+  7. ↙ Walk on that way (about 6h)
+  8. ← Walk on that way (about 16h)
+  9. ↖ Walk on that way (about 22h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the west (walk).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 2, hour 13 of 16, winter, bitter cold | Khukhi | Health 17/17 | Attention 7/7 | fed, rested | 59 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 2: epic failure)
+A hold breaks. You fall, and hit every rock on the way down.
+For a moment the pain is far away, and you watch yourself bleed as if it were someone else.
+(-12 health)
+You are getting tired.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the wugev ferns are safe to eat, Material: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4) and Food: bundle of wugev ferns (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the wugev ferns are safe to eat
+  2. Take: [uncommon] Material: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  3. Take: [uncommon] Food: bundle of wugev ferns (+6 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the wugev ferns roots.
+
+== CHOOSE ==
+[Day 2, hour 15 of 16, winter, bitter cold | Khukhi | Health 5/17 | Attention 7/7 | fed, tired | 59 days left]
+Around you, nothing has changed.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 8 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 4h of where you think.
+  1. → Reach the hills (about 9h)
+  2. ↑ Climb the peak (about 16h)
+  3. ↗ Walk on that way (about 6h)
+  4. ↘ Climb the mountains (about 20h)
+  5. ↓ Walk on that way (about 24h)
+  6. ↙ Walk on that way (about 6h)
+  7. ← Walk on that way (about 24h)
+  8. ↖ Walk on that way (about 22h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 1/6 | fed, tired | Health 5]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  - gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  - gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  - lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  - wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  - wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the wekik moss caps
+  4. Throw away the gikhov moss edges
+  5. Throw away the gikhov moss edges
+  6. Throw away the lig lichen pods
+  7. Throw away the wugev ferns roots
+  8. Throw away the wugev ferns roots
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 1/6 | fed, tired | Health 5]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  - gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  - gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  - lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  - wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  - wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the wekik moss caps
+  4. Throw away the gikhov moss edges
+  5. Throw away the gikhov moss edges
+  6. Throw away the lig lichen pods
+  7. Throw away the wugev ferns roots
+  8. Throw away the wugev ferns roots
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 9
+
+== CHOOSE ==
+[Day 2, hour 15 of 16, winter, bitter cold | Khukhi | Health 5/17 | Attention 7/7 | fed, tired | 59 days left]
+Around you, nothing has changed.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 8 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 4h of where you think.
+  1. → Reach the hills (about 9h)
+  2. ↑ Climb the peak (about 16h)
+  3. ↗ Walk on that way (about 6h)
+  4. ↘ Climb the mountains (about 20h)
+  5. ↓ Walk on that way (about 24h)
+  6. ↙ Walk on that way (about 6h)
+  7. ← Walk on that way (about 24h)
+  8. ↖ Walk on that way (about 22h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 16h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 24h): as you always do
+  3. Stroll (about 30h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2 days): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 24h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the west (crawl).
+    0:00  You stop: the peak ahead rises too steeply to walk.
+[Day 2, hour 15 of 16, winter, bitter cold | Khukhi | Health 5/17 | Attention 7/7 | fed, tired | 59 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 12: neutral)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the kobo moss are safe to eat, Food: basket of kobo moss (+10 food, unknown) and Material: kobo moss edges (sticky 9, waterproof 7, soft 7, absorbent 7, pigmented 7). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the kobo moss are safe to eat
+  2. Take: [rare] Food: basket of kobo moss (+10 food, unknown)
+  3. Take: [rare] Material: kobo moss edges (sticky 9, waterproof 7, soft 7, absorbent 7, pigmented 7)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the kobo moss edges, or leave it?
+
+[Your pack is full]
+You found: kobo moss edges (sticky 9, waterproof 7, soft 7, absorbent 7, pigmented 7).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the kobo moss edges here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  6. Save
+  7. Save and quit
+> 1
+You leave the kobo moss edges where you found it.
+
+== CHOOSE ==
+[Day 3, hour 1 of 16, winter, bitter cold | Khukhi | Health 5/17 | Attention 7/7 | fed, tired | 59 days left]
+Around you, nothing has changed. Night has fallen; you can barely see. The kobo moss have curled tight against the frost.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 8 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the peak, somewhere within 4h of where you think.
+  1. ↘ Go back to the mountain (about 6h)
+  2. → Climb the mountains (about 5h)
+  3. → Enter the uxov trees (about 16h)
+  4. ↑ Climb the peak (about 14h)
+  5. ↗ Walk on that way (about 20h)
+  6. ↓ Climb the peak (about 18h)
+  7. ↙ Walk on that way (about 5h)
+  8. ← Walk on that way (about 9h)
+  9. ↖ Walk on that way (about 6h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the west (crawl).
+    0:00  West, across the mountain (13h 30m). You are exhausted. Every step is an effort. You see wugev ferns, lig lichen.
+   13:30  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   23:30  West, across the mountain (13h 30m). Your stomach growls. You need to eat soon. You are getting tired. On the way you eat some of your rations. (+6 food)
+   37:00  You reach the land to the west. In all, 37h (27h on foot, 10h resting). You had thought it would take about 16h.
+[Day 5, hour 6 of 16, winter, cold | Khukhi | Health 5/17 | Attention 7/7 | fed, tired | 58 days left]
+Black glassy stone breaks through the ground here, between clumps of wugev ferns. Here and there you see lig lichen. The golden sun Shuta is a smear behind the clouds. The wugev ferns are half-open under the grey light. You find a ring of wugev ferns pressed flat, as if something had lain there, listening. Nearby, black glassy mountains loom to the north and the southeast, uxov trees stretch to the southwest and the northwest, and black glassy hills rise to the west. A little further, a lone black glassy peak stands to the south, and a viwa is grazing to the northwest. Far off, a plain of ekh clover stretches to the southwest.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Work on what you carry
+  2. Hunt the viwa
+  3. Gather lig lichen
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the lig lichen pods (4h) [Craft, poor odds]
+  2. Make walking boots from the wekik moss caps and the gikhov moss edges (5h) [Craft, poor odds]
+  3. Make a sealed vessel from the wekik moss caps and the gikhov moss edges (5h) [Craft, poor odds]
+  4. Leave the wugev ferns roots to ferment (6h) [Smell, even odds]
+  5. Grind the lig lichen pods on the gikhov moss edges (3h) [Endurance, poor odds]
+  6. Save
+  7. Save and quit
+> 4
+(Smell roll 13: success)
+You make some wugev ferns roots brew: cold 6, hard 5, nutritious 5.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4), Food: bundle of wugev ferns (+6 food, unknown) and Discovery: whether the wugev ferns are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  2. Take: [uncommon] Food: bundle of wugev ferns (+6 food, unknown)
+  3. Take: [common] Discovery: whether the wugev ferns are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the wugev ferns roots, or leave it?
+
+[Your pack is full]
+You found: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the wugev ferns roots here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  6. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  7. Save
+  8. Save and quit
+> 1
+You leave the wugev ferns roots where you found it.
+
+== CHOOSE ==
+[Day 5, hour 12 of 16, winter, bitter cold | Khukhi | Health 5/17 | Attention 7/5 | fed, exhausted | 58 days left]
+Around you, nothing has changed. Night has fallen; you can barely see. The wugev ferns have curled tight against the frost.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 5 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 4h of where you think.
+  1. → Go back to the peak (about 8h)
+  2. ← Reach the hills [they look covered in gikhov moss] (about 6h)
+  3. ↓ Climb the peak (about 14h)
+  4. ↖ Enter the uxov trees (about 18h)
+  5. ↙ Enter the uxov trees (about 8h)
+  6. ↙ Walk into the ekh clover (about 30h)
+  7. ↑ Climb the mountains (about 14h)
+  8. ↗ Walk on that way (about 20h)
+  9. ↘ Climb the mountains (about 16h)
+  10. ⟲ Look around again (1h, 1 attention, 7 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the hills (crawl).
+    0:00  West, across the hills (4h 13m). You see gikhov moss died back, ukho plants died back, uvi shrubs, wekik moss.
+    4:13  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   14:13  West, across the hills (4h 13m). Your stomach growls. You need to eat soon.
+   18:25  You reach the hills. In all, 18h 25m (8h 25m on foot, 10h resting). You had thought it would take about 11h.
+[Day 6, hour 14 of 16, winter, freezing | Khukhi | Health 5/16 | Attention 7/7 | hungry, rested | 57 days left]
+The gikhov moss are dark shapes around you. Night has fallen; you can barely see. The gikhov moss have curled tight against the frost. Out in the dark something calls in a voice almost like yours. Around you, black glassy mountains rise to the east, uxov trees spread to the north and the southwest, and black glassy hills loom to the south.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Look for food
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 4: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4), Discovery: whether the gikhov moss are safe to eat and Food: handful of gikhov moss (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Material: gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  2. Take: [common] Discovery: whether the gikhov moss are safe to eat
+  3. Take: [common] Food: handful of gikhov moss (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the gikhov moss edges, or leave it?
+
+[Your pack is full]
+You found: gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the gikhov moss edges here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  6. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  7. Save
+  8. Save and quit
+> 1
+You leave the gikhov moss edges where you found it.
+
+== CHOOSE ==
+[Day 7, hour 0 of 16, winter, freezing | Khukhi | Health 5/16 | Attention 7/7 | hungry, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 4 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the hills, somewhere within 6h of where you think.
+  1. → Go back to the mountain (about 8h)
+  2. ↑ Enter the uxov trees (about 3h)
+  3. ↙ Enter the uxov trees (about 2.5h)
+  4. ↗ Walk on that way (about 18h)
+  5. ↘ Walk on that way (about 24h)
+  6. ↓ Reach the hills (about 6h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 12h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the mountain]
+How do you go to the mountain?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the mountain (crawl).
+    0:00  East, across the hills (4h 13m). You see gikhov moss died back, ukho plants died back, uvi shrubs, wekik moss.
+    4:13  East, across the mountain (9h 43m). You are starving. Your strength is going. You are exhausted. Every step is an effort.
+   13:56  You reach the mountain. In all, 13h 56m. You had thought it would take about 14h.
+[Day 7, hour 14 of 16, winter, bitter cold | Khukhi | Health 4/15 | Attention 7/5 | starving, exhausted | 56 days left]
+The wugev ferns are dark shapes around you. It is a black night, without a moon. The wugev ferns have curled tight against the frost. Close by, black glassy mountains loom to the north and the southeast, their ridges sharp against the sky, a wood of uxov trees spreads to the southwest and the northwest, and black glassy hills stand to the west. A short walk away, a lone black glassy peak stands to the south.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Work on what you carry
+  2. Gather wugev ferns
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 19: epic success)
+You find wugev ferns and watch a small creature eat them first. Safe. You eat your fill.
+(+6 food)
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Material: wugev ferns roots (cold 7, hard 6, nutritious 6, fermentable 6, dense 5), Food: bundle of wugev ferns (+6 food) and Material: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4). Take one thing, or nothing.
+  1. Take: [epic] Material: wugev ferns roots (cold 7, hard 6, nutritious 6, fermentable 6, dense 5)
+  2. Take: [uncommon] Food: bundle of wugev ferns (+6 food)
+  3. Take: [uncommon] Material: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the bundle of wugev ferns.
+
+== CHOOSE ==
+[Day 8, hour 0 of 16, winter, bitter cold | Khukhi | Health 4/17 | Attention 7/5 | fed, exhausted | 56 days left]
+Around you, nothing has changed. Clouds of drifting spores glitter in the air. It is a black night, without a moon.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 3 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 6h of where you think.
+  1. ← Go back to the hills (about 1.5h)
+  2. ↓ Climb the peak (about 26h)
+  3. ↖ Enter the uxov trees (about 6h)
+  4. ↙ Enter the uxov trees (about 8h)
+  5. ↑ Climb the mountains [they look covered in wugev ferns] (about 18h)
+  6. ↗ Walk on that way (about 30h)
+  7. → Walk on that way (about 14h)
+  8. ↘ Climb the mountains (about 18h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 18h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 18h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the mountains (crawl).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 8, hour 0 of 16, winter, bitter cold | Khukhi | Health 4/17 | Attention 7/5 | fed, exhausted | 56 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 10: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4) and Food: handful of wugev ferns (+4 food). Take one thing, or nothing.
+  1. Take: [uncommon] Material: wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  2. Take: [common] Food: handful of wugev ferns (+4 food)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 2
+You take the handful of wugev ferns.
+
+== CHOOSE ==
+[Day 8, hour 2 of 16, winter, bitter cold | Khukhi | Health 4/17 | Attention 7/5 | fed, exhausted | 56 days left]
+Around you, nothing has changed.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 3 days.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 6h of where you think.
+  1. ← Reach the hills (about 1.5h)
+  2. ↓ Climb the peak (about 26h)
+  3. ↖ Enter the uxov trees (about 6h)
+  4. ↙ Enter the uxov trees (about 8h)
+  5. ↑ Climb the mountains [they look covered in wugev ferns] (about 18h)
+  6. ↗ Walk on that way (about 30h)
+  7. → Walk on that way (about 14h)
+  8. ↘ Climb the mountains (about 18h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 1.5h): as you always do
+  3. Stroll (about 2h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 1.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the hills (crawl).
+    0:00  West, across the hills (4h 13m). You see gikhov moss died back, ukho plants died back, uvi shrubs, wekik moss.
+    4:13  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   14:13  West, across the hills (4h 13m). On the way you eat the bundle of wugev ferns. (+6 food) From the north comes a dry chirring: viwas.
+   18:25  You reach the hills. In all, 18h 25m (8h 25m on foot, 10h resting). You had thought it would take about 3h.
+[Day 9, hour 4 of 16, winter, cold | Khukhi | Health 4/17 | Attention 7/7 | fed, rested | 55 days left]
+Black glassy stone breaks through the ground here, between clumps of gikhov moss. Here and there you see wekik moss. The golden sun Shuta is rising, and the rust-brown sky burns at the edges. The gikhov moss are half-open under the grey light. Something has been following your tracks, just off to the side. Close by, black glassy mountains rise to the east, uxov trees spread to the north and the southwest, and black glassy hills stand to the north and the south. A little further, a lone black glassy peak rises to the southeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather wekik moss
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the lig lichen pods (4h) [Craft, poor odds]
+  2. Make walking boots from the wekik moss caps and the gikhov moss edges (5h) [Craft, poor odds]
+  3. Make a sealed vessel from the wekik moss caps and the gikhov moss edges (5h) [Craft, poor odds]
+  4. Leave the wugev ferns roots to ferment (6h) [Smell, even odds]
+  5. Grind the lig lichen pods on the gikhov moss edges (3h) [Endurance, poor odds]
+  6. Save
+  7. Save and quit
+> 4
+(Smell roll 3: failure)
+It does not come out right; you put the pieces back in your pack.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of wekik moss (+5 food, unknown), Discovery: whether the gikhov moss are safe to eat and Food: handful of wekik moss (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of wekik moss (+5 food, unknown)
+  2. Take: [common] Discovery: whether the gikhov moss are safe to eat
+  3. Take: [common] Food: handful of wekik moss (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 9, hour 10 of 16, winter, cool | Khukhi | Health 4/17 | Attention 7/7 | fed, rested | 55 days left]
+Around you, nothing has changed. The golden sun Shuta is a smear behind the clouds.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 18h.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the hills, somewhere within 8h of where you think.
+  1. → Go back to the mountain (about 14h)
+  2. ↘ Climb the peak (about 11h)
+  3. ↑ Enter the uxov trees (about 9h)
+  4. ↙ Enter the uxov trees (about 28h)
+  5. ↗ Walk on that way (about 11h)
+  6. ↓ Reach the hills [they look covered in gikhov moss] (about 5h)
+  7. ← Walk on that way (about 2.5h)
+  8. ↖ Walk on that way (about 3.5h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the west (crawl).
+    0:00  West, across the forest (4h 32m). You are getting tired. You see uxov trees, lavukh reeds, ukhke flowers, xobu grass died back.
+    4:32  West, across the forest (4h 32m). You are exhausted. Every step is an effort.
+    9:04  You reach the land to the west. In all, 9h 04m. You had thought it would take about 5h.
+[Day 10, hour 3 of 16, winter, cold | Khukhi | Health 4/17 | Attention 7/5 | fed, exhausted | 55 days left]
+You feel your way through uxov trees in the dark. Night has fallen; you can barely see. The uxov trees have folded shut for the night. Out in the dark something calls in a voice almost like yours. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Uxov trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather uxov trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 16: epic success)
+You find ukhke flowers and watch a small creature eat them first. Safe. You eat your fill.
+(+6 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of uxov trees (+10 food, unknown), Food: basket of ukhke flowers (+12 food) and Food: bundle of ukhke flowers (+8 food). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of uxov trees (+10 food, unknown)
+  2. Take: [rare] Food: basket of ukhke flowers (+12 food)
+  3. Take: [uncommon] Food: bundle of ukhke flowers (+8 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the basket of ukhke flowers.
+
+== CHOOSE ==
+[Day 10, hour 5 of 16, winter, cool | Khukhi | Health 4/17 | Attention 7/5 | fed, exhausted | 54 days left]
+Around you, nothing has changed. Golden light from Shuta lies over everything. The uxov trees have opened wide to the light.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 7h.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the uxov trees, somewhere within 10h of where you think.
+  1. → Go back to the hills (about 7h)
+  2. ↑ Walk on that way (about 12h)
+  3. ↗ Walk on that way (about 3.5h)
+  4. ↘ Walk on that way (about 5h)
+  5. ↓ Walk on that way (about 7h)
+  6. ↙ Walk on that way (about 8h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the west (crawl).
+    0:00  West, across the forest (4h 32m). You see uxov trees in bloom, lavukh reeds in bloom, xobu grass in bloom, ukhke flowers.
+    4:32  Spent, you lie down under the trees and sleep 10 hours. (10h)
+   14:32  West, across the forest (4h 32m).
+   19:04  You reach the land to the west. In all, 19h 04m (9h 04m on foot, 10h resting). You had thought it would take about 11h.
+[Day 11, hour 8 of 16, spring, mild | Khukhi | Health 4/17 | Attention 7/7 | fed, rested | 54 days left]
+You walk under a roof of uxov trees. Here and there you see xobu grass. The golden sun Shuta hangs in a rust-brown sky. It is spring. You find a ring of uxov trees pressed flat, as if something had lain there, listening. Around you, more uxov trees stretch to the east and the west.
+
+== SOLVE ==
+[Uxov trees]
+What do you do here?
+  1. Gather xobu grass: they could help to cut the pink lantern-tree tips while they are open by night
+  2. Gather uxov trees
+  3. Work on what you carry
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[The xobu grass]
+You look the xobu grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 10: failure)
+The xobu grass come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Food: sack of uxov trees (+14 food, unknown), Material: xobu grass veins (hard 7, brittle 7, sharp 6, fibrous 6, toxic 6) and Food: basket of uxov trees (+10 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of uxov trees (+14 food, unknown)
+  2. Take: [rare] Material: xobu grass veins (hard 7, brittle 7, sharp 6, fibrous 6, toxic 6) - could help to cut the pink lantern-tree tips while they are open by night
+  3. Take: [rare] Food: basket of uxov trees (+10 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the xobu grass veins, or leave it?
+
+[Your pack is full]
+You found: xobu grass veins (hard 7, brittle 7, sharp 6, fibrous 6, toxic 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the xobu grass veins here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  6. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  7. Save
+  8. Save and quit
+> 1
+You leave the xobu grass veins where you found it.
+
+== CHOOSE ==
+[Day 11, hour 11 of 16, spring, cool | Khukhi | Health 4/17 | Attention 7/7 | fed, rested | 54 days left]
+Around you, nothing has changed. The golden sun Shuta is setting, and the rust-brown sky burns at the edges. The uxov trees are half-open under the grey light.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 1h.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the uxov trees, somewhere within 12h of where you think.
+  1. → Go back to the uxov trees (about 4h)
+  2. ↑ Walk on that way (about 9h)
+  3. ↗ Walk on that way (about 5h)
+  4. ↘ Walk on that way (about 14h)
+  5. ↓ Walk on that way (about 2h)
+  6. ↙ Walk on that way (about 6h)
+  7. ← Walk on that way (about 9h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the west (crawl).
+    0:00  West, across the forest (4h 32m). You see uxov trees in bloom, lavukh reeds in bloom, xobu grass in bloom, ukhke flowers.
+    4:32  West, across the forest (4h 32m). Your stomach growls. You need to eat soon. You are getting tired. On the way you eat the handful of wugev ferns. (+4 food)
+    9:04  You reach the land to the west. In all, 9h 04m. You had thought it would take about 16h.
+[Day 12, hour 4 of 16, spring, cool | Khukhi | Health 4/17 | Attention 7/7 | fed, tired | 53 days left]
+You walk under a roof of uxov trees. Between them grow xobu grass. The golden sun Shuta is rising, and the rust-brown sky burns at the edges. Something has been following your tracks, just off to the side. You can make out nothing further from here.
+
+== SOLVE ==
+[Uxov trees]
+What do you do here?
+  1. Gather xobu grass: they could help to cut the pink lantern-tree tips while they are open by night
+  2. Gather uxov trees
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The xobu grass]
+You look the xobu grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 17: success)
+The xobu grass are in bloom, and their scent clings to your hands.
+Your pack is full: keep the xobu grass veins, or leave it?
+You are exhausted. Every step is an effort.
+
+[Your pack is full]
+You found: xobu grass veins (hard 6, brittle 6, sharp 5, fibrous 5, toxic 5, scented 2).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the xobu grass veins here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  6. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  7. Save
+  8. Save and quit
+> 1
+You leave the xobu grass veins where you found it.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the uxov trees are safe to eat, Material: uxov trees tips (scented 8, sweet 8, soft 7, sticky 7, buoyant 5) and Food: handful of xobu grass (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the uxov trees are safe to eat
+  2. Take: [uncommon] Material: uxov trees tips (scented 8, sweet 8, soft 7, sticky 7, buoyant 5)
+  3. Take: [common] Food: handful of xobu grass (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the uxov trees tips, or leave it?
+
+[Your pack is full]
+You found: uxov trees tips (scented 8, sweet 8, soft 7, sticky 7, buoyant 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the uxov trees tips here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  6. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  7. Save
+  8. Save and quit
+> 1
+You leave the uxov trees tips where you found it.
+
+== CHOOSE ==
+[Day 12, hour 7 of 16, spring, cool | Khukhi | Health 4/17 | Attention 7/5 | fed, exhausted | 53 days left]
+Around you, nothing has changed. The rust-brown sky is hidden behind cloud.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 5h.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the uxov trees, somewhere within 14h of where you think.
+  1. → Go back to the uxov trees (about 2h)
+  2. ↑ Walk on that way (about 12h)
+  3. ↗ Walk on that way (about 3.5h)
+  4. ↘ Walk on that way (about 2h)
+  5. ↓ Walk on that way (about 12h)
+  6. ↙ Walk on that way (about 3.5h)
+  7. ← Walk on that way (about 14h)
+  8. ↖ Walk on that way (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the west (crawl).
+    0:00  West, across the grassland (3h 14m). You see okhi reeds, gikhov moss in bloom, ukho plants, khu flowers in bloom.
+    3:14  Spent, you lie down in the open.
+   11:14  You stop: while you slept, something came. In all, 11h 14m (3h 14m on foot, 8h resting).
+[Day 13, hour 2 of 16, spring, cold | Khukhi | Health 4/17 | Attention 7/7 | fed, rested | 53 days left]
+You feel your way through okhi reeds in the dark. Night has fallen; you can barely see. The okhi reeds have folded shut for the night. Out in the dark something calls in a voice almost like yours. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Woken]
+You sleep 8 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, good odds]
+  2. Slip away [Stealth, even odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 1
+(Courage roll 8: neutral)
+You drive something off into the dark, and sleep no more that night.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: okhi reeds veins (flammable 8, absorbent 7, nutritious 7, buoyant 6, pigmented 6), Discovery: whether the okhi reeds are safe to eat and Food: handful of okhi reeds (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: okhi reeds veins (flammable 8, absorbent 7, nutritious 7, buoyant 6, pigmented 6)
+  2. Take: [common] Discovery: whether the okhi reeds are safe to eat
+  3. Take: [common] Food: handful of okhi reeds (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the okhi reeds veins, or leave it?
+
+[Your pack is full]
+You found: okhi reeds veins (flammable 8, absorbent 7, nutritious 7, buoyant 6, pigmented 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the okhi reeds veins here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  6. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  7. Save
+  8. Save and quit
+> 1
+You leave the okhi reeds veins where you found it.
+
+== CHOOSE ==
+[Day 13, hour 2 of 16, spring, cold | Khukhi | Health 4/17 | Attention 7/7 | fed, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 0h.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the okhi reeds, somewhere within 14h of where you think.
+  1. → Go back to the uxov trees (about 7h)
+  2. ↑ Walk on that way (about 10h)
+  3. ↗ Walk on that way (about 16h)
+  4. ↘ Walk on that way (about 4h)
+  5. ↓ Walk on that way (about 16h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Walk on that way (about 10h)
+  8. ↖ Walk on that way (about 3.5h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 1/6 | fed, rested | Health 4]
+In your pack:
+  - wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  - gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  - gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  - lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  - wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  - wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  - basket of ukhke flowers (+12 food)
+Your purse: an empty purse.
+  1. Eat the basket of ukhke flowers
+  2. Throw away the wekik moss caps
+  3. Throw away the gikhov moss edges
+  4. Throw away the gikhov moss edges
+  5. Throw away the lig lichen pods
+  6. Throw away the wugev ferns roots
+  7. Throw away the wugev ferns roots brew
+  8. Throw away the basket of ukhke flowers
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat the basket of ukhke flowers.
+
+[Pack 6/6, food bag 0/6 | fed, rested | Health 4]
+In your pack:
+  - wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  - gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  - gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  - lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  - wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  - wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+Your purse: an empty purse.
+  1. Throw away the wekik moss caps
+  2. Throw away the gikhov moss edges
+  3. Throw away the gikhov moss edges
+  4. Throw away the lig lichen pods
+  5. Throw away the wugev ferns roots
+  6. Throw away the wugev ferns roots brew
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 13, hour 2 of 16, spring, cold | Khukhi | Health 4/17 | Attention 7/7 | fed, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 0h.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the okhi reeds, somewhere within 14h of where you think.
+  1. → Go back to the uxov trees (about 7h)
+  2. ↑ Walk on that way (about 10h)
+  3. ↗ Walk on that way (about 16h)
+  4. ↘ Walk on that way (about 4h)
+  5. ↓ Walk on that way (about 16h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Walk on that way (about 10h)
+  8. ↖ Walk on that way (about 3.5h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the uxov trees]
+How do you go to the uxov trees?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the uxov trees (crawl).
+    0:00  East, across the forest (4h 32m). You see uxov trees in bloom, lavukh reeds in bloom, xobu grass in bloom, ukhke flowers.
+    4:32  You reach the uxov trees. In all, 4h 32m. You had thought it would take about 14h.
+[Day 13, hour 7 of 16, spring, cool | Khukhi | Health 4/17 | Attention 7/7 | fed, rested | 52 days left]
+You stand among uxov trees. Here and there you see xobu grass. The golden sun Shuta is a smear behind the clouds. The uxov trees are half-open under the grey light. Around you, more uxov trees spread to the north and the east, and liv fungi spread to the west.
+
+== SOLVE ==
+[Uxov trees]
+What do you do here?
+  1. Gather xobu grass: they could help to cut the pink lantern-tree tips while they are open by night
+  2. Gather uxov trees
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The xobu grass]
+You look the xobu grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 18: success)
+The xobu grass are in bloom, and their scent clings to your hands.
+Your pack is full: keep the xobu grass veins, or leave it?
+
+[Your pack is full]
+You found: xobu grass veins (hard 6, brittle 6, sharp 5, fibrous 5, toxic 5, scented 2).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the xobu grass veins here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  6. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  7. Save
+  8. Save and quit
+> 1
+You leave the xobu grass veins where you found it.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: xobu grass veins (hard 6, brittle 6, sharp 5, fibrous 5, toxic 5), Food: handful of xobu grass (+4 food, unknown) and Discovery: whether the xobu grass are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: xobu grass veins (hard 6, brittle 6, sharp 5, fibrous 5, toxic 5) - could help to cut the pink lantern-tree tips while they are open by night
+  2. Take: [common] Food: handful of xobu grass (+4 food, unknown)
+  3. Take: [common] Discovery: whether the xobu grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the xobu grass veins, or leave it?
+
+[Your pack is full]
+You found: xobu grass veins (hard 6, brittle 6, sharp 5, fibrous 5, toxic 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the xobu grass veins here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots (cold 6, hard 5, nutritious 5, fermentable 5, dense 4)
+  6. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  7. Save
+  8. Save and quit
+> 1
+You leave the xobu grass veins where you found it.
+
+== CHOOSE ==
+[Day 13, hour 10 of 16, spring, cool | Khukhi | Health 4/17 | Attention 7/7 | fed, rested | 52 days left]
+Word on the road (day 9): Another of the sick of Igkhukhvi has died. The trouble has grown: its ways are harder now.
+Around you, nothing has changed. The golden sun Shuta is a smear behind the clouds. Rain falls, warm and faintly oily.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 2h.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the uxov trees, somewhere within 14h of where you think.
+  1. ← Go back to the okhi reeds (about 3h)
+  2. ↑ Walk on that way (about 2h)
+  3. ↗ Walk on that way (about 8h)
+  4. → Walk on that way (about 11h)
+  5. ↘ Walk on that way (about 5h)
+  6. ↓ Walk on that way (about 1.5h)
+  7. ↙ Walk on that way (about 18h)
+  8. ↖ Walk on that way (about 14h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 1.5h): as you always do
+  3. Stroll (about 1.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 1.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2.5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the south (crawl).
+    0:00  South, across the forest (4h 32m). You are getting tired. You see uxov trees in bloom, xug trees in bloom, xobu grass in bloom, ukhke flowers.
+    4:32  South, across the forest (4h 32m). You are exhausted. Every step is an effort.
+    9:04  You reach the land to the south. In all, 9h 04m. You had thought it would take about 2.5h.
+[Day 14, hour 3 of 16, spring, cold | Khukhi | Health 4/17 | Attention 7/5 | fed, exhausted | 52 days left]
+The uxov trees are dark shapes around you. It is night. The red moon Pefpo and the green moon Pitei are up. The uxov trees have folded shut for the night. Out in the dark something calls in a voice almost like yours. You can make out nothing further from here.
+
+== SOLVE ==
+[Uxov trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather uxov trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the lig lichen pods (4h) [Craft, poor odds]
+  2. Make walking boots from the wekik moss caps and the gikhov moss edges (5h) [Craft, poor odds]
+  3. Make a sealed vessel from the wekik moss caps and the gikhov moss edges (5h) [Craft, poor odds]
+  4. Leave the wugev ferns roots to ferment (6h) [Smell, even odds]
+  5. Grind the lig lichen pods on the gikhov moss edges (3h) [Endurance, poor odds]
+  6. Save
+  7. Save and quit
+> 4
+(Smell roll 15: success)
+You make some wugev ferns roots brew: cold 6, hard 5, nutritious 5.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: uxov trees tips (scented 9, sweet 9, soft 8, sticky 8, buoyant 6), Discovery: whether the xobu grass are safe to eat and Food: bundle of xobu grass (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Material: uxov trees tips (scented 9, sweet 9, soft 8, sticky 8, buoyant 6)
+  2. Take: [uncommon] Discovery: whether the xobu grass are safe to eat
+  3. Take: [uncommon] Food: bundle of xobu grass (+6 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the uxov trees tips, or leave it?
+
+[Your pack is full]
+You found: uxov trees tips (scented 9, sweet 9, soft 8, sticky 8, buoyant 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the uxov trees tips here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  6. Save
+  7. Save and quit
+> 1
+You leave the uxov trees tips where you found it.
+
+== CHOOSE ==
+[Day 14, hour 9 of 16, spring, mild | Khukhi | Health 4/17 | Attention 7/5 | fed, exhausted | 52 days left]
+Around you, nothing has changed. The golden sun Shuta hangs in a rust-brown sky. The uxov trees have opened wide to the light.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 3h.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the uxov trees, somewhere within 16h of where you think.
+  1. ↑ Go back to the uxov trees (about 8h)
+  2. ↗ Walk on that way (about 5h)
+  3. → Walk on that way (about 4h)
+  4. ↘ Walk on that way (about 4h)
+  5. ↓ Walk on that way (about 12h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the northeast (crawl).
+    0:00  Northeast, across the forest (6h 25m). Your stomach growls. You need to eat soon. You see uxov trees in bloom, lavukh reeds in bloom, xobu grass in bloom, ukhke flowers.
+    6:25  Spent, you lie down under the trees.
+   13:25  You stop: while you slept, something came. In all, 13h 25m (6h 25m on foot, 7h resting).
+[Day 15, hour 6 of 16, spring, mild | Khukhi | Health 4/16 | Attention 7/7 | hungry, rested | 51 days left]
+Uxov trees crowd around you. Here and there you see xobu grass. Something has been following your tracks, just off to the side. Close by, more uxov trees spread to the north, the east and the south.
+
+== SOLVE ==
+[Woken]
+You sleep 7 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, good odds]
+  2. Slip away [Stealth, even odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 1
+(Courage roll 19: epic success)
+Something goes, and leaves its tracks behind: you learn its ways.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: uxov trees tips (scented 9, sweet 9, soft 8, sticky 8, buoyant 6), Food: basket of xobu grass (+10 food, unknown) and Discovery: whether the xobu grass are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Material: uxov trees tips (scented 9, sweet 9, soft 8, sticky 8, buoyant 6)
+  2. Take: [rare] Food: basket of xobu grass (+10 food, unknown)
+  3. Take: [rare] Discovery: whether the xobu grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the uxov trees tips, or leave it?
+
+[Your pack is full]
+You found: uxov trees tips (scented 9, sweet 9, soft 8, sticky 8, buoyant 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the uxov trees tips here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  6. Save
+  7. Save and quit
+> 1
+You leave the uxov trees tips where you found it.
+
+== CHOOSE ==
+[Day 15, hour 6 of 16, spring, mild | Khukhi | Health 4/16 | Attention 7/7 | hungry, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 7h.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the uxov trees, somewhere within 16h of where you think.
+  1. ↙ Go back to the uxov trees (about 3h)
+  2. ↑ Go deeper into the uxov trees (about 5h)
+  3. ↗ Walk on that way (about 18h)
+  4. → Go deeper into the uxov trees (about 4h)
+  5. ↘ Walk on that way (about 7h)
+  6. ↓ Go deeper into the uxov trees (about 20h)
+  7. ← Walk on that way (about 3.5h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3.5h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the west (crawl).
+    0:00  West, across the forest (4h 32m). You see uxov trees in bloom, xug trees in bloom, xobu grass in bloom, ukhke flowers.
+    4:32  West, across the forest (4h 32m). You are starving. Your strength is going. You are getting tired.
+    9:04  You reach the land to the west. In all, 9h 04m. You had thought it would take about 6h.
+[Day 15, hour 15 of 16, spring, cold | Khukhi | Health 3/15 | Attention 7/7 | starving, tired | 51 days left]
+The uxov trees are dark shapes around you. It is night. The gold moon Shofo and the red moon Pefpo are up. The uxov trees have folded shut for the night. Out in the dark something calls in a voice almost like yours. Nothing else stands out.
+
+== SOLVE ==
+[Uxov trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather uxov trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 15: success)
+Your nose warns you off the uxov trees: poison. You dig instead, and find roots and grubs enough to keep you going.
+(+1 food)
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Material: uxov trees tips (scented 9, sweet 9, soft 9, sticky 9, buoyant 7) and Material: uxov trees tips (scented 9, sweet 9, soft 8, sticky 8, buoyant 6). Take one thing, or nothing.
+  1. Take: [legendary] Material: uxov trees tips (scented 9, sweet 9, soft 9, sticky 9, buoyant 7)
+  2. Take: [epic] Material: uxov trees tips (scented 9, sweet 9, soft 8, sticky 8, buoyant 6)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+Your pack is full: keep the uxov trees tips, or leave it?
+
+[Your pack is full]
+You found: uxov trees tips (scented 9, sweet 9, soft 9, sticky 9, buoyant 7).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the uxov trees tips here
+  2. Take it, leave the wekik moss caps (waterproof 7, resonant 7, absorbent 6, soft 5, insulating 4)
+  3. Take it, leave the gikhov moss edges (hard 7, absorbent 6, nutritious 6, dense 5, soft 4)
+  4. Take it, leave the lig lichen pods (toxic 9, pigmented 8, soft 7, bitter 6, insulating 5)
+  5. Take it, leave the wugev ferns roots brew (cold 6, hard 5, nutritious 5, dense 4, warm 3)
+  6. Save
+  7. Save and quit
+> 1
+You leave the uxov trees tips where you found it.
+
+== CHOOSE ==
+[Day 16, hour 1 of 16, spring, cold | Khukhi | Health 3/16 | Attention 7/7 | hungry, tired | 51 days left]
+Around you, nothing has changed.
+GOAL: Take the pink lantern-tree tips in bloom for the sick of Igkhukhvi.
+  Some of it can be done only by night and in spring: in about 0h.
+  Find something sharp, to cut the pink lantern-tree tips while they are open by night. Word is that you could trade for carved bone in Giglivok; anything like it will do.
+You are not sure where you are: the uxov trees, somewhere within 16h of where you think.
+  1. → Go back to the uxov trees (about 3h)
+  2. ↑ Walk on that way (about 3.5h)
+  3. ↗ Walk on that way (about 18h)
+  4. ↘ Walk on that way (about 14h)
+  5. ↓ Walk on that way (about 11h)
+  6. ↙ Walk on that way (about 2h)
+  7. ← Walk on that way (about 3h)
+  8. ↖ Walk on that way (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 7 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the northwest (crawl).
+    0:00  Northwest, across the grassland (4h 35m). You are starving. Your strength is going. You are exhausted. Every step is an effort. You see liv fungi, okhi reeds, ukho plants, khu flowers in bloom.
+    4:35  Spent, you lie down in the open and sleep 10 hours. (10h)
+   14:35  You stop: you have nothing left to eat and no strength to go on. In all, 14h 35m (4h 35m on foot, 10h resting).
+[Day 17, hour 0 of 16, spring, cold | Khukhi | Health 2/15 | Attention 7/7 | starving, rested | 50 days left]
+You feel your way through liv fungi in the dark. Night has fallen; you can barely see. The liv fungi have folded shut for the night. Out in the dark something calls in a voice almost like yours. Nothing else stands out.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 6: failure)
+You find nothing you dare to eat here.
+There is nothing left in you. You lie down by the way and do not get up again.
+(-1 health)
+Your journey on this planet is over.
+DONE saga level 1 closed [] ending None title None over True day 17
+
+=== Encyclopedia at the end of the run ===
+* Bigikh moss: Brittle violet jelly-moss; their caps drip a slow, silver water. Grows in: forest, savanna, tundra.
+* Bogwekh bushes: Spongy bone-white husk-bushes; their edges smell of hot metal. Grows in: badlands, hills.
+* Buv: A small tube-bodied wader with a hide like bark; skittish; active by day. Of the low-walkers: Its kin came out of the seas when the first bodies grew; its world's pull is heavy, so its kind stays low and spreads its weight on many legs.
+* Ekh clover: Scaled black star-clover; their husks hum when the wind drops. Grows in: grassland, savanna.
+* Gikhov moss: Knobbled black jelly-moss; their edges fold up flat at your shadow. Grows in: grassland, hills, taiga. Seen died back in winter. Seen in bloom in spring.
+* Khu flowers: Hairy violet stone-flowers; their caps glow faintly in the shade. Grows in: desert, grassland. Seen in bloom in spring.
+* Kobo moss: Waxy black vein-moss; their edges leak a bright, sticky sap. Grows in: glacier, peak.
+* Kuxak: A small fan-winged flitter with wide, thin membranes; skittish; active by day and night. Of the floaters: Its kin walked the first shores after a great dying; the air is thick enough to swim in, so its kind floats or rows through it.
+* Lavukh reeds: Brittle pink giant glass reeds; their roots hum when the wind drops. Grows in: forest, mangrove, taiga. Seen in bloom in spring.
+* Lig lichen: Velvety black lichen plates; their pods shed a glittering dust. Grows in: glacier, hills, mountain.
+* Lik fungi: Scaled black umbrella fungi; their fronds hum when the wind drops. Grows in: jungle, mangrove, savanna.
+* Liv fungi: Hairy violet button-fungi; their spines glow faintly in the shade. Grows in: grassland, tundra.
+* Okhi reeds: Spongy black feather-reeds; their veins spark when you brush them. Grows in: grassland, jungle.
+* The air of Ubiwuv: It smells of ammonia, sharp as smelling salts; there is a crackle like distant fire.
+* Ukhke flowers: Brittle pink cup-flowers; their seed-heads leak a bright, sticky sap. Grows in: forest, savanna, swamp. Good to eat.
+* Ukho plants: Slick pink bottle-plants; their leaves whistle in the wind. Grows in: grassland, hills. Seen died back in winter.
+* Uvi shrubs: Waxy violet pod-shrubs; their leaves steam faintly in the cold. Grows in: beach, hills, savanna.
+* Uxov trees: Velvety pink lantern-trees; their tips ooze a sweet-smelling resin. Grows in: forest, taiga. Seen in bloom in spring. Poison: never eat it.
+* Viwa: A small great-eyed digger with pulsing lights along its sides; skittish; active by day and night. Of the feelers: Its kin dug down and lived when life first came ashore; little light reaches the ground, so its kind sees with feelers, heat and great pale eyes, or makes its own light. Its call: a dry chirring.
+* Wekik moss: Slick bone-white crust-moss; their caps whistle in the wind. Grows in: glacier, hills. Its caps: waterproof 7, resonant 7, absorbent 6.
+* Wugev ferns: Knobbled pink frost-ferns; their roots are cold as ice. Grows in: mountain. Good to eat.
+* Xobu grass: Glassy bone-white bead-grass; their veins click softly against each other. Grows in: forest, taiga. Seen in bloom in spring.
+* Xug trees: Rubbery bone-white bell-trees; their caps ooze a sweet-smelling resin. Grows in: forest, mangrove. Seen in bloom in spring.
