@@ -1,0 +1,901 @@
+READ THE SIGN
+Planet seed 6709476393489834301, event seed 635602786152698788.
+
+== CRADLE ==
+[Above Ynuhbekh, on Vaotikhe]
+Your ship hangs in orbit above Ynuhbekh, on the planet Vaotikhe.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Eidube are hulking and slow-moving, with mottled brown skin ringed with darker bands and a thick neck. They are strong, steady and tireless, but short-sighted and blind to danger.
+- The Toumelmup are short and round, with a coat of bone-white bristles and a throat that can make any sound. They are quick with tongues, quick to sense danger and bold, but easy to overlook and awkward with tools.
+  1. Become one of the Eidube
+  2. Become one of the Toumelmup
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Ynuhbekh, on Vaotikhe]
+You will walk among the Eidube. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Fokhno: built like a cart-ox, blind to danger, slow to tire and quick on the feet
+  2. Neihu: built like a cart-ox, short-sighted, able to hear a heart beat and with no nose to speak of
+  3. Ubih: tireless, with a deep chest, blind to danger, all thumbs and timid
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Ynuhbekh:
+  Sun: Noetua, ember-red.
+  Tuateikhu, ember-red, circles Noetua every 5 days: the two rise and set almost together, one a little ahead of the other.
+  Mokhsiu, a far golden sun, drifts around the sky once a year: for part of the year it lights the night.
+  A day lasts 17 hours; a year, 24 days. The axis is steep: long summer days, long winter nights.
+  Moons: Muithev (green).
+  Gravity 0.9, close to what you know. The air is thin; the sky is dark blue, almost black.
+
+== MOVE ==
+The lander drops out of orbit toward Ynuhbekh.
+You carry a ration pack from the ship. It will not last long.
+The elder of Lopul is dead, and Eipeilol and Ekeip both claim the seat.
+Keulolu, the elder of Lopul finds you.
+The elder of Lopul is dead, and two heirs claim the seat; the Toumelmup are splitting into two towns in one.
+New goal: Settle who leads Lopul.
+Still to choose: stand for Eipeilol, heir of the old ways or stand for Ekeip, who would bind Lopul to the Eidube.
+GOAL: Settle who leads Lopul.
+  Still to choose: stand for Eipeilol, heir of the old ways or stand for Ekeip, who would bind Lopul to the Eidube.
+  Stand for Eipeilol, heir of the old ways, to seat Eipeilol by the old rite. Ways: Give Eipeilol your word [your choice].
+  Learn the Toumelmup tongue, to seat Eipeilol by the old rite. Ways: Travel with a Toumelmup caravan [Presence, fair]; Listen in the market of Lopul for days [Hearing, fair].
+  Find something sharp, to travel with a Toumelmup caravan. Word is that you could take the teeth of a ring-mouthed wader, or trade for copper tools in Lopul; anything like it will do.
+  Win the trust of the Toumelmup, to listen in the market of Lopul for days. Ways: Honour their custom: they never speak while eating [Empathy, fair]; Bring the Toumelmup a gift [Empathy, fair].
+  Stand for Ekeip, who would bind Lopul to the Eidube, to seat Ekeip with the blessing of the Eidube. Ways: Give Ekeip your word [your choice].
+  Win the trust of the Eidube, to seat Ekeip with the blessing of the Eidube. Ways: Speak to the Eidube in their tongue [Tongues, easy]; Help Syhnuyquh first [Endurance, easy].
+  Learn the Eidube tongue, to speak to the Eidube in their tongue. Ways: Listen in the market of Syhnuyquh for days [Hearing, fair]; Travel with a Eidube caravan [Presence, hard].
+  Find something hard, to travel with a Eidube caravan. Word is that you could gather scarlet bell-tree stems in the savanna, or gather black scale-weed caps in the grassland; anything like it will do.
+  Clean the poisoned well of Syhnuyquh, to help Syhnuyquh first. Ways: Burn the violet pillar-sponge tips out around the well [Vigor, easy]; Filter the water of Syhnuyquh [Craft, fair].
+  Find something quick to burn, to burn the violet pillar-sponge tips out around the well. Word is that you could gather indigo thorn-ball leaves in the grassland, or gather bone-white ribbon-weed veins in the forest; anything like it will do.
+  Find something able to soak up water, to filter the water of Syhnuyquh. Word is that you could gather black filament veins in the jungle, or gather violet pillar-sponge tips in the forest; anything like it will do.
+  Cross the Odoqy, to seat Ekeip with the blessing of the Eidube. Ways: Swing across the Odoqy on a line [Agility, fair]; Build a raft for the Odoqy [Craft, hard].
+  Find something stretchy and tough-fibred, to swing across the Odoqy on a line. Word is that you could take the sinew of a fast flitter; anything like it will do.
+  Find something light enough to float, to build a raft for the Odoqy. Word is that you could gather rust-red feather-reed spines in the hills, or gather black lantern-tree caps in the taiga; anything like it will do.
+The lander's scanner picks up more:
+  The village of Syhnuyquh to the southeast has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a dark blue, almost black sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 7: neutral)
+The lander settles with a lurch. Nothing broken.
+
+== LOOT ==
+[Find: uncommon]
+You go through the lander's stores before you set out. You find Tool: plain lantern (+2 sight at night), Tool: plain coil of rope (+19% on steep climbs) and Discovery: the charts mark the town of Kopu to the south (not how far, nor the way). Take one thing, or nothing.
+  1. Take: [uncommon] Tool: plain lantern (+2 sight at night)
+  2. Take: [uncommon] Tool: plain coil of rope (+19% on steep climbs)
+  3. Take: [uncommon] Discovery: the charts mark the town of Kopu to the south (not how far, nor the way)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the plain lantern.
+
+== CHOOSE ==
+[Day 1, hour 6 of 17, winter, freezing | Fokhno | Health 19/19 | Attention 4/4 | fed, rested | 60 days left]
+Sou grass cover the ground around you, stiff with frost. Between them grow ybekh bushes. The ember-red sun Tuateikhu rises, just ahead of Noetua. The ember-red sun Noetua and the ember-red sun Tuateikhu are up in the dark blue, almost black sky, and every shape casts 2 shadows. It is winter. The sou grass have curled tight against the frost. The air smells of something like cinnamon, and all around there is far-off clicks and chimes. An engine lies on its side by the way, trees growing through it. A burned cart lies on its side; whatever it carried is long gone. Close by, more sou grass spread to the east, a plain of lihkhei clover lies to the south, and deuqiu weed stretch to the west. Also, a winding river flows to the southeast, red hills loom to the east and the northwest, and a broken paved road winds to the south and the west. A little further, a town of the Toumelmup with its terraces cut into the rock stands to the southeast, a lone red peak stands to the north, and red mountains stand to the northeast. Also, a wood of hyh pines lies to the east.
+GOAL: Settle who leads Lopul.
+  Still to choose: stand for Eipeilol, heir of the old ways or stand for Ekeip, who would bind Lopul to the Eidube.
+  Stand for Eipeilol, heir of the old ways, to seat Eipeilol by the old rite (Lopul, to the southeast). Ways: Give Eipeilol your word [your choice].
+  Learn the Toumelmup tongue, to seat Eipeilol by the old rite (Lopul, to the southeast). Ways: Travel with a Toumelmup caravan [Presence, fair]; Listen in the market of Lopul for days [Hearing, fair].
+  Find something sharp, to travel with a Toumelmup caravan. Word is that you could take the teeth of a ring-mouthed wader, or trade for copper tools in Lopul; anything like it will do.
+  Win the trust of the Toumelmup, to listen in the market of Lopul for days (Lopul, to the southeast). Ways: Honour their custom: they never speak while eating [Empathy, fair]; Bring the Toumelmup a gift [Empathy, fair].
+  Stand for Ekeip, who would bind Lopul to the Eidube, to seat Ekeip with the blessing of the Eidube (Lopul, to the southeast). Ways: Give Ekeip your word [your choice].
+  Win the trust of the Eidube, to seat Ekeip with the blessing of the Eidube (somewhere to the southeast; you do not know where). Ways: Speak to the Eidube in their tongue [Tongues, easy]; Help Syhnuyquh first [Endurance, easy].
+  Learn the Eidube tongue, to speak to the Eidube in their tongue (somewhere to the southeast; you do not know where). Ways: Listen in the market of Syhnuyquh for days [Hearing, fair]; Travel with a Eidube caravan [Presence, hard].
+  Find something hard, to travel with a Eidube caravan. Word is that you could gather scarlet bell-tree stems in the savanna, or gather black scale-weed caps in the grassland; anything like it will do.
+  Clean the poisoned well of Syhnuyquh, to help Syhnuyquh first (somewhere to the southeast; you do not know where). Ways: Burn the violet pillar-sponge tips out around the well [Vigor, easy]; Filter the water of Syhnuyquh [Craft, fair].
+  Find something quick to burn, to burn the violet pillar-sponge tips out around the well. Word is that you could gather indigo thorn-ball leaves in the grassland, or gather bone-white ribbon-weed veins in the forest; anything like it will do.
+  Find something able to soak up water, to filter the water of Syhnuyquh. Word is that you could gather black filament veins in the jungle, or gather violet pillar-sponge tips in the forest; anything like it will do.
+  Cross the Odoqy, to seat Ekeip with the blessing of the Eidube (the sou grass, to the southeast). Ways: Swing across the Odoqy on a line [Agility, fair]; Build a raft for the Odoqy [Craft, hard].
+  Find something stretchy and tough-fibred, to swing across the Odoqy on a line. Word is that you could take the sinew of a fast flitter; anything like it will do.
+  Find something light enough to float, to build a raft for the Odoqy. Word is that you could gather rust-red feather-reed spines in the hills, or gather black lantern-tree caps in the taiga; anything like it will do.
+  1. ↘ Go to the sou grass (about 6h)
+  2. ↘ Go to Lopul (about 6h)
+  3. ↓ Go to the road (about 3h)
+  4. ↘ Go to the Odoqy (about 6h)
+  5. ← Go to the road (about 10h)
+  6. ↖ Reach the hills [they look covered in bihi grass] (about 5h)
+  7. ↗ Climb the mountains (about 10h)
+  8. → Reach the hills (about 24h)
+  9. ↑ Climb the peak (about 24h)
+  10. → Enter the hyh pines (about 14h)
+  11. ↙ Walk on that way (about 3h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the sou grass]
+How do you go to the sou grass?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the sou grass (walk).
+    0:00  South, across the grassland (1h 48m). You see deuqiu weed died back, sou grass, ybekh bushes, quewu bushes.
+    1:48  Southeast, across the grassland, wading the Odoqy (2h 33m). You see 7 eyeless skitterers.
+    4:21  You reach the sou grass. In all, 4h 21m. You had thought it would take about 6h.
+[Day 1, hour 10 of 17, winter, cold | Fokhno | Health 19/19 | Attention 4/4 | fed, rested | 60 days left]
+Sou grass cover the ground around you. Between them grow ybekh bushes. The dark blue, almost black sky is hidden behind cloud. The sou grass are half-open under the grey light. The Odoqy murmurs beside you. A pole by the way carries a warning, and what is left of the last one who did not heed it. Around you, a town of the Toumelmup stands to the southeast, more sou grass spread to the north and the east, and a wood of hyh pines stretches to the northeast. Also, a plain of lihkhei clover lies to the south and the west, and a road along a line of dead pylons runs to the southeast and the west. A little further, red mountains loom to the north, a Toumelmup messenger is hurrying along to the west, and zalu spires spread to the south. Also, red hills stand to the northeast and the northwest, and a suhsyh is nibbling at the ground to the southeast.
+
+== SOLVE ==
+[Sou grass]
+What do you do here?
+  1. Cross the Odoqy
+  2. Hunt the suhsyh
+  3. Settle who leads Lopul
+  4. Gather sou grass: they could help to burn the violet pillar-sponge tips out around the well
+  5. Gather ybekh bushes: they could help to travel with a Eidube caravan
+  6. Save
+  7. Save and quit
+> 4
+
+== SOLVE ==
+[The sou grass]
+You look the sou grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 6: failure)
+The sou grass come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of sou grass (+5 food, unknown), Material: sou grass spines (toxic 9, flammable 8, fibrous 6, pigmented 6, bitter 5) and Discovery: whether the sou grass are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of sou grass (+5 food, unknown)
+  2. Take: [common] Material: sou grass spines (toxic 9, flammable 8, fibrous 6, pigmented 6, bitter 5) - could help to burn the violet pillar-sponge tips out around the well
+  3. Take: [common] Discovery: whether the sou grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the sou grass spines.
+
+== CHOOSE ==
+[Day 1, hour 13 of 17, winter, freezing | Fokhno | Health 19/19 | Attention 4/4 | fed, rested | 60 days left]
+Done: find something quick to burn. The sou grass spines in your pack will do to burn the violet pillar-sponge tips out around the well.
+Around you, nothing has changed. It is night, but the far sun Mokhsiu is up: the land lies in a golden half-light. The sou grass have curled tight against the frost.
+GOAL: Settle who leads Lopul.
+  Still to choose: stand for Eipeilol, heir of the old ways or stand for Ekeip, who would bind Lopul to the Eidube.
+  Stand for Eipeilol, heir of the old ways, to seat Eipeilol by the old rite (Lopul, to the southeast). Ways: Give Eipeilol your word [your choice].
+  Learn the Toumelmup tongue, to seat Eipeilol by the old rite (Lopul, to the southeast). Ways: Travel with a Toumelmup caravan [Presence, fair]; Listen in the market of Lopul for days [Hearing, fair].
+  Find something sharp, to travel with a Toumelmup caravan. Word is that you could take the teeth of a ring-mouthed wader, or trade for copper tools in Lopul; anything like it will do.
+  Win the trust of the Toumelmup, to listen in the market of Lopul for days (Lopul, to the southeast). Ways: Honour their custom: they never speak while eating [Empathy, fair]; Bring the Toumelmup a gift [Empathy, fair].
+  Stand for Ekeip, who would bind Lopul to the Eidube, to seat Ekeip with the blessing of the Eidube (Lopul, to the southeast). Ways: Give Ekeip your word [your choice].
+  Win the trust of the Eidube, to seat Ekeip with the blessing of the Eidube (somewhere to the southeast of the sou grass; you do not know where). Ways: Speak to the Eidube in their tongue [Tongues, easy]; Help Syhnuyquh first [Endurance, easy].
+  Learn the Eidube tongue, to speak to the Eidube in their tongue (somewhere to the southeast of the sou grass; you do not know where). Ways: Listen in the market of Syhnuyquh for days [Hearing, fair]; Travel with a Eidube caravan [Presence, hard].
+  Find something hard, to travel with a Eidube caravan. Word is that you could gather scarlet bell-tree stems in the savanna, or gather black scale-weed caps in the grassland; anything like it will do.
+  Clean the poisoned well of Syhnuyquh, to help Syhnuyquh first (somewhere to the southeast of the sou grass; you do not know where). Ways: Burn the violet pillar-sponge tips out around the well [Vigor, easy]; Filter the water of Syhnuyquh [Craft, fair].
+  Find something able to soak up water, to filter the water of Syhnuyquh. Word is that you could gather black filament veins in the jungle, or gather violet pillar-sponge tips in the forest; anything like it will do.
+  Cross the Odoqy, to seat Ekeip with the blessing of the Eidube (right here). Ways: Swing across the Odoqy on a line [Agility, fair]; Build a raft for the Odoqy [Craft, hard].
+  Find something stretchy and tough-fibred, to swing across the Odoqy on a line. Word is that you could take the sinew of a fast flitter; anything like it will do.
+  Find something light enough to float, to build a raft for the Odoqy. Word is that you could gather rust-red feather-reed spines in the hills, or gather black lantern-tree caps in the taiga; anything like it will do.
+  1. ↖ Go back to the sou grass (about 4h)
+  2. ↘ Go to Lopul (about 2.5h)
+  3. ← Go to the road (about 2.5h)
+  4. ↘ Go to the road (about 3h)
+  5. ↑ Reach the hills (about 4h)
+  6. ↗ Enter the hyh pines (about 5h)
+  7. ↓ Enter the zalu spires (about 7h)
+  8. → Go deeper into the sou grass (about 4h)
+  9. ↙ Walk on that way (about 4h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the road]
+How do you go to the road?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the road (walk).
+    0:00  South, along the road through the grassland (1h 05m). You see sou grass, lihkhei clover, ybekh bushes, quewu bushes.
+    1:05  Southeast, along the road through the grassland (1h 32m).
+    2:36  You reach the road. In all, 2h 36m. You had thought it would take about 3h.
+[Day 1, hour 16 of 17, winter, freezing | Fokhno | Health 19/19 | Attention 4/4 | fed, rested | 60 days left]
+You wade through sou grass, stiff with frost. Between them grow ybekh bushes. It is night, but the far sun Mokhsiu is up: the land lies in a golden half-light. You are on a worn road. A mast stands black against the sky, silent for a hundred years. Nearby, a town of the Toumelmup stands to the north, more sou grass stretch to the north, the east and the south, and a wood of zalu spires stretches to the southwest. Also, lihkhei clover spread to the west, and a river flows to the southwest, bright between its banks. Beyond that, the blue line of the sea glitters to the south, a wood of khu reeds stretches to the northeast, and afekh grass spread to the south.
+
+== SOLVE ==
+[Sou grass]
+What do you do here?
+  1. Settle who leads Lopul
+  2. Gather sou grass
+  3. Stand for Eipeilol, heir of the old ways
+  4. Work on what you carry
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Settle who leads Lopul]
+The elder of Lopul is dead, and Eipeilol and Ekeip both claim the seat. Still to choose: stand for Eipeilol, heir of the old ways or stand for Ekeip, who would bind Lopul to the Eidube.
+  1. Stand for Eipeilol, heir of the old ways: give Eipeilol your word (a choice: the other side's way closes, and they will remember)
+  2. Stand for Ekeip, who would bind Lopul to the Eidube: give Ekeip your word (a choice: the other side's way closes, and they will remember)
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 1
+You give your word. Eipeilol has the elders behind them.
+Done: win the trust of the Toumelmup. They take your word as a bond.
+The Eidube will remember that you did not stand with them.
+One thing less before you can seat Eipeilol by the old rite.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Discovery: whether the sou grass are safe to eat and Food: handful of sou grass (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the sou grass are safe to eat
+  2. Take: [common] Food: handful of sou grass (+5 food, unknown)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 3
+
+== CHOOSE ==
+[Day 2, hour 0 of 17, winter, freezing | Fokhno | Health 19/19 | Attention 4/4 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Settle who leads Lopul.
+  You chose: Stand for Eipeilol, heir of the old ways.
+  Learn the Toumelmup tongue, to seat Eipeilol by the old rite (Lopul, to the north). Ways: Travel with a Toumelmup caravan [Presence, fair]; Listen in the market of Lopul for days [Hearing, fair].
+  Find something sharp, to travel with a Toumelmup caravan. Word is that you could take the teeth of a ring-mouthed wader, or trade for copper tools in Lopul; anything like it will do.
+  Win the trust of the Eidube, to seat Ekeip with the blessing of the Eidube (somewhere to the southeast of the sou grass; you do not know where). Ways: Speak to the Eidube in their tongue [Tongues, easy]; Help Syhnuyquh first [Endurance, easy].
+  Learn the Eidube tongue, to speak to the Eidube in their tongue (somewhere to the southeast of the sou grass; you do not know where). Ways: Listen in the market of Syhnuyquh for days [Hearing, fair]; Travel with a Eidube caravan [Presence, hard].
+  Find something hard, to travel with a Eidube caravan. Word is that you could gather scarlet bell-tree stems in the savanna, or gather black scale-weed caps in the grassland; anything like it will do.
+  Clean the poisoned well of Syhnuyquh, to help Syhnuyquh first (somewhere to the southeast of the sou grass; you do not know where). Ways: Burn the violet pillar-sponge tips out around the well [Vigor, easy]; Filter the water of Syhnuyquh [Craft, fair].
+  Find something able to soak up water, to filter the water of Syhnuyquh. Word is that you could gather black filament veins in the jungle, or gather violet pillar-sponge tips in the forest; anything like it will do.
+  Cross the Odoqy, to seat Ekeip with the blessing of the Eidube (the sou grass, to the northwest). Ways: Swing across the Odoqy on a line [Agility, fair]; Build a raft for the Odoqy [Craft, hard].
+  Find something stretchy and tough-fibred, to swing across the Odoqy on a line. Word is that you could take the sinew of a fast flitter; anything like it will do.
+  Find something light enough to float, to build a raft for the Odoqy. Word is that you could gather rust-red feather-reed spines in the hills, or gather black lantern-tree caps in the taiga; anything like it will do.
+  1. ↖ Go back to the sou grass by the way you know (3h)
+  2. ↑ Go to Lopul (about 1h)
+  3. ↙ Go to the Odoqy (about 7h)
+  4. ↙ Enter the zalu spires (about 4h)
+  5. ↗ Enter the khu reeds (about 3.5h)
+  6. ↓ Walk into the afekh grass (about 4h)
+  7. → Go deeper into the sou grass (about 3h)
+  8. ↘ Walk on that way (about 4h)
+  9. ← Walk into the lihkhei clover (about 3h)
+  10. ↑ Follow the road north, to Lopul (about 1h)
+  11. ↓ Follow the road south (about 1h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the southeast (rush).
+    0:00  East, along the road through the grassland (45m).
+    0:45  Southeast, along the road through the grassland (1h 04m).
+    1:50  South, across the savanna (1h 55m). You lose sight of anything you know: you are no longer sure where you are.
+    3:45  You reach the land to the southeast. In all, 3h 45m. You had thought it would take about 2.5h.
+[Day 2, hour 4 of 17, winter, cold | Fokhno | Health 19/19 | Attention 4/4 | fed, rested | 60 days left]
+The afekh grass are dark shapes around you. It is a black night, without a moon. The afekh grass have folded shut for the night. Fires burn on the hills, and nobody you could ask would say whose. Around you, more afekh grass stretch to the east and the south, a plain of sou grass stretches to the north and the southeast, and a wood of khu reeds stretches to the northeast. Also, a stretch of a white salt crust lies to the southeast, and a road with rusted rails sunk in it leads away to the northeast and the southeast. Beyond that, the blue line of the sea lies to the south, a wood of fakh trees stretches to the southeast, and a plain of lihkhei clover lies to the southwest.
+
+== SOLVE ==
+[Afekh grass]
+What do you do here?
+  1. Work on what you carry
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a coil of rope from the sou grass spines (4h) [Craft, poor odds]
+  2. Twist the sou grass spines into cord (3h) [Craft, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Craft roll 8: failure)
+It does not come out right; you put the pieces back in your pack.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: basket of afekh grass (+12 food, unknown), Discovery: whether the afekh grass are safe to eat and Discovery: whether the ydeu trees are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of afekh grass (+12 food, unknown)
+  2. Take: [common] Discovery: whether the afekh grass are safe to eat
+  3. Take: [common] Discovery: whether the ydeu trees are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 2, hour 8 of 17, winter, cool | Fokhno | Health 19/19 | Attention 4/4 | fed, rested | 60 days left]
+Around you, nothing has changed. The dark blue, almost black sky is hidden behind cloud. Snow falls, tinted the colour of the sky. The afekh grass are half-open under the grey light.
+GOAL: Settle who leads Lopul.
+  You chose: Stand for Eipeilol, heir of the old ways.
+  Learn the Toumelmup tongue, to seat Eipeilol by the old rite (Lopul, to the northwest). Ways: Travel with a Toumelmup caravan [Presence, fair]; Listen in the market of Lopul for days [Hearing, fair].
+  Find something sharp, to travel with a Toumelmup caravan. Word is that you could take the teeth of a ring-mouthed wader, or trade for copper tools in Lopul; anything like it will do.
+  Win the trust of the Eidube, to seat Ekeip with the blessing of the Eidube (somewhere to the southeast of the sou grass; you do not know where). Ways: Speak to the Eidube in their tongue [Tongues, easy]; Help Syhnuyquh first [Endurance, easy].
+  Learn the Eidube tongue, to speak to the Eidube in their tongue (somewhere to the southeast of the sou grass; you do not know where). Ways: Listen in the market of Syhnuyquh for days [Hearing, fair]; Travel with a Eidube caravan [Presence, hard].
+  Find something hard, to travel with a Eidube caravan. Word is that you could gather scarlet bell-tree stems in the savanna, or gather black scale-weed caps in the grassland; anything like it will do.
+  Clean the poisoned well of Syhnuyquh, to help Syhnuyquh first (somewhere to the southeast of the sou grass; you do not know where). Ways: Burn the violet pillar-sponge tips out around the well [Vigor, easy]; Filter the water of Syhnuyquh [Craft, fair].
+  Find something able to soak up water, to filter the water of Syhnuyquh. Word is that you could gather black filament veins in the jungle, or gather violet pillar-sponge tips in the forest; anything like it will do.
+  Cross the Odoqy, to seat Ekeip with the blessing of the Eidube (the sou grass, to the northwest). Ways: Swing across the Odoqy on a line [Agility, fair]; Build a raft for the Odoqy [Craft, hard].
+  Find something stretchy and tough-fibred, to swing across the Odoqy on a line. Word is that you could take the sinew of a fast flitter; anything like it will do.
+  Find something light enough to float, to build a raft for the Odoqy. Word is that you could gather rust-red feather-reed spines in the hills, or gather black lantern-tree caps in the taiga; anything like it will do.
+You are not sure where you are: the afekh grass, somewhere within 2h of where you think. The last place you were sure of was the sou grass (southeast of your lander).
+  1. ↖ Go back to the sou grass (about 3h)
+  2. ↖ Go to Lopul (about 4h)
+  3. ↖ Go to the sou grass (about 5h)
+  4. ↗ Go to the road (about 2h)
+  5. ↑ Walk into the sou grass (about 2.5h)
+  6. ↗ Enter the khu reeds (about 2.5h)
+  7. ↘ Walk into the ybekh bushes (about 8h)
+  8. ↘ Walk into the sou grass (about 9h)
+  9. → Walk on that way (about 3.5h)
+  10. ↓ Go deeper into the afekh grass (about 3.5h)
+  11. ↙ Walk on that way (about 3h)
+  12. ← Walk on that way (about 4h)
+  13. ⟲ Look around again (1h, 1 attention, 4 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the sou grass]
+How do you go to the sou grass?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the sou grass (walk).
+    0:00  North, along the road through the grassland (50m). You know where you are again: a way you walked before. You see 7 suhsyhs, sou grass, ahi weed, ybekh bushes, quewu bushes.
+    0:50  Northwest, along the road through the grassland (1h 11m). You are getting tired.
+    2:02  West, along the road through the grassland (50m).
+    2:52  Northwest, along the road through the grassland (1h 11m).
+    4:03  North, across the grassland, wading the Odoqy (1h 24m).
+    5:27  You reach the sou grass. In all, 5h 27m. You had thought it would take about 5h.
+[Day 2, hour 13 of 17, winter, freezing | Fokhno | Health 19/19 | Attention 4/4 | fed, tired | 59 days left]
+You wade through sou grass, stiff with frost. Between them grow ybekh bushes. Clouds of drifting spores glitter in the air. It is night, but the far sun Mokhsiu is up: the land lies in a golden half-light. The sou grass have curled tight against the frost. You stand on the bank of the Odoqy. A burned cart lies on its side; whatever it carried is long gone. Nearby, a town of the Toumelmup with its terraces cut into the rock waits to the southeast, more sou grass spread to the north and the east, and a wood of hyh pines stretches to the northeast. Also, lihkhei clover spread to the south and the west, and a road with rusted rails sunk in it leads away to the southeast and the west. Beyond that, zalu spires stretch to the south.
+
+== SOLVE ==
+[Sou grass]
+What do you do here?
+  1. Cross the Odoqy
+  2. Gather sou grass
+  3. Settle who leads Lopul
+  4. Work on what you carry
+  5. Look for food
+  6. Save
+  7. Save and quit
+> 5
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 2: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+(-4 health) (-1 energy)
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of sou grass (+8 food, unknown), Discovery: whether the sou grass are safe to eat and Material: sou grass spines (toxic 9, flammable 8, fibrous 6, pigmented 6, bitter 5). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of sou grass (+8 food, unknown)
+  2. Take: [common] Discovery: whether the sou grass are safe to eat
+  3. Take: [common] Material: sou grass spines (toxic 9, flammable 8, fibrous 6, pigmented 6, bitter 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the sou grass spines.
+
+== CHOOSE ==
+[Day 2, hour 15 of 17, winter, freezing | Fokhno | Health 15/19 | Attention 4/3 | fed, exhausted | 59 days left]
+Around you, nothing has changed.
+GOAL: Settle who leads Lopul.
+  You chose: Stand for Eipeilol, heir of the old ways.
+  Learn the Toumelmup tongue, to seat Eipeilol by the old rite (Lopul, to the southeast). Ways: Travel with a Toumelmup caravan [Presence, fair]; Listen in the market of Lopul for days [Hearing, fair].
+  Find something sharp, to travel with a Toumelmup caravan. Word is that you could take the teeth of a ring-mouthed wader, or trade for copper tools in Lopul; anything like it will do.
+  Win the trust of the Eidube, to seat Ekeip with the blessing of the Eidube (somewhere to the southeast of the sou grass; you do not know where). Ways: Speak to the Eidube in their tongue [Tongues, easy]; Help Syhnuyquh first [Endurance, easy].
+  Learn the Eidube tongue, to speak to the Eidube in their tongue (somewhere to the southeast of the sou grass; you do not know where). Ways: Listen in the market of Syhnuyquh for days [Hearing, fair]; Travel with a Eidube caravan [Presence, hard].
+  Find something hard, to travel with a Eidube caravan. Word is that you could gather scarlet bell-tree stems in the savanna, or gather black scale-weed caps in the grassland; anything like it will do.
+  Clean the poisoned well of Syhnuyquh, to help Syhnuyquh first (somewhere to the southeast of the sou grass; you do not know where). Ways: Burn the violet pillar-sponge tips out around the well [Vigor, easy]; Filter the water of Syhnuyquh [Craft, fair].
+  Find something able to soak up water, to filter the water of Syhnuyquh. Word is that you could gather black filament veins in the jungle, or gather violet pillar-sponge tips in the forest; anything like it will do.
+  Cross the Odoqy, to seat Ekeip with the blessing of the Eidube (right here). Ways: Swing across the Odoqy on a line [Agility, fair]; Build a raft for the Odoqy [Craft, hard].
+  Find something stretchy and tough-fibred, to swing across the Odoqy on a line. Word is that you could take the sinew of a fast flitter; anything like it will do.
+  Find something light enough to float, to build a raft for the Odoqy. Word is that you could gather rust-red feather-reed spines in the hills, or gather black lantern-tree caps in the taiga; anything like it will do.
+  1. ↘ Go back to the afekh grass (about 5h)
+  2. ↘ Go to Lopul (about 1h)
+  3. ← Go to the road (about 2.5h)
+  4. ↘ Go to the road by the way you know (2h)
+  5. ↗ Enter the hyh pines (about 2.5h)
+  6. ↓ Enter the zalu spires (about 7h)
+  7. ↑ Go deeper into the sou grass (about 3.5h)
+  8. → Walk on that way (about 2.5h)
+  9. ↙ Walk on that way (about 4h)
+  10. ↖ Walk on that way (about 4h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 12
+
+[Pack 3/6, food bag 1/6 | fed, exhausted | Health 15]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - plain lantern (+2 sight at night)
+  - sou grass spines (toxic 9, flammable 8, fibrous 6, pigmented 6, bitter 5)
+  - sou grass spines (toxic 9, flammable 8, fibrous 6, pigmented 6, bitter 5)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Hold the plain lantern
+  3. Throw away the plain travel rations
+  4. Throw away the plain lantern
+  5. Throw away the sou grass spines
+  6. Throw away the sou grass spines
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 3/6, food bag 1/6 | fed, exhausted | Health 15]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - plain lantern (+2 sight at night)
+  - sou grass spines (toxic 9, flammable 8, fibrous 6, pigmented 6, bitter 5)
+  - sou grass spines (toxic 9, flammable 8, fibrous 6, pigmented 6, bitter 5)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Hold the plain lantern
+  3. Throw away the plain travel rations
+  4. Throw away the plain lantern
+  5. Throw away the sou grass spines
+  6. Throw away the sou grass spines
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 2, hour 15 of 17, winter, freezing | Fokhno | Health 15/19 | Attention 4/3 | fed, exhausted | 59 days left]
+Around you, nothing has changed.
+GOAL: Settle who leads Lopul.
+  You chose: Stand for Eipeilol, heir of the old ways.
+  Learn the Toumelmup tongue, to seat Eipeilol by the old rite (Lopul, to the southeast). Ways: Travel with a Toumelmup caravan [Presence, fair]; Listen in the market of Lopul for days [Hearing, fair].
+  Find something sharp, to travel with a Toumelmup caravan. Word is that you could take the teeth of a ring-mouthed wader, or trade for copper tools in Lopul; anything like it will do.
+  Win the trust of the Eidube, to seat Ekeip with the blessing of the Eidube (somewhere to the southeast of the sou grass; you do not know where). Ways: Speak to the Eidube in their tongue [Tongues, easy]; Help Syhnuyquh first [Endurance, easy].
+  Learn the Eidube tongue, to speak to the Eidube in their tongue (somewhere to the southeast of the sou grass; you do not know where). Ways: Listen in the market of Syhnuyquh for days [Hearing, fair]; Travel with a Eidube caravan [Presence, hard].
+  Find something hard, to travel with a Eidube caravan. Word is that you could gather scarlet bell-tree stems in the savanna, or gather black scale-weed caps in the grassland; anything like it will do.
+  Clean the poisoned well of Syhnuyquh, to help Syhnuyquh first (somewhere to the southeast of the sou grass; you do not know where). Ways: Burn the violet pillar-sponge tips out around the well [Vigor, easy]; Filter the water of Syhnuyquh [Craft, fair].
+  Find something able to soak up water, to filter the water of Syhnuyquh. Word is that you could gather black filament veins in the jungle, or gather violet pillar-sponge tips in the forest; anything like it will do.
+  Cross the Odoqy, to seat Ekeip with the blessing of the Eidube (right here). Ways: Swing across the Odoqy on a line [Agility, fair]; Build a raft for the Odoqy [Craft, hard].
+  Find something stretchy and tough-fibred, to swing across the Odoqy on a line. Word is that you could take the sinew of a fast flitter; anything like it will do.
+  Find something light enough to float, to build a raft for the Odoqy. Word is that you could gather rust-red feather-reed spines in the hills, or gather black lantern-tree caps in the taiga; anything like it will do.
+  1. ↘ Go back to the afekh grass (about 5h)
+  2. ↘ Go to Lopul (about 1h)
+  3. ← Go to the road (about 2.5h)
+  4. ↘ Go to the road by the way you know (2h)
+  5. ↗ Enter the hyh pines (about 2.5h)
+  6. ↓ Enter the zalu spires (about 7h)
+  7. ↑ Go deeper into the sou grass (about 3.5h)
+  8. → Walk on that way (about 2.5h)
+  9. ↙ Walk on that way (about 4h)
+  10. ↖ Walk on that way (about 4h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Lopul]
+How do you go to Lopul?
+  1. Rush (about 0.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 1h): as you always do
+  3. Stroll (about 1.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 1.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 1h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for Lopul (walk).
+    0:00  Southeast, through Lopul (1h 32m). You see sou grass, lihkhei clover, ybekh bushes, quewu bushes.
+    1:32  You stop in Lopul to sleep. (10h)
+   11:32  You reach Lopul. In all, 11h 32m (1h 32m on foot, 10h resting). You had thought it would take about 1h.
+[Day 3, hour 10 of 17, spring, cold | Fokhno | Health 15/19 | Attention 4/4 | fed, rested | 59 days left]
+Sou grass cover the ground around you. Between them grow ybekh bushes. The ember-red sun Noetua is a smear behind the clouds. It is spring. The sou grass are half-open under the grey light. You stand in the busy streets of Lopul, among terraces cut into the rock. Most faces here are Toumelmup: short and round, in layered, many-coloured scarves. Children play on the a cold boiler as big as a house; their grandparents do not know what it was for. Eidube live here too, in a quarter of their own. You are on a worn road. A mast stands black against the sky, silent for a hundred years. Gallows stand at the gate of Lopul; nobody meets your eye. Around you, khu reeds spread to the east, more sou grass stretch to the north and the south, and a wood of zalu spires stretches to the southwest. Also, a river winds to the northwest. Beyond that, a Toumelmup messenger is hurrying along to the west, afekh grass spread to the southeast, and a plain of lihkhei clover stretches to the west. Also, red hills stand to the northeast.
+
+== SOLVE ==
+[Lopul]
+What do you do here?
+  1. Settle who leads Lopul
+  2. Look for paid work
+  3. Gather sou grass
+  4. Learn the Toumelmup tongue
+  5. Talk to the townsfolk
+  6. Go to the market
+  7. Gather ybekh bushes: they could help to travel with a Eidube caravan
+  8. Work on what you carry
+  9. Save
+  10. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Settle who leads Lopul]
+The elder of Lopul is dead, and Eipeilol and Ekeip both claim the seat. You chose: Stand for Eipeilol, heir of the old ways. Not yet: Seat Eipeilol by the old rite: first: learn the Toumelmup tongue. There is nothing you can try here yet.
+  1. Leave it for now
+  2. Save
+  3. Save and quit
+> 1
+
+== LOOT ==
+[Find: uncommon]
+By the side of the way lies something. You find Discovery: whether the ybekh bushes are safe to eat, Discovery: whether the sou grass are safe to eat and Money: 2 Lopei coins. Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the ybekh bushes are safe to eat
+  2. Take: [uncommon] Discovery: whether the sou grass are safe to eat
+  3. Take: [common] Money: 2 Lopei coins
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take 2 Lopei coins.
+
+== CHOOSE ==
+[Day 3, hour 10 of 17, spring, cold | Fokhno | Health 15/19 | Attention 4/4 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Settle who leads Lopul.
+  You chose: Stand for Eipeilol, heir of the old ways.
+  Learn the Toumelmup tongue, to seat Eipeilol by the old rite (right here). Ways: Travel with a Toumelmup caravan [Presence, fair]; Listen in the market of Lopul for days [Hearing, fair].
+  Find something sharp, to travel with a Toumelmup caravan. Word is that you could take the teeth of a ring-mouthed wader, or trade for copper tools in Lopul; anything like it will do.
+  Win the trust of the Eidube, to seat Ekeip with the blessing of the Eidube (somewhere to the southeast of the sou grass; you do not know where). Ways: Speak to the Eidube in their tongue [Tongues, easy]; Help Syhnuyquh first [Endurance, easy].
+  Learn the Eidube tongue, to speak to the Eidube in their tongue (somewhere to the southeast of the sou grass; you do not know where). Ways: Listen in the market of Syhnuyquh for days [Hearing, fair]; Travel with a Eidube caravan [Presence, hard].
+  Find something hard, to travel with a Eidube caravan. Word is that you could gather scarlet bell-tree stems in the savanna, or gather black scale-weed caps in the grassland; anything like it will do.
+  Clean the poisoned well of Syhnuyquh, to help Syhnuyquh first (somewhere to the southeast of the sou grass; you do not know where). Ways: Burn the violet pillar-sponge tips out around the well [Vigor, easy]; Filter the water of Syhnuyquh [Craft, fair].
+  Find something able to soak up water, to filter the water of Syhnuyquh. Word is that you could gather black filament veins in the jungle, or gather violet pillar-sponge tips in the forest; anything like it will do.
+  Cross the Odoqy, to seat Ekeip with the blessing of the Eidube (the sou grass, to the northwest). Ways: Swing across the Odoqy on a line [Agility, fair]; Build a raft for the Odoqy [Craft, hard].
+  Find something stretchy and tough-fibred, to swing across the Odoqy on a line. Word is that you could take the sinew of a fast flitter; anything like it will do.
+  Find something light enough to float, to build a raft for the Odoqy. Word is that you could gather rust-red feather-reed spines in the hills, or gather black lantern-tree caps in the taiga; anything like it will do.
+  1. ↖ Go back to the sou grass by the way you know (2h)
+  2. ↗ Reach the hills (about 12h)
+  3. → Enter the khu reeds (about 4h)
+  4. ↙ Enter the zalu spires (about 2.5h)
+  5. ↘ Walk into the afekh grass (about 7h)
+  6. ↑ Go deeper into the sou grass (about 3h)
+  7. ↓ Go deeper into the sou grass (about 2.5h)
+  8. ← Walk into the lihkhei clover (about 6h)
+  9. ← Follow the road west (about 2.5h)
+  10. ↓ Follow the road south (about 2.5h)
+  11. ↘ Follow the road southeast by the way you know (1h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the afekh grass]
+How do you go to the afekh grass?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the afekh grass (walk).
+    0:00  Southeast, along the road through the grassland (1h 11m). You see sou grass in bloom, lihkhei clover in bloom, ybekh bushes in bloom, quewu bushes in bloom.
+    1:11  Southeast, along the road through the grassland (1h 11m). You cross prints that wander, nosing at every stone and nibbled stems and droppings: the ground of suhsyhs, and it is their breeding season.
+    2:23  East, along the road through the savanna (1h 05m).
+    3:27  Southeast, across the savanna (2h 48m).
+    6:15  You reach the afekh grass. In all, 6h 15m. You had thought it would take about 7h.
+[Day 3, hour 16 of 17, spring, cool | Fokhno | Health 15/19 | Attention 4/4 | fed, rested | 59 days left]
+You wade through afekh grass. Here and there you see ydeu trees. It is night, but the far sun Mokhsiu is up: the land lies in a golden half-light. The afekh grass are half-open under the grey light. A pole by the way carries a warning, and what is left of the last one who did not heed it. Close by, sou grass stretch to the east, the south and the northwest, fakh trees spread to the north, and more afekh grass spread to the south and the west. Also, a road along a line of dead pylons winds to the east, the south and the northwest. A little further, the blue sea glitters to the southwest, a stretch of a white salt crust lies to the south, and a wood of fakh trees stretches to the south. Also, red hills rise to the northeast. In the distance, the glint of a river runs to the northwest.
+
+== SOLVE ==
+[Afekh grass]
+What do you do here?
+  1. Work on what you carry
+  2. Gather afekh grass
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[The afekh grass]
+You look the afekh grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 13: success)
+You pack the afekh grass veins: brittle 7, pigmented 6, nutritious 6.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of afekh grass (+12 food, unknown), Material: afekh grass veins (brittle 7, pigmented 6, nutritious 6, flammable 5, fibrous 4) and Food: bundle of afekh grass (+8 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of afekh grass (+12 food, unknown)
+  2. Take: [uncommon] Material: afekh grass veins (brittle 7, pigmented 6, nutritious 6, flammable 5, fibrous 4)
+  3. Take: [uncommon] Food: bundle of afekh grass (+8 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the afekh grass veins.
+
+== CHOOSE ==
+[Day 4, hour 2 of 17, spring, cool | Fokhno | Health 15/19 | Attention 4/4 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Settle who leads Lopul.
+  You chose: Stand for Eipeilol, heir of the old ways.
+  Learn the Toumelmup tongue, to seat Eipeilol by the old rite (Lopul, to the northwest). Ways: Travel with a Toumelmup caravan [Presence, fair]; Listen in the market of Lopul for days [Hearing, fair].
+  Find something sharp, to travel with a Toumelmup caravan. Word is that you could take the teeth of a ring-mouthed wader, or trade for copper tools in Lopul; anything like it will do.
+  Win the trust of the Eidube, to seat Ekeip with the blessing of the Eidube (somewhere to the southeast of the sou grass; you do not know where). Ways: Speak to the Eidube in their tongue [Tongues, easy]; Help Syhnuyquh first [Endurance, easy].
+  Learn the Eidube tongue, to speak to the Eidube in their tongue (somewhere to the southeast of the sou grass; you do not know where). Ways: Listen in the market of Syhnuyquh for days [Hearing, fair]; Travel with a Eidube caravan [Presence, hard].
+  Find something hard, to travel with a Eidube caravan. Word is that you could gather scarlet bell-tree stems in the savanna, or gather black scale-weed caps in the grassland; anything like it will do.
+  Clean the poisoned well of Syhnuyquh, to help Syhnuyquh first (somewhere to the southeast of the sou grass; you do not know where). Ways: Burn the violet pillar-sponge tips out around the well [Vigor, easy]; Filter the water of Syhnuyquh [Craft, fair].
+  Find something able to soak up water, to filter the water of Syhnuyquh. Word is that you could gather black filament veins in the jungle, or gather violet pillar-sponge tips in the forest; anything like it will do.
+  Cross the Odoqy, to seat Ekeip with the blessing of the Eidube (the sou grass, to the northwest). Ways: Swing across the Odoqy on a line [Agility, fair]; Build a raft for the Odoqy [Craft, hard].
+  Find something stretchy and tough-fibred, to swing across the Odoqy on a line. Word is that you could take the sinew of a fast flitter; anything like it will do.
+  Find something light enough to float, to build a raft for the Odoqy. Word is that you could gather rust-red feather-reed spines in the hills, or gather black lantern-tree caps in the taiga; anything like it will do.
+  1. ↖ Go back to Lopul by the way you know (4h)
+  2. ↖ Go to the sou grass by the way you know (6h)
+  3. → Go to the road (about 2h)
+  4. ↖ Go to the road by the way you know (2h)
+  5. ↓ Go to the road (about 12h)
+  6. ↖ Go to the Odoqy (about 8h)
+  7. ↗ Reach the hills (about 9h)
+  8. → Walk into the sou grass (about 2h)
+  9. ↑ Enter the fakh trees (about 3.5h)
+  10. ↓ Walk into the sou grass (about 7h)
+  11. ↓ Walk into the ybekh bushes (about 7h)
+  12. ↘ Walk on that way (about 3.5h)
+  13. ↙ Walk on that way (about 5h)
+  14. ← Go deeper into the afekh grass (about 2.5h)
+  15. ⟲ Look around again (1h, 1 attention, 4 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the sou grass]
+How do you go to the sou grass?
+  1. Rush (4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (6h): as you always do
+  3. Stroll (8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the sou grass (walk).
+    0:00  Northwest, along the road through the savanna (1h 11m). You see ydeu trees in bloom, fokhe trees in bloom, afekh grass, siy moss in bloom.
+    1:11  West, along the road through the grassland (50m). You see 7 suhsyhs.
+    2:02  Northwest, along the road through the grassland (1h 11m).
+    3:13  Northwest, through Lopul (1h 11m).
+    4:24  You stop in Lopul to eat, then go on. (1h)
+    5:24  Northwest, across the grassland, wading the Odoqy (1h 59m).
+    7:23  You reach the sou grass. In all, 7h 23m (6h 23m on foot, 1h resting).
+[Day 4, hour 9 of 17, spring, cool | Fokhno | Health 15/19 | Attention 4/4 | fed, rested | 58 days left]
+You wade through sou grass. Between them grow ybekh bushes. Clouds of drifting spores glitter in the air. The ember-red sun Noetua and the ember-red sun Tuateikhu are up in the dark blue, almost black sky, and every shape casts 2 shadows. The sou grass have opened wide to the light. You stand on the bank of the Odoqy. A mast stands black against the sky, silent for a hundred years. Nearby, a town of the Toumelmup stands to the southeast, more sou grass spread to the north and the east, and hyh pines spread to the northeast. Also, a plain of lihkhei clover lies to the south and the west, and a road with rusted rails sunk in it leads away to the southeast and the west. A little further, a wood of zalu spires stretches to the south, and red hills stand to the north.
+
+== SOLVE ==
+[Sou grass]
+What do you do here?
+  1. Cross the Odoqy
+  2. Gather sou grass
+  3. Settle who leads Lopul
+  4. Gather ybekh bushes: they could help to travel with a Eidube caravan
+  5. Work on what you carry
+  6. Save
+  7. Save and quit
+> 1
+
+== SOLVE ==
+[Cross the Odoqy]
+It is wide and fast. You need it to seat Ekeip with the blessing of the Eidube. Not yet: Swing across the Odoqy on a line: first: find something stretchy and tough-fibred. Build a raft for the Odoqy: first: find something light enough to float.
+  1. Try it anyway: swing across the Odoqy on a line (4h, very hard, minor) [Agility, poor odds]
+  2. Leave it for now
+  3. Save
+  4. Save and quit
+> 2
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the sou grass are safe to eat, Food: handful of ybekh bushes (+5 food, unknown) and Material: ybekh bushes edges (corrosive 7, resonant 6, toxic 6, hard 5, pigmented 5). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the sou grass are safe to eat
+  2. Take: [common] Food: handful of ybekh bushes (+5 food, unknown)
+  3. Take: [common] Material: ybekh bushes edges (corrosive 7, resonant 6, toxic 6, hard 5, pigmented 5) - could help to travel with a Eidube caravan
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the ybekh bushes edges.
+
+== CHOOSE ==
+[Day 4, hour 9 of 17, spring, cool | Fokhno | Health 15/19 | Attention 4/4 | fed, rested | 58 days left]
+Done: find something hard. The ybekh bushes edges in your pack will do to travel with a Eidube caravan.
+Around you, nothing has changed.
+GOAL: Settle who leads Lopul.
+  You chose: Stand for Eipeilol, heir of the old ways.
+  Learn the Toumelmup tongue, to seat Eipeilol by the old rite (Lopul, to the southeast). Ways: Travel with a Toumelmup caravan [Presence, fair]; Listen in the market of Lopul for days [Hearing, fair].
+  Find something sharp, to travel with a Toumelmup caravan. Word is that you could take the teeth of a ring-mouthed wader, or trade for copper tools in Lopul; anything like it will do.
+  Win the trust of the Eidube, to seat Ekeip with the blessing of the Eidube (somewhere to the southeast of the sou grass; you do not know where). Ways: Speak to the Eidube in their tongue [Tongues, easy]; Help Syhnuyquh first [Endurance, easy].
+  Learn the Eidube tongue, to speak to the Eidube in their tongue (somewhere to the southeast of the sou grass; you do not know where). Ways: Listen in the market of Syhnuyquh for days [Hearing, fair]; Travel with a Eidube caravan [Presence, hard].
+  Clean the poisoned well of Syhnuyquh, to help Syhnuyquh first (somewhere to the southeast of the sou grass; you do not know where). Ways: Burn the violet pillar-sponge tips out around the well [Vigor, easy]; Filter the water of Syhnuyquh [Craft, fair].
+  Find something able to soak up water, to filter the water of Syhnuyquh. Word is that you could gather black filament veins in the jungle, or gather violet pillar-sponge tips in the forest; anything like it will do.
+  Cross the Odoqy, to seat Ekeip with the blessing of the Eidube (right here). Ways: Swing across the Odoqy on a line [Agility, fair]; Build a raft for the Odoqy [Craft, hard].
+  Find something stretchy and tough-fibred, to swing across the Odoqy on a line. Word is that you could take the sinew of a fast flitter; anything like it will do.
+  Find something light enough to float, to build a raft for the Odoqy. Word is that you could gather rust-red feather-reed spines in the hills, or gather black lantern-tree caps in the taiga; anything like it will do.
+  1. ↘ Go back to the afekh grass by the way you know (7h)
+  2. ↘ Go to Lopul by the way you know (1h)
+  3. ← Go to the road (about 3h)
+  4. ↘ Go to the road by the way you know (2h)
+  5. ↑ Reach the hills (about 5h)
+  6. ↗ Enter the hyh pines (about 6h)
+  7. ↓ Enter the zalu spires (about 4h)
+  8. → Go deeper into the sou grass (about 2.5h)
+  9. ↙ Walk on that way (about 6h)
+  10. ↖ Walk on that way (about 6h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Lopul]
+How do you go to Lopul?
+  1. Rush (1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (1h): as you always do
+  3. Stroll (2h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (2h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (1h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (2h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for Lopul (rush).
+    0:00  Southeast, through Lopul (50m).
+    0:50  You stop in Lopul to sleep. (5h)
+    5:50  You reach Lopul. In all, 5h 50m (50m on foot, 5h resting).
+[Day 4, hour 15 of 17, spring, cold | Fokhno | Health 15/19 | Attention 4/4 | fed, rested | 58 days left]
+A plain of sou grass stretches around you. Here and there you see ybekh bushes. It is night, but the far sun Mokhsiu is up: the land lies in a golden half-light. The sou grass are half-open under the grey light. You are back in the streets of Lopul. You are on a worn road. A dead pylon leans over the way, its wires on the ground. Gallows stand at the gate of Lopul; nobody meets your eye. Close by, a wood of khu reeds spreads to the east, more sou grass stretch to the north and the south, and zalu spires spread to the southwest. Also, the glint of a river runs to the northwest, bright between its banks. Beyond that, lihkhei clover spread to the west.
+
+== SOLVE ==
+[Lopul]
+What do you do here?
+  1. Settle who leads Lopul
+  2. Gather sou grass
+  3. Look for paid work
+  4. Learn the Toumelmup tongue
+  5. Talk to the townsfolk
+  6. A rite of the Toumelmup
+  7. Go to the market
+  8. Work on what you carry
+  9. Save
+  10. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Settle who leads Lopul]
+The elder of Lopul is dead, and Eipeilol and Ekeip both claim the seat. You chose: Stand for Eipeilol, heir of the old ways. A critical way is your last chance: if it fails, the quest is lost.
+  1. Seat Eipeilol by the old rite (4h, hard, ⚠ critical) [Memory, you know their tongue, even odds]
+  2. Leave it for now
+  3. Save
+  4. Save and quit
+> 1
+(Memory roll 13: success)
+It is done.
+Those you helped press a purse on you: 21 Lopei coins.
+
+== THE END ==
+Lopul has one elder again, and one town; those who lost the seat swallow it.
+They will call you Peacemaker of Lopul from now on. The title stays with this body: it helps with talking to peoples, more on this planet, most among the people who gave it.
+Your journey on this planet is over.
+DONE saga level 5 closed [] ending mended title Peacemaker of Lopul over True day 5
+
+=== Encyclopedia at the end of the run ===
+* Afekh grass: Brittle violet wire-grass; their veins crawl with tiny six-legged things. Grows in: hills, savanna. Its veins: brittle 7, pigmented 6, nutritious 6.
+* Ahi weed: Knobbled black scale-weed; their caps spark when you brush them. Grows in: forest, grassland, tundra.
+* Bihi grass: Scaled amber hair-grass; their edges are cold as ice. Grows in: hills.
+* Deuqiu weed: Scaled black ribbon-weed; their tips are warm to the touch. Grows in: grassland, taiga. Seen died back in winter.
+* Fakh trees: Slick violet stalk-trees; their tips change colour as you pass. Grows in: forest, jungle.
+* Fokhe trees: Hairy black lantern-trees; their roots leak a bright, sticky sap. Grows in: savanna, taiga. Seen in bloom in spring.
+* Hyh pines: Brittle ochre knot-pines; their seed-heads are covered in fine, stinging hairs. Grows in: forest, mangrove, taiga.
+* Khu reeds: Hairy rust-red giant glass reeds; their seed-heads whistle in the wind. Grows in: forest, jungle, taiga.
+* Lihkhei clover: Papery black star-clover; their edges fold up flat at your shadow. Grows in: grassland. Seen in bloom in spring.
+* Lopul: You stand in the busy streets of Lopul, among terraces cut into the rock. Most faces here are Toumelmup: short and round, in layered, many-coloured scarves. Children play on the a cold boiler as big as a house; their grandparents do not know what it was for. Eidube live here too, in a quarter of their own. A town of the Toumelmup, founded in year 0. The Eidube live there too now.
+* Quewu bushes: Brittle black claw-bushes; their fronds whistle in the wind. Grows in: beach, grassland, savanna. Seen in bloom in spring.
+* Siy moss: Rubbery bone-white jelly-moss; their fronds fold up flat at your shadow. Grows in: savanna, swamp.
+* Sou grass: Papery indigo bead-grass; their spines curl away from your hand. Grows in: forest, grassland, tundra. Seen in bloom in spring.
+* Suhsyh: A small eyeless skitterer with a coat that changes with the season; skittish; active by day. Of the sleepers: Its kin dug down and lived when life first came ashore; its seasons are harsh, so its kind stores fat, sleeps through the bad months, or walks far to the good ones. Its signs: prints that wander, nosing at every stone; its ground is marked by nibbled stems and droppings. It eats fokhe trees and quewu bushes.
+* The air of Ynuhbekh: It smells of something like cinnamon; there is far-off clicks and chimes.
+* Ybekh bushes: Scaled gold salt-bushes; their edges hum when the wind drops. Grows in: beach, grassland, hills. Seen in bloom in spring.
+* Ydeu trees: Rubbery violet web-trees; their edges change colour as you pass. Grows in: jungle, savanna. Seen in bloom in spring.
+* Zalu spires: Glassy indigo crystal spires; their roots turn slowly to follow you. Grows in: forest, jungle, mangrove.

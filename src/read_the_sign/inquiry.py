@@ -435,7 +435,7 @@ def board(play, scene=None) -> list[str]:
         return [f"What you found points to {lean} ({a} against {b})."]
     if st.twist.get("chose"):
         o = next(o for o in ch["options"] if o["key"] == st.twist["chose"])
-        return [f"You chose: {o['text']}."]
+        return [f"You chose to {marks.uncap(o['text'])}."]
     return [f"Still to choose: {' or '.join(marks.uncap(o['text']) for o in ch['options'])}."]
 
 

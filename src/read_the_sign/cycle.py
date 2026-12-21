@@ -1281,6 +1281,7 @@ def challenge(scene, node) -> Encounter:
     opts = []
     waiting: list[str] = []
     elsewhere: list[str] = []
+    chosen: set[int] = set()
     for i, way in enumerate(node.ways):
         if play.way_closed(node, i):
             continue
@@ -1289,6 +1290,17 @@ def challenge(scene, node) -> Encounter:
             continue
         ok, bonus, why = play.ready(node, way, scene)
         if not ok:
+            offered = False
+            for c in way.needs:  # M24: a choice to make here first is made here, from the step that waits on it
+                need = play.saga.nodes[c]
+                if need.choice and not play.done(need) and not play.closed(need) and \
+                        any(math.dist(p, scene.pos) <= 1.5 for p in play.places(need)):
+                    offered = True
+                    if need.id not in chosen:
+                        chosen.add(need.id)
+                        opts += [_decide(scene, play, need, k, w) for k, w in enumerate(need.ways) if not play.way_closed(need, k)]
+            if offered:
+                continue
             line = f"{marks.cap(play.way_label(node, i))}: {why}."
             if line not in waiting:  # two ways at the root wait on the same question
                 waiting.append(line)
@@ -1302,14 +1314,7 @@ def challenge(scene, node) -> Encounter:
             scene._saga_check()
 
         if not way.stat:  # M24: a choice, not a roll
-            def decide(_d: int, i=i):
-                st.turn += 1
-                for line in play.choose(node, i, scene):
-                    scene.write(line)
-                    scene._note(line)
-                scene._saga_check()
-
-            opts.append(Option(f"{way.text} ({play.stake(node, i)})", None, decide))
+            opts.append(_decide(scene, play, node, i, way))
             continue
         label = way.text + (f" {why}" if why.startswith("with the ") else "")
         stake = "⚠ critical" if play.critical(node, i) else "minor"
@@ -1326,6 +1331,19 @@ def challenge(scene, node) -> Encounter:
         text += " There is nothing you can try here yet."
     opts.append(Option("Leave it for now", None, lambda d: None, idle=True))
     return Encounter(title, text.strip(), opts, kind=kind, people=people)
+
+
+def _decide(scene, play, node, i: int, way) -> Option:
+    """M24: a choice, made and not rolled (who did it, what is true, whose side): it closes the others."""
+    def decide(_d: int):
+        scene.state.turn += 1
+        for line in play.choose(node, i, scene):
+            scene.write(line)
+            scene._note(line)
+        scene._saga_check()
+
+    label = way.text if node.key[0] == "culprit" else f"{marks.cap(node.text)}: {marks.uncap(way.text)}"
+    return Option(f"{label} ({play.stake(node, i)})", None, decide)
 
 
 def difficulty_word(dc: int) -> str:

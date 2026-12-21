@@ -10,6 +10,7 @@ from read_the_sign import features, quest
 from read_the_sign.marks import plain as P
 from read_the_sign import mind as mind_mod
 from read_the_sign.state import RunState
+from read_the_sign import inquiry
 from read_the_sign.scenes import start_scene, WorldScene, EndingScene
 from read_the_sign.life import CombatScene, CardOfferScene
 from read_the_sign.game import Game
@@ -64,7 +65,13 @@ def read(_p):
         event = P(sc.enc.title).startswith("Step ")
         step1 = P(sc.enc.text) == "What do you do here?"
         chal=[l for l in labels for n in (sc.back.saga.here(tuple(st.pos)) if getattr(sc.back,"saga",None) else []) if l==P(n.text)]
-        if step1:
+        choices=[l for l in labels if "(a choice:" in l]
+        if choices and not step1:  # M24: name who the clues point to, else one not cleared; else any side
+            board=" ".join(inquiry.board(sc.back.saga)) if getattr(sc.back,"saga",None) else ""
+            pointed=[l for l in choices if any(f"{n}: the trace points" in board for n in [l.split(",")[0].removeprefix("Accuse ")])]
+            open_=[l for l in choices if not any(f"{n}: cleared" in board for n in [l.split(",")[0].removeprefix("Accuse ")])]
+            pick=(pointed or open_ or choices)[0] if choices[0].startswith("Accuse") else r.choice(choices)
+        elif step1:
             if st.food<=5 and has("Look for food"): pick=has("Look for food")
             elif st.energy<=3 or (st.hp<0.9*sc.back.character.hp_max and tries.get(("heal",st.turn//12),0)<1):
                 tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
