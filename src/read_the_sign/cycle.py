@@ -1304,6 +1304,9 @@ def challenge(scene, node) -> Encounter:
                     if need.id not in chosen:
                         chosen.add(need.id)
                         opts += [_decide(scene, play, need, k, w) for k, w in enumerate(need.ways) if not play.way_closed(need, k)]
+                elif need.part and need.id not in chosen and not play.done(need) and not play.closed(need):  # M25: a part of the work done here
+                    chosen.add(need.id)
+                    opts += [o for o in challenge(scene, need).options if not o.idle]
             if offered:
                 continue
             line = f"{marks.cap(play.way_label(node, i))}: {why}."
@@ -1367,7 +1370,7 @@ def _pay(scene, play, node, i: int, way) -> Option:
             scene._note(line)
         scene._saga_check()
 
-    return Option(f"{way.text} ({what}, no roll)", None, go)
+    return Option(f"{way.text} ({'' if marks.plain(what) in marks.plain(way.text) else what + ', '}no roll)", None, go)
 
 
 def difficulty_word(dc: int) -> str:

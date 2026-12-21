@@ -1,0 +1,2882 @@
+READ THE SIGN
+Planet seed 3445993445977396269, event seed 4365659031351022320.
+
+== CRADLE ==
+[Above Ozchus, on Huoxuyche]
+Your ship hangs in orbit above Ozchus, on the planet Huoxuyche.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Ouzsuz are stooped and long-armed, with plates like bark and tall ears that turn at every sound. They are sharp of hearing, quick with tongues and bold, but hot-tempered and easily distracted.
+- The Uxixu are short and round, with rust-red skin ringed with darker bands and large dark eyes. They are keen-eyed, sharp-minded and clever with their hands, but quick to tire and slow with words.
+  1. Become one of the Ouzsuz
+  2. Become one of the Uxixu
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Ozchus, on Huoxuyche]
+You will walk among the Ouzsuz. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Zumom: stiff and slow-jointed, with a sixth sense for danger, able to pick up a language in a day and fearless
+  2. Usai: short-sighted, able to hear a heart beat, slow of thought and able to pick up a language in a day
+  3. Fuzrim: able to hear a heart beat, all thumbs, reading hearts like faces and scatterbrained
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Ozchus:
+  Sun: Aemexuy, ember-red.
+  Yemexe, golden, circles Aemexuy every 9 days: the two rise and set almost together, one a little ahead of the other.
+  A day lasts 31 hours; a year, 23 days. The axis is steep: long summer days, long winter nights.
+  Moons: Onuzoe (green).
+  Gravity 0.5, light. The air is thin; the sky is dark blue, almost black.
+
+== MOVE ==
+The lander drops out of orbit toward Ozchus.
+You carry a ration pack from the ship. It will not last long.
+Orai needs a new mill.
+Ufai, the elder of Orai finds you.
+Orai needs a new mill; the Ouzsuz have the will, but not the stone, the hands or the money for it.
+New goal: Build the mill of Orai.
+The mill of Orai: 0 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ○).
+GOAL: Build the mill of Orai.
+  The mill of Orai: 0 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ○).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai. Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai. Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai. Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai. Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust. Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first. Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something quick to burn, to burn the teal stalk-tree roots out around the well. Word is that you could gather bone-white reed veins in the forest, or gather indigo stilt-root seed-heads in the mangrove; anything like it will do.
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Put in the work on the mill of Orai, to finish the mill of Orai. Ways: Work on the mill of Orai yourself, from dawn to dark [Endurance, fair]; Keep the workers at it through the day [Calm, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai. Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something light enough to float, to build a raft for the Chiuchouqo. Word is that you could gather teal stalk-tree roots in the jungle, or gather violet jelly-moss leaves in the forest; anything like it will do.
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+The lander's scanner picks up more:
+  The village of Orai to the southwest has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a dark blue, almost black sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, poor odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Luck roll 5: failure)
+A rough landing: the hull groans, a crate splits open, your head hits the frame.
+(-3 health)
+
+== LOOT ==
+[Find: common]
+You go through the lander's stores before you set out. You find Supply: worn travel rations (+4 food, 2 left), Discovery: the charts mark the town of Ilushe to the northwest (not how far, nor the way) and Tool: worn coil of rope (+12% on steep climbs). Take one thing, or nothing.
+  1. Take: [common] Supply: worn travel rations (+4 food, 2 left)
+  2. Take: [common] Discovery: the charts mark the town of Ilushe to the northwest (not how far, nor the way)
+  3. Take: [common] Tool: worn coil of rope (+12% on steep climbs)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the worn travel rations.
+
+== CHOOSE ==
+[Day 1, hour 10 of 31, autumn, mild | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 60 days left]
+You stand among qousu reeds. Here and there you see ais moss. The ember-red sun Aemexuy and the golden sun Yemexe are up in the dark blue, almost black sky, and every shape casts 2 shadows. It is autumn. The qousu reeds have opened wide to the light. The air smells of sulphur, and all around there is a whistling in the air. Each step lifts you a little too far, as if the ground does not want you. Old graves line the way, more of them than there should be. Nearby, more qousu reeds spread to the east and the south. Beyond that, a road runs to the south.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 0 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ○).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (somewhere to the southwest; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (somewhere to the southwest; you do not know where). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something quick to burn, to burn the teal stalk-tree roots out around the well. Word is that you could gather bone-white reed veins in the forest, or gather indigo stilt-root seed-heads in the mangrove; anything like it will do.
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Put in the work on the mill of Orai, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Work on the mill of Orai yourself, from dawn to dark [Endurance, fair]; Keep the workers at it through the day [Calm, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something light enough to float, to build a raft for the Chiuchouqo. Word is that you could gather teal stalk-tree roots in the jungle, or gather violet jelly-moss leaves in the forest; anything like it will do.
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↓ Go to the road (about 5h)
+  2. ↑ Walk on that way (about 4h)
+  3. ↗ Walk on that way (about 14h)
+  4. → Go deeper into the qousu reeds (about 3h)
+  5. ↘ Walk on that way (about 9h)
+  6. ↙ Walk on that way (about 12h)
+  7. ← Walk on that way (about 4h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the qousu reeds]
+How do you go to the qousu reeds?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the qousu reeds (walk).
+    0:00  East, across the forest (2h 31m). You see qousu reeds, iqiz towers, ais moss, aizou weed.
+    2:31  East, across the forest (2h 31m).
+    5:02  You reach the qousu reeds. In all, 5h 02m. You had thought it would take about 3h.
+[Day 1, hour 15 of 31, autumn, mild | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 60 days left]
+You stand among qousu reeds. Between them grow ais moss. A sour, coloured mist rolls low over the ground. The ember-red sun Aemexuy and the golden sun Yemexe are up in the dark blue, almost black sky, and every shape casts 2 shadows. The qousu reeds are half-open under the grey light. Old graves line the way, more of them than there should be. Nothing else stands out.
+
+== SOLVE ==
+[Qousu reeds]
+What do you do here?
+  1. Gather qousu reeds: they could help to build a raft for the Chiuchouqo
+  2. Gather ais moss
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The qousu reeds]
+You look the qousu reeds over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 20: epic success)
+You pack the qousu reeds husks: pigmented 9, resonant 8, buoyant 7.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of ais moss (+12 food, unknown), Discovery: whether the ais moss are safe to eat and Food: bundle of ais moss (+8 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of ais moss (+12 food, unknown)
+  2. Take: [rare] Discovery: whether the ais moss are safe to eat
+  3. Take: [uncommon] Food: bundle of ais moss (+8 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 1, hour 18 of 31, autumn, mild | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 60 days left]
+Done: find something quick to burn. The qousu reeds husks in your pack will do to burn the teal stalk-tree roots out around the well.
+Done: find something light enough to float. The qousu reeds husks in your pack will do to build a raft for the Chiuchouqo.
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 0 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ○).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Put in the work on the mill of Orai, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Work on the mill of Orai yourself, from dawn to dark [Endurance, fair]; Keep the workers at it through the day [Calm, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ← Go back to the qousu reeds (about 4h)
+  2. ↑ Walk on that way (about 4h)
+  3. ↗ Walk on that way (about 7h)
+  4. → Walk on that way (about 3.5h)
+  5. ↘ Walk on that way (about 11h)
+  6. ↓ Walk on that way (about 5h)
+  7. ↙ Walk on that way (about 11h)
+  8. ↖ Walk on that way (about 10h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the qousu reeds]
+How do you go to the qousu reeds?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the qousu reeds (stroll).
+    0:00  West, across the forest (2h 33m). You see qousu reeds, iqiz towers, ais moss, aizou weed.
+    2:33  West, across the forest (3h 17m).
+    5:49  You reach the qousu reeds. In all, 5h 49m. You had thought it would take about 6h.
+[Day 1, hour 24 of 31, autumn, cold | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 60 days left]
+You feel your way through qousu reeds in the dark. It is a black night, without a moon. The qousu reeds have folded shut for the night. You can make out nothing further from here.
+
+== SOLVE ==
+[Qousu reeds]
+What do you do here?
+  1. Gather qousu reeds
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The qousu reeds]
+You look the qousu reeds over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 13: success)
+You pack the qousu reeds husks: pigmented 8, resonant 7, buoyant 6.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5) and Food: handful of qousu reeds (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  2. Take: [common] Food: handful of qousu reeds (+3 food, unknown)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+You take the qousu reeds husks.
+
+== CHOOSE ==
+[Day 1, hour 27 of 31, autumn, cold | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 60 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. It is a black night, without a moon.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 0 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ○).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (somewhere to the southwest; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (somewhere to the southwest; you do not know where). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Put in the work on the mill of Orai, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Work on the mill of Orai yourself, from dawn to dark [Endurance, fair]; Keep the workers at it through the day [Calm, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (somewhere to the southwest; you do not know where). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. → Go back to the qousu reeds by the way you know (4h)
+  2. ↑ Walk on that way (about 4h)
+  3. ↗ Walk on that way (about 14h)
+  4. ↘ Walk on that way (about 9h)
+  5. ↓ Walk on that way (about 5h)
+  6. ↙ Walk on that way (about 12h)
+  7. ← Walk on that way (about 4h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the northwest (stroll).
+    0:00  Northwest, across the forest (4h 38m). You are getting tired. You see qousu reeds, ousu trees, thoz grass, ais moss.
+    4:38  Spent, you lie down under the trees and sleep 7 hours. (7h)
+   11:38  Northwest, across the forest (6h 26m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food)
+   18:04  You reach the land to the northwest. In all, 18h 04m (11h 04m on foot, 7h resting). You had thought it would take about 12h.
+[Day 2, hour 14 of 31, autumn, cool | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 59 days left]
+You walk under a roof of qousu reeds. Between them grow thoz grass. The ember-red sun Aemexuy and the golden sun Yemexe are up in the dark blue, almost black sky, and every shape casts 2 shadows. The qousu reeds have opened wide to the light. Nearby, more qousu reeds spread to the northeast, the south and the northwest.
+
+== SOLVE ==
+[Qousu reeds]
+What do you do here?
+  1. Gather thoz grass
+  2. Gather qousu reeds
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The thoz grass]
+You look the thoz grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 16: success)
+You pack the thoz grass husks: fibrous 7, numbing 7, nutritious 7.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the thoz grass are safe to eat, Food: bundle of thoz grass (+6 food, unknown) and Material: qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the thoz grass are safe to eat
+  2. Take: [uncommon] Food: bundle of thoz grass (+6 food, unknown)
+  3. Take: [uncommon] Material: qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the qousu reeds husks.
+
+== CHOOSE ==
+[Day 2, hour 17 of 31, autumn, cool | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 0 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ○).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Put in the work on the mill of Orai, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Work on the mill of Orai yourself, from dawn to dark [Endurance, fair]; Keep the workers at it through the day [Calm, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↘ Go back to the qousu reeds by the way you know (6h)
+  2. ↑ Walk on that way (about 6h)
+  3. ↗ Go deeper into the qousu reeds (about 10h)
+  4. → Walk on that way (about 3.5h)
+  5. ↓ Go deeper into the qousu reeds (about 5h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Walk on that way (about 4h)
+  8. ↖ Go deeper into the qousu reeds (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the west (stroll).
+    0:00  West, across the forest (3h 17m). You see qousu reeds, siuchaim reeds, woz fungi, thoz grass.
+    3:17  West, across the forest (4h 33m). You lose sight of anything you know: you are no longer sure where you are.
+    7:50  You reach the land to the west. In all, 7h 50m. You had thought it would take about 5h.
+[Day 2, hour 25 of 31, autumn, cold | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 59 days left]
+The qousu reeds are dark shapes around you. It is night. The green moon Onuzoe is up. The qousu reeds have folded shut for the night. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Qousu reeds]
+What do you do here?
+  1. Work on what you carry: you could make something to help to swing across the Chiuchouqo on a line
+  2. Gather qousu reeds
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Twist the thoz grass husks into cord: it could help to swing across the Chiuchouqo on a line (3h) [Craft, even odds]
+  2. Make a coil of rope from the thoz grass husks (4h) [Craft, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Craft roll 18: epic success)
+You make a sturdy coil of rope: +29% on steep climbs.
+You are getting tired.
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Food: hoard of qousu reeds (+15 food, unknown), Material: qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6) and Food: basket of qousu reeds (+7 food, unknown). Take one thing, or nothing.
+  1. Take: [legendary] Food: hoard of qousu reeds (+15 food, unknown)
+  2. Take: [epic] Material: qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take: [rare] Food: basket of qousu reeds (+7 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the qousu reeds husks.
+
+== CHOOSE ==
+[Day 2, hour 29 of 31, autumn, cold | Zumom | Health 13/16 | Attention 3/3 | fed, tired | 58 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 0 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ○).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Put in the work on the mill of Orai, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Work on the mill of Orai yourself, from dawn to dark [Endurance, fair]; Keep the workers at it through the day [Calm, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+You are not sure where you are: the qousu reeds, somewhere within 2h of where you think. The last place you were sure of was the qousu reeds (northwest of your lander).
+  1. → Go back to the qousu reeds (about 4h)
+  2. ↑ Walk on that way (about 9h)
+  3. ↗ Walk on that way (about 5h)
+  4. ↘ Walk on that way (about 9h)
+  5. ↓ Walk on that way (about 8h)
+  6. ↙ Walk on that way (about 6h)
+  7. ← Walk on that way (about 2.5h)
+  8. ↖ Walk on that way (about 8h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the south (walk).
+    0:00  South, across the forest (2h 31m). You see qousu reeds, siuchaim reeds, woz fungi, thoz grass.
+    2:31  You stop: you lose your way. In all, 2h 31m.
+[Day 3, hour 1 of 31, autumn, cold | Zumom | Health 13/16 | Attention 3/3 | fed, tired | 58 days left]
+The qousu reeds are dark shapes around you. Night has fallen; you can barely see. You can make out nothing further from here.
+
+== SOLVE ==
+[Lost]
+The trees close in and every way looks the same. You are no longer sure where you are.
+  1. Read the stars [Intellect, poor odds]
+  2. Find your own tracks [Memory, poor odds]
+  3. Climb high and look [Agility, poor odds]
+  4. Save
+  5. Save and quit
+> 3
+(Agility roll 7: failure)
+You walk in circles for hours and come out somewhere you do not know.
+Your stomach growls. You need to eat soon.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6), Food: basket of qousu reeds (+7 food, unknown) and Food: bundle of qousu reeds (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Material: qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  2. Take: [rare] Food: basket of qousu reeds (+7 food, unknown)
+  3. Take: [uncommon] Food: bundle of qousu reeds (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the qousu reeds husks, or leave it?
+
+[Your pack is full]
+You found: qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the qousu reeds husks here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the qousu reeds husks where you found it.
+
+== CHOOSE ==
+[Day 3, hour 5 of 31, autumn, cold | Zumom | Health 13/15 | Attention 3/3 | hungry, tired | 58 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 0 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ○).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Put in the work on the mill of Orai, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Work on the mill of Orai yourself, from dawn to dark [Endurance, fair]; Keep the workers at it through the day [Calm, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+You are not sure where you are: the qousu reeds, somewhere within 6h of where you think. The last place you were sure of was the qousu reeds (northwest of your lander).
+  1. ↑ Go back to the qousu reeds (about 9h)
+  2. ↗ Walk on that way (about 5h)
+  3. → Walk on that way (about 0.5h)
+  4. ↘ Walk on that way (about 7h)
+  5. ↓ Walk on that way (about 6h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 2/6 | hungry, tired | Health 13]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - worn travel rations (+4 food, 2 left)
+  - qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  - qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  - qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  - qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  - sturdy coil of rope (+29% on steep climbs)
+  - qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the worn travel rations
+  3. Throw away the plain travel rations
+  4. Throw away the worn travel rations
+  5. Throw away the qousu reeds husks
+  6. Throw away the qousu reeds husks
+  7. Throw away the qousu reeds husks
+  8. Throw away the qousu reeds husks
+  9. Throw away the sturdy coil of rope
+  10. Throw away the qousu reeds husks
+  11. Close the pack
+  12. Save
+  13. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 1/6 | fed, tired | Health 13]
+In your pack:
+  - worn travel rations (+4 food, 2 left)
+  - qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  - qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  - qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  - qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  - sturdy coil of rope (+29% on steep climbs)
+  - qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+Your purse: an empty purse.
+  1. Eat the worn travel rations
+  2. Throw away the worn travel rations
+  3. Throw away the qousu reeds husks
+  4. Throw away the qousu reeds husks
+  5. Throw away the qousu reeds husks
+  6. Throw away the qousu reeds husks
+  7. Throw away the sturdy coil of rope
+  8. Throw away the qousu reeds husks
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 9
+
+== CHOOSE ==
+[Day 3, hour 5 of 31, autumn, cold | Zumom | Health 13/16 | Attention 3/3 | fed, tired | 58 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 0 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ○).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Put in the work on the mill of Orai, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Work on the mill of Orai yourself, from dawn to dark [Endurance, fair]; Keep the workers at it through the day [Calm, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (somewhere to the southwest of the qousu reeds; you do not know where). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+You are not sure where you are: the qousu reeds, somewhere within 6h of where you think. The last place you were sure of was the qousu reeds (northwest of your lander).
+  1. ↑ Go back to the qousu reeds (about 9h)
+  2. ↗ Walk on that way (about 5h)
+  3. → Walk on that way (about 0.5h)
+  4. ↘ Walk on that way (about 7h)
+  5. ↓ Walk on that way (about 6h)
+  6. ↙ Walk on that way (about 5h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the south (rush).
+    0:00  South, across the forest (2h 27m). You are exhausted. Every step is an effort.
+    2:27  Spent, you lie down under the trees and sleep 10 hours. (10h)
+   12:27  South, across the forest (2h 27m).
+   14:54  You reach the land to the south. In all, 14h 54m (4h 54m on foot, 10h resting). You had thought it would take about 4h.
+[Day 3, hour 20 of 31, winter, cool | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 57 days left]
+Qousu reeds crowd around you. Here and there you see woz fungi. The dark blue, almost black sky is hidden behind cloud. Snow falls, tinted the colour of the sky. It is winter. The qousu reeds are half-open under the grey light. A pole by the way carries a warning, and what is left of the last one who did not heed it. Nearby, a village of the Ouzsuz stands to the south, and a river flows to the east.
+
+== SOLVE ==
+[Qousu reeds]
+What do you do here?
+  1. Build the mill of Orai
+  2. Gather qousu reeds
+  3. Gather woz fungi
+  4. Set the millstones of the mill of Orai in place
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Build the mill of Orai]
+Orai needs a new mill. The mill of Orai: 0 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ○). Not yet: Finish the mill of Orai: first: set the millstones of the mill of Orai in place.
+  1. Talk Ilewwe, the toolmaker of Orai into lending a hand (4h, hard, minor) [Presence, poor odds]
+  2. Work on the mill of Orai yourself, from dawn to dark (4h, fair, minor) [Endurance, even odds]
+  3. Keep the workers at it through the day (4h, hard, minor) [Calm, poor odds]
+  4. Try it anyway: finish the mill of Orai (4h, very hard, minor) [Craft, parts done in haste, poor odds]
+  5. Leave it for now
+  6. Save
+  7. Save and quit
+> 2
+(Endurance roll 13: neutral)
+The labour: done in haste. It will not hold for long.
+The mill of Orai: 1 of 5 parts done.
+You get through, but with nothing to show for it.
+Someone who heard of it pays you for your trouble: 3 Aim shells.
+One thing less before you can finish the mill of Orai.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5), Food: handful of qousu reeds (+3 food, unknown) and Discovery: whether the qousu reeds are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  2. Take: [common] Food: handful of qousu reeds (+3 food, unknown)
+  3. Take: [common] Discovery: whether the qousu reeds are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the qousu reeds husks, or leave it?
+
+[Your pack is full]
+You found: qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the qousu reeds husks here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the qousu reeds husks where you found it.
+
+[Reward: rare]
+You feel something change in you. Choose what you become:
+  1. Gambler (rare) [cursed]: +5 Luck, but -1 Perception
+  2. Light Step (rare): +2 Agility
+  3. Scholar (uncommon): +2 Intellect
+  4. Reroll these cards (3 left this run)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You take Gambler.
+
+== CHOOSE ==
+[Day 3, hour 24 of 31, winter, cold | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 57 days left]
+Around you, nothing has changed. It is a black night, without a moon. The qousu reeds have folded shut for the night.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the south). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the south). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the south). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (Orai, to the south). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (Orai, to the south). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (Orai, to the south). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the south). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+You are not sure where you are: the qousu reeds, somewhere within 8h of where you think. The last place you were sure of was the qousu reeds (northwest of your lander).
+  1. ↑ Go back to the qousu reeds (about 2.5h)
+  2. ↓ Go to Orai (about 0.5h)
+  3. → Go to the Chiuchouqo (about 1.5h)
+  4. ↗ Walk on that way (about 5h)
+  5. ↘ Walk on that way (about 6h)
+  6. ↙ Walk on that way (about 3.5h)
+  7. ← Walk on that way (about 12h)
+  8. ↖ Walk on that way (about 2h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Orai]
+How do you go to Orai?
+  1. Rush (about 0.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 0.5h): as you always do
+  3. Stroll (about 0.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 0.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 0.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 1h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for Orai (walk).
+    0:00  South, through Orai (1h 05m). You know where you are again: the road. You see qousu reeds, siuchaim reeds, woz fungi, ais moss.
+    1:05  You stop in Orai to eat and sleep. (4h)
+    5:05  You reach Orai. In all, 5h 05m (1h 05m on foot, 4h resting). You had thought it would take about 0.5h.
+[Day 3, hour 29 of 31, winter, cold | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 57 days left]
+You feel your way through qousu reeds in the dark. It is night. The green moon Onuzoe is up. You stand in the lanes of Orai, among huts built against cold furnaces. Most faces here are Ouzsuz: stooped and long-armed, in masks of carved shell. Among the huts stand things of the old days that nobody here can make any more: a cold boiler as big as a house. You also see Uxixu among the crowd. The Chiuchouqo runs past your feet. A road runs under your feet. Nothing else stands out.
+
+== SOLVE ==
+[Orai]
+Ouzsuz in masks of carved shell come out to meet you at the edge of Orai. Like all the Ouzsuz, they settle quarrels with riddles.
+  1. Greet them in their own words [Tongues, good odds]
+  2. Show open hands and wait [Calm, poor odds]
+  3. Offer a gift from your pack [Empathy, even odds]
+  4. Save
+  5. Save and quit
+> 1
+(Tongues roll 1: failure)
+They are polite, but no more.
+
+== LOOT ==
+[Find: common]
+They bring out gifts for the stranger. You find Discovery: the way to a ruin, to the northwest, Tool: worn bedroll (+2 energy when sleeping outdoors) and Discovery: the way to a town, to the northwest. Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: the way to a ruin, to the northwest
+  2. Take: [common] Tool: worn bedroll (+2 energy when sleeping outdoors)
+  3. Take: [common] Discovery: the way to a town, to the northwest
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You learn of the ruin of Uwixi: it lies a long way to the northwest.
+
+== CHOOSE ==
+[Day 3, hour 29 of 31, winter, cold | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (right here). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (right here). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (right here). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (right here). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (right here). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (right here). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Cross the Chiuchouqo, to finish the mill of Orai (right here). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↑ Go back to the qousu reeds (about 2.5h)
+  2. ↖ Walk to the ruin of Uwixi (about 3 days)
+  3. ↗ Walk on that way (about 9h)
+  4. → Walk on that way (about 2h)
+  5. ↘ Walk on that way (about 6h)
+  6. ↓ Walk on that way (about 4h)
+  7. ↙ Walk on that way (about 9h)
+  8. ← Walk on that way (about 3.5h)
+  9. ← Follow the road west (about 1h)
+  10. → Follow the road east (about 1.5h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the ruin of Uwixi]
+How do you go to the ruin of Uwixi?
+  1. Rush (about 2 days): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3 days): as you always do
+  3. Stroll (about 4 days): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5 days): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3 days): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6 days): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the ruin of Uwixi (walk).
+    0:00  West, along the road through the forest (1h 05m). You see siuchaim reeds, qousu reeds, woz fungi, thoz grass died back.
+    1:05  West, along the road through the grassland (1h 30m).
+    2:35  Northwest, along the road through the forest (2h 07m).
+    4:42  West, along the road through the forest (1h 30m).
+    6:12  West, along the road through the forest (1h 30m).
+    7:42  West, along the road through the forest (1h 30m).
+    9:12  West, along the road through the forest (1h 30m).
+   10:42  West, past a camp by the road (1h 30m).
+   12:12  West, along the road through the forest (1h 30m).
+   13:42  Northwest, along the road through the forest (2h 07m). You see 6 long-tailed crawlers.
+   15:49  Northwest, along the road through the grassland (2h 07m). You see 8 dome-backed crawlers. You note a town to the northwest.
+   17:57  Northwest, along the road through the grassland (2h 07m).
+   20:04  Northwest, through Riszos (2h 07m). You are getting tired.
+   22:11  You stop in Riszos to eat and sleep, then go on. (8h)
+   30:11  North, along the road through the grassland (1h 30m).
+   31:41  North, along the road through the grassland (1h 30m).
+   33:11  Northwest, along the road through the forest (2h 07m).
+   35:18  West, along the road through the forest (1h 30m).
+   36:48  West, along the road through the forest (1h 30m).
+   38:18  West, along the road through the forest (1h 30m).
+   39:48  West, along the road through the hills (1h 30m).
+   41:18  West, past a camp by the road (1h 30m). From the northeast comes a low hoot, from something you do not know. A signpost points west to Ifoz: 7h by the road.
+   42:48  West, along the road through the hills (1h 30m). You see 2 long-tailed drifters.
+   44:18  West, along the road through the hills (50m).
+   45:09  West, along the road through the hills (50m).
+   45:59  West, along the road through the hills (50m).
+   46:50  West, along the road through the forest (50m).
+   47:40  West, along the road through the forest (50m).
+   48:30  West, through Ifoz (50m).
+   49:21  You stop in Ifoz to eat and sleep, then go on. (7h)
+   56:21  Northwest, along the road through the grassland (2h 07m).
+   58:28  North, along the road through the grassland (1h 30m).
+   59:58  North, along the road through the grassland (1h 30m).
+   61:28  North, along the road through the grassland (1h 30m).
+   62:58  North, along the road through the grassland (1h 30m).
+   64:28  North, along the road through the grassland (1h 30m).
+   65:58  You stop: robbers stop you. In all, 65h 58m (50h 58m on foot, 15h resting).
+[Day 6, hour 2 of 31, winter, freezing | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 54 days left]
+You feel your way through aizou weed in the dark. It is night. The green moon Onuzoe is up. The aizou weed have curled tight against the frost. You are on a worn road. Fires burn on the hills, and nobody you could ask would say whose. Nearby, the broken walls of a ruin stand to the northeast, a wood of qousu reeds lies to the east, and more aizou weed stretch to the north and the south. Also, a plain of ousiu weed stretches to the west.
+
+== SOLVE ==
+[Robbers]
+Five Ouzsuz men step out on the road ahead, blades out. One holds out an open hand.
+  1. Fight them [Vigor, even odds]
+  2. Talk your way past [Presence, you know their ways, even odds]
+  3. Run [Agility, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Vigor roll 18: epic success)
+You knock the leader down; the rest run, leaving their bundles.
+
+== LOOT ==
+[Find: uncommon]
+The robbers dropped their bundles. You find Discovery: whether the aizou weed are safe to eat, Money: 2 Aim shells and Material: aizou weed pods (cold 9, nutritious 7, waterproof 6, pigmented 6, flammable 5). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the aizou weed are safe to eat
+  2. Take: [uncommon] Money: 2 Aim shells
+  3. Take: [common] Material: aizou weed pods (cold 9, nutritious 7, waterproof 6, pigmented 6, flammable 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take 2 Aim shells.
+
+== CHOOSE ==
+[Day 6, hour 2 of 31, winter, freezing | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the southeast). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the southeast). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the southeast). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (Orai, to the southeast). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (Orai, to the southeast). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (Orai, to the southeast). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the southeast). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↘ Go back to Orai by the way you know (31h)
+  2. ↗ Go to the ruin (about 4h)
+  3. → Enter the qousu reeds (about 6h)
+  4. ← Walk into the ousiu weed (about 5h)
+  5. ↓ Walk to Ifoz by the way you know (5h)
+  6. ↘ Walk to Riszos by the way you know (18h)
+  7. ↑ Go deeper into the aizou weed (about 3h)
+  8. ↙ Walk on that way (about 6h)
+  9. ↖ Walk on that way (about 6h)
+  10. ↑ Follow the road north (about 3h)
+  11. ↓ Follow the road south by the way you know (2h)
+  12. ⟲ Look around again (1h, 1 attention, 3 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to Riszos]
+How do you go to Riszos?
+  1. Rush (13h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (18h): as you always do
+  3. Stroll (24h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (26h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (18h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (33h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for Riszos (rush).
+    0:00  South, along the road through the grassland (35m).
+    0:35  South, along the road through the grassland (35m).
+    1:11  South, along the road through the grassland (35m).
+    1:46  South, along the road through the grassland (35m).
+    2:21  South, along the road through the grassland (35m).
+    2:56  Southeast, through Ifoz (50m).
+    3:46  East, along the road through the forest (35m).
+    4:22  East, along the road through the forest (35m).
+    4:57  East, along the road through the hills (35m).
+    5:32  East, along the road through the hills (35m).
+    6:07  East, along the road through the hills (35m).
+    6:43  East, along the road through the hills (35m).
+    7:18  East, past a camp by the road (35m).
+    7:53  You stop at a camp by the road to eat, then go on. (1h)
+    8:53  East, along the road through the hills (35m).
+    9:29  East, along the road through the forest (35m).
+   10:04  East, along the road through the forest (35m).
+   10:39  East, along the road through the forest (35m).
+   11:14  East, along the road through the forest (35m).
+   11:50  Southeast, along the road through the grassland (50m). You are getting tired.
+   12:40  South, along the road through the grassland (35m).
+   13:15  South, through Riszos (35m).
+   13:50  You stop in Riszos to sleep. (7h)
+   20:50  You reach Riszos. In all, 20h 50m (12h 50m on foot, 8h resting).
+[Day 6, hour 23 of 31, winter, cool | Zumom | Health 13/16 | Attention 3/3 | fed, rested | 53 days left]
+The aizou weed are dark shapes around you. It is a black night, without a moon. The aizou weed have folded shut for the night. You stand in the busy streets of Riszos, among huts built against cold furnaces. Most faces here are Ouzsuz: stooped and long-armed, in masks of carved shell. Children play on the a cold boiler as big as a house; their grandparents do not know what it was for. You are on a worn road. Fires burn on the hills, and nobody you could ask would say whose. Nearby, the blue sea lies to the southwest, a wood of iqiz towers lies to the east, and more aizou weed spread to the north. Also, a plain of osoum weed spreads to the northeast, thoso trees stretch to the northwest, and oum trees spread to the south. Also, a wood of qisim sponges stretches to the west, and the glint of a river runs to the south.
+
+== SOLVE ==
+[Riszos]
+Ouzsuz in masks of carved shell come out to meet you at the edge of Riszos. Like all the Ouzsuz, they settle quarrels with riddles.
+  1. Greet them in their own words [Tongues, you know their tongue, good odds]
+  2. Show open hands and wait [Calm, poor odds]
+  3. Offer a gift from your pack [Empathy, even odds]
+  4. Save
+  5. Save and quit
+> 1
+(Tongues roll 20: epic success)
+They make you welcome in Riszos, and someone runs to fetch the elders.
+They tell you of the ruin of Aimiu, to the east.
+(+3 health)
+
+== LOOT ==
+[Find: rare]
+They bring out gifts for the stranger. You find Tool: sturdy coil of rope (+29% on steep climbs), Money: 4 Aim shells and Tool: worn bedroll (+2 energy when sleeping outdoors). Take one thing, or nothing.
+  1. Take: [rare] Tool: sturdy coil of rope (+29% on steep climbs)
+  2. Take: [rare] Money: 4 Aim shells
+  3. Take: [common] Tool: worn bedroll (+2 energy when sleeping outdoors)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the sturdy coil of rope, or leave it?
+
+[Your pack is full]
+You found: sturdy coil of rope (+29% on steep climbs).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the sturdy coil of rope here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the sturdy coil of rope where you found it.
+
+== CHOOSE ==
+[Day 6, hour 23 of 31, winter, cool | Zumom | Health 16/16 | Attention 3/3 | fed, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (Orai, to the east). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (Orai, to the east). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (Orai, to the east). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↖ Go back to the aizou weed by the way you know (18h)
+  2. → Go to Orai by the way you know (13h)
+  3. ↓ Go to the Shuorouz (about 2.5h)
+  4. → Enter the iqiz towers (about 3h)
+  5. ↓ Enter the oum trees (about 3h)
+  6. ← Enter the qisim sponges (about 5h)
+  7. ↗ Walk into the osoum weed (about 5h)
+  8. ↖ Enter the thoso trees (about 4h)
+  9. ← Walk to Ifoz by the way you know (13h)
+  10. ↖ Walk to the ruin of Uwixi (about 20h)
+  11. ↑ Go deeper into the aizou weed by the way you know (2h)
+  12. ↘ Walk on that way by the way you know (2h)
+  13. ↑ Follow the road north by the way you know (2h)
+  14. ↘ Follow the road southeast by the way you know (1h)
+  15. ⟲ Look around again (1h, 1 attention, 3 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Orai]
+How do you go to Orai?
+  1. Join a caravan of the Ouzsuz (about 11h): slow but safe; they feed you on the way; 3 Aim shells
+  2. Rush (9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (13h): as you always do
+  4. Stroll (16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (13h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (23h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+You pay 3 Aim shells.
+The caravan master takes you on; you walk beside the beasts toward Orai.
+== MOVE ==
+You set out for Orai (join).
+    0:00  Southeast, along the road through the grassland (1h 04m). You see aizou weed died back, shouz grass died back, chiuzim bushes, saim bushes died back.
+    1:04  Southeast, along the road through the grassland (1h 04m).
+    2:08  Southeast, along the road through the forest (1h 04m).
+    3:12  Southeast, along the road through the forest (1h 04m).
+    4:17  East, past a camp by the road (45m).
+    5:02  East, along the road through the forest (45m).
+    5:47  East, along the road through the forest (45m).
+    6:33  East, along the road through the forest (45m).
+    7:18  East, along the road through the forest (45m).
+    8:03  East, along the road through the forest (45m).
+    8:49  You stop: a storm stops you. In all, 8h 49m.
+The caravan fed you on the way.
+[Day 7, hour 1 of 31, winter, cold | Zumom | Health 16/16 | Attention 3/3 | fed, rested | 53 days left]
+The siuchaim reeds are dark shapes around you. It is night. The green moon Onuzoe is up. The siuchaim reeds have folded shut for the night. You stand on a road of packed earth. Nothing else stands out.
+
+== SOLVE ==
+[A storm]
+The sky goes black and a storm breaks over you.
+  1. Find shelter [Instinct, good odds]
+  2. Push on through it [Endurance, even odds]
+  3. Sit tight and wait [Calm, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Instinct roll 3: failure)
+You find no shelter. It wears you down.
+(-1 health) (-2 energy)
+
+== LOOT ==
+[Find: uncommon]
+By the side of the way lies something. You find Food: basket of siuchaim reeds (+12 food, unknown), Food: bundle of siuchaim reeds (+8 food, unknown) and Food: handful of siuchaim reeds (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of siuchaim reeds (+12 food, unknown)
+  2. Take: [uncommon] Food: bundle of siuchaim reeds (+8 food, unknown)
+  3. Take: [common] Food: handful of siuchaim reeds (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 7, hour 5 of 31, winter, cold | Zumom | Health 15/16 | Attention 3/3 | fed, rested | 53 days left]
+Around you, nothing has changed. It is night. The green moon Onuzoe is up.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (Orai, to the east). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (Orai, to the east). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (Orai, to the east). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ← Go back to Riszos by the way you know (10h)
+  2. → Go to Orai by the way you know (3h)
+  3. ← Walk to Ifoz by the way you know (23h)
+  4. ↖ Walk to the ruin of Uwixi (about 30h)
+  5. ↑ Walk on that way (about 5h)
+  6. ↗ Walk on that way (about 11h)
+  7. ↘ Walk on that way (about 4h)
+  8. ↓ Walk on that way (about 5h)
+  9. ↙ Walk on that way (about 6h)
+  10. ← Follow the road west by the way you know (1h)
+  11. ↘ Follow the road southeast by the way you know (1h)
+  12. ⟲ Look around again (1h, 1 attention, 3 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Orai]
+How do you go to Orai?
+  1. Rush (2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (3h): as you always do
+  3. Stroll (4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for Orai (stroll).
+    0:00  Southeast, along the road through the grassland (1h 33m). You are getting tired. You see sum grass died back, chiz reeds, chiuzim bushes, fouzis bushes died back.
+    1:33  Spent, you lie down in the open.
+    7:33  You stop: while you slept, something came. In all, 7h 33m (1h 33m on foot, 6h resting).
+[Day 7, hour 13 of 31, winter, cool | Zumom | Health 15/16 | Attention 3/3 | fed, rested | 53 days left]
+Sum grass cover the ground around you. Between them grow chiuzim bushes. The ember-red sun Aemexuy is a smear behind the clouds. Snow falls, tinted the colour of the sky. The sum grass are half-open under the grey light. You stand on a road of packed earth. A burned cart lies on its side; whatever it carried is long gone. Around you, a wood of siuchaim reeds stretches to the north and the west. Beyond that, a wood of qousu reeds spreads to the southeast, and pale chalky hills stand to the south.
+
+== SOLVE ==
+[Woken]
+You sleep 6 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, good odds]
+  2. Slip away [Stealth, even odds]
+  3. Lie still and wait [Calm, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Courage roll 8: neutral)
+You drive something off into the dark, and sleep no more that night.
+
+== LOOT ==
+[Find: uncommon]
+By the side of the way lies something. You find Material: sum grass tips (elastic 7, sticky 7, pigmented 6, toxic 5, buoyant 4), Food: handful of sum grass (+3 food, unknown) and Money: 1 Aim shell. Take one thing, or nothing.
+  1. Take: [uncommon] Material: sum grass tips (elastic 7, sticky 7, pigmented 6, toxic 5, buoyant 4)
+  2. Take: [common] Food: handful of sum grass (+3 food, unknown)
+  3. Take: [common] Money: 1 Aim shell
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the sum grass tips, or leave it?
+
+[Your pack is full]
+You found: sum grass tips (elastic 7, sticky 7, pigmented 6, toxic 5, buoyant 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the sum grass tips here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the sum grass tips where you found it.
+
+== CHOOSE ==
+[Day 7, hour 13 of 31, winter, cool | Zumom | Health 15/16 | Attention 3/3 | fed, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (Orai, to the east). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (Orai, to the east). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (Orai, to the east). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↖ Go back to the siuchaim reeds by the way you know (1h)
+  2. → Go to Orai by the way you know (2h)
+  3. ↓ Reach the hills (about 6h)
+  4. ↑ Enter the siuchaim reeds (about 2.5h)
+  5. ← Enter the siuchaim reeds (about 4h)
+  6. ↘ Enter the qousu reeds (about 8h)
+  7. ↖ Walk to Riszos by the way you know (11h)
+  8. ← Walk to Ifoz by the way you know (24h)
+  9. ↖ Walk to the ruin of Uwixi (about 32h)
+  10. ↗ Walk on that way (about 6h)
+  11. ↙ Walk on that way (about 10h)
+  12. ↖ Follow the road northwest by the way you know (1h)
+  13. → Follow the road east by the way you know (1h)
+  14. ⟲ Look around again (1h, 1 attention, 3 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 13
+
+== CHOOSE ==
+[The way to the road to the east]
+How do you go to the road to the east?
+  1. Rush (1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (1h): as you always do
+  3. Stroll (1h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (1h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (1h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (2h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the road to the east (walk).
+    0:00  East, along the road through the forest (50m). You see siuchaim reeds, qousu reeds, woz fungi, thoz grass died back.
+    0:50  You reach the road to the east. In all, 50m.
+[Day 7, hour 14 of 31, winter, cold | Zumom | Health 15/16 | Attention 3/3 | fed, rested | 53 days left]
+You walk under a roof of siuchaim reeds. Here and there you see woz fungi. The ember-red sun Aemexuy is a smear behind the clouds. Snow falls, tinted the colour of the sky. The siuchaim reeds are half-open under the grey light. A road runs under your feet. Close by, a village of the Ouzsuz stands to the east, and the glint of a river runs to the east.
+
+== SOLVE ==
+[Siuchaim reeds]
+What do you do here?
+  1. Build the mill of Orai
+  2. Gather woz fungi
+  3. Set the millstones of the mill of Orai in place
+  4. Gather siuchaim reeds: they could help to set the millstones in place
+  5. Look for food
+  6. Save
+  7. Save and quit
+> 5
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 8: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Food: bundle of siuchaim reeds (+8 food, unknown), Discovery: whether the woz fungi are safe to eat and Food: handful of woz fungi (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of siuchaim reeds (+8 food, unknown)
+  2. Take: [common] Discovery: whether the woz fungi are safe to eat
+  3. Take: [common] Food: handful of woz fungi (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 7, hour 16 of 31, winter, cold | Zumom | Health 15/16 | Attention 3/3 | fed, rested | 52 days left]
+Word on the road (day 9): The Ouzsuz of Orai have stopped waiting for the work to begin. The trouble has grown: its ways are harder now.
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (Orai, to the east). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (Orai, to the east). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (Orai, to the east). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ← Go back to the sum grass by the way you know (1h)
+  2. → Go to Orai by the way you know (1h)
+  3. ↖ Walk to Riszos by the way you know (12h)
+  4. ← Walk to Ifoz by the way you know (25h)
+  5. ↖ Walk to the ruin of Uwixi (about 34h)
+  6. ↑ Walk on that way (about 9h)
+  7. ↗ Walk on that way (about 14h)
+  8. ↘ Walk on that way (about 9h)
+  9. ↓ Walk on that way (about 8h)
+  10. ↙ Walk on that way (about 7h)
+  11. ← Follow the road west by the way you know (1h)
+  12. → Follow the road east, to Orai by the way you know (1h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 10h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 20h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 26h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northeast (walk).
+    0:00  East, through Orai (50m). You see qousu reeds, siuchaim reeds, woz fungi, ais moss.
+    0:50  You stop in Orai to eat, then go on. (1h)
+    1:50  North, across the forest (2h 31m).
+    4:22  You stop: something off the path catches your eye. In all, 4h 22m (3h 22m on foot, 1h resting).
+[Day 7, hour 20 of 31, winter, cold | Zumom | Health 15/16 | Attention 3/3 | fed, rested | 52 days left]
+You stand among qousu reeds. Between them grow woz fungi. A sour, coloured mist rolls low over the ground. The ember-red sun Aemexuy is setting, and the dark blue, almost black sky burns at the edges. The qousu reeds are half-open under the grey light. Around you, a village of the Ouzsuz waits to the south, and a river flows to the east.
+
+== SOLVE ==
+[Something off the path]
+Something catches the light a little way off the path.
+  1. Search for it (2h) [Perception, poor odds]
+  2. Leave it
+  3. Save
+  4. Save and quit
+> 2
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the qousu reeds are safe to eat, Discovery: whether the woz fungi are safe to eat and Food: handful of qousu reeds (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the qousu reeds are safe to eat
+  2. Take: [common] Discovery: whether the woz fungi are safe to eat
+  3. Take: [common] Food: handful of qousu reeds (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 7, hour 20 of 31, winter, cold | Zumom | Health 15/16 | Attention 3/3 | fed, rested | 52 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the south). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the south). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the south). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (Orai, to the south). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (Orai, to the south). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (Orai, to the south). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the south). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↙ Go back to the siuchaim reeds by the way you know (1h)
+  2. ↓ Go to Orai by the way you know (1h)
+  3. → Go to the Chiuchouqo (about 4h)
+  4. ← Walk to Riszos by the way you know (13h)
+  5. ← Walk to Ifoz by the way you know (26h)
+  6. ↖ Walk to the ruin of Uwixi (about 34h)
+  7. ↑ Walk on that way (about 5h)
+  8. ↗ Walk on that way (about 6h)
+  9. ↘ Walk on that way (about 3.5h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the ruin of Uwixi]
+How do you go to the ruin of Uwixi?
+  1. Rush (about 24h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 34h): as you always do
+  3. Stroll (about 44h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 48h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 34h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 62h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the ruin of Uwixi (walk).
+    0:00  Southwest, along the road through the forest (1h 11m). You see siuchaim reeds, qousu reeds, woz fungi, thoz grass died back.
+    1:11  West, along the road through the grassland (50m).
+    2:02  Northwest, along the road through the forest (1h 11m).
+    3:13  West, along the road through the forest (50m).
+    4:03  You stop: a press-gang stops you. In all, 4h 03m.
+[Day 7, hour 24 of 31, winter, cold | Zumom | Health 15/16 | Attention 3/3 | fed, rested | 52 days left]
+The siuchaim reeds are dark shapes around you. A sour, coloured mist rolls low over the ground. Night has fallen; you can barely see. The siuchaim reeds have folded shut for the night. You are on a worn road. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[A press-gang]
+A gang with clubs and a cart full of the unlucky blocks the road: they need hands, and they are not asking.
+  1. Talk your way out [Tongues, good odds]
+  2. Break through them [Vigor, even odds]
+  3. Slip off the road before they see you [Stealth, even odds]
+  4. Save
+  5. Save and quit
+> 1
+(Tongues roll 7: neutral)
+You talk your way out of it: off-worlders are bad luck, you tell them, and they believe you.
+
+== LOOT ==
+[Find: rare]
+By the side of the way lies something. You find Discovery: whether the siuchaim reeds are safe to eat, Money: 4 Aim shells and Food: basket of siuchaim reeds (+12 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the siuchaim reeds are safe to eat
+  2. Take: [rare] Money: 4 Aim shells
+  3. Take: [rare] Food: basket of siuchaim reeds (+12 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take 4 Aim shells.
+
+== CHOOSE ==
+[Day 7, hour 24 of 31, winter, cold | Zumom | Health 15/16 | Attention 3/3 | fed, rested | 52 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (Orai, to the east). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (Orai, to the east). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (Orai, to the east). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. → Go back to the qousu reeds by the way you know (6h)
+  2. → Go to Orai by the way you know (4h)
+  3. ↖ Walk to Riszos by the way you know (9h)
+  4. ← Walk to Ifoz by the way you know (22h)
+  5. ↖ Walk to the ruin of Uwixi (about 30h)
+  6. ↑ Walk on that way (about 7h)
+  7. ↗ Walk on that way (about 11h)
+  8. ↘ Walk on that way (about 5h)
+  9. ↓ Walk on that way (about 8h)
+  10. ↙ Walk on that way (about 5h)
+  11. ← Follow the road west by the way you know (1h)
+  12. → Follow the road east by the way you know (1h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 12
+
+== CHOOSE ==
+[The way to the road to the east]
+How do you go to the road to the east?
+  1. Rush (1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (1h): as you always do
+  3. Stroll (1h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (1h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (1h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (2h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the road to the east (walk).
+    0:00  East, along the road through the forest (50m). You see siuchaim reeds, qousu reeds, woz fungi, thoz grass died back.
+    0:50  You reach the road to the east. In all, 50m.
+[Day 7, hour 25 of 31, winter, cold | Zumom | Health 15/16 | Attention 3/3 | fed, rested | 52 days left]
+You feel your way through siuchaim reeds in the dark. A road runs under your feet. You can make out nothing further from here.
+
+== SOLVE ==
+[Siuchaim reeds]
+What do you do here?
+  1. Gather siuchaim reeds: they could help to set the millstones in place
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The siuchaim reeds]
+You look the siuchaim reeds over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 1: epic failure)
+The siuchaim reeds sting. Your hands swell and your heart races.
+Nobody comes to help. Nobody ever does here.
+(-5 health)
+
+== LOOT ==
+[Find: uncommon]
+By the side of the way lies something. You find Discovery: whether the siuchaim reeds are safe to eat and Food: handful of siuchaim reeds (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the siuchaim reeds are safe to eat
+  2. Take: [common] Food: handful of siuchaim reeds (+5 food, unknown)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 3
+
+== CHOOSE ==
+[Day 7, hour 28 of 31, winter, cold | Zumom | Health 10/16 | Attention 3/3 | fed, rested | 52 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Pay for what the mill of Orai needs, to finish the mill of Orai (Orai, to the east). Ways: Pay for it: 6 Aim shells [paid]; Talk the traders of the Ouzsuz into giving it on trust [Presence, easy].
+  Win the trust of the Ouzsuz, to talk the traders of the Ouzsuz into giving it on trust (Orai, to the east). Ways: Honour their custom: they settle quarrels with riddles [Empathy, hard]; Help Orai first [Endurance, fair].
+  Clean the poisoned well of Orai, to help Orai first (Orai, to the east). Ways: Burn the teal stalk-tree roots out around the well [Vigor, easy]; Filter the water of Orai [Craft, fair].
+  Find something able to soak up water, to filter the water of Orai. Word is that you could gather indigo scale-weed veins in the jungle, or find where the pink bladder-reed leaves grow; anything like it will do.
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ← Go back to the siuchaim reeds by the way you know (1h)
+  2. → Go to Orai by the way you know (3h)
+  3. ← Walk to Riszos by the way you know (10h)
+  4. ← Walk to Ifoz by the way you know (23h)
+  5. ↖ Walk to the ruin of Uwixi (about 30h)
+  6. ↑ Walk on that way (about 5h)
+  7. ↗ Walk on that way (about 11h)
+  8. ↘ Walk on that way (about 4h)
+  9. ↓ Walk on that way (about 5h)
+  10. ↙ Walk on that way (about 6h)
+  11. ← Follow the road west by the way you know (1h)
+  12. ↘ Follow the road southeast by the way you know (1h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Orai]
+How do you go to Orai?
+  1. Rush (2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (3h): as you always do
+  3. Stroll (4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for Orai (walk).
+    0:00  Southeast, along the road through the grassland (1h 11m). You see sum grass died back, chiz reeds, chiuzim bushes, fouzis bushes died back.
+    1:11  East, along the road through the forest (50m).
+    2:02  East, through Orai (50m).
+    2:52  You stop in Orai to sleep. (6h)
+    8:52  You reach Orai. In all, 8h 52m (2h 52m on foot, 6h resting).
+[Day 8, hour 6 of 31, winter, cold | Zumom | Health 10/16 | Attention 3/3 | fed, rested | 52 days left]
+The qousu reeds are dark shapes around you. It is night. The green moon Onuzoe is up. The qousu reeds have folded shut for the night. You are back in the lanes of Orai. The Chiuchouqo runs past your feet. You stand on a road of packed earth. Nearby, pilgrims of the Ouzsuz are walking in single file to the east.
+
+== SOLVE ==
+[Orai]
+What do you do here?
+  1. Build the mill of Orai
+  2. Gather qousu reeds
+  3. Look for paid work
+  4. Set the millstones of the mill of Orai in place
+  5. Talk to the villagers
+  6. A rite of the Ouzsuz
+  7. Go to the market
+  8. Work on what you carry
+  9. Save
+  10. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Build the mill of Orai]
+Orai needs a new mill. It is worse than when you landed. The mill of Orai: 1 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ○; the labour ✓ done in haste). Not yet: Finish the mill of Orai: first: set the millstones of the mill of Orai in place.
+  1. Talk Ilewwe, the toolmaker of Orai into lending a hand (4h, hard, minor) [Presence, poor odds]
+  2. Pay for it: 6 Aim shells (6 Aim shells, no roll)
+  3. Talk the traders of the Ouzsuz into giving it on trust (4h, easy, minor) [Presence, they know you, even odds]
+  4. Try it anyway: finish the mill of Orai (4h, very hard, minor) [Craft, parts done in haste, poor odds]
+  5. Leave it for now
+  6. Save
+  7. Save and quit
+> 2
+You count out 6 Aim shells.
+What was bought: done.
+The mill of Orai: 2 of 5 parts done.
+It is done.
+Someone who heard of it pays you for your trouble: 3 Aim shells.
+One thing less before you can finish the mill of Orai.
+
+== LOOT ==
+[Find: rare]
+What you won along the way. You find Material: pane of Ancient glass (brittle 7, hard 5, glowing 5), Material: pot of Ancient grease (oily 8, flammable 6, waterproof 5) and Discovery: the way to a town, to the northwest. Take one thing, or nothing.
+  1. Take: [rare] Material: pane of Ancient glass (brittle 7, hard 5, glowing 5)
+  2. Take: [rare] Material: pot of Ancient grease (oily 8, flammable 6, waterproof 5)
+  3. Take: [uncommon] Discovery: the way to a town, to the northwest
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the pane of Ancient glass, or leave it?
+
+[Your pack is full]
+You found: pane of Ancient glass (brittle 7, hard 5, glowing 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the pane of Ancient glass here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the pane of Ancient glass where you found it.
+
+[Reward: common]
+You feel something change in you. Choose what you become:
+  1. Strong Back (common): +1 Vigor
+  2. Steady Mind (common): +1 Attention
+  3. Far Sight (common): +1 Perception
+  4. Reroll these cards (3 left this run)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You take Strong Back.
+
+== CHOOSE ==
+[Day 8, hour 7 of 31, winter, cold | Zumom | Health 10/17 | Attention 3/3 | fed, rested | 52 days left]
+Around you, nothing has changed. It is a black night, without a moon.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (right here). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (right here). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (right here). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (right here). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ← Go back to the siuchaim reeds by the way you know (3h)
+  2. ← Walk to Riszos by the way you know (13h)
+  3. ← Walk to Ifoz by the way you know (26h)
+  4. ↖ Walk to the ruin of Uwixi (about 34h)
+  5. ↑ Walk on that way (about 4h)
+  6. ↗ Walk on that way (about 3h)
+  7. → Walk on that way (about 2.5h)
+  8. ↘ Walk on that way (about 14h)
+  9. ↓ Walk on that way (about 3h)
+  10. ↙ Walk on that way (about 8h)
+  11. ← Follow the road west by the way you know (1h)
+  12. → Follow the road east (about 0.5h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 10
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the southwest (stroll).
+    0:00  West, along the road through the forest (1h 06m). You see siuchaim reeds, qousu reeds, woz fungi, thoz grass died back.
+    1:06  West, along the road through the grassland (1h 06m).
+    2:11  South, across the forest (3h 17m).
+    5:28  South, across the forest (4h 33m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+4 food)
+   10:01  You reach the land to the southwest. In all, 10h 01m. You had thought it would take about 10h.
+[Day 8, hour 17 of 31, winter, cool | Zumom | Health 10/17 | Attention 3/3 | fed, rested | 51 days left]
+Siuchaim reeds crowd around you. Here and there you see thoz grass. The ember-red sun Aemexuy is a smear behind the clouds. Snow falls, tinted the colour of the sky. The siuchaim reeds are half-open under the grey light. Old graves line the way, more of them than there should be. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Siuchaim reeds]
+What do you do here?
+  1. Gather siuchaim reeds: they could help to set the millstones in place
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The siuchaim reeds]
+You look the siuchaim reeds over: what could they be good for?
+  1. Pick them with care (3h) [Perception, poor odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 9: failure)
+The siuchaim reeds come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: bundle of siuchaim reeds (+8 food, unknown), Discovery: whether the thoz grass are safe to eat and Food: handful of siuchaim reeds (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of siuchaim reeds (+8 food, unknown)
+  2. Take: [common] Discovery: whether the thoz grass are safe to eat
+  3. Take: [common] Food: handful of siuchaim reeds (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 8, hour 20 of 31, winter, cold | Zumom | Health 10/17 | Attention 3/3 | fed, rested | 51 days left]
+Around you, nothing has changed. The ember-red sun Aemexuy is setting, and the dark blue, almost black sky burns at the edges.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the northeast). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the northeast). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the northeast). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the northeast). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↗ Go back to Orai by the way you know (4h)
+  2. ↖ Walk to Riszos by the way you know (14h)
+  3. ↖ Walk to Ifoz by the way you know (27h)
+  4. ↖ Walk to the ruin of Uwixi (about 34h)
+  5. ↑ Walk on that way by the way you know (3h)
+  6. → Walk on that way (about 6h)
+  7. ↘ Walk on that way (about 5h)
+  8. ↓ Walk on that way (about 3h)
+  9. ↙ Walk on that way (about 5h)
+  10. ← Walk on that way (about 8h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 10
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the west (hunt).
+    0:00  West, across the forest (2h 31m). You see siuchaim reeds, ousu trees, thoz grass died back, woz fungi.
+    2:31  West, across the forest (3h 30m). You are getting tired.
+    6:01  You reach the land to the west. In all, 6h 01m. You had thought it would take about 8h.
+[Day 8, hour 26 of 31, winter, cold | Zumom | Health 10/17 | Attention 3/3 | fed, tired | 51 days left]
+You feel your way through siuchaim reeds in the dark. A sour, coloured mist rolls low over the ground. It is a black night, without a moon. The siuchaim reeds have folded shut for the night. You can make out nothing further from here.
+
+== SOLVE ==
+[Siuchaim reeds]
+What do you do here?
+  1. Gather siuchaim reeds: they could help to set the millstones in place
+  2. Look for food
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 11: neutral)
+Too hungry to wait, you eat some siuchaim reeds. They burn in your throat.
+(-4 health) (+1 food)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: siuchaim reeds veins (flammable 8, hard 6, toxic 6, dense 5, fibrous 5). Take one thing, or nothing.
+  1. Take: [common] Material: siuchaim reeds veins (flammable 8, hard 6, toxic 6, dense 5, fibrous 5) - could help to set the millstones in place
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+Your pack is full: keep the siuchaim reeds veins, or leave it?
+
+[Your pack is full]
+You found: siuchaim reeds veins (flammable 8, hard 6, toxic 6, dense 5, fibrous 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the siuchaim reeds veins here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the siuchaim reeds veins where you found it.
+
+== CHOOSE ==
+[Day 8, hour 28 of 31, winter, cold | Zumom | Health 6/17 | Attention 3/3 | fed, tired | 51 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the northeast). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the northeast). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the northeast). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the northeast). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. → Go back to the siuchaim reeds by the way you know (4h)
+  2. ↗ Go to Orai (about 6h)
+  3. ↖ Walk to Riszos (about 14h)
+  4. ↖ Walk to Ifoz (about 30h)
+  5. ↖ Walk to the ruin of Uwixi (about 34h)
+  6. ↑ Walk on that way (about 7h)
+  7. ↘ Walk on that way (about 16h)
+  8. ↓ Walk on that way (about 10h)
+  9. ↙ Walk on that way (about 4h)
+  10. ← Walk on that way (about 7h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to Riszos]
+How do you go to Riszos?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Riszos (crawl).
+    0:00  North, across the forest (4h 32m). You see siuchaim reeds, qousu reeds, thoz grass died back, woz fungi.
+    4:32  Spent, you lie down under the trees and sleep 9 hours. (9h)
+   13:32  North, across the forest (4h 32m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+4 food)
+   18:04  Northwest, along the road through the forest (2h 08m).
+   20:13  West, along the road through the forest (1h 31m).
+   21:43  West, along the road through the forest (1h 31m).
+   23:14  West, past a camp by the road (1h 31m).
+   24:45  You stop at a camp by the road to eat, then go on. (1h)
+   25:45  West, along the road through the forest (1h 31m).
+   27:15  Northwest, along the road through the forest (2h 08m).
+   29:24  Northwest, along the road through the grassland (2h 08m).
+   31:32  Northwest, along the road through the grassland (2h 08m).
+   33:40  Northwest, through Riszos (2h 08m). You are getting tired.
+   35:49  You stop in Riszos to sleep. (7h)
+   42:49  You reach Riszos. In all, 42h 49m (25h 49m on foot, 17h resting). You had thought it would take about 24h.
+[Day 10, hour 9 of 31, spring, mild | Zumom | Health 6/17 | Attention 3/3 | fed, rested | 49 days left]
+You wade through aizou weed. Between them grow chiuzim bushes. The golden sun Yemexe rises, just ahead of Aemexuy. The ember-red sun Aemexuy is rising, and the dark blue, almost black sky burns at the edges. It is spring. The aizou weed are half-open under the grey light. You are in Riszos, among huts built against cold furnaces. You are on a worn road. Around you, the blue line of the sea shines to the southwest, iqiz towers stretch to the east and the northwest, and more aizou weed spread to the north and the southeast. Also, a plain of osoum weed lies to the northeast, thoso trees stretch to the northwest, and oum trees stretch to the south. Also, qisim sponges stretch to the west, the glint of a river flows to the south, and a qimouz is grazing to the west. A short walk away, a stretch of grey ash stretches to the south.
+
+== SOLVE ==
+[Riszos]
+What do you do here?
+  1. Talk to the townsfolk
+  2. Gather aizou weed
+  3. Hunt the qimouz
+  4. Go to the market
+  5. Work on what you carry
+  6. Save
+  7. Save and quit
+> 1
+
+== SOLVE ==
+[Riszos]
+The townsfolk of Riszos eye the stranger.
+  1. Ask Osusthos, the elder, about what is wrong (3h) [Empathy, even odds]
+  2. Ask Oumwis, the ferryman, about what is wrong (3h) [Empathy, even odds]
+  3. Ask Othiosoz, the trader, about what is wrong (3h) [Empathy, even odds]
+  4. Ask for news (3h) [Presence, poor odds]
+  5. Listen in the square (3h) [Hearing, even odds]
+  6. Save
+  7. Save and quit
+> 1
+(Empathy roll 11: neutral)
+Osusthos says: "The Uxixu foul our air to ruin our trade."
+
+== LOOT ==
+[Find: rare]
+By the side of the way lies something. You find Food: sack of aizou weed (+14 food, unknown), Discovery: whether the chiuzim bushes are safe to eat and Food: basket of chiuzim bushes (+12 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of aizou weed (+14 food, unknown)
+  2. Take: [rare] Discovery: whether the chiuzim bushes are safe to eat
+  3. Take: [rare] Food: basket of chiuzim bushes (+12 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 10, hour 12 of 31, spring, warm | Zumom | Health 6/17 | Attention 3/3 | fed, rested | 49 days left]
+Around you, nothing has changed. The ember-red sun Aemexuy and the golden sun Yemexe are up in the dark blue, almost black sky, and every shape casts 2 shadows. The aizou weed have opened wide to the light.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↘ Go back to the siuchaim reeds by the way you know (15h)
+  2. → Go to Orai by the way you know (13h)
+  3. ↓ Go to the Shuorouz (about 2h)
+  4. → Enter the iqiz towers (about 8h)
+  5. ↓ Enter the oum trees (about 3.5h)
+  6. ↖ Enter the iqiz towers (about 6h)
+  7. ↓ Walk into the rum bushes (about 6h)
+  8. ← Walk to Ifoz by the way you know (13h)
+  9. ↖ Walk to the ruin of Uwixi (about 20h)
+  10. ↑ Go deeper into the aizou weed by the way you know (2h)
+  11. ↗ Walk on that way (about 4h)
+  12. ↑ Follow the road north by the way you know (5h)
+  13. ↘ Follow the road southeast by the way you know (1h)
+  14. ⟲ Look around again (1h, 1 attention, 3 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to Ifoz]
+How do you go to Ifoz?
+  1. Join a caravan of the Ouzsuz (about 12h): slow but safe; they feed you on the way; for your qousu reeds husks, as you have no money
+  2. Rush (9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (13h): as you always do
+  4. Stroll (17h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (13h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (23h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 7
+== MOVE ==
+You set out for Ifoz (crawl).
+    0:00  North, along the road through the grassland (1h 31m). You see aizou weed in bloom, shouz grass, chizi bushes in bloom, chiuzim bushes in bloom.
+    1:31  North, along the road through the grassland (1h 31m).
+    3:01  Northwest, along the road through the forest (2h 08m).
+    5:10  West, along the road through the forest (1h 31m). You see 3 qimouzs.
+    6:40  West, along the road through the forest (1h 31m).
+    8:11  West, along the road through the forest (1h 31m).
+    9:42  West, along the road through the hills (1h 31m). Your stomach growls. You need to eat soon.
+   11:13  West, past a camp by the road (1h 31m).
+   12:43  You stop at a camp by the road to eat, then go on. (1h)
+   13:43  You stop: robbers stop you. In all, 13h 43m (12h 43m on foot, 1h resting).
+[Day 10, hour 26 of 31, spring, cold | Zumom | Health 6/17 | Attention 3/3 | fed, rested | 48 days left]
+The chaisrou reeds are dark shapes around you. Night has fallen; you can barely see. The chaisrou reeds have folded shut for the night. You stand on a road of packed earth. Fires burn on the hills, and nobody you could ask would say whose. Nearby, ousu trees spread to the south, pale chalky hills rise to the east and the southwest, and a wooden signpost stands to the west, its arm pointing west. A little further, pale chalky mountains loom to the northeast, and a wood of iqiz towers lies to the east.
+
+== SOLVE ==
+[Robbers]
+Five Ouzsuz men step out on the road ahead, blades out. One holds out an open hand.
+  1. Fight them [Vigor, even odds]
+  2. Talk your way past [Presence, you know their ways, even odds]
+  3. Run [Agility, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Vigor roll 14: success)
+You drive them off.
+
+== LOOT ==
+[Find: uncommon]
+By the side of the way lies something. You find Food: bundle of chaisrou reeds (+8 food, unknown), Discovery: whether the chaisrou reeds are safe to eat and Material: chaisrou reeds pods (toxic 8, pigmented 7, oily 6, corrosive 5, waterproof 4). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of chaisrou reeds (+8 food, unknown)
+  2. Take: [uncommon] Discovery: whether the chaisrou reeds are safe to eat
+  3. Take: [common] Material: chaisrou reeds pods (toxic 8, pigmented 7, oily 6, corrosive 5, waterproof 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the chaisrou reeds pods, or leave it?
+
+[Your pack is full]
+You found: chaisrou reeds pods (toxic 8, pigmented 7, oily 6, corrosive 5, waterproof 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chaisrou reeds pods here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the chaisrou reeds pods where you found it.
+
+== CHOOSE ==
+[Day 10, hour 26 of 31, spring, cold | Zumom | Health 6/17 | Attention 3/3 | fed, rested | 48 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the southeast). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the southeast). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the southeast). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the southeast). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↘ Go back to Riszos by the way you know (7h)
+  2. ↘ Go to Orai by the way you know (20h)
+  3. ← Go to the signpost by the way you know (1h)
+  4. ↗ Climb the mountains (about 14h)
+  5. ↓ Enter the ousu trees (about 7h)
+  6. → Enter the iqiz towers by the way you know (4h)
+  7. ← Walk to Ifoz by the way you know (6h)
+  8. ↖ Walk to the ruin of Uwixi (about 14h)
+  9. ↑ Walk on that way (about 4h)
+  10. ↙ Reach the hills [they look covered in chaisrou reeds] (about 4h)
+  11. ← Follow the road west by the way you know (1h)
+  12. → Follow the road east by the way you know (1h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Orai]
+How do you go to Orai?
+  1. Rush (14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (20h): as you always do
+  3. Stroll (26h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (28h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (20h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (36h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Orai (crawl).
+    0:00  East, along the road through the hills (1h 31m). You see chaisrou reeds, woz fungi in bloom, aishus flowers, saimthoz shrubs in bloom.
+    1:31  East, along the road through the forest (1h 31m).
+    3:01  East, along the road through the forest (1h 31m). You are getting tired.
+    4:32  East, along the road through the forest (1h 31m).
+    6:03  East, along the road through the forest (1h 31m).
+    7:34  Southeast, along the road through the grassland (2h 08m).
+    9:42  South, along the road through the grassland (1h 31m).
+   11:13  Spent, you lie down in the open and sleep 9 hours. (9h)
+   20:13  You stop: you wake from a dream. In all, 20h 13m (11h 13m on foot, 9h resting).
+[Day 11, hour 15 of 31, spring, warm | Zumom | Health 6/17 | Attention 3/3 | fed, rested | 47 days left]
+Aizou weed cover the ground around you. Here and there you see chizi bushes. The ember-red sun Aemexuy and the golden sun Yemexe are up in the dark blue, almost black sky, and every shape casts 2 shadows. The aizou weed have opened wide to the light. You are on a worn road. Nearby, a town of the Ouzsuz with its huts built against cold furnaces waits to the south, osoum weed stretch to the east, and a wood of iqiz towers spreads to the north and the southeast. Also, more aizou weed stretch to the northeast and the south, a wood of qisim sponges spreads to the southwest, and thoso trees stretch to the west. Also, the glint of a river winds to the south, bright between its banks. Beyond that, the blue sea lies to the south, a wood of oum trees lies to the south, and a stretch of grey ash stretches to the south. Also, a wood of ousu trees stretches to the west, and pale chalky hills rise to the north, the east and the west.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, poor odds]
+  2. Follow where it leads [Instinct, good odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 7: neutral)
+You dream of the land as a bird sees it, and far to the east there is the ruin of Aimiu. You wake sure it is there.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Discovery: whether the aizou weed are safe to eat, Food: handful of chizi bushes (+4 food, unknown) and Material: chizi bushes tips (healing 7, fibrous 6, pigmented 6, sweet 6, bitter 5). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the aizou weed are safe to eat
+  2. Take: [common] Food: handful of chizi bushes (+4 food, unknown)
+  3. Take: [common] Material: chizi bushes tips (healing 7, fibrous 6, pigmented 6, sweet 6, bitter 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the chizi bushes tips, or leave it?
+
+[Your pack is full]
+You found: chizi bushes tips (healing 7, fibrous 6, pigmented 6, sweet 6, bitter 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chizi bushes tips here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the chizi bushes tips where you found it.
+
+== CHOOSE ==
+[Day 11, hour 15 of 31, spring, warm | Zumom | Health 6/17 | Attention 3/3 | fed, rested | 47 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the southeast). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the southeast). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the southeast). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the southeast). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ← Go back to the hills by the way you know (6h)
+  2. ↘ Go to Orai by the way you know (13h)
+  3. ↓ Walk to Riszos by the way you know (1h)
+  4. ↓ Go to the Shuorouz (about 3h)
+  5. ↑ Reach the hills (about 4h)
+  6. → Reach the hills (about 11h)
+  7. → Walk into the osoum weed (about 3h)
+  8. ↑ Enter the iqiz towers (about 2h)
+  9. ← Enter the thoso trees (about 6h)
+  10. ↘ Enter the iqiz towers (about 7h)
+  11. ↙ Enter the qisim sponges (about 7h)
+  12. ← Walk to Ifoz by the way you know (12h)
+  13. ↖ Walk to the ruin of Uwixi (about 20h)
+  14. ↗ Go deeper into the aizou weed (about 4h)
+  15. ↑ Follow the road north by the way you know (3h)
+  16. ↓ Follow the road south, to Riszos by the way you know (1h)
+  17. ⟲ Look around again (1h, 1 attention, 3 left)
+  18. Open your pack
+  19. Read your encyclopedia
+  20. Check yourself and your journal
+  21. Save
+  22. Save and quit
+> 10
+
+== CHOOSE ==
+[The way to the iqiz towers]
+How do you go to the iqiz towers?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the iqiz towers (crawl).
+    0:00  Southeast, across the grassland (4h 35m). You see 8 aisos, 6 izis, aizou weed in bloom, shouz grass, chiuzim bushes in bloom, chizi bushes in bloom.
+    4:35  East, across the forest (4h 32m).
+    9:07  You reach the iqiz towers. In all, 9h 07m. You had thought it would take about 12h.
+[Day 11, hour 24 of 31, spring, mild | Zumom | Health 6/17 | Attention 3/3 | fed, rested | 47 days left]
+You feel your way through iqiz towers in the dark. It is night. The green moon Onuzoe is up. The iqiz towers have folded shut for the night. Nearby, a winding river winds to the south.
+
+== SOLVE ==
+[Iqiz towers]
+What do you do here?
+  1. Gather iqiz towers: they could help to set the millstones in place
+  2. Look for food
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 3: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+(-4 health) (-1 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of iqiz towers (+4 food, unknown), Discovery: whether the iqiz towers are safe to eat and Material: iqiz towers veins (pigmented 8, nutritious 7, flammable 6, hard 6, dense 6). Take one thing, or nothing.
+  1. Take: [common] Food: handful of iqiz towers (+4 food, unknown)
+  2. Take: [common] Discovery: whether the iqiz towers are safe to eat
+  3. Take: [common] Material: iqiz towers veins (pigmented 8, nutritious 7, flammable 6, hard 6, dense 6) - could help to set the millstones in place
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the iqiz towers veins, or leave it?
+
+[Your pack is full]
+You found: iqiz towers veins (pigmented 8, nutritious 7, flammable 6, hard 6, dense 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the iqiz towers veins here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the iqiz towers veins where you found it.
+
+== CHOOSE ==
+[Day 11, hour 26 of 31, spring, mild | Zumom | Health 2/17 | Attention 3/3 | fed, rested | 47 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the southeast). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the southeast). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the southeast). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the southeast). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↖ Go back to the aizou weed by the way you know (3h)
+  2. ↘ Go to Orai by the way you know (13h)
+  3. ↓ Go to the Shuorouz (about 1.5h)
+  4. ← Walk to Riszos by the way you know (2h)
+  5. ← Walk to Ifoz by the way you know (15h)
+  6. ↖ Walk to the ruin of Uwixi (about 22h)
+  7. ↑ Walk on that way (about 5h)
+  8. ↗ Walk on that way (about 4h)
+  9. → Walk on that way (about 5h)
+  10. ↙ Walk on that way (about 2h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to Riszos]
+How do you go to Riszos?
+  1. Rush (2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (2h): as you always do
+  3. Stroll (3h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (3h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (2h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (4h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Riszos (crawl).
+    0:00  West, across the grassland (2h 31m). Your stomach growls. You need to eat soon. You see aizou weed in bloom, shouz grass, chiuzim bushes in bloom, chizi bushes in bloom.
+    2:31  West, through Riszos (1h 31m).
+    4:02  You stop in Riszos to eat and sleep. (7h)
+   11:02  You reach Riszos. In all, 11h 02m (4h 02m on foot, 7h resting).
+[Day 12, hour 6 of 31, spring, warm | Zumom | Health 2/17 | Attention 3/3 | fed, rested | 46 days left]
+You wade through aizou weed. Between them grow chiuzim bushes. The ember-red sun Aemexuy is rising, and the dark blue, almost black sky burns at the edges. The aizou weed are half-open under the grey light. You are in Riszos, among huts built against cold furnaces. A road runs under your feet. A pyre still smokes in the square of Riszos. Nearby, the blue line of the sea shines to the southwest, a wood of iqiz towers spreads to the east and the northwest, and more aizou weed spread to the north and the southeast. Also, a plain of osoum weed lies to the northeast, a wood of thoso trees lies to the northwest, and oum trees stretch to the south. Also, a wood of qisim sponges spreads to the west, the glint of a river runs to the south, bright between its banks, and a izi is sniffing the air to the north. Beyond that, a stretch of grey ash stretches to the south, oumu vines stretch to the southwest, and pale chalky hills stand to the north. Also, a aiso is nibbling at the ground to the southwest.
+
+== SOLVE ==
+[Riszos]
+What do you do here?
+  1. Talk to the townsfolk
+  2. Hunt the aiso
+  3. Look for paid work
+  4. Go to the market
+  5. Work on what you carry
+  6. Save
+  7. Save and quit
+> 1
+
+== SOLVE ==
+[Riszos]
+The townsfolk of Riszos eye the stranger.
+  1. Ask Osusthos, the elder, about what is wrong (3h) [Empathy, even odds]
+  2. Ask Oumwis, the ferryman, about what is wrong (3h) [Empathy, even odds]
+  3. Ask Othiosoz, the trader, about what is wrong (3h) [Empathy, even odds]
+  4. Ask for news (3h) [Presence, poor odds]
+  5. Listen in the square (3h) [Hearing, even odds]
+  6. Save
+  7. Save and quit
+> 1
+(Empathy roll 2: epic failure)
+Osusthos takes your questions badly, and the whole square watches you go.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Material: aizou weed pods (cold 9, nutritious 7, waterproof 6, pigmented 6, flammable 5), Food: bundle of aizou weed (+6 food, unknown) and Food: handful of aizou weed (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: aizou weed pods (cold 9, nutritious 7, waterproof 6, pigmented 6, flammable 5)
+  2. Take: [uncommon] Food: bundle of aizou weed (+6 food, unknown)
+  3. Take: [common] Food: handful of aizou weed (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the aizou weed pods, or leave it?
+
+[Your pack is full]
+You found: aizou weed pods (cold 9, nutritious 7, waterproof 6, pigmented 6, flammable 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the aizou weed pods here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the aizou weed pods where you found it.
+
+== CHOOSE ==
+[Day 12, hour 9 of 31, spring, hot | Zumom | Health 2/17 | Attention 3/3 | fed, rested | 46 days left]
+Around you, nothing has changed. The ember-red sun Aemexuy and the golden sun Yemexe are up in the dark blue, almost black sky, and every shape casts 2 shadows. The aizou weed hang limp in the heat.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. → Go back to the iqiz towers by the way you know (3h)
+  2. → Go to Orai by the way you know (13h)
+  3. ↓ Go to the Shuorouz (about 1h)
+  4. ↑ Reach the hills (about 5h)
+  5. ↓ Enter the oum trees (about 3.5h)
+  6. ↗ Walk into the osoum weed (about 4h)
+  7. ↖ Enter the thoso trees (about 7h)
+  8. ↖ Enter the iqiz towers (about 6h)
+  9. ↓ Walk into the rum bushes (about 4h)
+  10. ← Walk to Ifoz by the way you know (13h)
+  11. ↖ Walk to the ruin of Uwixi (about 20h)
+  12. ↘ Walk on that way by the way you know (2h)
+  13. ↙ Walk into the oumu vines (about 6h)
+  14. ↑ Follow the road north by the way you know (5h)
+  15. ↘ Follow the road southeast by the way you know (1h)
+  16. ⟲ Look around again (1h, 1 attention, 3 left)
+  17. Open your pack
+  18. Read your encyclopedia
+  19. Check yourself and your journal
+  20. Save
+  21. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Orai]
+How do you go to Orai?
+  1. Join a caravan of the Ouzsuz (about 11h): slow but safe; they feed you on the way; 3 Aim shells
+  2. Rush (9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (13h): as you always do
+  4. Stroll (16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (13h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (23h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 7
+== MOVE ==
+You set out for Orai (crawl).
+    0:00  Southeast, along the road through the grassland (2h 08m). You see aizou weed in bloom, shouz grass, chiuzim bushes in bloom, saim bushes.
+    2:08  Southeast, along the road through the grassland (2h 08m). You see 8 aisos.
+    4:17  Southeast, along the road through the forest (2h 08m).
+    6:25  Southeast, along the road through the forest (2h 08m).
+    8:33  East, past a camp by the road (1h 31m).
+   10:04  East, along the road through the forest (1h 31m).
+   11:35  East, along the road through the forest (1h 31m).
+   13:05  East, along the road through the forest (1h 31m).
+   14:36  East, along the road through the forest (1h 31m).
+   16:07  East, along the road through the forest (1h 31m).
+   17:38  Southeast, along the road through the grassland (2h 08m). You are getting tired.
+   19:46  East, along the road through the forest (1h 31m).
+   21:17  You stop: a bad step stops you. In all, 21h 17m.
+[Day 12, hour 30 of 31, spring, mild | Zumom | Health 2/17 | Attention 3/3 | fed, tired | 45 days left]
+You feel your way through siuchaim reeds in the dark. Night has fallen; you can barely see. The siuchaim reeds have folded shut for the night. You stand on a road of packed earth. Nearby, a village of the Ouzsuz stands to the east, and a river flows to the east.
+
+== SOLVE ==
+[A bad step]
+The ground gives way under your foot.
+  1. Throw yourself clear [Agility, poor odds]
+  2. Grab for a hold [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 6: neutral)
+You catch yourself in time.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Material: siuchaim reeds veins (flammable 8, hard 6, toxic 6, dense 5, fibrous 5) and Money: 1 Aim shell. Take one thing, or nothing.
+  1. Take: [common] Material: siuchaim reeds veins (flammable 8, hard 6, toxic 6, dense 5, fibrous 5) - could help to set the millstones in place
+  2. Take: [common] Money: 1 Aim shell
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+Your pack is full: keep the siuchaim reeds veins, or leave it?
+
+[Your pack is full]
+You found: siuchaim reeds veins (flammable 8, hard 6, toxic 6, dense 5, fibrous 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the siuchaim reeds veins here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the siuchaim reeds veins where you found it.
+
+== CHOOSE ==
+[Day 12, hour 30 of 31, spring, mild | Zumom | Health 2/17 | Attention 3/3 | fed, tired | 45 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↖ Go back to Riszos by the way you know (12h)
+  2. → Go to Orai by the way you know (1h)
+  3. ← Walk to Ifoz by the way you know (25h)
+  4. ↖ Walk to the ruin of Uwixi (about 32h)
+  5. ↑ Walk on that way (about 6h)
+  6. ↗ Walk on that way (about 8h)
+  7. ↘ Walk on that way (about 5h)
+  8. ↓ Walk on that way (about 3.5h)
+  9. ↙ Walk on that way by the way you know (6h)
+  10. ← Follow the road west by the way you know (1h)
+  11. → Follow the road east, to Orai by the way you know (1h)
+  12. ⟲ Look around again (1h, 1 attention, 3 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to Riszos]
+How do you go to Riszos?
+  1. Rush (8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (12h): as you always do
+  3. Stroll (15h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (17h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (21h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for Riszos (crawl).
+    0:00  West, along the road through the grassland (1h 31m). You see sum grass, chiz reeds in bloom, chiuzim bushes in bloom, fouzis bushes.
+    1:31  Northwest, along the road through the forest (2h 08m).
+    3:39  Spent, you lie down under the trees and sleep 9 hours. (9h)
+   12:39  West, along the road through the forest (1h 31m).
+   14:10  West, along the road through the forest (1h 31m).
+   15:40  West, along the road through the forest (1h 31m).
+   17:11  West, along the road through the forest (1h 31m).
+   18:42  West, past a camp by the road (1h 31m).
+   20:13  You stop at a camp by the road to eat, then go on. (1h)
+   21:13  West, along the road through the forest (1h 31m).
+   22:43  Northwest, along the road through the forest (2h 08m).
+   24:52  Northwest, along the road through the grassland (2h 08m).
+   27:00  Northwest, along the road through the grassland (2h 08m).
+   29:08  Northwest, through Riszos (2h 08m).
+   31:17  You stop in Riszos to sleep. (6h)
+   37:17  You reach Riszos. In all, 37h 17m (21h 17m on foot, 16h resting).
+[Day 14, hour 5 of 31, spring, hot | Zumom | Health 2/17 | Attention 3/3 | fed, rested | 44 days left]
+Aizou weed cover the ground around you. Between them grow chiuzim bushes. The ember-red sun Aemexuy is rising, and the dark blue, almost black sky burns at the edges. The aizou weed hang limp in the heat. You are in Riszos, among huts built against cold furnaces. You stand on a road of packed earth. Guards with hard faces watch the street; a beggar holds out a hand with no fingers. Nearby, the blue sea lies to the southwest, a wood of iqiz towers stretches to the east and the northwest, and more aizou weed stretch to the north and the southeast. Also, a plain of osoum weed spreads to the northeast, a wood of thoso trees lies to the northwest, and oum trees stretch to the south. Also, qisim sponges spread to the west, and a winding river runs to the south, bright between its banks. A little further, a stretch of grey ash stretches to the south, a plain of oumu vines spreads to the southwest, and pale chalky hills loom to the north.
+
+== SOLVE ==
+[Riszos]
+What do you do here?
+  1. Talk to the townsfolk
+  2. Gather chiuzim bushes
+  3. Look for paid work
+  4. A rite of the Ouzsuz
+  5. Go to the market
+  6. Work on what you carry
+  7. Save
+  8. Save and quit
+> 1
+
+== SOLVE ==
+[Riszos]
+The townsfolk of Riszos eye the stranger.
+  1. Ask Osusthos, the elder, about what is wrong (3h) [Empathy, even odds]
+  2. Ask Oumwis, the ferryman, about what is wrong (3h) [Empathy, even odds]
+  3. Ask Othiosoz, the trader, about what is wrong (3h) [Empathy, even odds]
+  4. Ask for news (3h) [Presence, poor odds]
+  5. Listen in the square (3h) [Hearing, even odds]
+  6. Save
+  7. Save and quit
+> 1
+(Empathy roll 1: epic failure)
+Osusthos takes your questions badly, and the whole square watches you go.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Material: aizou weed pods (cold 9, nutritious 7, waterproof 6, pigmented 6, flammable 5), Food: handful of chiuzim bushes (+5 food, unknown) and Discovery: whether the chiuzim bushes are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: aizou weed pods (cold 9, nutritious 7, waterproof 6, pigmented 6, flammable 5)
+  2. Take: [common] Food: handful of chiuzim bushes (+5 food, unknown)
+  3. Take: [common] Discovery: whether the chiuzim bushes are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the aizou weed pods, or leave it?
+
+[Your pack is full]
+You found: aizou weed pods (cold 9, nutritious 7, waterproof 6, pigmented 6, flammable 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the aizou weed pods here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the aizou weed pods where you found it.
+
+== CHOOSE ==
+[Day 14, hour 8 of 31, spring, hot | Zumom | Health 2/17 | Attention 3/3 | fed, rested | 44 days left]
+Word on the road (day 17): Another season's stone lies uncut by Orai. The trouble has grown: its ways are harder now.
+Around you, nothing has changed. The dark blue, almost black sky is hidden behind cloud.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↘ Go back to the siuchaim reeds by the way you know (12h)
+  2. → Go to Orai by the way you know (13h)
+  3. ↓ Go to the Shuorouz (about 3h)
+  4. ↑ Reach the hills (about 8h)
+  5. → Enter the iqiz towers by the way you know (3h)
+  6. ↓ Enter the oum trees (about 3h)
+  7. ↗ Walk into the osoum weed (about 2.5h)
+  8. ↖ Enter the thoso trees (about 7h)
+  9. ↖ Enter the iqiz towers (about 5h)
+  10. ↓ Walk into the rum bushes (about 4h)
+  11. ← Walk to Ifoz by the way you know (13h)
+  12. ↖ Walk to the ruin of Uwixi (about 22h)
+  13. ↙ Walk into the oumu vines (about 7h)
+  14. ↑ Follow the road north by the way you know (5h)
+  15. ↘ Follow the road southeast by the way you know (1h)
+  16. ⟲ Look around again (1h, 1 attention, 3 left)
+  17. Open your pack
+  18. Read your encyclopedia
+  19. Check yourself and your journal
+  20. Save
+  21. Save and quit
+> 13
+
+== CHOOSE ==
+[The way to the oumu vines]
+How do you go to the oumu vines?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the oumu vines (crawl).
+    0:00  Southeast, along the road through the grassland (2h 08m). You see 8 aisos, 6 izis, aizou weed in bloom, shouz grass, chiuzim bushes in bloom, saim bushes.
+    2:08  Southwest, along the road through the jungle (2h 45m).
+    4:53  Southwest, along the road through the beach (2h 45m). You see 3 qimouzs.
+    7:38  Southwest, along the road through the grassland (2h 45m).
+   10:23  You reach the oumu vines. In all, 10h 23m. You had thought it would take about 14h.
+[Day 14, hour 18 of 31, spring, hot | Zumom | Health 2/17 | Attention 3/3 | fed, rested | 43 days left]
+A plain of oumu vines stretches around you. Here and there you see saim bushes. The dark blue, almost black sky is hidden behind cloud. The oumu vines hang limp in the heat. You stand on a road of packed earth. A pole by the way carries a warning, and what is left of the last one who did not heed it. Around you, the blue sea glitters to the northeast, oum trees spread to the east, and more oumu vines spread to the south. Also, a wood of foz trees stretches to the southwest, and a aiso is sniffing the air to the northeast. A little further, a town of the Ouzsuz waits to the northeast, a village of the Ouzsuz waits to the south, and a plain of aizou weed spreads to the northeast. Also, thoso trees stretch to the northwest, ousu trees stretch to the northwest, and a wood of ouzous spires spreads to the northwest. Also, a wood of iqiz towers lies to the southeast, a winding river flows to the northeast, bright between its banks, and pale chalky hills loom to the south.
+
+== SOLVE ==
+[Oumu vines]
+What do you do here?
+  1. Look for food
+  2. Gather oumu vines
+  3. Hunt the aiso
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 3: failure)
+You chase shadows for hours and come back empty-handed.
+(-1 energy)
+Your stomach growls. You need to eat soon.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Material: oumu vines caps (scented 7, waterproof 6, bitter 6, oily 5, nutritious 5), Food: handful of saim bushes (+4 food, unknown) and Discovery: whether the oumu vines are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: oumu vines caps (scented 7, waterproof 6, bitter 6, oily 5, nutritious 5)
+  2. Take: [common] Food: handful of saim bushes (+4 food, unknown)
+  3. Take: [common] Discovery: whether the oumu vines are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the oumu vines caps, or leave it?
+
+[Your pack is full]
+You found: oumu vines caps (scented 7, waterproof 6, bitter 6, oily 5, nutritious 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the oumu vines caps here
+  2. Take it, leave the qousu reeds husks (pigmented 9, resonant 8, buoyant 7, nutritious 7, flammable 6)
+  3. Take it, leave the qousu reeds husks (pigmented 8, resonant 7, buoyant 6, nutritious 6, flammable 5)
+  4. Take it, leave the sturdy coil of rope (+29% on steep climbs)
+  5. Save
+  6. Save and quit
+> 1
+You leave the oumu vines caps where you found it.
+
+== CHOOSE ==
+[Day 14, hour 21 of 31, spring, hot | Zumom | Health 2/16 | Attention 3/3 | hungry, rested | 43 days left]
+Around you, nothing has changed. The dark blue, almost black sky is hidden behind cloud. Rain falls, warm and faintly oily.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↗ Go back to Riszos by the way you know (5h)
+  2. → Go to Orai by the way you know (15h)
+  3. ↓ Walk to the village (about 4h)
+  4. ↗ Go to the Shuorouz (about 3.5h)
+  5. ↓ Reach the hills [they look covered in thaissio grass] (about 3.5h)
+  6. → Enter the oum trees (about 6h)
+  7. ↙ Enter the foz trees (about 26h)
+  8. ↖ Enter the ouzous spires (about 16h)
+  9. ↖ Enter the thoso trees (about 11h)
+  10. ↘ Enter the iqiz towers (about 18h)
+  11. ↖ Walk to Ifoz by the way you know (18h)
+  12. ↖ Walk to the ruin of Uwixi (about 26h)
+  13. ↑ Walk on that way (about 8h)
+  14. ← Walk on that way (about 6h)
+  15. ↓ Follow the road south (about 1.5h)
+  16. ↗ Follow the road northeast, to Riszos by the way you know (5h)
+  17. ⟲ Look around again (1h, 1 attention, 3 left)
+  18. Open your pack
+  19. Read your encyclopedia
+  20. Check yourself and your journal
+  21. Save
+  22. Save and quit
+> 10
+
+== CHOOSE ==
+[The way to the iqiz towers]
+How do you go to the iqiz towers?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 18h): as you always do
+  3. Stroll (about 24h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 26h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 18h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 32h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the iqiz towers (crawl).
+    0:00  South, along the road through the grassland (1h 57m). You are getting tired. You see 8 aisos, oumu vines, zaimai flowers, saim bushes, chiuzim bushes in bloom. You note a village to the southwest.
+    1:57  Southeast, across the grassland (4h 35m).
+    6:32  East, across the jungle (6h 29m). You are starving. Your strength is going. You are exhausted. Every step is an effort.
+   13:00  Spent, you lie down under the trees and sleep 10 hours. (10h)
+   23:00  You stop: you have nothing left to eat and no strength to go on. In all, 23h (13h on foot, 10h resting).
+[Day 15, hour 13 of 31, summer, hot | Zumom | Health 1/15 | Attention 3/3 | starving, rested | 42 days left]
+Oum trees crowd around you, hot and dripping. Between them grow thais moss. The ember-red sun Aemexuy and the golden sun Yemexe are up in the dark blue, almost black sky, and every shape casts 2 shadows. It is summer. The oum trees hang limp in the heat. Around you, a wood of iqiz towers lies to the east, more oum trees stretch to the northwest, and a plain of oumu vines lies to the west. Also, pale chalky hills rise to the south, and a dirt track runs to the northwest.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 16: epic success)
+You bring down something small and eat it half raw.
+(+6 food)
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Discovery: whether the oum trees are safe to eat, Food: bundle of oum trees (+5 food, unknown) and Discovery: whether the thais moss are safe to eat. Take one thing, or nothing.
+  1. Take: [epic] Discovery: whether the oum trees are safe to eat
+  2. Take: [uncommon] Food: bundle of oum trees (+5 food, unknown)
+  3. Take: [uncommon] Discovery: whether the thais moss are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 15, hour 16 of 31, summer, hot | Zumom | Health 1/17 | Attention 3/3 | fed, rested | 42 days left]
+Around you, nothing has changed.
+GOAL: Build the mill of Orai.
+  The mill of Orai: 2 of 5 parts (the millstones ○; the wheel ○; Ilewwe's hands ○; what was bought ✓ done; the labour ✓ done in haste).
+  Set the millstones of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the millstones in place [Vigor, easy].
+  Find something heavy and dense and hard, to set the millstones in place. Word is that you could gather black pod-shrub husks in the hills, or take the plates of an armoured lurcher; anything like it will do.
+  Set the wheel of the mill of Orai in place, to finish the mill of Orai (Orai, to the east). Ways: Set the wheel in place [Craft, fair].
+  Find something hard and proof against water, to set the wheel in place.
+  Find hands for the mill of Orai, to finish the mill of Orai (Orai, to the east). Ways: Pay Ilewwe for the work [paid]; Talk Ilewwe, the toolmaker of Orai into lending a hand [Presence, hard].
+  Cross the Chiuchouqo, to finish the mill of Orai (Orai, to the east). Ways: Build a raft for the Chiuchouqo [Craft, fair]; Swing across the Chiuchouqo on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Chiuchouqo on a line.
+  1. ↖ Go back to the oumu vines by the way you know (3h)
+  2. → Go to Orai by the way you know (18h)
+  3. ↖ Go to the road by the way you know (3h)
+  4. ↓ Reach the hills (about 3.5h)
+  5. → Enter the iqiz towers (about 14h)
+  6. ← Walk into the oumu vines (about 2.5h)
+  7. ← Walk to Izowi (about 3h)
+  8. ↑ Walk to Riszos by the way you know (8h)
+  9. ↖ Walk to Ifoz by the way you know (21h)
+  10. ↖ Walk to the ruin of Uwixi (about 28h)
+  11. ↗ Walk on that way (about 9h)
+  12. ↘ Walk on that way (about 7h)
+  13. ↙ Walk on that way (about 9h)
+  14. ⟲ Look around again (1h, 1 attention, 3 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the iqiz towers]
+How do you go to the iqiz towers?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the iqiz towers (crawl).
+    0:00  East, across the jungle (6h 29m). Your stomach growls. You need to eat soon. You see 8 aisos, oum trees in bloom, aizsim palms in bloom, thais moss in fruit, oumu vines in bloom.
+    6:29  East, across the forest (4h 32m).
+   11:01  You reach the iqiz towers. In all, 11h 01m. You had thought it would take about 24h.
+[Day 15, hour 27 of 31, summer, warm | Zumom | Health 1/16 | Attention 3/3 | hungry, rested | 42 days left]
+The iqiz towers are dark shapes around you. It is night. The green moon Onuzoe is up. The iqiz towers have folded shut for the night. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Iqiz towers]
+What do you do here?
+  1. Gather iqiz towers: they could help to set the millstones in place
+  2. Look for food
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 2: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+(-1 health) (-1 energy)
+It is too much. You fall, and nobody comes.
+Your journey on this planet is over.
+DONE saga level 4 closed [] ending None title None over True day 15
+
+=== Encyclopedia at the end of the run ===
+* Ais moss: Rubbery silver moss-tufts; their spines rattle like dry bones. Grows in: forest, jungle, taiga.
+* Aishus flowers: Papery rust-red stone-flowers; their caps hum when the wind drops. Grows in: badlands, hills, savanna.
+* Aiso: A small dome-backed crawler with mirror-bright bristles; skittish; active by day. Of the shell-backs: Its kin came out of the seas after the white world; no field shields the ground from the star's wind, so its kind wears armour that turns the burn.
+* Aizou weed: Waxy indigo ribbon-weed; their pods are cold as ice. Grows in: forest, grassland, taiga. Seen died back in winter. Seen in bloom in spring.
+* Aizsim palms: Knobbled black bladder-palms; their tips are covered in fine, stinging hairs. Grows in: jungle.
+* Chaisrou reeds: Waxy violet feather-reeds; their pods split open to show seeds like eyes. Grows in: forest, hills, swamp.
+* Chiuzim bushes: Velvety violet salt-bushes; their tips are sticky with something that tastes of salt. Grows in: grassland, hills, tundra. Seen in bloom in spring.
+* Chiz reeds: Slick indigo feather-reeds; their seed-heads shiver at loud sounds. Grows in: forest, grassland, taiga. Seen in bloom in spring.
+* Chizi bushes: Hairy violet salt-bushes; their tips split open to show seeds like eyes. Grows in: beach, grassland, savanna. Seen in bloom in spring.
+* Fouzis bushes: Glassy black husk-bushes; their seed-heads rattle like dry bones. Grows in: grassland, tundra. Seen died back in winter.
+* Foz trees: Velvety black rib-trees; their leaves leak a bright, sticky sap. Grows in: jungle, taiga.
+* Iqiz towers: Papery indigo coral towers; their veins hum when the wind drops. Grows in: forest, taiga.
+* Izi: A small long-tailed crawler with dense fur; skittish; active by day. Of the wrapped: Its kin walked the first shores when life first came ashore; its world is cold for its blood, so its kind is round and thickly wrapped.
+* Orai: You stand in the lanes of Orai, among huts built against cold furnaces. Most faces here are Ouzsuz: stooped and long-armed, in masks of carved shell. Among the huts stand things of the old days that nobody here can make any more: a cold boiler as big as a house. You also see Uxixu among the crowd. A village of the Ouzsuz, founded in year 150. The Uxixu live there too now.
+* Osoum weed: Hairy black scale-weed; their stems whistle in the wind. Grows in: savanna.
+* Osusthos: Stooped and long-armed, in masks of carved shell, who jumps at every noise. As elder, they keeps the law and the memory of the town. They would value something resonant. On what is wrong: "The Uxixu foul our air to ruin our trade."
+* Oum trees: Hairy indigo fan-trees; their caps pulse slowly, as if breathing. Grows in: jungle, taiga. Seen in bloom in summer.
+* Oumu vines: Slick amber thread-vines; their caps taste of pepper on the air. Grows in: grassland, jungle. Seen in bloom in summer.
+* Ousiu weed: Velvety rust-red ribbon-weed; their caps split open to show seeds like eyes. Grows in: hills, savanna, swamp.
+* Ousu trees: Knobbled violet lantern-trees; their seed-heads are warm to the touch. Grows in: forest, savanna.
+* Ouzous spires: Hairy ochre crystal spires; their caps are covered in fine, stinging hairs. Grows in: mangrove.
+* Qimouz: A small tube-bodied crawler with a black shell; skittish; active by day. Of the shell-backs: Its kin came out of the seas after the white world; no field shields the ground from the star's wind, so its kind wears armour that turns the burn.
+* Qisim sponges: Slick indigo pillar-sponges; their seed-heads split open to show seeds like eyes. Grows in: jungle, mangrove, taiga.
+* Qousu reeds: Papery indigo giant glass reeds; their husks chime when they knock together. Grows in: forest, mangrove. Its husks: pigmented 9, resonant 8, buoyant 7. Its husks: pigmented 8, resonant 7, buoyant 6.
+* Riszos: You stand in the busy streets of Riszos, among huts built against cold furnaces. Most faces here are Ouzsuz: stooped and long-armed, in masks of carved shell. Children play on the a cold boiler as big as a house; their grandparents do not know what it was for. A town of the Ouzsuz, founded in year 125.
+* Rum bushes: Papery rust-red thorn-balls; their caps ooze a sweet-smelling resin. Grows in: beach, desert, grassland.
+* Saim bushes: Slick violet husk-bushes; their spines ooze a sweet-smelling resin. Grows in: grassland.
+* Saimthoz shrubs: Knobbled black pod-shrubs; their husks steam faintly in the cold. Grows in: hills.
+* Shouz grass: Spongy violet wire-grass; their tips glow faintly in the shade. Grows in: grassland, jungle, savanna.
+* Siuchaim reeds: Knobbled bone-white giant glass reeds; their veins spark when you brush them. Grows in: forest, savanna. Poison: never eat it.
+* Sum grass: Rubbery rust-red hair-grass; their tips leak a bright, sticky sap. Grows in: grassland, savanna. Seen died back in winter.
+* Thais moss: Rubbery violet jelly-moss; their leaves change colour as you pass. Grows in: forest, jungle, swamp. Seen in fruit in summer.
+* Thaissio grass: Hairy indigo hair-grass; their pods steam faintly in the cold. Grows in: hills, savanna.
+* The air of Ozchus: It smells of sulphur; there is a whistling in the air.
+* Thoso trees: Glassy black stalk-trees; their caps chime when they knock together. Grows in: jungle, savanna, taiga.
+* Thoz grass: Hairy pink wire-grass; their husks are covered in fine, stinging hairs. Grows in: forest, jungle, taiga. Its husks: fibrous 7, numbing 7, nutritious 7. Seen died back in winter.
+* Usi lichen: Knobbled black glass-lichen; their roots hum when the wind drops. Grows in: glacier, hills.
+* Woz fungi: Glassy rust-red button-fungi; their veins chime when they knock together. Grows in: forest, hills. Seen in bloom in spring.
+* Zaimai flowers: Hairy black cup-flowers; their leaves split open to show seeds like eyes. Grows in: grassland.
+* shomchoi: Its call: a low hoot.

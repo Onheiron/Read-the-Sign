@@ -598,7 +598,8 @@ class SagaPlay:
                 st.pending_rewards.append([REWARD[node.depth], f"saga-card:{nid}"])
             from . import economy  # M22: those you helped pay you
 
-            paid = economy.reward(scene, node, nid == self.saga.goal, bool(node.ways[way].root)) if hasattr(scene, "nearest_people") else ""
+            paid = economy.reward(scene, node, nid == self.saga.goal, bool(node.ways[way].root)) \
+                if hasattr(scene, "nearest_people") and not node.part else ""  # M25: nobody pays you for a part of your own work
             if paid:
                 lines.append(paid)
             if nid != self.saga.goal:
