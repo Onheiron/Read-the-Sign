@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import inquiry, marks, mysteries, perils, rng, tech, troubles, twists
+from . import inquiry, marks, mysteries, perils, rng, tech, troubles, twists, works
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -422,6 +422,7 @@ STORIES.update(troubles.STORIES)
 STORIES.update(perils.STORIES)  # Carlo (2026-12-19): his own list of perils
 STORIES.update(twists.STORIES)  # M23: troubles with a twist
 STORIES.update(inquiry.STORIES)  # M24: troubles that come as a choice
+STORIES.update(works.STORIES)  # M25: great works and prices that move
 
 
 def _tell(pr: Problem, kind: str, people: int | None = None, **ctx: str) -> Problem:
@@ -466,6 +467,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
         perils.town(f, t, add)  # and his own list: wagers, gods, cults, monsters, the trapped, the lost...
         twists.town(f, t, add, lair)  # M23: someone in your care, a target that moves, a front that spreads
         inquiry.town(f, t, add, lair)  # M24: suspects, two truths, sides, a dilemma
+        works.town(f, t, add, lair)  # M25: works, debts, convoys, false coin, hoards, sieges
         add(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
             Fix("Make a healing draught", "Intellect", Act("bring", "the draught", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
             Fix("Ease the pain of the sick", "Empathy", Act("tend", "the sick", t.pos), [Need("You need something that numbs.", have(("numbing", 5)))]),
@@ -596,14 +598,14 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
         if c is None or c.pid < 0:
             continue
         P, lv, peak = f.name(p), c.tech, c.peak
-        works = "grown engines" if c.path == "growth" else "furnaces"
+        furnace = "grown engines" if c.path == "growth" else "furnaces"
         if lv >= 2:
-            add(Problem(("smog", t.name), f"Clear the air of {t.name}", f"The {works} of {t.name} burn day and night, and the air has turned brown.", 4.0, [
-                Fix(f"Fit filters to the {works} of {t.name}", "Craft", Act("build", "the filters", t.pos), [Need("A filter must soak up the soot.", have(("absorbent", 6))), Need("The works-masters let no stranger near their fires.", ("trust", p))]),
+            add(Problem(("smog", t.name), f"Clear the air of {t.name}", f"The {furnace} of {t.name} burn day and night, and the air has turned brown.", 4.0, [
+                Fix(f"Fit filters to the {furnace} of {t.name}", "Craft", Act("build", "the filters", t.pos), [Need("A filter must soak up the soot.", have(("absorbent", 6))), Need("The works-masters let no stranger near their fires.", ("trust", p))]),
                 Fix("Show the works-masters a cleaner fuel", "Intellect", Act("teach", "a cleaner fuel", t.pos), [Need("A clean fuel burns well and leaves no soot: oily and flammable.", have(("flammable", 6), ("oily", 4))),
                      Need("The works-masters let no stranger near their fires.", ("trust", p))]),
                 Fix("Hand out masks to the children", "Empathy", Act("tend", "the children", t.pos), [Need("A mask must breathe and filter.", have(("absorbent", 5), ("soft", 4))), Need("And it must hold its shape: something fibrous to sew it of.", have(("fibrous", 5)))]),
-                Fix(f"Persuade the works-masters to bank the {works}", "Presence", Act("talk", "the works-masters", t.pos), [Need("The works-masters do not listen to strangers.", ("trust", p))]),
+                Fix(f"Persuade the works-masters to bank the {furnace}", "Presence", Act("talk", "the works-masters", t.pos), [Need("The works-masters do not listen to strangers.", ("trust", p))]),
             ]), "smog", p, place=t.name, P=P)
         if lv >= 3 or (peak >= 3 and c.path == "fire"):
             old = "old " if lv < 3 else ""
@@ -676,7 +678,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix(f"Ask the {f.name(p)} what their grandmothers said", "Memory", Act("talk", t.name, t.pos), [Need(f"The {f.name(p)} must trust you.", ("trust", p))]),
             ]), "map", p, place=st.name, P=f.name(p))
     if not f.towns and mysteries.of_world(w) is not None:
-        for pr, kind, ctx in mysteries.problems(f) + twists.dead(f):
+        for pr, kind, ctx in mysteries.problems(f) + twists.dead(f) + works.dead(f):
             add(pr, kind, None, **ctx)
     pairs: dict[tuple[int, int], list] = {}
     for s in w.settlements:
@@ -720,6 +722,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
     for pr in out:  # M23: the races against time and the fronts among the old troubles; M24: the thief's suspects
         twists.shape(f, pr)
         inquiry.shape(f, pr)
+        works.shape(f, pr)  # M25: the bridge, the rebuilding in parts; the ransom in money
     return out
 
 
@@ -779,13 +782,14 @@ class Engine:
         self.by_key[key] = wid
         fixes = list(fixes)
         choice = key[0] in ("culprit", "chose")  # M24: a choice keeps every option, as it is
+        whole = choice or key[0] == "part"  # M25: a part of a work keeps every way to do it
         if not choice:
             self.r.shuffle(fixes)
-        if depth <= 1 and not choice:  # near the goal every way asks for something first: no two-step wins
+        if depth <= 1 and not whole and not any(fx.act.verb == "pay" for fx in fixes):  # near the goal every way asks for something first (paying is enough)
             hard = [fx for fx in fixes if fx.needs or (fx.act.pos and self.f.cost.get(fx.act.pos, 0) > 30)]
             if len(hard) >= 2 - depth:
                 fixes = hard
-        for fix in fixes if choice else fixes[:HOWS_PER_WHAT[min(depth, MAX_DEPTH)]]:
+        for fix in fixes if whole else fixes[:HOWS_PER_WHAT[min(depth, MAX_DEPTH)]]:
             hid = len(self.hows) + 1
             how = How(hid, fix.text, fix.stat.lower(), fix.stat, (3 if depth == 0 else 2) + self.r.randint(0, 2), fix.act)
             self.hows[hid] = how
@@ -1011,6 +1015,11 @@ class Engine:
         ch = self.twist.get("choice") or {}
         o = next(o for o in ch["options"] if o["key"] == k)
         return o["text"], o["about"], [Fix(o["act"], "", Act("decide", o["label"], ch["at"]))]
+
+    def rule_part(self, k: str) -> tuple[str, str, list[Fix]]:
+        """M25: a part of a work (works.py)."""
+        pt = next(x for x in (self.twist.get("project") or {}).get("parts", []) if x["key"] == k)
+        return pt["text"], pt["about"], list(pt["fixes"])
 
     def rule_journey(self) -> tuple[str, str, list[Fix]]:
         return "Get ready for a long road", "Food and strength run out on the way.", [

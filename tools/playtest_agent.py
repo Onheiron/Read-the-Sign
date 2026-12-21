@@ -65,8 +65,10 @@ def read(_p):
         event = P(sc.enc.title).startswith("Step ")
         step1 = P(sc.enc.text) == "What do you do here?"
         chal=[l for l in labels for n in (sc.back.saga.here(tuple(st.pos)) if getattr(sc.back,"saga",None) else []) if l==P(n.text)]
+        paid=[l for l in labels if "no roll)" in l]
         choices=[l for l in labels if "(a choice:" in l]
-        if choices and not step1:  # M24: name who the clues point to, else one not cleared; else any side
+        if paid and not step1: pick=paid[0]  # M25: pay what a step costs when the purse holds it
+        elif choices and not step1:  # M24: name who the clues point to, else one not cleared; else any side
             board=" ".join(inquiry.board(sc.back.saga)) if getattr(sc.back,"saga",None) else ""
             pointed=[l for l in choices if any(f"{n}: the trace points" in board for n in [l.split(",")[0].removeprefix("Accuse ")])]
             open_=[l for l in choices if not any(f"{n}: cleared" in board for n in [l.split(",")[0].removeprefix("Accuse ")])]

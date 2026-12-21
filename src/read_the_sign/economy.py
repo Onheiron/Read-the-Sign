@@ -171,6 +171,17 @@ def trouble(scene, lm) -> str:
 
 
 def _local(scene, lm, c, item: dict) -> tuple[float, str]:
+    """How this town weighs a thing today: its own reasons (`_weigh`), then the day's market (M25, works.factor), and
+    whether it is up or down since yesterday."""
+    from . import works
+
+    f, why = _weigh(scene, lm, c, item)
+    g, gwhy = works.factor(scene, lm, c, item)
+    tr = works.trend(scene, lm, item)
+    return f * g, ", ".join(x for x in (why, gwhy, tr) if x)
+
+
+def _weigh(scene, lm, c, item: dict) -> tuple[float, str]:
     """How this town weighs a thing: a factor and the reason, if any."""
     from .questgen import CRAFT_GIVES
 

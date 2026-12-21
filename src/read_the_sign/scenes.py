@@ -29,6 +29,7 @@ from . import (
     tech,
     transport,
     twists,
+    works,
 )
 from . import game as game_mod
 from .character import Character
@@ -994,7 +995,7 @@ class WorldScene(Scene):
                 self.write("")
                 self.write("== THE END ==")
                 self.write(pr.win if pr is not None and pr.win else f"{self.saga.saga.goal_text}: it is done.")
-                for line in self._root_news(pr, "")[2] + inquiry.after_win(self.saga):  # M24: if you believed the wrong story
+                for line in self._root_news(pr, "")[2] + inquiry.after_win(self.saga) + works.after_win(self.saga, self):  # M24, M25
                     self.write(line)
                 self.state.ending = "mended"
                 if pr is not None and pr.tag:
@@ -1044,7 +1045,8 @@ class WorldScene(Scene):
             pos = next((list(f.act.pos) for f in pr.fixes if f.act.pos is not None), None)  # where it was (changes.py)
             self.state.settled = {"key": "|".join(map(str, pr.key)), "news": news, "also": ["|".join(k) for k in (also or [])],
                                   "people": people, "pos": pos,
-                                  "chose": list(self.state.twist.get("after", []))}  # M24: what your choices left
+                                  "chose": list(self.state.twist.get("after", [])),  # M24: what your choices left
+                                  "built": works.built(self.saga) if self.saga is not None else None}  # M25: the work that stands
 
     # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------
     def _cycle_actions(self) -> list[Action]:

@@ -19,7 +19,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from . import folk, inquiry, marks, questgen, rng, twists
+from . import folk, inquiry, marks, questgen, rng, twists, works
 from .fauna import Species
 from .world import World
 
@@ -120,6 +120,7 @@ class Way:
     anyway: bool = False
     root: int = 0  # a way at the root of the problem: 1 + the index of its cause (causes.py); hidden until that is known
     pos: tuple[int, int] | None = None  # a cause's ways are each where they are (a person's town, the signs)
+    cost: tuple | None = None  # M25: a way that is paid, not rolled: (people, units)
 
 
 @dataclass
@@ -148,6 +149,10 @@ class Node:
     @property
     def clue(self) -> bool:  # M24: something you can find out before you choose (inquiry.py)
         return self.key[0] == "clue"
+
+    @property
+    def part(self) -> bool:  # M25: a part of a work (works.py)
+        return self.key[0] == "part"
 
     @property
     def choice(self) -> bool:  # M24: a choice, not a roll: who did it, what is true, whose side
@@ -236,6 +241,8 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             about, learn = "Knowing it would show you a way at the root of the trouble, and makes every other way easier.", w.why
         elif w.key[0] == "clue":
             about, learn = "Knowing it would help you choose.", w.why
+        elif w.key[0] == "part":
+            about = marks.plain(w.why)
         choice = w.key[0] in ("culprit", "chose")
         node = Node(nid, w.key, need_text(w.key) if w.key[0] == "have" else w.text, about, pos, depth, learn=learn)
         nodes[nid] = node
@@ -251,15 +258,16 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         if depth >= DEPTH:  # deep enough: keep the ways that need nothing more than things to carry
             plain = [h for h in hows if all(q.whats[b.what].key[0] == "have" for b in needs_of(h))]
             hows = plain or hows[:1]
-        hows = sorted(hows, key=lambda h: (h.root > 0, len(needs_of(h)), h.dc, h.id))
+        hows = sorted(hows, key=lambda h: (h.act.verb != "finish", h.root > 0, len(needs_of(h)), h.dc, h.id))  # a work's finish first
         seen = set()
         for h in hows:
-            if h.text in seen or (not h.root and not choice and len(node.ways) >= WAYS):
+            if h.text in seen or (not h.root and not choice and w.key[0] != "part" and len(node.ways) >= WAYS):
                 continue
             seen.add(h.text)
             text = h.text if choice else it(h.text, h.act.target if h.act.target.startswith("the ") or wid != q.root else place)
             way = Way(text, h.stat, dc=_dc(h.dc) + (GOAL_HARDER if wid == q.root else 0), root=h.root,
-                      pos=h.act.pos if w.key[0] in ("cause", "clue") else None)
+                      pos=h.act.pos if w.key[0] in ("cause", "clue", "part") else None,
+                      cost=(int(h.act.ref), int(h.act.target)) if h.act.verb == "pay" and h.act.ref != "" else None)
             for b in needs_of(h):
                 if depth >= DEPTH and q.whats[b.what].key[0] != "have":
                     continue
@@ -268,7 +276,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
                     way.needs.append(child)
                     way.reasons.append(_first(b.text))
             node.ways.append(way)
-        if node.ways and not node.cause and not node.clue and not choice and \
+        if node.ways and not node.cause and not node.clue and not choice and not node.part and node.ways[0].stat and \
                 not any(nodes[c].choice for c in node.ways[0].needs):  # no trying anyway what you must choose first
             first = node.ways[0]
             node.ways.append(Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, dc=first.dc + ANYWAY, anyway=True))
@@ -411,7 +419,7 @@ class SagaPlay:
         """Where a step can be tried: its place, or for a cause the places of its open ways."""
         if node.id == self.saga.goal:
             twists.tick(self)
-        if node.clue:  # M24: each way to find it out is where it is
+        if node.clue or node.part:  # M24, M25: each way to find it out, or to get it done, is where it is
             return [w.pos for i, w in enumerate(node.ways) if w.pos is not None and not self.way_closed(node, i)]
         if node.cause:  # only where you could try now: what lies beyond the first open question, you do not know yet
             return [w.pos for i, w in enumerate(node.ways) if w.pos is not None and not self.way_closed(node, i)
@@ -456,7 +464,11 @@ class SagaPlay:
 
         b, why = 0, []
         if way.anyway:
-            return True, 0, ""
+            b, why_ = works.bonus(self, node)  # M25: a work tried with parts missing
+            return True, b, why_
+        if way.cost:  # M25: paid, not rolled
+            ok, what = works.payable(self, scene, way)
+            return (True, 0, "") if ok else (False, 0, f"first: {what} in your purse")
         if any(self.saga.nodes[c].key[0] == "charge" for c in way.needs) and not twists.charge_ok(self) and \
                 any(self.done(self.saga.nodes[c]) for c in way.needs if self.saga.nodes[c].key[0] == "charge"):
             return False, 0, "first: what was in your care is lost"
@@ -485,6 +497,11 @@ class SagaPlay:
         if node.key[0] in ("lair", "past") and f"signs:{node.key[1]}" in scene.state.knowledge:
             b += 2
             why.append("you know its signs")
+        wb, wwhy = works.bonus(self, node)  # M25: the parts of the work, done well or in haste
+        if wb or wwhy:
+            b += wb
+            if wwhy:
+                why.append(wwhy)
         if node.id == self.saga.goal and not way.root and self.known_causes():
             b += self.known_causes()
             why.append("you know why")
@@ -500,6 +517,8 @@ class SagaPlay:
         """What a failure would cost, in words."""
         if node.choice:
             return inquiry.stake(self, node, i)
+        if node.ways[i].cost:
+            return "no roll: it costs what it costs"
         if self.critical(node, i):
             return "critical: if it fails, there is no way left to your goal"
         left = [j for j in range(len(node.ways)) if j != i and not self.way_closed(node, j)]
@@ -541,7 +560,7 @@ class SagaPlay:
             if n.material:
                 out.append(f"  {n.text}{why}.{n.sources}")
             else:
-                ways = "; ".join(f"{self.way_label(n, i)} [{f'{w.stat}, {difficulty(w.dc)}' if w.stat else 'your choice'}]" for i, w in enumerate(n.ways)
+                ways = "; ".join(f"{self.way_label(n, i)} [{f'{w.stat}, {difficulty(w.dc)}' if w.stat else 'paid' if w.cost else 'your choice'}]" for i, w in enumerate(n.ways)
                                  if not w.anyway and not self.way_closed(n, i))
                 where = f" ({scene.where_text(n.pos)})" if scene is not None and n.pos else ""
                 out.append(f"  {n.text}{why}{where}{'' if n.text.endswith('?') and not why else '.'} Ways: {ways}.")
@@ -562,6 +581,8 @@ class SagaPlay:
                 return lines
             if node.clue:  # M24
                 return lines + inquiry.learnt(self, node, scene)
+            if node.part:  # M25: how well it was done is kept
+                lines += works.done_part(self, node, d)
             if nid == self.saga.goal and node.ways[way].root:
                 st.saga_root = node.ways[way].root
             if node.key[0] == "charge":  # M23: in your care from now on

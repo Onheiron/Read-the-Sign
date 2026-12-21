@@ -6,7 +6,7 @@ the quest from the saga, the avatar from the character sheet, the log from what 
 
 from __future__ import annotations
 
-from . import climate, items, marks, mind, twists
+from . import climate, items, marks, mind, twists, works
 from .hud import Panel
 from .ui.frame import Frame, Line, fit, wrap
 
@@ -248,7 +248,9 @@ def quest_rows(ws, width: int) -> list[Row]:
             crit = not closed and sg.critical(n, i)
             dc = sg.dc(n, w)
             note: Row = [(f"{w.stat} · ", "d"), (difficulty(dc), {"easy": "g", "fair": "", "hard": "a", "very hard": "Mk"}[difficulty(dc)])]
-            if not w.stat:  # M24: a choice, not a roll
+            if w.cost:  # M25: paid, not rolled
+                note = [("paid · " + works.payable(sg, ws, w)[1], "t")]
+            elif not w.stat:  # M24: a choice, not a roll
                 note = [("your choice", "t")]
             note += [(" · ", "d"), ("⚠ critical", "a")] if crit else [(" · minor", "d")] if not closed else [(" · closed", "Mk")]
             branch = cont + ("└─ " if last else "├─ ")

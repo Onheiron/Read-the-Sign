@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import math
 
-from . import inquiry, marks, perils, rng, troubles, twists
+from . import inquiry, marks, perils, rng, troubles, twists, works
 
 DAYS = 8  # the trouble grows every so many days
 STAGES = 3
@@ -66,6 +66,7 @@ GROWS.update(troubles.GROWS)  # Carlo (2026-12-19): the troubles of troubles.py
 GROWS.update(perils.GROWS)
 GROWS.update(twists.GROWS)  # M23
 GROWS.update(inquiry.GROWS)  # M24
+GROWS.update(works.GROWS)  # M25
 GROW_ANY = ["Things are worse at {place}.", "They have stopped hoping at {place}.", "{place} cannot hold out much longer."]
 
 
@@ -115,6 +116,8 @@ def record(rec, state, world) -> list[str]:
         burned = _war(world, int(rest[0]), int(rest[1]))
         if burned is not None:
             out.append({"kind": "burned", "pos": list(burned[0].pos), "by": burned[1]})
+    if won and s.get("built"):  # M25: a work finished stays on the land
+        out.append({"kind": "built", "pos": list(s["built"]["pos"]), "what": s["built"]["what"]})
     news = []
     for ch in out:
         if not any(c["kind"] == ch["kind"] and c["pos"] == ch["pos"] for c in rec.changes):
@@ -151,6 +154,8 @@ def tell(world, ch: dict) -> str:
     if kind == "rebuilt":
         s = _settlement(world, pos)
         return f"{place} is lived in again: the {_people_name(world, s.culture if s else None)} came back to it."
+    if kind == "built":
+        return f"{marks.cap(ch.get('what', 'a new work'))} stands {'at ' + place if lm is not None else 'where you raised it'} now, raised with your ship's help."
     if kind == "drained":
         return f"The marsh by {place} is drained: there are fields where the mud was."
     if kind == "mired":
@@ -215,6 +220,8 @@ def apply(world, changes: list[dict]):
                         world.biome[y][x] = "grassland"
                     elif kind == "mired" and b in ("grassland", "forest", "savanna") and (x, y) not in world.landmarks:
                         world.biome[y][x] = "swamp"
+        elif kind == "built" and lm is not None:  # M25: the work stands, and the place says so
+            lm.story += f" {marks.cap(ch.get('what', 'a new work'))} stands there, raised with help from the sky."
         elif kind == "unbridged":
             world.roads.discard(pos)
             world.camps.discard(pos)

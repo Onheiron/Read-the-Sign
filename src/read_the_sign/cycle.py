@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, deeds, ecology, eras, inquiry, items, marks, moods, perils, rng, transport, troubles, twists
+from . import clock, deeds, ecology, eras, inquiry, items, marks, moods, perils, rng, transport, troubles, twists, works
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -1248,6 +1248,7 @@ NODE_KIND.update(troubles.NODE_KIND)  # Carlo (2026-12-19): the troubles of trou
 NODE_KIND.update(perils.NODE_KIND)
 NODE_KIND.update(twists.NODE_KIND)  # M23
 NODE_KIND.update(inquiry.NODE_KIND)  # M24
+NODE_KIND.update(works.NODE_KIND)  # M25
 
 
 def _step2(scene, enc: Encounter):
@@ -1274,6 +1275,10 @@ def challenge(scene, node) -> Encounter:
                        "It has grown as bad as it can be."][changes.pressure(st)]
     if goal:  # M23: the days left, the one in your care, the target, the front
         text += "".join(" " + x for x in twists.status(play, scene))
+    elif node.part:  # M25: the work as it stands
+        from . import works
+
+        text += "".join(" " + x for x in works.status(play, scene))
     elif node.choice or node.clue:  # M24: what you know before you choose
         from . import inquiry
 
@@ -1313,6 +1318,9 @@ def challenge(scene, node) -> Encounter:
                 scene._note(line)
             scene._saga_check()
 
+        if way.cost:  # M25: paid, not rolled
+            opts.append(_pay(scene, play, node, i, way))
+            continue
         if not way.stat:  # M24: a choice, not a roll
             opts.append(_decide(scene, play, node, i, way))
             continue
@@ -1344,6 +1352,22 @@ def _decide(scene, play, node, i: int, way) -> Option:
 
     label = way.text if node.key[0] == "culprit" else f"{marks.cap(node.text)}: {marks.uncap(way.text)}"
     return Option(f"{label} ({play.stake(node, i)})", None, decide)
+
+
+def _pay(scene, play, node, i: int, way) -> Option:
+    """M25: a way that costs money, paid and done (no roll)."""
+    from . import works
+
+    _ok, what = works.payable(play, scene, way)
+
+    def go(_d: int):
+        scene.state.turn += 1
+        for line in works.pay(play, node, i, scene):
+            scene.write(line)
+            scene._note(line)
+        scene._saga_check()
+
+    return Option(f"{way.text} ({what}, no roll)", None, go)
 
 
 def difficulty_word(dc: int) -> str:
