@@ -114,6 +114,7 @@ def test_the_trouble_grows_while_you_walk():
     way = goal.ways[0]
     assert play.dc(goal, way) == way.dc
     ws.state.turn = 24 * changes.DAYS * 2 + 3
+    ws.state.twist["start"] = ws.state.turn  # a quest with a deadline would be lost by now (twists.py)
     assert changes.pressure(ws.state) == 2 and play.dc(goal, way) == way.dc + 2
     said = changes.grows(play, ws.state)
     assert len(said) == 2 and all(s.startswith("Word on the road") for s in said)
