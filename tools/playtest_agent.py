@@ -67,7 +67,9 @@ def read(_p):
         chal=[l for l in labels for n in (sc.back.saga.here(tuple(st.pos)) if getattr(sc.back,"saga",None) else []) if l==P(n.text)]
         paid=[l for l in labels if "no roll)" in l]
         choices=[l for l in labels if "(a choice:" in l]
-        if paid and not step1: pick=paid[0]  # M25: pay what a step costs when the purse holds it
+        waits=[l for l in labels if l.startswith("Wait here until")]
+        if paid and not step1: pick=paid[0]
+        elif waits and not step1 and not rated and st.food>4: pick=waits[0]  # M26: wait for the hour when nothing else can be tried  # M25: pay what a step costs when the purse holds it
         elif choices and not step1:  # M24: name who the clues point to, else one not cleared; else any side
             board=" ".join(inquiry.board(sc.back.saga)) if getattr(sc.back,"saga",None) else ""
             pointed=[l for l in choices if any(f"{n}: the trace points" in board for n in [l.split(",")[0].removeprefix("Accuse ")])]

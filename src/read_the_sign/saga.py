@@ -19,7 +19,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from . import folk, inquiry, marks, questgen, rng, twists, works
+from . import folk, inquiry, marks, questgen, rng, timing, twists, works
 from .fauna import Species
 from .world import World
 
@@ -121,6 +121,8 @@ class Way:
     root: int = 0  # a way at the root of the problem: 1 + the index of its cause (causes.py); hidden until that is known
     pos: tuple[int, int] | None = None  # a cause's ways are each where they are (a person's town, the signs)
     cost: tuple | None = None  # M25: a way that is paid, not rolled: (people, units)
+    when: str = ""  # M26: only at an hour or in a season (timing.py)
+    ripen: int = 0  # M26: done now, known in so many days
 
 
 @dataclass
@@ -267,7 +269,8 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             text = h.text if choice else it(h.text, h.act.target if h.act.target.startswith("the ") or wid != q.root else place)
             way = Way(text, h.stat, dc=_dc(h.dc) + (GOAL_HARDER if wid == q.root else 0), root=h.root,
                       pos=h.act.pos if w.key[0] in ("cause", "clue", "part") else None,
-                      cost=(int(h.act.ref), int(h.act.target)) if h.act.verb == "pay" and h.act.ref != "" else None)
+                      cost=(int(h.act.ref), int(h.act.target)) if h.act.verb == "pay" and h.act.ref != "" else None,
+                      when=getattr(h, "when", ""), ripen=getattr(h, "ripen", 0))
             for b in needs_of(h):
                 if depth >= DEPTH and q.whats[b.what].key[0] != "have":
                     continue
@@ -276,7 +279,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
                     way.needs.append(child)
                     way.reasons.append(_first(b.text))
             node.ways.append(way)
-        if node.ways and not node.cause and not node.clue and not choice and not node.part and node.ways[0].stat and \
+        if node.ways and not node.cause and not node.clue and not choice and not node.part and node.key[0] != "stop" and node.ways[0].stat and \
                 not any(nodes[c].choice for c in node.ways[0].needs):  # no trying anyway what you must choose first
             first = node.ways[0]
             node.ways.append(Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, dc=first.dc + ANYWAY, anyway=True))
@@ -469,6 +472,9 @@ class SagaPlay:
         if way.cost:  # M25: paid, not rolled
             ok, what = works.payable(self, scene, way)
             return (True, 0, "") if ok else (False, 0, f"first: {what} in your purse")
+        left = timing.pending(self, node) if way.ripen else None
+        if left is not None:  # M26: what you began has to take first
+            return False, 0, f"what you began must take first: in about {timing.span(left)}"
         if any(self.saga.nodes[c].key[0] == "charge" for c in way.needs) and not twists.charge_ok(self) and \
                 any(self.done(self.saga.nodes[c]) for c in way.needs if self.saga.nodes[c].key[0] == "charge"):
             return False, 0, "first: what was in your care is lost"
@@ -497,6 +503,8 @@ class SagaPlay:
         if node.key[0] in ("lair", "past") and f"signs:{node.key[1]}" in scene.state.knowledge:
             b += 2
             why.append("you know its signs")
+        if way.when and not timing.now(scene, way.when):  # M26: its hour has not come
+            return False, 0, timing.wait_text(scene, way.when)
         wb, wwhy = works.bonus(self, node)  # M25: the parts of the work, done well or in haste
         if wb or wwhy:
             b += wb
@@ -574,6 +582,8 @@ class SagaPlay:
         node = self.saga.nodes[nid]
         st = scene.state
         lines: list[str] = []
+        if d >= 2 and node.ways[way].ripen and timing.pending(self, node) is None:  # M26: a slow way: it takes in days
+            return timing.plant(self, node, node.ways[way], scene)
         if d >= 2:
             st.saga_cleared.append(nid)
             if node.cause:

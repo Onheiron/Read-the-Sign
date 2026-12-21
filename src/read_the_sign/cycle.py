@@ -27,7 +27,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from . import clock, deeds, ecology, eras, inquiry, items, marks, moods, perils, rng, transport, troubles, twists, works
+from . import clock, deeds, ecology, eras, inquiry, items, marks, moods, perils, rng, timing, transport, troubles, twists, works
 from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
@@ -336,7 +336,8 @@ class EncounterScene(Scene):
                 self.back.queue_find(source, f"solve:{self.state.turn}:{self.enc.title}:{o.label}", intro, d - 2)
             body = getattr(self.back, "_body", None)
             if body is not None and getattr(self.back, "survive", False) and not self.state.over:
-                nxt = body(max(0, self.state.turn - before)) or nxt  # hours spent solving cost food and energy too
+                waited, self.back._waited = getattr(self.back, "_waited", 0), 0  # M26: hours waited were counted as they went
+                nxt = body(max(0, self.state.turn - before - waited)) or nxt  # hours spent solving cost food and energy too
             return nxt if nxt is not None else self.back.resume()
 
         return run
@@ -1249,6 +1250,7 @@ NODE_KIND.update(perils.NODE_KIND)
 NODE_KIND.update(twists.NODE_KIND)  # M23
 NODE_KIND.update(inquiry.NODE_KIND)  # M24
 NODE_KIND.update(works.NODE_KIND)  # M25
+NODE_KIND.update(timing.NODE_KIND)  # M26
 
 
 def _step2(scene, enc: Encounter):
@@ -1287,6 +1289,7 @@ def challenge(scene, node) -> Encounter:
     waiting: list[str] = []
     elsewhere: list[str] = []
     chosen: set[int] = set()
+    waits: set[str] = set()
     for i, way in enumerate(node.ways):
         if play.way_closed(node, i):
             continue
@@ -1309,6 +1312,11 @@ def challenge(scene, node) -> Encounter:
                     opts += [o for o in challenge(scene, need).options if not o.idle]
             if offered:
                 continue
+            if way.when and why.startswith("only ") and way.when not in waits:  # M26: its hour can be waited for here
+                h = timing.until(scene, way.when)
+                if h is not None and h <= 24 * 30:
+                    waits.add(way.when)
+                    opts.append(_wait(scene, node, way.when, h))
             line = f"{marks.cap(play.way_label(node, i))}: {why}."
             if line not in waiting:  # two ways at the root wait on the same question
                 waiting.append(line)
@@ -1342,6 +1350,18 @@ def challenge(scene, node) -> Encounter:
         text += " There is nothing you can try here yet."
     opts.append(Option("Leave it for now", None, lambda d: None, idle=True))
     return Encounter(title, text.strip(), opts, kind=kind, people=people)
+
+
+def _wait(scene, node, when: str, hours: int) -> Option:
+    """M26: stay where you are until the hour comes, then try it."""
+    def wait(_d: int):
+        for line in timing.wait(scene, hours):
+            scene.write(line)
+        if scene.state.over or scene.state.food <= 0:
+            return None
+        return EncounterScene(scene.state, scene.write, scene, challenge(scene, node))
+
+    return Option(f"Wait here until {timing.words(when)} (about {timing.span(hours)})", None, wait)
 
 
 def _decide(scene, play, node, i: int, way) -> Option:

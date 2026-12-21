@@ -27,6 +27,7 @@ from . import (
     saga,
     survival,
     tech,
+    timing,
     transport,
     twists,
     works,
@@ -991,6 +992,9 @@ class WorldScene(Scene):
         """After an event of the saga: the goal reached, or no way left."""
         if self.saga is not None and not self.state.over:
             pr = self.saga.saga.problem
+            for line in timing.tick(self.saga, self):  # M26: what you began has taken
+                self.write(line)
+                self._note(line)
             if self.saga.won():
                 self.write("")
                 self.write("== THE END ==")
@@ -1045,7 +1049,7 @@ class WorldScene(Scene):
             pos = next((list(f.act.pos) for f in pr.fixes if f.act.pos is not None), None)  # where it was (changes.py)
             self.state.settled = {"key": "|".join(map(str, pr.key)), "news": news, "also": ["|".join(k) for k in (also or [])],
                                   "people": people, "pos": pos,
-                                  "chose": list(self.state.twist.get("after", [])),  # M24: what your choices left
+                                  "chose": list(self.state.twist.get("after", [])) + (timing.leftover(self.saga) if self.saga is not None else []),  # M24: what your choices left
                                   "built": works.built(self.saga) if self.saga is not None else None}  # M25: the work that stands
 
     # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------

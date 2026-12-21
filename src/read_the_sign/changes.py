@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import math
 
-from . import inquiry, marks, perils, rng, troubles, twists, works
+from . import inquiry, marks, perils, rng, timing, troubles, twists, works
 
 DAYS = 8  # the trouble grows every so many days
 STAGES = 3
@@ -67,6 +67,7 @@ GROWS.update(perils.GROWS)
 GROWS.update(twists.GROWS)  # M23
 GROWS.update(inquiry.GROWS)  # M24
 GROWS.update(works.GROWS)  # M25
+GROWS.update(timing.GROWS)  # M26
 GROW_ANY = ["Things are worse at {place}.", "They have stopped hoping at {place}.", "{place} cannot hold out much longer."]
 
 
