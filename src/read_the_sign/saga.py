@@ -257,7 +257,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             if h.text in seen or (not h.root and not choice and len(node.ways) >= WAYS):
                 continue
             seen.add(h.text)
-            text = it(h.text, h.act.target if h.act.target.startswith("the ") or wid != q.root else place)
+            text = h.text if choice else it(h.text, h.act.target if h.act.target.startswith("the ") or wid != q.root else place)
             way = Way(text, h.stat, dc=_dc(h.dc) + (GOAL_HARDER if wid == q.root else 0), root=h.root,
                       pos=h.act.pos if w.key[0] in ("cause", "clue") else None)
             for b in needs_of(h):

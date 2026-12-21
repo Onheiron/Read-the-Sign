@@ -378,17 +378,24 @@ def begin(play) -> None:
         st.twist = {}
     if of(play) and "start" not in st.twist:
         st.twist["start"] = st.turn
-        ch = of(play).get("charge")
-        if ch and isinstance(getattr(st, "knowledge", None), list):  # who brings you the trouble tells you where to go first
-            at = tuple(ch["at"])
-            if at in play.world.landmarks:  # a town, a ruin: they show you the way
-                key = f"gossip:{at[0]},{at[1]}"
-                if key not in st.knowledge:
-                    st.knowledge.append(key)
-            else:  # out on the land: which way, not where
-                from . import mind
+        for ch in (of(play).get("charge"), of(play).get("choice")):  # M24: where the choice is to be made, too
+            _show_way(play, ch)
 
-                mind.hear(st, at, tuple(st.pos) if st.pos else tuple(play.world.start))
+
+def _show_way(play, ch) -> None:
+    """Who brings you the trouble tells you where to go first: the way to a town or a ruin, which way to a place on the land."""
+    st = play.state
+    if not ch or not isinstance(getattr(st, "knowledge", None), list):
+        return
+    at = tuple(ch["at"])
+    if at in play.world.landmarks:
+        key = f"gossip:{at[0]},{at[1]}"
+        if key not in st.knowledge:
+            st.knowledge.append(key)
+    else:
+        from . import mind
+
+        mind.hear(st, at, tuple(st.pos) if st.pos else tuple(play.world.start))
 
 
 def _elapsed(play) -> float:
