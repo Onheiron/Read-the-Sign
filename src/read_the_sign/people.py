@@ -56,9 +56,9 @@ GROWS = {
     "homecoming": ["{thing} is said to be failing.", "{thing} has stopped asking after {place}."],
     "truce": ["Another herder of {place} was found dead at the bounds.", "Both sides are buying blades."],
     "defend": ["The elders of {place} have set the day.", "The kin of the accused are being shunned."],
-    "spy": ["The {Q} knew where the {P} would be, again.", "The {P} of {place} whisper behind closed doors."],
+    "spy": ["Their enemies knew where the {P} would be, again.", "The {P} of {place} whisper behind closed doors."],
     "masked": ["{thing} was moved to a deeper cell.", "Word is that {thing} will be sold on."],
-    "contact": ["Others have been seen going toward the {Q}.", "The {Q} have been seen with weapons drawn at their bounds."],
+    "contact": ["Others have been seen going toward {place}.", "Those of {place} have been seen with weapons drawn at their bounds."],
 }
 FAMILY = {"seal": "ways", "homecoming": "ways", "truce": "ways", "defend": "ways", "spy": "ways", "masked": "ways", "contact": "ways"}
 TAGS = {  # titles.TAGS

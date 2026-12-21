@@ -33,6 +33,9 @@ def test_every_kind_is_known_everywhere():
     for kind, (tag, *_rest) in people.STORIES.items():
         assert kind in questgen.STORIES and kind in cycle.NODE_KIND and kind in causes.FAMILY and tag in titles.TAGS
     assert set(people.ESCALATE) <= set(deeds.ESCALATE) and set(people.GROWS) <= set(changes.GROWS)
+    for lines in people.GROWS.values():
+        for line in lines:
+            line.format(place="X", P="Y", thing="it")
 
 
 AT = {"defend": (7300, 0, 0, 3), "seal": (7300, 0, 0, 9), "truce": (7300, 3, 1, 37), "masked": (7309, 1, 1, 6)}  # where each is drawn
