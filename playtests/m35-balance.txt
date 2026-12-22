@@ -1,0 +1,2851 @@
+24 runs, 3000 steps each; transcripts in /tmp/claude-0/s/840037405999/scratchpad/bal4
+Endings: dead 11, failed 6, unfinished 3, won 3, faded 1
+Dead on day: [2, 5, 8, 10, 14, 16, 24, 27, 28, 44, 55]  (median 16, within 10 days: 4)
+Killed by: fight (Smell epic failure) 2, hunger (Smell epic failure) 2, hunger (no roll) 1, other (Agility failure) 1, other (no roll) 1, other (Smell neutral) 1, hunger (Smell failure) 1, poison (no roll) 1, other (Empathy epic failure) 1
+Quest steps done: [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 5, 6, 7]  (mean 2.1)
+Days played: mean 22.0
+
+[exited with code 0]
+
+=== A won run: site 690272:2:3, event 675660 (Gambler of Tysnupy, day 16) ===
+READ THE SIGN
+Planet seed 5688851567384839791, event seed 675660.
+
+== CRADLE ==
+[Above Qyofeis, on Vuopuo]
+Your ship hangs in orbit above Qyofeis, on the planet Vuopuo.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Ufoo are small and springy, with smooth deep green skin and slit nostrils that flare and taste the air. They are keen-nosed, quick and warm to strangers, but dull of hearing and loud.
+- The Noovao are squat and barrel-bodied, with a hard bone-white shell on the back and a broad chest. They are tireless, quick to sense danger and clever with their hands, but short-sighted and dull of smell.
+  1. Become one of the Ufoo
+  2. Become one of the Noovao
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Qyofeis, on Vuopuo]
+You will walk among the Ufoo. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Roso: fast as a thrown stone, loud in everything, able to smell rain a day away and timid
+  2. Nasqix: loud in everything, half deaf, never forgetting a face or a word and reading hearts like faces
+  3. Fayqi: able to smell rain a day away, deaf to other tongues, with a voice that fills a hall and heavy-shouldered
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Qyofeis:
+  Sun: Khobarkhu, amber.
+  Thupob, ember-red, circles Khobarkhu every 9 days: the two rise and set almost together, one a little ahead of the other.
+  A day lasts 18 hours; a year, 15 days. The seasons are moderate.
+  Gravity 1.0, close to what you know. The air is thin; the sky is dark blue, almost black.
+
+== MOVE ==
+The lander drops out of orbit toward Qyofeis.
+You carry a ration pack from the ship. It will not last long.
+A rich Ufoo of Tysnupy bets that nobody can bring back the bell-rope of Khudaunau from the far end of the land in time.
+Nasa, the alderman of Tysnupy finds you.
+A rich Ufoo of Tysnupy has bet the town that nobody can fetch the bell-rope of Khudaunau and be back before the moon turns.
+New goal: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+⧗ 31 days left, before the moon turns.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 31 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners. Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Learn the Noovao tongue, to speak to the Noovao in their tongue. Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Hoavuzoo for days [Hearing, fair].
+  Find something quick to burn, to bring the Noovao a gift. Word is that you could gather indigo frost-fern spines in the badlands, or gather purple button-fungi tips in the hills; anything like it will do.
+  Find out about the ford, to take the old short way the elders speak of. Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town. Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts. Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+The lander's scanner picks up more:
+  The town of Khudaunau to the southeast has to do with the way on; you do not know how far.
+  The town of Hoavuzoo to the southeast has to do with the way on; you do not know how far.
+  A place in the jungle to the southeast has to do with the way on; you do not know how far.
+  The town of Tysnupy to the north has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a dark blue, almost black sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, good odds]
+  2. Fly it down by hand [Agility, good odds]
+  3. Leave it to the autopilot [Luck, good odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 11: success)
+You bring it down soft as a leaf.
+
+== LOOT ==
+[Find: uncommon]
+You go through the lander's stores before you set out. You find Tool: plain bedroll (+3 energy when sleeping outdoors), Supply: plain travel rations (+6 food, 2 left) and Supply: plain bitter tonic (+5 energy, 1 left). Take one thing, or nothing.
+  1. Take: [uncommon] Tool: plain bedroll (+3 energy when sleeping outdoors)
+  2. Take: [uncommon] Supply: plain travel rations (+6 food, 2 left)
+  3. Take: [uncommon] Supply: plain bitter tonic (+5 energy, 1 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the plain bedroll.
+
+== CHOOSE ==
+[Day 1, hour 6 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 60 days left]
+You wade through tos fungi. Here and there you see chusi cacti. The amber sun Khobarkhu and the ember-red sun Thupob are up in the dark blue, almost black sky, and every shape casts 2 shadows. It is spring. The tos fungi hang limp in the heat. The air smells of wet chalk, and all around there is a low hum that never stops. An iron post stands in the grassland, its wire long gone. Close by, a plain of sup moss spreads to the north, the east and the west, a stretch of red dust spreads to the northeast and the northwest, and fiyxei sponges stretch to the south. Also, more tos fungi spread to the southeast and the west, and black glassy hills rise to the southwest. A little further, black glassy badlands spread to the northeast.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 31 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Learn the Noovao tongue, to speak to the Noovao in their tongue (somewhere to the southeast; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Hoavuzoo for days [Hearing, fair].
+  Find something quick to burn, to bring the Noovao a gift. Word is that you could gather indigo frost-fern spines in the badlands, or gather purple button-fungi tips in the hills; anything like it will do.
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ↙ Reach the hills (about 8h)
+  2. → Walk into the sup moss (about 5h)
+  3. ↑ Walk into the sup moss (about 5h)
+  4. ↓ Enter the fiyxei sponges (about 7h)
+  5. ↗ Walk into the afio bushes (about 6h)
+  6. ← Walk into the sup moss (about 7h)
+  7. ↗ Walk into the fyatux cacti (about 7h)
+  8. ↖ Walk into the afio bushes (about 11h)
+  9. ↘ Go deeper into the tos fungi (about 7h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the tos fungi]
+How do you go to the tos fungi?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the tos fungi (walk).
+    0:00  East, across the grassland (1h 48m). You see tos fungi in bloom, chyx clover, chusi cacti in bloom, qyspou bushes.
+    1:48  Southeast, across the grassland (2h 33m).
+    4:21  You reach the tos fungi. In all, 4h 21m. You had thought it would take about 7h.
+[Day 1, hour 10 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 60 days left]
+Tos fungi cover the ground around you. Between them grow chusi cacti. The amber sun Khobarkhu is a smear behind the clouds. Far to the north, the chimneys of Tysnupy smudge the sky with smoke. Nearby, a blue lake lies to the east and the southwest, sup moss spread to the north and the west, and fiyxei sponges spread to the southeast and the southwest. Also, more tos fungi stretch to the southeast and the west. A short walk away, yixo grass stretch to the east, a stretch of red dust lies to the north, and black glassy badlands stretch to the north. Also, black glassy hills rise to the west, a railway beside the road leads away to the east, and a weathered signpost stands to the northeast.
+
+== SOLVE ==
+[Tos fungi]
+What do you do here?
+  1. Gather chusi cacti
+  2. Gather tos fungi
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The chusi cacti]
+You look the chusi cacti over: what could they be good for?
+  1. Pick them with care (3h) [Perception, good odds]
+  2. Strip what you can, fast (3h) [Agility, good odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 20: epic success)
+The chusi cacti are in bloom, and their scent clings to your hands.
+You pack the chusi cacti tips: nutritious 9, waterproof 6, bitter 6.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5), Food: bundle of tos fungi (+8 food, unknown) and Material: chusi cacti tips (nutritious 8, waterproof 5, bitter 5, resonant 5, oily 4). Take one thing, or nothing.
+  1. Take: [rare] Material: chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  2. Take: [uncommon] Food: bundle of tos fungi (+8 food, unknown)
+  3. Take: [uncommon] Material: chusi cacti tips (nutritious 8, waterproof 5, bitter 5, resonant 5, oily 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the chusi cacti tips.
+
+== CHOOSE ==
+[Day 1, hour 13 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 60 days left]
+Around you, nothing has changed. The amber sun Khobarkhu is setting, and the dark blue, almost black sky burns at the edges.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 31 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast of the tos fungi; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Learn the Noovao tongue, to speak to the Noovao in their tongue (somewhere to the southeast of the tos fungi; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Hoavuzoo for days [Hearing, fair].
+  Find something quick to burn, to bring the Noovao a gift. Word is that you could gather indigo frost-fern spines in the badlands, or gather purple button-fungi tips in the hills; anything like it will do.
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ↖ Go back to the tos fungi (about 4h)
+  2. ↗ Go to the signpost (about 8h)
+  3. → Go to the road (about 7h)
+  4. ← Reach the hills (about 8h)
+  5. ↑ Walk into the sup moss (about 4h)
+  6. ↙ Enter the fiyxei sponges (about 7h)
+  7. → Walk into the yixo grass (about 6h)
+  8. ↑ Walk into the afio bushes (about 6h)
+  9. ↑ Walk into the fyatux cacti (about 8h)
+  10. ↘ Go deeper into the tos fungi (about 3.5h)
+  11. ↓ Walk on that way (about 5h)
+  12. ⟲ Look around again (1h, 1 attention, 6 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the signpost]
+How do you go to the signpost?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the signpost (hunt).
+    0:00  East, across the grassland (1h 48m). You see a six-legged colossus, tos fungi in bloom, chyx clover, choy bushes, qyspou bushes.
+    1:48  You stop: you see game near the way and go after it. In all, 1h 48m.
+[Day 1, hour 15 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 60 days left]
+You feel your way through tos fungi in the dark. It is a black night, without a moon. The tos fungi have folded shut for the night. Close by, a faypei is nibbling at the ground to the south, yixo grass spread to the east, and sup moss spread to the north. Also, fiyxei sponges spread to the south, and more tos fungi stretch to the southeast.
+
+== SOLVE ==
+[The faypei]
+The faypei has not seen you yet.
+  1. Stalk it (3h) [Stealth, it sees little in the dark, even odds]
+  2. Run it down (3h) [Agility, it sees little in the dark, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 4: neutral)
+You bring down the faypei.
+
+== LOOT ==
+[Find: rare]
+What is left of the faypei. You find Discovery: whether the tos fungi are safe to eat, Food: bundle of faypei meat (+18 food) and Material: six-legged colossus meat (nutritious 6). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the tos fungi are safe to eat
+  2. Take: [uncommon] Food: bundle of faypei meat (+18 food)
+  3. Take: [uncommon] Material: six-legged colossus meat (nutritious 6)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the bundle of faypei meat.
+
+== CHOOSE ==
+[Day 2, hour 0 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 31 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast of the tos fungi; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Learn the Noovao tongue, to speak to the Noovao in their tongue (somewhere to the southeast of the tos fungi; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Hoavuzoo for days [Hearing, fair].
+  Find something quick to burn, to bring the Noovao a gift. Word is that you could gather indigo frost-fern spines in the badlands, or gather purple button-fungi tips in the hills; anything like it will do.
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ← Go back to the tos fungi by the way you know (1h)
+  2. → Walk into the yixo grass (about 3h)
+  3. ↑ Walk into the sup moss (about 2.5h)
+  4. ↓ Enter the fiyxei sponges (about 5h)
+  5. ↗ Walk on that way (about 4h)
+  6. ↘ Go deeper into the tos fungi (about 4h)
+  7. ↙ Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the tos fungi]
+How do you go to the tos fungi?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the tos fungi (stroll).
+    0:00  Southeast, across the grassland (3h 19m). You lose sight of anything you know: you are no longer sure where you are. You are getting tired. You see tos fungi in bloom, chyx clover, choy bushes, qyspou bushes. You cross rows of small six-toed prints and nibbled stems and droppings: the ground of faypeis.
+    3:19  Spent, you lie down in the open, rolled in your bedroll, and sleep 7 hours. (7h)
+   10:19  East, across the grassland (2h 20m).
+   12:39  You reach the tos fungi. In all, 12h 39m (5h 39m on foot, 7h resting). You had thought it would take about 5h.
+[Day 2, hour 13 of 18, summer, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 59 days left]
+You wade through tos fungi. Here and there you see choy bushes. The amber sun Khobarkhu is setting, and the dark blue, almost black sky burns at the edges. It is summer. The tos fungi hang limp in the heat. A milestone of cast iron tells the miles to Hoavuzoo. Soot has settled on the tos fungi; your fingers come away black. Close by, a faypei is grazing to the east, a plain of yixo grass lies to the east, and sup moss stretch to the north. Also, more tos fungi stretch to the southeast and the west, and a road with a railway at its side winds to the northeast and the southeast. Beyond that, a caravan of Noovao merchants is moving slowly to the southeast, a stretch of red dust spreads to the northeast, and chix trees spread to the southeast. Also, black glassy hills stand to the east, and a weathered signpost waits to the north.
+
+== SOLVE ==
+[Tos fungi]
+What do you do here?
+  1. Look for food
+  2. Hunt the faypei
+  3. Gather tos fungi
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, good odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 20: epic success)
+Your nose warns you off the tos fungi: poison. You dig instead, and find roots and grubs enough to keep you going.
+(+2 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: tos fungi caps (warm 9, toxic 8, fermentable 7, flammable 6, brittle 5) and Material: tos fungi caps (warm 8, toxic 7, fermentable 6, flammable 5, brittle 4). Take one thing, or nothing.
+  1. Take: [rare] Material: tos fungi caps (warm 9, toxic 8, fermentable 7, flammable 6, brittle 5) - could help to bring the Noovao a gift
+  2. Take: [uncommon] Material: tos fungi caps (warm 8, toxic 7, fermentable 6, flammable 5, brittle 4)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+You take the tos fungi caps.
+
+== CHOOSE ==
+[Day 2, hour 15 of 18, summer, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 59 days left]
+Done: find something quick to burn. The tos fungi caps in your pack will do to bring the Noovao a gift.
+Around you, nothing has changed. Night has fallen; you can barely see. The tos fungi have folded shut for the night.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 30 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast of the tos fungi; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Learn the Noovao tongue, to speak to the Noovao in their tongue (somewhere to the southeast of the tos fungi; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Hoavuzoo for days [Hearing, fair].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the tos fungi, somewhere within 2h of where you think. The last place you were sure of was the tos fungi (southeast of your lander).
+  1. ↖ Go back to the tos fungi (about 4h)
+  2. ↗ Go to the road (about 3.5h)
+  3. → Walk into the yixo grass (about 3.5h)
+  4. ↑ Walk into the sup moss (about 6h)
+  5. ↘ Go deeper into the tos fungi (about 4h)
+  6. ↓ Walk on that way (about 5h)
+  7. ↙ Walk on that way (about 9h)
+  8. ← Go deeper into the tos fungi (about 3.5h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the south (walk).
+    0:00  South, across the grassland (1h 48m). You see a faypei, tos fungi in fruit, chyx clover in bloom, choy bushes in bloom, qyspou bushes in bloom.
+    1:48  South, across the jungle (5h).
+    6:48  You reach the land to the south. In all, 6h 48m. You had thought it would take about 5h.
+[Day 3, hour 4 of 18, summer, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 59 days left]
+You stand among chix trees, hot and dripping. Here and there you see eisos reeds. The ember-red sun Thupob rises, just ahead of Khobarkhu. The amber sun Khobarkhu is rising, and the dark blue, almost black sky burns at the edges. The chix trees hang limp in the heat. An airship hangs over Hoavuzoo, far to the south, its engines a faint drone. Soot has settled on the chix trees; your fingers come away black. You can make out nothing further from here.
+
+== SOLVE ==
+[Chix trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather eisos reeds
+  3. Gather chix trees
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, good odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 13: success)
+Your nose warns you off the chix trees: poison. You dig instead, and find roots and grubs enough to keep you going.
+(+1 food)
+You are getting tired.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: sack of eisos reeds (+18 food, unknown), Material: chix trees leaves (toxic 8, waterproof 7, pigmented 7, buoyant 5, dense 5) and Food: handful of eisos reeds (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of eisos reeds (+18 food, unknown)
+  2. Take: [uncommon] Material: chix trees leaves (toxic 8, waterproof 7, pigmented 7, buoyant 5, dense 5)
+  3. Take: [common] Food: handful of eisos reeds (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the chix trees leaves.
+
+== CHOOSE ==
+[Day 3, hour 6 of 18, summer, hot | Roso | Health 14/14 | Attention 6/6 | fed, tired | 59 days left]
+Around you, nothing has changed. The dark blue, almost black sky is hidden behind cloud. Rain falls, warm and faintly oily.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 30 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast of the tos fungi; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Learn the Noovao tongue, to speak to the Noovao in their tongue (somewhere to the southeast of the tos fungi; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Hoavuzoo for days [Hearing, fair].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the chix trees, somewhere within 2h of where you think. The last place you were sure of was the tos fungi (southeast of your lander).
+  1. ↑ Go back to the tos fungi (about 4h)
+  2. ↗ Walk on that way (about 5h)
+  3. → Walk on that way (about 2h)
+  4. ↘ Walk on that way (about 8h)
+  5. ↓ Walk on that way (about 6h)
+  6. ↙ Walk on that way (about 8h)
+  7. ← Walk on that way (about 7h)
+  8. ↖ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southeast (walk).
+    0:00  East, across the grassland (1h 48m). You see tos fungi in fruit, chyx clover in bloom, qyspou bushes in bloom, choy bushes in bloom. You cross rows of small six-toed prints and nibbled stems and droppings: the ground of faypeis.
+    1:48  Southeast, along the road through the jungle (1h 32m). You know where you are again: the road.
+    3:20  Spent, you lie down under the trees, rolled in your bedroll, and sleep 9 hours. (9h)
+   12:20  South, along the road through the jungle (1h 30m). Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food) You pass a signpost, but its letters mean nothing to you.
+   13:50  You reach the land to the southeast. In all, 13h 50m (4h 50m on foot, 9h resting). You had thought it would take about 8h.
+[Day 4, hour 2 of 18, summer, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 58 days left]
+You feel your way through chix trees in the dark. A sour, coloured mist rolls low over the ground. It is a black night, without a moon. The chix trees have folded shut for the night. You are on a worn road. Far to the south a train goes by in the dark, sparks streaming from its stack. Nearby, a wooden signpost waits to the south.
+
+== SOLVE ==
+[Chix trees]
+What do you do here?
+  1. Learn the Noovao tongue
+  2. Gather chix trees
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Learn the Noovao tongue]
+Their words: pu, zazoo, po... You need it to speak to the Noovao in their tongue.
+  1. Puzzle out their signposts against the places you know (4h, easy, minor) [Memory, good odds]
+  2. Listen in the market of Hoavuzoo for days (4h, fair, minor) [Hearing, even odds]
+  3. Try it anyway: puzzle out their signposts against the places you know (4h, hard, minor) [Memory, even odds]
+  4. Leave it for now
+  5. Save
+  6. Save and quit
+> 1
+(Memory roll 11: neutral)
+You get through, but with nothing to show for it.
+Now you can speak to the Noovao in their tongue at Hoavuzoo.
+
+== LOOT ==
+[Find: common]
+By the side of the way lies something. You find Food: handful of eisos reeds (+5 food, unknown), Money: 2 Duovua notes and Discovery: whether the eisos reeds are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of eisos reeds (+5 food, unknown)
+  2. Take: [common] Money: 2 Duovua notes
+  3. Take: [common] Discovery: whether the eisos reeds are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take 2 Duovua notes.
+
+[Reward: rare]
+You feel something change in you. Choose what you become:
+  1. Gambler (rare) [cursed]: +5 Luck, but -1 Perception
+  2. Light Step (uncommon): +2 Agility
+  3. Scholar (common): +1 Intellect
+  4. Reroll these cards (3 left this run)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You take Gambler.
+
+== CHOOSE ==
+[Day 4, hour 6 of 18, summer, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 58 days left]
+Around you, nothing has changed. The amber sun Khobarkhu and the ember-red sun Thupob are up in the dark blue, almost black sky, and every shape casts 2 shadows. The chix trees hang limp in the heat.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 29 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast of the tos fungi; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ↖ Go back to the chix trees (about 11h)
+  2. ↓ Go to the signpost (about 2h)
+  3. ↑ Walk on that way (about 2h)
+  4. ↗ Walk on that way (about 4h)
+  5. → Walk on that way (about 10h)
+  6. ↘ Walk on that way (about 8h)
+  7. ↙ Walk on that way (about 5h)
+  8. ← Walk on that way (about 8h)
+  9. ↑ Follow the road north by the way you know (1h)
+  10. ↓ Follow the road south (about 2h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southeast (walk).
+    0:00  South, along the road through the jungle (1h 05m). You see chix trees, rysfis trees in fruit, eisos reeds in fruit, tyx grass in fruit.
+    1:05  East, across the jungle (3h 36m).
+    4:41  Southeast, across the jungle (7h 04m). You are getting tired.
+   11:45  You reach the land to the southeast. In all, 11h 45m. You had thought it would take about 8h.
+[Day 5, hour 0 of 18, summer, hot | Roso | Health 14/14 | Attention 6/6 | fed, tired | 58 days left]
+You feel your way through chix trees in the dark. It is a black night, without a moon. The chix trees have folded shut for the night. Furnace-glow lights the clouds from below. You can make out nothing further from here.
+You are exhausted. Every step is an effort.
+
+== SOLVE ==
+[Chix trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather chix trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, good odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 6: neutral)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6) and Material: chix trees leaves (toxic 8, waterproof 7, pigmented 7, buoyant 5, dense 5). Take one thing, or nothing.
+  1. Take: [rare] Material: chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  2. Take: [uncommon] Material: chix trees leaves (toxic 8, waterproof 7, pigmented 7, buoyant 5, dense 5)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+You take the chix trees leaves.
+
+== CHOOSE ==
+[Day 5, hour 2 of 18, summer, hot | Roso | Health 14/14 | Attention 6/4 | fed, exhausted | 58 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 29 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast of the tos fungi; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ↖ Go back to the chix trees by the way you know (5h)
+  2. ↑ Walk on that way (about 7h)
+  3. ↗ Walk on that way (about 5h)
+  4. → Walk on that way (about 8h)
+  5. ↘ Walk on that way (about 12h)
+  6. ↓ Walk on that way (about 8h)
+  7. ↙ Walk on that way (about 9h)
+  8. ← Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southeast (walk).
+    0:00  Southeast, across the jungle (5h 05m). You lose sight of anything you know: you are no longer sure where you are. Your stomach growls. You need to eat soon. On the way you eat some of your rations. (+6 food) You see chix trees, rysfis trees in fruit, tyx grass in fruit, eisos reeds in fruit.
+    5:05  Spent, you lie down under the trees, rolled in your bedroll, and sleep 10 hours. (10h)
+   15:05  Southeast, across the jungle (7h 04m).
+   22:10  You reach the land to the southeast. In all, 22h 10m (12h 10m on foot, 10h resting). You had thought it would take about 12h.
+[Day 6, hour 6 of 18, autumn, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 57 days left]
+Chix trees crowd around you, hot and dripping. Here and there you see tyx grass. A sour, coloured mist rolls low over the ground. The amber sun Khobarkhu and the ember-red sun Thupob are up in the dark blue, almost black sky, and every shape casts 2 shadows. It is autumn. The chix trees hang limp in the heat. A plume of steam crawls along the land to the southwest: a train, heading for Hoavuzoo. Soot has settled on the chix trees; your fingers come away black. You can make out nothing further from here.
+
+== SOLVE ==
+[Chix trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather chix trees
+  3. Gather tyx grass
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 2
+
+== SOLVE ==
+[The chix trees]
+You look the chix trees over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 18: epic success)
+Your pack is full: keep the chix trees leaves, or leave it?
+
+[Your pack is full]
+You found: chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chix trees leaves here
+  2. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  4. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  5. Take it, leave the tos fungi caps (warm 9, toxic 8, fermentable 7, flammable 6, brittle 5)
+  6. Take it, leave the chix trees leaves (toxic 8, waterproof 7, pigmented 7, buoyant 5, dense 5)
+  7. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the chix trees leaves where you found it.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Material: chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6), Material: tyx grass fronds (soft 7, insulating 7, pigmented 7, fibrous 5, absorbent 4) and Discovery: whether the tyx grass are safe to eat. Take one thing, or nothing.
+  1. Take: [epic] Material: chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  2. Take: [rare] Material: tyx grass fronds (soft 7, insulating 7, pigmented 7, fibrous 5, absorbent 4)
+  3. Take: [rare] Discovery: whether the tyx grass are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the chix trees leaves, or leave it?
+
+[Your pack is full]
+You found: chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chix trees leaves here
+  2. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  4. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  5. Take it, leave the tos fungi caps (warm 9, toxic 8, fermentable 7, flammable 6, brittle 5)
+  6. Take it, leave the chix trees leaves (toxic 8, waterproof 7, pigmented 7, buoyant 5, dense 5)
+  7. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the chix trees leaves where you found it.
+
+== CHOOSE ==
+[Day 6, hour 9 of 18, autumn, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 28 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast of the tos fungi; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the chix trees, somewhere within 2h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ↖ Go back to the chix trees (about 7h)
+  2. ↑ Walk on that way (about 4h)
+  3. ↗ Walk on that way (about 8h)
+  4. → Walk on that way (about 8h)
+  5. ↘ Walk on that way (about 8h)
+  6. ↓ Walk on that way (about 3h)
+  7. ↙ Walk on that way (about 5h)
+  8. ← Walk on that way (about 12h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the south (hunt).
+    0:00  South, across the jungle (3h 36m). You are getting tired. You see chix trees, usoi trees, tyx grass, eisos reeds.
+    3:36  South, across the jungle (5h). You are exhausted. Every step is an effort. You see 6 fast flitters.
+    8:36  You reach the land to the south. In all, 8h 36m. You had thought it would take about 3h.
+[Day 7, hour 0 of 18, autumn, hot | Roso | Health 14/14 | Attention 6/4 | fed, exhausted | 56 days left]
+You feel your way through chix trees in the dark. Night has fallen; you can barely see. The chix trees have folded shut for the night. To the southwest the furnaces of Hoavuzoo light the bottoms of the clouds red. Beyond that, nothing catches your eye.
+Your stomach growls. You need to eat soon.
+
+== SOLVE ==
+[Chix trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather chix trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, good odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 18: epic success)
+Nothing that grows here is safe, but you dig, and find roots and grubs enough to keep you going.
+(+2 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6) and Material: chix trees leaves (toxic 8, waterproof 7, pigmented 7, buoyant 5, dense 5). Take one thing, or nothing.
+  1. Take: [rare] Material: chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  2. Take: [uncommon] Material: chix trees leaves (toxic 8, waterproof 7, pigmented 7, buoyant 5, dense 5)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+Your pack is full: keep the chix trees leaves, or leave it?
+
+[Your pack is full]
+You found: chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chix trees leaves here
+  2. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  4. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  5. Take it, leave the tos fungi caps (warm 9, toxic 8, fermentable 7, flammable 6, brittle 5)
+  6. Take it, leave the chix trees leaves (toxic 8, waterproof 7, pigmented 7, buoyant 5, dense 5)
+  7. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the chix trees leaves where you found it.
+
+== CHOOSE ==
+[Day 7, hour 2 of 18, autumn, hot | Roso | Health 13/14 | Attention 6/4 | fed, exhausted | 56 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 27 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast of the tos fungi; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the chix trees, somewhere within 4h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ↑ Go back to the chix trees (about 11h)
+  2. ↗ Walk on that way (about 3.5h)
+  3. → Walk on that way (about 11h)
+  4. ↘ Walk on that way (about 7h)
+  5. ↓ Walk on that way (about 18h)
+  6. ↙ Walk on that way (about 8h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the southeast (rush).
+    0:00  Southeast, across the grassland (1h 47m).
+    1:47  Spent, you lie down in the open, rolled in your bedroll, and sleep 10 hours. (10h)
+   11:47  Southeast, across the hills (3h 13m). On the way you eat the bundle of faypei meat. (+18 food)
+   15:00  You reach the land to the southeast. In all, 15h (5h on foot, 10h resting). You had thought it would take about 5h.
+[Day 7, hour 17 of 18, autumn, warm | Roso | Health 13/14 | Attention 6/6 | fed, rested | 56 days left]
+The tia flowers are dark shapes around you. Night has fallen; you can barely see. The tia flowers have folded shut for the night. Far to the west a train goes by in the dark, sparks streaming from its stack. Around you, a faypei is sniffing the air to the southwest, chix trees spread to the northwest, and a wood of isay towers lies to the south. Also, a plain of chyx clover stretches to the west, and black glassy hills loom to the north and the southeast. Beyond that, a lone black glassy peak stands to the northeast, a lone figure is hurrying along to the west, and siapui moss spread to the southeast. Also, sio grass spread to the southeast, and a railway beside the road runs to the west.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Feed the faypei the tos fungi caps: it eats those
+  2. Hunt the faypei
+  3. Gather tia flowers
+  4. Work on what you carry
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[The faypei]
+The faypei lifts its head at the smell of the tos fungi caps: it eats those.
+  1. Hold it out, and wait (3h) [Empathy, good odds]
+  2. Toss it closer, bit by bit (3h) [Calm, good odds]
+  3. Save
+  4. Save and quit
+> 1
+(Empathy roll 11: success)
+The faypei eats from your hand, and when you go, it follows. It carries you: you go faster.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the tia flowers are safe to eat, Food: basket of tia flowers (+12 food, unknown) and Material: tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5). Take one thing, or nothing.
+  1. Take: [epic] Discovery: whether the tia flowers are safe to eat
+  2. Take: [rare] Food: basket of tia flowers (+12 food, unknown)
+  3. Take: [uncommon] Material: tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the tia flowers edges.
+
+== CHOOSE ==
+[Day 8, hour 2 of 18, autumn, warm | Roso | Health 13/14 | Attention 6/6 | fed, rested | 55 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 26 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast of the tos fungi; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the hills, somewhere within 6h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ↖ Go back to the chix trees (about 8h)
+  2. ← Go to the road (about 9h)
+  3. ↗ Climb the peak (about 8h)
+  4. ↓ Enter the isay towers (about 1.5h)
+  5. ← Walk into the chyx clover (about 4h)
+  6. ↘ Walk into the siapui moss (about 5h)
+  7. ↘ Walk into the sio grass (about 10h)
+  8. ↑ Reach the hills [they look covered in tia flowers] (about 3h)
+  9. → Walk on that way (about 4h)
+  10. ↙ Walk on that way (about 12h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the chyx clover]
+How do you go to the chyx clover?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the chyx clover (rush).
+    0:00  West, across the grassland (1h 04m).
+    1:04  West, across the grassland (1h 04m).
+    2:09  You reach the chyx clover. In all, 2h 09m. You had thought it would take about 2.5h.
+[Day 8, hour 4 of 18, autumn, hot | Roso | Health 13/14 | Attention 6/6 | fed, rested | 55 days left]
+You wade through chyx clover. Between them grow choy bushes. The ember-red sun Thupob rises, just behind Khobarkhu. A sour, coloured mist rolls low over the ground. The amber sun Khobarkhu is rising, and the dark blue, almost black sky burns at the edges. The chyx clover hang limp in the heat. Soot has settled on the chyx clover; your fingers come away black. Around you, a wood of chix trees spreads to the north, isay towers stretch to the south, and more chyx clover spread to the west. Also, black glassy hills stand to the east.
+
+== SOLVE ==
+[Chyx clover]
+What do you do here?
+  1. Break your faypei to ride
+  2. Gather chyx clover
+  3. Gather choy bushes
+  4. Work on what you carry
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Build a coracle from the chix trees leaves (4h) [Craft, good odds]
+  2. Save
+  3. Save and quit
+> 1
+(Craft roll 20: epic success)
+You make a sturdy coracle: a hull you carry: it takes you over water or ammonia; +2 on squalls.
+You are getting tired.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the choy bushes are safe to eat, Food: basket of chyx clover (+12 food, unknown) and Food: basket of choy bushes (+7 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Discovery: whether the choy bushes are safe to eat
+  2. Take: [rare] Food: basket of chyx clover (+12 food, unknown)
+  3. Take: [rare] Food: basket of choy bushes (+7 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 8, hour 8 of 18, autumn, hot | Roso | Health 13/14 | Attention 6/6 | fed, tired | 55 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. The amber sun Khobarkhu and the ember-red sun Thupob are up in the dark blue, almost black sky, and every shape casts 2 shadows.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 26 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (somewhere to the southeast of the tos fungi; you do not know where). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the chyx clover, somewhere within 8h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. → Go back to the hills (about 2.5h)
+  2. ↑ Enter the chix trees (about 10h)
+  3. ↓ Enter the isay towers (about 3h)
+  4. ↗ Walk on that way (about 3.5h)
+  5. ↘ Walk on that way (about 8h)
+  6. ↙ Walk on that way (about 4h)
+  7. ← Go deeper into the chyx clover (about 2.5h)
+  8. ↖ Walk on that way (about 22h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the hills (walk).
+    0:00  East, across the grassland (1h 32m). You see chyx clover in fruit, siapui moss, choy bushes in fruit, qyspou bushes in fruit. You cross prints you do not know and dung heaps at the edge of its ground: the ground of iqus.
+    1:32  East, across the hills (1h 59m).
+    3:31  You reach the hills. In all, 3h 31m. You had thought it would take about 2h.
+[Day 8, hour 12 of 18, autumn, hot | Roso | Health 13/14 | Attention 6/6 | fed, tired | 55 days left]
+The ground tilts under you: black glassy stone, loose and sharp, with tia flowers in the cracks. Here and there you see ryx moss. The dark blue, almost black sky is hidden behind cloud. Rain falls, warm and faintly oily. The tia flowers are half-open under the grey light. Far to the west, the chimneys of Hoavuzoo smudge the sky with smoke. Far off, a plume of smoke marks an engine on the rails. Close by, chix trees stretch to the northwest, isay towers spread to the south, and a plain of chyx clover lies to the west. Also, black glassy hills rise to the southeast and the southwest. A little further, a town of the Noovao stands to the west, a lone black glassy peak rises to the northeast, and black glassy mountains stand to the north. Also, a plain of siapui moss stretches to the southeast, a plain of sio grass lies to the southeast, and iron rails along the road winds to the west.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Break your faypei to ride
+  2. Gather tia flowers
+  3. Gather ryx moss
+  4. Work on what you carry
+  5. Look for food
+  6. Save
+  7. Save and quit
+> 1
+
+== SOLVE ==
+[The faypei]
+The faypei follows you, and is big enough to carry you, if it will.
+  1. Get on its back, and stay there (6h) [Agility, good odds]
+  2. Work it slowly, with food and patience (6h) [Calm, good odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 16: epic success)
+By the end of the day the faypei carries you. It does not love it, but it carries you.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Food: hoard of tia flowers (+25 food, unknown), Food: basket of tia flowers (+12 food, unknown) and Material: tia flowers edges (toxic 9, pigmented 8, absorbent 7, scented 7, buoyant 6). Take one thing, or nothing.
+  1. Take: [legendary] Food: hoard of tia flowers (+25 food, unknown)
+  2. Take: [rare] Food: basket of tia flowers (+12 food, unknown)
+  3. Take: [rare] Material: tia flowers edges (toxic 9, pigmented 8, absorbent 7, scented 7, buoyant 6)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the tia flowers edges, or leave it?
+
+[Your pack is full]
+You found: tia flowers edges (toxic 9, pigmented 8, absorbent 7, scented 7, buoyant 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tia flowers edges here
+  2. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  4. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  5. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  6. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  7. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  8. Save
+  9. Save and quit
+> 1
+You leave the tia flowers edges where you found it.
+
+== CHOOSE ==
+[Day 9, hour 0 of 18, autumn, warm | Roso | Health 13/14 | Attention 6/4 | fed, exhausted | 55 days left]
+Around you, nothing has changed. It is a black night, without a moon. The tia flowers have folded shut for the night.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 26 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the west). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the hills, somewhere within 10h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ← Go back to the chyx clover (about 1h)
+  2. ← Go to Hoavuzoo (about 5h)
+  3. ↗ Climb the peak (about 2 days)
+  4. ↓ Enter the isay towers (about 5h)
+  5. ↖ Enter the chix trees (about 11h)
+  6. ↘ Walk into the siapui moss (about 8h)
+  7. ↘ Walk into the sio grass (about 10h)
+  8. ↑ Reach the hills (about 1.5h)
+  9. → Walk on that way (about 4h)
+  10. ↙ Walk on that way (about 12h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the sio grass]
+How do you go to the sio grass?
+  1. Ride your faypei (about 5h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 10h): as you always do
+  4. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 18h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the sio grass (ride).
+    0:00  East, across the hills (1h). You see 6 eipias, 2 dome-backed waders, a faypei, tia flowers, tiy fungi, choy bushes in fruit, ytiy plants in fruit.
+    1:00  You stop: you fall sick. In all, 1h.
+[Day 9, hour 1 of 18, autumn, mild | Roso | Health 13/14 | Attention 6/4 | fed, exhausted | 55 days left]
+The tia flowers are dark shapes around you. To the west the furnaces of Hoavuzoo light the bottoms of the clouds red. Nearby, a lone black glassy peak rises to the northeast, black glassy mountains loom to the north and the southeast, their ridges sharp against the sky, and siapui moss spread to the south. Also, a wood of isay towers spreads to the southwest, a plain of chyx clover spreads to the west, and a iqu is watching you to the northwest. A short walk away, chix trees stretch to the northwest, and a plain of sio grass lies to the southeast.
+
+== SOLVE ==
+[Sick]
+The water you drank sits wrong. Your skin goes cold and your guts cramp.
+  1. Rest and let it pass [Calm, good odds]
+  2. Walk it off [Endurance, even odds]
+  3. Treat yourself [Craft, good odds]
+  4. Save
+  5. Save and quit
+> 1
+(Calm roll 5: failure)
+Fever takes you. You lie shaking for half a day, and it does not let go: it will stay with you for days.
+(-3 health)
+Your stomach growls. You need to eat soon.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the ipo lichen are safe to eat, Discovery: whether the tia flowers are safe to eat and Material: tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the ipo lichen are safe to eat
+  2. Take: [common] Discovery: whether the tia flowers are safe to eat
+  3. Take: [common] Material: tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the tia flowers edges, or leave it?
+
+[Your pack is full]
+You found: tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tia flowers edges here
+  2. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  4. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  5. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  6. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  7. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  8. Save
+  9. Save and quit
+> 1
+You leave the tia flowers edges where you found it.
+
+== CHOOSE ==
+[Day 9, hour 9 of 18, autumn, hot | Roso | Health 10/12 | Attention 6/4 | hungry, exhausted | 54 days left]
+Around you, nothing has changed. The amber sun Khobarkhu and the ember-red sun Thupob are up in the dark blue, almost black sky, and every shape casts 2 shadows. The tia flowers hang limp in the heat.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 25 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the west). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the hills, somewhere within 10h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ← Go back to the hills (about 2h)
+  2. ← Go to Hoavuzoo (about 22h)
+  3. ↗ Climb the peak (about 22h)
+  4. ↘ Climb the mountains [they look covered in una moss] (about 22h)
+  5. ← Walk into the chyx clover (about 3.5h)
+  6. ↙ Enter the isay towers (about 3.5h)
+  7. ↖ Enter the chix trees (about 5h)
+  8. ↘ Walk into the sio grass (about 1.5h)
+  9. ↑ Walk on that way (about 2.5h)
+  10. → Walk on that way (about 8h)
+  11. ↓ Walk on that way (about 18h)
+  12. ⟲ Look around again (1h, 1 attention, 6 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the sio grass]
+How do you go to the sio grass?
+  1. Ride your faypei (about 4h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 1.5h): as you always do
+  4. Stroll (about 2h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 2.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 1.5h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 3h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the sio grass (ride).
+    0:00  Southeast, across the hills (1h 24m). You see tia flowers, tiy fungi, choy bushes in fruit, ytiy plants in fruit. You cross rows of small six-toed prints and nibbled stems and droppings: the ground of faypeis, and it is their breeding season.
+    1:24  Spent, you lie down in the lee of a rock, rolled in your bedroll.
+   10:24  You stop: while you slept, something came. In all, 10h 24m (1h 24m on foot, 9h resting).
+[Day 10, hour 1 of 18, autumn, mild | Roso | Health 10/12 | Attention 6/6 | hungry, rested | 54 days left]
+The tia flowers are dark shapes around you. Night has fallen; you can barely see. The tia flowers have folded shut for the night. Furnace-glow lights the clouds from below. Close by, black glassy mountains stand to the north, their ridges sharp against the sky, a plain of siapui moss lies to the south, and isay towers spread to the southwest. Also, black glassy hills loom to the northwest, and a eipia is grazing to the northwest. A little further, a lone black glassy peak stands to the east, a faypei is grazing to the southwest, and a plain of chyx clover stretches to the west.
+
+== SOLVE ==
+[Woken]
+You sleep 9 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, even odds]
+  2. Slip away [Stealth, even odds]
+  3. Lie still and wait [Calm, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Calm roll 6: failure)
+Something is on you before you are fully awake.
+(-2 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of tia flowers (+5 food, unknown), Material: tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5) and Discovery: whether the tia flowers are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of tia flowers (+5 food, unknown)
+  2. Take: [common] Material: tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  3. Take: [common] Discovery: whether the tia flowers are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the tia flowers edges, or leave it?
+
+[Your pack is full]
+You found: tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the tia flowers edges here
+  2. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  4. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  5. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  6. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  7. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  8. Save
+  9. Save and quit
+> 1
+You leave the tia flowers edges where you found it.
+
+== CHOOSE ==
+[Day 10, hour 1 of 18, autumn, mild | Roso | Health 8/12 | Attention 6/6 | hungry, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 25 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the west). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the hills, somewhere within 10h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ↖ Go back to the hills (about 1.5h)
+  2. ← Go to Hoavuzoo (about 5h)
+  3. ↑ Climb the mountains [they look covered in reip lichen] (about 12h)
+  4. → Climb the peak (about 5h)
+  5. ↓ Walk into the siapui moss (about 8h)
+  6. ↙ Enter the isay towers (about 3h)
+  7. ← Walk into the chyx clover (about 9h)
+  8. ↗ Walk on that way (about 14h)
+  9. ↘ Walk on that way (about 1h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Ride your faypei (about 4h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 0.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 1h): as you always do
+  4. Stroll (about 1.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 1.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 1h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 2h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the southeast (ride).
+    0:00  Southeast, across the hills (1h 24m). You see 6 eipias, tia flowers died back, tiy fungi died back, ytiy plants died back, choy bushes.
+    1:24  Southeast, across the savanna (1h 39m). You are starving. Your strength is going. Your faypei wanders off to find its own food, and does not come back. You see 8 slow-breathing crawlers, a long-tailed drifter.
+    3:04  You reach the land to the southeast. In all, 3h 04m. You had thought it would take about 1h.
+[Day 10, hour 4 of 18, winter, warm | Roso | Health 8/12 | Attention 6/6 | starving, rested | 54 days left]
+Sio grass cover the ground around you. Between them grow sux trees. A sour, coloured mist rolls low over the ground. The amber sun Khobarkhu is rising, and the dark blue, almost black sky burns at the edges. It is winter. The sio grass are half-open under the grey light. An airship hangs over Chazo, far to the south, its engines a faint drone. Nothing else stands out.
+
+== SOLVE ==
+[Sio grass]
+What do you do here?
+  1. Gather sio grass: they could help to bring the Ufoo a gift, or to travel with a Ufoo caravan
+  2. Gather sux trees
+  3. Work on what you carry
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, good odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 12: success)
+You find sio grass and watch a small creature eat them first. Safe. You eat your fill.
+(+4 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: basket of sio grass (+10 food), Food: bundle of sio grass (+6 food) and Discovery: whether the sux trees are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of sio grass (+10 food)
+  2. Take: [uncommon] Food: bundle of sio grass (+6 food)
+  3. Take: [uncommon] Discovery: whether the sux trees are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the basket of sio grass.
+
+== CHOOSE ==
+[Day 10, hour 6 of 18, winter, warm | Roso | Health 8/12 | Attention 6/6 | fed, rested | 54 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. The amber sun Khobarkhu and the ember-red sun Thupob are up in the dark blue, almost black sky, and every shape casts 2 shadows.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 25 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the west). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the sio grass, somewhere within 12h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ↖ Go back to the hills (about 3.5h)
+  2. ← Go to Hoavuzoo (about 9h)
+  3. ↑ Walk on that way (about 7h)
+  4. ↗ Walk on that way (about 18h)
+  5. → Walk on that way (about 10h)
+  6. ↘ Walk on that way (about 10h)
+  7. ↓ Walk on that way (about 10h)
+  8. ↙ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 1/6 | fed, rested | Health 8]
+In your pack:
+  - plain bedroll (+3 energy when sleeping outdoors)
+  - chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  - chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  - chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  - tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  - sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  - basket of sio grass (+10 food)
+Your purse: 2 Duovua notes.
+  1. Eat the basket of sio grass
+  2. Throw away the plain bedroll
+  3. Throw away the chusi cacti tips
+  4. Throw away the chusi cacti tips
+  5. Throw away the chix trees leaves
+  6. Throw away the tia flowers edges
+  7. Throw away the sturdy coracle
+  8. Throw away the basket of sio grass
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat the basket of sio grass.
+
+[Pack 6/6, food bag 0/6 | fed, rested | Health 8]
+In your pack:
+  - plain bedroll (+3 energy when sleeping outdoors)
+  - chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  - chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  - chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  - tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  - sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+Your purse: 2 Duovua notes.
+  1. Throw away the plain bedroll
+  2. Throw away the chusi cacti tips
+  3. Throw away the chusi cacti tips
+  4. Throw away the chix trees leaves
+  5. Throw away the tia flowers edges
+  6. Throw away the sturdy coracle
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 10, hour 6 of 18, winter, warm | Roso | Health 8/12 | Attention 6/6 | fed, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 25 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the west). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the sio grass, somewhere within 12h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ↖ Go back to the hills (about 3.5h)
+  2. ← Go to Hoavuzoo (about 9h)
+  3. ↑ Walk on that way (about 7h)
+  4. ↗ Walk on that way (about 18h)
+  5. → Walk on that way (about 10h)
+  6. ↘ Walk on that way (about 10h)
+  7. ↓ Walk on that way (about 10h)
+  8. ↙ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the east]
+How do you go to the land to the east?
+  1. Ride your faypei (about 2h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 10h): as you always do
+  4. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 18h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the east (ride).
+    0:00  East, across the savanna (59m). You see 8 slow-breathing crawlers, a long-tailed drifter, sux trees, aru trees, sio grass, tyx grass died back.
+    0:59  East, across the savanna (1h 22m). You see a xiynei.
+    2:22  You reach the land to the east. In all, 2h 22m. You had thought it would take about 10h.
+[Day 10, hour 8 of 18, winter, warm | Roso | Health 8/12 | Attention 6/6 | fed, rested | 54 days left]
+You wade through sio grass. Here and there you see sux trees. An iron post stands in the savanna, its wire long gone. Around you, a lone black glassy peak stands to the north, streaked with snow, black glassy mountains stand to the northwest, and more sio grass stretch to the east and the west. Also, a stretch of red dust stretches to the south. A short walk away, xeip vines stretch to the south, and black glassy hills loom to the west.
+
+== SOLVE ==
+[Sio grass]
+What do you do here?
+  1. Gather sio grass: they could help to bring the Ufoo a gift, or to travel with a Ufoo caravan
+  2. Gather sux trees
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The sio grass]
+You look the sio grass over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 17: success)
+Your pack is full: keep the sio grass tips, or leave it?
+
+[Your pack is full]
+You found: sio grass tips (hard 7, fibrous 7, dense 6, cold 6, pigmented 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the sio grass tips here
+  2. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  4. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  5. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  6. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  7. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  8. Save
+  9. Save and quit
+> 1
+You leave the sio grass tips where you found it.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of sio grass (+10 food), Food: bundle of sio grass (+6 food) and Discovery: whether the sux trees are safe to eat. Take one thing, or nothing.
+  1. Take: [rare] Food: basket of sio grass (+10 food)
+  2. Take: [uncommon] Food: bundle of sio grass (+6 food)
+  3. Take: [uncommon] Discovery: whether the sux trees are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the basket of sio grass.
+
+== CHOOSE ==
+[Day 10, hour 11 of 18, winter, warm | Roso | Health 8/12 | Attention 6/6 | fed, rested | 54 days left]
+Around you, nothing has changed. The amber sun Khobarkhu and the ember-red sun Thupob are up in the dark blue, almost black sky, and every shape casts 2 shadows. The sio grass have opened wide to the light.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 25 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the west). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the sio grass, somewhere within 14h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ← Go back to the sio grass (about 12h)
+  2. ← Go to Hoavuzoo (about 5h)
+  3. ↑ Climb the peak [they look covered in reip lichen] (about 12h)
+  4. ↖ Climb the mountains (about 6h)
+  5. ← Reach the hills (about 4h)
+  6. ↓ Walk into the afio bushes (about 12h)
+  7. ↗ Walk on that way (about 8h)
+  8. → Go deeper into the sio grass (about 7h)
+  9. ↘ Walk on that way (about 3h)
+  10. ↙ Walk on that way (about 6h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the afio bushes]
+How do you go to the afio bushes?
+  1. Ride your faypei (about 3h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 12h): as you always do
+  4. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 22h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the afio bushes (ride).
+    0:00  South, across the desert (1h 21m). You see 8 slow-breathing crawlers, a long-tailed drifter, a xiynei, 4 nyas, afio bushes died back, choa bushes died back.
+    1:21  South, across the desert (1h 21m). You note a town to the south.
+    2:42  You reach the afio bushes. In all, 2h 42m. You had thought it would take about 12h.
+[Day 10, hour 14 of 18, winter, mild | Roso | Health 8/12 | Attention 6/6 | fed, rested | 53 days left]
+The afio bushes are dark shapes around you. A sour, coloured mist rolls low over the ground. Night has fallen; you can barely see. The afio bushes have folded shut for the night. Furnace-glow lights the clouds from below. Nothing else stands out.
+
+== SOLVE ==
+[Desert]
+What do you do here?
+  1. Work on what you carry
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Build a coracle from the chix trees leaves (4h) [Craft, good odds]
+  2. Save
+  3. Save and quit
+> 1
+(Craft roll 6: failure)
+It does not come out right; you put the pieces back in your pack.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of afio bushes (+6 food, unknown), Food: handful of afio bushes (+4 food, unknown) and Material: afio bushes fronds (pigmented 8, dense 5, hard 4, resonant 4, toxic 4). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of afio bushes (+6 food, unknown)
+  2. Take: [common] Food: handful of afio bushes (+4 food, unknown)
+  3. Take: [common] Material: afio bushes fronds (pigmented 8, dense 5, hard 4, resonant 4, toxic 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the afio bushes fronds, or leave it?
+
+[Your pack is full]
+You found: afio bushes fronds (pigmented 8, dense 5, hard 4, resonant 4, toxic 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the afio bushes fronds here
+  2. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  4. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  5. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  6. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  7. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  8. Save
+  9. Save and quit
+> 1
+You leave the afio bushes fronds where you found it.
+
+== CHOOSE ==
+[Day 11, hour 0 of 18, winter, mild | Roso | Health 8/12 | Attention 6/6 | fed, tired | 53 days left]
+Around you, nothing has changed. Night has fallen; you can barely see.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 24 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the desert, somewhere within 14h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ↑ Go back to the sio grass (about 3.5h)
+  2. ↖ Go to Hoavuzoo (about 2 days)
+  3. ↓ Walk to Chazo (about 8h)
+  4. ↗ Walk on that way (about 1h)
+  5. → Walk on that way (about 1h)
+  6. ↘ Walk on that way (about 14h)
+  7. ↙ Walk on that way (about 12h)
+  8. ← Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the east]
+How do you go to the land to the east?
+  1. Ride your faypei (about 2h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 0.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 1h): as you always do
+  4. Stroll (about 1h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 1h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 1h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 1.5h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the east (ride).
+    0:00  East, across the desert (1h 21m). You see a xiynei, afio bushes died back, choa bushes died back. The ground of the xiyneis lies empty; old tracks lead off to the northeast: they spend the winter elsewhere. You cross prints you do not know and nibbled stems and droppings: the ground of nyas.
+    1:21  You stop: a blast stops you. In all, 1h 21m.
+[Day 11, hour 1 of 18, winter, mild | Roso | Health 8/12 | Attention 6/6 | fed, tired | 53 days left]
+You feel your way through afio bushes in the dark. It is a black night, without a moon. Far to the south a train goes by in the dark, sparks streaming from its stack. Furnace-glow lights the clouds from below. Nothing else stands out.
+
+== SOLVE ==
+[A blast]
+A boom rolls over you; to one side a works has blown open, steam and screams coming out of it.
+  1. Run to help [Courage, even odds]
+  2. Keep away [Calm, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Calm roll 18: epic success)
+You keep away from it, and walk on with the smoke behind you.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the afio bushes are safe to eat, Food: handful of afio bushes (+4 food, unknown) and Material: afio bushes fronds (pigmented 8, dense 5, hard 4, resonant 4, toxic 4). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the afio bushes are safe to eat
+  2. Take: [common] Food: handful of afio bushes (+4 food, unknown)
+  3. Take: [common] Material: afio bushes fronds (pigmented 8, dense 5, hard 4, resonant 4, toxic 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the afio bushes fronds, or leave it?
+
+[Your pack is full]
+You found: afio bushes fronds (pigmented 8, dense 5, hard 4, resonant 4, toxic 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the afio bushes fronds here
+  2. Take it, leave the plain bedroll (+3 energy when sleeping outdoors)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  4. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  5. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  6. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  7. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  8. Save
+  9. Save and quit
+> 1
+You leave the afio bushes fronds where you found it.
+
+== CHOOSE ==
+[Day 11, hour 1 of 18, winter, mild | Roso | Health 8/12 | Attention 6/6 | fed, tired | 53 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 24 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the west). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the desert, somewhere within 14h of where you think. The last place you were sure of was the chix trees (southeast of your lander).
+  1. ← Go back to the desert (about 1h)
+  2. ← Go to Hoavuzoo (about 9h)
+  3. ↓ Walk to Chazo (about 5h)
+  4. ↑ Walk on that way (about 12h)
+  5. ↗ Walk on that way (about 5h)
+  6. → Walk on that way (about 2.5h)
+  7. ↘ Walk on that way (about 12h)
+  8. ↙ Walk on that way (about 2.5h)
+  9. ↖ Walk on that way (about 1.5h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to Chazo]
+How do you go to Chazo?
+  1. Ride your faypei (about 3h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 5h): as you always do
+  4. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 9h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for Chazo (ride).
+    0:00  South, across the desert (1h 21m). You see a xiynei, afio bushes died back, neix shrubs. The ground of the xiyneis lies empty; old tracks lead off to the northeast: they spend the winter elsewhere.
+    1:21  Spent, you lie down in the open, rolled in your bedroll, and sleep 9 hours. (9h)
+   10:21  South, along the road through the savanna (40m). You know where you are again: the road. You see xuatup fungi, aru trees. You cross prints you do not know and nibbled stems and droppings: the ground of chixxios.
+   11:02  Southwest, through Chazo (57m).
+   11:59  You stop in Chazo to eat and sleep. (9h)
+   20:59  You reach Chazo. In all, 20h 59m (2h 59m on foot, 18h resting). You had thought it would take about 5h.
+[Day 12, hour 4 of 18, winter, warm | Roso | Health 12/14 | Attention 6/6 | fed, rested | 52 days left]
+You wade through xeip vines. Here and there you see xuatup fungi. The amber sun Khobarkhu is rising, and the dark blue, almost black sky burns at the edges. The xeip vines are half-open under the grey light. You walk into Chazo through smoke and steam: brick brick rows under smoking chimneys black with soot, iron bridges, a station whose clock is always right. Most faces here are Noovao: squat and barrel-bodied, in high collars and stiff waistcoats. A road runs under your feet. A whistle shrieks somewhere in Chazo, and a cloud of steam rolls down the street. Around you, the blue line of the sea shines to the southeast, more xeip vines stretch to the north, the east and the south, and a stretch of red dust stretches to the northeast. Also, a stretch of red dust lies to the south, tiy fungi stretch to the southeast and the west, and sya trees stretch to the southwest. Beyond that, a caravan of Noovao merchants is moving slowly to the east, a wood of ysu reeds spreads to the southwest, and a chixxio is sniffing the air to the east.
+
+== SOLVE ==
+[Chazo]
+At the gate of Chazo you are stopped by a gatekeeper in a brass-buttoned coat, with a ledger. Behind, Noovao in high collars and stiff waistcoats turn to look. Like all the Noovao, they paint the doors of the newly married.
+  1. Greet them in their own words [Tongues, even odds]
+  2. Show open hands and wait [Calm, good odds]
+  3. Offer a gift from your pack [Empathy, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Empathy roll 11: success)
+You give them the plain bedroll.
+They make you welcome in Chazo, and someone runs to fetch the elders.
+They tell you of the village of Faiquso, to the north.
+(+2 health)
+
+== LOOT ==
+[Find: rare]
+They bring out gifts for the stranger. You find Supply: sturdy travel rations (+10 food, 2 left), Discovery: the way to a town, to the east and Supply: worn travel rations (+4 food, 2 left). Take one thing, or nothing.
+  1. Take: [rare] Supply: sturdy travel rations (+10 food, 2 left)
+  2. Take: [rare] Discovery: the way to a town, to the east
+  3. Take: [common] Supply: worn travel rations (+4 food, 2 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sturdy travel rations.
+
+== CHOOSE ==
+[Day 12, hour 4 of 18, winter, warm | Roso | Health 14/14 | Attention 6/6 | fed, rested | 52 days left]
+Word on the road (day 9): The bettor of Tysnupy has doubled the stake. The trouble has grown: its ways are harder now.
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 23 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Find something hard, to bring the Ufoo a gift, or to travel with a Ufoo caravan. Word is that you could search Ytiuxis for a plate of Ancient metal, or gather gold hair-grass tips in the savanna; anything like it will do.
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ↑ Go back to the desert (about 6h)
+  2. ↖ Go to Hoavuzoo (about 34h)
+  3. ↓ Walk into the ocheis flowers (about 6h)
+  4. ← Walk into the tiy fungi (about 2.5h)
+  5. ↗ Walk into the afio bushes (about 4h)
+  6. ↙ Enter the sya trees (about 6h)
+  7. ↘ Walk into the tiy fungi (about 16h)
+  8. ↙ Enter the ysu reeds (about 14h)
+  9. → Go deeper into the xeip vines (about 5h)
+  10. ← Follow the road west (about 4h)
+  11. ↗ Follow the road northeast (about 8h)
+  12. ⟲ Look around again (1h, 1 attention, 6 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the sya trees]
+How do you go to the sya trees?
+  1. Ride your faypei (about 4h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 6h): as you always do
+  4. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 12h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the sya trees (ride).
+    0:00  Southwest, across the grassland (1h 16m). You see tiy fungi died back, chyx clover died back, neix shrubs, fuinu shrubs.
+    1:16  West, across the jungle (2h 42m).
+    3:58  You reach the sya trees. In all, 3h 58m. You had thought it would take about 6h.
+[Day 12, hour 8 of 18, winter, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 52 days left]
+Sya trees crowd around you, hot and dripping. Between them grow xeip vines. The amber sun Khobarkhu and the ember-red sun Thupob are up in the dark blue, almost black sky, and every shape casts 2 shadows. The sya trees hang limp in the heat. A fence of wire runs along the land, and a sign says keep out. Nearby, a town of the Noovao waits to the northeast, the blue sea lies to the east and the south, and pilgrims of the Noovao are walking in single file to the northeast. Also, tiy fungi spread to the north and the west, a plain of xeip vines spreads to the northeast, and more sya trees spread to the south. Also, a stretch of red dust spreads to the southeast, and a railway beside the road leads away to the north.
+
+== SOLVE ==
+[Sya trees]
+What do you do here?
+  1. Gather sya trees: they could help to bring the Ufoo a gift, or to travel with a Ufoo caravan
+  2. Gather xeip vines: they could help to bring the Ufoo a gift, or to travel with a Ufoo caravan
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The sya trees]
+You look the sya trees over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 3: failure)
+The sya trees come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5), Discovery: whether the sya trees are safe to eat and Discovery: whether the xeip vines are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Material: xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5) - could help to bring the Ufoo a gift, or to travel with a Ufoo caravan
+  2. Take: [common] Discovery: whether the sya trees are safe to eat
+  3. Take: [common] Discovery: whether the xeip vines are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the xeip vines leaves.
+
+== CHOOSE ==
+[Day 12, hour 11 of 18, winter, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 52 days left]
+Done: find something hard. The xeip vines leaves in your pack will do to bring the Ufoo a gift, or to travel with a Ufoo caravan.
+Around you, nothing has changed. The amber sun Khobarkhu is a smear behind the clouds. The sya trees are half-open under the grey light.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 23 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ↗ Go back to Chazo (about 3.5h)
+  2. ↖ Go to Hoavuzoo (about 26h)
+  3. ↑ Go to the road (about 2h)
+  4. ↑ Walk into the tiy fungi (about 2h)
+  5. ↗ Walk into the xeip vines (about 3h)
+  6. ↘ Walk into the ocheis flowers (about 3.5h)
+  7. ← Walk into the tiy fungi (about 4h)
+  8. → Walk on that way by the way you know (1h)
+  9. ↓ Go deeper into the sya trees (about 8h)
+  10. ↙ Walk on that way (about 5h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the ocheis flowers]
+How do you go to the ocheis flowers?
+  1. Ride your faypei (about 2h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 3.5h): as you always do
+  4. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 3.5h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 6h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the ocheis flowers (ride).
+    0:00  East, across the grassland (42m). You see tiy fungi died back, chyx clover died back, neix shrubs, fuinu shrubs.
+    0:42  Southeast, across the beach (1h 16m). You see 5 dome-backed crawlers.
+    1:58  You reach the ocheis flowers. In all, 1h 58m. You had thought it would take about 3.5h.
+[Day 12, hour 13 of 18, winter, warm | Roso | Health 14/14 | Attention 6/6 | fed, rested | 52 days left]
+You stand on red dust at the edge of the blue sea, among scattered ocheis flowers. The ember-red sun Thupob sets, just ahead of Khobarkhu. The amber sun Khobarkhu is setting, and the dark blue, almost black sky burns at the edges. The ocheis flowers are half-open under the grey light. Nearby, a town of the Noovao waits to the north, the blue line of the sea lies to the northeast, the southeast and the southwest, and a plain of xeip vines lies to the north and the east. Also, a plain of tiy fungi stretches to the southeast and the northwest, a wood of sya trees spreads to the south and the west, and a stretch of red dust spreads to the southeast. Also, a road with a railway at its side runs to the north and the southeast. A little further, ysu reeds stretch to the southwest.
+
+== SOLVE ==
+[Beach]
+What do you do here?
+  1. Work on what you carry
+  2. Gather ocheis flowers
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a buckler from the xeip vines leaves (4h) [Craft, good odds]
+  2. Make a coil of rope from the xeip vines leaves (4h) [Craft, good odds]
+  3. Grind a lens for a spyglass from the xeip vines leaves (4h) [Intellect, good odds]
+  4. Sew a satchel from the chusi cacti tips and the xeip vines leaves (5h) [Craft, good odds]
+  5. Make a sealed vessel from the chusi cacti tips and the xeip vines leaves (5h) [Craft, good odds]
+  6. Build a glass hull from the chusi cacti tips and the xeip vines leaves (5h) [Craft, good odds]
+  7. Save
+  8. Save and quit
+> 6
+(Craft roll 2: failure)
+It does not come out right; you put the pieces back in your pack.
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: ocheis flowers veins (absorbent 7, pigmented 7, buoyant 6, sweet 5, scented 4), Discovery: fossils in the rock, from long before any people (the ship's archive pays for it) and Food: handful of ocheis flowers (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: ocheis flowers veins (absorbent 7, pigmented 7, buoyant 6, sweet 5, scented 4)
+  2. Take: [common] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  3. Take: [common] Food: handful of ocheis flowers (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the ocheis flowers veins, or leave it?
+
+[Your pack is full]
+You found: ocheis flowers veins (absorbent 7, pigmented 7, buoyant 6, sweet 5, scented 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the ocheis flowers veins here
+  2. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  4. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  5. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  6. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  7. Take it, leave the xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the ocheis flowers veins where you found it.
+
+== CHOOSE ==
+[Day 13, hour 0 of 18, winter, warm | Roso | Health 14/14 | Attention 6/6 | fed, tired | 52 days left]
+Around you, nothing has changed. It is a black night, without a moon. The ocheis flowers have folded shut for the night.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 23 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ↖ Go back to the sya trees by the way you know (5h)
+  2. ↖ Go to Hoavuzoo (about 3 days)
+  3. ↑ Walk to Chazo by the way you know (3h)
+  4. ↗ Walk on that way (about 8h)
+  5. → Walk on that way (about 8h)
+  6. ↘ Walk on that way (about 4h)
+  7. ↓ Walk on that way (about 6h)
+  8. ↙ Walk on that way (about 8h)
+  9. ← Walk on that way (about 5h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Ride your faypei (about 1h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 4h): as you always do
+  4. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 8h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the southeast (ride).
+    0:00  Southeast, across the savanna (1h 24m). You lose sight of anything you know: you are no longer sure where you are. You see 5 ituxes, sya trees, xuatup fungi, xeip vines, qauchu moss died back.
+    1:24  You reach the land to the southeast. In all, 1h 24m. You had thought it would take about 4h.
+[Day 13, hour 1 of 18, winter, warm | Roso | Health 14/14 | Attention 6/6 | fed, tired | 52 days left]
+You feel your way through xeip vines in the dark. A sour, coloured mist rolls low over the ground. It is a black night, without a moon. The xeip vines have folded shut for the night. Furnace-glow lights the clouds from below. Nothing else stands out.
+
+== SOLVE ==
+[Xeip vines]
+What do you do here?
+  1. Work on what you carry
+  2. Gather xeip vines
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a buckler from the xeip vines leaves (4h) [Craft, good odds]
+  2. Make a coil of rope from the xeip vines leaves (4h) [Craft, good odds]
+  3. Grind a lens for a spyglass from the xeip vines leaves (4h) [Intellect, good odds]
+  4. Sew a satchel from the chusi cacti tips and the xeip vines leaves (5h) [Craft, good odds]
+  5. Make a sealed vessel from the chusi cacti tips and the xeip vines leaves (5h) [Craft, good odds]
+  6. Build a glass hull from the chusi cacti tips and the xeip vines leaves (5h) [Craft, good odds]
+  7. Save
+  8. Save and quit
+> 6
+(Craft roll 5: failure)
+It does not come out right; you put the pieces back in your pack.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of xeip vines (+3 food, unknown), Material: xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5) and Food: handful of sya trees (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Food: handful of xeip vines (+3 food, unknown)
+  2. Take: [common] Material: xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5)
+  3. Take: [common] Food: handful of sya trees (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the xeip vines leaves, or leave it?
+
+[Your pack is full]
+You found: xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the xeip vines leaves here
+  2. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  4. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  5. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  6. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  7. Take it, leave the xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the xeip vines leaves where you found it.
+
+== CHOOSE ==
+[Day 13, hour 6 of 18, winter, hot | Roso | Health 14/14 | Attention 6/4 | fed, exhausted | 51 days left]
+Around you, nothing has changed. The dark blue, almost black sky is hidden behind cloud. The xeip vines hang limp in the heat.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 22 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the xeip vines, somewhere within 2h of where you think. The last place you were sure of was the beach (southeast of your lander).
+  1. ↖ Go back to the beach (about 2h)
+  2. ↖ Go to Hoavuzoo (about 2 days)
+  3. ↑ Walk to Chazo (about 5h)
+  4. ↗ Walk on that way (about 11h)
+  5. → Walk on that way (about 1.5h)
+  6. ↓ Walk on that way (about 2h)
+  7. ↙ Walk on that way (about 5h)
+  8. ← Walk on that way (about 2.5h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Ride your faypei (about 2h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 2.5h): as you always do
+  4. Stroll (about 3h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 3.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 4h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the west (ride).
+    0:00  West, across the beach (54m). You see ocheis flowers, choy bushes. You cross prints you do not know and nibbled stems and droppings: the ground of ituxes.
+    0:54  Spent, you lie down in the open and sleep 10 hours. (10h)
+   10:54  You stop: you wake from a dream. In all, 10h 54m (54m on foot, 10h resting).
+[Day 13, hour 17 of 18, spring, warm | Roso | Health 14/14 | Attention 6/6 | fed, rested | 51 days left]
+The ocheis flowers are dark shapes around you. Night has fallen; you can barely see. It is spring. The ocheis flowers have folded shut for the night. Furnace-glow lights the clouds from below. Around you, the blue sea shines to the north, the southeast and the southwest, a plain of tiy fungi spreads to the east and the northwest, and xeip vines stretch to the northeast. Also, ysu reeds stretch to the southeast and the southwest, sya trees spread to the west, and a road with a railway at its side leads away to the east.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, good odds]
+  2. Follow where it leads [Instinct, good odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 7: failure)
+It slips away as you wake, and leaves you tired and afraid.
+(-1 energy)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of ocheis flowers (+3 food, unknown), Discovery: fossils in the rock, from long before any people (the ship's archive pays for it) and Discovery: fossils in the rock, from long before any people (the ship's archive pays for it). Take one thing, or nothing.
+  1. Take: [common] Food: handful of ocheis flowers (+3 food, unknown)
+  2. Take: [common] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  3. Take: [common] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You read the stone, layer by layer: 10.6 billion years ago: In warm pores of the sea floor, chemistry in water learned to copy itself. What caused it: the seas and the heat of the young crust. What it left: life.
+
+== CHOOSE ==
+[Day 13, hour 17 of 18, spring, warm | Roso | Health 14/14 | Attention 6/6 | fed, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 22 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the beach, somewhere within 2h of where you think. The last place you were sure of was the beach (southeast of your lander).
+  1. → Go back to the xeip vines (about 1.5h)
+  2. ↖ Go to Hoavuzoo (about 24h)
+  3. → Go to the road (about 6h)
+  4. → Walk into the tiy fungi (about 6h)
+  5. ← Enter the sya trees (about 4h)
+  6. ↗ Walk into the xeip vines (about 7h)
+  7. ↖ Walk into the tiy fungi (about 3.5h)
+  8. ↘ Enter the ysu reeds (about 2h)
+  9. ↙ Enter the ysu reeds (about 6h)
+  10. ↑ Walk to Chazo (about 5h)
+  11. ↓ Walk on that way (about 8h)
+  12. ⟲ Look around again (1h, 1 attention, 6 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 13
+
+[Pack 6/6, food bag 2/6 | fed, rested | Health 14]
+In your pack:
+  - chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  - chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  - chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  - tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  - sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  - basket of sio grass (+10 food)
+  - sturdy travel rations (+10 food, 2 left)
+  - xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5)
+Your purse: 2 Duovua notes.
+  1. Eat the basket of sio grass
+  2. Eat the sturdy travel rations
+  3. Throw away the chusi cacti tips
+  4. Throw away the chusi cacti tips
+  5. Throw away the chix trees leaves
+  6. Throw away the tia flowers edges
+  7. Throw away the sturdy coracle
+  8. Throw away the basket of sio grass
+  9. Throw away the sturdy travel rations
+  10. Throw away the xeip vines leaves
+  11. Close the pack
+  12. Save
+  13. Save and quit
+> 2
+You eat some of the rations.
+
+[Pack 6/6, food bag 2/6 | fed, rested | Health 14]
+In your pack:
+  - chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  - chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  - chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  - tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  - sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  - basket of sio grass (+10 food)
+  - sturdy travel rations (+10 food, 1 left)
+  - xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5)
+Your purse: 2 Duovua notes.
+  1. Eat the basket of sio grass
+  2. Eat the sturdy travel rations
+  3. Throw away the chusi cacti tips
+  4. Throw away the chusi cacti tips
+  5. Throw away the chix trees leaves
+  6. Throw away the tia flowers edges
+  7. Throw away the sturdy coracle
+  8. Throw away the basket of sio grass
+  9. Throw away the sturdy travel rations
+  10. Throw away the xeip vines leaves
+  11. Close the pack
+  12. Save
+  13. Save and quit
+> 11
+
+== CHOOSE ==
+[Day 13, hour 17 of 18, spring, warm | Roso | Health 14/14 | Attention 6/6 | fed, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 22 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the beach, somewhere within 2h of where you think. The last place you were sure of was the beach (southeast of your lander).
+  1. → Go back to the xeip vines (about 1.5h)
+  2. ↖ Go to Hoavuzoo (about 24h)
+  3. → Go to the road (about 6h)
+  4. → Walk into the tiy fungi (about 6h)
+  5. ← Enter the sya trees (about 4h)
+  6. ↗ Walk into the xeip vines (about 7h)
+  7. ↖ Walk into the tiy fungi (about 3.5h)
+  8. ↘ Enter the ysu reeds (about 2h)
+  9. ↙ Enter the ysu reeds (about 6h)
+  10. ↑ Walk to Chazo (about 5h)
+  11. ↓ Walk on that way (about 8h)
+  12. ⟲ Look around again (1h, 1 attention, 6 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the ysu reeds]
+How do you go to the ysu reeds?
+  1. Ride your faypei (about 1h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 2h): as you always do
+  4. Stroll (about 2.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 2.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 2h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 3.5h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the ysu reeds (ride).
+    0:00  Southeast, along the road through the beach (41m). You know where you are again: the road. You see 5 ituxes, ocheis flowers, choy bushes.
+    0:41  South, along the road through the mangrove (44m). You see ysu reeds in bloom, yqay trees in bloom. You cross prints you do not know and dung heaps at the edge of its ground: the ground of uxyxes.
+    1:25  You reach the ysu reeds. In all, 1h 25m. You had thought it would take about 2h.
+[Day 14, hour 0 of 18, spring, warm | Roso | Health 14/14 | Attention 6/6 | fed, rested | 51 days left]
+You feel your way through ysu reeds in the dark. Night has fallen; you can barely see. The ysu reeds have folded shut for the night. You are on a worn road. A pile of coal lies by the way, spilled from a wagon. Nothing else stands out.
+
+== SOLVE ==
+[Ysu reeds]
+What do you do here?
+  1. Work on what you carry
+  2. Gather ysu reeds
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[The ysu reeds]
+You look the ysu reeds over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 20: epic success)
+The ysu reeds are in bloom, and their scent clings to your hands.
+Your pack is full: keep the ysu reeds roots, or leave it?
+
+[Your pack is full]
+You found: ysu reeds roots (resonant 9, buoyant 8, soft 7, pigmented 7, nutritious 7, scented 2).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the ysu reeds roots here
+  2. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  4. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  5. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  6. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  7. Take it, leave the xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the ysu reeds roots where you found it.
+
+== LOOT ==
+[Find: epic]
+By the side of the way lies something. You find Food: sack of ysu reeds (+14 food, unknown), Discovery: whether the ysu reeds are safe to eat and Food: bundle of ysu reeds (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of ysu reeds (+14 food, unknown)
+  2. Take: [rare] Discovery: whether the ysu reeds are safe to eat
+  3. Take: [uncommon] Food: bundle of ysu reeds (+6 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 14, hour 3 of 18, spring, warm | Roso | Health 14/14 | Attention 6/6 | fed, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 22 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ↖ Go back to the beach (about 2.5h)
+  2. ↖ Go to Hoavuzoo (about 4 days)
+  3. ↑ Walk to Chazo (about 10h)
+  4. ↗ Walk on that way (about 4h)
+  5. ↘ Walk on that way (about 12h)
+  6. ↓ Walk on that way (about 5h)
+  7. ↙ Walk on that way (about 5h)
+  8. ← Walk on that way (about 3.5h)
+  9. ↑ Follow the road north by the way you know (1h)
+  10. ↓ Follow the road south (about 1.5h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Ride your faypei (about 1h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 5h): as you always do
+  4. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 8h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the south (ride).
+    0:00  South, along the road through the beach (29m). You see 5 ituxes, ocheis flowers, choy bushes. You cross prints you do not know and dung heaps at the edge of its ground: the ground of uxyxes. You note a town to the southeast.
+    0:29  South, along the road through the jungle (1h 01m). You see a long-tailed drifter, 7 dome-backed waders, sya trees, xus fungi in bloom.
+    1:30  You reach the land to the south. In all, 1h 30m. You had thought it would take about 5h.
+[Day 14, hour 4 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 51 days left]
+You walk under a roof of sya trees, hot and dripping. Between them grow xeip vines. The ember-red sun Thupob rises, just behind Khobarkhu. A sour, coloured mist rolls low over the ground. The amber sun Khobarkhu is rising, and the dark blue, almost black sky burns at the edges. The sya trees hang limp in the heat. You stand on a road of packed earth. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Sya trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather sya trees
+  3. Gather xeip vines
+  4. Save
+  5. Save and quit
+> 2
+
+== SOLVE ==
+[The sya trees]
+You look the sya trees over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 10: neutral)
+Your pack is full: keep the sya trees pods, or leave it?
+
+[Your pack is full]
+You found: sya trees pods (oily 6, hard 6, waterproof 5, resonant 5, dense 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the sya trees pods here
+  2. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  4. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  5. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  6. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  7. Take it, leave the xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the sya trees pods where you found it.
+
+== LOOT ==
+[Find: uncommon]
+By the side of the way lies something. You find Food: bundle of sya trees (+6 food, unknown), Discovery: whether the xeip vines are safe to eat and Discovery: whether the sya trees are safe to eat. Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of sya trees (+6 food, unknown)
+  2. Take: [uncommon] Discovery: whether the xeip vines are safe to eat
+  3. Take: [common] Discovery: whether the sya trees are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 14, hour 7 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 51 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. The amber sun Khobarkhu and the ember-red sun Thupob are up in the dark blue, almost black sky, and every shape casts 2 shadows.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 22 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ↑ Go back to the ysu reeds by the way you know (2h)
+  2. ↘ Go to Khudaunau (about 4h)
+  3. ↖ Go to Hoavuzoo (about 2 days)
+  4. ↑ Walk to Chazo (about 10h)
+  5. → Walk on that way (about 6h)
+  6. ↓ Walk on that way (about 5h)
+  7. ↙ Walk on that way (about 5h)
+  8. ← Walk on that way (about 2.5h)
+  9. ↑ Follow the road north by the way you know (1h)
+  10. ↘ Follow the road southeast (about 1h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Sail your sturdy coracle (about 12h): over the sea
+  2. Ride your faypei (about 10h): on your mount: fast on open land, led by hand on steep ground
+  3. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  4. Walk (about 5h): as you always do
+  5. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  6. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  7. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  8. Crawl (about 9h): much slower, but little ever finds you
+  9. Choose another place
+  10. Save
+  11. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the southwest (sail).
+    0:00  West, across the mangrove (4h 03m). You lose sight of anything you know: you are no longer sure where you are. You are getting tired. You see 7 uxyxes, ysu reeds in bloom, aru trees, fay roots, oroy weed in bloom.
+    4:03  Southwest, across the ocean (3h 11m). You are exhausted. Every step is an effort.
+    7:14  You stop: fog on the water stops you. In all, 7h 14m.
+[Day 14, hour 14 of 18, spring, hot | Roso | Health 14/14 | Attention 6/4 | fed, exhausted | 50 days left]
+You are out on the sea in the dark; it moves under you, and you cannot see where it ends. It is a black night, without a moon. Nothing else stands out.
+
+== SOLVE ==
+[Fog on the water]
+Fog comes down on the sea until you cannot see the end of your own hull.
+  1. Hold your course [Instinct, good odds]
+  2. Wait for it to lift [Calm, good odds]
+  3. Save
+  4. Save and quit
+> 1
+(Instinct roll 9: neutral)
+You hold your course by the feel of the swell.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 14, hour 14 of 18, spring, hot | Roso | Health 14/14 | Attention 6/4 | fed, exhausted | 50 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 21 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the ocean, somewhere within 2h of where you think. The last place you were sure of was the sya trees (southeast of your lander).
+  1. ↗ Go back to the sya trees (about 6h)
+  2. → Go to Khudaunau (about 18h)
+  3. ↖ Go to Hoavuzoo (about 2 days)
+  4. ↑ Walk to Chazo (about 20h)
+  5. ↘ Walk on that way (about 10h)
+  6. ↓ Walk on that way (about 7h)
+  7. ⟲ Look around again (1h, 1 attention, 6 left)
+  8. Open your pack
+  9. Read your encyclopedia
+  10. Check yourself and your journal
+  11. Save
+  12. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Ride your faypei (about 3h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 7h): as you always do
+  4. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 12h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the south (ride).
+    0:00  South, across the mangrove (3h 02m). You see aru trees, rysfis trees in bloom, fay roots, qooxay reeds in bloom.
+    3:02  You reach the land to the south. In all, 3h 02m. You had thought it would take about 7h.
+[Day 14, hour 17 of 18, spring, hot | Roso | Health 14/14 | Attention 6/4 | fed, exhausted | 50 days left]
+You feel your way through aru trees in the dark. It is a black night, without a moon. The aru trees have folded shut for the night. To the east the furnaces of Khudaunau light the bottoms of the clouds red. Nothing else stands out.
+
+== SOLVE ==
+[Aru trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather aru trees
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, good odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 14: epic success)
+You find aru trees and watch a small creature eat them first. Safe. You eat your fill.
+(+5 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: aru trees tips (sharp 7, brittle 7, pigmented 7, hard 6, nutritious 6), Food: basket of aru trees (+7 food) and Food: bundle of aru trees (+5 food). Take one thing, or nothing.
+  1. Take: [rare] Material: aru trees tips (sharp 7, brittle 7, pigmented 7, hard 6, nutritious 6)
+  2. Take: [rare] Food: basket of aru trees (+7 food)
+  3. Take: [uncommon] Food: bundle of aru trees (+5 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the basket of aru trees.
+
+== CHOOSE ==
+[Day 15, hour 1 of 18, spring, hot | Roso | Health 14/14 | Attention 6/4 | fed, exhausted | 50 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 21 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the aru trees, somewhere within 4h of where you think. The last place you were sure of was the sya trees (southeast of your lander).
+  1. ↑ Go back to the ocean (about 1.5h)
+  2. → Go to Khudaunau (about 4h)
+  3. ↖ Go to Hoavuzoo (about 6 days)
+  4. ↑ Walk to Chazo (about 18h)
+  5. ↗ Walk on that way (about 6h)
+  6. ↘ Walk on that way (about 2h)
+  7. ⟲ Look around again (1h, 1 attention, 6 left)
+  8. Open your pack
+  9. Read your encyclopedia
+  10. Check yourself and your journal
+  11. Save
+  12. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to Hoavuzoo]
+How do you go to Hoavuzoo?
+  1. Sail your sturdy coracle (about 39h): over the sea
+  2. Ride your faypei (about 22h): on your mount: fast on open land, led by hand on steep ground
+  3. Rush (about 4 days): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  4. Walk (about 6 days): as you always do
+  5. Stroll (about 7 days): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  6. Forage (about 8 days): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  7. Hunt (about 6 days): you go after every creature you see: it takes hours, and it can hurt you
+  8. Crawl (about 10 days): much slower, but little ever finds you
+  9. Choose another place
+  10. Save
+  11. Save and quit
+> 1
+== MOVE ==
+You set out for Hoavuzoo (sail).
+    0:00  North, across the ocean (1h 37m).
+    1:37  Spent, you lie down in the open.
+   10:37  You stop: while you slept, something came. In all, 10h 37m (1h 37m on foot, 9h resting).
+[Day 15, hour 12 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 50 days left]
+The sea rocks you, blue to every side. The amber sun Khobarkhu is a smear behind the clouds. Rain falls, warm and faintly oily. A plume of steam crawls along the land to the east: a train, heading for Khudaunau. An iron post stands in the ocean, its wire long gone. Around you, the blue line of the sea lies to the north and the west, and ysu reeds spread to the northeast and the northwest. A short walk away, sya trees spread to the north.
+
+== SOLVE ==
+[Woken]
+You sleep 9 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, even odds]
+  2. Slip away [Stealth, even odds]
+  3. Lie still and wait [Calm, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Calm roll 9: neutral)
+You drive something off into the dark, and sleep no more that night.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 15, hour 12 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 50 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 21 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+You are not sure where you are: the ocean, somewhere within 4h of where you think. The last place you were sure of was the sya trees (southeast of your lander).
+  1. ↓ Go back to the aru trees (about 4h)
+  2. → Go to Khudaunau (about 12h)
+  3. ↖ Go to Hoavuzoo (about 3 days)
+  4. ↗ Enter the ysu reeds (about 8h)
+  5. ↑ Enter the sya trees (about 8h)
+  6. ↖ Enter the ysu reeds (about 20h)
+  7. ↑ Walk to Chazo (about 14h)
+  8. ↘ Walk on that way (about 8h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Khudaunau]
+How do you go to Khudaunau?
+  1. Ride your faypei (about 5h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 12h): as you always do
+  4. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 16h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 22h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for Khudaunau (ride).
+    0:00  East, across the jungle (2h 42m). Your faypei finds nothing to graze here: it eats from your bag. You see sya trees, xus fungi in bloom, xeip vines in bloom, ruxi grass in bloom.
+    2:42  Northeast, along the road through the jungle (48m). You know where you are again: a way you walked before.
+    3:30  Southeast, along the road through the grassland (41m). You see 2 armoured striders. You cross prints with the sweep of a tail between them and nibbled stems and droppings: the ground of ypos.
+    4:11  East, through Khudaunau (40m).
+    4:52  You stop in Khudaunau to eat and sleep. (4h)
+    8:52  You reach Khudaunau. In all, 8h 52m (4h 52m on foot, 4h resting). You had thought it would take about 12h.
+You keep your seat better now.
+[Day 16, hour 3 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 49 days left]
+You feel your way through tiy fungi in the dark. A sour, coloured mist rolls low over the ground. Night has fallen; you can barely see. The tiy fungi have folded shut for the night. Khudaunau clanks and hisses round you: rails down the main street, foundries with their doors open on the fire, brick rows under smoking chimneys crowded behind them. Most faces here are Noovao: squat and barrel-bodied, in high collars and stiff waistcoats. Ufoo live here too, in a quarter of their own. You stand on a road of packed earth. Furnace-glow lights the clouds from below. Nothing else stands out.
+
+== SOLVE ==
+[Khudaunau]
+At the gate of Khudaunau you are stopped by a gatekeeper in a brass-buttoned coat, with a ledger. Behind, Noovao in high collars and stiff waistcoats turn to look. Like all the Noovao, they paint the doors of the newly married.
+  1. Greet them in their own words [Tongues, you know their tongue, good odds]
+  2. Show open hands and wait [Calm, good odds]
+  3. Offer a gift from your pack [Empathy, good odds]
+  4. Save
+  5. Save and quit
+> 1
+(Tongues roll 11: success)
+They make you welcome in Khudaunau, and someone runs to fetch the elders.
+
+== LOOT ==
+[Find: rare]
+They bring out gifts for the stranger. You find Supply: sturdy healing salve (heals 10 health, 1 left), Discovery: the way to a town, to the northwest and Tool: worn snare (+10% to find food when foraging). Take one thing, or nothing.
+  1. Take: [rare] Supply: sturdy healing salve (heals 10 health, 1 left)
+  2. Take: [rare] Discovery: the way to a town, to the northwest
+  3. Take: [common] Tool: worn snare (+10% to find food when foraging)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the sturdy healing salve, or leave it?
+
+[Your pack is full]
+You found: sturdy healing salve (heals 10 health, 1 left).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the sturdy healing salve here
+  2. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5, scented 2)
+  3. Take it, leave the chusi cacti tips (nutritious 9, waterproof 6, bitter 6, resonant 6, oily 5)
+  4. Take it, leave the chix trees leaves (toxic 9, waterproof 8, pigmented 8, buoyant 6, dense 6)
+  5. Take it, leave the tia flowers edges (toxic 9, pigmented 7, absorbent 6, scented 6, buoyant 5)
+  6. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  7. Take it, leave the xeip vines leaves (hard 7, fibrous 7, pigmented 7, sharp 5, brittle 5)
+  8. Save
+  9. Save and quit
+> 1
+You leave the sturdy healing salve where you found it.
+
+== CHOOSE ==
+[Day 16, hour 3 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 49 days left]
+Around you, nothing has changed.
+GOAL: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau.
+  ⧗ 20 days left, before the moon turns.
+  Win the trust of the Noovao, to get the people of Khudaunau to send it ahead by their own runners (Hoavuzoo, to the northwest). Ways: Speak to the Noovao in their tongue [Tongues, easy]; Bring the Noovao a gift [Empathy, easy].
+  Find out about the ford, to take the old short way the elders speak of (somewhere to the north of the tos fungi; you do not know where). Ways: Ask the oldest in the nearest town [Empathy, hard]; Search the old maps of the signposts [Memory, hard].
+  Win the trust of the Ufoo, to ask the oldest in the nearest town (somewhere to the north of the tos fungi; you do not know where). Ways: Honour their custom: they greet strangers by touching foreheads [Empathy, fair]; Bring the Ufoo a gift [Empathy, hard].
+  Learn the Ufoo tongue, to search the old maps of the signposts (somewhere to the north of the tos fungi; you do not know where). Ways: Listen in the market of Tysnupy for days [Hearing, easy]; Travel with a Ufoo caravan [Presence, easy].
+  1. ← Go back to the ocean (about 8h)
+  2. ↖ Go to Hoavuzoo (about 34h)
+  3. ↑ Walk to Chazo (about 11h)
+  4. ↗ Walk on that way (about 2.5h)
+  5. → Walk on that way (about 1h)
+  6. ↓ Walk on that way (about 3.5h)
+  7. ↙ Walk on that way (about 4h)
+  8. ← Follow the road west by the way you know (1h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Ride your faypei (about 1h): on your mount: fast on open land, led by hand on steep ground
+  2. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 2.5h): as you always do
+  4. Stroll (about 3h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 3h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 4h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the northeast (ride).
+    0:00  Northeast, across the beach (1h 16m). You lose sight of anything you know: you are no longer sure where you are. You see 2 armoured striders, a long-tailed drifter, ocheis flowers, choy bushes. From the west comes a soft trill: uxyxes.
+    1:16  You reach the land to the northeast. In all, 1h 16m. You had thought it would take about 2.5h.
+[Day 16, hour 4 of 18, spring, hot | Roso | Health 14/14 | Attention 6/6 | fed, rested | 49 days left]
+You stand on red dust at the edge of the blue sea, among scattered ocheis flowers. The ember-red sun Thupob rises, just ahead of Khobarkhu. A sour, coloured mist rolls low over the ground. The amber sun Khobarkhu is rising, and the dark blue, almost black sky burns at the edges. The ocheis flowers hang limp in the heat. Soot has settled on the ocheis flowers; your fingers come away black. Nearby, a town of the Noovao waits to the southwest, the blue line of the sea shines to the north, the east and the south, and a plain of tiy fungi stretches to the southwest. Also, sya trees spread to the west, and a road with a railway at its side leads away to the southwest.
+
+== SOLVE ==
+[Beach]
+What do you do here?
+  1. Win the wager of Tysnupy: fetch the bell-rope of Khudaunau
+  2. Gather ocheis flowers
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Win the wager of Tysnupy: fetch the bell-rope of Khudaunau]
+A rich Ufoo of Tysnupy bets that nobody can bring back the bell-rope of Khudaunau from the far end of the land in time. It is worse than when you landed. ⧗ 20 days left, before the moon turns. Not yet: Take the old short way the elders speak of: first: find out about the ford.
+  1. Get the people of Khudaunau to send it ahead by their own runners (4h, very hard, minor) [Presence, they know you, even odds]
+  2. Try it anyway: get the people of Khudaunau to send it ahead by their own runners (4h, very hard, minor) [Presence, poor odds]
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 1
+(Presence roll 14: neutral)
+You get through, but with nothing to show for it.
+Those you helped press a purse on you: 18 Y notes.
+
+== THE END ==
+You walk into Tysnupy with the bell-rope of Khudaunau held high. The bettor pays, and the Ufoo drink to the stranger for a week.
+They will call you Gambler of Tysnupy from now on. The title stays with this body: it helps with long odds and wagers, more on this planet, most among the people who gave it.
+Your journey on this planet is over.
+DONE saga level 4 closed [] ending mended title Gambler of Tysnupy over True day 16
+
+=== Encyclopedia at the end of the run ===
+* Afio bushes: Knobbled indigo thorn-balls; their fronds whistle in the wind. Grows in: desert, tundra. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Xiyneis carry its pollen. Seen died back in winter.
+* Aru trees: Glassy indigo fan-trees; their tips pulse slowly, as if breathing. Grows in: forest, mangrove, savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Qiys carry its pollen. Good to eat.
+* Axo pines: Slick indigo knot-pines; their tips turn slowly to follow you. Grows in: jungle, mangrove, savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Ituxes carry its pollen.
+* Chazo: You walk into Chazo through smoke and steam: brick brick rows under smoking chimneys black with soot, iron bridges, a station whose clock is always right. Most faces here are Noovao: squat and barrel-bodied, in high collars and stiff waistcoats. A town of the Noovao, founded in year 75.
+* Chia flowers: Hairy indigo cup-flowers; their pods turn slowly to follow you. Grows in: savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Chixxios carry its pollen.
+* Chix trees: Slick violet spiral trunks; their leaves change colour as you pass. Grows in: jungle, taiga. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Nothing that lives here carries its pollen: it flowers, and sets no fruit. Poison: never eat it.
+* Choa bushes: Slick indigo salt-bushes; their stems rattle like dry bones. Grows in: badlands, desert. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Ypos carry its pollen. Seen died back in winter.
+* Choy bushes: Scaled wine-dark claw-bushes; their leaves split open to show seeds like eyes. Grows in: beach, grassland, hills. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Sius carry its pollen. Seen in bloom in summer. Seen in fruit in autumn.
+* Chusi cacti: Slick violet whip-cacti; their tips click softly against each other. Grows in: grassland, savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Qiys carry its pollen. Seen in bloom in spring. Its tips: nutritious 9, waterproof 6, bitter 6.
+* Chyx clover: Brittle black star-clover; their spines spark when you brush them. Grows in: forest, grassland, tundra. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Qiys carry its pollen. Seen in bloom in summer. Seen in fruit in autumn. Seen died back in winter.
+* Eipia: A small fast flitter with copper scales; skittish; active by night. Of the runners: Its kin walked the first shores when life first came ashore; the air is rich, so its kind burns fast, runs fast and hunts. It hunts by sight, and sees little in the dark; it hears the least sound; it is warm-blooded; it breathes as you do. It lives on the blooms, and carries their pollen.
+* Eisos reeds: Knobbled blue feather-reeds; their spines click softly against each other. Grows in: jungle. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind. Seen in fruit in summer.
+* Eityx: A medium armoured strider with chitin plates; skittish; active by day and night. Of the shell-backs: Its kin came out of the seas when the first bodies grew; no field shields the ground from the star's wind, so its kind wears armour that turns the burn. It hunts by sight, and sees little in the dark; it is warm-blooded; it breathes as you do. It grazes.
+* Fay roots: Slick indigo stilt-roots; their seed-heads curl away from your hand. Grows in: mangrove, swamp. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Faypei: A large six-legged colossus with striped hide; skittish; active by night. Of the runners: Its kin walked the first shores when life first came ashore; the air is rich, so its kind burns fast, runs fast and hunts. It hunts by sight, and sees little in the dark; it hears the least sound; it is warm-blooded; it breathes as you do. It grazes. Its signs: rows of small six-toed prints; its ground is marked by nibbled stems and droppings. It eats tos fungi and neix shrubs.
+* Fiyxei sponges: Brittle wine-dark pillar-sponges; their stems turn slowly to follow you. Grows in: jungle, taiga. It feeds on what rots, breaking the dead back down into the soil. Its pollen goes on the wind.
+* Fuinu shrubs: Knobbled violet pod-shrubs; their seed-heads chime when they knock together. Grows in: grassland, tundra. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Eipias carry its pollen.
+* Fyatux cacti: Knobbled indigo whip-cacti; their edges hum when the wind drops. Grows in: badlands. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Ypos carry its pollen.
+* Ifya towers: Scaled indigo coral towers; their seed-heads fold up flat at your shadow. Grows in: jungle, mangrove, savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Chixxios carry its pollen.
+* Ipo lichen: Spongy gold rock-blisters; their roots are sticky with something that tastes of salt. Grows in: hills, mountain, peak. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Isay towers: Hairy teal coral towers; their leaves hum when the wind drops. Grows in: jungle, mangrove, taiga. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Ituxes carry its pollen.
+* Itux: A small dome-backed crawler with mirror-bright bristles; skittish; active by night. Of the shell-backs: Its kin came out of the seas when the first bodies grew; no field shields the ground from the star's wind, so its kind wears armour that turns the burn. It sees heat: in the dark a warm body shines to it; it hears the least sound; it is warm-blooded; it breathes as you do. It lives on the blooms, and carries their pollen. Its signs: prints you do not know; its ground is marked by nibbled stems and droppings. It eats qauchu moss, ysu reeds and the nectar of axo pines, yopqay trees and isay towers.
+* Khudaunau: Khudaunau clanks and hisses round you: rails down the main street, foundries with their doors open on the fire, brick rows under smoking chimneys crowded behind them. Most faces here are Noovao: squat and barrel-bodied, in high collars and stiff waistcoats. Ufoo live here too, in a quarter of their own. A town of the Noovao, founded in year 0. The Ufoo live there too now.
+* Naisiu plants: Scaled violet bottle-plants; their leaves whistle in the wind. Grows in: grassland, savanna, tundra. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Nyas carry its pollen.
+* Neix shrubs: Knobbled gold pod-shrubs; their veins drip a slow, silver water. Grows in: desert, grassland, hills. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Ypos carry its pollen.
+* Nya: A small four-legged crawler with a ribbed hide; skittish; active by day. Of the deep-chests: Its kin walked the first shores after a great dying; the air is thin, so its kind has deep chests and moves in bursts. It hunts by sight, and sees little in the dark; it is warm-blooded; it breathes as you do. It lives on the blooms, and carries their pollen. Its signs: prints you do not know; its ground is marked by nibbled stems and droppings. It eats siapui moss, yus bushes and the nectar of naisiu plants.
+* Ocheis flowers: Spongy wine-dark stone-flowers; their veins split open to show seeds like eyes. Grows in: badlands, beach, tundra. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Sius carry its pollen.
+* Oroy weed: Spongy purple drift-weed; their veins click softly against each other. Grows in: mangrove, swamp. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind. Seen in bloom in spring.
+* Payfys bushes: Knobbled purple salt-bushes; their seed-heads shiver at loud sounds. Grows in: savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Chixxios carry its pollen.
+* Qauchu moss: Rubbery purple moss-tufts; their fronds fold up flat at your shadow. Grows in: savanna, swamp. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Qooxay reeds: Slick violet bladder-reeds; their roots fold up flat at your shadow. Grows in: mangrove, swamp. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Qospis roots: Knobbled purple stilt-roots; their spines steam faintly in the cold. Grows in: mangrove, swamp. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Qyspou bushes: Brittle copper thorn-balls; their tips split open to show seeds like eyes. Grows in: grassland, hills, tundra. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Qiys carry its pollen. Seen in bloom in summer. Seen in fruit in autumn.
+* Reip lichen: Glassy pale green lichen plates; their veins shiver at loud sounds. Grows in: mountain, peak. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Ruxi grass: Waxy indigo bead-grass; their stems are sticky with something that tastes of salt. Grows in: jungle. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Rysfis trees: Scaled wine-dark lantern-trees; their roots hum when the wind drops. Grows in: jungle, mangrove. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Qiys carry its pollen. Seen in fruit in summer. Seen in bloom in spring.
+* Ryx moss: Rubbery teal vein-moss; their edges glow faintly in the shade. Grows in: hills. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Siapui moss: Waxy violet bubble-moss; their fronds curl away from your hand. Grows in: grassland, tundra. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Sio grass: Knobbled gold hair-grass; their tips are cold as ice. Grows in: savanna, taiga. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind. Good to eat.
+* Sup moss: Knobbled indigo moss-tufts; their roots are covered in fine, stinging hairs. Grows in: savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Sux trees: Spongy black stalk-trees; their leaves are sticky with something that tastes of salt. Grows in: forest, savanna, taiga. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Chixxios carry its pollen.
+* Sya trees: Slick pink lantern-trees; their pods click softly against each other. Grows in: jungle, savanna, taiga. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Chixxios carry its pollen.
+* Syptox pads: Glassy amber float-pads; their seed-heads pulse slowly, as if breathing. Grows in: mangrove, swamp. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Tayxo palms: Rubbery purple bladder-palms; their stems leak a bright, sticky sap. Grows in: mangrove, savanna, taiga. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Chixxios carry its pollen.
+* The air of Qyofeis: It smells of wet chalk; there is a low hum that never stops.
+* Tia flowers: Spongy violet cup-flowers; their edges change colour as you pass. Grows in: forest, hills, taiga. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Sius carry its pollen. Seen died back in winter.
+* Tiy fungi: Knobbled purple button-fungi; their tips spark when you brush them. Grows in: grassland, hills, tundra. It feeds on what rots, breaking the dead back down into the soil. Its pollen goes on the wind. Seen died back in winter.
+* Tos fungi: Papery wine-dark button-fungi; their caps are warm to the touch. Grows in: forest, grassland. It feeds on what rots, breaking the dead back down into the soil. Its pollen goes on the wind. Seen in bloom in spring. Poison: never eat it. Seen in fruit in summer.
+* Tyx grass: Velvety violet wire-grass; their fronds shed a glittering dust. Grows in: jungle, savanna, tundra. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind. Seen in fruit in summer. Seen died back in winter.
+* Una moss: Hairy violet vein-moss; their caps crawl with tiny six-legged things. Grows in: badlands, glacier, mountain. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Usoi trees: Velvety indigo stalk-trees; their edges ooze a sweet-smelling resin. Grows in: forest, jungle, mangrove. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Uxyxes carry its pollen.
+* Xeip vines: Glassy indigo thread-vines; their leaves fold up flat at your shadow. Grows in: jungle, savanna, tundra. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Xiyneis carry its pollen. Seen in bloom in spring.
+* Xeipfya lichen: Knobbled gold lichen plates; their roots spark when you brush them. Grows in: badlands. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Xiynei: A medium four-legged strider with dense down; skittish; active by day and night. Of the deep-chests: Its kin walked the first shores after a great dying; the air is thin, so its kind has deep chests and moves in bursts. It hunts by sight, and sees little in the dark; it is warm-blooded; it breathes as you do. It lives on the blooms, and carries their pollen. Its herds go to other grounds in winter.
+* Xuatup fungi: Slick bone-white umbrella fungi; their fronds drip a slow, silver water. Grows in: savanna. It feeds on what rots, breaking the dead back down into the soil. Its pollen goes on the wind.
+* Xus fungi: Slick rust-red umbrella fungi; their roots shed a glittering dust. Grows in: jungle, savanna. It feeds on what rots, breaking the dead back down into the soil. Its pollen goes on the wind. Seen in bloom in spring.
+* Yfyap bushes: Velvety rust-red husk-bushes; their seed-heads click softly against each other. Grows in: savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Chixxios carry its pollen.
+* Yixo grass: Velvety violet bead-grass; their stems drip a slow, silver water. Grows in: jungle, savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Yopqay trees: Brittle indigo bell-trees; their edges taste of pepper on the air. Grows in: mangrove. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Ituxes carry its pollen.
+* Yqay trees: Velvety black web-trees; their pods change colour as you pass. Grows in: forest, mangrove, savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Chixxios carry its pollen. Seen in bloom in spring.
+* Ysu reeds: Velvety violet giant glass reeds; their roots chime when they knock together. Grows in: mangrove. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind. Seen in bloom in spring.
+* Ytiy plants: Scaled grey-green bottle-plants; their edges are warm to the touch. Grows in: hills, savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Sius carry its pollen. Seen in fruit in autumn. Seen died back in winter.
+* Yus bushes: Velvety scarlet husk-bushes; their pods crawl with tiny six-legged things. Grows in: desert, tundra. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Ypos carry its pollen.
+* chixxio: Its signs: prints you do not know; its ground is marked by nibbled stems and droppings. It eats ifya towers, chusi cacti and the nectar of sya trees, ifya towers, yqay trees, tayxo palms, sux trees, chia flowers, payfys bushes and yfyap bushes. A small slow-breathing crawler with dense down; skittish; active by day. Of the deep-chests: Its kin walked the first shores after a great dying; the air is thin, so its kind has deep chests and moves in bursts. It hunts by sight, and sees little in the dark; it is warm-blooded; it breathes as you do. It lives on the blooms, and carries their pollen.
+* iqu: Its signs: prints you do not know; its ground is marked by dung heaps at the edge of its ground. It eats choy bushes and oroy weed. A medium dome-backed wader with mirror-bright bristles; wary; active by night. Of the shell-backs: Its kin came out of the seas when the first bodies grew; no field shields the ground from the star's wind, so its kind wears armour that turns the burn. It hunts by sight, and sees little in the dark; it hears the least sound; it is warm-blooded; it breathes as you do. It grazes.
+* uxyx: Its signs: prints you do not know; its ground is marked by dung heaps at the edge of its ground. It eats syptox pads, qospis roots and the nectar of usoi trees. A small dome-backed wader with chitin plates; wary; active by day. Of the shell-backs: Its kin came out of the seas when the first bodies grew; no field shields the ground from the star's wind, so its kind wears armour that turns the burn. It hunts by sight, and sees little in the dark; it is warm-blooded; it breathes as you do. It lives on the blooms, and carries their pollen. Its call: a soft trill.
+* ypo: Its signs: prints with the sweep of a tail between them; its ground is marked by nibbled stems and droppings. It eats afio bushes, xeipfya lichen and the nectar of neix shrubs, choa bushes, yus bushes and fyatux cacti.
