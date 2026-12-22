@@ -374,6 +374,14 @@ deadlines `twists._days` = max(base, walk ×2.5) + base/2; the side card warns "
 After: 11 dead (4 within 10 days), 3 won, 2.1 steps. Also fixed: a crash when hunger takes a stat to 0 (side card), sea events
 that returned tuples, "pinewood" and fish on alien worlds, every planet's forming and bombardment told from its own make
 (`genesis._forming`, `_bombardment`, own stream "genesis-told" so the planets stay as they were).
+Then the quests (Carlo, "bilancia le missioni"): a material step is done while you carry what fits; one you no longer carry
+(eaten, sold, left, worked) opens again (`SagaPlay.held`, in `check_pack`: before, it vanished from the quest list while the
+way still asked for it, and runs faded at 60 days with nothing listed); `use_of` counts held steps too, and a full pack
+(`pack.SwapScene`) says what your quest could use. Auto-eat eats food whose plant you know is safe, and says when all you carry
+is poison. Starving trips stop every 4h once below a third of your health. The contest's title is Champion (it was Slayer).
+`tools/chronicle.py TRANSCRIPT [OUT]` tells a run as a tale (no menus, rolls or gauges; ★ marks quest steps): what Carlo
+gets as "the narrative version". Bot: keeps quest things when the pack is full, gathers clues before accusing, tries the goal
+at poor odds after waiting or near the end of its days, strolls instead of crawling when starving.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Check the new rhythm and the finds feel right to Carlo (he has not answered yet).
