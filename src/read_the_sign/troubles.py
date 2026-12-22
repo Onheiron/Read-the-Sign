@@ -45,7 +45,7 @@ STORIES = {
     "song": ("lorekeeper", "The {P} of {place} have forgotten the end of their oldest song, and say the world ends with it.",
              "The {P} of {place} sing their song to its end again, and the last verse has you in it.",
              "The song of the {P} stays broken. The young of {place} stop learning it."),
-    "champion": ("slayer", "{place} owes the {Q} a contest; whoever stands for it and loses, loses the town its fields.",
+    "champion": ("champion", "{place} owes the {Q} a contest; whoever stands for it and loses, loses the town its fields.",
                  "You win the contest for {place}. Its fields stay its own.",
                  "{place} loses the contest. The {Q} take its best fields."),
     "young": ("beastfriend", "Hunters of {place} took the young of a {thing}; its mother tears down the fences every night.",

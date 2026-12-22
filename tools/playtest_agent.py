@@ -13,7 +13,7 @@ from read_the_sign.finds import FindScene
 from read_the_sign.game import Game
 from read_the_sign.life import CardOfferScene, CombatScene
 from read_the_sign.marks import plain as P
-from read_the_sign.pack import PackScene
+from read_the_sign.pack import PackScene, SwapScene
 from read_the_sign.scenes import EndingScene, WorldScene, start_scene
 from read_the_sign.state import RunState
 from read_the_sign.system import seeds
@@ -27,6 +27,9 @@ def read(_p):
     pick=None
     if steps[0]>MAX: pick="Save and quit"
     elif isinstance(sc,CardOfferScene) or isinstance(sc,EndingScene): pick=labels[0]
+    elif isinstance(sc,SwapScene):  # M35: never drop what the quest needs; make room with something it does not
+        spare=[l for l in labels if l.startswith("Take it, leave") and "quest could use" not in l and "salve" not in l]
+        pick=spare[-1] if spare and "quest could use it" in P(sc.describe()) else labels[0]
     elif isinstance(sc,CombatScene):
         acts=[l for l in labels if l.startswith(("Strike","Drive it off","Try to flee"))]
         drive=next(l for l in acts if l.startswith("Drive"))
@@ -46,7 +49,7 @@ def read(_p):
         safe_food=any(i["id"] in ("food","rations") and (i.get("safe") or i["id"]=="rations") for i in st.inventory)
         from read_the_sign import needs as _n
         if st.needs and _n.lasts(st) < 30: want="Walk"  # M32: the gear runs low: no time to crawl
-        elif st.hp<0.5*hpmax: want="Crawl"
+        elif st.hp<0.5*hpmax: want="Crawl" if st.food>4 else "Stroll"  # M35: crawling while starving starves you
         elif st.food<=5 and not safe_food: want="Forage"
         else: want=r.choice(["Walk","Walk","Walk","Rush","Stroll","Hunt"])
         carried=[l for l in labels if l.startswith(("Ride your","Drive the","Take the","Join a caravan","Hire a cab","Fly ","Ride on","Sail your"))
@@ -76,7 +79,9 @@ def read(_p):
             board=" ".join(inquiry.board(sc.back.saga)) if getattr(sc.back,"saga",None) else ""
             pointed=[l for l in choices if any(f"{n}: the trace points" in board for n in [l.split(",")[0].removeprefix("Accuse ")])]
             open_=[l for l in choices if not any(f"{n}: cleared" in board for n in [l.split(",")[0].removeprefix("Accuse ")])]
-            if choices[0].startswith("Accuse"):
+            if choices[0].startswith("Accuse") and not pointed and len(open_)>1 and has("Leave it for now") and tries.get("accuse-wait",0)<8:
+                tries["accuse-wait"]=tries.get("accuse-wait",0)+1; pick=has("Leave it for now")  # M35: find the clues first
+            elif choices[0].startswith("Accuse"):
                 pick=(pointed or open_ or choices)[0]
             elif "What to put to them" in P(board):  # M27: terms, a way to meet them: what the clues point to, or what is not ruled out
                 low=lambda l: l.split(" (a choice:")[0].lower()
@@ -100,6 +105,10 @@ def read(_p):
         elif st.food<=5 and (has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")):
             pick=has("Look for food") or has("Gather from") or has("Hunt the") or has("Fish the")
         elif rated and (rated[0][0]<=2 or event): pick=rated[0][1]
+        elif rated and P(sc.enc.title).startswith("Your goal") and (tries.get("goal-wait",0)>=4 or __import__("read_the_sign.survival",fromlist=["x"]).days_left(st)<12):
+            pick=rated[0][1]  # M35: a player tries the goal at poor odds rather than let the body fade waiting
+        elif rated and P(sc.enc.title).startswith("Your goal"):
+            tries["goal-wait"]=tries.get("goal-wait",0)+1; pick=has("Leave it for now") or rated[0][1]
         elif st.energy<=3 and has("Take a bed"): pick=has("Take a bed")
         else: pick=next((l for l in labels if l.startswith(("Ask the","Walk the streets","Search the","Study","Walk on","Leave","Go down","Walk round","Just pass","Move on","Climb back"))), rated[0][1] if rated else labels[0])
     elif type(sc).__name__=="MarketScene":  # M22: buy food when it runs low, sell a thing when the pack is full, then leave

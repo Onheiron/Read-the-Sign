@@ -35,6 +35,7 @@ TAGS = {
     "pathfinder": ("Pathfinder", ("Instinct", "Memory", "Endurance"), {"wild", "river", "landing"}, "finding the way"),
     # earned by deeds (deeds.py)
     "slayer": ("Slayer", ("Vigor", "Courage"), {"beast"}, "great beasts"),
+    "champion": ("Champion", ("Vigor", "Calm", "Courage"), {"people", "beast"}, "contests and trials of strength"),
     "hunter": ("Hunter", ("Instinct", "Stealth", "Agility"), {"beast", "food"}, "the hunt"),
     "beastfriend": ("Beastfriend", ("Empathy", "Calm"), {"beast"}, "beasts that do not hunt you"),
     "poisoneater": ("Poison-eater", ("Endurance", "Smell"), {"sick", "food"}, "poison and strange food"),

@@ -395,6 +395,11 @@ class SagaPlay:
 
         st = scene.state
         lines: list[str] = []
+        for n in self.held():  # M35: a thing you had and no longer carry is to be found again, not a step done for good
+            if not Play.covers(st.inventory, n.key[1:]):
+                st.saga_cleared[:] = [i for i in st.saga_cleared if i != n.id]
+                lines.append(f"You no longer carry {marks.uncap(n.text).removeprefix('find ')}: you will need it again "
+                             f"{n.purpose or 'for your quest'}.")
         for n in self.open_next():
             if n.key[0] == "lair" and f"den:{n.key[1]}" in st.knowledge:  # found on the land already (ecology.py)
                 st.saga_cleared.append(n.id)
@@ -416,11 +421,18 @@ class SagaPlay:
                     lines.append(f"Done: {marks.uncap(n.text)}. The {names} in your pack will do {n.purpose or 'what you need'}.")
         return lines
 
+    def held(self) -> list[Node]:
+        """M35: material steps done by what you carry, whose ways are still to be tried: the thing must stay with you."""
+        cleared = set(self.state.saga_cleared)
+        return [n for n in self.saga.nodes.values() if n.material and n.id in cleared
+                and any(sid not in cleared and not self.way_closed(self.saga.nodes[sid], w) for sid, w in n.serves
+                        if sid in self.saga.nodes)]
+
     def use_of(self, item: dict) -> str:
         """What a material could do for your quest, in words ("to dig a new well upstream"), or ""."""
         from .questplay import Play
 
-        for n in self.open_next():
+        for n in self.open_next() + self.held():
             if n.material and Play.covers([item], n.key[1:]):
                 return n.purpose
         return ""

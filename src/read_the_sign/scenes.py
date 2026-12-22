@@ -1677,7 +1677,7 @@ class WorldScene(Scene):
                     if enc is not None or st.over:
                         tired = "you wake from a dream" if enc is not None and enc.title == "A dream" else "while you slept, something came"
                         break
-                hunger_key = f"starving:{st.turn // 12}"
+                hunger_key = f"starving:{st.turn // (12 if st.hp > self.character.hp_max // 3 else 4)}"  # weak, it stops you sooner
                 if st.food <= 0 and hunger_key not in st.claimed:  # M35: every 12h, then you push on, weaker
                     st.claimed.append(hunger_key)
                     tired = "you have nothing left to eat and no strength to go on"

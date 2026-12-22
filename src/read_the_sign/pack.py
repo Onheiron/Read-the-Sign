@@ -55,8 +55,18 @@ class SwapScene(Scene):
         bag = "food bag" if _food(self.item) else "pack"
         return f"[Your {bag} is full]"
 
+    def _use(self, it: dict) -> str:
+        """M35: what your quest could do with a thing, so a full pack does not make you drop the one thing it needs."""
+        saga = getattr(self.back, "saga", None)
+        try:
+            return saga.use_of(it) if saga is not None and it.get("id") == "material" else ""
+        except Exception:  # noqa: BLE001 - a hint never breaks the choice
+            return ""
+
     def describe(self) -> str:
-        return f"You found: {items.describe(self.item)}.\nKeep it and leave something you carry, or leave it here."
+        use = self._use(self.item)
+        need = f"\nYour quest could use it: it could help {use}." if use else ""
+        return f"You found: {items.describe(self.item)}.{need}\nKeep it and leave something you carry, or leave it here."
 
     def actions(self) -> list[Action]:
         it = self.item
@@ -66,7 +76,8 @@ class SwapScene(Scene):
             what = items.describe(i)
             if _food(i) == _food(it) and i["id"] != "satchel" and not i.get("gear") and what not in told:  # worn gear takes no room
                 told.add(what)
-                out.append(Action(f"Take it, leave the {what}", self._swap(i)))
+                keep = " - your quest could use it" if self._use(i) else ""
+                out.append(Action(f"Take it, leave the {what}{keep}", self._swap(i)))
         return out
 
     def _next(self) -> Scene:
@@ -96,13 +107,17 @@ def auto_eat(state: RunState, hungry_at: int = 3) -> list[str]:
         room = survival.FULL - state.food
         meals = []
         for it in state.inventory:
-            if it["id"] == "food" and it.get("safe"):
+            if it["id"] == "food" and (it.get("safe") or f"safe:{it.get('plant')}" in state.knowledge):  # M35: known safe is safe
+                it["safe"] = True
                 meals.append((it["food"], it))
             elif it["id"] == "rations":
                 meals.append((items.amount("rations", it["rarity"]), it))
         if not meals:
-            if any(it["id"] == "food" for it in state.inventory) and "Hungry, but" not in " ".join(out):
-                out.append("Hungry, but all the food you carry is food you are not sure of. You leave it be.")
+            food = [it for it in state.inventory if it["id"] == "food"]
+            unsure = [it for it in food if f"poison:{it.get('plant')}" not in state.knowledge]
+            if food and "Hungry, but" not in " ".join(out):
+                out.append("Hungry, but all the food you carry is food you are not sure of. You leave it be." if unsure else
+                           "Hungry, but all the food you carry is poison. You leave it be.")
             break
         fits = [m for m in meals if m[0] <= room]
         amount, it = max(fits, key=lambda m: m[0]) if fits else min(meals, key=lambda m: m[0])
