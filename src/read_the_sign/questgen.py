@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import inquiry, marks, mysteries, people, perils, rng, tech, timing, troubles, twists, works
+from . import inquiry, marks, mysteries, people, perils, rng, strange, tech, timing, troubles, twists, works
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -429,6 +429,7 @@ STORIES.update(inquiry.STORIES)  # M24: troubles that come as a choice
 STORIES.update(works.STORIES)  # M25: great works and prices that move
 STORIES.update(timing.STORIES)  # M26: the hour, the season, the way
 STORIES.update(people.STORIES)  # M27: the people
+STORIES.update(strange.STORIES)  # M28: the strange
 
 
 def _tell(pr: Problem, kind: str, people: int | None = None, **ctx: str) -> Problem:
@@ -476,6 +477,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
         works.town(f, t, add, lair)  # M25: works, debts, convoys, false coin, hoards, sieges
         timing.town(f, t, add, lair)  # M26: a vigil, a bloom, a pass, a pilgrimage
         people.town(f, t, add, lair)  # M27: favours, terms, a trial, a spy, someone held where you may not go
+        strange.town(f, t, add, lair)  # M28: an engine that talks, a god to fool, what was brought back, the changed, a masterwork, an apprentice
         add(Problem(("fever", t.name), f"Save the elder of {t.name}", f"The elder of the {P} is burning with a fever nobody here can name.", 0.45, [
             Fix("Make a healing draught", "Intellect", Act("bring", "the draught", t.pos), [Need("You need something that heals.", have(("healing", 6)))]),
             Fix("Ease the pain of the sick", "Empathy", Act("tend", "the sick", t.pos), [Need("You need something that numbs.", have(("numbing", 5)))]),
@@ -687,7 +689,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix(f"Ask the {f.name(p)} what their grandmothers said", "Memory", Act("talk", t.name, t.pos), [Need(f"The {f.name(p)} must trust you.", ("trust", p))]),
             ]), "map", p, place=st.name, P=f.name(p))
     if not f.towns and mysteries.of_world(w) is not None:
-        for pr, kind, ctx in mysteries.problems(f) + twists.dead(f) + works.dead(f):
+        for pr, kind, ctx in mysteries.problems(f) + twists.dead(f) + works.dead(f) + strange.dead(f):
             add(pr, kind, None, **ctx)
     pairs: dict[tuple[int, int], list] = {}
     for s in w.settlements:
@@ -733,6 +735,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
         inquiry.shape(f, pr)
         works.shape(f, pr)  # M25: the bridge, the rebuilding in parts; the ransom in money
         timing.shape(f, pr)  # M26: the eclipse on its day; slow ways that heal the land
+        strange.shape(f, pr)  # M28: troubles mended by teaching the folk to mend them
     return out
 
 
@@ -792,8 +795,8 @@ class Engine:
         self.whats[wid] = node
         self.by_key[key] = wid
         fixes = list(fixes)
-        choice = key[0] in ("culprit", "chose", "terms")  # M24: a choice keeps every option, as it is
-        whole = choice or key[0] in ("part", "stop", "favour", "garb")  # M25: a part of a work keeps every way to do it
+        choice = key[0] in ("culprit", "chose", "terms", "say")  # M24: a choice keeps every option, as it is
+        whole = choice or key[0] in ("part", "stop", "favour", "garb", "lesson")  # M25: a part of a work keeps every way to do it
         if not choice:
             self.r.shuffle(fixes)
         if depth <= 1 and not whole and not any(fx.act.verb == "pay" for fx in fixes):  # near the goal every way asks for something first (paying is enough)
@@ -1048,6 +1051,18 @@ class Engine:
         """M25: a part of a work (works.py)."""
         pt = next(x for x in (self.twist.get("project") or {}).get("parts", []) if x["key"] == k)
         return pt["text"], pt["about"], list(pt["fixes"])
+
+    def rule_say(self, k: int) -> tuple[str, str, list[Fix]]:
+        """M28: a line of a talk with what is not human (strange.py): each answer a choice, each line after the one before."""
+        ch = self.twist.get("choice") or {}
+        ln = ch["lines"][k]
+        prev = [Need("First you must answer what it said before.", ("say", k - 1))] if k else []
+        return ln["text"], ln["about"], [Fix(o["label"], "", Act("decide", o["label"], ch["at"]), list(prev)) for o in ln["options"]]
+
+    def rule_lesson(self, k: int) -> tuple[str, str, list[Fix]]:
+        """M28: a lesson for an apprentice (strange.py)."""
+        ls = self.twist.get("lessons", [])[k]
+        return ls["text"], ls["about"], list(ls["fixes"])
 
     def rule_stop(self, k: int) -> tuple[str, str, list[Fix]]:
         """M26: a stop of a pilgrimage, in the order of the songs (timing.py)."""

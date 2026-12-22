@@ -159,7 +159,7 @@ class Node:
 
     @property
     def choice(self) -> bool:  # M24: a choice, not a roll: who did it, what is true, whose side
-        return self.key[0] in ("culprit", "chose", "terms")
+        return self.key[0] in ("culprit", "chose", "terms", "say")
 
     @property
     def material(self) -> bool:
@@ -246,7 +246,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
             about, learn = "Knowing it would help you choose.", w.why
         elif w.key[0] == "part":
             about = marks.plain(w.why)
-        choice = w.key[0] in ("culprit", "chose", "terms")
+        choice = w.key[0] in ("culprit", "chose", "terms", "say")
         node = Node(nid, w.key, need_text(w.key) if w.key[0] == "have" else w.text, about, pos, depth, learn=learn)
         nodes[nid] = node
         if w.key[0] == "have":  # a thing to carry: no ways to roll, only word of where it might come from
@@ -280,7 +280,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
                     way.needs.append(child)
                     way.reasons.append(_first(b.text))
             node.ways.append(way)
-        if node.ways and not node.cause and not node.clue and not choice and not node.part and node.key[0] not in ("stop", "favour", "garb") and node.ways[0].stat and \
+        if node.ways and not node.cause and not node.clue and not choice and not node.part and node.key[0] not in ("stop", "favour", "garb", "lesson") and node.ways[0].stat and \
                 not any(nodes[c].choice for c in node.ways[0].needs):  # no trying anyway what you must choose first
             first = node.ways[0]
             node.ways.append(Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, dc=first.dc + ANYWAY, anyway=True))

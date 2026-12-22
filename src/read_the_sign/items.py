@@ -49,6 +49,8 @@ ITEMS = [
     ItemDef("compass", "lodestone needle", "tool", "-{n}% chance to lose your way", 15),
     # M27: dressed as one of them (people.py)
     ItemDef("garb", "garb", "tool", "worn in their towns, you may pass for one of them; +{n} on passing unseen", 2.0),
+    # M28: a work of your own hands (strange.py)
+    ItemDef("masterwork", "masterwork", "tool", "folk know a master's hand: +{n} on rolls with any people", 0.6),
 ]
 BY_ID = {d.id: d for d in ITEMS}
 

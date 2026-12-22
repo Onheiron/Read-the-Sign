@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from . import folk, inquiry, marks, people, perils, timing, twists, works
+from . import folk, inquiry, marks, people, perils, strange, timing, twists, works
 from .questgen import CRAFT_GIVES, Act, Facts, Fix, Need, have
 
 plural = marks.plural
@@ -66,6 +66,7 @@ FAMILY.update(inquiry.FAMILY)  # M24
 FAMILY.update(works.FAMILY)  # M25
 FAMILY.update(timing.FAMILY)  # M26
 FAMILY.update(people.FAMILY)  # M27
+FAMILY.update(strange.FAMILY)  # M28
 
 
 def plant(pl) -> str:

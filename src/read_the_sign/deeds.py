@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from . import inquiry, items, marks, people, perils, rng, timing, troubles, twists, works
+from . import inquiry, items, marks, people, perils, rng, strange, timing, troubles, twists, works
 
 # A problem left undone becomes this one at the next landing, in the same place: (kind, what you are told)
 ESCALATE = {
@@ -47,6 +47,7 @@ ESCALATE.update(inquiry.ESCALATE)  # M24
 ESCALATE.update(works.ESCALATE)  # M25
 ESCALATE.update(timing.ESCALATE)  # M26
 ESCALATE.update(people.ESCALATE)  # M27
+ESCALATE.update(strange.ESCALATE)  # M28
 
 
 def did(st, kind: str, people: int | None = None, name: str = "") -> None:
@@ -79,9 +80,10 @@ def shift(st, people: int | None, n: int) -> None:
 def people_bonus(st, people: int | None) -> tuple[int, str]:
     """What a people's opinion of you adds to a roll with them."""
     n = standing(st, people)
+    mw = items.bonus(st.inventory, "masterwork") if people is not None else 0  # M28: they know a master's hand
     if not n:
-        return 0, ""
-    return max(-2, min(2, n)), ("they think well of you" if n > 0 else "they think ill of you")
+        return (mw, "they know your masterwork") if mw else (0, "")
+    return max(-2, min(2, n)) + mw, ("they think well of you" if n > 0 else "they think ill of you")
 
 
 # --- titles from deeds --------------------------------------------------------------------------------------------

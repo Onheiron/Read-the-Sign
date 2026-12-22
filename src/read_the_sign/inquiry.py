@@ -308,17 +308,21 @@ def of(play) -> dict:
 
 
 def is_choice(node) -> bool:
-    return node.key[0] in ("culprit", "chose", "terms")
+    return node.key[0] in ("culprit", "chose", "terms", "say")
 
 
 def option(play, node, i: int) -> dict:
     ch = of(play)
+    if node.key[0] == "say":  # M28: an answer to what is not human (strange.py)
+        return ch["lines"][node.key[1]]["options"][i]
     if node.key[0] in ("culprit", "terms"):
         return ch["options"][i]
     return next(o for o in ch["options"] if o["key"] == node.key[1])
 
 
 def decided(play) -> bool:
+    if of(play).get("kind") == "talk":  # M28: the talk is over when all is said, or it fell silent
+        return bool(play.state.twist.get("accused")) or len(play.state.twist.get("said", [])) >= len(of(play)["lines"])
     return bool(play.state.twist.get("chose") or play.state.twist.get("accused")) or any(n.key[0] in ("culprit", "terms") and n.id in play.state.saga_cleared for n in play.saga.nodes.values())
 
 
@@ -327,6 +331,10 @@ def choose(play, node, i: int, scene) -> list[str]:
     from . import deeds
 
     ch, st = of(play), play.state
+    if node.key[0] == "say":  # M28: an answer to what is not human
+        from . import strange
+
+        return strange.say(play, node, i, scene)
     if node.key[0] == "terms":  # M27: terms, a way to meet them (people.py)
         from . import people
 
@@ -407,6 +415,10 @@ def lost_line(play) -> str:
     ch, st = of(play), play.state
     if ch.get("kind") == "suspect" and st.twist.get("accused") and st.twist["accused"] != ch["real"]:
         return f"You named the wrong one, and {ch['what']} is gone where nobody will find them."
+    if ch.get("kind") == "talk" and st.twist.get("accused"):
+        return "You answered it wrongly, and it will not speak again."
+    if ch.get("god") and st.twist.get("accused") and st.twist["accused"] != ch["real"]:
+        return f"{marks.cap(ch['god'])} saw through your trick, and nobody will let you try again."
     if ch.get("kind") == "terms" and st.twist.get("accused") and st.twist["accused"] != ch["real"]:
         return "What you put to them was not what they needed, and they will not hear you again."
     return ""
@@ -418,6 +430,10 @@ def board(play, scene=None) -> list[str]:
     if not ch:
         return []
     found = set(st.twist.get("clues", []))
+    if ch["kind"] == "talk":  # M28
+        from . import strange
+
+        return strange.board(play, scene)
     if ch["kind"] == "terms":  # M27
         if st.twist.get("accused"):
             o = next(o for o in ch["options"] if o["key"] == st.twist["accused"])
@@ -461,6 +477,10 @@ def stake(play, node, i: int) -> str:
     ch = of(play)
     if node.key[0] == "culprit":
         return "a choice: name the wrong one and the one who did it is gone for good"
+    if node.key[0] == "say":
+        return "a choice: a wrong answer and it falls silent for good"
+    if node.key[0] == "terms" and ch.get("god"):
+        return "a choice: the wrong trick, and it sees through you"
     if node.key[0] == "terms":
         return "a choice: the wrong one closes this way, and they remember"
     opt = option(play, node, i)

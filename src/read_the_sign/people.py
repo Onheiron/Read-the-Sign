@@ -311,12 +311,14 @@ def world(f, add) -> None:
 
 def choose_terms(play, node, i: int, scene) -> list[str]:
     """Terms chosen: right, the way opens; wrong, it closes and whoever it slighted remembers."""
-    from . import deeds
+    from . import deeds, strange
     from .inquiry import of
 
     ch, st = of(play), play.state
     opt = ch["options"][i]
     st.twist["accused"] = opt["key"]
+    if ch.get("god"):  # M28: a god to fool (strange.py)
+        return strange.fool(play, node, opt, scene)
     if opt["key"] == ch["real"]:
         st.saga_cleared.append(node.id)
         st.twist["chose"] = opt["key"]

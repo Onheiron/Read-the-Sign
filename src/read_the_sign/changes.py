@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import math
 
-from . import inquiry, marks, people, perils, rng, timing, troubles, twists, works
+from . import inquiry, marks, people, perils, rng, strange, timing, troubles, twists, works
 
 DAYS = 8  # the trouble grows every so many days
 STAGES = 3
@@ -69,6 +69,7 @@ GROWS.update(inquiry.GROWS)  # M24
 GROWS.update(works.GROWS)  # M25
 GROWS.update(timing.GROWS)  # M26
 GROWS.update(people.GROWS)  # M27
+GROWS.update(strange.GROWS)  # M28
 GROW_ANY = ["Things are worse at {place}.", "They have stopped hoping at {place}.", "{place} cannot hold out much longer."]
 
 
@@ -118,6 +119,9 @@ def record(rec, state, world) -> list[str]:
         burned = _war(world, int(rest[0]), int(rest[1]))
         if burned is not None:
             out.append({"kind": "burned", "pos": list(burned[0].pos), "by": burned[1]})
+    kept = s.get("strange") or {}  # M28: what was brought back walks there; the changed stay changed
+    if s.get("pos") and (kept.get("kind") == "revived" and won or kept.get("kind") == "changed" and not won):
+        out.append({"kind": kept["kind"], "pos": list(s["pos"]), "name": kept.get("name", "")})
     if won and s.get("built"):  # M25: a work finished stays on the land
         out.append({"kind": "built", "pos": list(s["built"]["pos"]), "what": s["built"]["what"]})
     news = []
@@ -158,6 +162,10 @@ def tell(world, ch: dict) -> str:
         return f"{place} is lived in again: the {_people_name(world, s.culture if s else None)} came back to it."
     if kind == "built":
         return f"{marks.cap(ch.get('what', 'a new work'))} stands {'at ' + place if lm is not None else 'where you raised it'} now, raised with your ship's help."
+    if kind == "revived":
+        return f"{marks.cap(ch.get('name') or 'What you brought back')} walks again near {place}, and the folk do not know what to make of it."
+    if kind == "changed":
+        return f"The changed of {place} are still changed, and the town is divided over them."
     if kind == "drained":
         return f"The marsh by {place} is drained: there are fields where the mud was."
     if kind == "mired":
@@ -222,6 +230,9 @@ def apply(world, changes: list[dict]):
                         world.biome[y][x] = "grassland"
                     elif kind == "mired" and b in ("grassland", "forest", "savanna") and (x, y) not in world.landmarks:
                         world.biome[y][x] = "swamp"
+        elif kind in ("revived", "changed") and lm is not None:  # M28: strange.town grows a trouble from it
+            lm.story += (f" {marks.cap(ch.get('name') or 'Something brought back from its bones')} walks near it." if kind == "revived"
+                         else " Some of its folk are changed, and live apart.")
         elif kind == "built" and lm is not None:  # M25: the work stands, and the place says so
             lm.story += f" {marks.cap(ch.get('what', 'a new work'))} stands there, raised with help from the sky."
         elif kind == "unbridged":

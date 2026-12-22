@@ -26,6 +26,7 @@ from . import (
     questplay,
     rng,
     saga,
+    strange,
     survival,
     tech,
     timing,
@@ -1000,7 +1001,7 @@ class WorldScene(Scene):
                 self.write("")
                 self.write("== THE END ==")
                 self.write(pr.win if pr is not None and pr.win else f"{self.saga.saga.goal_text}: it is done.")
-                for line in self._root_news(pr, "")[2] + inquiry.after_win(self.saga) + works.after_win(self.saga, self):  # M24, M25
+                for line in self._root_news(pr, "")[2] + inquiry.after_win(self.saga) + people.after_win(self.saga) + works.after_win(self.saga, self) + strange.after_win(self.saga, self):  # M24, M25, M27, M28
                     self.write(line)
                 self.state.ending = "mended"
                 if pr is not None and pr.tag:
@@ -1051,7 +1052,8 @@ class WorldScene(Scene):
             self.state.settled = {"key": "|".join(map(str, pr.key)), "news": news, "also": ["|".join(k) for k in (also or [])],
                                   "people": people, "pos": pos,
                                   "chose": list(self.state.twist.get("after", [])) + (timing.leftover(self.saga) if self.saga is not None else []),  # M24: what your choices left
-                                  "built": works.built(self.saga) if self.saga is not None else None}  # M25: the work that stands
+                                  "built": works.built(self.saga) if self.saga is not None else None,  # M25: the work that stands
+                                  "strange": strange.keep(pr)}  # M28: what was brought back, the changed
 
     # --- CHOOSE (flag "cycle"): every turn is a place to go to ------------------------------------
     def _cycle_actions(self) -> list[Action]:

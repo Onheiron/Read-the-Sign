@@ -37,6 +37,7 @@ from . import (
     marks,
     moods,
     people,
+    strange,
     perils,
     rng,
     timing,
@@ -1269,6 +1270,7 @@ NODE_KIND.update(inquiry.NODE_KIND)  # M24
 NODE_KIND.update(works.NODE_KIND)  # M25
 NODE_KIND.update(timing.NODE_KIND)  # M26
 NODE_KIND.update(people.NODE_KIND)  # M27
+NODE_KIND.update(strange.NODE_KIND)  # M28
 garb_passes = people.passes  # M27: inside functions `people` is often a local name
 
 
@@ -1392,7 +1394,7 @@ def _decide(scene, play, node, i: int, way) -> Option:
             scene._note(line)
         scene._saga_check()
 
-    label = way.text if node.key[0] in ("culprit", "terms") else f"{marks.cap(node.text)}: {marks.uncap(way.text)}"
+    label = way.text if node.key[0] in ("culprit", "terms", "say") else f"{marks.cap(node.text)}: {marks.uncap(way.text)}"
     return Option(f"{label} ({play.stake(node, i)})", None, decide)
 
 
