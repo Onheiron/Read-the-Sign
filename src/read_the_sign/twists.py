@@ -143,8 +143,9 @@ def _travel(f, *legs) -> float:
 
 
 def _days(f, base: int, *legs) -> int:
-    """A deadline you can meet if you do not dawdle: the walk twice over, and some days to do it in."""
-    return max(base, round(_travel(f, *legs) * 2) + base // 2)
+    """A deadline you can meet if you do not dawdle: the walk more than twice over (you will not know the way, and you
+    must eat and sleep), and some days to do it in (M35: deadlines lost on day 7 of 60 were too tight)."""
+    return max(base, round(_travel(f, *legs) * 2.5)) + base // 2
 
 
 # --- the new troubles ------------------------------------------------------------------------------------------------

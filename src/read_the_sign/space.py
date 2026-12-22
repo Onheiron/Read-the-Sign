@@ -74,7 +74,7 @@ def level(profile, system: str) -> int:
 
 
 def odds(profile, system: str, bonus: int = 0) -> str:
-    need = DC + 3 - 2 * level(profile, system) - bonus
+    need = DC - 1 - 2 * level(profile, system) - bonus  # M35: getting through (degree 2+), as on the ground
     c = min(1.0, max(0.0, (21 - need) / 20))
     return "sure" if c >= 0.9 else "good odds" if c >= 0.6 else "even odds" if c >= 0.35 else "poor odds"
 

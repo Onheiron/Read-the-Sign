@@ -167,6 +167,10 @@ def _choice(hud, ws, width: int, code: str, chosen: str) -> list[Row]:
 
             v = max(0, min(5, survival.current(st).stats.get(stat, 3)))  # hunger can take a stat to 0
             out.append([("Your ", "d"), (stat, ""), (f" {'●' * v}{'○' * (5 - v)} ", "t"), (LEVELS.get(v, ""), "d")])
+            hp_max = getattr(getattr(ws, "character", None), "hp_max", 0) or 0
+            if hp_max and st.hp <= hp_max // 2:  # M35: say it before the roll, not after the fall
+                worst = "a bad failure could kill you" if st.hp <= hp_max // 4 else "a bad failure here could finish you"
+                out.append([("▲ ", "Mk"), (f"{worst} (health {st.hp}/{hp_max})", "Mk")])
     if opt is not None and getattr(opt, "why", ""):
         out += [[("✚ " if i == 0 else "  ", "g"), (ln, "g")] for i, ln in enumerate(wrap(f"helped by {opt.why}", width - 2))]
     if "⚠ critical" in plain or "critical" in plain.split("·")[-1]:

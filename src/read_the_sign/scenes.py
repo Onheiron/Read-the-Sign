@@ -1677,11 +1677,18 @@ class WorldScene(Scene):
                     if enc is not None or st.over:
                         tired = "you wake from a dream" if enc is not None and enc.title == "A dream" else "while you slept, something came"
                         break
-                hunger_key = f"starving:{clock.moment(st.turn).day}"
-                if st.food <= 0 and hunger_key not in st.claimed:  # once a day: then you push on, weaker
+                hunger_key = f"starving:{st.turn // 12}"
+                if st.food <= 0 and hunger_key not in st.claimed:  # M35: every 12h, then you push on, weaker
                     st.claimed.append(hunger_key)
                     tired = "you have nothing left to eat and no strength to go on"
                     enc = cycle.starving(self)
+                    break
+                early_key = f"hungry:{clock.moment(st.turn).day}"
+                food = [i for i in st.inventory if i["id"] == "food"]
+                if 0 < st.food <= 3 and food and not any(i.get("safe") for i in food) and early_key not in st.claimed:
+                    st.claimed.append(early_key)  # M35: hungry, carrying only food you never tried
+                    tired = "you are hungry, and you are not sure of anything you carry"
+                    enc = cycle.starving(self, early=True)
                     break
             if pace not in transport.PASSENGER and pace != "fly" and self.world.walkable(*tile) and not self._step_ok(tile):  # carried, someone else finds the way
                 tired = f"the {self.world.biome_at(*tile)} ahead rises too steeply to walk"

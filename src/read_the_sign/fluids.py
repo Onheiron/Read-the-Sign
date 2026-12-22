@@ -81,6 +81,11 @@ class Fluid:
         return "sea" if self.solvent == "water" else f"sea of {self.word}"
 
 
+def _then(*_done) -> None:
+    """Do these things, and go on with the trip (an Option's resolve must give a scene or None, never a tuple)."""
+    return
+
+
 def of(world) -> Fluid:
     cache = world.__dict__.get("_fluid")
     if cache is not None:
@@ -430,7 +435,7 @@ def event(ev, kind: str):
                     ev.hurt(2, "Struck on the shoals.")
                 return
             s.write("You read the colour of the liquid and steer clear." if d < 4 else "You thread the shoals like a local.")
-        return E("Shoals", f"The {sea} goes pale ahead: something lies just under the surface.", [O("Read the way through", "Perception", read), O("Go round them", "Instinct", lambda d: (s.write("A long way round."), ev.wait(3)), idle=True)])
+        return E("Shoals", f"The {sea} goes pale ahead: something lies just under the surface.", [O("Read the way through", "Perception", read), O("Go round them", "Instinct", lambda d: _then(s.write("A long way round."), ev.wait(3)), idle=True)])
     if kind == "deep":
         def still(d):
             hurt_or(d, 3, "Struck by something from the deep.", "You keep still, and the shape below loses interest." if d < 4 else "You keep still; it passes under you and away.", True)
@@ -446,7 +451,7 @@ def event(ev, kind: str):
                 ev.wait(5)
                 return
             s.write("You hold your course by the feel of the swell.")
-        return E("Fog on the water", f"Fog comes down on the {sea} until you cannot see the end of your own hull.", [O("Hold your course", "Instinct", steer), O("Wait for it to lift", "Calm", lambda d: (s.write("You wait, and it lifts."), ev.wait(4)), idle=True)])
+        return E("Fog on the water", f"Fog comes down on the {sea} until you cannot see the end of your own hull.", [O("Hold your course", "Instinct", steer), O("Wait for it to lift", "Calm", lambda d: _then(s.write("You wait, and it lifts."), ev.wait(4)), idle=True)])
     if kind == "leak":
         def mend(d):
             if d <= 1:
@@ -456,7 +461,7 @@ def event(ev, kind: str):
                     ev.hurt(2, "Nearly sank.")
                 return
             s.write("You find the seam and close it.")
-        return E("A leak", f"The {sea} is coming in through a seam.", [O("Patch it", "Craft", mend), O("Bail and keep going", "Endurance", lambda d: (s.write("You bail all the way."), s.state.__setattr__("energy", max(0, s.state.energy - 2))), idle=True)])
+        return E("A leak", f"The {sea} is coming in through a seam.", [O("Patch it", "Craft", mend), O("Bail and keep going", "Endurance", lambda d: _then(s.write("You bail all the way."), s.state.__setattr__("energy", max(0, s.state.energy - 2))), idle=True)])
     if kind == "splash":
         def dodge(d):
             if d <= 1:
@@ -468,7 +473,7 @@ def event(ev, kind: str):
     if kind == "gust":
         def hold(d):
             hurt_or(d, 2, "Thrown by a gust.", "You hold on and ride it out.")
-        return E("A gust", "A gust takes the float and spins you round.", [O("Hold on", "Agility", hold), O("Let it carry you", "Calm", lambda d: (s.write("It carries you off your way."), ev.wait(2)), idle=True)])
+        return E("A gust", "A gust takes the float and spins you round.", [O("Hold on", "Agility", hold), O("Let it carry you", "Calm", lambda d: _then(s.write("It carries you off your way."), ev.wait(2)), idle=True)])
     if kind == "downdraught":
         def climb(d):
             hurt_or(d, 3, "Dropped by a downdraught.", "You let out ballast and climb out of it.", True)

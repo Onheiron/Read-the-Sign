@@ -127,7 +127,7 @@ animals magenta, peoples cyan, places/rivers/land words yellow, suns/moons bold 
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (312). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (315). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -362,6 +362,18 @@ to build a region from. The HUD rehaul asked with it: `hud_side.py` above (Carlo
 
 M34 (approved 2026-12-22, "Parti con M34"): `tales.py` above. Not done: place names that mean something (names are made
 from sounds, not from words), versions as quest clues beyond the +1 of both sides.
+
+M35 (approved 2026-12-22, "ok col bilanciamento"): balance. `tools/balance.py N [STEPS] [JOBS] [OUT]` plays N bot runs on
+peopled sites of fresh random systems and sums up endings, death days, what killed, quest steps done. Baseline (24 runs):
+17 dead (12 within 10 days), 0 won, 1.5 steps. Changes: epic failure at margin ≤ -9 (was -7: a Smell of 1-2 bit you on a
+third of food searches); a light epic (`cycle.epic(heavy=False)`) leaves a body above a quarter of its health standing;
+odds (`chance_of_success`, ship `space.odds`) count degree 2+ (margin ≥ -1), what every SOLVE and quest step counts as not
+failing; hungry with only untried food the road stops you once a day (`cycle.starving(early=True)`: test it safely, taste,
+forage, push on), starving every 12h (was once a day); a desperate forage at neutral eats what is safe if anything is;
+deadlines `twists._days` = max(base, walk ×2.5) + base/2; the side card warns "a bad failure could kill you" at half health.
+After: 11 dead (4 within 10 days), 3 won, 2.1 steps. Also fixed: a crash when hunger takes a stat to 0 (side card), sea events
+that returned tuples, "pinewood" and fish on alien worlds, every planet's forming and bombardment told from its own make
+(`genesis._forming`, `_bombardment`, own stream "genesis-told" so the planets stay as they were).
 
 Open points and likely next steps (ask Carlo before starting a milestone):
 - Check the new rhythm and the finds feel right to Carlo (he has not answered yet).

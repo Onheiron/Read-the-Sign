@@ -187,7 +187,7 @@ def hours(world: World, path: list[tuple[int, int]], factor=None, start: tuple[i
 # --- solving -----------------------------------------------------------------------
 def degree(margin: int) -> int:
     """0 epic failure .. 4 epic success."""
-    if margin <= -7:
+    if margin <= -9:  # M35: was -7; a body bad at something still risks the worst, an average one seldom
         return 0
     if margin <= -2:
         return 1
@@ -265,12 +265,18 @@ def epic(scene, heavy: bool = True) -> int:
     kills you if you were already hurt. Light (picking, foraging, building): a fifth or more."""
     hp = scene.character.hp_max
     r = rng.stream(scene.state.event_seed, "epic", str(scene.state.turn), str(scene.state.hp))
-    return (hp // 2 + r.randint(0, hp // 3)) if heavy else (hp // 5 + r.randint(1, hp // 5))
+    if heavy:
+        return hp // 2 + r.randint(0, hp // 3)
+    # M35: a light mishap (a bite while picking, a cut at work) hurts but does not kill a body that was standing;
+    # one already at the end of its strength can still go down
+    cost = hp // 5 + r.randint(1, hp // 5)
+    return min(cost, scene.state.hp - 1) if scene.state.hp > hp // 4 else cost
 
 
 def chance_of_success(stat: int, bonus: int) -> float:
-    """The chance of at least a success (margin >= 3) on d20 + 2*stat + bonus - DC."""
-    need = DC + 3 - 2 * stat - bonus
+    """The chance of getting through (degree 2 or better, margin >= -1) on d20 + 2*stat + bonus - DC: what every SOLVE
+    and quest step counts as not failing (M35: the odds used to count only a clear success, and read worse than they were)."""
+    need = DC - 1 - 2 * stat - bonus
     return min(1.0, max(0.0, (21 - need) / 20))
 
 
@@ -902,8 +908,9 @@ class Events:
 
 
 # --- the body gives out on the way -----------------------------------------------------
-def starving(scene) -> Encounter:
-    """Out of food on the road: gamble on what you carry, forage, or hunt."""
+def starving(scene, early: bool = False) -> Encounter:
+    """Out of food on the road: gamble on what you carry, forage, or hunt. `early` (M35): hungry with nothing you are
+    sure of in your bag, the road stops you while you still have the strength to find out."""
     from . import pack
 
     st = scene.state
@@ -969,11 +976,16 @@ def starving(scene) -> Encounter:
         return run
 
     unknown = [i for i in st.inventory if i["id"] == "food" and not i.get("safe")]
-    opts = [Option(f"Taste the {items.name(i)}", "Smell", or_die(eat_unknown(i))) for i in unknown[:2]]
+    opts = [Option(f"Test the {items.name(i)} before you eat (1h)", None, _step2(scene, test_food(scene, i))) for i in unknown[:1]]
+    opts += [Option(f"Taste the {items.name(i)}", "Smell", or_die(eat_unknown(i))) for i in unknown[:2]]
     opts.append(Option("Forage along the way (2h)", "Smell", or_die(forage)))
     if any(True for _ in scene.herds_near(scene.pos, 4)):
         opts.append(Option("Hunt something (3h)", "Instinct", or_die(hunt), items.bonus(st.inventory, "snare"),
                            "a snare" if items.bonus(st.inventory, "snare") else ""))
+    if early:
+        opts.append(Option("Push on and hope for better", None, lambda d: None, idle=True))
+        return Encounter("Hungry", "You are hungry, and nothing in your bag is food you are sure of. Better find out now, "
+                         "while you still have the strength.", opts, kind="food")
     return Encounter("Starving", "Your stomach is a knot and your hands shake. You will not get much further without food.", opts, kind="food")
 
 
@@ -1088,7 +1100,7 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
             scene.write("Nothing that grows here is safe, but you dig, and find roots and grubs enough to keep you going.")
         return
     if (d == 2 or not good) and desperate:
-        p = plants[0]
+        p = (good or plants)[0]  # M35: what grows here to eat, if anything does
         if p.edible:
             survival.eat(st, p.food)
             scene.write(f"Too hungry to wait, you eat some {name_of(p)}. They stay down.")
