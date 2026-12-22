@@ -110,6 +110,7 @@ class Profile:
     rival: dict = field(default_factory=dict)  # the other scout ship: how often met, how it takes you
     moons: dict[str, int] = field(default_factory=dict)  # "planet:moon" -> expeditions made there
     at: int = -1  # M32: the planet the ship is orbiting (-1: the edge of the system, where it came in)
+    tales: list[dict] = field(default_factory=list)  # the ship's log: every run told as a tale (chronicle.py), newest last
 
     def avatar(self, aid: str | None) -> Avatar | None:
         return next((a for a in self.avatars if a.id == aid), None)
@@ -150,6 +151,7 @@ class Profile:
             fuel=int(data.get("fuel", 100)), hull=int(data.get("hull", 10)),
             relics=[dict(x) for x in data.get("relics", [])], rival=dict(data.get("rival", {})),
             moons={str(k): int(v) for k, v in data.get("moons", {}).items()},
+            tales=[dict(x) for x in data.get("tales", [])],
         )
 
 

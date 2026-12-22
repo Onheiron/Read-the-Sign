@@ -96,6 +96,9 @@ def planet_key(state: RunState) -> str:
     return site.body.ref if site is not None else str(state.build_seed)
 
 
+TALES = 60  # tales the log keeps
+
+
 def record_run(profile: Profile, state: RunState, world: World, arc: str | None) -> None:
     record = profile.planet(state.build_seed)
     if record is None:
@@ -226,6 +229,8 @@ class ShipScene(Scene):
             if any(u[0] not in self.profile.unlocks for u in UNLOCKS):
                 out.append(Action("Visit the workshop", lambda: WorkshopScene(self)))
             out.append(Action("Visit the galactic exchange (gear for bodies on other worlds)", lambda: ShopScene(self)))
+            if self.profile.tales:
+                out.append(Action(f"Read the ship's log ({len(self.profile.tales)} tales)", lambda: LogScene(self)))
             out.append(Action("Leave the ship for now (quit)", self._leave))
             return out
         out.append(Action("Set course for a new planet", self._go(None)))
@@ -234,6 +239,8 @@ class ShipScene(Scene):
             out.append(Action(f"Return to {p.name} ({100 * done // total}% explored)", self._go(p.seed)))
         if any(u[0] not in self.profile.unlocks for u in UNLOCKS):
             out.append(Action("Visit the workshop", lambda: WorkshopScene(self)))
+        if self.profile.tales:
+            out.append(Action(f"Read the ship's log ({len(self.profile.tales)} tales)", lambda: LogScene(self)))
         out.append(Action("Leave the ship for now (quit)", self._leave))
         return out
 
@@ -997,6 +1004,72 @@ class ModScene(Scene):
         return run
 
 
+def keep_tale(profile: Profile, state: RunState, world: World, run_path: Path) -> None:
+    """The run told as a tale goes into the ship's log (chronicle.py); it is read there, never shown unasked."""
+    from . import chronicle
+
+    text = chronicle.finish(run_path)
+    if not text:
+        return
+    avatar = profile.avatar(state.avatar_id)
+    site = site_of(state.site)
+    ending = "died" if state.hp <= 0 and state.ending != "recalled" else state.ending or "ended"
+    profile.tales.append({
+        "avatar": avatar.name if avatar else "", "race": avatar.race if avatar else "",
+        "site": str(world.name), "planet": site.body.name if site else "", "ending": ending,
+        "title": state.title or "", "days": state.turn // 24 + 1, "epoch": round(profile.days), "text": text,
+    })
+    del profile.tales[:-TALES]
+
+
+def tale_label(t: dict) -> str:
+    where = t["site"] + (f", {t['planet']}" if t.get("planet") else "")
+    how = {"mended": f"won as {t['title']}" if t.get("title") else "won", "failed": "the quest was lost",
+           "died": "died there", "faded": "faded", "recalled": "called back"}.get(t["ending"], t["ending"])
+    return f"{t['avatar'] or 'A body'} on {where}: {how} ({t['days']} days, epoch day {t['epoch']})"
+
+
+class LogScene(Scene):
+    """The ship's log: every landing told as a tale, newest first."""
+
+    in_run = False
+
+    def __init__(self, ship: ShipScene) -> None:
+        super().__init__(None, ship.write)  # type: ignore[arg-type]
+        self.ship = ship
+
+    def header(self) -> str:
+        return "== SHIP ==\n[The ship's log]"
+
+    def describe(self) -> str:
+        n = len(self.ship.profile.tales)
+        return f"The log keeps the tale of every landing: {n} so far. Which do you read?"
+
+    def actions(self) -> list[Action]:
+        out = [Action("Back to the bridge", lambda: self.ship)]
+        tales = self.ship.profile.tales
+        for i in range(len(tales) - 1, -1, -1):
+            out.append(Action(tale_label(tales[i]), lambda i=i: TaleScene(self, tales[i])))
+        return out
+
+
+class TaleScene(Scene):
+    in_run = False
+
+    def __init__(self, log: LogScene, tale: dict) -> None:
+        super().__init__(None, log.write)  # type: ignore[arg-type]
+        self.log, self.tale = log, tale
+
+    def header(self) -> str:
+        return f"== SHIP ==\n[{self.tale['avatar'] or 'A body'} on {self.tale['site']}]"
+
+    def describe(self) -> str:
+        return tale_label(self.tale) + ".\n\n" + self.tale["text"]
+
+    def actions(self) -> list[Action]:
+        return [Action("Back to the log", lambda: self.log), Action("Back to the bridge", lambda: self.log.ship)]
+
+
 def after_run(ship: ShipScene, state: RunState) -> Scene:
     """Back aboard: record the run, clear the landing, show the bridge."""
     world = world_for(state)
@@ -1006,6 +1079,7 @@ def after_run(ship: ShipScene, state: RunState) -> Scene:
 
         arc = generate(world, generate_species(world), state.event_seed, state.planet_history).arc
     record_run(ship.profile, state, world, arc)
+    keep_tale(ship.profile, state, world, ship.run_path)
     avatar = ship.profile.avatar(state.avatar_id)
     if avatar is not None and not avatar.lost:  # M31: the gear that came back goes into the stores
         from . import needs

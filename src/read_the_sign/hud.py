@@ -17,7 +17,7 @@ import re
 from dataclasses import dataclass, field
 
 from . import game as game_mod
-from . import marks
+from . import chronicle, marks
 from .game import Action, Game
 from .ui.frame import Frame, Line, Mark, fit, wrap
 
@@ -121,7 +121,7 @@ class Hud:
 
     def start(self, g: Game) -> None:
         self.game = g
-        g.write = self.write
+        g.write = chronicle.tee(self.write)
         game_mod.UI["hud"] = True
         self._paginate()
 
@@ -149,7 +149,7 @@ class Hud:
         ws = self.world()
         if not title and ws is not None and s is ws:
             title = ws.place_title()
-        lines = [x for x in s.describe().split("\n") if not _status(x)]
+        lines = [x for x in self.game.describe().split("\n") if not _status(x)]
         return Page(phase, marks.plain(title), lines)
 
     def _paginate(self) -> None:

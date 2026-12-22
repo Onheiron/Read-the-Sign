@@ -12,7 +12,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import marks, rng
+from . import chronicle, marks, rng
 from .save import save_run
 from .state import RunState
 
@@ -36,7 +36,8 @@ class Scene(ABC):
 
     def __init__(self, state: RunState, write: Write) -> None:
         self.state = state
-        self.write = marks.plain_writer(write)  # only a writer that asks for marks (the HUD) sees them
+        self.write = chronicle.tee(marks.plain_writer(write))  # only a writer that asks for marks (the HUD) sees them;
+        # the run's log keeps it all, plain (chronicle.py)
 
     def header(self) -> str | None:
         return None
@@ -96,12 +97,19 @@ class Game:
         self.after_run = after_run
         self.save_path = save_path
         self.read = read
-        self.write = marks.plain_writer(write)
+        self.write = chronicle.tee(marks.plain_writer(write))
         self.scene = scene or PlaceholderScene(state, write)
         self.running = True
+        self.page: tuple | None = None  # the scene, its header and text as last shown (for the run's log)
+        self.written = False  # the text loop has written the page already
 
     def describe(self) -> str:
-        return self.scene.describe()
+        """The scene's text, as shown: kept, so the run's log can tell the page a choice was made on."""
+        header = self.scene.header()
+        text = self.scene.describe()
+        self.page = (self.scene, header, text)
+        self.written = False
+        return text
 
     def _save(self) -> None:
         save_run(self.state, self.save_path)
@@ -122,7 +130,8 @@ class Game:
         header = self.scene.header()
         if header:
             self.write(header)
-        self.write(self.scene.describe())
+        self.write(self.describe())
+        self.written = True
         options = self.all_actions()
         for i, action in enumerate(options, 1):
             self.write(f"  {i}. {action.label}")
@@ -138,7 +147,15 @@ class Game:
 
     def choose(self, action: Action) -> None:
         """Run a chosen action and move the game on (shared by this text loop and the HUD)."""
+        labels = [a.label for a in self.all_actions()]
+        chosen = next((i for i, lb in enumerate(labels, 1) if lb == action.label), 0)
+        if self.page is not None and self.page[0] is self.scene and not self.written:
+            chronicle.page(self.page[1], self.page[2], labels, chosen)
+        else:
+            chronicle.BUFFER.append(f"> {chosen}")
+        self.page, self.written = None, False
         next_scene = action.run()
+        chronicle.flush(self.save_path)
         if next_scene is not None:
             self.scene = next_scene
             if getattr(next_scene, "state", None) is not None:

@@ -125,9 +125,10 @@ animals magenta, peoples cyan, places/rivers/land words yellow, suns/moons bold 
 | `titles.py` | Titles as tags (M8; M15: 41 tags, 29 earned by deeds, 6 dark in `BAD`: Thief, Liar, Runner, Butcher, Oathbreaker, Outcast; a dark title helps where it fits but costs -1 with any people of its planet, -2 with the people wronged): `TAGS` = word, stats, kinds of SOLVE, what it helps with. `bonus()` helps a little anywhere it fits, more if both stat and kind fit, more on the planet where it was earned, most with the people who gave it. `EncounterScene` adds it to every roll ("as Healer of X"); `Encounter.kind`/`people` say what a SOLVE is about. |
 | `character.py`, `races.py` | 18 stats on a scale of 1-5 (very little .. a great deal), all summing to 54 (~251 billion avatars). `roll_stats` moves points from middling, leaning on the race's tendencies (`Race.modifiers`: +2,+1,+1,-1,-1); `describe_body`/`looks()` tell the body from its stats, `sheet()` in words. Races are built from their tendencies (shape, covering, a feature showing their best gift), so the text matches the numbers. Creation offers three rolled bodies. |
 | `game.py`, `save.py`, `state.py` | Game loop and Scene API, saves, `RunState` (everything a run saves). |
+| `chronicle.py` | The tale of a run (Carlo, 2026-12-22: "put it in the game, but do not show it every time: you read them in the ship's log"). Every scene's writer is `tee`d: what the game writes goes, plain, into `BUFFER`; `Game.choose` adds the page the choice was made on (`Game.describe` keeps it; the text loop wrote it already) and "> N", and `flush`es to `<save>.tale.log` beside the save, so a run quit and resumed keeps its log. `ship.after_run` → `keep_tale`: `finish` tells the log (`tell` = `Teller`: who went down, the task, the days with something in them, trips in one line per stretch, notable SOLVEs with ★ on quest steps, word on the road, the end; no menus, rolls, gauges, hours) and deletes it; the tale goes into `Profile.tales` (last `ship.TALES`=60). Read from the bridge: "Read the ship's log (N tales)" → `LogScene` (newest first, `tale_label`) → `TaleScene`; never shown unasked. `tools/chronicle.py TRANSCRIPT [OUT]` tells a bot transcript the same way. |
 | `inspector.py` + `inspector.html` | Dev tool: local web server (stdlib) with JSON APIs (`/api/snapshot`, `/api/translate`, `/api/sky`) and a page showing everything generated for a run. All logic stays in Python; the page only draws. |
 
-Tests in `tests/` (315). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
+Tests in `tests/` (317). Tests that check old behaviour pin flags off in a fixture (e.g. `test_life.py`
 uses the card flow, `test_grammar.py` the plain Earth tables).
 
 ## Playtesting
@@ -379,8 +380,8 @@ Then the quests (Carlo, "bilancia le missioni"): a material step is done while y
 way still asked for it, and runs faded at 60 days with nothing listed); `use_of` counts held steps too, and a full pack
 (`pack.SwapScene`) says what your quest could use. Auto-eat eats food whose plant you know is safe, and says when all you carry
 is poison. Starving trips stop every 4h once below a third of your health. The contest's title is Champion (it was Slayer).
-`tools/chronicle.py TRANSCRIPT [OUT]` tells a run as a tale (no menus, rolls or gauges; ★ marks quest steps): what Carlo
-gets as "the narrative version". Bot: keeps quest things when the pack is full, gathers clues before accusing, tries the goal
+`chronicle.py` tells a run as a tale (no menus, rolls or gauges; ★ marks quest steps): what Carlo
+gets as "the narrative version"; the game keeps one for every run in the ship's log (read on the bridge, never shown unasked). Bot: keeps quest things when the pack is full, gathers clues before accusing, tries the goal
 at poor odds after waiting or near the end of its days, strolls instead of crawling when starving.
 
 Open points and likely next steps (ask Carlo before starting a milestone):
