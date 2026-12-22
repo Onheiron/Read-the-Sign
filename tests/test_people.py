@@ -42,11 +42,14 @@ AT = {"defend": (7300, 0, 0, 90), "seal": (7300, 0, 1, 9), "truce": (7300, 0, 2,
 
 
 def _play(want):
-    sd, bi, si, ev = AT[want]
+    """The site where this kind was last drawn, and the first event seed there that draws it (new kinds of quest move
+    the draws, so the seed is looked for, not pinned)."""
+    sd, bi, si, first = AT[want]
     site = [s for s in system.system(sd).bodies[bi].sites][si]
     w = World(site.seed, site)
     sp = generate_species(w)
-    assert questgen.generate(w, sp, ev).problem.key[0] == want
+    ev = next((e for e in [first, *range(1, 400)] if questgen.generate(w, sp, e).problem.key[0] == want), None)
+    assert ev is not None, want
     st = RunState(build_seed=site.seed, event_seed=ev)
     play = saga.SagaPlay(w, sp, st)
     return w, play, st, _Scene(w, play, st)
