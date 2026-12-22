@@ -1050,7 +1050,8 @@ class WorldScene(Scene):
                     [f"And it will not come back: you went to the root of it, {lk.short}."])
         lk = next((lk for lk in links if lk.fix is not None), None)
         if lk is not None:
-            return news + f" But {lk.short} is still there.", [], [f"But you never went to the root of it: {lk.short} is still there."]
+            still = "are" if marks.plain(lk.short).split()[-1].endswith("s") and not marks.plain(lk.short).endswith("ss") else "is"
+            return news + f" But {lk.short} {still} still there.", [], [f"But you never went to the root of it: {lk.short} {still} still there."]
         return news, [], []
 
     def _settle(self, pr, news: str, also: list | None = None) -> None:
@@ -2042,7 +2043,7 @@ class WorldScene(Scene):
         if r.random() < max(0.03, risk):
             woke = r.randint(1, max(1, hours - 1))
             st.energy, st.tired_clock = min(survival.FULL, st.energy + woke), 0
-            return (f"Spent, you lie down {how}.", woke), cycle.woken(self, f"You sleep {woke} hours.")
+            return (f"Spent, you lie down {how}.", woke), cycle.woken(self, f"You sleep {woke} hour{'s' * (woke != 1)}.")
         st.energy, st.tired_clock = survival.FULL, 0
         dream = deeds.dream(self) if r.random() < 0.3 else None  # asleep under the sky, the land may speak (deeds.py)
         return (f"Spent, you lie down {how}{',' if bedroll else ''} and sleep {hours} hours. ({hours}h)", hours), dream

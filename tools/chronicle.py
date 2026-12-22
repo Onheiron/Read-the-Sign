@@ -44,10 +44,18 @@ class Teller:
         self.out: list[str] = []
         self.day = 0
         self.who = ""
-        self.trip: list[str] = []
+        self.trip: list = []
+        self.header = ""
+        self.been: set[str] = set()
 
     def para(self, text: str) -> None:
         text = text.strip()
+        if text and self.header and not text.startswith("— Day"):
+            self.out.append(self.header)
+            self.header = ""
+        if text.startswith("— Day"):  # a day is told only if something happened in it
+            self.header = text
+            return
         if text and (not self.out or self.out[-1] != text):
             self.out.append(text)
 
@@ -89,7 +97,11 @@ class Teller:
         if pick.startswith(("Gather ", "Look the place over", "Test the", "Leave it for now", "Leave them be")) and not \
                 any(w in " ".join(after) for w in ("could help", "Now you can", "done", "poison", "bites")):
             return
-        mattered = any(w in " ".join(after) for w in ("could help", "Now you can", "poison", "bites", "badly", "You make"))
+        said = " ".join(after)
+        if pick.startswith("Test the") or title.startswith("Testing the") or (title == "Work on what you carry" and "You make" not in said) or \
+                (intro[:1] and intro[0].startswith("In your sleep") and "You wake sure" not in said):
+            return
+        mattered = any(w in said for w in ("could help", "Now you can", "poison", "bites", "badly", "You make"))
         if intro[:1] and intro[0].startswith(ROUTINE) and not mattered:
             return
         quest = "critical" in " ".join(opts.values()) or "minor" in " ".join(opts.values()) or title.startswith("Your goal")
@@ -103,12 +115,12 @@ class Teller:
         tale = f"{head} {'You chose to ' + did + '.' if did and not did.startswith(('take it', 'leave')) else ''}{how} {_sentences(after)}"
         if quest:
             tale = "★ " + tale.strip()
+        self.flush_trip()
         self.para(tale)
 
     def move(self, block: list[str]) -> None:
         dest = next((re.sub(r" \(\w+\)\.?$", "", ln.removeprefix("You set out for ")) for ln in block if ln.startswith("You set out for")), "")
         events: list[str] = []
-        end = ""
         for ln in block:
             m = re.match(r"^\s+\d+:\d+\s+(.*)$", ln)
             if not m:
@@ -117,7 +129,6 @@ class Teller:
                 continue
             body = m.group(1)
             if body.startswith(("You reach", "You stop")):
-                end = re.sub(r"\. In all,.*$", ".", body)
                 continue
             for bit in re.split(r"(?<=\.) ", re.sub(r"^[A-Z][a-z]+(?:east|west)?, [^.]*?\(\d+h? ?\d*m?\)\.?\s*", "", body)):
                 if any(w in bit for w in ("You see", "You pick", "You eat", "Hungry, but", "hang limp", "From the")):
@@ -128,22 +139,36 @@ class Teller:
             self.para(_sentences(events))
             return
         if dest:
-            notes = [e for e in events if any(w in e for w in ("lose", "know where", "starving", "exhausted", "Spent", "stop in",
-                                                                "rides", "carries", "sleep", "slept", "train", "ferry", "wades",
-                                                                "wade", "Word"))]
-            self.trip.append(f"{dest}" + (f" ({_sentences(notes[:2]).rstrip('.').lower()})" if notes else ""))
-            if end.startswith("You stop:"):
-                self.flush_trip(stopped=end.removeprefix("You stop: ").rstrip("."))
-            elif re.search(r"You reach (?!the land|the [a-z]+ (?:grass|moss|fungi|trees|weed|bushes|flowers|reeds|vines|shrubs|cacti))", end):
-                self.flush_trip()
+            notes = " ".join(events).lower()
+            self.trip.append((dest, notes))
 
-    def flush_trip(self, stopped: str = "") -> None:
+    def flush_trip(self) -> None:
+        """The day's walking in one line: the places you made for by name, and what the way was like."""
         if not self.trip:
             return
-        places = [t for t in self.trip if not t.startswith(("the land", "your lander"))] or self.trip
-        way = "; then ".join(places[-4:])
-        more = f" (and {len(places) - 4} more stretches)" if len(places) > 4 else ""
-        self.para(f"You went on: {way}{more}." + (f" On the way {stopped}." if stopped else ""))
+        named: list[str] = []
+        for dest, _ in self.trip:
+            if (dest[:1].isupper() or dest.startswith(("the stone", "the ruin", "the town", "the village", "your lander", "the signpost"))) \
+                    and dest not in named:
+                named.append(dest)
+        wild = len(named) < len(self.trip)
+        notes = " ".join(n for _, n in self.trip)
+        said = [f"back to {n}" if n in self.been else n for n in named]
+        self.been.update(named)
+        to = (" to " + ", ".join(said[:-1]) + (" and " if len(said) > 1 else "") + said[-1]) if said else ""
+        line = f"You went on{to}{', and through the wild between' if wild and named else ' through the wild' if wild else ''}."
+        extra = []
+        if "you lose" in notes or "no longer sure" in notes:
+            extra.append("Somewhere along it you lost your bearings.")
+        if "lie down" in notes:
+            extra.append("You slept where you dropped.")
+        if "starving" in notes:
+            extra.append("Hunger went with you.")
+        if "carries you" in notes or "rides" in notes:
+            extra.append("Your mount carried you.")
+        if "train" in notes or "ferry" in notes or "caravan" in notes:
+            extra.append("Part of it you rode with others.")
+        self.para(" ".join([line] + extra))
         self.trip = []
 
     def end(self, block: list[str]) -> None:

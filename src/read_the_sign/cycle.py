@@ -1030,7 +1030,7 @@ def test_food(scene, item: dict) -> Encounter:
             wound(scene, harm, f"Poisoned by {plant.look()}, testing it.")
         learn(False)
 
-    return Encounter(f"Testing the {name}", f"You have {name} in your bag and do not know if they are food.", [
+    return Encounter(f"Testing the {name}", f"You have some {name} in your bag and do not know if they are food.", [
         Option("Smell them, and think of what smelled so before (1h)", "Smell", smell),
         Option("Touch a crumb to your lip and wait (2h)", "Calm", lip),
         Option("Leave them be", None, lambda d: scene.write("You leave them in the bag, untried."), idle=True)], kind="food")
@@ -1472,7 +1472,7 @@ def challenge(scene, node) -> Encounter:
                 if h is not None and h <= 24 * 30:
                     waits.add(way.when)
                     opts.append(_wait(scene, node, way.when, h))
-            line = f"{marks.cap(play.way_label(node, i))}: {why}."
+            line = f"{marks.cap(play.way_label(node, i))}: {why}" + ("" if marks.plain(why).endswith(("?", ".", "!")) else ".")
             if line not in waiting:  # two ways at the root wait on the same question
                 waiting.append(line)
             continue
