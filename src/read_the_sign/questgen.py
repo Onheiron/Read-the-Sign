@@ -797,10 +797,11 @@ class Engine:
         if not choice:
             self.r.shuffle(fixes)
         if depth <= 1 and not whole and not any(fx.act.verb == "pay" for fx in fixes):  # near the goal every way asks for something first (paying is enough)
-            hard = [fx for fx in fixes if fx.needs or (fx.act.pos and self.f.cost.get(fx.act.pos, 0) > 30)]
+            hard = [fx for fx in fixes if fx.needs or fx.ripen or (fx.act.pos and self.f.cost.get(fx.act.pos, 0) > 30)]
             if len(hard) >= 2 - depth:
                 fixes = hard
-        for fix in fixes if whole else fixes[:HOWS_PER_WHAT[min(depth, MAX_DEPTH)]]:
+        cap = HOWS_PER_WHAT[min(depth, MAX_DEPTH)]
+        for fix in fixes if whole else fixes[:cap] + [fx for fx in fixes[cap:] if fx.ripen]:  # M26: a slow way is always kept
             hid = len(self.hows) + 1
             how = How(hid, fix.text, fix.stat.lower(), fix.stat, (3 if depth == 0 else 2) + self.r.randint(0, 2), fix.act,
                       when=fix.when, ripen=fix.ripen)

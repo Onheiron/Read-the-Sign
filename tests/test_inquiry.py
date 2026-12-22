@@ -64,7 +64,7 @@ def test_choices_come_from_the_land():
                 for pr in questgen.problems(e.f, random.Random(1), e.lair):
                     if (pr.twist or {}).get("choice"):
                         kinds.add(pr.key[0])
-                        assert pr.twist["choice"]["kind"] in ("suspect", "truth", "side", "dilemma")
+                        assert pr.twist["choice"]["kind"] in ("suspect", "truth", "side", "dilemma", "terms")
     assert len(kinds) >= 5
 
 

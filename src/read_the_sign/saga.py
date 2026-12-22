@@ -264,7 +264,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         hows = sorted(hows, key=lambda h: (h.act.verb != "finish", h.root > 0, len(needs_of(h)), h.dc, h.id))  # a work's finish first
         seen = set()
         for h in hows:
-            if h.text in seen or (not h.root and not choice and w.key[0] != "part" and len(node.ways) >= WAYS):
+            if h.text in seen or (not h.root and not getattr(h, "ripen", 0) and not choice and w.key[0] != "part" and len(node.ways) >= WAYS):  # a slow way is always offered (M26)
                 continue
             seen.add(h.text)
             text = h.text if choice else it(h.text, h.act.target if h.act.target.startswith("the ") or wid != q.root else place)
