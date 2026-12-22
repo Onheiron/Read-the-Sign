@@ -20,18 +20,23 @@ def _area(f: Frame) -> tuple[int, int, int, int]:
 class TextView(Panel):
     """A page of text you can scroll (Esc or Enter closes it)."""
 
-    def __init__(self, title: str, text: str) -> None:
-        self.title, self.text, self.scroll = title, text, 0
+    def __init__(self, title: str, text: str, make=None) -> None:
+        """`make(width)` gives rows (a card: hud_cards.py) to show in place of the text."""
+        self.title, self.text, self.scroll, self.make = title, text, 0, make
 
     def draw(self, f: Frame, hud) -> None:
         x, y, w, h = _area(f)
         f.fill(x, y, w, h)
         f.box(x, y, w, h, f"◆ {self.title.upper()}" if self.title else "", "Fc", "double", "Hc")
-        lines = wrap(self.text, w - 4)
-        rows = h - 2
+        card = self.make(w - 6) if self.make is not None else []
+        lines = card or wrap(self.text, w - 4)
+        rows = h - 3
         self.scroll = max(0, min(self.scroll, max(0, len(lines) - rows)))
         for i, line in enumerate(lines[self.scroll: self.scroll + rows]):
-            f.line(x + 2, y + 1 + i, line)
+            if card:
+                _draw_row(f, x + 3, y + 2 + i, line, w - 6)
+            else:
+                f.line(x + 2, y + 1 + i, line)
         if self.scroll + rows < len(lines):
             f.put(x + w - 12, y + h - 1, " ▼ more ", "a")
         f.put(x + 2, y + h - 1, " ↑↓ scroll · Esc back ", "k")

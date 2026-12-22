@@ -95,6 +95,8 @@ style("O0", PAPER, "#8fdc8f", bold=True)
 style("O1", "#8fdc8f", bold=True)
 style("O2", "#f0c46a", bold=True)
 style("O3", "#ff6b6b", bold=True)
+style("Pk", PAPER, "#ff6b6b", bold=True)  # a pill of danger (hud_cards.py)
+style("Pu", PAPER, "#f0c46a", bold=True)  # a pill of the unknown
 ODDS = {"sure": "O0", "good odds": "O1", "even odds": "O2", "poor odds": "O3"}
 
 

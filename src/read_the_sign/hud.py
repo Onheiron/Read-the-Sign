@@ -359,7 +359,11 @@ class Hud:
             m = pieces[0][1]
             title, detail = explain(self.world(), m.kind, m.key)
             said = " ".join(self._lines()[li].text[p.start:p.end] for li, p in pieces)
-            self.open(TextView(title or marks.cap(said), detail or "You know nothing more about it yet."))
+            from .hud_cards import card
+
+            ws = self.world()
+            make = (lambda w, kind=m.kind, key=m.key: card(ws, kind, key, w)) if m.kind in ("plant", "animal", "material") else None
+            self.open(TextView(title or marks.cap(said), detail or "You know nothing more about it yet.", make))
 
     # --- drawing ------------------------------------------------------------------------------
     def screen_id(self) -> tuple:

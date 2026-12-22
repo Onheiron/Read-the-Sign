@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from . import biology, folk, marks, mind, needs, tech
+from . import biology, folk, hud_cards, marks, mind, needs, tech
 from .ui.frame import Frame, wrap
 
 Row = list[tuple[str, str]]
@@ -53,6 +53,7 @@ class Entry:
     icons: Row = field(default_factory=list)
     side: str = ""  # on the right: where it lives, who lives there, what it is good for
     detail: str = ""
+    rows: object = None  # a card (hud_cards.py): rows(width) shown in place of the detail
 
 
 def _knowers(ws) -> set[str]:
@@ -79,12 +80,13 @@ def entries(ws) -> dict[str, list[Entry]]:
             safe = ("✓", "g") if f"safe:{key}" in st.knowledge else ("✗", "Mk") if f"poison:{key}" in st.knowledge else ("?", "d")
             lore = ("◇", "a") if f"lore:{key}" in st.knowledge else (" ", "")
             out["Plants"].append(Entry(key, "Plants", title, [safe, LAYER.get(p.layer, ("?", "")), lore],
-                                       ", ".join(p.biomes), codex_detail(ws, key)))
+                                       ", ".join(p.biomes), codex_detail(ws, key), lambda w, k=key: hud_cards.plant(ws, k, w)))
         elif key.startswith("animal:"):
             sp = ws.species.get(key.split(":", 1)[1])
             icons = [TEMPER.get(sp.temperament, ("?", "")), SIZE.get(sp.size, ("?", "")), ACTIVE.get(sp.active, ("?", ""))] \
                 if sp else []
-            out["Animals"].append(Entry(key, "Animals", title, icons, ", ".join(sp.biomes) if sp else "", codex_detail(ws, key)))
+            out["Animals"].append(Entry(key, "Animals", title, icons, ", ".join(sp.biomes) if sp else "", codex_detail(ws, key),
+                                        lambda w, k=key: hud_cards.animal(ws, k.split(":", 1)[1], w)))
         elif key.startswith("place:"):
             pos = tuple(map(int, key.split(":", 1)[1].split(",")))
             out["Places"].append(_place(ws, pos, "been", quest, place_detail))
@@ -248,7 +250,10 @@ class CodexView:
                 row += [(" " * max(1, width - 6 - ICONS - len(name) - len(side)), ""), (side, "k")]
                 rows.append((row, e.key))
                 if is_open:
-                    for line in wrap(e.detail, width - 8):
+                    card = e.rows(width - 10) if e.rows is not None else []
+                    for crow in card:
+                        rows.append(([("      │ ", "d")] + crow, None))
+                    for line in [] if card else wrap(e.detail, width - 8):
                         rows.append(([("      │ ", "d"), (line, "")], None))
                     rows.append(([("      ╵", "d")], None))
             rows.append(([], None))
