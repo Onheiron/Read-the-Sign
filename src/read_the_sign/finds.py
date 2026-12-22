@@ -194,10 +194,19 @@ def _discovery(scene, rarity: str, r: random.Random, taken: set[str], source: st
             d = world.bearing(scene.pos, lm.pos) or "here"
             options.append(("place", key, "the way to a " + ("ruin" if lm.kind == "ruin" else lm.kind) + f", to the {d}"))
     if level >= 1 and (not cyc or source in PEOPLE):
-        for i, line in enumerate(world.chronicle):
-            if f"story:{i}" not in state.knowledge and f"story:{i}" not in taken:
-                options.append(("story", f"story:{i}", "an old story of this land"))
-                break
+        from . import tales
+        from .pack import _teller
+
+        if tales.events(world):  # M34: the next thing these people would tell
+            teller = _teller(scene)
+            i = tales.next_for(scene, teller, str(getattr(world.landmarks.get(scene.pos), "name", "")))
+            if i is not None and f"story:{i}" not in taken:
+                options.append(("story", f"story:{i}", f"an old story, as {tales.told_by(world, teller)} tell it"))
+        else:
+            for i, line in enumerate(world.chronicle):
+                if f"story:{i}" not in state.knowledge and f"story:{i}" not in taken:
+                    options.append(("story", f"story:{i}", "an old story of this land"))
+                    break
     options += _past(scene, source, taken)
     options = [o for o in options if RARITIES.index(MIN_DISCOVERY[o[0]]) <= level]
     if not options:
@@ -401,9 +410,16 @@ def take(scene, opt: dict) -> None:
         write(f"The lander's charts mark {scene.kind_of(lm.pos)} to the {d}. They say nothing of how far, nor of the way.")
         scene._note(f"The charts mark {scene.kind_of(lm.pos)} to the {d}.")
     elif what == "story":
-        line = world.chronicle[int(key.split(":")[1])]
-        write(f"You piece together an old story: {line}")
-        scene._note(f"History: {line}")
+        from . import tales
+        from .pack import _teller
+
+        i = int(key.split(":")[1])
+        if tales.event(world, i) is not None:  # M34: as the people here tell it
+            write(f"You piece together an old story: {tales.learn(scene, i, _teller(scene))}")
+        else:
+            line = world.chronicle[i]
+            write(f"You piece together an old story: {line}")
+            scene._note(f"History: {line}")
     elif what == "past":
         from .genesis import era_note, of_world
 

@@ -115,6 +115,7 @@ class World:
             self.planet = alien.generate(seed, self.language)
         self.cultures: list = []
         self.chronicle: list[str] = []
+        self.history: list[dict] = []  # M34: the chronicle's events as data (civ.simulate, tales.py)
         self.settlements: list = []  # every settlement history founded, the fallen ones included (civ.Settlement)
         self.roads: set[tuple[int, int]] = set()
         self.road_ways: list[list[tuple[int, int]]] = []  # each road as it runs, settlement to settlement

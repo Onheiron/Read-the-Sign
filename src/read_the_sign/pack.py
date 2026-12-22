@@ -269,11 +269,20 @@ def knowledge_options(scene, here_name: str | None) -> list[tuple[str, str, str,
     """What people here could tell you that you do not know yet: (key, text, note, weight)."""
     world, state = scene.world, scene.state
     out = []
-    for i, line in enumerate(world.chronicle):
-        key = f"story:{i}"
-        if key not in state.knowledge:
-            w = 3.0 if here_name and here_name in line else 1.0
-            out.append((key, f"an old story|{line}", f"History: {line}", w))
+    from . import tales
+
+    teller = _teller(scene)
+    if tales.events(world):  # M34: they tell it their way
+        i = tales.next_for(scene, teller, here_name or "")
+        if i is not None:
+            out.append((f"tale:{i}:{teller if teller is not None else 'x'}", f"an old story|{tales.telling(world, i, teller)}",
+                        "", 3.0 if here_name and here_name in world.chronicle[i] else 1.0))
+    else:
+        for i, line in enumerate(world.chronicle):
+            key = f"story:{i}"
+            if key not in state.knowledge:
+                w = 3.0 if here_name and here_name in line else 1.0
+                out.append((key, f"an old story|{line}", f"History: {line}", w))
     for lm in world.landmarks.values():
         if lm.kind not in ("village", "town", "ruin"):
             continue
@@ -299,6 +308,14 @@ def knowledge_options(scene, here_name: str | None) -> list[tuple[str, str, str,
         carried = any(i.get("plant") == p.id for i in state.inventory)  # M32: they see what is in your bag, and say
         out.append((f"lore:{p.id}", text, "", 5.0 if carried else 1.5))
     return out
+
+
+def _teller(scene):
+    """The people who would tell you the old days here (None: travellers, or nobody's town)."""
+    lm = scene.world.landmarks.get(scene.pos)
+    if lm is not None and lm.kind in ("village", "town") and (lm.peoples or lm.culture is not None):
+        return lm.peoples[0] if lm.peoples else lm.culture
+    return None
 
 
 def _local_name(scene, p: Plant, here_name: str | None) -> str:
@@ -336,7 +353,13 @@ def teach(scene, r, here_name: str | None, count: int = 1, speaker: str = "") ->
         if not options:
             break
         key, text, note, _w = r.choices(options, weights=[o[3] for o in options])[0]
-        scene.state.knowledge.append(key)
+        if key.startswith("tale:"):  # M34: kept in Old days, with who told it
+            from . import tales
+
+            _t, i, who = key.split(":")
+            tales.learn(scene, int(i), None if who == "x" else int(who))
+        else:
+            scene.state.knowledge.append(key)
         label, body = text.split("|", 1)
         if speaker and learned == 0:
             scene.write(f"{speaker} tells you {label}: {body}")

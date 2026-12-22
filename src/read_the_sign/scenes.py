@@ -2257,6 +2257,15 @@ class WorldScene(Scene):
             self.write(f"They tell you of {what} {lm.name}, to the {d}.")
             self._note(f"Travellers spoke of {what} {lm.name}, to the {d}.")
         else:
+            from . import tales
+
+            if tales.events(self.world):  # M34: the folk of this town tell it their way, travellers as outsiders
+                from .pack import _teller
+
+                lm = self.world.landmarks.get(self.pos)
+                if not tales.tell(self, _teller(self), str(lm.name) if lm is not None else ""):
+                    self.write("They have no news you have not heard.")
+                return
             line = self._next_history()
             if line:
                 self.write(f"They tell an old story: {line}")
@@ -2265,10 +2274,26 @@ class WorldScene(Scene):
                 self.write("They have no news you have not heard.")
 
     def _next_history(self) -> str | None:
+        from . import tales
+
+        if tales.events(self.world):
+            from .pack import _teller
+
+            lm = self.world.landmarks.get(self.pos)
+            i = tales.next_for(self, _teller(self), str(lm.name) if lm is not None else "")
+            return self.world.chronicle[i] if i is not None else None
         return next((line for line in self.world.chronicle if f"History: {line}" not in self.state.journal), None)
 
     def _history(self) -> None:
+        from . import tales
+
         self.state.turn += self.act_hours
+        if tales.events(self.world):  # M34: the old ones of this town tell it their way
+            from .pack import _teller
+
+            lm = self.world.landmarks.get(self.pos)
+            tales.tell(self, _teller(self), str(lm.name) if lm is not None else "", "An old one remembers")
+            return
         line = self._next_history()
         if line:
             self.write(f"An old man remembers: {line}")

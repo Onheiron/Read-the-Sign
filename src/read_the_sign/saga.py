@@ -526,6 +526,12 @@ class SagaPlay:
         if node.id == self.saga.goal and not way.root and self.known_causes():
             b += self.known_causes()
             why.append("you know why")
+        if node.id == self.saga.goal:  # M34: the old event the trouble is about, heard from both sides
+            from . import tales
+
+            if tales.both_sides(scene, self.saga.problem):
+                b += 1
+                why.append("you heard both sides")
         if way.stat == "Vigor" and items.bonus(scene.state.inventory, "blade"):
             b += 2
             why.append("a blade")

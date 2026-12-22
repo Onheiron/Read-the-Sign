@@ -1,0 +1,132 @@
+M34: the old days as they are told. World seed 373; peoples: Agmiu, Eibki, Oukhchieshouch
+
+== The first home of the Agmiu  (chronicle: Year 0: the Agmiu built Xashea, their first home.)
+  as the Agmiu tell it: In the first days our people raised Xashea; there was nothing there before us.
+  as the Eibki tell it: The Agmiu say Xashea was their first home, in the first days.
+  as travellers tell it: The Agmiu say Xashea was their first home, in the first days.
+  sung by the Agmiu: «Mui mamee, kiapouv xashea»
+
+== The first home of the Eibki  (chronicle: Year 0: the Eibki built Obov, their first home.)
+  as the Eibki tell it: In the first days our people raised Obov; there was nothing there before us.
+  as the Agmiu tell it: The Eibki say Obov was their first home, in the first days.
+  as travellers tell it: The Eibki say Obov was their first home, in the first days.
+  sung by the Eibki: «Urol olei, uku obov»
+
+== The first home of the Oukhchieshouch  (chronicle: Year 0: the Oukhchieshouch built Chosi, their first home.)
+  as the Oukhchieshouch tell it: In the first days our people raised Chosi; there was nothing there before us.
+  as the Agmiu tell it: The Oukhchieshouch say Chosi was their first home, in the first days.
+  as travellers tell it: The Oukhchieshouch say Chosi was their first home, in the first days.
+  sung by the Oukhchieshouch: «Chosou she, ouhi chosi»
+
+== The founding of Ovnokeib  (chronicle: Year 75: settlers from Obov founded Ovnokeib.)
+  as the Eibki tell it: Nine generations ago Fulei of Obov led the first families out, and they built Ovnokeib.
+  as the Agmiu tell it: Nine generations ago the Eibki went out from Obov and built Ovnokeib.
+  as travellers tell it: Nine generations ago the Eibki went out from Obov and built Ovnokeib.
+  sung by the Eibki: «Eivei urol, ivro ovnokeib»
+
+== The founding of Geseze  (chronicle: Year 75: settlers from Chosi founded Geseze.)
+  as the Oukhchieshouch tell it: Nine generations ago Eshe of Chosi led the first families out, and they built Geseze.
+  as the Agmiu tell it: Nine generations ago the Oukhchieshouch went out from Chosi and built Geseze.
+  as travellers tell it: Nine generations ago the Oukhchieshouch went out from Chosi and built Geseze.
+  sung by the Oukhchieshouch: «Ekhoup chosou, shoucho geseze»
+
+== The founding of Umti  (chronicle: Year 100: settlers from Xashea founded Umti.)
+  as the Agmiu tell it: Eight generations ago Quevug of Xashea led the first families out, and they built Umti.
+  as the Eibki tell it: Eight generations ago the Agmiu went out from Xashea and built Umti.
+  as travellers tell it: Eight generations ago the Agmiu went out from Xashea and built Umti.
+  sung by the Agmiu: «Vou mui, oug umti»
+
+== The founding of Ouchdie  (chronicle: Year 100: settlers from Geseze founded Ouchdie.)
+  as the Oukhchieshouch tell it: Eight generations ago Pozou of Geseze led the first families out, and they built Ouchdie.
+  as the Agmiu tell it: Eight generations ago the Oukhchieshouch went out from Geseze and built Ouchdie.
+  as travellers tell it: Eight generations ago the Oukhchieshouch went out from Geseze and built Ouchdie.
+  sung by the Oukhchieshouch: «Ekhoup chosou, shoucho ouchdie»
+
+== The founding of Ougmou  (chronicle: Year 150: settlers from Umti founded Ougmou.)
+  as the Agmiu tell it: Six generations ago Avkikee of Umti led the first families out, and they built Ougmou.
+  as the Eibki tell it: Six generations ago the Agmiu went out from Umti and built Ougmou.
+  as travellers tell it: Six generations ago the Agmiu went out from Umti and built Ougmou.
+  sung by the Agmiu: «Vou mui, oug ougmou»
+
+== The Agmiu come to Chosi  (chronicle: Year 150: families of the Agmiu came to live in Chosi.)
+  as the Oukhchieshouch tell it: Six generations ago families of the Agmiu came to us at Chosi, and we gave them room.
+  as the Agmiu tell it: Six generations ago our families went to Chosi for land, and stayed.
+  as the Eibki tell it: Six generations ago families of the Agmiu went to live in Chosi, among the Oukhchieshouch.
+  as travellers tell it: Six generations ago families of the Agmiu went to live in Chosi, among the Oukhchieshouch.
+  sung by the Oukhchieshouch: «Shoucho ekhoup, chosou chosi»
+
+== The founding of Opip  (chronicle: Year 175: settlers from Chosi founded Opip.)
+  as the Oukhchieshouch tell it: Five generations ago Echo of Chosi led the first families out, and they built Opip.
+  as the Agmiu tell it: Five generations ago the Oukhchieshouch went out from Chosi and built Opip.
+  as travellers tell it: Five generations ago the Oukhchieshouch went out from Chosi and built Opip.
+  sung by the Oukhchieshouch: «Ekhoup chosou, shoucho opip»
+
+== The Oukhchieshouch come to Obov  (chronicle: Year 175: families of the Oukhchieshouch came to live in Obov.)
+  as the Eibki tell it: Five generations ago families of the Oukhchieshouch came to us at Obov, and we gave them room.
+  as the Oukhchieshouch tell it: Five generations ago our families went to Obov for land, and stayed.
+  as the Agmiu tell it: Five generations ago families of the Oukhchieshouch went to live in Obov, among the Eibki.
+  as travellers tell it: Five generations ago families of the Oukhchieshouch went to live in Obov, among the Eibki.
+  sung by the Eibki: «Ivro eivei, urol obov»
+
+== The Oukhchieshouch come to Ovnokeib  (chronicle: Year 175: families of the Oukhchieshouch came to live in Ovnokeib.)
+  as the Eibki tell it: Five generations ago families of the Oukhchieshouch came to us at Ovnokeib, and we gave them room.
+  as the Oukhchieshouch tell it: Five generations ago our families went to Ovnokeib for land, and stayed.
+  as the Agmiu tell it: Five generations ago families of the Oukhchieshouch went to live in Ovnokeib, among the Eibki.
+  as travellers tell it: Five generations ago families of the Oukhchieshouch went to live in Ovnokeib, among the Eibki.
+  sung by the Eibki: «Ivro eivei, urol ovnokeib»
+
+== The Eibki come to Chosi  (chronicle: Year 200: families of the Eibki came to live in Chosi.)
+  as the Oukhchieshouch tell it: Four generations ago families of the Eibki came to us at Chosi, and we gave them room.
+  as the Eibki tell it: Four generations ago our families went to Chosi for land, and stayed.
+  as the Agmiu tell it: Four generations ago families of the Eibki went to live in Chosi, among the Oukhchieshouch.
+  as travellers tell it: Four generations ago families of the Eibki went to live in Chosi, among the Oukhchieshouch.
+  sung by the Oukhchieshouch: «Shoucho ekhoup, chosou chosi»
+
+== The taking of Ovnokeib  (chronicle: Year 225: the Oukhchieshouch of Chosi took Ovnokeib from the Eibki, and settled among them.)
+  as the Oukhchieshouch tell it: Three generations ago the Eibki of Ovnokeib could not keep it, and we came to keep it for them. We live there still.
+  as the Eibki tell it: Three generations ago the Oukhchieshouch of Chosi took Ovnokeib from us. They sleep in our houses to this day.
+  as the Agmiu tell it: Three generations ago the Oukhchieshouch took Ovnokeib from the Eibki. Each side tells it its own way.
+  as travellers tell it: Three generations ago the Oukhchieshouch took Ovnokeib from the Eibki. Each side tells it its own way.
+  sung by the Oukhchieshouch: «Echou ekhoup, chosou ovnokeib»
+
+== The Eibki come to Umti  (chronicle: Year 250: families of the Eibki came to live in Umti.)
+  as the Agmiu tell it: Two generations ago families of the Eibki came to us at Umti, and we gave them room.
+  as the Eibki tell it: Two generations ago our families went to Umti for land, and stayed.
+  as the Oukhchieshouch tell it: Two generations ago families of the Eibki went to live in Umti, among the Agmiu.
+  as travellers tell it: Two generations ago families of the Eibki went to live in Umti, among the Agmiu.
+  sung by the Agmiu: «Oug vou, mui umti»
+
+== The Agmiu come to Ovnokeib  (chronicle: Year 275: families of the Agmiu came to live in Ovnokeib.)
+  as the Eibki tell it: In our grandparents' days families of the Agmiu came to us at Ovnokeib, and we gave them room.
+  as the Agmiu tell it: In our grandparents' days our families went to Ovnokeib for land, and stayed.
+  as the Oukhchieshouch tell it: In their grandparents' days families of the Agmiu went to live in Ovnokeib, among the Eibki.
+  as travellers tell it: In their grandparents' days families of the Agmiu went to live in Ovnokeib, among the Eibki.
+  sung by the Eibki: «Ivro eivei, urol ovnokeib»
+
+== The Agmiu come to Geseze  (chronicle: Year 275: families of the Agmiu came to live in Geseze.)
+  as the Oukhchieshouch tell it: In our grandparents' days families of the Agmiu came to us at Geseze, and we gave them room.
+  as the Agmiu tell it: In our grandparents' days our families went to Geseze for land, and stayed.
+  as the Eibki tell it: In their grandparents' days families of the Agmiu went to live in Geseze, among the Oukhchieshouch.
+  as travellers tell it: In their grandparents' days families of the Agmiu went to live in Geseze, among the Oukhchieshouch.
+  sung by the Oukhchieshouch: «Shoucho ekhoup, chosou geseze»
+
+== The Oukhchieshouch come to Umti  (chronicle: Year 275: families of the Oukhchieshouch came to live in Umti.)
+  as the Agmiu tell it: In our grandparents' days families of the Oukhchieshouch came to us at Umti, and we gave them room.
+  as the Oukhchieshouch tell it: In our grandparents' days our families went to Umti for land, and stayed.
+  as the Eibki tell it: In their grandparents' days families of the Oukhchieshouch went to live in Umti, among the Agmiu.
+  as travellers tell it: In their grandparents' days families of the Oukhchieshouch went to live in Umti, among the Agmiu.
+  sung by the Agmiu: «Oug vou, mui umti»
+
+== The burning of Ovnokeib  (chronicle: Year 300: the Oukhchieshouch of Chosi burned Ovnokeib of the Eibki.)
+  as the Oukhchieshouch tell it: In our own days we of Chosi put Ovnokeib to the torch, for they meant to burn us first. We do not grieve it.
+  as the Eibki tell it: In our own days the Oukhchieshouch came by night and burned Ovnokeib. Nobody had wronged them; our grandmothers ran with nothing but their children.
+  as the Agmiu tell it: Not long ago the Oukhchieshouch burned Ovnokeib, a town of the Eibki. Each side tells it its own way.
+  as travellers tell it: Not long ago the Oukhchieshouch burned Ovnokeib, a town of the Eibki. Each side tells it its own way.
+  sung by the Oukhchieshouch: «Hou chosou, och ovnokeib»
+
+== Carvings
+  at Koupoug (stone), in the Oukhchieshouch tongue «Shoucho ekhoup chosou geseze echou»: In the year 275 of our count families of the Agmiu came to us at Geseze, and we gave them room.
+  at Miekouv (stone), in the Oukhchieshouch tongue «Hou chosou och ovnokeib echou»: In the year 300 of our count we of Chosi put Ovnokeib to the torch, for they meant to burn us first. We do not grieve it.
+  at Luaqumag (stone), in the Oukhchieshouch tongue «Shoucho ekhoup chosou chosi echou»: In the year 200 of our count families of the Eibki came to us at Chosi, and we gave them room.
+  at Thealouvpui (stone), in the Oukhchieshouch tongue «Ekhoup chosou shoucho opip echou»: In the year 175 of our count Echo of Chosi led the first families out, and they built Opip.
+  at Ovnokeib (ruin), in the Eibki tongue «Eivei urol ivro ovnokeib kei»: In the year 75 of our count Fulei of Obov led the first families out, and they built Ovnokeib.

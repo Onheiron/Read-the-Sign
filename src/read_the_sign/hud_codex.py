@@ -34,12 +34,13 @@ KEYS = {  # the key to each topic's symbols: (symbol, style, word)
                ("?", "a", "only heard of"), ("!", "Mk", "the way on")],
     "Sky and air": [("☀", "S", "sun"), ("☾", "t", "moon"), ("≋", "Mr", "air")],
     "Materials": [("◆", "g", "in your pack"), ("▮", "a", "its strongest qualities")],
+    "Old days": [("☻", "U", "told by a people"), ("▭", "a", "carved in stone"), ("≠", "Mk", "the tellings do not agree")],
     "Deep past": [("◎", "S", "seen from orbit"), ("▤", "a", "read in the rocks"), ("☻", "U", "what the peoples remember"),
                   ("✝", "Mk", "a kin that died out")],
 }
 TOPICS = list(KEYS)
 STYLE = {"Plants": "P", "Animals": "A", "Peoples": "U", "Folk": "U", "Places": "L", "Sky and air": "S", "Materials": "P",
-         "Deep past": "S"}
+         "Deep past": "S", "Old days": "U"}
 SEEN = {"orbit": ("◎", "S"), "rocks": ("▤", "a"), "folk": ("☻", "U")}
 ICONS = 4  # the width of the symbols' column
 
@@ -92,6 +93,16 @@ def entries(ws) -> dict[str, list[Entry]]:
             if p is not None:
                 icons = [("☻", "U"), ("✦", "a") if p.id in _knowers(ws) else (" ", "")]
                 out["Folk"].append(Entry(key, "Folk", title, icons, f"{p.job} of {p.town}", "\n".join(entry["notes"])))
+        elif key.startswith("tale:"):  # M34: the old days, as you heard them
+            from . import tales
+
+            e = tales.event(world, int(key.split(":")[1]))
+            if e is not None:
+                h = tales.heard(st, e["i"])
+                icons = [("☻", "U") if h - {"c"} else (" ", ""), ("▭", "a") if "c" in h else (" ", ""),
+                         ("≠", "Mk") if tales.disagree(st, e) else (" ", "")]
+                out["Old days"].append(Entry(key, "Old days", title, icons, tales.ago(world, e["year"], False),
+                                             "\n".join(entry["notes"])))
         elif key == "air":
             out["Sky and air"].append(Entry(key, "Sky and air", title, [("≋", "Mr")], "", codex_detail(ws, key)))
     been = {e.key for e in out["Places"]}

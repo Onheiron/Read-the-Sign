@@ -140,6 +140,10 @@ def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tu
     r.shuffle(land)
     settlements: list[Settlement] = []
     chronicle: list[str] = []
+    history: list[dict] = []  # M34: every event as data, `i` = its line in the chronicle (tales.py tells it)
+
+    def event(kind: str, year: int, a, b, place, home="") -> None:
+        history.append({"i": len(chronicle), "kind": kind, "year": year, "a": a, "b": b, "place": place, "home": home})
     mixing = features.enabled("peoples")
     mr = rng.stream(world.seed, "migrations")
 
@@ -156,6 +160,7 @@ def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tu
         pos = max(options[:60], key=lambda p: _site_score(world, p))
         s = Settlement(c.language.name(r, 2, 3), pos, c.index, 0, size=2, peoples=[c.index])
         settlements.append(s)
+        event("first", 0, c.index, None, s.name)
         chronicle.append(f"Year 0: the {c.name} built {s.name}, their first home.")
 
     for year in range(EPOCH, YEARS + 1, EPOCH):
@@ -174,6 +179,7 @@ def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tu
                     pos = max(near[:30], key=lambda p: _site_score(world, p))
                     new = Settlement(c.language.name(r, 2, 3), pos, c.index, year, peoples=[c.index])
                     settlements.append(new)
+                    event("founded", year, c.index, None, new.name, home.name)
                     chronicle.append(f"Year {year}: settlers from {home.name} founded {new.name}.")
         # peaceful migrations: families of one people move to a growing town of another
         if mixing:
@@ -182,6 +188,7 @@ def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tu
                     other = mr.choice([c.index for c in cultures if c.index not in s.peoples] or [s.culture])
                     if other not in s.peoples:
                         s.peoples.append(other)
+                        event("families", year, s.culture, other, s.name)
                         chronicle.append(f"Year {year}: families of the {cultures[other].name} came to live in {s.name}.")
         # wars between close neighbours of different peoples
         alive = [s for s in settlements if s.fallen is None]
@@ -199,10 +206,12 @@ def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tu
                     if win.culture not in lose.peoples:
                         lose.peoples.insert(0, win.culture)
                     lose.size = max(1, lose.size - 1)
+                    event("took", year, win.culture, lose.culture, lose.name, win.name)
                     chronicle.append(f"Year {year}: the {cultures[win.culture].name} of {win.name} took {lose.name} "
                                      f"from the {cultures[lose.culture].name}, and settled among them.")
                     continue
                 lose.fallen, lose.fallen_to = year, win.culture
+                event("burned", year, win.culture, lose.culture, lose.name, win.name)
                 chronicle.append(
                     f"Year {year}: the {cultures[win.culture].name} of {win.name} burned {lose.name} "
                     f"of the {cultures[lose.culture].name}."
@@ -213,9 +222,11 @@ def simulate(world, cultures: list[Culture], taken: list[tuple[int, int]]) -> tu
         if not any(s.culture == c.index for s in survivors):
             last = max((s for s in settlements if s.culture == c.index), key=lambda s: s.fallen or 0, default=None)
             if last:
+                event("rebuilt", YEARS, c.index, None, last.name)
                 chronicle.append(f"Year {YEARS}: the last {c.name} came back to rebuild {last.name}.")
                 last.fallen = None
     chronicle.append(f"Year {YEARS}: the present day.")
+    world.history = history
     return settlements, chronicle
 
 

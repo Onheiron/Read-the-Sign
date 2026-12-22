@@ -1355,6 +1355,21 @@ def stone_riddle(scene, lm) -> Encounter | None:
 # feeds the LOOT and the CHOOSE.
 
 
+def _old_days(scene, lm, people, degree: int) -> None:
+    """M34: the old ones tell you of the old days their way (tales.py); a stranger they do not warm to hears nothing."""
+    from . import tales
+
+    st = scene.state
+    st.claimed.append(f"old-days:{lm.name!s}:{st.turn // 24}")
+    st.turn += ACT_HOURS
+    if degree <= 1:
+        scene.write("They talk of the weather and the price of salt; the old days are not for a stranger's ears.")
+        return
+    tales.tell(scene, people, str(lm.name), "An old one remembers")
+    if degree >= 4:
+        tales.tell(scene, people, str(lm.name), "Another adds")
+
+
 def _k(kind: str, enc: Encounter, people: int | None = None) -> Encounter:
     enc.kind, enc.people = kind, people if people is not None else enc.people
     return enc
@@ -1794,6 +1809,14 @@ def place_encounter(scene) -> Encounter | None:
             fixed.append(Option(rite.title, None, _step2(scene, rite)))
         market = scene.world.cultures[town_people] if town_people is not None and scene.world.cultures and \
             (f"banned:{lm.name!s}" not in st.claimed or garb_passes(scene, town_people)) else None  # M27: in their garb
+        from . import tales
+
+        if market is not None and tales.events(scene.world) and f"old-days:{lm.name!s}:{st.turn // 24}" not in st.claimed \
+                and tales.next_for(scene, town_people, str(lm.name)) is not None:  # M34: the history, as they tell it
+            extra.append(Option("Ask the old ones about the old days", None, _step2(scene, _k("talk", Encounter(lm.name,
+                f"The old ones of {lm.name} sit in the shade; the {market.name} remember things their own way.", [
+                    Option(f"Sit with them and listen ({ACT_HOURS}h)", "Empathy", lambda d: _old_days(scene, lm, town_people, d))]),
+                town_people))))
         if market is not None:  # M22: a market of prices and money (economy.py)
             from . import economy
 
@@ -1805,6 +1828,18 @@ def place_encounter(scene) -> Encounter | None:
         what, stat = ("Search the ruin", "Perception") if lm.kind == "ruin" else ("Study the stone", "Intellect")
         extra.append(Option(what, None, _step2(scene, _k("ruin" if lm.kind == "ruin" else "lore", Encounter(lm.name, f"You stand before {lm.name}.", [
             Option(f"{what} ({ACT_HOURS}h)", stat, lambda d: _inspect_or_fall(scene, lm, d))])))))
+        from . import tales
+
+        carved = tales.carving(scene.world, lm)  # M34: what its makers carved there
+        if carved is not None and f"tale:{carved[0]}:c" not in st.knowledge:
+            P = scene.world.cultures[carved[1]].name
+            if scene.knows_people(carved[1]):
+                extra.append(Option(f"Read the carving in the {P} tongue", None, _step2(scene, _k("lore", Encounter(lm.name,
+                    f"Words of the {P} are cut into {lm.name}.", [Option("Read it (1h)", None, lambda d: tales.read_carving(scene, lm))])))))
+            else:
+                extra.append(Option(f"Make out the carving in the {P} tongue", None, _step2(scene, _k("lore", Encounter(lm.name,
+                    f"Words of the {P} are cut into {lm.name}; you have never been among them.", [
+                        Option("Puzzle out the words (1h)", "Tongues", lambda d: tales.read_carving(scene, lm, d))])))))
         if lm.kind == "ruin":  # the way down, always there (depths.py, M16)
             from . import depths
 
