@@ -1,0 +1,2832 @@
+READ THE SIGN
+Planet seed 8074593443157005160, event seed 3424.
+
+== CRADLE ==
+[Above Lubaf, on Olaga]
+Your ship hangs in orbit above Lubaf, on the planet Olaga.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Ifefdub are stooped and long-armed, with a hard deep green shell on the back and a long, wet nose. They are keen-nosed, warm to strangers and commanding, but quick to tire and awkward with tools.
+- The Xaepochu are upright and spare, with fine blue-black fur and eyes of two colours. They are strangely lucky, long of memory and patient and watchful, but frail and dull of hearing.
+  1. Become one of the Ifefdub
+  2. Become one of the Xaepochu
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Lubaf, on Olaga]
+You will walk among the Ifefdub. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Yfchif: silent as a shadow, all thumbs, reading hearts like faces and timid
+  2. Defab: able to smell rain a day away, with a sixth sense for danger, all thumbs and timid
+  3. Ybche: thin-armed and slight, short-sighted, able to smell rain a day away and never forgetting a face or a word
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Lubaf:
+  Sun: Waege, ember-red.
+  A day lasts 35 hours; a year, 9 days. The axis is steep: long summer days, long winter nights.
+  Moons: Leezei (gold), Zaidi (red), Weivoe (red).
+  Gravity 1.0, close to what you know. The air is thin; the sky is yellow-white.
+
+== MOVE ==
+The lander drops out of orbit toward Lubaf.
+You carry a ration pack from the ship. It will not last long.
+Raiders take the boats of Emae.
+Ublob, the elder of Emae finds you.
+Raiders on the sea of sulphuric acid take the boats of Emae.
+New goal: Clear the raiders off the sea of sulphuric acid by Emae.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea. Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae. Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea. Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days. Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+The lander's scanner picks up more:
+  A place in the ocean to the north has to do with the way on; you do not know how far.
+  The village of Emae to the north has to do with the way on; you do not know how far.
+  A place in the savanna to the northeast has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a yellow-white sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, poor odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 10: neutral)
+The lander settles with a lurch. Nothing broken.
+
+== LOOT ==
+[Find: common]
+You go through the lander's stores before you set out. You find Supply: worn travel rations (+4 food, 2 left), Tool: worn lantern (+1 sight at night) and Supply: worn healing salve (heals 4 health, 1 left). Take one thing, or nothing.
+  1. Take: [common] Supply: worn travel rations (+4 food, 2 left)
+  2. Take: [common] Tool: worn lantern (+1 sight at night)
+  3. Take: [common] Supply: worn healing salve (heals 4 health, 1 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the worn travel rations.
+
+== CHOOSE ==
+[Day 1, hour 12 of 35, spring, hot | Yfchif | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+You wade through ebryb moss. Here and there you see abky shrubs. A sour, coloured mist rolls low over the ground. The ember-red sun Waege hangs in a yellow-white sky. It is spring. The ebryb moss hang limp in the heat. The air smells of sulphur, and all around there is nothing at all, a silence that presses on your ears. Around you, a plain of chibku moss spreads to the north, the east, the south and the west, and more ebryb moss stretch to the south and the northwest.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (somewhere to the northeast; you do not know where). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+  1. → Walk into the chibku moss (about 8h)
+  2. ↑ Walk into the chibku moss (about 2.5h)
+  3. ← Walk into the chibku moss (about 6h)
+  4. ↓ Walk into the chibku moss (about 4h)
+  5. ↗ Walk on that way (about 3.5h)
+  6. ↘ Walk on that way (about 10h)
+  7. ↙ Walk on that way (about 8h)
+  8. ↖ Go deeper into the ebryb moss (about 3.5h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the chibku moss]
+How do you go to the chibku moss?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 4h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the chibku moss (stroll).
+    0:00  North, across the grassland (2h 20m). You see ebryb moss in bloom, fobkab reeds, abky shrubs in bloom, reb bushes in bloom.
+    2:20  North, across the savanna (2h 34m).
+    4:55  You reach the chibku moss. In all, 4h 55m. You had thought it would take about 3h.
+[Day 1, hour 17 of 35, spring, hot | Yfchif | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+Chibku moss cover the ground around you. Here and there you see lub trees. The yellow-white sky is hidden behind cloud. A rain of sulphuric acid falls, slow and heavy. The chibku moss hang limp in the heat. Nearby, more chibku moss spread to the north, the east, the south and the west, and a plain of ebryb moss spreads to the north, the east, the south and the west. A short walk away, a pale yellow lake of sulphuric acid lies to the northeast, a stretch of violet sand stretches to the northwest, and a tall carved stone waits to the northwest.
+
+== SOLVE ==
+[Chibku moss]
+What do you do here?
+  1. Gather lub trees
+  2. Gather chibku moss
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The lub trees]
+You look the lub trees over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 4: failure)
+The lub trees come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of chibku moss (+4 food, unknown), Discovery: whether the lub trees are safe to eat and Material: lub trees seed-heads (sweet 7, hard 6, sharp 5, fermentable 5, brittle 4). Take one thing, or nothing.
+  1. Take: [common] Food: handful of chibku moss (+4 food, unknown)
+  2. Take: [common] Discovery: whether the lub trees are safe to eat
+  3. Take: [common] Material: lub trees seed-heads (sweet 7, hard 6, sharp 5, fermentable 5, brittle 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the lub trees seed-heads.
+
+== CHOOSE ==
+[Day 1, hour 20 of 35, spring, hot | Yfchif | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (somewhere to the northeast of the ebryb moss; you do not know where). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+  1. ↓ Go back to the ebryb moss (about 3h)
+  2. ↖ Go to the standing stone (about 5h)
+  3. ↑ Walk into the ebryb moss (about 2h)
+  4. ← Walk into the ebryb moss (about 3h)
+  5. → Walk into the ebryb moss (about 10h)
+  6. ↖ Walk into the fofchyf bushes (about 11h)
+  7. ↗ Walk on that way (about 7h)
+  8. ↘ Walk on that way (about 8h)
+  9. ↙ Walk on that way (about 6h)
+  10. ⟲ Look around again (1h, 1 attention, 4 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the southwest (stroll).
+    0:00  Southwest, across the grassland (3h 19m). You see ebryb moss in bloom, fobkab reeds, abky shrubs in bloom, reb bushes in bloom.
+    3:19  Southwest, across the savanna (3h 38m).
+    6:57  You reach the land to the southwest. In all, 6h 57m. You had thought it would take about 8h.
+[Day 1, hour 27 of 35, spring, hot | Yfchif | Health 17/17 | Attention 4/4 | fed, rested | 60 days left]
+A plain of chibku moss stretches around you. Between them grow lub trees. The ember-red sun Waege is setting, and the yellow-white sky burns at the edges. Around you, the pale yellow line of the sea glitters to the southwest, more chibku moss stretch to the north, the east, the south and the west, and a plain of ebryb moss stretches to the east. Beyond that, a stretch of violet sand spreads to the southwest.
+
+== SOLVE ==
+[Chibku moss]
+What do you do here?
+  1. Work on what you carry
+  2. Gather lub trees
+  3. Gather chibku moss
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Leave the lub trees seed-heads to ferment (6h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 17: epic success)
+You make some lub trees seed-heads brew: hard 7, sharp 5, brittle 4.
+You are getting tired.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of chibku moss (+10 food, unknown), Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7) and Food: bundle of chibku moss (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of chibku moss (+10 food, unknown)
+  2. Take: [rare] Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  3. Take: [uncommon] Food: bundle of chibku moss (+6 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the chibku moss husks.
+
+== CHOOSE ==
+[Day 1, hour 33 of 35, spring, hot | Yfchif | Health 17/17 | Attention 4/4 | fed, tired | 60 days left]
+Around you, nothing has changed. It is a black night, without a moon. The chibku moss have folded shut for the night.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (somewhere to the northeast of the ebryb moss; you do not know where). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+  1. ↗ Go back to the chibku moss by the way you know (4h)
+  2. ↑ Walk on that way (about 5h)
+  3. → Walk on that way (about 4h)
+  4. ↘ Walk on that way (about 4h)
+  5. ↓ Walk on that way (about 4h)
+  6. ↙ Walk on that way (about 9h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the land to the north]
+How do you go to the land to the north?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the north (hunt).
+    0:00  North, across the grassland (1h 48m). You lose sight of anything you know: you are no longer sure where you are. You see ebryb moss in fruit, fobkab reeds in bloom, abky shrubs in fruit, reb bushes in fruit.
+    1:48  North, across the savanna (1h 59m). You note a standing stone to the north.
+    3:47  You reach the land to the north. In all, 3h 47m. You had thought it would take about 5h.
+[Day 2, hour 2 of 35, summer, hot | Yfchif | Health 17/17 | Attention 4/4 | fed, tired | 59 days left]
+You feel your way through chibku moss in the dark. Night has fallen; you can barely see. It is summer. You can make out nothing further from here.
+
+== SOLVE ==
+[Chibku moss]
+What do you do here?
+  1. Work on what you carry
+  2. Gather chibku moss
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 8: neutral)
+Too hungry to wait, you eat some chibku moss. They burn in your throat.
+(-5 health) (+1 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7) and Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6). Take one thing, or nothing.
+  1. Take: [rare] Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  2. Take: [uncommon] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+You take the chibku moss husks.
+
+== CHOOSE ==
+[Day 2, hour 4 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, tired | 59 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (somewhere to the northeast of the ebryb moss; you do not know where). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the chibku moss, somewhere within 2h of where you think. The last place you were sure of was the chibku moss (west of your lander).
+  1. ↓ Go back to the chibku moss (about 3h)
+  2. ↑ Walk to the stone Rarufif (about 2h)
+  3. ↗ Walk on that way (about 2.5h)
+  4. → Walk on that way (about 3h)
+  5. ↘ Walk on that way (about 3.5h)
+  6. ↙ Walk on that way (about 8h)
+  7. ← Walk on that way (about 2.5h)
+  8. ↖ Walk on that way (about 3.5h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the stone Rarufif]
+How do you go to the stone Rarufif?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2h): as you always do
+  3. Stroll (about 2.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 3.5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the stone Rarufif (walk).
+    0:00  North, across the savanna (1h 59m). You see lub trees in fruit, ifri trees in fruit, chibku moss in fruit, cheflo moss in fruit.
+    1:59  Spent, you lie down in the open and sleep 9 hours. (9h)
+   10:59  North, across the savanna (1h 59m). On the way you eat some of your rations. (+6 food) You see 7 dubs.
+   12:58  North, across the savanna (1h 59m). You know where you are again: Rarufif.
+   14:56  You reach the stone Rarufif. In all, 14h 56m (5h 56m on foot, 9h resting). You had thought it would take about 2h.
+[Day 2, hour 19 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, rested | 59 days left]
+A plain of chibku moss stretches around you. Between them grow ifri trees. The ember-red sun Waege hangs in a yellow-white sky. The chibku moss hang limp in the heat. A standing stone towers beside you, carved with worn marks. Nearby, more chibku moss stretch to the north, the east and the south, a plain of ebryb moss stretches to the southeast, and a stretch of violet sand spreads to the west. A little further, banded mountains loom to the northwest, a stretch of violet sand stretches to the north, and banded badlands stretch to the west. Also, banded hills loom to the north and the west.
+
+== SOLVE ==
+[The stone Rarufif]
+Under the carving, in the Ifefdub script, a single word is asked for: their word for "stone".
+  1. Call their word for "stone" to mind [Memory, even odds]
+  2. Say "uchob"
+  3. Say "abef"
+  4. Say "byb"
+  5. Leave the stone alone
+  6. Save
+  7. Save and quit
+> 1
+(Memory roll 4: failure)
+Nothing comes. You do not dare to guess, and the stone stays silent.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the ifri trees are safe to eat, Food: handful of ifri trees (+4 food, unknown) and Material: ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the ifri trees are safe to eat
+  2. Take: [common] Food: handful of ifri trees (+4 food, unknown)
+  3. Take: [common] Material: ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the ifri trees veins.
+
+== CHOOSE ==
+[Day 2, hour 19 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, rested | 59 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (somewhere to the northeast of the ebryb moss; you do not know where). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+  1. ↓ Go back to the chibku moss (about 7h)
+  2. ↑ Reach the hills (about 3.5h)
+  3. ← Reach the hills (about 11h)
+  4. ↖ Climb the mountains (about 12h)
+  5. ← Walk into the fofchyf bushes (about 5h)
+  6. ↘ Walk into the ebryb moss (about 3.5h)
+  7. ↑ Walk into the reb bushes (about 6h)
+  8. ← Walk into the chufdo bushes (about 12h)
+  9. ↗ Walk on that way (about 7h)
+  10. → Go deeper into the chibku moss (about 3h)
+  11. ↙ Walk on that way (about 7h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the reb bushes]
+How do you go to the reb bushes?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the reb bushes (rush).
+    0:00  North, across the savanna (1h 23m).
+    1:23  Northeast, across the savanna (1h 58m).
+    3:21  North, across the desert (1h 53m).
+    5:14  You reach the reb bushes. In all, 5h 14m. You had thought it would take about 4h.
+[Day 2, hour 24 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, rested | 59 days left]
+Wind drags violet sand across the ground, among scattered reb bushes. A sour, coloured mist rolls low over the ground. The ember-red sun Waege hangs in a yellow-white sky. The reb bushes hang limp in the heat. Close by, a plain of chibku moss spreads to the east and the south, and banded hills loom to the northeast, the southwest and the northwest. A short walk away, banded mountains rise to the north and the west, a winding river runs to the east, and a tall carved stone waits to the south.
+
+== SOLVE ==
+[Desert]
+What do you do here?
+  1. Work on what you carry
+  2. Gather reb bushes
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the chibku moss husks (4h) [Craft, poor odds]
+  2. Make a fire kit from the lub trees seed-heads brew and the chibku moss husks (5h) [Craft, poor odds]
+  3. Bind the lub trees seed-heads brew with the ifri trees veins (3h) [Craft, poor odds]
+  4. Grind the chibku moss husks on the lub trees seed-heads brew (3h) [Endurance, even odds]
+  5. Save
+  6. Save and quit
+> 4
+(Endurance roll 18: epic success)
+You make some powdered chibku moss husks: pigmented 9, absorbent 9, flammable 7.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the reb bushes are safe to eat, Material: reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3) and Food: bundle of reb bushes (+6 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the reb bushes are safe to eat
+  2. Take: [uncommon] Material: reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  3. Take: [uncommon] Food: bundle of reb bushes (+6 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the reb bushes pods.
+
+== CHOOSE ==
+[Day 2, hour 27 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (somewhere to the northeast of the ebryb moss; you do not know where). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+  1. ↓ Go back to the stone Rarufif by the way you know (5h)
+  2. → Go to the Fabkab (about 6h)
+  3. ↗ Reach the hills (about 5h)
+  4. ↖ Reach the hills (about 6h)
+  5. ↙ Reach the hills (about 5h)
+  6. ↑ Climb the mountains (about 14h)
+  7. ← Climb the mountains (about 14h)
+  8. → Walk into the chibku moss (about 6h)
+  9. ↓ Walk into the chibku moss (about 4h)
+  10. ↘ Walk on that way (about 4h)
+  11. ⟲ Look around again (1h, 1 attention, 4 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the hills (stroll).
+    0:00  North, across the hills (3h 03m). You lose sight of anything you know: you are no longer sure where you are. You see 7 dubs, chibku moss in fruit, rakyf grass in bloom, kaf bushes in bloom, dubde plants in fruit. You cross prints you do not know and nibbled stems and droppings: the ground of ubfefs, and it is their breeding season.
+    3:03  Northwest, across the hills (4h 18m). You are getting tired. You see 3 long-tailed skitterers, 4 six-legged skitterers, a four-legged strider.
+    7:21  You reach the hills. In all, 7h 21m. You had thought it would take about 8h.
+[Day 2, hour 34 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, tired | 58 days left]
+The chibku moss are dark shapes around you. It is night. The red moon Zaidi and the red moon Weivoe are up. The chibku moss have folded shut for the night. Nearby, banded mountains stand to the northeast and the west, their ridges sharp against the sky, a stretch of violet sand lies to the southeast, and banded hills stand to the south. A short walk away, a lone banded peak rises to the north, streaked with snow, a plain of chibku moss stretches to the east and the south, and a winding river winds to the east. Also, a lone standing stone stands to the south.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather chibku moss
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 6: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6). Take one thing, or nothing.
+  1. Take: [common] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+You take the chibku moss husks.
+
+== CHOOSE ==
+[Day 3, hour 1 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, tired | 58 days left]
+Around you, nothing has changed. It is night. The red moon Zaidi and the red moon Weivoe are up.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (somewhere to the northeast of the ebryb moss; you do not know where). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↘ Go back to the desert (about 5h)
+  2. ↓ Go to the standing stone (about 7h)
+  3. → Go to the Fabkab (about 9h)
+  4. ← Climb the mountains [they look covered in ebfy lichen] (about 8h)
+  5. ↗ Climb the mountains (about 12h)
+  6. ↑ Climb the peak [they look covered in kyb lichen] (about 14h)
+  7. ↘ Walk into the reb bushes (about 6h)
+  8. ↓ Walk into the chibku moss (about 5h)
+  9. → Walk into the chibku moss (about 8h)
+  10. ↙ Walk on that way (about 6h)
+  11. ↖ Walk on that way (about 7h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 13
+
+[Pack 6/6, food bag 2/6 | fed, tired | Health 12]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - worn travel rations (+4 food, 2 left)
+  - lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the worn travel rations
+  3. Throw away the plain travel rations
+  4. Throw away the worn travel rations
+  5. Throw away the lub trees seed-heads brew
+  6. Throw away the chibku moss husks
+  7. Throw away the ifri trees veins
+  8. Throw away the powdered chibku moss husks
+  9. Throw away the reb bushes pods
+  10. Throw away the chibku moss husks
+  11. Close the pack
+  12. Save
+  13. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 1/6 | fed, tired | Health 12]
+In your pack:
+  - worn travel rations (+4 food, 2 left)
+  - lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+Your purse: an empty purse.
+  1. Eat the worn travel rations
+  2. Throw away the worn travel rations
+  3. Throw away the lub trees seed-heads brew
+  4. Throw away the chibku moss husks
+  5. Throw away the ifri trees veins
+  6. Throw away the powdered chibku moss husks
+  7. Throw away the reb bushes pods
+  8. Throw away the chibku moss husks
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 9
+
+== CHOOSE ==
+[Day 3, hour 1 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, tired | 58 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (somewhere to the northeast of the ebryb moss; you do not know where). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↘ Go back to the desert (about 5h)
+  2. ↓ Go to the standing stone (about 7h)
+  3. → Go to the Fabkab (about 9h)
+  4. ← Climb the mountains [they look covered in ebfy lichen] (about 8h)
+  5. ↗ Climb the mountains (about 12h)
+  6. ↑ Climb the peak [they look covered in kyb lichen] (about 14h)
+  7. ↘ Walk into the reb bushes (about 6h)
+  8. ↓ Walk into the chibku moss (about 5h)
+  9. → Walk into the chibku moss (about 8h)
+  10. ↙ Walk on that way (about 6h)
+  11. ↖ Walk on that way (about 7h)
+  12. ⟲ Look around again (1h, 1 attention, 4 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 10h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 20h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 20h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 26h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the peak (rush).
+    0:00  Northeast, across the hills (2h 19m).
+    2:19  Spent, you lie down in the lee of a rock and sleep 9 hours. (9h)
+   11:19  You stop: the mountain ahead rises too steeply to walk. In all, 11h 19m (2h 19m on foot, 9h resting).
+[Day 3, hour 12 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, rested | 58 days left]
+Banded stone breaks through the ground here, between clumps of chibku moss. Between them grow kafchuf ferns. Ember-red light from Waege lies over everything. The chibku moss hang limp in the heat. Close by, a lone banded peak stands to the north, banded mountains rise to the northeast and the west, their ridges sharp against the sky, and a stretch of violet sand stretches to the southeast. Also, banded hills rise to the south. A short walk away, a plain of chibku moss stretches to the southeast, and a winding river winds to the southeast. In the distance, ebryb moss spread to the south, a stretch of violet sand spreads to the southwest, and a tall carved stone stands to the south.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 5: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the kafchuf ferns are safe to eat, Food: handful of kafchuf ferns (+5 food, unknown) and Material: kafchuf ferns stems (cold 9, pigmented 7, nutritious 6, brittle 5, hard 4). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the kafchuf ferns are safe to eat
+  2. Take: [common] Food: handful of kafchuf ferns (+5 food, unknown)
+  3. Take: [common] Material: kafchuf ferns stems (cold 9, pigmented 7, nutritious 6, brittle 5, hard 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the kafchuf ferns stems, or leave it?
+
+[Your pack is full]
+You found: kafchuf ferns stems (cold 9, pigmented 7, nutritious 6, brittle 5, hard 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the kafchuf ferns stems here
+  2. Take it, leave the lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  3. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  4. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  5. Take it, leave the powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Take it, leave the reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  7. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the kafchuf ferns stems where you found it.
+
+== CHOOSE ==
+[Day 3, hour 14 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (the chibku moss, to the southeast). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↙ Go back to the hills (about 3h)
+  2. ↘ Go to the chibku moss (about 18h)
+  3. ↓ Go to the standing stone (about 14h)
+  4. ↘ Go to the Fabkab (about 8h)
+  5. ↑ Climb the peak (about 12h)
+  6. ← Climb the mountains [they look covered in ebfy lichen] (about 7h)
+  7. ↗ Climb the mountains (about 14h)
+  8. ↘ Walk into the reb bushes (about 3h)
+  9. ↓ Walk into the ebryb moss (about 16h)
+  10. ↙ Walk into the fofchyf bushes (about 22h)
+  11. → Walk on that way (about 6h)
+  12. ↖ Walk on that way (about 28h)
+  13. ⟲ Look around again (1h, 1 attention, 4 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the chibku moss]
+How do you go to the chibku moss?
+  1. Rush (about 14h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 18h): as you always do
+  3. Stroll (about 24h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 26h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 18h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 34h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the chibku moss (walk).
+    0:00  Southeast, across the hills (3h 19m). You see 7 dubs, chibku moss in fruit, rakyf grass in bloom, kaf bushes in bloom, dubde plants in fruit.
+    3:19  Southeast, across the savanna (2h 48m). You see 3 dubs.
+    6:07  Southeast, across the savanna, wading the Fabkab (2h 48m). You see 3 dubs.
+    8:55  You stop: you fall sick. In all, 8h 55m.
+[Day 3, hour 23 of 35, summer, hot | Yfchif | Health 12/17 | Attention 4/4 | fed, rested | 57 days left]
+Chibku moss cover the ground around you. Between them grow ifri trees. The yellow-white sky is hidden behind cloud. The Fabkab runs past your feet. Nearby, more chibku moss stretch to the east, the south and the west, and a stretch of violet sand spreads to the southeast and the west. Beyond that, banded mountains loom to the north and the east, their ridges sharp against the sky, a pale yellow lake of sulphuric acid lies to the southeast, and a plain of ebryb moss lies to the south. Also, a winding river runs to the northeast, banded hills loom to the west, and a dub is standing still to the south.
+
+== SOLVE ==
+[Sick]
+The water you drank sits wrong. Your skin goes cold and your guts cramp.
+  1. Rest and let it pass [Calm, even odds]
+  2. Walk it off [Endurance, even odds]
+  3. Treat yourself [Craft, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Calm roll 4: failure)
+Fever takes you. You lie shaking for half a day, and it does not let go: it will stay with you for days.
+(-3 health) (-2 energy)
+You are getting tired.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6). Take one thing, or nothing.
+  1. Take: [common] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+Your pack is full: keep the chibku moss husks, or leave it?
+
+[Your pack is full]
+You found: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chibku moss husks here
+  2. Take it, leave the lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  3. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  4. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  5. Take it, leave the powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Take it, leave the reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  7. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the chibku moss husks where you found it.
+
+== CHOOSE ==
+[Day 3, hour 31 of 35, summer, hot | Yfchif | Health 9/15 | Attention 4/4 | fed, tired | 57 days left]
+Around you, nothing has changed. It is a black night, without a moon. The chibku moss have folded shut for the night.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (the chibku moss, to the southeast). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the chibku moss, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↖ Go back to the hills (about 5h)
+  2. ↘ Go to the chibku moss (about 2.5h)
+  3. ↑ Reach the hills [they look covered in chibku moss] (about 4h)
+  4. ← Walk into the reb bushes (about 4h)
+  5. ↙ Walk to the stone Rarufif (about 9h)
+  6. ↗ Walk on that way (about 9h)
+  7. → Walk on that way (about 5h)
+  8. ↓ Go deeper into the chibku moss (about 1.5h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 1/6 | fed, tired | Health 9]
+In your pack:
+  - worn travel rations (+4 food, 2 left)
+  - lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+Your purse: an empty purse.
+  1. Eat the worn travel rations
+  2. Throw away the worn travel rations
+  3. Throw away the lub trees seed-heads brew
+  4. Throw away the chibku moss husks
+  5. Throw away the ifri trees veins
+  6. Throw away the powdered chibku moss husks
+  7. Throw away the reb bushes pods
+  8. Throw away the chibku moss husks
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 1/6 | fed, tired | Health 9]
+In your pack:
+  - worn travel rations (+4 food, 1 left)
+  - lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+Your purse: an empty purse.
+  1. Eat the worn travel rations
+  2. Throw away the worn travel rations
+  3. Throw away the lub trees seed-heads brew
+  4. Throw away the chibku moss husks
+  5. Throw away the ifri trees veins
+  6. Throw away the powdered chibku moss husks
+  7. Throw away the reb bushes pods
+  8. Throw away the chibku moss husks
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 9
+
+== CHOOSE ==
+[Day 3, hour 31 of 35, summer, hot | Yfchif | Health 9/15 | Attention 4/4 | fed, tired | 57 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Cross the Fabkab, to hire a boat at Emae (the chibku moss, to the southeast). Ways: Ford the Fabkab where it runs shallow [Endurance, easy]; Swing across the Fabkab on a line [Agility, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather indigo scale-weed roots in the savanna; anything like it will do.
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the chibku moss, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↖ Go back to the hills (about 5h)
+  2. ↘ Go to the chibku moss (about 2.5h)
+  3. ↑ Reach the hills [they look covered in chibku moss] (about 4h)
+  4. ← Walk into the reb bushes (about 4h)
+  5. ↙ Walk to the stone Rarufif (about 9h)
+  6. ↗ Walk on that way (about 9h)
+  7. → Walk on that way (about 5h)
+  8. ↓ Go deeper into the chibku moss (about 1.5h)
+  9. ⟲ Look around again (1h, 1 attention, 4 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the chibku moss]
+How do you go to the chibku moss?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2.5h): as you always do
+  3. Stroll (about 3h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3.5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 4h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the chibku moss (rush).
+    0:00  Southeast, across the savanna, wading the Fabkab (1h 58m).
+    1:58  You reach the chibku moss. In all, 1h 58m. You had thought it would take about 1.5h.
+[Day 3, hour 33 of 35, summer, hot | Yfchif | Health 9/15 | Attention 4/4 | fed, tired | 57 days left]
+You feel your way through chibku moss in the dark. You stand on the bank of the Fabkab. Close by, a stretch of violet sand spreads to the east, and more chibku moss stretch to the north, the south and the west.
+
+== SOLVE ==
+[Chibku moss]
+What do you do here?
+  1. Cross the Fabkab
+  2. Gather chibku moss
+  3. Work on what you carry
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Cross the Fabkab]
+It is wide and fast. You need it to hire a boat at Emae. Not yet: Swing across the Fabkab on a line: first: find something stretchy and tough-fibred.
+  1. Ford the Fabkab where it runs shallow (4h, easy, minor) [Endurance, even odds]
+  2. Try it anyway: ford the Fabkab where it runs shallow (4h, hard, minor) [Endurance, poor odds]
+  3. Leave it for now
+  4. Save
+  5. Save and quit
+> 1
+(Endurance roll 14: success)
+It is done.
+One thing less before you can hire a boat at Emae.
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+What you won along the way. You find Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6). Take one thing, or nothing.
+  1. Take: [uncommon] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+Your pack is full: keep the chibku moss husks, or leave it?
+
+[Your pack is full]
+You found: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chibku moss husks here
+  2. Take it, leave the lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  3. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  4. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  5. Take it, leave the powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Take it, leave the reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  7. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the chibku moss husks where you found it.
+
+[Reward: common]
+You feel something change in you. Choose what you become:
+  1. Berserker (uncommon) [cursed]: +3 Vigor, but -1 Attention
+  2. Strong Back (common): +1 Vigor
+  3. Steady Mind (common): +1 Attention
+  4. Reroll these cards (3 left this run)
+  5. Take nothing
+  6. Save
+  7. Save and quit
+> 1
+You take Berserker.
+
+== CHOOSE ==
+[Day 4, hour 2 of 35, summer, hot | Yfchif | Health 9/18 | Attention 3/3 | fed, exhausted | 57 days left]
+Around you, nothing has changed. It is night. The red moon Zaidi and the red moon Weivoe are up.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the chibku moss, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↖ Go back to the chibku moss (about 2.5h)
+  2. ← Walk to the stone Rarufif (about 8h)
+  3. ↑ Walk on that way (about 4h)
+  4. ↗ Walk on that way (about 7h)
+  5. → Walk on that way (about 4h)
+  6. ↘ Walk on that way (about 12h)
+  7. ↓ Walk on that way (about 8h)
+  8. ↙ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the south (hunt).
+    0:00  South, across the savanna (1h 59m). You see 3 dubs, 3 chofs, ifri trees in fruit, lub trees in fruit, chibku moss in fruit, cheflo moss in fruit.
+    1:59  You stop: you see game near the way and go after it. In all, 1h 59m.
+[Day 4, hour 4 of 35, summer, hot | Yfchif | Health 9/18 | Attention 3/3 | fed, exhausted | 56 days left]
+You feel your way through chibku moss in the dark. Around you, a river winds to the north.
+
+== SOLVE ==
+[The dub]
+The dub has not seen you yet.
+  1. Stalk it (3h) [Stealth, a poisoned edge, good odds]
+  2. Run it down (3h) [Agility, a poisoned edge, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Stealth roll 12: epic success)
+You bring down the dub.
+
+== LOOT ==
+[Find: rare]
+What is left of the dub. You find Food: basket of dub meat (+10 food), Food: bundle of dub meat (+6 food) and Material: glass-scaled crawler glass scales (sharp 5, hard 4, brittle 3). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of dub meat (+10 food)
+  2. Take: [uncommon] Food: bundle of dub meat (+6 food)
+  3. Take: [common] Material: glass-scaled crawler glass scales (sharp 5, hard 4, brittle 3)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the basket of dub meat.
+
+== CHOOSE ==
+[Day 4, hour 7 of 35, autumn, hot | Yfchif | Health 9/18 | Attention 3/3 | fed, exhausted | 56 days left]
+Around you, nothing has changed. The ember-red sun Waege is rising, and the yellow-white sky burns at the edges. It is autumn. The chibku moss hang limp in the heat.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the chibku moss, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↑ Go back to the chibku moss (about 2h)
+  2. ← Walk to the stone Rarufif (about 16h)
+  3. ↗ Walk on that way (about 12h)
+  4. → Walk on that way (about 7h)
+  5. ↘ Walk on that way (about 7h)
+  6. ↓ Walk on that way (about 3h)
+  7. ↙ Walk on that way (about 7h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the northwest (hunt).
+    0:00  Northwest, across the savanna (2h 48m). You see 3 dubs, ifri trees, lub trees, chibku moss, baref weed in fruit.
+    2:48  Spent, you lie down in the open and sleep 10 hours. (10h)
+   12:48  You stop: you wake from a dream. In all, 12h 48m (2h 48m on foot, 10h resting).
+[Day 4, hour 20 of 35, autumn, hot | Yfchif | Health 9/17 | Attention 3/3 | hungry, rested | 56 days left]
+You wade through chibku moss. Between them grow ifri trees. The yellow-white sky is hidden behind cloud. Nearby, a stretch of violet sand lies to the east and the northwest, more chibku moss stretch to the north, the south and the west, and the glint of a river runs to the east. A little further, banded mountains rise to the north and the east, a pale yellow lake of sulphuric acid lies to the southeast, and ebryb moss spread to the south. Also, banded hills loom to the northeast and the northwest.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, even odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 16: epic success)
+You dream of the land as a bird sees it, and far to the southeast there is the ruin of Labif. You wake sure it is there.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Material: ifri trees veins (sticky 7, nutritious 7, hard 6, dense 5, healing 5), Material: ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4) and Discovery: whether the ifri trees are safe to eat. Take one thing, or nothing.
+  1. Take: [epic] Material: ifri trees veins (sticky 7, nutritious 7, hard 6, dense 5, healing 5)
+  2. Take: [uncommon] Material: ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  3. Take: [uncommon] Discovery: whether the ifri trees are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the ifri trees veins, or leave it?
+
+[Your pack is full]
+You found: ifri trees veins (sticky 7, nutritious 7, hard 6, dense 5, healing 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the ifri trees veins here
+  2. Take it, leave the lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  3. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  4. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  5. Take it, leave the powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Take it, leave the reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  7. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the ifri trees veins where you found it.
+
+== CHOOSE ==
+[Day 4, hour 20 of 35, autumn, hot | Yfchif | Health 9/17 | Attention 3/3 | hungry, rested | 56 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the chibku moss, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↘ Go back to the chibku moss (about 6h)
+  2. → Go to the Fabkab (about 1h)
+  3. ↗ Reach the hills [they look covered in chibku moss] (about 8h)
+  4. ↖ Reach the hills (about 6h)
+  5. ↑ Climb the mountains (about 6h)
+  6. → Climb the mountains (about 9h)
+  7. → Walk into the reb bushes (about 4h)
+  8. ↖ Walk into the reb bushes (about 5h)
+  9. ↓ Walk into the ebryb moss (about 7h)
+  10. ↙ Walk to the stone Rarufif (about 7h)
+  11. ← Go deeper into the chibku moss (about 3.5h)
+  12. ⟲ Look around again (1h, 1 attention, 3 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 13
+
+[Pack 6/6, food bag 2/6 | hungry, rested | Health 9]
+In your pack:
+  - worn travel rations (+4 food, 1 left)
+  - lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - basket of dub meat (+10 food)
+Your purse: an empty purse.
+  1. Eat the worn travel rations
+  2. Eat the basket of dub meat
+  3. Throw away the worn travel rations
+  4. Throw away the lub trees seed-heads brew
+  5. Throw away the chibku moss husks
+  6. Throw away the ifri trees veins
+  7. Throw away the powdered chibku moss husks
+  8. Throw away the reb bushes pods
+  9. Throw away the chibku moss husks
+  10. Throw away the basket of dub meat
+  11. Close the pack
+  12. Save
+  13. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 1/6 | fed, rested | Health 9]
+In your pack:
+  - lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - basket of dub meat (+10 food)
+Your purse: an empty purse.
+  1. Eat the basket of dub meat
+  2. Throw away the lub trees seed-heads brew
+  3. Throw away the chibku moss husks
+  4. Throw away the ifri trees veins
+  5. Throw away the powdered chibku moss husks
+  6. Throw away the reb bushes pods
+  7. Throw away the chibku moss husks
+  8. Throw away the basket of dub meat
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 9
+
+== CHOOSE ==
+[Day 4, hour 20 of 35, autumn, hot | Yfchif | Health 9/18 | Attention 3/3 | fed, rested | 56 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the chibku moss, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↘ Go back to the chibku moss (about 6h)
+  2. → Go to the Fabkab (about 1h)
+  3. ↗ Reach the hills [they look covered in chibku moss] (about 8h)
+  4. ↖ Reach the hills (about 6h)
+  5. ↑ Climb the mountains (about 6h)
+  6. → Climb the mountains (about 9h)
+  7. → Walk into the reb bushes (about 4h)
+  8. ↖ Walk into the reb bushes (about 5h)
+  9. ↓ Walk into the ebryb moss (about 7h)
+  10. ↙ Walk to the stone Rarufif (about 7h)
+  11. ← Go deeper into the chibku moss (about 3.5h)
+  12. ⟲ Look around again (1h, 1 attention, 3 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the mountains (walk).
+    0:00  East, across the savanna, wading the Fabkab (1h 59m). You see ifri trees, lub trees, chibku moss, cheflo moss.
+    1:59  East, across the desert (2h 42m).
+    4:41  East, across the desert (2h 42m). You see a six-legged lurcher, 3 dubs, 3 chofs. From the north comes a thin whistle: dubs.
+    7:23  East, across the desert (2h 42m).
+   10:05  You stop: the mountain ahead rises too steeply to walk. In all, 10h 05m.
+[Day 4, hour 30 of 35, autumn, hot | Yfchif | Health 9/18 | Attention 3/3 | fed, rested | 55 days left]
+The abky shrubs are dark shapes around you. It is a black night, without a moon. The abky shrubs have folded shut for the night. Nearby, a lone banded peak rises to the east, a decheb is watching you to the north, and chibku moss spread to the south and the northwest. Also, a stretch of violet sand spreads to the west, a winding river runs to the southwest, and banded hills rise to the north.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Perception roll 16: success)
+You find a longer way round, between the rocks.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the abky shrubs are safe to eat, Food: basket of abky shrubs (+12 food, unknown) and Material: abky shrubs leaves (nutritious 9, hard 7, sharp 7, pigmented 7, brittle 5). Take one thing, or nothing.
+  1. Take: [epic] Discovery: whether the abky shrubs are safe to eat
+  2. Take: [rare] Food: basket of abky shrubs (+12 food, unknown)
+  3. Take: [rare] Material: abky shrubs leaves (nutritious 9, hard 7, sharp 7, pigmented 7, brittle 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+Your pack is full: keep the abky shrubs leaves, or leave it?
+
+[Your pack is full]
+You found: abky shrubs leaves (nutritious 9, hard 7, sharp 7, pigmented 7, brittle 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the abky shrubs leaves here
+  2. Take it, leave the lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  3. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  4. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  5. Take it, leave the powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Take it, leave the reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  7. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  8. Save
+  9. Save and quit
+> 1
+You leave the abky shrubs leaves where you found it.
+
+== CHOOSE ==
+[Day 4, hour 31 of 35, autumn, hot | Yfchif | Health 9/18 | Attention 3/3 | fed, rested | 55 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the desert, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ← Go back to the chibku moss (about 10h)
+  2. ↙ Go to the Fabkab (about 6h)
+  3. → Climb the peak (about 11h)
+  4. ↑ Reach the hills (about 3h)
+  5. ↓ Walk into the chibku moss (about 7h)
+  6. ↖ Walk into the chibku moss (about 5h)
+  7. ← Walk to the stone Rarufif (about 11h)
+  8. ↗ Walk on that way (about 22h)
+  9. ↘ Walk on that way (about 14h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 11
+
+[Pack 6/6, food bag 1/6 | fed, rested | Health 9]
+In your pack:
+  - lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - basket of dub meat (+10 food)
+Your purse: an empty purse.
+  1. Eat the basket of dub meat
+  2. Throw away the lub trees seed-heads brew
+  3. Throw away the chibku moss husks
+  4. Throw away the ifri trees veins
+  5. Throw away the powdered chibku moss husks
+  6. Throw away the reb bushes pods
+  7. Throw away the chibku moss husks
+  8. Throw away the basket of dub meat
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat the basket of dub meat.
+
+[Pack 6/6, food bag 0/6 | fed, rested | Health 9]
+In your pack:
+  - lub trees seed-heads brew (hard 7, sharp 5, brittle 4, warm 3, healing 2)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - reb bushes pods (toxic 8, pigmented 7, brittle 5, resonant 5, flammable 3)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+Your purse: an empty purse.
+  1. Throw away the lub trees seed-heads brew
+  2. Throw away the chibku moss husks
+  3. Throw away the ifri trees veins
+  4. Throw away the powdered chibku moss husks
+  5. Throw away the reb bushes pods
+  6. Throw away the chibku moss husks
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 4, hour 31 of 35, autumn, hot | Yfchif | Health 9/18 | Attention 3/3 | fed, rested | 55 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the desert, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ← Go back to the chibku moss (about 10h)
+  2. ↙ Go to the Fabkab (about 6h)
+  3. → Climb the peak (about 11h)
+  4. ↑ Reach the hills (about 3h)
+  5. ↓ Walk into the chibku moss (about 7h)
+  6. ↖ Walk into the chibku moss (about 5h)
+  7. ← Walk to the stone Rarufif (about 11h)
+  8. ↗ Walk on that way (about 22h)
+  9. ↘ Walk on that way (about 14h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 11h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 16h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 11h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the peak (walk).
+    0:00  Northeast, across the hills (3h 19m). You see a decheb, 5 ybibs, 3 chofs, efeb grass, chibku moss, kaf bushes in fruit, dubde plants.
+    3:19  Southeast, across the peak (10h 11m). You are getting tired.
+   13:29  You reach the peak. In all, 13h 29m. You had thought it would take about 11h.
+[Day 5, hour 9 of 35, autumn, hot | Yfchif | Health 9/20 | Attention 3/3 | fed, tired | 55 days left]
+You stand on a summit of banded stone, patched with ebfy lichen. Between them grow kyb lichen. The ember-red sun Waege is rising, and the yellow-white sky burns at the edges. The ebfy lichen hang limp in the heat. Around you, a lone banded peak rises to the east, the south and the northwest, banded mountains loom to the north and the west, and a stretch of violet sand stretches to the west. A short walk away, a still lake of sulphuric acid shines to the southwest, a plain of chibku moss spreads to the southwest and the northwest, and a plain of ebryb moss spreads to the southwest. Also, a winding river runs to the northwest, and a winding river runs to the west, bright between its banks. On the horizon, the pale yellow line of the sea shines to the north, a plain of byb moss stretches to the north, and a lone standing stone stands to the west. Also, a dub is watching you to the west, and a dub is pacing slowly to the southwest.
+
+== SOLVE ==
+[Peak]
+What do you do here?
+  1. Work on what you carry
+  2. Gather ebfy lichen
+  3. Hunt the dub
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the lub trees seed-heads brew and the reb bushes pods (5h) [Intellect, even odds]
+  2. Make a bedroll from the chibku moss husks (4h) [Craft, poor odds]
+  3. Make a fire kit from the lub trees seed-heads brew and the chibku moss husks (5h) [Craft, poor odds]
+  4. Bind the powdered chibku moss husks with the ifri trees veins (3h) [Craft, poor odds]
+  5. Grind the powdered chibku moss husks on the lub trees seed-heads brew (3h) [Endurance, even odds]
+  6. Save
+  7. Save and quit
+> 1
+(Intellect roll 2: epic failure)
+It slips, snaps and lays your hand open; what you were working is ruined.
+(-5 health)
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of ebfy lichen (+5 food, unknown), Discovery: whether the kyb lichen are safe to eat and Food: handful of kyb lichen (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Food: handful of ebfy lichen (+5 food, unknown)
+  2. Take: [common] Discovery: whether the kyb lichen are safe to eat
+  3. Take: [common] Food: handful of kyb lichen (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 5, hour 14 of 35, autumn, hot | Yfchif | Health 4/20 | Attention 3/3 | fed, exhausted | 55 days left]
+Around you, nothing has changed. The ember-red sun Waege hangs in a yellow-white sky.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the peak, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ← Go back to the desert (about 11h)
+  2. ← Go to the standing stone (about 36h)
+  3. ← Go to the Fabkab (about 20h)
+  4. ↖ Go to the Dichafof (about 5h)
+  5. ↑ Climb the mountains (about 9h)
+  6. ← Climb the mountains (about 22h)
+  7. ↙ Walk into the chibku moss (about 8h)
+  8. ↖ Walk into the chibku moss (about 14h)
+  9. ↙ Walk into the ebryb moss (about 14h)
+  10. ↑ Walk into the byb moss (about 12h)
+  11. ↗ Walk on that way (about 12h)
+  12. → Climb the peak (about 18h)
+  13. ↘ Walk on that way (about 18h)
+  14. ↓ Climb the peak (about 16h)
+  15. ⟲ Look around again (1h, 1 attention, 3 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the chibku moss]
+How do you go to the chibku moss?
+  1. Rush (about 10h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 20h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 26h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the chibku moss (crawl).
+    0:00  Northwest, across the hills (5h 57m). You see efeb grass, chibku moss, kaf bushes in fruit, dubde plants.
+    5:57  Spent, you lie down in the lee of a rock.
+   11:57  You stop: while you slept, something came. In all, 11h 57m (5h 57m on foot, 6h resting).
+[Day 5, hour 26 of 35, autumn, hot | Yfchif | Health 4/19 | Attention 3/3 | hungry, rested | 54 days left]
+The ground tilts under you: banded stone, loose and sharp, with efeb grass in the cracks. Here and there you see afbif lichen. The ember-red sun Waege is setting, and the yellow-white sky burns at the edges. The efeb grass hang limp in the heat. Close by, banded mountains rise to the north and the south, and a stretch of violet sand lies to the west. A little further, a lone banded peak rises to the east, streaked with snow, a still lake of sulphuric acid shines to the southwest, and chibku moss stretch to the south and the west. Also, ebryb moss stretch to the southwest, a river flows to the north, and a river winds to the northwest, bright between its banks. Also, a chof is pacing slowly to the southwest, banded hills rise to the west, and a dub is standing still to the west.
+
+== SOLVE ==
+[Woken]
+You sleep 6 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, poor odds]
+  2. Slip away [Stealth, good odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Stealth roll 14: epic success)
+Something goes, and leaves its tracks behind: you learn its ways.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the efeb grass are safe to eat, Discovery: whether the afbif lichen are safe to eat and Food: basket of afbif lichen (+12 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the efeb grass are safe to eat
+  2. Take: [rare] Discovery: whether the afbif lichen are safe to eat
+  3. Take: [rare] Food: basket of afbif lichen (+12 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 5, hour 26 of 35, autumn, hot | Yfchif | Health 4/19 | Attention 3/3 | hungry, rested | 54 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↘ Go back to the peak (about 10h)
+  2. ↑ Go to the Dichafof (about 7h)
+  3. ↖ Go to the Fabkab (about 6h)
+  4. ↑ Climb the mountains (about 20h)
+  5. → Climb the peak [they look covered in ebfy lichen] (about 32h)
+  6. ↓ Climb the mountains (about 11h)
+  7. ← Walk into the reb bushes (about 7h)
+  8. ← Walk into the chibku moss (about 9h)
+  9. ↓ Walk into the chibku moss (about 9h)
+  10. ↙ Walk into the ebryb moss (about 12h)
+  11. ← Walk to the stone Rarufif (about 22h)
+  12. ↗ Walk on that way (about 28h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the Fabkab]
+How do you go to the Fabkab?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the Fabkab (crawl).
+    0:00  West, across the hills (4h 13m). You see a decheb, 5 ybibs, 3 dubs, 3 chofs, chibku moss, efeb grass, kaf bushes in fruit, dubde plants.
+    4:13  Northwest, across the hills (5h 57m). You are starving. Your strength is going. You are getting tired. You see 3 dubs.
+   10:10  You stop: you have nothing left to eat and no strength to go on. In all, 10h 10m.
+[Day 6, hour 1 of 35, autumn, warm | Yfchif | Health 4/18 | Attention 3/3 | starving, tired | 54 days left]
+The chibku moss are dark shapes around you. It is a black night, without a moon. The chibku moss have folded shut for the night. Around you, a decheb is watching you to the southwest, banded mountains rise to the northeast and the northwest, and a plain of chibku moss stretches to the south and the west. Also, a stretch of violet sand lies to the south, the glint of a river winds to the northeast, and a river winds to the northwest. A short walk away, a lone banded peak rises to the southeast, and banded hills rise to the west.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 13: success)
+Nothing that grows here is safe, but you dig, and find roots and grubs enough to keep you going.
+(+1 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6). Take one thing, or nothing.
+  1. Take: [uncommon] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+You take the chibku moss husks.
+
+== CHOOSE ==
+[Day 6, hour 3 of 35, autumn, warm | Yfchif | Health 4/19 | Attention 3/3 | hungry, tired | 54 days left]
+Around you, nothing has changed. It is night. The red moon Weivoe is up.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↘ Go back to the hills (about 12h)
+  2. ↖ Go to the Fabkab (about 1.5h)
+  3. ↗ Go to the Dichafof (about 7h)
+  4. ↗ Climb the mountains (about 12h)
+  5. ↖ Climb the mountains (about 11h)
+  6. ↘ Climb the peak (about 18h)
+  7. ↓ Walk into the abky shrubs (about 2.5h)
+  8. ← Walk into the chibku moss (about 5h)
+  9. ↓ Walk into the chibku moss (about 3.5h)
+  10. ↙ Walk to the stone Rarufif (about 18h)
+  11. ↑ Walk on that way (about 6h)
+  12. → Walk on that way (about 6h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the Fabkab]
+How do you go to the Fabkab?
+  1. Rush (about 1h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 1.5h): as you always do
+  3. Stroll (about 1.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 2h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 1.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 2.5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the Fabkab (crawl).
+    0:00  Northwest, across the hills, wading the Fabkab (5h 57m). You are starving. Your strength is going. You are exhausted. Every step is an effort. You see a decheb, 3 dubs, chibku moss, rakyf grass in fruit, kaf bushes in fruit, dubde plants.
+    5:57  You reach the Fabkab. In all, 5h 57m. You had thought it would take about 2.5h.
+[Day 6, hour 9 of 35, autumn, warm | Yfchif | Health 4/18 | Attention 3/3 | starving, exhausted | 53 days left]
+The ground tilts under you: banded stone, loose and sharp, with chibku moss in the cracks. Here and there you see afbif lichen. The ember-red sun Waege is rising, and the yellow-white sky burns at the edges. The chibku moss are half-open under the grey light. The Fabkab runs past your feet. Around you, banded mountains rise to the north and the west, a plain of chibku moss lies to the south and the west, and a stretch of violet sand lies to the southeast and the west. A short walk away, a lone banded peak rises to the southeast, and a still lake of sulphuric acid shines to the south. In the distance, a plain of ebryb moss spreads to the south.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather chibku moss
+  3. Gather afbif lichen
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 17: epic success)
+You find afbif lichen and watch a small creature eat them first. Safe. You eat your fill.
+(+7 food)
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: afbif lichen pods (nutritious 9, soft 8, healing 6, pigmented 6, toxic 6), Food: basket of afbif lichen (+12 food) and Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7). Take one thing, or nothing.
+  1. Take: [rare] Material: afbif lichen pods (nutritious 9, soft 8, healing 6, pigmented 6, toxic 6)
+  2. Take: [rare] Food: basket of afbif lichen (+12 food)
+  3. Take: [rare] Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the basket of afbif lichen.
+
+== CHOOSE ==
+[Day 6, hour 11 of 35, autumn, warm | Yfchif | Health 3/20 | Attention 3/3 | fed, exhausted | 53 days left]
+Around you, nothing has changed. The ember-red sun Waege is rising, and the yellow-white sky burns at the edges.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↘ Go back to the hills (about 8h)
+  2. ↑ Climb the mountains (about 6h)
+  3. ↘ Climb the peak (about 36h)
+  4. ← Climb the mountains (about 32h)
+  5. ↓ Walk into the chibku moss (about 4h)
+  6. ↘ Walk into the reb bushes (about 9h)
+  7. ← Walk into the chibku moss (about 2h)
+  8. ← Walk into the reb bushes (about 7h)
+  9. ↓ Walk into the ebryb moss (about 30h)
+  10. ↙ Walk to the stone Rarufif (about 56h)
+  11. ↗ Walk on that way (about 3h)
+  12. → Walk on that way (about 11h)
+  13. ↖ Walk on that way (about 8h)
+  14. ⟲ Look around again (1h, 1 attention, 3 left)
+  15. Open your pack
+  16. Read your encyclopedia
+  17. Check yourself and your journal
+  18. Save
+  19. Save and quit
+> 13
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the northwest (crawl).
+    0:00  Northwest, across the hills (5h 57m). You see 3 dubs, chibku moss, rakyf grass died back, kaf bushes died back, dubde plants died back. You cross rows of small six-toed prints and dung heaps at the edge of its ground: the ground of bobs.
+    5:57  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   15:57  You stop: you wake from a dream. In all, 15h 57m (5h 57m on foot, 10h resting).
+[Day 6, hour 27 of 35, winter, warm | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 53 days left]
+The chibku moss are dark shapes around you. A sour, coloured mist rolls low over the ground. Night has fallen; you can barely see. It is winter. The chibku moss have folded shut for the night. Around you, a bob is standing still to the southwest, banded mountains loom to the north, and a plain of chibku moss lies to the south. Also, a river flows to the southeast, bright between its banks, and banded hills loom to the east and the west. Beyond that, a river flows to the east.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, even odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 18: epic success)
+You dream of the land as a bird sees it, and far to the east there is the ruin of Befka. You wake sure it is there.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7) and Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6). Take one thing, or nothing.
+  1. Take: [rare] Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  2. Take: [common] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+You take the chibku moss husks.
+
+== CHOOSE ==
+[Day 6, hour 27 of 35, winter, warm | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↘ Go back to the hills (about 4h)
+  2. → Go to the Dichafof (about 10h)
+  3. ↑ Climb the mountains (about 18h)
+  4. ↓ Walk into the chibku moss (about 3.5h)
+  5. ↙ Walk to the stone Rarufif (about 22h)
+  6. ↗ Walk on that way (about 10h)
+  7. ← Reach the hills (about 11h)
+  8. ↖ Walk on that way (about 12h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 1/6 | fed, rested | Health 3]
+In your pack:
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - basket of afbif lichen (+12 food)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+Your purse: an empty purse.
+  1. Eat the basket of afbif lichen
+  2. Throw away the chibku moss husks
+  3. Throw away the ifri trees veins
+  4. Throw away the powdered chibku moss husks
+  5. Throw away the chibku moss husks
+  6. Throw away the chibku moss husks
+  7. Throw away the basket of afbif lichen
+  8. Throw away the chibku moss husks
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat the basket of afbif lichen.
+
+[Pack 6/6, food bag 0/6 | fed, rested | Health 3]
+In your pack:
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+Your purse: an empty purse.
+  1. Throw away the chibku moss husks
+  2. Throw away the ifri trees veins
+  3. Throw away the powdered chibku moss husks
+  4. Throw away the chibku moss husks
+  5. Throw away the chibku moss husks
+  6. Throw away the chibku moss husks
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 6, hour 27 of 35, winter, warm | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 4h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↘ Go back to the hills (about 4h)
+  2. → Go to the Dichafof (about 10h)
+  3. ↑ Climb the mountains (about 18h)
+  4. ↓ Walk into the chibku moss (about 3.5h)
+  5. ↙ Walk to the stone Rarufif (about 22h)
+  6. ↗ Walk on that way (about 10h)
+  7. ← Reach the hills (about 11h)
+  8. ↖ Walk on that way (about 12h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the Dichafof]
+How do you go to the Dichafof?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the Dichafof (crawl).
+    0:00  East, across the hills (4h 13m). You see a bob, 3 dubs, chibku moss, rakyf grass died back, kaf bushes died back, dubde plants died back.
+    4:13  East, across the hills (4h 13m). You see a decheb, 5 ybibs.
+    8:25  East, across the hills, wading the Dichafof (4h 13m).
+   12:38  You reach the Dichafof. In all, 12h 38m. You had thought it would take about 18h.
+[Day 7, hour 5 of 35, winter, mild | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 52 days left]
+The chibku moss are dark shapes around you. It is night. The red moon Weivoe is up. The Dichafof murmurs beside you. Nearby, banded mountains loom to the east and the northwest, their ridges sharp against the sky, and banded hills rise to the north and the southwest. A short walk away, a lone banded peak rises to the southeast, ufda fungi stretch to the northeast, and a stretch of violet sand spreads to the south. Also, a plain of chibku moss lies to the southwest, a river flows to the southwest, and a chof is pacing slowly to the south.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Gather chibku moss
+  3. Hunt the chof
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the chibku moss husks (4h) [Craft, poor odds]
+  2. Make a fire kit from the chibku moss husks and the ifri trees veins (5h) [Craft, poor odds]
+  3. Bind the powdered chibku moss husks with the ifri trees veins (3h) [Craft, poor odds]
+  4. Grind the powdered chibku moss husks on the ifri trees veins (3h) [Endurance, even odds]
+  5. Save
+  6. Save and quit
+> 4
+(Endurance roll 18: epic success)
+You make some powdered powdered chibku moss husks: pigmented 9, absorbent 9, flammable 7.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7). Take one thing, or nothing.
+  1. Take: [epic] Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+Your pack is full: keep the chibku moss husks, or leave it?
+
+[Your pack is full]
+You found: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chibku moss husks here
+  2. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  3. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  4. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  5. Take it, leave the powdered powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Save
+  7. Save and quit
+> 1
+You leave the chibku moss husks where you found it.
+
+== CHOOSE ==
+[Day 7, hour 8 of 35, winter, mild | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 52 days left]
+Word on the road (day 9): Another boat of Emae was taken. The trouble has grown: its ways are harder now.
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 8h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ← Go back to the hills (about 18h)
+  2. ↙ Go to the Fabkab (about 22h)
+  3. ↖ Climb the mountains (about 16h)
+  4. → Climb the mountains [they look covered in richob moss] (about 20h)
+  5. ↘ Climb the peak (about 30h)
+  6. ↗ Walk into the ufda fungi (about 2.5h)
+  7. ↙ Walk into the chibku moss (about 4h)
+  8. ↓ Walk into the abky shrubs (about 12h)
+  9. ↙ Walk to the stone Rarufif (about 18h)
+  10. ↑ Reach the hills (about 3.5h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 11h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 20h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 22h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 28h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the mountains (crawl).
+    0:00  West, across the hills (4h 13m). You are getting tired. You see chibku moss, efeb grass died back, kaf bushes died back, dubde plants died back. You cross prints you do not know and dung heaps at the edge of its ground: the ground of dubs.
+    4:13  You stop: the mountain ahead rises too steeply to walk. In all, 4h 13m.
+[Day 7, hour 12 of 35, winter, mild | Yfchif | Health 3/20 | Attention 3/3 | fed, tired | 52 days left]
+Banded stone breaks through the ground here, between clumps of chibku moss. Here and there you see afbif lichen. The ember-red sun Waege is rising, and the yellow-white sky burns at the edges. The chibku moss are half-open under the grey light. Close by, banded mountains loom to the south and the northwest, a plain of chibku moss stretches to the southwest, and a river runs to the east, bright between its banks. Also, a winding river runs to the southwest, and banded hills stand to the north. Beyond that, a lone banded peak stands to the southeast and the west, a plain of ufda fungi stretches to the east, and a stretch of violet sand stretches to the south. Also, a stretch of violet sand stretches to the west. In the distance, a still lake of sulphuric acid shines to the south, and byb moss spread to the north and the south.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 16: success)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of afbif lichen (+12 food), Material: ebfy lichen roots (magnetic 7, toxic 6, dense 5, pigmented 5, corrosive 5) and Food: bundle of ebfy lichen (+8 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of afbif lichen (+12 food)
+  2. Take: [uncommon] Material: ebfy lichen roots (magnetic 7, toxic 6, dense 5, pigmented 5, corrosive 5)
+  3. Take: [uncommon] Food: bundle of ebfy lichen (+8 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the basket of afbif lichen.
+
+== CHOOSE ==
+[Day 7, hour 14 of 35, winter, hot | Yfchif | Health 3/20 | Attention 3/3 | fed, tired | 52 days left]
+Around you, nothing has changed. Ember-red light from Waege lies over everything. The afbif lichen hang limp in the heat.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 8h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↘ Go back to the hills (about 7h)
+  2. ↓ Go to the Fabkab (about 14h)
+  3. ↑ Reach the hills (about 4h)
+  4. ↓ Reach the hills (about 14h)
+  5. ← Climb the peak (about 24h)
+  6. ↘ Climb the peak (about 7h)
+  7. ↙ Walk into the chibku moss (about 5h)
+  8. → Walk into the ufda fungi (about 12h)
+  9. ↑ Walk into the byb moss (about 6h)
+  10. ↓ Walk into the abky shrubs (about 14h)
+  11. ↓ Walk into the ebryb moss (about 14h)
+  12. ↙ Walk to the stone Rarufif (about 20h)
+  13. ↗ Walk on that way (about 8h)
+  14. ↖ Climb the mountains (about 3h)
+  15. ⟲ Look around again (1h, 1 attention, 3 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the chibku moss]
+How do you go to the chibku moss?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the chibku moss (crawl).
+    0:00  South, across the hills (4h 13m). You see 3 dubs, chibku moss, rakyf grass died back, kaf bushes died back, dubde plants died back. You cross rows of small six-toed prints and dung heaps at the edge of its ground: the ground of bobs.
+    4:13  Spent, you lie down in the lee of a rock.
+   10:13  You stop: while you slept, something came. In all, 10h 13m (4h 13m on foot, 6h resting).
+[Day 7, hour 24 of 35, winter, mild | Yfchif | Health 3/19 | Attention 3/3 | hungry, rested | 51 days left]
+The ground tilts under you: banded stone, loose and sharp, with chibku moss in the cracks. Here and there you see afbif lichen. The ember-red sun Waege is setting, and the yellow-white sky burns at the edges. The chibku moss are half-open under the grey light. Around you, a bob is watching you to the east, banded mountains rise to the west, their ridges sharp against the sky, and chibku moss stretch to the south. Also, the glint of a river flows to the south, bright between its banks, and banded hills loom to the northeast and the southwest. A short walk away, a lone banded peak rises to the southeast, a stretch of violet sand stretches to the southeast, and a stretch of violet sand spreads to the southwest. In the distance, a decheb is standing still to the southeast, a still lake of sulphuric acid glitters to the south, and a plain of ebryb moss spreads to the south.
+
+== SOLVE ==
+[Woken]
+You sleep 6 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, poor odds]
+  2. Slip away [Stealth, good odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Stealth roll 16: epic success)
+Something goes, and leaves its tracks behind: you learn its ways.
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Food: sack of afbif lichen (+18 food), Material: afbif lichen pods (nutritious 9, soft 8, healing 6, pigmented 6, toxic 6) and Food: bundle of afbif lichen (+8 food). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of afbif lichen (+18 food)
+  2. Take: [epic] Material: afbif lichen pods (nutritious 9, soft 8, healing 6, pigmented 6, toxic 6)
+  3. Take: [uncommon] Food: bundle of afbif lichen (+8 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the sack of afbif lichen.
+
+== CHOOSE ==
+[Day 7, hour 24 of 35, winter, mild | Yfchif | Health 3/19 | Attention 3/3 | hungry, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 8h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↑ Go back to the mountain (about 4h)
+  2. ↓ Go to the Fabkab (about 2h)
+  3. ← Climb the mountains [they look covered in afbif lichen] (about 5h)
+  4. ↘ Climb the peak (about 28h)
+  5. ↓ Walk into the chibku moss (about 9h)
+  6. ↘ Walk into the abky shrubs (about 7h)
+  7. ↙ Walk into the reb bushes (about 14h)
+  8. ↓ Walk into the ebryb moss (about 24h)
+  9. ↙ Walk to the stone Rarufif (about 8h)
+  10. ↗ Reach the hills (about 7h)
+  11. → Walk on that way (about 2.5h)
+  12. ↖ Walk on that way (about 14h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 14
+
+[Pack 6/6, food bag 2/6 | hungry, rested | Health 3]
+In your pack:
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - powdered powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - basket of afbif lichen (+12 food)
+  - sack of afbif lichen (+18 food)
+Your purse: an empty purse.
+  1. Eat the basket of afbif lichen
+  2. Eat the sack of afbif lichen
+  3. Throw away the chibku moss husks
+  4. Throw away the ifri trees veins
+  5. Throw away the chibku moss husks
+  6. Throw away the chibku moss husks
+  7. Throw away the chibku moss husks
+  8. Throw away the powdered powdered chibku moss husks
+  9. Throw away the basket of afbif lichen
+  10. Throw away the sack of afbif lichen
+  11. Close the pack
+  12. Save
+  13. Save and quit
+> 1
+You eat the basket of afbif lichen.
+
+[Pack 6/6, food bag 1/6 | fed, rested | Health 3]
+In your pack:
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  - chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  - powdered powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  - sack of afbif lichen (+18 food)
+Your purse: an empty purse.
+  1. Eat the sack of afbif lichen
+  2. Throw away the chibku moss husks
+  3. Throw away the ifri trees veins
+  4. Throw away the chibku moss husks
+  5. Throw away the chibku moss husks
+  6. Throw away the chibku moss husks
+  7. Throw away the powdered powdered chibku moss husks
+  8. Throw away the sack of afbif lichen
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 9
+
+== CHOOSE ==
+[Day 7, hour 24 of 35, winter, mild | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 8h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. ↑ Go back to the mountain (about 4h)
+  2. ↓ Go to the Fabkab (about 2h)
+  3. ← Climb the mountains [they look covered in afbif lichen] (about 5h)
+  4. ↘ Climb the peak (about 28h)
+  5. ↓ Walk into the chibku moss (about 9h)
+  6. ↘ Walk into the abky shrubs (about 7h)
+  7. ↙ Walk into the reb bushes (about 14h)
+  8. ↓ Walk into the ebryb moss (about 24h)
+  9. ↙ Walk to the stone Rarufif (about 8h)
+  10. ↗ Reach the hills (about 7h)
+  11. → Walk on that way (about 2.5h)
+  12. ↖ Walk on that way (about 14h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the mountains (crawl).
+    0:00  West, across the hills (4h 13m). You see a bob, 3 dubs, chibku moss, rakyf grass died back, kaf bushes died back, dubde plants died back.
+    4:13  You stop: the mountain ahead rises too steeply to walk. In all, 4h 13m.
+[Day 7, hour 28 of 35, winter, mild | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 51 days left]
+You feel your way through chibku moss in the dark. It is night. The red moon Zaidi is up. The chibku moss have folded shut for the night. Nearby, a bob is watching you to the southwest, banded mountains stand to the north, the east and the west, their ridges sharp against the sky, and chibku moss spread to the south. Also, a winding river flows to the southeast, and banded hills stand to the southeast. Beyond that, a lone banded peak rises to the northwest, a stretch of violet sand stretches to the southeast and the southwest, and the glint of a river runs to the east.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 7: failure)
+Halfway up the stones give under your feet and you slide back down. Not this way.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6). Take one thing, or nothing.
+  1. Take: [common] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+Your pack is full: keep the chibku moss husks, or leave it?
+
+[Your pack is full]
+You found: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chibku moss husks here
+  2. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  3. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  4. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  5. Take it, leave the powdered powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Save
+  7. Save and quit
+> 1
+You leave the chibku moss husks where you found it.
+
+== CHOOSE ==
+[Day 7, hour 30 of 35, winter, mild | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 8h of where you think. The last place you were sure of was the desert (north of your lander).
+  1. → Go back to the hills (about 2h)
+  2. ↘ Go to the Fabkab (about 7h)
+  3. → Go to the Dichafof (about 3.5h)
+  4. ↑ Climb the mountains (about 4h)
+  5. → Climb the mountains [they look covered in richob moss] (about 12h)
+  6. ← Climb the mountains (about 28h)
+  7. ↖ Climb the peak (about 30h)
+  8. ↓ Walk into the chibku moss (about 4h)
+  9. ↘ Walk into the reb bushes (about 4h)
+  10. ↙ Walk into the reb bushes (about 18h)
+  11. ↙ Walk to the stone Rarufif (about 26h)
+  12. ↗ Walk on that way (about 7h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 11
+
+== CHOOSE ==
+[The way to the stone Rarufif]
+How do you go to the stone Rarufif?
+  1. Rush (about 18h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 26h): as you always do
+  3. Stroll (about 32h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 36h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 26h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 46h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the stone Rarufif (crawl).
+    0:00  South, across the savanna (3h 34m). You see a bob, 3 dubs, 4 ribobs, ifri trees, chulob reeds, chibku moss, baref weed died back.
+    3:34  Southwest, across the savanna (5h 02m). You are getting tired. You see a decheb, 3 dubs.
+    8:36  Southwest, across the savanna (5h 02m). You see 7 dubs, a chof.
+   13:39  Spent, you lie down in the open and sleep 9 hours. (9h)
+   22:39  Southwest, across the savanna (5h 02m). Your stomach growls. You need to eat soon. On the way you eat the sack of afbif lichen. (+18 food) You see 4 ubfefs.
+   27:41  Southwest, across the savanna (5h 02m). You see 3 ybibs.
+   32:44  Southwest, across the savanna (3h 55m). You know where you are again: Rarufif.
+   36:39  You reach the stone Rarufif. In all, 36h 39m (27h 39m on foot, 9h resting). You had thought it would take about 46h.
+[Day 8, hour 32 of 35, spring, warm | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 49 days left]
+The chibku moss are dark shapes around you. It is night. The red moon Zaidi is up. It is spring. You are at the standing stone. Around you, more chibku moss stretch to the north, the east and the south, a plain of ebryb moss spreads to the southeast, and a stretch of violet sand lies to the west. Also, banded hills loom to the northwest.
+
+== SOLVE ==
+[Stone Rarufif]
+What do you do here?
+  1. Work on what you carry
+  2. Study the stone
+  3. Gather chibku moss
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the chibku moss husks (4h) [Craft, poor odds]
+  2. Make a fire kit from the chibku moss husks and the ifri trees veins (5h) [Craft, poor odds]
+  3. Bind the powdered powdered chibku moss husks with the ifri trees veins (3h) [Craft, poor odds]
+  4. Grind the powdered powdered chibku moss husks on the ifri trees veins (3h) [Endurance, even odds]
+  5. Save
+  6. Save and quit
+> 4
+(Endurance roll 18: epic success)
+You make some powdered powdered powdered chibku moss husks: pigmented 9, absorbent 9, flammable 7.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7) and Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6). Take one thing, or nothing.
+  1. Take: [rare] Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  2. Take: [uncommon] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+Your pack is full: keep the chibku moss husks, or leave it?
+
+[Your pack is full]
+You found: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chibku moss husks here
+  2. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  3. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  4. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  5. Take it, leave the powdered powdered powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Save
+  7. Save and quit
+> 1
+You leave the chibku moss husks where you found it.
+
+== CHOOSE ==
+[Day 9, hour 0 of 35, spring, warm | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 49 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+  1. ↗ Go back to the hills (about 14h)
+  2. ↖ Reach the hills (about 4h)
+  3. ← Walk into the fofchyf bushes (about 3.5h)
+  4. ↘ Walk into the ebryb moss (about 3.5h)
+  5. ↑ Go deeper into the chibku moss (about 4h)
+  6. → Go deeper into the chibku moss (about 4h)
+  7. ↓ Go deeper into the chibku moss (about 2.5h)
+  8. ↙ Walk on that way (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the chibku moss]
+How do you go to the chibku moss?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the chibku moss (crawl).
+    0:00  North, across the savanna (2h 46m). You see 3 ybibs, ifri trees in bloom, lub trees in bloom, chibku moss in bloom, baref weed.
+    2:46  North, across the savanna (3h 34m). You are getting tired. You see 7 dubs.
+    6:20  You reach the chibku moss. In all, 6h 20m. You had thought it would take about 8h.
+[Day 9, hour 6 of 35, spring, warm | Yfchif | Health 3/20 | Attention 3/3 | fed, tired | 49 days left]
+The chibku moss are dark shapes around you. It is night. The red moon Zaidi is up. Around you, more chibku moss spread to the south, a tall carved stone waits to the south, and banded hills rise to the north and the west. Also, a dub is standing still to the northeast.
+
+== SOLVE ==
+[Chibku moss]
+What do you do here?
+  1. Work on what you carry
+  2. Gather chibku moss
+  3. Hunt the dub
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 15: success)
+You find ifri trees and watch a small creature eat them first. Safe. You eat your fill.
+(+4 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7), Material: ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4) and Food: handful of ifri trees (+4 food). Take one thing, or nothing.
+  1. Take: [rare] Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  2. Take: [uncommon] Material: ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  3. Take: [common] Food: handful of ifri trees (+4 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the handful of ifri trees.
+
+== CHOOSE ==
+[Day 9, hour 8 of 35, spring, hot | Yfchif | Health 3/20 | Attention 3/3 | fed, tired | 49 days left]
+Around you, nothing has changed. The ember-red sun Waege is rising, and the yellow-white sky burns at the edges. The chibku moss hang limp in the heat.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+  1. ↓ Go back to the stone Rarufif by the way you know (3h)
+  2. ↑ Reach the hills (about 3.5h)
+  3. ← Reach the hills (about 6h)
+  4. ↗ Walk on that way (about 7h)
+  5. → Walk on that way (about 3.5h)
+  6. ↘ Walk on that way (about 7h)
+  7. ↙ Walk on that way (about 8h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the east]
+How do you go to the land to the east?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3.5h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the east (crawl).
+    0:00  East, across the savanna (2h 46m). You see 7 dubs, ifri trees in bloom, lub trees in bloom, chibku moss in bloom, baref weed. From the southeast comes a thin whistle: dubs. From the northwest comes a sharp bark: ubfefs.
+    2:46  Spent, you lie down in the open and sleep 9 hours. (9h)
+   11:46  You stop: you wake from a dream. In all, 11h 46m (2h 46m on foot, 9h resting).
+[Day 9, hour 20 of 35, spring, hot | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 48 days left]
+You wade through chibku moss. Here and there you see ifri trees. The ember-red sun Waege is a smear behind the clouds. Around you, more chibku moss stretch to the east and the south, a stretch of violet sand spreads to the northeast, and a ubfef is grazing to the west. Also, a tall carved stone stands to the southwest, and banded hills loom to the west. A short walk away, banded mountains rise to the northeast and the northwest, ebryb moss stretch to the south, and a stretch of violet sand lies to the west. Also, a river flows to the east.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, even odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 16: epic success)
+You dream of the land as a bird sees it, and far to the north there is the village of Olaepai. You wake sure it is there.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: ifri trees veins (sticky 7, nutritious 7, hard 6, dense 5, healing 5), Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7) and Material: ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4). Take one thing, or nothing.
+  1. Take: [rare] Material: ifri trees veins (sticky 7, nutritious 7, hard 6, dense 5, healing 5)
+  2. Take: [rare] Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  3. Take: [uncommon] Material: ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the ifri trees veins, or leave it?
+
+[Your pack is full]
+You found: ifri trees veins (sticky 7, nutritious 7, hard 6, dense 5, healing 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the ifri trees veins here
+  2. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  3. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  4. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  5. Take it, leave the powdered powdered powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Save
+  7. Save and quit
+> 1
+You leave the ifri trees veins where you found it.
+
+== CHOOSE ==
+[Day 9, hour 20 of 35, spring, hot | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 48 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+  1. ← Go back to the chibku moss by the way you know (2h)
+  2. ↙ Go to the standing stone by the way you know (4h)
+  3. → Go to the Fabkab (about 6h)
+  4. ← Reach the hills (about 4h)
+  5. ↖ Climb the mountains (about 10h)
+  6. ↗ Climb the mountains (about 14h)
+  7. ↗ Walk into the reb bushes (about 5h)
+  8. ↓ Walk into the ebryb moss (about 8h)
+  9. ← Walk into the fofchyf bushes (about 9h)
+  10. ↑ Walk on that way (about 5h)
+  11. ↘ Walk on that way (about 9h)
+  12. ⟲ Look around again (1h, 1 attention, 3 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 18h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 14h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the mountains (crawl).
+    0:00  East, across the savanna (3h 34m). You see 7 dubs, 4 ubfefs, ifri trees in bloom, lub trees in bloom, chibku moss in bloom, baref weed.
+    3:34  Northeast, across the savanna (5h 02m). You see 3 ybibs, 3 dubs.
+    8:36  Northeast, across the savanna (5h 02m). Your stomach growls. You need to eat soon. On the way you eat the handful of ifri trees. (+4 food) You see 4 ribobs, a chof.
+   13:39  North, across the hills (4h 13m). You see 3 dubs.
+   17:51  North, across the mountain (9h 43m). You lose sight of anything you know: you are no longer sure where you are. You are getting tired.
+   27:35  You reach the mountains. In all, 27h 35m. You had thought it would take about 24h.
+[Day 10, hour 13 of 35, spring, hot | Yfchif | Health 3/20 | Attention 3/3 | fed, tired | 47 days left]
+You stand on a mountainside of banded stone, patched with afbif lichen. Between them grow ebfy lichen. The yellow-white sky is hidden behind cloud. The afbif lichen hang limp in the heat. Nearby, banded mountains rise to the north and the west, their ridges sharp against the sky, chibku moss spread to the south, and a winding river winds to the southeast. Also, banded hills loom to the southwest, and a dub is watching you to the southeast. A short walk away, a lone banded peak stands to the southeast and the northwest, streaked with snow, a stretch of violet sand lies to the southeast and the southwest, and a river winds to the east. Far off, a pale yellow lake of sulphuric acid glitters to the south, a plain of ebryb moss lies to the south, and banded badlands stretch to the southwest. Also, a lone standing stone waits to the southwest.
+You are exhausted. Every step is an effort.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Work on what you carry
+  2. Gather ebfy lichen
+  3. Gather afbif lichen
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 18: epic success)
+You find afbif lichen and watch a small creature eat them first. Safe. You eat your fill.
+(+6 food)
+
+== LOOT ==
+[Find: epic]
+You look over what the place offers. You find Discovery: whether the ebfy lichen are safe to eat, Material: afbif lichen pods (nutritious 9, soft 8, healing 6, pigmented 6, toxic 6) and Material: ebfy lichen roots (magnetic 7, toxic 6, dense 5, pigmented 5, corrosive 5). Take one thing, or nothing.
+  1. Take: [epic] Discovery: whether the ebfy lichen are safe to eat
+  2. Take: [rare] Material: afbif lichen pods (nutritious 9, soft 8, healing 6, pigmented 6, toxic 6)
+  3. Take: [uncommon] Material: ebfy lichen roots (magnetic 7, toxic 6, dense 5, pigmented 5, corrosive 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the afbif lichen pods, or leave it?
+
+[Your pack is full]
+You found: afbif lichen pods (nutritious 9, soft 8, healing 6, pigmented 6, toxic 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the afbif lichen pods here
+  2. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  3. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  4. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  5. Take it, leave the powdered powdered powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Save
+  7. Save and quit
+> 1
+You leave the afbif lichen pods where you found it.
+
+== CHOOSE ==
+[Day 10, hour 15 of 35, spring, hot | Yfchif | Health 3/20 | Attention 3/3 | fed, exhausted | 47 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the mountain, somewhere within 2h of where you think. The last place you were sure of was the chibku moss (north of your lander).
+  1. ↙ Go back to the chibku moss (about 9h)
+  2. ↙ Go to the standing stone (about 14h)
+  3. ↘ Go to the Fabkab (about 8h)
+  4. → Go to the Dichafof (about 6h)
+  5. ↙ Reach the hills [they look covered in chibku moss] (about 5h)
+  6. ↖ Climb the peak (about 22h)
+  7. ↘ Climb the peak [they look covered in ebfy lichen] (about 38h)
+  8. ↓ Walk into the chibku moss (about 3.5h)
+  9. ↙ Walk into the reb bushes (about 6h)
+  10. ↘ Walk into the reb bushes (about 16h)
+  11. ↓ Walk into the ebryb moss (about 28h)
+  12. ↑ Climb the mountains [they look covered in afbif lichen] (about 11h)
+  13. ↗ Walk on that way (about 9h)
+  14. ← Climb the mountains (about 24h)
+  15. ⟲ Look around again (1h, 1 attention, 3 left)
+  16. Open your pack
+  17. Read your encyclopedia
+  18. Check yourself and your journal
+  19. Save
+  20. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 16h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 22h): as you always do
+  3. Stroll (about 28h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 30h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 22h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 40h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the peak (crawl).
+    0:00  West, across the hills (4h 13m). You see 7 dubs, chibku moss in bloom, rakyf grass, kaf bushes, dubde plants in bloom. You cross rows of small six-toed prints and dung heaps at the edge of its ground: the ground of ribobs.
+    4:13  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   14:13  You stop: you wake from a dream. In all, 14h 13m (4h 13m on foot, 10h resting).
+[Day 10, hour 29 of 35, spring, hot | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 47 days left]
+You feel your way through chibku moss in the dark. It is night. The gold moon Leezei is up. The chibku moss have folded shut for the night. Nearby, banded mountains loom to the northeast and the west, chibku moss spread to the south, and a stretch of violet sand lies to the southeast and the southwest. Also, a chof is pacing slowly to the northwest, and banded hills loom to the southwest. Beyond that, a lone banded peak stands to the northwest, and a river winds to the southeast.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, even odds]
+  2. Follow where it leads [Instinct, even odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 13: success)
+You dream of the land as a bird sees it, and far to the north there is the town of Laeboxaich. You wake sure it is there.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7). Take one thing, or nothing.
+  1. Take: [rare] Material: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  2. Take nothing
+  3. Save
+  4. Save and quit
+> 1
+Your pack is full: keep the chibku moss husks, or leave it?
+
+[Your pack is full]
+You found: chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the chibku moss husks here
+  2. Take it, leave the chibku moss husks (pigmented 8, flammable 7, soft 7, absorbent 7, warm 7)
+  3. Take it, leave the ifri trees veins (sticky 6, nutritious 6, hard 5, dense 4, healing 4)
+  4. Take it, leave the chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  5. Take it, leave the powdered powdered powdered chibku moss husks (pigmented 9, absorbent 9, flammable 7, soft 7, warm 7)
+  6. Save
+  7. Save and quit
+> 1
+You leave the chibku moss husks where you found it.
+
+== CHOOSE ==
+[Day 10, hour 29 of 35, spring, hot | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 47 days left]
+Around you, nothing has changed.
+GOAL: Clear the raiders off the sea of sulphuric acid by Emae.
+  Get a boat, to outsail them to their hiding place, or to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, hard].
+  Find something hard and proof against water, to build a boat on the shore.
+  Learn the Xaepochu tongue, to talk their captain into another sea (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, hard]; Travel with a Xaepochu caravan [Presence, hard].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Bring the Xaepochu a gift [Empathy, fair]; Speak to the Xaepochu in their tongue [Tongues, fair].
+  Find something light enough to float, to travel with a Xaepochu caravan. Word is that you could find where the violet bell-tree caps grow, or take the bladder of a tube-bodied wader; anything like it will do.
+You are not sure where you are: the hills, somewhere within 2h of where you think. The last place you were sure of was the chibku moss (north of your lander).
+  1. → Go back to the mountain (about 8h)
+  2. ↘ Go to the Fabkab (about 7h)
+  3. ↗ Climb the mountains (about 8h)
+  4. ↖ Climb the peak (about 9h)
+  5. ← Climb the mountains (about 8h)
+  6. ↓ Walk into the chibku moss (about 2.5h)
+  7. ↙ Walk into the reb bushes (about 7h)
+  8. ↘ Walk into the reb bushes (about 7h)
+  9. ↙ Walk to the stone Rarufif (about 14h)
+  10. ↑ Walk on that way (about 9h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 12h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 12h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 9h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 16h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the peak (crawl).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 10, hour 29 of 35, spring, hot | Yfchif | Health 3/20 | Attention 3/3 | fed, rested | 47 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, even odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 3: epic failure)
+A hold breaks. You fall, and hit every rock on the way down.
+(-3 health)
+It is too much. You fall and do not get up.
+Your journey on this planet is over.
+DONE saga level 1 closed [] ending None title None over True day 10
+
+=== Encyclopedia at the end of the run ===
+* A stone: A standing stone towers beside you, carved with worn marks.
+* Abky shrubs: Glassy rust-red pod-shrubs; their leaves fold up flat at your shadow. Grows in: badlands, desert, grassland. Seen in bloom in spring. Seen in fruit in summer.
+* Afbif lichen: Velvety rust-red glass-lichen; their pods are covered in fine, stinging hairs. Grows in: badlands, hills, mountain. Good to eat.
+* Baref weed: Hairy indigo scale-weed; their roots ooze a sweet-smelling resin. Grows in: savanna, swamp, taiga. Seen died back in winter.
+* Byb moss: Glassy black jelly-moss; their spines are warm to the touch. Grows in: grassland, jungle.
+* Byruf plants: Brittle rust-red bottle-plants; their caps crawl with tiny six-legged things. Grows in: badlands, tundra.
+* Cheflo moss: Knobbled rust-red bubble-moss; their edges are warm to the touch. Grows in: savanna, tundra. Seen in fruit in summer.
+* Chibku moss: Papery ochre bubble-moss; their husks steam faintly in the cold. Grows in: hills, savanna, swamp. Poison: never eat it. Seen in fruit in summer. Seen in bloom in spring.
+* Chof: A medium four-legged strider with dense down; wary; active by night. Of the deep-chests: Its kin walked the first shores after a great dying; the air is thin, so its kind has deep chests and moves in bursts.
+* Chufdo bushes: Knobbled indigo salt-bushes; their spines are sticky with something that tastes of salt. Grows in: badlands.
+* Chulob reeds: Knobbled indigo giant glass reeds; their pods are cold as ice. Grows in: forest, savanna, taiga.
+* Dabef bushes: Papery violet salt-bushes; their fronds click softly against each other. Grows in: savanna.
+* Decheb: A large six-legged lurcher with bare, ridged skin; wary; active by night. Of the fan-crests: Its kin walked the first shores after a great dying; its world runs hot, so its kind is thin and wears its blood near the skin to cool it.
+* Dub: A small glass-scaled crawler with glass scales; wary; active by day and night. Of the glass-skins: Its kin came out of the seas when the first bodies grew; its seas are acid, so its kind is sealed in glass and salt. Its call: a thin whistle. Its signs: prints you do not know; its ground is marked by dung heaps at the edge of its ground. It eats efeb grass and feb moss.
+* Dubde plants: Glassy black bottle-plants; their stems turn slowly to follow you. Grows in: hills, savanna. Seen in fruit in summer. Seen died back in winter. Seen in bloom in spring.
+* Ebfy lichen: Scaled rust-red lichen plates; their roots turn slowly to follow you. Grows in: mountain, peak.
+* Ebryb moss: Glassy copper jelly-moss; their tips whistle in the wind. Grows in: grassland, taiga. Seen in bloom in spring. Seen in fruit in summer.
+* Efeb grass: Scaled rust-red wire-grass; their edges curl away from your hand. Grows in: hills, savanna, taiga. Seen died back in winter.
+* Feb moss: Glassy bone-white moss-tufts; their tips rattle like dry bones. Grows in: hills, jungle, tundra.
+* Fefo trees: Glassy violet bell-trees; their caps shiver at loud sounds. Grows in: jungle, mangrove.
+* Fob fungi: Brittle indigo button-fungi; their roots are warm to the touch. Grows in: savanna, swamp, tundra.
+* Fobkab reeds: Brittle pink feather-reeds; their tips glow faintly in the shade. Grows in: grassland, swamp, taiga. Seen in bloom in summer.
+* Fofchyf bushes: Knobbled black claw-bushes; their roots smell of hot metal. Grows in: desert, hills.
+* Ifri trees: Knobbled gold lantern-trees; their veins leak a bright, sticky sap. Grows in: mangrove, savanna, taiga. Seen in fruit in summer. Seen in bloom in spring. Good to eat.
+* Kaf bushes: Brittle violet husk-bushes; their husks are cold as ice. Grows in: beach, hills. Seen in bloom in summer. Seen in fruit in autumn. Seen died back in winter.
+* Kafchuf ferns: Glassy violet frost-ferns; their stems are cold as ice. Grows in: badlands, glacier, hills.
+* Kyb lichen: Brittle rust-red glass-lichen; their pods crawl with tiny six-legged things. Grows in: glacier, hills, peak.
+* Ladub trees: Scaled indigo stalk-trees; their tips turn slowly to follow you. Grows in: jungle, savanna.
+* Lakaf cacti: Spongy black whip-cacti; their roots chime when they knock together. Grows in: badlands, beach, savanna.
+* Lub trees: Glassy pale green spiral trunks; their seed-heads split open to show seeds like eyes. Grows in: mangrove, savanna. Seen in fruit in summer. Seen in bloom in spring.
+* Rakyf grass: Velvety violet hair-grass; their spines shed a glittering dust. Grows in: hills, taiga, tundra. Seen in bloom in summer. Seen in fruit in autumn. Seen died back in winter.
+* Reb bushes: Brittle indigo husk-bushes; their pods click softly against each other. Grows in: beach, desert, grassland. Seen in bloom in spring. Seen in fruit in summer.
+* Ribob: A small six-legged skitterer with a crest of blood-vessels; wary; active by night. Of the fan-crests: Its kin walked the first shores after a great dying; its world runs hot, so its kind is thin and wears its blood near the skin to cool it. Its signs: rows of small six-toed prints; its ground is marked by dung heaps at the edge of its ground. It eats fefo trees and efeb grass.
+* Richob moss: Glassy black crust-moss; their spines shiver at loud sounds. Grows in: badlands, mountain.
+* The air of Lubaf: It smells of sulphur; there is nothing at all, a silence that presses on your ears.
+* Ubfef: A medium broad-nostrilled drifter with dense down; skittish; active by day. Of the deep-chests: Its kin walked the first shores after a great dying; the air is thin, so its kind has deep chests and moves in bursts. Its signs: prints you do not know; its ground is marked by nibbled stems and droppings. It eats feb moss and kafchuf ferns. Its call: a sharp bark.
+* Ufda fungi: Brittle amber button-fungi; their edges shiver at loud sounds. Grows in: jungle, savanna, tundra.
+* Ybib: A small long-tailed skitterer with bare, ridged skin; skittish; active by night. Of the fan-crests: Its kin walked the first shores after a great dying; its world runs hot, so its kind is thin and wears its blood near the skin to cool it.
+* bob: Its signs: rows of small six-toed prints; its ground is marked by dung heaps at the edge of its ground. It eats ufda fungi and byruf plants. A large six-legged titan with dense down; wary; active by night. Of the deep-chests: Its kin walked the first shores after a great dying; the air is thin, so its kind has deep chests and moves in bursts.

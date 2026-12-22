@@ -88,10 +88,10 @@ def of(world) -> Fluid:
     from . import genesis
 
     p = world.planet
-    solvent = getattr(p, "liquid", "water") or "water"
-    if solvent not in LIQUIDS:
-        solvent = "water"
     past = getattr(p, "genesis", None)
+    solvent = getattr(past, "liquid", "") or getattr(p, "liquid", "water") or "water"
+    if solvent not in LIQUIDS:  # the planet says it by name ("sulphuric acid")
+        solvent = next((k for k, v in genesis.SOLVENTS.items() if v[3] == solvent), "water")
     pres = past.pressure if past is not None else 1.0
     word, harm, fit, hull = LIQUIDS[solvent]
     out = Fluid(solvent, word, genesis.SEA_LOOK.get(solvent, "dark"), harm, fit, hull, pres)

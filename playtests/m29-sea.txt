@@ -1,0 +1,1824 @@
+READ THE SIGN
+Planet seed 5482736187712528031, event seed 2374.
+
+== CRADLE ==
+[Above Shuixet, on Thuchuvthev]
+Your ship hangs in orbit above Shuixet, on the planet Thuchuvthev.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Itshoygay are small and soft-bodied, with skin like river stone and padded feet. They are silent-footed, quick and clever with their hands, but cold to others and frail.
+- The Bohpa are short and round, with translucent skin and a straight, unflinching gaze. They are bold, long of memory and patient and watchful, but easy to overlook and cold to others.
+  1. Become one of the Itshoygay
+  2. Become one of the Bohpa
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Shuixet, on Thuchuvthev]
+You will walk among the Itshoygay. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Thaoduq: thin-armed and slight, silent as a shadow, brilliant and able to make anything from anything
+  2. Oqaq: thin-armed and slight, quick to tire, forgetful and deaf to other tongues
+  3. Etqiu: silent as a shadow, with eyes that miss nothing, cold to others and light in the shoulder
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Shuixet:
+  Sun: Bathucheb, amber.
+  Utthuch, golden, circles Bathucheb every 6 days: the two rise and set almost together, one a little ahead of the other.
+  A day lasts 37 hours; a year, 76 days. The seasons are moderate.
+  Moons: Mevgach (white), Batgutheth (white).
+  Gravity 1.6, heavy. The air is thick; the sky is rust-brown.
+
+== MOVE ==
+The lander drops out of orbit toward Shuixet.
+You carry a ration pack from the ship. It will not last long.
+Huzo has broken its moorings and drifts.
+Peithuq, the elder of Huzo finds you.
+Huzo has broken its moorings and drifts on the sea.
+New goal: Moor Huzo again.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours. Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Find something light enough to float and proof against water, to build a boat on the shore. Word is that you could gather amber bladder-reed stems in the mangrove, or gather bone-white bladder-palm husks in the jungle; anything like it will do.
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours. Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+The lander's scanner picks up more:
+  The town of Huzo to the west has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a rust-brown sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, poor odds]
+  3. Leave it to the autopilot [Luck, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Perception roll 9: neutral)
+The lander settles with a lurch. Nothing broken.
+
+== LOOT ==
+[Find: common]
+You go through the lander's stores before you set out. You find Supply: plain travel rations (+6 food, 2 left), Discovery: the charts mark the town of Oqguetau to the east (not how far, nor the way) and Supply: worn travel rations (+4 food, 2 left). Take one thing, or nothing.
+  1. Take: [uncommon] Supply: plain travel rations (+6 food, 2 left)
+  2. Take: [common] Discovery: the charts mark the town of Oqguetau to the east (not how far, nor the way)
+  3. Take: [common] Supply: worn travel rations (+4 food, 2 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the plain travel rations.
+
+== CHOOSE ==
+[Day 1, hour 12 of 37, summer, hot | Thaoduq | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+Wind drags a white salt crust across the ground at the edge of the blue sea, among scattered aeq bushes. The amber sun Bathucheb and the golden sun Utthuch are up in the rust-brown sky, and every shape casts 2 shadows. It is summer. The aeq bushes hang limp in the heat. The air smells of ammonia, sharp as smelling salts, and all around there is a whistling in the air. Your limbs feel heavy; every step costs more than it should. Close by, the blue sea shines to the north, the east, the south and the west. Beyond that, a wood of shua pines stretches to the northwest, a stretch of a white salt crust lies to the northwest, and a plain of aqqoi vines lies to the northwest. Also, a wood of oqit trees spreads to the northwest, and tuo flowers spread to the southwest.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Find something light enough to float and proof against water, to build a boat on the shore. Word is that you could gather amber bladder-reed stems in the mangrove, or gather bone-white bladder-palm husks in the jungle; anything like it will do.
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+  1. ↖ Enter the shua pines (about 9h)
+  2. ↖ Walk into the aqqoi vines (about 5h)
+  3. ↖ Enter the oqit trees (about 9h)
+  4. ↑ Walk on that way (about 1.5h)
+  5. ← Walk on that way (about 2h)
+  6. ⟲ Look around again (1h, 1 attention, 6 left)
+  7. Open your pack
+  8. Read your encyclopedia
+  9. Check yourself and your journal
+  10. Save
+  11. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the west]
+How do you go to the land to the west?
+  1. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 2h): as you always do
+  3. Stroll (about 2.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 3h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 2h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 4h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the land to the west (hunt).
+    0:00  West, across the beach (1h 48m). You see 8 ring-mouthed waders, a squat drifter, 7 eyeless gliders, 3 finned striders, a fan-winged colossus, aeq bushes in fruit, utot bushes in fruit.
+    1:48  You reach the land to the west. In all, 1h 48m. You had thought it would take about 2h.
+[Day 1, hour 14 of 37, summer, hot | Thaoduq | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+You stand on a white salt crust at the edge of the blue sea, among scattered aeq bushes. Nearby, the blue line of the sea glitters to the north, the east, the south and the west, a stretch of a white salt crust stretches to the southwest and the northwest, and a etshui is nibbling at the ground to the southwest. Also, a etoq is watching you to the southwest. Beyond that, a itduy is nibbling at the ground to the west, oqit trees stretch to the north, and a wood of shua pines lies to the north. Also, aqqoi vines stretch to the northwest, tuo flowers stretch to the south, and a tio is standing still to the northwest.
+
+== SOLVE ==
+[Beach]
+What do you do here?
+  1. Gather aeq bushes
+  2. Hunt the etshui
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[The etshui]
+The etshui has not seen you yet.
+  1. Stalk it (3h) [Stealth, good odds]
+  2. Run it down (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Stealth roll 11: success)
+You bring down the etshui.
+
+== LOOT ==
+[Find: uncommon]
+What is left of the etshui. You find Material: squat drifter plates (hard 8), Discovery: fossils in the rock, from long before any people (the ship's archive pays for it) and Food: handful of etshui meat (+7 food). Take one thing, or nothing.
+  1. Take: [uncommon] Material: squat drifter plates (hard 8)
+  2. Take: [uncommon] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  3. Take: [common] Food: handful of etshui meat (+7 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the handful of etshui meat.
+
+== CHOOSE ==
+[Day 1, hour 17 of 37, summer, hot | Thaoduq | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. The amber sun Bathucheb and the golden sun Utthuch are up in the rust-brown sky, and every shape casts 2 shadows.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Find something light enough to float and proof against water, to build a boat on the shore. Word is that you could gather amber bladder-reed stems in the mangrove, or gather bone-white bladder-palm husks in the jungle; anything like it will do.
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+  1. → Go back to the beach (about 4h)
+  2. ↑ Enter the shua pines (about 12h)
+  3. ↗ Walk on that way (about 4h)
+  4. ↖ Go deeper into the aeq bushes (about 3.5h)
+  5. ⟲ Look around again (1h, 1 attention, 6 left)
+  6. Open your pack
+  7. Read your encyclopedia
+  8. Check yourself and your journal
+  9. Save
+  10. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the northeast (rush).
+    0:00  Northeast, across the beach (1h 47m). You lose sight of anything you know: you are no longer sure where you are.
+    1:47  You reach the land to the northeast. In all, 1h 47m. You had thought it would take about 2.5h.
+[Day 1, hour 19 of 37, summer, hot | Thaoduq | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+You stand on a white salt crust at the edge of the blue sea, among scattered aeq bushes. Close by, the blue sea glitters to the north, the east, the south and the west, and a stretch of a white salt crust spreads to the northwest. A short walk away, a wood of shua pines stretches to the northwest, and aqqoi vines stretch to the west.
+
+== SOLVE ==
+[Beach]
+What do you do here?
+  1. Gather aeq bushes
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The aeq bushes]
+You look the aeq bushes over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 10: neutral)
+The aeq bushes are heavy with fruit: you take the best of it.
+You pack the aeq bushes leaves: brittle 7, nutritious 7, resonant 6.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4), Food: handful of aeq bushes (+3 food, unknown) and Discovery: whether the aeq bushes are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  2. Take: [common] Food: handful of aeq bushes (+3 food, unknown)
+  3. Take: [common] Discovery: whether the aeq bushes are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the aeq bushes leaves.
+
+== CHOOSE ==
+[Day 1, hour 22 of 37, summer, hot | Thaoduq | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+Around you, nothing has changed. The rust-brown sky is hidden behind cloud.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Find something light enough to float and proof against water, to build a boat on the shore. Word is that you could gather amber bladder-reed stems in the mangrove, or gather bone-white bladder-palm husks in the jungle; anything like it will do.
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the beach, somewhere within 2h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↙ Go back to the beach (about 2h)
+  2. ↖ Enter the shua pines (about 12h)
+  3. ← Walk into the aqqoi vines (about 14h)
+  4. ↓ Walk on that way (about 2h)
+  5. ⟲ Look around again (1h, 1 attention, 6 left)
+  6. Open your pack
+  7. Read your encyclopedia
+  8. Check yourself and your journal
+  9. Save
+  10. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the shua pines]
+How do you go to the shua pines?
+  1. Rush (about 8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 16h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 22h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the shua pines (hunt).
+    0:00  West, across the beach (1h 48m). You see 8 xuadots, 3 etoqs, a itduy, aeq bushes in fruit, utot bushes in fruit.
+    1:48  Northwest, across the beach (2h 33m). You see 4 qius, 2 tios.
+    4:21  You stop: you see game near the way and go after it. In all, 4h 21m.
+[Day 1, hour 26 of 37, summer, hot | Thaoduq | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+A white salt crust shifts under your feet at the edge of the blue sea, among scattered aeq bushes. The amber sun Bathucheb is a smear behind the clouds. Rain falls, warm and faintly oily. Close by, the blue sea shines to the east and the south, oqit trees stretch to the northwest, and a stretch of a white salt crust stretches to the southeast and the southwest. Also, a wood of itqea trees spreads to the west, and a qiu is sniffing the air to the north. A short walk away, a itduy is sniffing the air to the southwest, aeqaet reeds spread to the southwest, and a etoq is watching you to the south.
+
+== SOLVE ==
+[The qiu]
+The qiu has not seen you yet.
+  1. Stalk it (3h) [Stealth, good odds]
+  2. Run it down (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Stealth roll 17: epic success)
+You bring down the qiu.
+
+== LOOT ==
+[Find: rare]
+What is left of the qiu. You find Discovery: whether the aeq bushes are safe to eat, Material: eyeless drifter meat (nutritious 7) and Food: bundle of qiu meat (+11 food). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the aeq bushes are safe to eat
+  2. Take: [rare] Material: eyeless drifter meat (nutritious 7)
+  3. Take: [uncommon] Food: bundle of qiu meat (+11 food)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the bundle of qiu meat.
+
+== CHOOSE ==
+[Day 1, hour 29 of 37, summer, hot | Thaoduq | Health 15/15 | Attention 6/6 | fed, rested | 60 days left]
+Around you, nothing has changed. The amber sun Bathucheb is setting, and the rust-brown sky burns at the edges.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Find something light enough to float and proof against water, to build a boat on the shore. Word is that you could gather amber bladder-reed stems in the mangrove, or gather bone-white bladder-palm husks in the jungle; anything like it will do.
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the beach, somewhere within 2h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↘ Go back to the beach (about 4h)
+  2. ← Enter the itqea trees (about 8h)
+  3. ↖ Enter the oqit trees (about 5h)
+  4. ↑ Walk on that way (about 6h)
+  5. ⟲ Look around again (1h, 1 attention, 6 left)
+  6. Open your pack
+  7. Read your encyclopedia
+  8. Check yourself and your journal
+  9. Save
+  10. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the itqea trees]
+How do you go to the itqea trees?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 10h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the itqea trees (walk).
+    0:00  West, across the grassland (1h 48m). You see a etshui, 4 qius, 5 tube-bodied waders, 7 aqqeos, 2 tios, a itduy, aqqoi vines in bloom, aeqaet reeds in fruit, aqyt cacti in fruit, utot bushes in fruit.
+    1:48  West, across the jungle (3h 36m). You are getting tired. You see 7 thick-legged crawlers.
+    5:24  You reach the itqea trees. In all, 5h 24m. You had thought it would take about 8h.
+[Day 1, hour 34 of 37, summer, hot | Thaoduq | Health 15/15 | Attention 6/6 | fed, tired | 60 days left]
+The itqea trees are dark shapes around you. Night has fallen; you can barely see. The itqea trees have folded shut for the night. You can make out nothing further from here.
+
+== SOLVE ==
+[Itqea trees]
+What do you do here?
+  1. Look for food
+  2. Gather itqea trees
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 2: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+(-4 health) (-1 energy)
+You are exhausted. Every step is an effort.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of itqea trees (+8 food, unknown), Discovery: whether the itqea trees are safe to eat and Material: itqea trees fronds (nutritious 8, pigmented 7, sweet 7, sticky 6, hard 5). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of itqea trees (+8 food, unknown)
+  2. Take: [common] Discovery: whether the itqea trees are safe to eat
+  3. Take: [common] Material: itqea trees fronds (nutritious 8, pigmented 7, sweet 7, sticky 6, hard 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the itqea trees fronds.
+
+== CHOOSE ==
+[Day 1, hour 36 of 37, summer, hot | Thaoduq | Health 11/15 | Attention 6/4 | fed, exhausted | 59 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Find something light enough to float and proof against water, to build a boat on the shore. Word is that you could gather amber bladder-reed stems in the mangrove, or gather bone-white bladder-palm husks in the jungle; anything like it will do.
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the itqea trees, somewhere within 4h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. → Go back to the beach (about 4h)
+  2. ↑ Walk on that way (about 3h)
+  3. ↗ Walk on that way (about 38h)
+  4. ← Walk on that way (about 2.5h)
+  5. ↖ Walk on that way (about 7h)
+  6. ⟲ Look around again (1h, 1 attention, 6 left)
+  7. Open your pack
+  8. Read your encyclopedia
+  9. Check yourself and your journal
+  10. Save
+  11. Save and quit
+> 7
+
+[Pack 3/6, food bag 4/6 | fed, exhausted | Health 11]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - plain travel rations (+6 food, 2 left)
+  - handful of etshui meat (+7 food)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  - bundle of qiu meat (+11 food)
+  - itqea trees fronds (nutritious 8, pigmented 7, sweet 7, sticky 6, hard 5)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the plain travel rations
+  3. Eat the handful of etshui meat
+  4. Eat the bundle of qiu meat
+  5. Throw away the plain travel rations
+  6. Throw away the plain travel rations
+  7. Throw away the handful of etshui meat
+  8. Throw away the aeq bushes leaves
+  9. Throw away the aeq bushes leaves
+  10. Throw away the bundle of qiu meat
+  11. Throw away the itqea trees fronds
+  12. Close the pack
+  13. Save
+  14. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 3/6, food bag 4/6 | fed, exhausted | Health 11]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - plain travel rations (+6 food, 2 left)
+  - handful of etshui meat (+7 food)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  - bundle of qiu meat (+11 food)
+  - itqea trees fronds (nutritious 8, pigmented 7, sweet 7, sticky 6, hard 5)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the plain travel rations
+  3. Eat the handful of etshui meat
+  4. Eat the bundle of qiu meat
+  5. Throw away the plain travel rations
+  6. Throw away the plain travel rations
+  7. Throw away the handful of etshui meat
+  8. Throw away the aeq bushes leaves
+  9. Throw away the aeq bushes leaves
+  10. Throw away the bundle of qiu meat
+  11. Throw away the itqea trees fronds
+  12. Close the pack
+  13. Save
+  14. Save and quit
+> 12
+
+== CHOOSE ==
+[Day 1, hour 36 of 37, summer, hot | Thaoduq | Health 11/15 | Attention 6/4 | fed, exhausted | 59 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Find something light enough to float and proof against water, to build a boat on the shore. Word is that you could gather amber bladder-reed stems in the mangrove, or gather bone-white bladder-palm husks in the jungle; anything like it will do.
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the itqea trees, somewhere within 4h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. → Go back to the beach (about 4h)
+  2. ↑ Walk on that way (about 3h)
+  3. ↗ Walk on that way (about 38h)
+  4. ← Walk on that way (about 2.5h)
+  5. ↖ Walk on that way (about 7h)
+  6. ⟲ Look around again (1h, 1 attention, 6 left)
+  7. Open your pack
+  8. Read your encyclopedia
+  9. Check yourself and your journal
+  10. Save
+  11. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the northwest]
+How do you go to the land to the northwest?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northwest (walk).
+    0:00  Northwest, across the mangrove (5h 44m). You see 5 tube-bodied waders, 2 tios, 7 iqots, oqit trees in bloom, thea trees in fruit, qeo reeds in fruit, uqut weed in fruit.
+    5:44  Spent, you lie down under the trees and sleep 10 hours. (10h)
+   15:44  Northwest, across the mangrove (7h 57m).
+   23:41  You reach the land to the northwest. In all, 23h 41m (13h 41m on foot, 10h resting). You had thought it would take about 7h.
+[Day 2, hour 23 of 37, summer, hot | Thaoduq | Health 11/15 | Attention 6/6 | fed, rested | 58 days left]
+You stand among thea trees, their roots arched in salt water. Here and there you see qeo reeds. The amber sun Bathucheb and the golden sun Utthuch are up in the rust-brown sky, and every shape casts 2 shadows. The thea trees hang limp in the heat. A little further, the blue line of the sea shines to the north.
+
+== SOLVE ==
+[Thea trees]
+What do you do here?
+  1. Gather qeo reeds: they could help to build a boat on the shore
+  2. Gather thea trees
+  3. Work on what you carry
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 1
+
+== SOLVE ==
+[The qeo reeds]
+You look the qeo reeds over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 2: epic failure)
+The qeo reeds sting. Your hands swell and your heart races.
+(-5 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of qeo reeds (+5 food, unknown), Discovery: whether the qeo reeds are safe to eat and Material: qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3). Take one thing, or nothing.
+  1. Take: [common] Food: handful of qeo reeds (+5 food, unknown)
+  2. Take: [common] Discovery: whether the qeo reeds are safe to eat
+  3. Take: [common] Material: qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3) - could help to build a boat on the shore
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the qeo reeds stems.
+
+== CHOOSE ==
+[Day 2, hour 26 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, rested | 58 days left]
+Done: find something light enough to float and proof against water. The qeo reeds stems in your pack will do to build a boat on the shore.
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the thea trees, somewhere within 6h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↘ Go back to the itqea trees (about 18h)
+  2. ↑ Walk on that way (about 6h)
+  3. ↗ Walk on that way (about 7h)
+  4. → Walk on that way (about 10h)
+  5. ↓ Walk on that way (about 12h)
+  6. ↙ Walk on that way (about 3h)
+  7. ← Walk on that way (about 8h)
+  8. ↖ Walk on that way (about 10h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 9h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 12h): as you always do
+  3. Stroll (about 16h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 18h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 12h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 24h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the south (crawl).
+    0:00  South, across the mangrove (7h 17m). Your stomach growls. You need to eat soon. You are getting tired. On the way you eat the handful of etshui meat. (+7 food) You see 4 qius, 5 dyas, 7 iqots, thea trees in fruit, oqit trees in bloom, qeo reeds in fruit, thaoshia reeds in fruit.
+    7:17  South, across the mangrove (10h 08m). You are exhausted. Every step is an effort. You see 2 tios.
+   17:25  You reach the land to the south. In all, 17h 25m. You had thought it would take about 24h.
+[Day 3, hour 6 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/4 | fed, exhausted | 58 days left]
+You feel your way through thea trees in the dark. Night has fallen; you can barely see. The thea trees have folded shut for the night. You can make out nothing further from here.
+
+== SOLVE ==
+[Thea trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather thea trees
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the aeq bushes leaves and the itqea trees fronds (5h) [Intellect, good odds]
+  2. Make a sealed vessel from the itqea trees fronds and the qeo reeds stems (5h) [Craft, good odds]
+  3. Make a fire kit from the itqea trees fronds and the qeo reeds stems (5h) [Craft, good odds]
+  4. Build a coracle from the qeo reeds stems (4h) [Craft, good odds]
+  5. Bind the qeo reeds stems with the itqea trees fronds (3h) [Craft, good odds]
+  6. Save
+  7. Save and quit
+> 5
+(Craft roll 14: epic success)
+You make some qeo reeds stems bound with itqea trees fronds: nutritious 9, buoyant 7, pigmented 7.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5), Food: bundle of uqut weed (+8 food, unknown) and Material: uqut weed husks (toxic 7, nutritious 6, numbing 5, fibrous 4, insulating 4). Take one thing, or nothing.
+  1. Take: [rare] Material: thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  2. Take: [uncommon] Food: bundle of uqut weed (+8 food, unknown)
+  3. Take: [uncommon] Material: uqut weed husks (toxic 7, nutritious 6, numbing 5, fibrous 4, insulating 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the thea trees veins.
+
+== CHOOSE ==
+[Day 3, hour 9 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/4 | fed, exhausted | 58 days left]
+Around you, nothing has changed. The amber sun Bathucheb is a smear behind the clouds. A thick fog swallows the land. The thea trees hang limp in the heat.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the thea trees, somewhere within 8h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↑ Go back to the thea trees (about 7h)
+  2. ↗ Walk on that way (about 14h)
+  3. → Walk on that way (about 24h)
+  4. ↖ Walk on that way (about 6h)
+  5. ⟲ Look around again (1h, 1 attention, 6 left)
+  6. Open your pack
+  7. Read your encyclopedia
+  8. Check yourself and your journal
+  9. Save
+  10. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the thea trees]
+How do you go to the thea trees?
+  1. Rush (about 5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 7h): as you always do
+  3. Stroll (about 9h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 10h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 7h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 12h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the thea trees (crawl).
+    0:00  North, across the mangrove (7h 17m). You see 5 dyas, thea trees in fruit, oqit trees in bloom, qeo reeds in fruit, thaoshia reeds in fruit.
+    7:17  Spent, you lie down under the trees and sleep 10 hours. (10h)
+   17:17  You stop: you wake from a dream. In all, 17h 17m (7h 17m on foot, 10h resting).
+[Day 3, hour 26 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, rested | 57 days left]
+You walk under a roof of thea trees, their roots arched in salt water. Here and there you see qeo reeds. A sour, coloured mist rolls low over the ground. The amber sun Bathucheb and the golden sun Utthuch are up in the rust-brown sky, and every shape casts 2 shadows. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[A dream]
+In your sleep the land speaks: a voice, a place, a face you do not know.
+  1. Hold on to it as you wake [Memory, poor odds]
+  2. Follow where it leads [Instinct, poor odds]
+  3. Let it go
+  4. Save
+  5. Save and quit
+> 2
+(Instinct roll 19: success)
+You dream of the land as a bird sees it, and far to the north there is the ruin of Iqaeq. You wake sure it is there.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the thea trees are safe to eat, Material: qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3) and Food: handful of qeo reeds (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the thea trees are safe to eat
+  2. Take: [uncommon] Material: qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3)
+  3. Take: [common] Food: handful of qeo reeds (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the qeo reeds stems.
+
+== CHOOSE ==
+[Day 3, hour 26 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the thea trees, somewhere within 10h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↓ Go back to the thea trees (about 4h)
+  2. ↑ Walk on that way (about 6h)
+  3. ↗ Walk on that way (about 6h)
+  4. → Walk on that way (about 16h)
+  5. ↘ Walk on that way (about 3h)
+  6. ← Walk on that way (about 5h)
+  7. ↖ Walk on that way (about 3h)
+  8. ⟲ Look around again (1h, 1 attention, 6 left)
+  9. Open your pack
+  10. Read your encyclopedia
+  11. Check yourself and your journal
+  12. Save
+  13. Save and quit
+> 9
+
+[Pack 5/6, food bag 3/6 | fed, rested | Health 6]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - plain travel rations (+6 food, 2 left)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  - bundle of qiu meat (+11 food)
+  - qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  - thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  - qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the plain travel rations
+  3. Eat the bundle of qiu meat
+  4. Throw away the plain travel rations
+  5. Throw away the plain travel rations
+  6. Throw away the aeq bushes leaves
+  7. Throw away the aeq bushes leaves
+  8. Throw away the bundle of qiu meat
+  9. Throw away the qeo reeds stems bound with itqea trees fronds
+  10. Throw away the thea trees veins
+  11. Throw away the qeo reeds stems
+  12. Close the pack
+  13. Save
+  14. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 5/6, food bag 2/6 | fed, rested | Health 6]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  - bundle of qiu meat (+11 food)
+  - qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  - thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  - qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the bundle of qiu meat
+  3. Throw away the plain travel rations
+  4. Throw away the aeq bushes leaves
+  5. Throw away the aeq bushes leaves
+  6. Throw away the bundle of qiu meat
+  7. Throw away the qeo reeds stems bound with itqea trees fronds
+  8. Throw away the thea trees veins
+  9. Throw away the qeo reeds stems
+  10. Close the pack
+  11. Save
+  12. Save and quit
+> 10
+
+== CHOOSE ==
+[Day 3, hour 26 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, rested | 57 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the thea trees, somewhere within 10h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↓ Go back to the thea trees (about 4h)
+  2. ↑ Walk on that way (about 6h)
+  3. ↗ Walk on that way (about 6h)
+  4. → Walk on that way (about 16h)
+  5. ↘ Walk on that way (about 3h)
+  6. ← Walk on that way (about 5h)
+  7. ↖ Walk on that way (about 3h)
+  8. ⟲ Look around again (1h, 1 attention, 6 left)
+  9. Open your pack
+  10. Read your encyclopedia
+  11. Check yourself and your journal
+  12. Save
+  13. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the northeast (crawl).
+    0:00  Northeast, across the jungle (9h 10m). You see 5 dyas, 7 iqots, shua pines in fruit, itqea trees in bloom, aqqoi vines in bloom, eqoq moss in fruit.
+    9:10  Northeast, across the mangrove (14h 19m). You are getting tired. You see 2 tios.
+   23:29  You reach the land to the northeast. In all, 23h 29m. You had thought it would take about 10h.
+[Day 4, hour 12 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, tired | 56 days left]
+You stand among oqit trees, their roots arched in salt water. Here and there you see qeo reeds. The amber sun Bathucheb is a smear behind the clouds. A thick fog swallows the land. The oqit trees hang limp in the heat. Nothing else stands out.
+
+== SOLVE ==
+[Oqit trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather qeo reeds
+  3. Gather oqit trees
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 4: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4), Discovery: whether the oqit trees are safe to eat and Material: qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3). Take one thing, or nothing.
+  1. Take: [uncommon] Material: oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+  2. Take: [uncommon] Discovery: whether the oqit trees are safe to eat
+  3. Take: [common] Material: qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the oqit trees seed-heads.
+
+== CHOOSE ==
+[Day 4, hour 14 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, tired | 56 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. The amber sun Bathucheb and the golden sun Utthuch are up in the rust-brown sky, and every shape casts 2 shadows.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the oqit trees, somewhere within 12h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↙ Go back to the thea trees (about 50h)
+  2. → Walk on that way (about 3.5h)
+  3. ↘ Walk on that way (about 4h)
+  4. ↓ Walk on that way (about 5h)
+  5. ← Walk on that way (about 8h)
+  6. ⟲ Look around again (1h, 1 attention, 6 left)
+  7. Open your pack
+  8. Read your encyclopedia
+  9. Check yourself and your journal
+  10. Save
+  11. Save and quit
+> 7
+
+[Pack 6/6, food bag 2/6 | fed, tired | Health 6]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  - bundle of qiu meat (+11 food)
+  - qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  - thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  - qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3)
+  - oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the bundle of qiu meat
+  3. Throw away the plain travel rations
+  4. Throw away the aeq bushes leaves
+  5. Throw away the aeq bushes leaves
+  6. Throw away the bundle of qiu meat
+  7. Throw away the qeo reeds stems bound with itqea trees fronds
+  8. Throw away the thea trees veins
+  9. Throw away the qeo reeds stems
+  10. Throw away the oqit trees seed-heads
+  11. Close the pack
+  12. Save
+  13. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 2/6 | fed, tired | Health 6]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  - bundle of qiu meat (+11 food)
+  - qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  - thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  - qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3)
+  - oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the bundle of qiu meat
+  3. Throw away the plain travel rations
+  4. Throw away the aeq bushes leaves
+  5. Throw away the aeq bushes leaves
+  6. Throw away the bundle of qiu meat
+  7. Throw away the qeo reeds stems bound with itqea trees fronds
+  8. Throw away the thea trees veins
+  9. Throw away the qeo reeds stems
+  10. Throw away the oqit trees seed-heads
+  11. Close the pack
+  12. Save
+  13. Save and quit
+> 11
+
+== CHOOSE ==
+[Day 4, hour 14 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, tired | 56 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the oqit trees, somewhere within 12h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↙ Go back to the thea trees (about 50h)
+  2. → Walk on that way (about 3.5h)
+  3. ↘ Walk on that way (about 4h)
+  4. ↓ Walk on that way (about 5h)
+  5. ← Walk on that way (about 8h)
+  6. ⟲ Look around again (1h, 1 attention, 6 left)
+  7. Open your pack
+  8. Read your encyclopedia
+  9. Check yourself and your journal
+  10. Save
+  11. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the land to the south]
+How do you go to the land to the south?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the south (crawl).
+    0:00  South, across the jungle (6h 29m). You are exhausted. Every step is an effort. You see 5 dyas, 2 tios, shua pines in fruit, itqea trees in bloom, aqqoi vines in bloom, eqoq moss in fruit.
+    6:29  Spent, you lie down under the trees and sleep 10 hours. (10h)
+   16:29  South, across the mangrove (7h 17m). You see 4 qius.
+   23:46  You reach the land to the south. In all, 23h 46m (13h 46m on foot, 10h resting). You had thought it would take about 9h.
+[Day 5, hour 1 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, rested | 55 days left]
+The oqit trees are dark shapes around you. It is a black night, without a moon. The oqit trees have folded shut for the night. Close by, a tio is standing still to the north.
+
+== SOLVE ==
+[Oqit trees]
+What do you do here?
+  1. Work on what you carry
+  2. Hunt the tio
+  3. Gather oqit trees
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 6: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the oqit trees are safe to eat, Material: oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4) and Food: handful of oqit trees (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the oqit trees are safe to eat
+  2. Take: [common] Material: oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+  3. Take: [common] Food: handful of oqit trees (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the oqit trees seed-heads, or leave it?
+
+[Your pack is full]
+You found: oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the oqit trees seed-heads here
+  2. Take it, leave the aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  3. Take it, leave the aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  4. Take it, leave the qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  5. Take it, leave the thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  6. Take it, leave the qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3)
+  7. Take it, leave the oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+  8. Save
+  9. Save and quit
+> 1
+You leave the oqit trees seed-heads where you found it.
+
+== CHOOSE ==
+[Day 5, hour 3 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, rested | 55 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the oqit trees, somewhere within 16h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↑ Go back to the oqit trees (about 12h)
+  2. ↗ Walk on that way (about 5h)
+  3. → Walk on that way (about 7h)
+  4. ↘ Walk on that way (about 1h)
+  5. ↓ Walk on that way (about 3.5h)
+  6. ↙ Walk on that way (about 16h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 10
+
+[Pack 6/6, food bag 2/6 | fed, rested | Health 6]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  - bundle of qiu meat (+11 food)
+  - qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  - thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  - qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3)
+  - oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Eat the bundle of qiu meat
+  3. Throw away the plain travel rations
+  4. Throw away the aeq bushes leaves
+  5. Throw away the aeq bushes leaves
+  6. Throw away the bundle of qiu meat
+  7. Throw away the qeo reeds stems bound with itqea trees fronds
+  8. Throw away the thea trees veins
+  9. Throw away the qeo reeds stems
+  10. Throw away the oqit trees seed-heads
+  11. Close the pack
+  12. Save
+  13. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 6/6, food bag 1/6 | fed, rested | Health 6]
+In your pack:
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  - bundle of qiu meat (+11 food)
+  - qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  - thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  - qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3)
+  - oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+Your purse: an empty purse.
+  1. Eat the bundle of qiu meat
+  2. Throw away the aeq bushes leaves
+  3. Throw away the aeq bushes leaves
+  4. Throw away the bundle of qiu meat
+  5. Throw away the qeo reeds stems bound with itqea trees fronds
+  6. Throw away the thea trees veins
+  7. Throw away the qeo reeds stems
+  8. Throw away the oqit trees seed-heads
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 9
+
+== CHOOSE ==
+[Day 5, hour 3 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, rested | 55 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (somewhere to the west of the beach; you do not know where). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the oqit trees, somewhere within 16h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↑ Go back to the oqit trees (about 12h)
+  2. ↗ Walk on that way (about 5h)
+  3. → Walk on that way (about 7h)
+  4. ↘ Walk on that way (about 1h)
+  5. ↓ Walk on that way (about 3.5h)
+  6. ↙ Walk on that way (about 16h)
+  7. ← Walk on that way (about 6h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 11h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 20h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 22h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 28h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the land to the southwest (crawl).
+    0:00  Southwest, across the mangrove (10h 19m). You are getting tired. You see 8 xuadots, 4 qius, 3 etoqs, thea trees in fruit, oqit trees in bloom, qeo reeds in fruit, uqut weed in fruit.
+   10:19  You reach the land to the southwest. In all, 10h 19m. You had thought it would take about 28h.
+[Day 5, hour 13 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, tired | 54 days left]
+You stand among thea trees, their roots arched in salt water. Here and there you see qeo reeds. The amber sun Bathucheb and the golden sun Utthuch are up in the rust-brown sky, and every shape casts 2 shadows. The thea trees hang limp in the heat. Nearby, the blue sea lies to the south, a wood of shua pines stretches to the northeast, and a stretch of a white salt crust lies to the southeast. A short walk away, a town of the Bohpa waits to the south, and a plain of aeqaet reeds lies to the south.
+
+== SOLVE ==
+[Thea trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather qeo reeds
+  3. Gather thea trees
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the aeq bushes leaves and the oqit trees seed-heads (5h) [Intellect, good odds]
+  2. Make a sealed vessel from the qeo reeds stems bound with itqea trees fronds and the oqit trees seed-heads (5h) [Craft, good odds]
+  3. Make a fire kit from the thea trees veins and the oqit trees seed-heads (5h) [Craft, good odds]
+  4. Build a coracle from the qeo reeds stems (4h) [Craft, good odds]
+  5. Grind the thea trees veins on the oqit trees seed-heads (3h) [Endurance, even odds]
+  6. Save
+  7. Save and quit
+> 4
+(Craft roll 16: epic success)
+You make a sturdy coracle: a hull you carry: it takes you over water or ammonia; +2 on squalls.
+
+== LOOT ==
+[Find: legendary]
+You look over what the place offers. You find Material: qeo reeds stems (buoyant 9, waterproof 8, flammable 8, toxic 7, oily 5), Discovery: whether the thea trees are safe to eat and Material: qeo reeds stems (buoyant 8, waterproof 7, flammable 7, toxic 6, oily 4). Take one thing, or nothing.
+  1. Take: [legendary] Material: qeo reeds stems (buoyant 9, waterproof 8, flammable 8, toxic 7, oily 5)
+  2. Take: [epic] Discovery: whether the thea trees are safe to eat
+  3. Take: [rare] Material: qeo reeds stems (buoyant 8, waterproof 7, flammable 7, toxic 6, oily 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the qeo reeds stems, or leave it?
+
+[Your pack is full]
+You found: qeo reeds stems (buoyant 9, waterproof 8, flammable 8, toxic 7, oily 5).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the qeo reeds stems here
+  2. Take it, leave the aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  3. Take it, leave the aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  4. Take it, leave the qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  5. Take it, leave the thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  6. Take it, leave the oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+  7. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  8. Save
+  9. Save and quit
+> 1
+You leave the qeo reeds stems where you found it.
+
+== CHOOSE ==
+[Day 5, hour 17 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/6 | fed, tired | 54 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (Huzo, to the south). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (Huzo, to the south). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the thea trees, somewhere within 16h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↗ Go back to the oqit trees (about 10h)
+  2. ↓ Go to Huzo (about 11h)
+  3. ↗ Enter the shua pines (about 28h)
+  4. ↘ Walk into the aeq bushes (about 18h)
+  5. ↓ Walk into the aeqaet reeds (about 22h)
+  6. ↑ Walk on that way (about 3h)
+  7. → Walk on that way (about 6h)
+  8. ← Walk on that way (about 9h)
+  9. ↖ Walk on that way (about 7h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the oqit trees]
+How do you go to the oqit trees?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 10h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 18h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the oqit trees (crawl).
+    0:00  Northeast, across the mangrove (10h 19m). You are exhausted. Every step is an effort. You see 4 qius, 5 dyas, 2 tios, oqit trees in bloom, etit sponges in fruit, qeo reeds in fruit, uqut weed in fruit.
+   10:19  You reach the oqit trees. In all, 10h 19m. You had thought it would take about 18h.
+[Day 5, hour 27 of 37, summer, hot | Thaoduq | Health 6/15 | Attention 6/4 | fed, exhausted | 54 days left]
+Oqit trees crowd around you, their roots arched in salt water. Here and there you see qeo reeds. The amber sun Bathucheb and the golden sun Utthuch are up in the rust-brown sky, and every shape casts 2 shadows. The oqit trees hang limp in the heat. Nearby, a stretch of a white salt crust spreads to the southeast, and a wood of thea trees spreads to the west.
+
+== SOLVE ==
+[Oqit trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather qeo reeds
+  3. Gather oqit trees
+  4. Look for food
+  5. Save
+  6. Save and quit
+> 4
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 1: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+(-5 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3), Discovery: whether the oqit trees are safe to eat and Discovery: whether the qeo reeds are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Material: qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3)
+  2. Take: [common] Discovery: whether the oqit trees are safe to eat
+  3. Take: [common] Discovery: whether the qeo reeds are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+Your pack is full: keep the qeo reeds stems, or leave it?
+
+[Your pack is full]
+You found: qeo reeds stems (buoyant 7, waterproof 6, flammable 6, toxic 5, oily 3).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the qeo reeds stems here
+  2. Take it, leave the aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  3. Take it, leave the aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  4. Take it, leave the qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  5. Take it, leave the thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  6. Take it, leave the oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+  7. Take it, leave the sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+  8. Save
+  9. Save and quit
+> 1
+You leave the qeo reeds stems where you found it.
+
+== CHOOSE ==
+[Day 5, hour 29 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/4 | fed, exhausted | 54 days left]
+Around you, nothing has changed. The golden sun Utthuch sets, just ahead of Bathucheb. The amber sun Bathucheb is setting, and the rust-brown sky burns at the edges.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (Huzo, to the southwest). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (Huzo, to the southwest). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the oqit trees, somewhere within 16h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↙ Go back to the thea trees (about 18h)
+  2. ↙ Go to Huzo (about 2.5h)
+  3. ↑ Walk on that way (about 14h)
+  4. ↗ Walk on that way (about 5h)
+  5. → Walk on that way (about 6h)
+  6. ↘ Walk on that way (about 1h)
+  7. ↓ Walk on that way (about 3.5h)
+  8. ← Walk on that way (about 5h)
+  9. ↖ Walk on that way (about 4h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 11
+
+[Pack 6/6, food bag 1/6 | fed, exhausted | Health 1]
+In your pack:
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  - bundle of qiu meat (+11 food)
+  - qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  - thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  - oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+  - sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+Your purse: an empty purse.
+  1. Eat the bundle of qiu meat
+  2. Throw away the aeq bushes leaves
+  3. Throw away the aeq bushes leaves
+  4. Throw away the bundle of qiu meat
+  5. Throw away the qeo reeds stems bound with itqea trees fronds
+  6. Throw away the thea trees veins
+  7. Throw away the oqit trees seed-heads
+  8. Throw away the sturdy coracle
+  9. Close the pack
+  10. Save
+  11. Save and quit
+> 1
+You eat the bundle of qiu meat.
+
+[Pack 6/6, food bag 0/6 | fed, exhausted | Health 1]
+In your pack:
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 7, healing 5, hard 4)
+  - aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  - qeo reeds stems bound with itqea trees fronds (nutritious 9, buoyant 7, pigmented 7, sweet 7, waterproof 6)
+  - thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  - oqit trees seed-heads (toxic 8, hard 7, resonant 7, dense 5, sharp 4)
+  - sturdy coracle (a hull you carry: it takes you over water or ammonia; +2 on squalls)
+Your purse: an empty purse.
+  1. Throw away the aeq bushes leaves
+  2. Throw away the aeq bushes leaves
+  3. Throw away the qeo reeds stems bound with itqea trees fronds
+  4. Throw away the thea trees veins
+  5. Throw away the oqit trees seed-heads
+  6. Throw away the sturdy coracle
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 5, hour 29 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/4 | fed, exhausted | 54 days left]
+Around you, nothing has changed. The golden sun Utthuch sets, just ahead of Bathucheb. The amber sun Bathucheb is setting, and the rust-brown sky burns at the edges.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (Huzo, to the southwest). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (Huzo, to the southwest). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the oqit trees, somewhere within 16h of where you think. The last place you were sure of was the beach (west of your lander).
+  1. ↙ Go back to the thea trees (about 18h)
+  2. ↙ Go to Huzo (about 2.5h)
+  3. ↑ Walk on that way (about 14h)
+  4. ↗ Walk on that way (about 5h)
+  5. → Walk on that way (about 6h)
+  6. ↘ Walk on that way (about 1h)
+  7. ↓ Walk on that way (about 3.5h)
+  8. ← Walk on that way (about 5h)
+  9. ↖ Walk on that way (about 4h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Huzo]
+How do you go to Huzo?
+  1. Sail your sturdy coracle (about 10h): over the sea
+  2. Choose another place
+  3. Save
+  4. Save and quit
+> 1
+== MOVE ==
+You set out for Huzo (sail).
+    0:00  Southeast, across the grassland (2h 33m). You see a etshui, 4 qius, 5 dyas, 7 aqqeos, 2 tios, 7 iqots, a itduy, aqqoi vines in bloom, aeqaet reeds in fruit, aqyt cacti in fruit, utot bushes in fruit.
+    2:33  Spent, you lie down in the open and sleep 10 hours. (10h)
+   12:33  Southwest, across the ocean (2h 17m). You note a town to the southwest.
+   14:50  Southwest, across the ocean (2h 17m). You see 8 xuadots, 3 etoqs.
+   17:08  Southwest, through Huzo (2h 17m). You know where you are again: Huzo.
+   19:25  You stop in Huzo to eat and sleep. (3h)
+   22:25  You reach Huzo. In all, 22h 25m (9h 25m on foot, 13h resting). You had thought it would take about 2.5h.
+[Day 6, hour 14 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 53 days left]
+All round you the sea lies blue, and the land is a line far off. The amber sun Bathucheb is a smear behind the clouds. Rain falls, warm and faintly oily. The town rides the swell of the sea under your feet: decks, ropes, hulls lashed side by side. You stand in the busy streets of Huzo, among towers of stacked stone. Most faces here are Bohpa: short and round, in harnesses of grown leather. You also see Itshoygay among the crowd. Around you, a itduy is grazing to the east, the blue line of the sea lies to the north, the east, the south and the west, and aeqaet reeds stretch to the east. Also, a stretch of a white salt crust stretches to the northeast, a etshui is sniffing the air to the northeast, and a etoq is pacing slowly to the east. A little further, a wood of thea trees lies to the north, and itqea trees stretch to the northeast.
+
+== SOLVE ==
+[Huzo]
+Bohpa in harnesses of grown leather come out to meet you at the edge of Huzo. Like all the Bohpa, they leave food out for the Ancients.
+  1. Greet them in their own words [Tongues, even odds]
+  2. Show open hands and wait [Calm, even odds]
+  3. Offer a gift from your pack [Empathy, poor odds]
+  4. Save
+  5. Save and quit
+> 1
+(Tongues roll 5: failure)
+They are polite, but no more.
+
+== LOOT ==
+[Find: common]
+They bring out gifts for the stranger. You find Discovery: an old story of this land, Tool: plain coil of rope (+19% on steep climbs) and Money: 2 Baheib seeds. Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: an old story of this land
+  2. Take: [uncommon] Tool: plain coil of rope (+19% on steep climbs)
+  3. Take: [common] Money: 2 Baheib seeds
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You piece together an old story: Year 0: the Itshoygay built Oqguetau, their first home.
+
+== CHOOSE ==
+[Day 6, hour 14 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 53 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (right here). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (right here). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+  1. ↗ Go back to the oqit trees (about 12h)
+  2. → Walk into the aeqaet reeds (about 3h)
+  3. ↗ Walk into the aeq bushes (about 3h)
+  4. ↑ Enter the thea trees (about 9h)
+  5. ↗ Enter the itqea trees (about 7h)
+  6. ⟲ Look around again (1h, 1 attention, 6 left)
+  7. Open your pack
+  8. Read your encyclopedia
+  9. Check yourself and your journal
+  10. Save
+  11. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the aeq bushes]
+How do you go to the aeq bushes?
+  1. Sail your sturdy coracle (about 4h): over the sea
+  2. Choose another place
+  3. Save
+  4. Save and quit
+> 1
+== MOVE ==
+You set out for the aeq bushes (sail).
+    0:00  East, across the ocean (1h 37m). You see 8 xuadots, a etshui, 7 aqqeos, 3 etoqs, 2 itaets, a itduy.
+    1:37  Northeast, across the beach (2h 33m). You lose sight of anything you know: you are no longer sure where you are. You see 4 qius, 5 dyas, 2 tios, aeq bushes in fruit, utot bushes in fruit.
+    4:10  You reach the aeq bushes. In all, 4h 10m. You had thought it would take about 3h.
+[Day 6, hour 18 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 53 days left]
+A white salt crust shifts under your feet at the edge of the blue sea, among scattered aeq bushes. The amber sun Bathucheb and the golden sun Utthuch are up in the rust-brown sky, and every shape casts 2 shadows. The aeq bushes hang limp in the heat. Around you, a town of the Bohpa with its towers of stacked stone stands to the southwest, the blue sea glitters to the east and the west, and a wood of itqea trees spreads to the north. Also, aqqoi vines stretch to the northeast, a wood of thea trees spreads to the northwest, and a qiu is grazing to the northeast. Also, a etoq is pacing slowly to the south, a dya is grazing to the north, and a aqqeo is pacing slowly to the southeast. A short walk away, a stretch of a white salt crust spreads to the northeast, a wood of oqit trees spreads to the northeast, and a plain of tuo flowers lies to the southeast.
+
+== SOLVE ==
+[Beach]
+What do you do here?
+  1. Work on what you carry
+  2. Hunt the qiu
+  3. Gather aeq bushes
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the aeq bushes leaves and the oqit trees seed-heads (5h) [Intellect, good odds]
+  2. Make a sealed vessel from the qeo reeds stems bound with itqea trees fronds and the oqit trees seed-heads (5h) [Craft, good odds]
+  3. Make a fire kit from the thea trees veins and the oqit trees seed-heads (5h) [Craft, good odds]
+  4. Grind the thea trees veins on the oqit trees seed-heads (3h) [Endurance, even odds]
+  5. Build a coracle from the qeo reeds stems bound with itqea trees fronds (4h) [Craft, good odds]
+  6. Save
+  7. Save and quit
+> 5
+(Craft roll 20: epic success)
+You make a sturdy coracle: a hull you carry: it takes you over water or ammonia; +2 on squalls.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: basket of aeq bushes (+7 food, unknown), Discovery: whether the aeq bushes are safe to eat and Food: bundle of aeq bushes (+5 food, unknown). Take one thing, or nothing.
+  1. Take: [rare] Food: basket of aeq bushes (+7 food, unknown)
+  2. Take: [rare] Discovery: whether the aeq bushes are safe to eat
+  3. Take: [uncommon] Food: bundle of aeq bushes (+5 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 6, hour 22 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 52 days left]
+Word on the road (day 9): Huzo has drifted further out. The trouble has grown: its ways are harder now.
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (Huzo, to the southwest). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (Huzo, to the southwest). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the beach, somewhere within 2h of where you think. The last place you were sure of was Huzo.
+  1. ↙ Go back to Huzo (about 3.5h)
+  2. ↑ Enter the itqea trees (about 6h)
+  3. ↗ Walk into the aqqoi vines (about 3h)
+  4. ↖ Enter the thea trees (about 7h)
+  5. ↘ Walk into the tuo flowers (about 6h)
+  6. ↗ Enter the oqit trees (about 18h)
+  7. ↓ Walk on that way (about 2h)
+  8. ⟲ Look around again (1h, 1 attention, 6 left)
+  9. Open your pack
+  10. Read your encyclopedia
+  11. Check yourself and your journal
+  12. Save
+  13. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the thea trees]
+How do you go to the thea trees?
+  1. Sail your sturdy coracle (about 7h): over the sea
+  2. Choose another place
+  3. Save
+  4. Save and quit
+> 1
+== MOVE ==
+You set out for the thea trees (sail).
+    0:00  Northwest, across the ocean (2h 17m). You see 8 xuadots, a etshui, 4 qius, 7 aqqeos, 3 etoqs, a itduy.
+    2:17  North, across the mangrove (4h 03m). You see 5 dyas, 7 iqots, thea trees in fruit, oqit trees in bloom, qeo reeds in fruit, uqut weed in fruit. From the east comes a sharp bark: tios.
+    6:20  You reach the thea trees. In all, 6h 20m. You had thought it would take about 7h.
+[Day 6, hour 28 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 52 days left]
+Thea trees crowd around you, their roots arched in salt water. Here and there you see qeo reeds. The amber sun Bathucheb is setting, and the rust-brown sky burns at the edges. The thea trees hang limp in the heat. Beyond that, nothing catches your eye.
+
+== SOLVE ==
+[Thea trees]
+What do you do here?
+  1. Work on what you carry
+  2. Gather qeo reeds
+  3. Gather thea trees
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Grind a lens for a spyglass from the aeq bushes leaves and the oqit trees seed-heads (5h) [Intellect, good odds]
+  2. Make a fire kit from the thea trees veins and the oqit trees seed-heads (5h) [Craft, good odds]
+  3. Grind the thea trees veins on the oqit trees seed-heads (3h) [Endurance, even odds]
+  4. Save
+  5. Save and quit
+> 1
+(Intellect roll 13: success)
+You make a sturdy spyglass: +2 sight by day.
+You are getting tired.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Material: thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5), Discovery: whether the thea trees are safe to eat and Material: thea trees veins (pigmented 7, nutritious 7, sweet 6, flammable 5, healing 4). Take one thing, or nothing.
+  1. Take: [rare] Material: thea trees veins (pigmented 8, nutritious 8, sweet 7, flammable 6, healing 5)
+  2. Take: [uncommon] Discovery: whether the thea trees are safe to eat
+  3. Take: [uncommon] Material: thea trees veins (pigmented 7, nutritious 7, sweet 6, flammable 5, healing 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the thea trees veins.
+
+== CHOOSE ==
+[Day 6, hour 33 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, tired | 52 days left]
+Around you, nothing has changed. Night has fallen; you can barely see. The thea trees have folded shut for the night.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (Huzo, to the south). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (Huzo, to the south). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the thea trees, somewhere within 2h of where you think. The last place you were sure of was Huzo.
+  1. ↘ Go back to the beach (about 2.5h)
+  2. ↓ Go to Huzo (about 5h)
+  3. ↑ Walk on that way (about 9h)
+  4. ↗ Walk on that way (about 14h)
+  5. → Walk on that way (about 6h)
+  6. ← Walk on that way (about 3h)
+  7. ↖ Walk on that way (about 32h)
+  8. ⟲ Look around again (1h, 1 attention, 6 left)
+  9. Open your pack
+  10. Read your encyclopedia
+  11. Check yourself and your journal
+  12. Save
+  13. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Huzo]
+How do you go to Huzo?
+  1. Sail your sturdy coracle (about 5h): over the sea
+  2. Choose another place
+  3. Save
+  4. Save and quit
+> 1
+== MOVE ==
+You set out for Huzo (sail).
+    0:00  South, across the ocean (1h 37m). You see a etshui, 7 aqqeos, 7 iqots, a itduy.
+    1:37  South, across the ocean (1h 37m).
+    3:14  Spent, you lie down in the open.
+    9:14  You stop: while you slept, something came. In all, 9h 14m (3h 14m on foot, 6h resting).
+[Day 7, hour 5 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 52 days left]
+You are out on the sea in the dark; it moves under you, and you cannot see where it ends. A sour, coloured mist rolls low over the ground. Night has fallen; you can barely see. Close by, a town of the Bohpa waits to the southwest.
+
+== SOLVE ==
+[Woken]
+You sleep 6 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, even odds]
+  2. Slip away [Stealth, good odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Stealth roll 5: neutral)
+You drive something off into the dark, and sleep no more that night.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 7, hour 5 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 52 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (Huzo, to the southwest). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (Huzo, to the southwest). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+You are not sure where you are: the ocean, somewhere within 4h of where you think. The last place you were sure of was Huzo.
+  1. ↑ Go back to the thea trees (about 6h)
+  2. ↙ Go to Huzo (about 2h)
+  3. ↗ Walk on that way (about 5h)
+  4. → Walk on that way (about 2h)
+  5. ↘ Walk on that way (about 1h)
+  6. ⟲ Look around again (1h, 1 attention, 6 left)
+  7. Open your pack
+  8. Read your encyclopedia
+  9. Check yourself and your journal
+  10. Save
+  11. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to Huzo]
+How do you go to Huzo?
+  1. Sail your sturdy coracle (about 2h): over the sea
+  2. Rush (about 1.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  3. Walk (about 2h): as you always do
+  4. Stroll (about 2.5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  5. Forage (about 3h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  6. Hunt (about 2h): you go after every creature you see: it takes hours, and it can hurt you
+  7. Crawl (about 3.5h): much slower, but little ever finds you
+  8. Choose another place
+  9. Save
+  10. Save and quit
+> 7
+== MOVE ==
+You set out for Huzo (crawl).
+    0:00  Southwest, through Huzo (3h 34m). You know where you are again: Huzo. Your stomach growls. You need to eat soon. You see 8 xuadots, a etshui, 7 aqqeos, 3 etoqs, a itduy.
+    3:34  You stop in Huzo to eat and sleep. (5h)
+    8:34  You reach Huzo. In all, 8h 34m (3h 34m on foot, 5h resting). You had thought it would take about 3.5h.
+[Day 7, hour 14 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 51 days left]
+The sea rocks you, blue to every side. The amber sun Bathucheb and the golden sun Utthuch are up in the rust-brown sky, and every shape casts 2 shadows. You are back in the streets of Huzo. Nearby, the blue sea shines to the north, the east, the south and the west, aeqaet reeds stretch to the east, and a stretch of a white salt crust stretches to the northeast. Also, a etshui is grazing to the northeast, and a etoq is watching you to the northeast. Beyond that, a wood of thea trees stretches to the north, a wood of itqea trees spreads to the northeast, and a itaet is sniffing the air to the southeast. Also, a tio is standing still to the northeast.
+
+== SOLVE ==
+[Huzo]
+What do you do here?
+  1. Moor Huzo again
+  2. Hunt the etshui
+  3. Look for paid work
+  4. Get a boat
+  5. Talk to the townsfolk
+  6. A rite of the Bohpa
+  7. Go to the market
+  8. Feed the etshui the aeq bushes leaves: it eats those
+  9. Work on what you carry
+  10. Save
+  11. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Moor Huzo again]
+Huzo has broken its moorings and drifts. It is worse than when you landed. Not yet: Dive and fix new chains to the bottom: first: find something heavy and dense and hard. Tow the boatmen back with the boats of its neighbours: first: get a boat.
+  1. Try it anyway: dive and fix new chains to the bottom (4h, very hard, minor) [Endurance, poor odds]
+  2. Leave it for now
+  3. Save
+  4. Save and quit
+> 2
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 7, hour 14 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (right here). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (right here). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+  1. ↗ Go back to the ocean (about 1.5h)
+  2. → Walk into the aeqaet reeds (about 4h)
+  3. ↗ Walk into the aeq bushes (about 4h)
+  4. ↑ Enter the thea trees (about 6h)
+  5. ↗ Enter the itqea trees (about 9h)
+  6. ⟲ Look around again (1h, 1 attention, 6 left)
+  7. Open your pack
+  8. Read your encyclopedia
+  9. Check yourself and your journal
+  10. Save
+  11. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the aeq bushes]
+How do you go to the aeq bushes?
+  1. Sail your sturdy coracle (about 4h): over the sea
+  2. Choose another place
+  3. Save
+  4. Save and quit
+> 1
+== MOVE ==
+You set out for the aeq bushes (sail).
+    0:00  East, across the ocean (1h 16m). You see 8 xuadots, a etshui, 7 aqqeos, 3 etoqs, a itduy.
+    1:16  Northeast, across the beach (2h 33m). You see 4 qius, 2 tios, aeq bushes in fruit, utot bushes in fruit.
+    3:48  You reach the aeq bushes. In all, 3h 48m. You had thought it would take about 4h.
+[Day 7, hour 18 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 51 days left]
+A white salt crust shifts under your feet at the edge of the blue sea, among scattered aeq bushes. The rust-brown sky is hidden behind cloud. Rain falls, warm and faintly oily. The aeq bushes hang limp in the heat. Around you, a town of the Bohpa waits to the southwest, a itduy is sniffing the air to the southeast, and the blue sea lies to the east and the west. Also, itqea trees spread to the north, a plain of aqqoi vines spreads to the northeast, and thea trees stretch to the northwest. Also, a etshui is sniffing the air to the south, a qiu is grazing to the northeast, and a etoq is watching you to the south. Also, a xuadot is grazing to the south, and a aqqeo is watching you to the southeast. A short walk away, a stretch of a white salt crust spreads to the northeast, a wood of oqit trees spreads to the northeast, and tuo flowers stretch to the southeast. Also, a itaet is sniffing the air to the southeast.
+
+== SOLVE ==
+[Beach]
+What do you do here?
+  1. Feed the xuadot the aeq bushes leaves: it eats those
+  2. Gather aeq bushes
+  3. Hunt the xuadot
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[The xuadot]
+The xuadot lifts its head at the smell of the aeq bushes leaves: it eats those.
+  1. Hold it out, and wait (3h) [Empathy, poor odds]
+  2. Toss it closer, bit by bit (3h) [Calm, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Calm roll 5: failure)
+The xuadot snatches the aeq bushes leaves and is gone.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of aeq bushes (+5 food, unknown), Discovery: whether the aeq bushes are safe to eat and Material: aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of aeq bushes (+5 food, unknown)
+  2. Take: [uncommon] Discovery: whether the aeq bushes are safe to eat
+  3. Take: [common] Material: aeq bushes leaves (brittle 7, resonant 6, nutritious 5, healing 5, hard 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the aeq bushes leaves.
+
+== CHOOSE ==
+[Day 7, hour 21 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, rested | 51 days left]
+Around you, nothing has changed.
+GOAL: Moor Huzo again.
+  Find something heavy and dense and hard, to dive and fix new chains to the bottom. Word is that you could trade for carved bone in Oqguetau; anything like it will do.
+  Get a boat, to dive and fix new chains to the bottom, or to tow the boatmen back with the boats of its neighbours (Huzo, to the southwest). Ways: Hire a boat at Huzo [paid]; Build a boat on the shore [Craft, easy].
+  Win the trust of the Bohpa, to tow the boatmen back with the boats of its neighbours (Huzo, to the southwest). Ways: Help Huzo first [Endurance, easy]; Bring the Bohpa a gift [Empathy, fair].
+  1. ↙ Go back to Huzo (about 4h)
+  2. ↑ Enter the itqea trees (about 10h)
+  3. ↗ Walk into the aqqoi vines (about 4h)
+  4. ↖ Enter the thea trees (about 9h)
+  5. ↘ Walk into the tuo flowers (about 6h)
+  6. ↗ Enter the oqit trees (about 12h)
+  7. ↓ Walk on that way (about 2.5h)
+  8. ⟲ Look around again (1h, 1 attention, 6 left)
+  9. Open your pack
+  10. Read your encyclopedia
+  11. Check yourself and your journal
+  12. Save
+  13. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the oqit trees]
+How do you go to the oqit trees?
+  1. Sail your sturdy coracle (about 13h): over the sea
+  2. Choose another place
+  3. Save
+  4. Save and quit
+> 1
+== MOVE ==
+You set out for the oqit trees (sail).
+    0:00  Northeast, across the ocean (2h 17m). You see 8 xuadots, a etshui, 4 qius, 7 aqqeos, 3 etoqs, a itduy.
+    2:17  Northeast, across the beach (2h 33m). You lose sight of anything you know: you are no longer sure where you are. You see 2 tios, aeq bushes in fruit, utot bushes in fruit.
+    4:50  North, across the jungle (3h 36m). You see shua pines in fruit, itqea trees in bloom. From the west comes a soft trill: dyas.
+    8:26  North, across the mangrove (4h 03m). You are getting tired.
+   12:29  You reach the oqit trees. In all, 12h 29m. You had thought it would take about 12h.
+[Day 7, hour 33 of 37, summer, hot | Thaoduq | Health 1/15 | Attention 6/6 | fed, tired | 50 days left]
+You feel your way through oqit trees in the dark. It is a black night, without a moon. The oqit trees have folded shut for the night. You can make out nothing further from here.
+
+== SOLVE ==
+[Oqit trees]
+What do you do here?
+  1. Look for food
+  2. Gather oqit trees
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Hunt something (3h) [Instinct, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Smell roll 10: neutral)
+Too hungry to wait, you eat some oqit trees. They burn in your throat.
+(-1 health) (+1 food)
+It is too much. You fall and do not get up.
+Your journey on this planet is over.
+DONE saga level 1 closed [] ending None title None over True day 7
+
+=== Encyclopedia at the end of the run ===
+* Aeq bushes: Brittle bone-white husk-bushes; their leaves rattle like dry bones. Grows in: beach, desert, tundra. Seen in fruit in summer. Its leaves: brittle 7, nutritious 7, resonant 6.
+* Aeqaet reeds: Rubbery scarlet feather-reeds; their tips are covered in fine, stinging hairs. Grows in: grassland, hills, tundra. Seen in fruit in summer.
+* Aqqeo: A small eyeless glider with a crown of feelers; wary; active by day and night. Of the wings: Its kin took to the air when the first bodies grew; little light reaches the ground, so its kind sees with feelers, heat and great pale eyes, or makes its own light.
+* Aqqoi vines: Scaled black thread-vines; their edges are cold as ice. Grows in: grassland, jungle. Seen in bloom in summer.
+* Aqyt cacti: Brittle bone-white whip-cacti; their roots are covered in fine, stinging hairs. Grows in: desert, grassland, savanna. Seen in fruit in summer.
+* Dya: A small tube-bodied wader with wide, thin membranes; skittish; active by day and night. Of the floaters: Its kin came out of the seas when the first bodies grew; the air is thick enough to swim in, so its kind floats or rows through it. Its call: a soft trill.
+* Eqoq moss: Velvety bone-white jelly-moss; their caps drip a slow, silver water. Grows in: jungle, swamp, taiga. Seen in fruit in summer.
+* Etit sponges: Rubbery bone-white pillar-sponges; their stems are warm to the touch. Grows in: forest, mangrove.
+* Etoq: A medium finned strider with wide, thin membranes; wary; active by day. Of the floaters: Its kin came out of the seas when the first bodies grew; the air is thick enough to swim in, so its kind floats or rows through it.
+* Etshui: A medium squat drifter with black plates; skittish; active by day and night. Of the low-walkers: Its kin walked the first shores after a great dying; its world's pull is heavy, so its kind stays low and spreads its weight on many legs.
+* Gui lichen: Waxy violet lichen plates; their fronds turn slowly to follow you. Grows in: badlands, glacier, hills.
+* Huzo: The town rides the swell of the sea under your feet: decks, ropes, hulls lashed side by side. You stand in the busy streets of Huzo, among towers of stacked stone. Most faces here are Bohpa: short and round, in harnesses of grown leather. You also see Itshoygay among the crowd. A town of the Bohpa, founded in year 0. The Itshoygay live there too now. It floats on the sea, rafts and hulls lashed together, moored to the bottom by long chains.
+* Iqot: A small thick-legged crawler with a hide like bark; wary; active by night. Of the low-walkers: Its kin walked the first shores after a great dying; its world's pull is heavy, so its kind stays low and spreads its weight on many legs.
+* Itaet: A medium eyeless drifter with a crown of feelers; skittish; active by day. Of the wings: Its kin took to the air when the first bodies grew; little light reaches the ground, so its kind sees with feelers, heat and great pale eyes, or makes its own light.
+* Itduy: A large fan-winged colossus with wide, thin membranes; skittish; active by day and night. Of the floaters: Its kin came out of the seas when the first bodies grew; the air is thick enough to swim in, so its kind floats or rows through it.
+* Itqea trees: Brittle rust-red lantern-trees; their fronds are sticky with something that tastes of salt. Grows in: forest, jungle, taiga. Seen in bloom in summer.
+* Oqit trees: Glassy pink rib-trees; their seed-heads whistle in the wind. Grows in: forest, mangrove, taiga. Seen in bloom in summer. Poison: never eat it.
+* Otit moss: Papery pink crust-moss; their roots smell of hot metal. Grows in: hills, mountain.
+* Qeo reeds: Waxy amber bladder-reeds; their stems pulse slowly, as if breathing. Grows in: mangrove, swamp. Seen in fruit in summer.
+* Qiu: A medium eyeless drifter with pulsing lights along its sides; skittish; active by day and night. Of the wings: Its kin took to the air when the first bodies grew; little light reaches the ground, so its kind sees with feelers, heat and great pale eyes, or makes its own light.
+* Shua pines: Papery violet knot-pines; their fronds curl away from your hand. Grows in: jungle, taiga. Seen in fruit in summer.
+* Thaoshia reeds: Hairy black bladder-reeds; their seed-heads shiver at loud sounds. Grows in: mangrove, swamp. Seen in fruit in summer.
+* The air of Shuixet: It smells of ammonia, sharp as smelling salts; there is a whistling in the air.
+* Thea trees: Papery violet bell-trees; their veins spark when you brush them. Grows in: jungle, mangrove, savanna. Seen in fruit in summer.
+* Tio: A medium great-eyed drifter with pulsing lights along its sides; wary; active by day and night. Of the wings: Its kin took to the air when the first bodies grew; little light reaches the ground, so its kind sees with feelers, heat and great pale eyes, or makes its own light. Its call: a sharp bark.
+* Tuo flowers: Knobbled violet cup-flowers; their seed-heads chime when they knock together. Grows in: grassland, swamp, tundra.
+* Uqut weed: Hairy copper drift-weed; their husks are covered in fine, stinging hairs. Grows in: mangrove, swamp. Seen in fruit in summer.
+* Utot bushes: Papery grey-green salt-bushes; their tips curl away from your hand. Grows in: beach, grassland. Seen in fruit in summer.
+* Xuadot: A small ring-mouthed wader with wide, thin membranes; skittish; active by day. Of the floaters: Its kin came out of the seas when the first bodies grew; the air is thick enough to swim in, so its kind floats or rows through it.
+* Yqdia trees: Rubbery bone-white fan-trees; their fronds chime when they knock together. Grows in: jungle, savanna, taiga.
