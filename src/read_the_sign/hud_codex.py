@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from . import folk, marks, mind, tech
+from . import biology, folk, marks, mind, needs, tech
 from .ui.frame import Frame, wrap
 
 Row = list[tuple[str, str]]
@@ -122,6 +122,14 @@ def entries(ws) -> dict[str, list[Entry]]:
         for moon in planet.moons:
             _t, text = explain(ws, "sky", str(moon.name))
             out["Sky and air"].append(Entry(f"sky:{moon.name!s}", "Sky and air", str(moon.name), [("☾", "t")], "a moon", text))
+    li = biology.of(world) if planet is not None and st.sky_seen else None
+    if li is not None:  # M32: the light, and what your body needs here
+        out["Sky and air"].append(Entry("sky:light", "Sky and air", "The light", [("☀", "S")], f"{li.star} star",
+                                        biology.light_text(li, tuple(biology.my_eyes(st)))))
+    if getattr(st, "needs", None) or st.home.get("mods"):
+        body = needs.rows(st) or ["Your body can live here as it is."]
+        out["Sky and air"].append(Entry("sky:body", "Sky and air", "Your body here", [("⛨", "a")],
+                                        f"grown for {st.home.get('world', 'this world')}", "\n".join(body)))
     mats: dict[str, Entry] = {}
     for it in st.inventory:
         if it["id"] == "material" and it["name"] not in mats:

@@ -79,6 +79,7 @@ class PlanetRecord:
     standing: dict[str, int] = field(default_factory=dict)  # people index -> how they take anyone from your ship (deeds.py)
     push: list[str] = field(default_factory=list)  # problems grown from what was left undone here (deeds.ESCALATE)
     changes: list[dict] = field(default_factory=list)  # what landings left on the land here (changes.py)
+    left: float = -1.0  # M32: the scout epoch (Profile.days) when the last landing here ended
 
     def endings(self) -> list[str]:
         return [h["ending"] for h in self.history if h.get("ending")]
@@ -99,8 +100,10 @@ class Profile:
     unlocks: list[str] = field(default_factory=list)
     lost_bodies: list[str] = field(default_factory=list)  # stats of bodies lost for good: never grown again (Carlo)
     system_seed: int = 0  # the star system the ship sails (M11), made at the first start
-    days: float = 0.0  # days spent on planets: the planets move on their orbits meanwhile
+    days: float = 0.0  # M32 the scout epoch: days gone by in the universe, on planets and between them (the planets move)
     gear: dict[str, int] = field(default_factory=lambda: {"rebreather": 1, "thermal": 1, "cell": 2})  # M31: the ship's stores (needs.GEAR)
+    presets: dict[str, list[str]] = field(default_factory=dict)  # M32 rebirth modifiers: "all", "avatar:<id>", "planet:<ref>"
+    at: int = -1  # M32: the planet the ship is orbiting (-1: the edge of the system, where it came in)
 
     def avatar(self, aid: str | None) -> Avatar | None:
         return next((a for a in self.avatars if a.id == aid), None)
@@ -136,6 +139,8 @@ class Profile:
             system_seed=int(data.get("system_seed", 0)),
             days=float(data.get("days", 0.0)),
             **({"gear": {str(k): int(v) for k, v in data["gear"].items()}} if "gear" in data else {}),
+            presets={str(k): [str(m) for m in v] for k, v in data.get("presets", {}).items()},
+            at=int(data.get("at", -1)),
         )
 
 

@@ -1160,6 +1160,10 @@ class WorldScene(Scene):
         if lander not in taken and needs.wants_lander(self.state):  # M31: your gear runs low; the lander charges it
             out.append(("Go back to your lander to charge your gear", lander, "your lander"))
             taken.add(lander)
+        elif lander not in taken and lander != tuple(self.pos) and self.state.locker > 0 and self.state.food <= 4 \
+                and math.dist(lander, self.pos) <= 10:  # M32: hungry, and the lander's locker is not far
+            out.append((f"Go back to your lander to eat from its locker ({self.state.locker} left)", lander, "your lander"))
+            taken.add(lander)
         if self.saga is not None:
             spots = [p for n in self.saga.open_next() for p in self.saga.places(n)]  # a cause: every place it can be found out
             for pos in sorted(dict.fromkeys(spots), key=lambda p: math.dist(p, self.pos)):
@@ -1631,6 +1635,7 @@ class WorldScene(Scene):
         seen_plants: dict[str, str] = {}
         enc = None
         tired = ""
+        dead_gear = ""  # M32: a piece of gear that ran dry on the way
         st = self.state
         log: list[str] = []
         drained = 0
@@ -1699,7 +1704,9 @@ class WorldScene(Scene):
             if int(total) > drained:
                 if pace == "rush":  # rushing tires you half as much again
                     st.tired_clock += (int(total) - drained) // 2
-                here += survival.drain(st, int(total) - drained)
+                body = survival.drain(st, int(total) - drained)
+                here += body
+                dead_gear = next((ln.split(" is dead:")[0].removeprefix("Your ") for ln in body if " is dead: " in ln), dead_gear)
                 drained = int(total)
                 here += pack.auto_eat(st)
                 here += transport.on_tile(self, tile, pace, step)  # M21: your mount grazes, your vehicle burns
@@ -1729,11 +1736,14 @@ class WorldScene(Scene):
                 rested += rest[1]
                 drained += rest[1]
                 self.state.turn = start + int(total)
-            if st.hp <= 0:
+            if st.hp <= 0 and not st.over:
                 st.hp, st.over = 0, True
                 st.journal.append("Starved to death on the road.")
             if i == len(path) - 1:
                 break  # arrived: the place itself is the SOLVE
+            if dead_gear and not st.over:  # M32: what kept you alive has given out: you stop to think what to do
+                tired = f"your {dead_gear} is dead"
+                break
             if pace == "hunt":
                 enc = self._quarry(tile)
                 if enc is not None:
@@ -1768,7 +1778,9 @@ class WorldScene(Scene):
         if rested:
             hrs += f" ({_span(total - rested)} on foot, {rested}h resting)"
         if st.over:
-            self.write(at(total, "With nothing left to eat, you fall by the way and do not get up again.", "stop"))
+            starved = bool(st.journal) and st.journal[-1].startswith("Starved")
+            self.write(at(total, "With nothing left to eat, you fall by the way and do not get up again." if starved
+                          else "You fall by the way and do not get up again.", "stop"))
             return None
         thought = f" You had thought it would take {mind.say(*guessed)}." if thinking and not guessed[1] else ""
         if len(walked) == len(path) and enc is None:
@@ -1832,6 +1844,8 @@ class WorldScene(Scene):
             return "" if banned else lm.name  # cast out by a trial (deeds.py), unless they take you for one of their own (M27)
         if t in self.world.camps and (not known_only or self.knows_tile(t)):
             return "a camp by the road"
+        if self.state.lander and list(t) == list(self.state.lander):
+            return "your lander"  # M32: a bunk, its air, its locker
         return ""
 
     def _leg_name(self, pos) -> str:
@@ -1927,15 +1941,30 @@ class WorldScene(Scene):
             else:
                 need = survival.FULL
         sleep = max(0, need - st.energy)
+        hp_max = self.character.hp_max
+        if self.life and st.hp < hp_max * 0.7 and (i == len(path) - 1 or eager):
+            sleep = max(sleep, 8)  # M32: hurt, at the end of the way, you take a night in a bed to mend
         hungry = st.food <= 6
+        lander = where == "your lander"
+        if lander and hungry:  # M32: the lander feeds you from its locker while it lasts
+            hungry = st.locker > 0
+            if hungry:
+                st.locker -= 1
         if not sleep and not hungry:
             return None
         hours = (1 if hungry else 0) + sleep
         if sleep:
             survival.drain(st, sleep, sleeping=True)
             st.energy, st.tired_clock = min(survival.FULL, st.energy + sleep), 0
+            if self.life:  # M32: a bed and a roof mend you (the open ground less: _sleep_out)
+                st.hp = min(hp_max, st.hp + 2 + sleep // 2)
         if hungry:  # a meal when you wake
             st.food, st.hunger_clock = survival.FULL, 0
+        if lander:
+            where = "in your lander"
+            what = "eat from its locker and sleep" if hungry and sleep else "eat from its locker" if hungry else "sleep"
+            left = f"; {st.locker} meal{'s' * (st.locker != 1)} left in it" if hungry else ""
+            return f"You stop in your lander to {what}{left}. ({hours}h)", hours
         where = f"in {where}" if where[0].isupper() else f"at {where}"
         what = "eat and sleep" if hungry and sleep else "eat" if hungry else "sleep"
         then = "" if i == len(path) - 1 else ", then go on"

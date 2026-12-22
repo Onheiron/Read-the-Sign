@@ -385,6 +385,7 @@ def avatar_rows(ws, width: int) -> list[Row]:
     rows += stat_rows(base.stats, width, lost)
     why = survival.causes(st)
     why = why + ([("too heavy", needs.weakened(st))] if needs.weakened(st) else [])
+    why = why + ([("rebirth modifiers", needs.mod_costs(st))] if needs.mod_costs(st) else [])
     if why:  # what the amber squares are
         rows.append([("■ ", "a"), ("taken away for now, it comes back:", "d")])
         rows += [[(f"  {w:<11}", "a"), (", ".join(f"{s} {v:+d}" for s, v in t.items()), "d")] for w, t in why]

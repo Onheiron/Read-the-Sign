@@ -64,7 +64,7 @@ class SwapScene(Scene):
         told: set[str] = set()
         for i in self.state.inventory:
             what = items.describe(i)
-            if _food(i) == _food(it) and i["id"] != "satchel" and what not in told:  # two alike: one choice
+            if _food(i) == _food(it) and i["id"] != "satchel" and not i.get("gear") and what not in told:  # worn gear takes no room
                 told.add(what)
                 out.append(Action(f"Take it, leave the {what}", self._swap(i)))
         return out
@@ -296,7 +296,8 @@ def knowledge_options(scene, here_name: str | None) -> list[tuple[str, str, str,
             text = f"something about plants|The {thing} are good to eat. Here they call them {local}."
         else:
             text = f"a warning|Never eat the {thing}. Here they call them {local}, and bury those who did."
-        out.append((f"lore:{p.id}", text, "", 1.5))
+        carried = any(i.get("plant") == p.id for i in state.inventory)  # M32: they see what is in your bag, and say
+        out.append((f"lore:{p.id}", text, "", 5.0 if carried else 1.5))
     return out
 
 

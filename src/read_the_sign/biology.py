@@ -59,6 +59,19 @@ class Light:
         return ("visible",) if self.band in ("visible", "glow") else ("visible", self.band)
 
 
+def light_text(li: Light, mine: tuple[str, ...] = ("visible",)) -> str:
+    """M32: the light of a world, for the encyclopedia: what it peaks in, why the plants wear what they wear, where the
+    colours of what wants to be seen sit, and whether your eyes see them."""
+    if li.dark:
+        text = f"No sunlight reaches the life here: {li.why}. What wants to be seen shines with {BANDS[li.band]}."
+    else:
+        text = (f"The {li.star} light peaks in {li.peak}. The leaves are {' and '.join(li.leaves)}: {li.why}. "
+                f"Blooms and fruit stand out in {', '.join(li.signal)}, against a {li.sky} sky ({BANDS[li.band]}).")
+    if li.band not in ("visible", "glow"):
+        text += " Your eyes see them." if li.band in mine else " Your eyes do not see those colours: a spectral visor would."
+    return text
+
+
 @lru_cache(maxsize=64)
 def _light(star: str, sky: str, dark: bool) -> Light:
     if dark:
@@ -121,7 +134,7 @@ def plant_line(world, p, eco=None, name_animal=None) -> str:
     seen = f" ({BANDS[li.band]})" if li.band in ("infrared", "ultraviolet") else ""
     y = eco.years.get(p.id) if eco is not None else None
     who = ""
-    if y is not None and y.pollinator and name_animal is not None:
+    if y is not None and y.pollinator in eco.species and name_animal is not None:
         who = f" {marks.cap(name_animal(eco.species[y.pollinator]))} carry its pollen."
     elif y is not None and y.pollinator == "self":
         who = " Nothing here visits it; it sets seed by itself."

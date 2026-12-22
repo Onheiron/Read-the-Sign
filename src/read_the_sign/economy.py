@@ -283,7 +283,17 @@ def stock(scene, lm, c) -> list[tuple[str, dict]]:
                 break
         if fluids.air_lifts(w) and tech.level(c) >= 2 and r.random() < 0.4:
             out.append(("item", items.make("balloon" if tech.path_of(c) != "growth" else "float", "uncommon")))
+        if tech.level(c) >= RESTOCK and getattr(st, "needs", None):  # M32: spare cells; never the gear itself
+            out.append(("item", {"id": "cell", "rarity": "uncommon", "uses": 1}))
     return out
+
+
+RESTOCK = 3  # M32 (Carlo): towns of lightning or more charge your gear, mend it and sell cells; the gear is bought aboard
+
+
+def service_price(c, what: str, n: int = 1) -> int:
+    """What a town of lightning asks to charge your gear (each piece) or mend a torn suit."""
+    return max(1, math.ceil({"charge": 2, "mend": 5}[what] * n / rate(c)))
 
 
 def stall_price(scene, lm, c, kind: str, thing: dict) -> int:
@@ -338,7 +348,18 @@ class MarketScene(Scene):
                 out.append(Action(f"Buy the {t['name']} for {money(c, p)}: it stays moored here until you take it out", self._buy(i, kind, t, p)))
             elif kind == "mount" and not st.mount and t["id"] in ws.species:
                 out.append(Action(f"Buy a {ws.creature_word(ws.species[t['id']])} broken to ride for {money(c, p)}", self._buy(i, kind, t, p)))
-        goods = sorted((g for g in st.inventory if not g.get("held")), key=lambda g: -worth(g))
+        if tech.level(c) >= RESTOCK:
+            from . import needs
+
+            flat = needs.flat(st)
+            p = service_price(c, "charge", len(flat))
+            if flat and can_pay(ws.world, st, c, p):
+                out.append(Action(f"Have your gear charged at the power-house for {money(c, p)} (1h)", self._charge(p)))
+            for g in needs.torn(st):
+                p = service_price(c, "mend")
+                if can_pay(ws.world, st, c, p):
+                    out.append(Action(f"Have your {items.name(g)} mended for {money(c, p)} (2h)", self._mend(g, p)))
+        goods = sorted((g for g in st.inventory if not g.get("held") and not g.get("gear")), key=lambda g: -worth(g))
         for g in goods[:8]:
             p = price(ws, lm, c, g, selling=True)
             if p > 0:
@@ -400,6 +421,32 @@ class MarketScene(Scene):
                 st.mount, st.companion = sp.id, sp.id
                 self.write(f"The {ws.creature_word(sp)} is yours, broken to the saddle, for {money(self.c, p)}.")
                 ws._note(f"Bought a {ws.creature_word(sp)} to ride in {self.lm.name}.")
+            return self
+
+        return run
+
+    def _charge(self, p: int):
+        def run():
+            from . import needs
+
+            for line in spend(self.back.world, self.state, self.c, p):
+                self.write(line)
+            needs.charge_all(self.state)
+            self.state.turn += 1
+            self.write("At the power-house they plug your gear into a humming wall; within the hour it is full.")
+            return self
+
+        return run
+
+    def _mend(self, g: dict, p: int):
+        def run():
+            from . import needs
+
+            for line in spend(self.back.world, self.state, self.c, p):
+                self.write(line)
+            needs.mend(g)
+            self.state.turn += 2
+            self.write(f"A fitter seals the tear in your {items.name(g)} with a hot iron. It holds.")
             return self
 
         return run

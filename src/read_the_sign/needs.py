@@ -26,6 +26,7 @@ GEAR = {
     "digester": ("digester", ("food",), 120, 10, "a gut-pump that makes the food of another chemistry something you can live on"),
 }
 CELL_PRICE = 3
+LOCKER = 4  # meals the lander keeps (twice as many with the ship's ration locker)
 # need -> (what it is, hours for each health lost without gear (0: it only weakens you), how it kills)
 NEEDS = {
     "air": ("there is no air here your body can breathe", 0.25, "Suffocated"),
@@ -40,6 +41,21 @@ NEEDS = {
     "food": ("the life here is of another chemistry: its food will not feed you", 0, ""),
 }
 HEAVY = {"Vigor": -2, "Agility": -2, "Endurance": -1}
+# M32 (Carlo, 2026-12-22): no body adapts to a world by living on it. The cradle grows it anew at every landing, and can
+# grow it a little otherwise: rebirth modifiers, set when you choose who goes down, kept as presets for every body, for
+# one avatar or for one planet. id -> (name, what it changes, what it costs the body)
+MODS = {
+    "lungs": ("deep lungs", "breathes air half as rich, and bears air half as thin", {"Vigor": -1}),
+    "bones": ("dense bones", "carries half a world's weight more", {"Agility": -1}),
+    "hide": ("thick hide", "bears 15° more cold, and 15° less heat", {"Stealth": -1}),
+    "veins": ("cool veins", "bears 15° more heat, and 15° less cold", {"Endurance": -1}),
+    "skin": ("hard skin", "bears air three times as caustic", {"Smell": -1}),
+    "gut": ("broad gut", "gets more than half a meal from the food of another chemistry", {"Smell": -1, "Calm": -1}),
+    "eyes": ("wide eyes", "sees the colours of other stars, heat and the light beyond violet", {"Calm": -1}),
+    "marrow": ("shielded marrow", "bears a sky that lets the star's fire through", {"Endurance": -1}),
+}
+MAX_MODS = 2
+TEARS = ("psuit", "shell", "sealed", "thermal", "cooling")  # suits a heavy wound can tear: they leak, and run down fast
 STANDARD = {"breathes": "O2", "o2": 0.21, "pressure": 1.0, "temp": 15.0, "gravity": 1.0, "liquid": "water",
             "eyes": ["visible"], "shield": True, "world": "a garden world"}
 
@@ -73,6 +89,51 @@ def home_for(avatar) -> dict:
     except (ValueError, IndexError):
         return dict(STANDARD)
     return home_of(body, float(parts[2]) if len(parts) > 2 else 0.5)
+
+
+def reborn(home: dict, mods: list[str]) -> dict:
+    """The home of a body grown with these modifiers (MODS): what it needs changes, not what it was grown for."""
+    h = dict(home, eyes=list(home.get("eyes", ["visible"])), mods=list(mods))
+    for m in mods:
+        if m == "lungs":
+            h["o2"] = h.get("o2", 0.21) * 0.5
+            h["pressure"] = h.get("pressure", 1.0) * 0.5
+        elif m == "bones":
+            h["gravity"] = h.get("gravity", 1.0) + 0.5
+        elif m == "hide":
+            h["temp"] = h.get("temp", 15.0) - 15
+        elif m == "veins":
+            h["temp"] = h.get("temp", 15.0) + 15
+        elif m == "eyes":
+            h["eyes"] = sorted(set(h["eyes"]) | {"visible", "infrared", "ultraviolet"})
+        elif m == "marrow":
+            h["shield"] = False
+    return h
+
+
+def mod_costs(state) -> dict[str, int]:
+    """What the rebirth modifiers of this body take from its stats."""
+    out: dict[str, int] = {}
+    for m in getattr(state, "home", {}).get("mods", []):
+        for s, v in MODS[m][2].items():
+            out[s] = out.get(s, 0) + v
+    return out
+
+
+def answers(home: dict, env: dict | None, mod: str) -> list[str]:
+    """The needs a modifier would take away from this body on this world."""
+    if mod in home.get("mods", []):
+        return []
+    return [n for n in check(home, env) if n not in check(reborn(home, [*home.get("mods", []), mod]), env)]
+
+
+def preset(profile, avatar_id: str, planet: str) -> list[str]:
+    """The modifiers to grow a body with: the planet's preset, else the avatar's, else the one for every body."""
+    p = getattr(profile, "presets", {}) or {}
+    for k in (f"planet:{planet}", f"avatar:{avatar_id}", "all"):
+        if k in p:
+            return [m for m in p[k] if m in MODS][:MAX_MODS]
+    return []
 
 
 # -- what a world asks of it --
@@ -109,7 +170,8 @@ def check(home: dict, env: dict | None) -> list[str]:
         out.append("crush")
     used = home.get("gases", {})  # what its own air had: a body is made to bear that
     burns = [g for g in ("SO2", "NH3", "CH4", "C2H6") if g != gas]
-    if any(gases.get(g, 0) * pr > max(0.02, 3 * used.get(g, 0.0)) for g in burns) and "thin" not in out and "crush" not in out:
+    hard = 3 if "skin" in home.get("mods", []) else 1
+    if any(gases.get(g, 0) * pr > max(0.02, 3 * used.get(g, 0.0)) * hard for g in burns) and "thin" not in out and "crush" not in out:
         out.append("caustic")
     t, ht = env["temp"], home.get("temp", 15.0)
     if t < ht - 25:
@@ -151,12 +213,20 @@ def plan(home: dict, env: dict | None, owned: dict[str, int]) -> list[tuple[str,
 
 
 # -- a landing --
-def equip(state, home: dict, world, profile) -> list[str]:
-    """Before the landing: the body's needs on this world, and the gear the ship has for them goes down with it."""
-    state.home = dict(home)
+def equip(state, home: dict, world, profile, mods=()) -> list[str]:
+    """Before the landing: the body's needs on this world (grown with its rebirth modifiers), and the gear the ship has
+    for them goes down with it; the lander keeps a locker of rations (M32)."""
+    mods = [m for m in mods if m in MODS][:MAX_MODS]
+    home = reborn(home, mods) if mods else dict(home)
+    state.home = home
     state.needs = check(home, env_of(world))
     state.lander = list(world.start)
+    state.locker = LOCKER + (LOCKER if "rations" in getattr(state, "unlocks", []) else 0)
     lines = []
+    if mods:
+        cost = mod_costs(state)
+        lines.append("The cradle grows the body with " + _and([MODS[m][0] for m in mods]) + " ("
+                     + ", ".join(f"{v} {s}" for s, v in sorted(cost.items())) + ").")
     taken: set[str] = set()
     for n in state.needs:
         if any(g in taken for g in gear_for(n)):
@@ -220,7 +290,7 @@ def tick(state, hours: float) -> list[str]:
             if id(live) not in used:
                 used.add(id(live))
                 before = live["charge"]
-                live["charge"] = max(0.0, round(before - hours, 2))
+                live["charge"] = max(0.0, round(before - hours * (3 if live.get("torn") else 1), 2))  # a torn suit leaks
                 full = GEAR[live["id"]][2]
                 if before > full * 0.25 >= live["charge"] > 0:
                     out.append(f"Your {GEAR[live['id']][0]} is running down: about {round(live['charge'])}h left.")
@@ -252,16 +322,64 @@ def tick(state, hours: float) -> list[str]:
     return out
 
 
+def tear(state, r) -> str:
+    """A heavy wound may tear the suit you wear: it leaks, and runs down three times as fast until it is mended."""
+    worn = [it for it in state.inventory if it.get("gear") and it["id"] in TEARS and not it.get("torn")
+            and set(GEAR[it["id"]][1]) & set(getattr(state, "needs", []) or [])]
+    if not worn or r.random() >= 0.5:
+        return ""
+    it = r.choice(worn)
+    it["torn"] = True
+    return f"Your {GEAR[it['id']][0]} is torn: it leaks, and will run down three times as fast until it is mended."
+
+
+def mend(it: dict) -> None:
+    it.pop("torn", None)
+
+
+def torn(state) -> list[dict]:
+    return [it for it in state.inventory if it.get("gear") and it.get("torn")]
+
+
+def flat(state) -> list[dict]:
+    """Gear that is not full: what a town of lightning can charge for you."""
+    return [it for it in state.inventory if it.get("gear") and it.get("charge", 0) < GEAR[it["id"]][2] - 0.5]
+
+
+def charge_all(state) -> None:
+    for it in state.inventory:
+        if it.get("gear"):
+            it["charge"] = GEAR[it["id"]][2]
+
+
+def lasts(state) -> float:
+    """M32: hours until a piece of gear that keeps you alive dies with no cell left to change (each cell goes to the piece
+    that runs dry first), or a large number if nothing would."""
+    import heapq
+
+    gear = [it for it in state.inventory if it.get("gear") and any(NEEDS[n][1] for n in set(GEAR[it["id"]][1]) & set(state.needs))]
+    if not gear:
+        return 9999.0
+    cells = sum(1 for it in state.inventory if it["id"] == "cell")
+    heap = [(it.get("charge", 0) / (3 if it.get("torn") else 1), GEAR[it["id"]][2] / (3 if it.get("torn") else 1)) for it in gear]
+    heapq.heapify(heap)
+    while True:
+        t, full = heapq.heappop(heap)
+        if not cells:
+            return t
+        cells -= 1
+        heapq.heappush(heap, (t + full, full))
+
+
 def wants_lander(state) -> bool:
-    """Your gear will not last much longer than the way back to the lander (as the crow flies, at a slow pace), and you
-    have no spare cell."""
+    """Your gear (with the cells you carry) will not last much longer than the way back to the lander (as the crow
+    flies, at a slow pace)."""
     import math
 
     if not getattr(state, "needs", None) or not state.lander or list(state.pos) == list(state.lander):
         return False
-    gear = [it for it in state.inventory if it.get("gear") and set(GEAR[it["id"]][1]) & set(state.needs) and NEEDS[GEAR[it["id"]][1][0]][1]]
-    way = math.dist(state.pos, state.lander) * 3 + 12
-    return any(it["charge"] <= max(way, GEAR[it["id"]][2] / 3) for it in gear) and not any(it["id"] == "cell" for it in state.inventory)
+    way = math.dist(state.pos, state.lander) * 3.5 + 16 + (12 if getattr(state, "energy", 10) <= 4 else 0)  # and a sleep on the way
+    return lasts(state) <= way
 
 
 def weakened(state) -> dict[str, int]:
@@ -275,7 +393,7 @@ def digest(state, local: bool = True) -> float:
     """How much of a meal of this world your body can use: all of it, or a little with no digester."""
     if not local or "food" not in (getattr(state, "needs", None) or []) or covered(state, "food"):
         return 1.0
-    return 0.25
+    return 0.6 if "gut" in state.home.get("mods", []) else 0.25
 
 
 def least(state) -> tuple[str, float] | None:
@@ -301,8 +419,11 @@ def rows(state) -> list[str]:
     for n in getattr(state, "needs", None) or []:
         gear = [it for it in state.inventory if it.get("gear") and n in GEAR[it["id"]][1]]
         it = max(gear, key=lambda i: i.get("charge", 0)) if gear else None
-        answer = f"{GEAR[it['id']][0]}, {round(it['charge'])}h left" if it else "nothing answers it"
+        answer = f"{GEAR[it['id']][0]}, {round(it['charge'])}h left" + (", torn" if it.get("torn") else "") if it else "nothing answers it"
         out.append(f"{marks.cap(NEEDS[n][0])}: {answer}.")
+    mods = getattr(state, "home", {}).get("mods", [])
+    if mods:
+        out.append("Grown with " + _and([MODS[m][0] for m in mods]) + ".")
     return out
 
 

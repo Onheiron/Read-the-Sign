@@ -233,6 +233,11 @@ def wound(scene, n: int, cause: str) -> int:
         said = moods.hurt(scene, rng.stream(scene.state.event_seed, "hurt", str(st.turn)))
         if said:
             scene.write(said)
+        from . import needs
+
+        torn = needs.tear(st, rng.stream(scene.state.event_seed, "tear", str(st.turn)))  # M32: the suit may tear
+        if torn:
+            scene.write(torn)
     if world is not None and 0 < st.hp:
         for line in twists.shared_wound(scene, n):  # M23: the one you guard may be caught in it too
             scene.write(line)
@@ -952,15 +957,15 @@ def starving(scene) -> Encounter:
         return
 
     def or_die(resolve):
-        """Carlo: starving with nothing to eat, if you cannot get food here you die here."""
+        """M32: starving with nothing found, you do not drop dead there: you go on, and the hunger eats your health hour
+        by hour (survival.drain) until you find food, a village or your lander's locker."""
         def run(d: int):
             fight = resolve(d)
             if fight is not None:
                 return fight  # the quarry turned on you: the fight comes first, the hunger after
             if st.food <= 0 and not st.over:
-                st.hp, st.over = 0, True
-                scene.write("There is nothing left in you. You lie down by the way and do not get up again.")
-                st.journal.append("Starved to death on the road.")
+                hours = max(1, st.hp) * (st.food_hours or survival.FOOD_HOURS)
+                scene.write(f"You find nothing. You go on with nothing in you: at this rate the hunger will have you in about {hours}h.")
         return run
 
     unknown = [i for i in st.inventory if i["id"] == "food" and not i.get("safe")]
@@ -970,6 +975,84 @@ def starving(scene) -> Encounter:
         opts.append(Option("Hunt something (3h)", "Instinct", or_die(hunt), items.bonus(st.inventory, "snare"),
                            "a snare" if items.bonus(st.inventory, "snare") else ""))
     return Encounter("Starving", "Your stomach is a knot and your hands shake. You will not get much further without food.", opts, kind="food")
+
+
+def test_food(scene, item: dict) -> Encounter:
+    """M32: find out if something you carry is food without eating a meal of it: smell it, or touch a little to your lip
+    and wait. A poison found that way hurts only a little."""
+    from . import pack
+
+    st = scene.state
+    plant = next((p for p in scene.flora if p.id == item.get("plant")), None)
+    name = items.name(item)
+
+    def learn(safe: bool) -> None:
+        if plant is not None:
+            pack.learn_plant(st, plant, safe=safe, codex=scene.codex)
+        for i in st.inventory:
+            if i.get("plant") == item.get("plant") and safe:
+                i["safe"] = True
+
+    def smell(d: int):
+        st.turn += 1
+        good = plant is None or plant.edible
+        if d >= 3:
+            scene.write(f"You know that smell now: the {name} " + ("are food." if good else "are poison. You will not eat them."))
+            learn(good)
+        elif d == 2:
+            scene.write(f"The {name} smell " + ("of nothing that warns you" if good else "sharp, a little like burning") + "; you cannot be sure.")
+        else:
+            scene.write(f"The {name} smell of the bag and of your hands. You learn nothing.")
+
+    def lip(d: int):
+        st.turn += 2
+        good = plant is None or plant.edible
+        if good:
+            scene.write(f"You touch a crumb of the {name} to your lip and wait two hours. Nothing burns, nothing numbs: they are food.")
+            learn(True)
+            return
+        harm = 0 if d >= 2 else (1 if d == 1 else max(1, plant.harm // 2))
+        scene.write(f"A crumb of the {name} on your lip, and it numbs at once" + (": you spit and rinse, and the numbness passes." if not harm
+                                                                                  else ". Your mouth swells and your head spins."))
+        if harm:
+            wound(scene, harm, f"Poisoned by {plant.look()}, testing it.")
+        learn(False)
+
+    return Encounter(f"Testing the {name}", f"You have {name} in your bag and do not know if they are food.", [
+        Option("Smell them, and think of what smelled so before (1h)", "Smell", smell),
+        Option("Touch a crumb to your lip and wait (2h)", "Calm", lip),
+        Option("Leave them be", None, lambda d: scene.write("You leave them in the bag, untried."), idle=True)], kind="food")
+
+
+def _patch_with(st) -> dict | None:
+    """Something to patch a torn suit with: a sticky material, or a made cloth that is waterproof."""
+    mats = [m for m in st.inventory if m["id"] == "material" and (m.get("props", {}).get("sticky", 0) >= 4
+                                                                  or m.get("props", {}).get("waterproof", 0) >= 5)]
+    return max(mats, key=lambda m: sum(m.get("props", {}).values()), default=None)
+
+
+def mend_gear(scene, it: dict, patch: dict) -> Encounter:
+    """M32: a torn suit patched by hand: it holds, or it holds for now."""
+    from . import needs
+
+    st = scene.state
+
+    def go(d: int):
+        st.turn += 2
+        if patch in st.inventory:
+            st.inventory.remove(patch)
+        if d >= 2:
+            needs.mend(it)
+            scene.write(f"The patch of {items.name(patch)} holds: your {items.name(it)} keeps its charge again.")
+        elif d == 1:
+            scene.write(f"The patch peels away as soon as you move. Your {items.name(it)} still leaks.")
+        else:
+            it["charge"] = max(0.0, it.get("charge", 0) - 6)
+            scene.write(f"You make the tear worse working at it, and the {items.name(it)} loses charge while it is open.")
+
+    return Encounter(f"A torn {items.name(it)}", f"Your {items.name(it)} leaks through its tear; the {items.name(patch)} could close it.", [
+        Option(f"Work the {items.name(patch)} into the tear (2h)", "Craft", go),
+        Option("Leave it for now", None, lambda d: None, idle=True)], kind="craft")
 
 
 def _forage(scene, d: int, desperate: bool = False) -> None:
@@ -1755,6 +1838,15 @@ def place_encounter(scene) -> Encounter | None:
             if meal is not None and not st.companion and sp.temperament != "aggressive":
                 fixed.append(Option(f"Feed the {name} the {items.name(meal)}: it eats those", None,
                                     _step2(scene, tame(scene, c, name, sp, meal))))
+    untried = [i for i in st.inventory if i["id"] == "food" and not i.get("safe") and i.get("plant")
+               and f"safe:{i['plant']}" not in st.knowledge and f"poison:{i['plant']}" not in st.knowledge]
+    if untried:  # M32: find out what you carry before you have to gamble on it
+        (fixed if st.food <= 8 else extra).append(Option(f"Test the {items.name(untried[0])} you carry", None,
+                                                         _step2(scene, _k("food", test_food(scene, untried[0])))))
+    for it in [g for g in st.inventory if g.get("gear") and g.get("torn")][:1]:
+        patch = _patch_with(st)
+        if patch is not None:  # M32: a torn suit patched with something sticky and tight
+            fixed.append(Option(f"Patch your {items.name(it)} with the {items.name(patch)}", None, _step2(scene, mend_gear(scene, it, patch))))
     tame_ride = transport.break_in(scene) if st.companion and not st.mount else None
     if tame_ride is not None:  # M21: the beast that follows you could carry you
         fixed.append(Option(f"Break your {tame_ride.title[4:]} to ride", None, _step2(scene, tame_ride)))

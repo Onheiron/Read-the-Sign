@@ -101,6 +101,7 @@ def record_run(profile: Profile, state: RunState, world: World, arc: str | None)
         record = PlanetRecord(state.build_seed, str(world.name), planet=site.body.ref if site else "")
         profile.planets.append(record)
     profile.days += state.turn / 24
+    record.left = profile.days  # M32: when the scout epoch last saw this site
     if state.ending != "recalled":  # the ship's charts keep what the landing saw (giving up keeps nothing)
         record.charted = sorted(set(record.charted) | set(state.map_seen) | set(state.map_walked))
         reached = [k.split(":", 1)[1] for k in state.codex if k.startswith("place:")]
@@ -216,7 +217,8 @@ class ShipScene(Scene):
         if self.system is not None:
             self.courses = {}
             for b in self.system.bodies:
-                label = f"Set course for {b.name}, the {_nth(b.index)} planet ({b.kind})"
+                way = "in orbit" if b.index == self.profile.at else f"{travel_days(self.system, self.profile.at, b.index, self.profile.days)} days away"
+                label = f"Set course for {b.name}, the {_nth(b.index)} planet ({b.kind}; {way})"
                 self.courses[label] = b.index
                 out.append(Action(label, self._orbit(b)))
             if any(u[0] not in self.profile.unlocks for u in UNLOCKS):
@@ -259,6 +261,13 @@ class ShipScene(Scene):
 
     def _orbit(self, body: Body):
         def run() -> Scene:
+            if body.index != self.profile.at:  # M32: the way between planets takes days of the scout epoch, not of yours
+                assert self.system is not None
+                days = travel_days(self.system, self.profile.at, body.index, self.profile.days)
+                self.profile.days += days
+                self.profile.at = body.index
+                save_profile(self.profile, self.profile_path)
+                self.write(f"The ship crosses to {body.name}: {days} days go by in the system, and the planets move on.")
             return PlanetScene(self, body)
 
         return run
@@ -270,7 +279,7 @@ class ShipScene(Scene):
         assert sysm is not None
         star = sysm.stars[0]
         alive = len([a for a in self.profile.avatars if not a.lost])
-        top = [("✶ ", STAR_STYLE.get(_colour(star), "S")), (_stars(sysm), ""), (f"  ·  day {int(self.profile.days) + 1} of the voyage", "d")]
+        top = [("✶ ", STAR_STYLE.get(_colour(star), "S")), (_stars(sysm), ""), (f"  ·  scout epoch: day {int(self.profile.days) + 1}", "d")]
         low = [("Credits ", "d"), (str(self.profile.credits), "S"), ("  ·  avatars in the cradle ", "d"), (str(alive), "b"),
                ("  ·  landings ", "d"), (str(sum(p.visits for p in self.profile.planets)), "b")]
         return top, low
@@ -317,6 +326,23 @@ class ShipScene(Scene):
         save_profile(self.profile, self.profile_path)
         self.write("The ship drifts on. Until next time.")
         self.quit = True
+
+
+def travel_days(sysm: System, at: int, to: int, epoch: float) -> int:
+    """M32: days the ship takes to cross to a planet, from where the planets stand at this point of the scout epoch
+    (from the system's edge if it orbits none yet)."""
+    import math
+
+    from .hud_ship import where
+
+    b = sysm.bodies[to]
+    if at < 0 or at >= len(sysm.bodies):
+        far = max(o.orbit for o in sysm.bodies) * 1.2
+        return max(3, round(4 + 14 * (far - b.orbit)))
+    a = sysm.bodies[at]
+    pa, pb = where(a, epoch), where(b, epoch)
+    d = math.dist((a.orbit * math.cos(pa), a.orbit * math.sin(pa)), (b.orbit * math.cos(pb), b.orbit * math.sin(pb)))
+    return max(2, round(2 + 14 * d))
 
 
 def _nth(i: int) -> str:
@@ -633,6 +659,7 @@ class AvatarScene(Scene):
         self.world = changes.apply(World(seed, site), self.record.changes if self.record else [])
         self.key = site.body.ref if site is not None else str(seed)  # reputation is the planet's
         self.wearers: dict[str, Avatar | None] = {}  # choice label -> the avatar it wears (None: grow a new one)
+        self.mods: list[str] | None = None  # M32: rebirth modifiers chosen here (None: each body's preset)
 
     def header(self) -> str:
         if self.site is not None:
@@ -653,11 +680,24 @@ class AvatarScene(Scene):
         lines.append("Which avatar will you wear?")
         return "\n".join(lines)
 
+    def mods_for(self, a: Avatar | None) -> list[str]:
+        """M32: the rebirth modifiers a body would be grown with: chosen here, else its preset."""
+        from . import needs
+
+        if self.mods is not None:
+            return list(self.mods)
+        return needs.preset(self.ship.profile, a.id if a is not None else "", self.key)
+
+    def home_of(self, a: Avatar) -> dict:
+        from . import needs
+
+        return needs.reborn(needs.home_for(a), self.mods_for(a))
+
     def needs_of(self, a: Avatar) -> list[tuple[str, str, bool]]:
         """M31: what this body would need down there, and whether the ship has the gear for it."""
         from . import needs
 
-        return needs.plan(needs.home_for(a), needs.env_of(self.world), self.ship.profile.gear)
+        return needs.plan(self.home_of(a), needs.env_of(self.world), self.ship.profile.gear)
 
     def actions(self) -> list[Action]:
         from . import needs
@@ -679,6 +719,10 @@ class AvatarScene(Scene):
             label = f"Wear {a.name} ({titles}{known}{fit})"
             self.wearers[label] = a
             out.append(Action(label, self._wear(a)))
+        if self.site is not None:
+            mods = self.mods_for(None)
+            told = ", ".join(needs.MODS[m][0] for m in mods) or "none"
+            out.append(Action(f"Set the rebirth modifiers (now: {told})", lambda: ModScene(self)))
         out.append(Action("Back to the bridge", lambda: self.ship))
         return out
 
@@ -747,9 +791,11 @@ class AvatarScene(Scene):
             right += para(f"Landings: {pick.runs}  ·  known on this planet: {rep or 'not at all'}  ·  {pick.bonus_text()}.", rw, "d")
             from . import needs
 
-            home = needs.home_for(pick)
+            home = self.home_of(pick)
             plan = self.needs_of(pick)
-            right += para(f"Grown for {home.get('world', 'another world')}.", rw, "d")
+            grown = home.get("mods", [])
+            right += para(f"Grown for {home.get('world', 'another world')}" + (", reborn with " + ", ".join(needs.MODS[m][0] for m in grown)
+                                                                              if grown else "") + ".", rw, "d")
             if not plan:
                 right += para("Its body can live down there as it is.", rw, "g")
             for n, gid, ok in plan:
@@ -792,6 +838,8 @@ class AvatarScene(Scene):
             who = self.ship.profile.avatar(h.get("avatar"))
             did = ENDING_VERBS.get(h.get("ending") or "", "did not come back")
             out.append(f"{who.name if who else 'Someone from your ship'} {did} here, after {h.get('days', '?')} days.")
+        if rec is not None and rec.left >= 0 and self.ship.profile.days - rec.left >= 1:
+            out.append(f"{int(self.ship.profile.days - rec.left)} days of the scout epoch have gone by since the last landing here.")
         out += rec.news[-2:] if rec else []
         for other in self.ship.profile.planets:
             if other.planet == site.body.ref and other.seed != site.seed and other.news:
@@ -812,7 +860,7 @@ class AvatarScene(Scene):
             if self.site is not None and self.world.cultures:  # M31: the world it is grown for is the one below
                 avatar.home = f"{self.site.system_seed}:{self.site.planet}:{self.site.heat}"
             state.avatar_id = avatar.id
-            for line in needs.equip(state, needs.home_for(avatar), self.world, self.ship.profile):
+            for line in needs.equip(state, needs.home_for(avatar), self.world, self.ship.profile, self.mods_for(None)):
                 self.write(line)
             save_profile(self.ship.profile, self.ship.profile_path)
 
@@ -836,11 +884,87 @@ class AvatarScene(Scene):
             state.journal.append(f"Landed on {self.world.name} wearing {avatar.name} again.")
             from . import needs
 
-            for line in needs.equip(state, needs.home_for(avatar), self.world, self.ship.profile):  # M31: its gear goes down with it
+            for line in needs.equip(state, needs.home_for(avatar), self.world, self.ship.profile, self.mods_for(avatar)):  # M31, M32
                 self.write(line)
             save_profile(self.ship.profile, self.ship.profile_path)
             save_run(state, self.ship.run_path)
             return land(state, self.write, self.world)
+
+        return run
+
+
+class ModScene(Scene):
+    """M32 rebirth modifiers (Carlo, 2026-12-22): the cradle grows every body anew at a landing, and can grow it a little
+    otherwise for the world below. Choose up to two; keep them as a preset for every body, for one avatar or for this
+    planet (needs.MODS, needs.preset)."""
+
+    in_run = False
+
+    def __init__(self, back: AvatarScene) -> None:
+        super().__init__(None, back.write)  # type: ignore[arg-type]
+        self.back = back
+        if back.mods is None:
+            back.mods = back.mods_for(None)
+
+    def header(self) -> str:
+        return "== SHIP ==\n[The cradle: rebirth modifiers]"
+
+    def living(self) -> list[Avatar]:
+        return [a for a in self.back.ship.profile.avatars if not a.lost]
+
+    def describe(self) -> str:
+        from . import needs
+
+        mods = self.back.mods or []
+        lines = [("The cradle grows each body anew for a landing. It can grow it a little otherwise, for the world below; "
+                  f"each change costs the body something. Up to {needs.MAX_MODS}.")]
+        lines.append("Now: " + (", ".join(needs.MODS[m][0] for m in mods) or "none") + ".")
+        env = needs.env_of(self.back.world)
+        for a in self.living():
+            left = [needs.NEEDS[n][0] for n in needs.check(self.back.home_of(a), env)]
+            lines.append(f"  {a.name}, so grown: " + ("; ".join(left) if left else "needs nothing down there") + ".")
+        return "\n".join(lines)
+
+    def actions(self) -> list[Action]:
+        from . import needs
+
+        mods = self.back.mods or []
+        env = needs.env_of(self.back.world)
+        out = []
+        for mid, (name, what, cost) in needs.MODS.items():
+            price = ", ".join(f"{v} {s}" for s, v in cost.items())
+            if mid in mods:
+                out.append(Action(f"Grow without {name}", self._toggle(mid)))
+                continue
+            if len(mods) >= needs.MAX_MODS:
+                continue
+            helps = [a.name for a in self.living()
+                     if needs.answers(needs.reborn(needs.home_for(a), mods), env, mid)]
+            out.append(Action(f"Grow with {name}: {what} ({price})" + (f"; it helps {', '.join(map(str, helps[:2]))} down there" if helps else ""),
+                              self._toggle(mid)))
+        out.append(Action("Keep these for every body", self._keep("all")))
+        out.append(Action("Keep these for this planet", self._keep(f"planet:{self.back.key}")))
+        for a in self.living()[:4]:
+            out.append(Action(f"Keep these for {a.name}", self._keep(f"avatar:{a.id}")))
+        out.append(Action("Back to who goes down", lambda: self.back))
+        return out
+
+    def _toggle(self, mid: str):
+        def run() -> Scene:
+            mods = list(self.back.mods or [])
+            self.back.mods = [m for m in mods if m != mid] if mid in mods else [*mods, mid]
+            return self
+
+        return run
+
+    def _keep(self, key: str):
+        def run() -> Scene:
+            p = self.back.ship.profile
+            p.presets[key] = list(self.back.mods or [])
+            save_profile(p, self.back.ship.profile_path)
+            what = "every body is grown so, unless an avatar or a planet has its own." if key == "all" else "they come first for it from now on."
+            self.write("The cradle keeps them: " + what)
+            return self
 
         return run
 

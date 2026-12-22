@@ -57,6 +57,8 @@ def effective(state: RunState) -> Character:
         c.stats[s] = max(1, c.stats[s] + v)
     for s, v in needs.weakened(state).items():  # M31: the weight of a heavy world, with no exo-frame
         c.stats[s] = max(1, c.stats[s] + v)
+    for s, v in needs.mod_costs(state).items():  # M32: what the body's rebirth modifiers cost it
+        c.stats[s] = max(1, c.stats[s] + v)
     return c
 
 

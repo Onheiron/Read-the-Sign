@@ -44,7 +44,9 @@ def read(_p):
     elif type(sc).__name__=="PaceScene":
         hpmax=sc.back.character.hp_max
         safe_food=any(i["id"] in ("food","rations") and (i.get("safe") or i["id"]=="rations") for i in st.inventory)
-        if st.hp<0.5*hpmax: want="Crawl"
+        from read_the_sign import needs as _n
+        if st.needs and _n.lasts(st) < 30: want="Walk"  # M32: the gear runs low: no time to crawl
+        elif st.hp<0.5*hpmax: want="Crawl"
         elif st.food<=5 and not safe_food: want="Forage"
         else: want=r.choice(["Walk","Walk","Walk","Rush","Stroll","Hunt"])
         carried=[l for l in labels if l.startswith(("Ride your","Drive the","Take the","Join a caravan","Hire a cab","Fly ","Ride on","Sail your"))
@@ -83,7 +85,8 @@ def read(_p):
             else:
                 pick=r.choice(choices)
         elif step1:
-            if st.food<=5 and has("Look for food"): pick=has("Look for food")
+            if has("Test the") and tries.get(("test",has("Test the")),0)<2: tries[("test",has("Test the"))]=tries.get(("test",has("Test the")),0)+1; pick=has("Test the")
+            elif st.food<=5 and has("Look for food"): pick=has("Look for food")
             elif st.energy<=3 or (st.hp<0.9*sc.back.character.hp_max and tries.get(("heal",st.turn//12),0)<1):
                 tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
             elif any("could help" in l for l in labels): pick=next(l for l in labels if "could help" in l)
@@ -169,7 +172,11 @@ if os.environ.get("PLAYTEST_GEAR"):  # M31: a ship-born body with the ship's sto
     from read_the_sign import needs
     from read_the_sign.system import world_for
     class _Stores: gear = {k: 1 for k in needs.GEAR} | {"cell": int(os.environ.get("PLAYTEST_GEAR"))}
-    out += needs.equip(st, dict(needs.STANDARD), world_for(st), _Stores())
+    mods = [m for m in os.environ.get("PLAYTEST_MODS", "").split(",") if m]  # M32: rebirth modifiers
+    out += needs.equip(st, dict(needs.STANDARD), world_for(st), _Stores(), mods)
+else:
+    from read_the_sign import needs
+    st.locker = needs.LOCKER  # M32: the lander's locker
 g=Game(st,pathlib.Path(tempfile.gettempdir()) / os.environ.get("PLAYTEST_SAVE", "playtest_agent.json"),read=read,write=out.append,scene=start_scene(st,out.append))
 g.run()
 print("\n".join(out))

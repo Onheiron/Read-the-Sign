@@ -70,6 +70,7 @@ class RunState:
     home: dict = field(default_factory=dict)  # M31: what the body was grown for (needs.home_of)
     needs: list = field(default_factory=list)  # M31: what this world asks of it that its home did not (needs.check)
     lander: list = field(default_factory=list)  # where the lander stands: it charges your gear
+    locker: int = 0  # M32: meals left in the lander's locker
     exposure: dict = field(default_factory=dict)  # need -> hours toward the next health lost with nothing for it
     told_exposure: list = field(default_factory=list)
     boat: dict = field(default_factory=dict)  # M29: your boat: id, name, speed, sails, at (where it is moored), level
@@ -163,6 +164,7 @@ class RunState:
             vehicle=dict(data.get("vehicle", {})),
             boat=dict(data.get("boat", {})),
             home=dict(data.get("home", {})), needs=list(data.get("needs", [])), lander=list(data.get("lander", [])),
+            locker=int(data.get("locker", 0)),
             exposure=dict(data.get("exposure", {})), told_exposure=list(data.get("told_exposure", [])),
             money={str(k): int(v) for k, v in data.get("money", {}).items()},
             sold={str(k): int(v) for k, v in data.get("sold", {}).items()},
