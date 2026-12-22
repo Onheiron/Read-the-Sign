@@ -1,6 +1,6 @@
 """The tale of a run (chronicle.py): the game keeps a plain log of the run and the ship keeps it as a tale."""
 
-from read_the_sign import chronicle
+from read_the_sign import chronicle, clock
 from read_the_sign.game import Game
 from read_the_sign.profile import Profile
 from read_the_sign.scenes import start_scene
@@ -16,8 +16,11 @@ def test_a_run_is_logged_and_told(tmp_path):
     save = tmp_path / "current.json"
     chronicle.BUFFER.clear()
     g = Game(st, save, read=lambda _p: next(picks, "999"), write=lambda _t: None, scene=start_scene(st, lambda _t: None))
-    for _ in range(12):
-        g.step()
+    try:
+        for _ in range(12):
+            g.step()
+    finally:
+        clock.use_planet(None)
     log = chronicle.log_path(save).read_text()
     assert "> 1" in log and "== " in log
     tale = chronicle.finish(save)
