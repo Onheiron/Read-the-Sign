@@ -16,8 +16,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from . import game as game_mod
 from . import chronicle, marks
+from . import game as game_mod
 from .game import Action, Game
 from .ui.frame import Frame, Line, Mark, fit, wrap
 
