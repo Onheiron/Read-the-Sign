@@ -310,7 +310,10 @@ def _local_name(scene, p: Plant, here_name: str | None) -> str:
         lang = scene.world.cultures[lm.peoples[0]].language  # the people who live here now
     else:
         lang = scene.world.language_of(lm) if lm is not None else scene.world.language
-    return lang.word(rng.stream(lang.seed, "codex", p.id), 1, 2)
+    codex = getattr(scene, "codex", None)
+    if codex is not None and codex.language.seed == lang.seed:  # your own people: the very word you know it by
+        return codex.word(p.id)
+    return lang.word(rng.stream(lang.seed, "codex", p.id, "0"), 1, 2)  # theirs, made the way your own words are
 
 
 def _gossip(scene, lm) -> str:

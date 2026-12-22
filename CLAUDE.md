@@ -364,6 +364,5 @@ Open points and likely next steps (ask Carlo before starting a milestone):
 - First release tag (offered, no answer).
 - Carlo was angry that every story was "collect the key fragments": first visits used to be always `signal`.
   More arcs are welcome; keep them rooted in what the planet generated (history, peoples, fauna).
-- Plant names: a people's word for a plant differs between what your avatar calls it (`Codex.word`, stream
-  `codex/<id>/<i>`) and what locals of the same people tell you (`pack._local_name`, stream `codex/<id>`). Seen in the
-  inspector; not fixed yet.
+- Plant names (fixed 2026-12-22): locals of your own people call a plant by your word (`pack._local_name` uses `Codex.word`);
+  other peoples' words come from the same stream shape `codex/<id>/0`.
