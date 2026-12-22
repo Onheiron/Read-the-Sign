@@ -201,10 +201,9 @@ class Facts:
                 continue
             for n in w.neighbours(*cur):
                 if not w.walkable(*n):
-                    if fluids.wet(w, n) and w.civ:  # M29: over the liquid, by boat: islands and towns on it are reachable
-                        if cost[cur] + 1.5 < cost.get(n, 1e9):
-                            cost[n], prev[n] = cost[cur] + 1.5, cur
-                            heapq.heappush(frontier, (cost[n], n))
+                    if fluids.wet(w, n) and w.civ and cost[cur] + 1.5 < cost.get(n, 1e9):  # M29: over the liquid, by boat
+                        cost[n], prev[n] = cost[cur] + 1.5, cur
+                        heapq.heappush(frontier, (cost[n], n))
                     continue
                 step = 0.6 if n in w.roads else {"mountain": 3.0, "peak": 4.0, "swamp": 2.0, "jungle": 2.0, "mangrove": 2.2,
                                                    "glacier": 2.5, "badlands": 1.8}.get(w.biome_at(*n), 1.0)
