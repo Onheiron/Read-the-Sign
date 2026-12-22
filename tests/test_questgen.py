@@ -1,6 +1,6 @@
 import math
 
-from read_the_sign import questgen
+from read_the_sign import fluids, questgen
 from read_the_sign.fauna import generate_species
 from read_the_sign.quest import reachable
 from read_the_sign.world import World
@@ -11,10 +11,22 @@ def build(seed: int, event: int):
     return w, questgen.generate(w, generate_species(w), event)
 
 
+def _by_boat(w, start):
+    """Where you can get to on foot or, M29, over the liquid in a hull."""
+    seen, todo = {start}, [start]
+    while todo:
+        cur = todo.pop()
+        for n in w.neighbours(*cur):
+            if n not in seen and (w.walkable(*n) or fluids.wet(w, n)):
+                seen.add(n)
+                todo.append(n)
+    return seen
+
+
 def test_quests_are_real_graphs_on_many_planets():
     for seed in range(25):
         w, q = build(seed, seed * 31 + 7)
-        reach = reachable(w, w.start)
+        reach = reachable(w, w.start) | _by_boat(w, w.start)
         assert len(q.whats) >= 5, seed
         assert math.isfinite(q.cost()) and q.cost() >= 2, seed
         for what in q.whats.values():

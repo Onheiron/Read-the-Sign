@@ -38,7 +38,7 @@ def test_every_kind_is_known_everywhere():
             line.format(place="X", P="Y", thing="it")
 
 
-AT = {"defend": (7300, 0, 0, 3), "seal": (7300, 0, 1, 9), "truce": (7300, 0, 2, 25), "masked": (7309, 1, 1, 138)}  # where each is drawn
+AT = {"defend": (7300, 0, 0, 90), "seal": (7300, 0, 1, 9), "truce": (7300, 0, 2, 25), "masked": (7300, 0, 1, 146)}  # where each is drawn
 
 
 def _play(want):

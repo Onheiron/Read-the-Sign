@@ -120,7 +120,14 @@ def _q():
 def _near_tile(f, pos, lo: float, hi: float, kinds=None, salt: str = ""):
     """A reachable open tile lo..hi tiles from pos (of these lands, if given), the same every time."""
     w = f.world
-    tiles = sorted(t for t in f.near_tiles(pos, int(hi) + 1) if t in f.reach and lo <= math.dist(t, pos) <= hi
+    joined, todo = {tuple(pos)}, [tuple(pos)]  # M29: the land that runs to pos, not an island over the liquid
+    while todo:
+        cur = todo.pop()
+        for n in w.neighbours(*cur):
+            if n not in joined and w.walkable(*n) and math.dist(n, pos) <= hi * 1.6:
+                joined.add(n)
+                todo.append(n)
+    tiles = sorted(t for t in f.near_tiles(pos, int(hi) + 1) if t in f.reach and t in joined and lo <= math.dist(t, pos) <= hi
                    and t not in w.landmarks and (kinds is None or w.biome_at(*t) in kinds))
     if not tiles:
         return None
@@ -458,7 +465,7 @@ class Front:
 
     def covers(self, tile, days: float) -> bool:
         d = self.dist.get(tuple(tile))
-        return d is not None and d <= self.reach(days)
+        return d is not None and d <= self.reach(days) + 1e-6
 
     def edge(self, days: float):
         """Where it will come next on its way to the target: the first open tile from its edge toward the target."""
@@ -468,7 +475,7 @@ class Front:
             line.append(t)
             t = self.prev[t]
         for tile in line:  # from the target back toward where it began
-            if self.dist[tile] <= self.reach(days):
+            if self.dist[tile] <= self.reach(days) + 1e-6:
                 break
             ahead = tile
         return ahead

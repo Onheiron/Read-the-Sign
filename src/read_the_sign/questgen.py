@@ -191,19 +191,31 @@ class Facts:
             for p in growing(world, self.flora, tile):
                 self.where[p.id].append(tile)
 
-    def _walk(self, start):
+    def _walk(self, start, sea: bool | None = None, land=None):
+        """On foot from the landing; then (M29) on over the liquid from every shore, to what cannot be walked to."""
         w = self.world
-        cost, prev = {start: 0.0}, {start: None}
-        frontier = [(0.0, start)]
+        if sea is None:
+            on_foot = self._walk(start, False)
+            return self._walk(start, True, on_foot) if w.civ else on_foot
+        if sea:
+            lc, lp = land
+            cost, prev = dict(lc), dict(lp)
+            frontier = sorted((c, t) for t, c in lc.items())
+            land = set(lc)
+        else:
+            cost, prev = {start: 0.0}, {start: None}
+            frontier = [(0.0, start)]
         while frontier:
             c, cur = heapq.heappop(frontier)
             if c > cost[cur]:
                 continue
             for n in w.neighbours(*cur):
                 if not w.walkable(*n):
-                    if fluids.wet(w, n) and w.civ and cost[cur] + 1.5 < cost.get(n, 1e9):  # M29: over the liquid, by boat
+                    if sea and fluids.wet(w, n) and n not in land and cost[cur] + 1.5 < cost.get(n, 1e9):  # M29: over the liquid
                         cost[n], prev[n] = cost[cur] + 1.5, cur
                         heapq.heappush(frontier, (cost[n], n))
+                    continue
+                if sea and n in land:  # what you can walk to keeps the cost of walking there
                     continue
                 step = 0.6 if n in w.roads else {"mountain": 3.0, "peak": 4.0, "swamp": 2.0, "jungle": 2.0, "mangrove": 2.2,
                                                    "glacier": 2.5, "badlands": 1.8}.get(w.biome_at(*n), 1.0)

@@ -35,6 +35,7 @@ SHAPES = {
     "coast": "a stretch of coast, the land running inland",
     "inland": "a land far from the sea, lakes and rivers its only water",
     "highland": "a high country of hills and peaks",
+    "sea": "islets in a sea that covers nearly everything, its towns on the liquid or under it",  # M29 (fluids.py)
 }
 # a lifeless world's land: what would be green is bare
 BARE = {"grassland": "badlands", "forest": "badlands", "jungle": "badlands", "taiga": "tundra", "swamp": "beach",
