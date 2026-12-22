@@ -165,8 +165,8 @@ def _choice(hud, ws, width: int, code: str, chosen: str) -> list[Row]:
             from . import survival
             from .character import LEVELS
 
-            v = survival.current(st).stats.get(stat, 3)
-            out.append([("Your ", "d"), (stat, ""), (f" {'●' * v}{'○' * (5 - v)} ", "t"), (LEVELS[v - 1] if 0 < v <= len(LEVELS) else "", "d")])
+            v = max(0, min(5, survival.current(st).stats.get(stat, 3)))  # hunger can take a stat to 0
+            out.append([("Your ", "d"), (stat, ""), (f" {'●' * v}{'○' * (5 - v)} ", "t"), (LEVELS.get(v, ""), "d")])
     if opt is not None and getattr(opt, "why", ""):
         out += [[("✚ " if i == 0 else "  ", "g"), (ln, "g")] for i, ln in enumerate(wrap(f"helped by {opt.why}", width - 2))]
     if "⚠ critical" in plain or "critical" in plain.split("·")[-1]:

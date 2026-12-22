@@ -56,7 +56,7 @@ GROWS = {
                 "Scavengers are carrying off the stones of {place}."],
     "tomb": ["Beasts have been at the bones of {place}.", "The {P} say the dead of {place} walk at night.", "Nobody goes near {place} any more."],
     "smog": ["The air over {place} is browner every morning.", "The children of {place} cough through the night.", "The fields round {place} come up grey."],
-    "reactor": ["Dead fish float in the river below {place}.", "The ground round the power-house of {place} is warm to the touch.",
+    "reactor": ["Dead swimmers float belly-up in the river below {place}.", "The ground round the power-house of {place} is warm to the touch.",
                 "The {P} of {place} pack their carts."],
     "rogue": ["The engine of {place} has shut off the water.", "Lights in the walls of {place} follow anyone who moves.", "The engine of {place} has stopped answering."],
     "warmachine": ["The war engine fired on a cart outside {place}.", "The war engine walks closer to {place} each night.", "Nobody leaves {place} by day now."],

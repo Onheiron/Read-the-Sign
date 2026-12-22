@@ -346,7 +346,7 @@ STORIES = {
     "smog": ("healer", "The {P} of {place} cough black in the mornings; the harvests round the works come up grey. The old die first.",
              "The air over {place} clears. For the first time in years the {P} can see the hills from their doors.",
              "The air over {place} stays brown. Those who can leave do; the rest learn to live with the cough."),
-    "reactor": ("machinist", "Something in the power-house of {place} is leaking. The fish float in the river, and the children's hair comes out in handfuls.",
+    "reactor": ("machinist", "Something in the power-house of {place} is leaking. Dead swimmers float in the river, and the children's hair comes out in handfuls.",
                 "The power-house of {place} is quiet and sealed. The {P} put a fence round it, and your name on the fence.",
                 "The power-house of {place} burns through. The {P} leave everything behind; nobody will live there for a thousand years."),
     "rogue": ("machinist", "The thinking engine that runs {place} has shut its gates and counts the {P} as enemies. The water and the light are off.",

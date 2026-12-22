@@ -207,7 +207,7 @@ def town(f, t, add) -> None:
     hunters = sorted((s for s in f.hunters if lair in s.biomes), key=lambda s: ({"large": 0, "medium": 1}.get(s.size, 2), s.id)) if lair else []
     if hunters:  # the monster of the marsh, the wood, the desert
         sp, spot = hunters[0], _tile(f, t.pos, (lair,), 6) or t.pos
-        word = {"swamp": "marsh", "mangrove": "mangroves", "forest": "wood", "jungle": "jungle", "taiga": "pinewood", "desert": "desert", "badlands": "badlands"}[lair]
+        word = {"swamp": "marsh", "mangrove": "mangroves", "forest": "wood", "jungle": "jungle", "taiga": "cold woods", "desert": "desert", "badlands": "badlands"}[lair]
         add(Problem(("monster", sp.id, t.name), f"Face the monster of the {word} by {t.name}", f"Something in the {word} by {t.name} takes those who go in.", 0.9, [
             Fix("Hunt it down in its lair", "Courage", Act("fight", "the monster", spot), [Need("You must find its lair.", ("lair", sp.id)), Need("And carry something that cuts deep.", have(("sharp", 6), ("hard", 4)))]),
             Fix("Lure it into a pit", "Craft", Act("dig", "a pit", spot), [Need("Bait it cannot leave alone.", have(("scented", 6))), Need("And stakes to line the pit.", have(("sharp", 5)))]),

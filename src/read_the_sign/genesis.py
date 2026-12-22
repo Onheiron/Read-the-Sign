@@ -234,6 +234,49 @@ def _norm(gases: dict[str, float]) -> dict[str, float]:
     return {g: s / total for g, s in gases.items() if s / total >= 0.001}
 
 
+def _forming(seed: int, age: float, stuff: str, warmth: float, size: str, moons: int) -> Era:
+    """How this world came together (Carlo, 2026-12-22: "every planet has the same story"): told from its own make and
+    place, on a stream of its own so the planet itself stays as it was."""
+    r = rng.stream(seed, "genesis-told", "forming")
+    where = ("in the scorching inner disc, where only iron and rock could stand the heat" if stuff == "iron" else
+             "out past the frost line, where water and ammonia froze into the dust" if stuff == "ice" else
+             "in the middle of the young disc, among rock and dust")
+    how = r.choice([
+        "It grew fast, in a few million years, swallowing its neighbours one by one",
+        "It grew slowly, a pebble at a time, the last of the worlds near it to finish",
+        "It began as two worlds that circled each other and in the end ran together",
+        "It was born further out and drifted in to where it circles now, pulled by the bigger worlds",
+        "For an age a ring of rubble circled it, until the ring fell in" if moons == 0 else "Its moons grew out of the dust it left round itself",
+    ])
+    size_w = {"small": "a small world", "medium": "a world", "large": "a heavy world"}[size]
+    title = {"iron": "The forming in the heat", "ice": "The forming in the cold", "rock": "The forming"}[stuff]
+    return Era(age, title, f"Out of the dust round the young star came {size_w} of {STUFF_WORD[stuff].split(',')[0]}, {where}. {how}.",
+               kind="formed", seen="orbit")
+
+
+def _bombardment(seed: int, age: float, warmth: float, size: str, liquid: str, volcanic: bool) -> Era:
+    """The stones that fell on it after its forming: heavy far out, light close in, scars kept or wiped away."""
+    r = rng.stream(seed, "genesis-told", "bombardment")
+    hail = (1.6 if warmth < 0.72 else 0.6 if warmth > 1.25 else 1.0) * r.uniform(0.5, 1.6)
+    long = round(r.uniform(0.2, 0.8), 1)
+    when_ = round(age - r.uniform(0.3, 0.9), 1)
+    if hail > 1.4:
+        title, text = "The hail from the outer dark", (f"For {long} billion years, ice and stone fell out of the cold beyond it; "
+                                                         "craters lie on craters, and the biggest basins are older than any sea.")
+    elif hail > 0.9:
+        title, text = "The long bombardment", f"Stones left over from the forming fell for {long} billion years."
+    elif hail > 0.6:
+        title, text = "The rain of stones", f"A thinner rain of stones fell for {long} billion years, then stopped all at once."
+    else:
+        title, text = "A quiet youth", "Few stones fell on it once it was formed; its bigger neighbours swept its way clear."
+    scars = ("its seas and its weather have worn the old craters down" if liquid else
+             "its fire has poured new rock over the old craters" if volcanic else
+             "nothing has worn them away: the oldest craters still show, sharp as the day they fell")
+    if title != "A quiet youth":
+        text += f" Since then {scars}."
+    return Era(when_, title, text, kind="impact", seen="orbit")
+
+
 @lru_cache(maxsize=32)
 def make(seed: int, colour: str, age: float, warmth: float, size: str, gravity: float, moons: int, tilt: float) -> Genesis:
     """A planet's whole past, from its seed, its star (colour, the system's age), the light it gets (`warmth`, 1 as at
@@ -245,8 +288,7 @@ def make(seed: int, colour: str, age: float, warmth: float, size: str, gravity: 
     molten = age < core or moons >= 3 and r.random() < 0.5
     fld = molten and size != "small" or (molten and stuff == "iron")
     volcanic = molten and (stuff != "ice" or moons >= 2)
-    eras: list[Era] = [Era(age, "The forming", f"Dust and stones round the young star came together into a world of {STUFF_WORD[stuff]}.",
-                           kind="formed", seen="orbit")]
+    eras: list[Era] = [_forming(seed, age, stuff, warmth, size, moons)]
     moon_born = moons >= 1 and r.random() < 0.5
     if moon_born:
         eras.append(Era(age - 0.05, "The great collision", "A world as big as a moon struck it; out of the wreck its first moon formed.",
@@ -310,8 +352,7 @@ def make(seed: int, colour: str, age: float, warmth: float, size: str, gravity: 
                         cause="the cooling crust and the air it breathed out", effect="seas", kind="seas", seen="orbit"))
     else:
         sea = 0.0
-    eras.append(Era(round(age - 0.5, 1), "The long bombardment", "Stones left over from the forming fell for half a billion years; "
-                    "the oldest craters still show.", kind="impact", seen="orbit"))
+    eras.append(_bombardment(seed, age, warmth, size, liquid, volcanic))
     # light at the ground: clouds and haze of a thick air hold it back; a dim star gives little
     light = max(0.02, min(1.0, {"red": 0.45, "orange": 0.75, "yellow": 1.0, "white": 1.1, "blue": 1.2}[colour] / (1 + 0.15 * pressure)))
     if gases.get("CH4", 0) > 0.03 and pressure > 0.5:

@@ -509,7 +509,7 @@ def past_lines(b: Body) -> list[str]:
     from .genesis import when
 
     out = list(g.summary())
-    seen = [e for e in g.eras if e.seen == "orbit"]
+    seen = [e for e in g.eras if e.seen == "orbit" and e.kind != "formed"]  # its forming is in the summary
     if seen:
         out.append("From orbit: " + " ".join(f"{e.title} ({when(e.ago)})." for e in seen))
     return out
