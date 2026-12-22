@@ -268,7 +268,7 @@ def header(ws, words: bool = True) -> tuple[Row, Row, Row, Row]:
     low = needs.least(st)  # M31: the gear that runs out first, or a need nothing answers
     if low is not None:
         name, hours = low
-        gauges += [("⛨ ", "Mk" if hours < 8 else "U")] + ([(name.split()[-1] + " ", "")] if words else []) + \
+        gauges += [("▣ ", "Mk" if hours < 8 else "U")] + ([(name.split()[-1] + " ", "")] if words else []) + \
             [(f"{round(hours)}h  " if hours else "none!  ", "Mk" if hours < 8 else "b")]
     days: Row = []
     if getattr(ws, "cycle", False):  # the days this body has left on the planet

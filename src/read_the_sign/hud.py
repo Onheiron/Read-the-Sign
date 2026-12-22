@@ -61,7 +61,7 @@ class Menu(Panel):
         h = gap + len(self.items) + 2
         x, y = (f.w - w) // 2, max(1, (f.h - h) // 2)
         f.fill(x, y, w, h)
-        f.box(x, y, w, h, self.title, "b")
+        f.box(x, y, w, h, f"◆ {self.title.upper()}" if self.title else "", "Fc", "double", "Hc")
         for i, line in enumerate(body):
             f.line(x + 2, y + 1 + i, line)
         top = y + 1 + gap
@@ -322,7 +322,7 @@ class Hud:
         explaining = self.explain is not None if explaining is None else explaining
         from .hud_text import layout
 
-        return layout(self.page().lines, self.w - 4 - 2 * PAD - 2 * explaining)
+        return layout(self.page().lines, self._text_width(explaining))
 
     def _find_words(self) -> None:
         """The words of the text you can ask about: every marked word of an explained kind (a name cut over two lines
@@ -367,7 +367,12 @@ class Hud:
         return (id(self.game.scene), len(self.pages), len(self.panels), self.explain is None)
 
     def _choice_rows(self) -> int:
-        return min(len(self.choices()), max(3, self.h // 3))
+        """As many rows as the choices need: a third of the screen, more when the text is short."""
+        n = len(self.choices())
+        if self._drawn() is not None:
+            return min(n, max(3, self.h // 3))
+        room = self.h - 3 - self._head_rows() - (len(self._lines()) + 3)
+        return max(1, min(n, max(3, self.h // 3, room)))
 
     def _head_rows(self) -> int:
         """Rows under the top border before the text: the header (3) and its rule."""
@@ -390,18 +395,47 @@ class Hud:
         finally:
             marks.known = None
 
+    def _code(self) -> str:
+        from .ui.frame import phase_code
+
+        p = self.page()
+        return phase_code(p.phase or self.phase)
+
+    def _side(self) -> int:
+        """The width of the side card (hud_side.py, or a ship scene's own `hud_side`): beside the text, on a window wide
+        enough, not on a screen that draws itself."""
+        if self.w < 96 or self._drawn() is not None:
+            return 0
+        if self.world() is None and not hasattr(self.game.scene, "hud_side"):
+            return 0
+        return max(30, min(42, self.w // 3))
+
+    def _text_width(self, explaining: bool = False) -> int:
+        side = self._side()
+        return self.w - 4 - 2 * PAD - (side + 1 if side else 0) - 2 * explaining
+
     def _draw(self) -> Frame:
+        from .hud_side import choice_parts
+        from .hud_side import rows as side_rows
+
         f = Frame(self.w, self.h)
         p = self.page()
-        f.box(0, 0, self.w, self.h, "", "d")
-        top = 1 + self._header(f, p)
+        code = self._code()
+        frame = "F" + code
+        f.box(0, 0, self.w, self.h, "", frame, "double")
+        top = 1 + self._header(f, p, code)
         if self.journal_news():  # on the top border, out of the way of the header
-            news = " ✦ Journal updated (J) "
-            f.put(self.w - 2 - len(news), 0, news, "a")
-        f.rule(0, top, self.w)
+            news = " ✦ Journal updated · J "
+            f.put(self.w - 3 - len(news), 0, news, "H" + code)
+        f.put(0, top, "╟" + "─" * (self.w - 2) + "╢", frame)
         top += 1
         rows = self._text_rows()
         view = max(1, rows - 2)  # a row of room above the text and below it
+        side = self._side()
+        sx = self.w - 1 - side  # where the side card's rule stands
+        ch = self.choices()
+        self.sel = min(self.sel, len(ch) - 1) if ch else 0
+        chosen = ch[self.sel][0] if ch else ""
         drawn = self._drawn()
         if drawn is not None:  # a screen that draws itself (the ship's bridge, a planet's scan): what was just said above it
             from .hud_text import layout
@@ -410,8 +444,6 @@ class Hud:
             for i, line in enumerate(said):
                 f.line(2 + PAD, top + 1 + i, line)
             skip = len(said) + bool(said)
-            ch = self.choices()
-            chosen = ch[min(self.sel, len(ch) - 1)][0] if ch else ""
             drawn.hud_draw(f, 2 + PAD, top + 1 + skip, self.w - 4 - 2 * PAD, view - skip, chosen)
             lines: list[Line] = []
         else:
@@ -420,39 +452,99 @@ class Hud:
         styles: dict[int, str] = {}  # explaining: the words you can ask about stand out, the chosen one most
         if self.explain is not None:
             styles = {ps[0][1].word: "w" for ps in self.words}
-            chosen = self.words[self.explain]
-            styles[chosen[0][1].word] = "x"
+            pick = self.words[self.explain]
+            styles[pick[0][1].word] = "x"
             lines = list(lines)
-            for n, (li, m) in enumerate(chosen):  # >the chosen word<, even when it is cut over two lines
-                lines[li] = _bracket(lines[li], m, n == 0, n == len(chosen) - 1)
+            for n, (li, m) in enumerate(pick):  # >the chosen word<, even when it is cut over two lines
+                lines[li] = _bracket(lines[li], m, n == 0, n == len(pick) - 1)
         for i, line in enumerate(lines[self.scroll: self.scroll + view]):  # top left, with room round it
             f.line(2 + PAD, top + 1 + i, line, words=styles)
         if self.scroll > 0:
-            f.put(self.w - 3, top, "▲", "a")
+            f.put(sx - 3 if side else self.w - 3, top, "▲", "a")
         if self.scroll + view < len(lines):
-            f.put(self.w - 12, top - 1 + rows, " ▼ PgDn ", "a")
+            f.put((sx if side else self.w) - 12, top - 1 + rows, " ▼ PgDn ", "a")
         cy = top + rows
-        f.rule(0, cy, self.w)
-        ch = self.choices()
+        if side:  # the side card: what needs you, the goal, the next steps, this choice
+            from .hud_panels import _draw_row
+
+            f.put(sx, top - 1, "┬", frame)
+            for yy in range(top, cy):
+                f.put(sx, yy, "│", frame)
+            f.put(sx, cy, "┴", frame)
+            own = getattr(self.game.scene, "hud_side", None) if self.world() is None else None
+            card = own(side - 3) if own is not None else side_rows(self, side - 3, code, chosen if len(self.pages) == 1 else "")
+            for i, row in enumerate(card[: cy - top - 1]):
+                _draw_row(f, sx + 2, top + 1 + i, row, side - 3)
+        f.put(0, cy, "╟", frame)
+        f.put(1, cy, "─" * (self.w - 2), frame)
+        f.put(self.w - 1, cy, "╢", frame)
+        if side:
+            f.put(sx, cy, "┴", frame)
         n = self._choice_rows()
-        self.sel = min(self.sel, len(ch) - 1) if ch else 0
         first = max(0, min(self.sel - n + 1, len(ch) - n)) if self.sel >= n else 0
+        quest = self._quest_labels()
         for i, (lab, _run) in enumerate(ch[first: first + n]):
             j = first + i
-            f.line(2, cy + 1 + i, fit(("▸ " if j == self.sel else "  ") + lab, self.w - 4), "r" if j == self.sel else "", self.w - 4)
-        hint = "↑↓ next word · Enter what you know · Esc back" if self.explain is not None else HINTS
+            self._choice_row(f, cy + 1 + i, j, lab, j == self.sel, code, choice_parts(lab, marks.plain(lab) in quest))
+        if len(ch) > n:
+            f.put(self.w - 10, cy, f" {self.sel + 1}/{len(ch)} ", "k")
+        hint = "↑↓ next word · Enter what you know · Esc back" if self.explain is not None else \
+            HINTS if self.world() is not None else "↑↓ choose · Enter confirm · P pause"
         f.put(2, self.h - 1, f" {hint} ", "k")
         for panel in self.panels:
             panel.draw(f, self)
         return f
+
+    def _quest_labels(self) -> set[str]:
+        """The labels of the choices that are a step of the quest (marked ★)."""
+        ws = self.world()
+        sg = getattr(ws, "saga", None) if ws is not None else None
+        if sg is None or ws.state is None:
+            return set()
+        return {marks.plain(n.text) for n in sg.here(tuple(ws.state.pos))}
+
+    def _choice_row(self, f: Frame, y: int, j: int, lab: str, on: bool, code: str, parts) -> None:
+        """A choice: a bar when chosen, its number, an icon, the label, and its roll as a pill at the right."""
+        icon, istyle, line, pill = parts
+        w = self.w - 4
+        base = "r" if on else ""
+        f.put(1, y, "▌" if on else " ", "C" + code)
+        f.put(2, y, " " * w, base)
+        x = f.put(2, y, f"{j + 1:>2} " if j < 9 else "   ", "rd" if on else "k")
+        if icon:
+            x = f.put(x, y, icon + " ", base if on else istyle)
+        room = w - (x - 2) - (len(pill[0]) + 1 if pill else 0)
+        text = line.text.rstrip()
+        cut = Line(text[:room], [m for m in line.marks if m.start < room]) if len(text) <= room else \
+            Line(text[: max(0, room - 1)] + "…", [m for m in line.marks if m.start < room - 1])
+        head = cut.text.find(": ")
+        rare = re.search(r"\[(common|uncommon|rare|epic|legendary|mythical)\] ?", cut.text)
+        if rare:  # a find: its rarity in its own colour, then what it is
+            from .items import RARITIES
+
+            st = f"R{RARITIES.index(rare.group(1))}" if rare.group(1) in RARITIES else "b"
+            x = f.line(x, y, Line(cut.text[: rare.start()], [m for m in cut.marks if m.end <= rare.start()]), base)
+            x = f.put(x, y, f"◆ {rare.group(1)} ", st)
+            rest = cut.text[rare.end():]
+            f.line(x, y, Line(rest, [type(m)(m.start - rare.end(), m.end - rare.end(), m.kind, m.key, m.word)
+                                     for m in cut.marks if m.start >= rare.end()]), base)
+        elif 0 < head <= 26 and "(" in cut.text[:head] and not on:  # "Rush (about 18h): faster, but ...": the name bright, what it means quiet
+            f.line(x, y, Line(cut.text[: head + 1], [m for m in cut.marks if m.start <= head]), "b")
+            f.line(x + head + 1, y, Line(cut.text[head + 1:], [type(m)(m.start - head - 1, m.end - head - 1, m.kind, m.key, m.word)
+                                                              for m in cut.marks if m.start > head]), "d")
+        else:
+            f.line(x, y, cut, base)
+        if pill:
+            f.put(2 + w - len(pill[0]), y, pill[0], pill[1])
 
     def _drawn(self):
         """The scene, if it draws its own screen and its page is the one shown."""
         s = self.game.scene if self.game else None
         return s if len(self.pages) == 1 and hasattr(s, "hud_draw") else None
 
-    def _header(self, f: Frame, p: Page) -> int:
-        """The top of the screen: the phase, the page's title in capitals, the days left, the time, the season, the warmth, the weather and the sky, and your gauges with the light (hud_env.py). Returns its rows."""
+    def _header(self, f: Frame, p: Page, code: str = "c") -> int:
+        """The top of the screen: the phase as a badge in its colour and the page's title in capitals, the days left as a
+        bar; then the time, the season, the warmth, the weather and the sky; then your gauges (hud_env.py). Returns its rows."""
         from .hud_env import header
         from .hud_panels import _draw_row
 
@@ -460,12 +552,12 @@ class Hud:
         place, top, gauges, days = header(ws, self.w >= 100) if ws is not None else ([], [], [], [])
         right = days if self.w >= 100 else []  # on a narrow screen the days left go with the gauges
         width = sum(len(t) for t, _ in right)
-        # row 1: the phase as a badge and the page's title (where you are, what you face), the days left at the right
         title = marks.plain(p.title or (place[0][0] if place else ""))
         x = 2
         if p.phase:
-            x = f.put(x, 1, f" {p.phase} ", "x") + 2
-        _draw_row(f, x, 1, [(title.upper(), "t")], self.w - x - 4 - width)
+            x = f.put(x, 1, f" ◆ {p.phase} ", "H" + code) + 1
+        x = f.put(x, 1, "▶ ", "C" + code)
+        _draw_row(f, x, 1, [(title.upper(), "b")], self.w - x - 4 - width)
         _draw_row(f, self.w - 2 - width, 1, right, width)
         drawn = self.game.scene if ws is None and self.game and hasattr(self.game.scene, "hud_top") else None
         if drawn is not None:

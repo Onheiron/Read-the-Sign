@@ -36,6 +36,38 @@ FITTINGS = [  # merged into ship.UNLOCKS
 DEGREES = ("epic failure", "failure", "neutral", "success", "epic success")
 
 
+# -- in the HUD: the ship's gauges on top, a card beside the text --------------------------------------------------
+def _bar(v: float, top: float, n: int, st: str) -> list:
+    k = round(n * max(0.0, min(v, top)) / max(1e-9, top))
+    return [("█" * k, st), ("░" * (n - k), "d")]
+
+
+def ship_top(profile, line: list) -> tuple[list, list]:
+    low = [("◈ Fuel ", "t")] + _bar(profile.fuel, FUEL_FULL, 10, "g" if profile.fuel >= 30 else "Mk") + [(f" {profile.fuel}  ", "b")]
+    low += [("▣ Hull ", "t")] + _bar(profile.hull, HULL_FULL, 10, "g" if profile.hull > 3 else "Mk") + [(f" {profile.hull}/{HULL_FULL}  ", "b")]
+    low += [("¤ ", "a"), (f"{profile.credits} credits  ", "b"), ("✶ epoch day ", "d"), (str(int(profile.days) + 1), "b")]
+    return line, low
+
+
+def ship_card(profile, width: int, extra: list | None = None) -> list:
+    from .hud_side import heading
+
+    rows = [heading("The ship", width, "v")]
+    rows.append([("Fuel  ", "d")] + _bar(profile.fuel, FUEL_FULL, max(6, width - 12), "g" if profile.fuel >= 30 else "Mk") + [(f" {profile.fuel}", "b")])
+    rows.append([("Hull  ", "d")] + _bar(profile.hull, HULL_FULL, max(6, width - 12), "g" if profile.hull > 3 else "Mk") + [(f" {profile.hull}", "b")])
+    fitted = [n for k, n, _c, _w in FITTINGS if k in profile.unlocks]
+    rows.append([("Fitted ", "d"), (", ".join(fitted) or "nothing yet", "")])
+    for k in SYSTEMS:
+        lv = level(profile, k)
+        rows.append([(f"{k.capitalize():<8}", "d"), ("●" * lv + "○" * (5 - lv), "t")])
+    if profile.relics:
+        rows.append([("Relics ", "d"), (str(len(profile.relics)), "a")])
+    if profile.rival.get("met"):
+        mood = profile.rival.get("mood", 0)
+        rows.append([("Rival  ", "d"), (rival_name(profile), "U"), (f" ({'friendly' if mood >= 2 else 'hostile' if mood <= -2 else 'wary'})", "d")])
+    return rows + [[]] + (extra or [])
+
+
 # -- the ship's own rolls --------------------------------------------------------------------------------------------
 def level(profile, system: str) -> int:
     return 3 + (2 if system in getattr(profile, "unlocks", []) else 0)
@@ -105,6 +137,18 @@ class VoyageScene(Scene):
         if self.at >= len(self.events):
             return f"The crossing takes {self.days} days.{how} Fuel {p.fuel}/{FUEL_FULL}, hull {p.hull}/{HULL_FULL}."
         return f"The crossing will take {self.days} days.{how} " + EVENT_TEXT[self.events[self.at]](self)
+
+    def hud_top(self) -> tuple[list, list]:
+        return ship_top(self.ship.profile, [("✶ ", "S"), (f"{self.days} days to {self.body.name}", "b"), ("  ·  ", "d"),
+                                            (f"event {min(self.at + 1, len(self.events))} of {len(self.events)}" if self.events else "a quiet crossing", "d")])
+
+    def hud_side(self, width: int) -> list:
+        from .hud_side import heading
+
+        left = self.events[self.at:]
+        road = [heading("The crossing", width, "v"), [("To ", "d"), (str(self.body.name), "b"), (f"  {self.days} days", "")]]
+        road += [[("● " if i == 0 else "○ ", "a" if i == 0 else "d"), (e, "" if i == 0 else "d")] for i, e in enumerate(left)] or [[("✓ nothing more on the way", "g")]]
+        return ship_card(self.ship.profile, width, road)
 
     def actions(self) -> list[Action]:
         if self.at >= len(self.events):
@@ -405,6 +449,15 @@ class TraderScene(Scene):
     def header(self) -> str:
         return "== VOYAGE ==\n[A trader's barge]"
 
+    def hud_top(self) -> tuple[list, list]:
+        return ship_top(self.p, [("¤ ", "a"), ("Fuel, repairs, cells; relics bought", "d")])
+
+    def hud_side(self, width: int) -> list:
+        from .hud_side import heading
+
+        hold = [heading("In the hold", width, "v")] + [[("✦ ", "a"), (r["name"], ""), (f"  {r['worth']} cr", "d")] for r in self.p.relics[:6]]
+        return ship_card(self.p, width, hold if self.p.relics else [])
+
     def describe(self) -> str:
         p = self.p
         return (f"Fuel {p.fuel}/{FUEL_FULL} (1 credit for 10), hull {p.hull}/{HULL_FULL} (2 credits a point). "
@@ -482,6 +535,12 @@ DERELICT = ("hatch", "dark", "wreck", "machine", "cold", "log")
 MOON = ("crater", "ice", "landing", "vent", "crater", "ice")
 
 
+def marks_plain(text) -> str:
+    from . import marks
+
+    return marks.plain(str(text))
+
+
 def vacuum_hours(profile) -> int:
     """Hours a body can spend out there in the ship's own vacuum gear (it needs a rebreather and a pressure suit or shell)."""
     g = profile.gear
@@ -514,6 +573,24 @@ class ExpeditionScene(Scene):
     def header(self) -> str:
         where = "Aboard the derelict" if self.kind == "derelict" else f"On {self.what}"
         return f"== EXPEDITION ==\n[{where}: {self.avatar.name}]"
+
+    def hud_top(self) -> tuple[list, list]:
+        low = [("◌ Air ", "t")] + _bar(self.hours, max(12, self.hours), 10, "g" if self.hours > 4 else "Mk") + [(f" {self.hours}h  ", "b")]
+        low += [("♥ Health ", "Mk")] + _bar(self.hp, self.hp_max, 8, "g" if self.hp * 2 > self.hp_max else "Mk") + [(f" {self.hp}/{self.hp_max}  ", "b")]
+        low += [("◈ cells aboard ", "d"), (str(self.ship.profile.gear.get("cell", 0)), "b")]
+        return [("⌂ ", "L"), (marks_plain(self.what), "b"), ("  ·  ", "d"), (f"stop {min(self.at + 1, len(self.stops))} of {len(self.stops)}", "d")], low
+
+    def hud_side(self, width: int) -> list:
+        from .hud_side import heading
+
+        rows = [heading("The way in", width, "x")]
+        for i, k in enumerate(self.stops):
+            mark, st = ("✓ ", "g") if i < self.at else ("● ", "a") if i == self.at else ("○ ", "d")
+            rows.append([(mark, st), (STOPS[k][0] if i <= self.at else "?", "" if i == self.at else "d")])
+        rows += [[], heading(str(self.avatar.name), width, "x")]
+        rows.append([("Goes in on ", "d"), (f"{self.hours}h of air", "b")])
+        rows.append([("A wound to 0 health loses the body for good.", "Mk")])
+        return rows
 
     def describe(self) -> str:
         if not self.hours and not self.over:

@@ -47,7 +47,7 @@ def test_keys_are_parsed():
 def test_screen_has_a_frame_a_title_and_choices(tmp_path):
     hud, _g = start(tmp_path)
     text = hud.draw().text()
-    assert text.startswith("╭") and "▸ " in text and "P pause" in text
+    assert text.startswith("╔") and "▌" in text and "P pause" in text
     hud.key("DOWN")
     assert hud.sel == 1
 
@@ -57,7 +57,7 @@ def test_the_way_is_told_in_pages_by_phase(tmp_path):
     to_ground(hud, g)
     head = "\n".join(hud.draw().text().splitlines()[:3])  # the header: the phase stands next to the title
     assert "CHOOSE" in head
-    assert "Save" not in hud.draw().text()  # saving lives in the pause menu
+    assert not any(marks.plain(lab).startswith("Save") for lab, _r in hud.choices())  # saving lives in the pause menu
     hud.key("ENTER")  # where
     hud.key("ENTER")  # how
     phases = [p.phase for p in hud.pages]
@@ -74,10 +74,10 @@ def test_pause_journal_backpack_and_explain(tmp_path):
     assert isinstance(hud.panels[-1], Journal)
     for _ in range(5):
         hud.key("RIGHT")
-        assert "Journal" in hud.draw().text()
+        assert "JOURNAL" in hud.draw().text()
     hud.key("ESC")
     hud.key("B")
-    assert isinstance(hud.panels[-1], Backpack) and "Backpack" in hud.draw().text()
+    assert isinstance(hud.panels[-1], Backpack) and "BACKPACK" in hud.draw().text()
     hud.key("ESC")
     assert not hud.panels
     hud.key("E")
@@ -347,7 +347,8 @@ def test_the_header_names_the_page_and_the_text_sits_top_left_with_room_round_it
     screen = hud.draw().text().splitlines()
     assert p.phase in screen[1] and marks.plain(p.title).upper() in screen[1]
     assert "Light" in screen[3] or "☀" in screen[3]
-    body = [line[1:-1] for line in screen[5: 5 + hud._text_rows()]]
+    side = hud._side()  # the side card (hud_side.py) stands at the right on a wide screen
+    body = [line[1: (hud.w - 1 - side) if side else -1] for line in screen[5: 5 + hud._text_rows()]]
     assert not body[0].strip() and body[1].strip()  # a row of room above the text, then the text
     assert all(not line.strip() or line.startswith("   ") for line in body)  # and room at its left
 
@@ -483,4 +484,4 @@ def test_a_plant_you_know_shows_whether_it_is_safe_wherever_it_is_named(tmp_path
     assert line.text == f"{good.id} ✓ {bad.id} ✗ {other.id}"  # nothing after a plant you have not tried
     assert marks.plain(text) == f"{good.id} {bad.id} {other.id}"  # the text itself is unchanged
     hud.key("B")
-    assert "Backpack" in hud.draw().text()
+    assert "BACKPACK" in hud.draw().text()

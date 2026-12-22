@@ -128,7 +128,7 @@ def entries(ws) -> dict[str, list[Entry]]:
                                         biology.light_text(li, tuple(biology.my_eyes(st)))))
     if getattr(st, "needs", None) or st.home.get("mods"):
         body = needs.rows(st) or ["Your body can live here as it is."]
-        out["Sky and air"].append(Entry("sky:body", "Sky and air", "Your body here", [("⛨", "a")],
+        out["Sky and air"].append(Entry("sky:body", "Sky and air", "Your body here", [("▣", "a")],
                                         f"grown for {st.home.get('world', 'this world')}", "\n".join(body)))
     mats: dict[str, Entry] = {}
     for it in st.inventory:

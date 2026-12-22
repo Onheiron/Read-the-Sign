@@ -55,6 +55,56 @@ for _k, (_a, _c) in {"R0": ("37", "#c8c8c8"), "R1": ("32", "#7fd07f"), "R2": ("1
 ANSI["Mw"], CSS["Mw"] = "\033[0;4;38;5;179m", "color:#e0b060;text-decoration:underline"  # the last way walked
 
 
+# -- the theme (the HUD rehaul, Carlo 2026-12-22: "beautiful and functional, with character") --------------------------
+def _rgb(hexc: str, bg: bool = False) -> str:
+    r, g, b = int(hexc[1:3], 16), int(hexc[3:5], 16), int(hexc[5:7], 16)
+    return f"{48 if bg else 38};2;{r};{g};{b}"
+
+
+def style(key: str, fg: str = "", bg: str = "", bold: bool = False, dim: bool = False, under: bool = False) -> None:
+    """Define a style in truecolour for the terminal and the same in CSS for screenshots."""
+    codes = ["0"] + (["1"] if bold else []) + (["2"] if dim else []) + (["4"] if under else [])
+    codes += ([_rgb(fg)] if fg else []) + ([_rgb(bg, True)] if bg else [])
+    ANSI[key] = "\033[" + ";".join(codes) + "m"
+    css = ([f"color:{fg}"] if fg else []) + ([f"background:{bg}"] if bg else []) + (["font-weight:bold"] if bold else [])
+    css += (["opacity:.55"] if dim else []) + (["text-decoration:underline"] if under else [])
+    CSS[key] = ";".join(css)
+
+
+INK, PAPER, DIM, SELECT = "#dfe3ec", "#12141b", "#6c7488", "#273049"
+# each phase has its colour: the frame, its badge, its headings, the bar of the chosen line
+PHASES = {"MOVE": ("m", "#6fa0ff"), "SOLVE": ("s", "#f2a23c"), "LOOT": ("l", "#c98bff"), "CHOOSE": ("c", "#4fd6b4"),
+          "END": ("e", "#ff5f6d"), "SHIP": ("v", "#a99bff"), "SCAN": ("v", "#a99bff"), "VOYAGE": ("v", "#a99bff"),
+          "EXPEDITION": ("x", "#ffb86b"), "": ("c", "#4fd6b4")}
+for _code, _col in {c: col for c, col in PHASES.values()}.items():
+    style("F" + _code, _col)  # the frame
+    style("H" + _code, PAPER, _col, bold=True)  # the badge
+    style("C" + _code, _col, bold=True)  # headings
+style("b", INK, bold=True)
+style("d", DIM)
+style("t", "#7fd4e0", bold=True)
+style("k", "#7a8296")
+style("r", "#ffffff", SELECT, bold=True)  # the chosen line
+style("rd", "#aab3c8", SELECT)  # the chosen line, its quiet parts
+style("g", "#8fdc8f")
+style("a", "#f0c46a", bold=True)
+style("Mk", "#ff6b6b", bold=True)
+style("card", INK, "#1a1e29")
+# the odds of a roll, as pills: sure, good, even, poor
+style("O0", PAPER, "#8fdc8f", bold=True)
+style("O1", "#8fdc8f", bold=True)
+style("O2", "#f0c46a", bold=True)
+style("O3", "#ff6b6b", bold=True)
+ODDS = {"sure": "O0", "good odds": "O1", "even odds": "O2", "poor odds": "O3"}
+
+
+def phase_code(phase: str) -> str:
+    return PHASES.get(phase, PHASES[""])[0]
+
+
+BOXES = {"round": "╭╮╰╯─│", "double": "╔╗╚╝═║", "heavy": "┏┓┗┛━┃"}
+
+
 @dataclass(frozen=True)
 class Mark:
     """A marked word on a line: where it is (start, end), what it stands for (kind, key), and which marked word of the
@@ -93,14 +143,16 @@ class Frame:
         for yy in range(y, y + h):
             self.put(x, yy, " " * w, style)
 
-    def box(self, x: int, y: int, w: int, h: int, title: str = "", style: str = "d") -> None:
-        self.put(x, y, "╭" + "─" * (w - 2) + "╮", style)
+    def box(self, x: int, y: int, w: int, h: int, title: str = "", style: str = "d", kind: str = "round", badge: str = "") -> None:
+        """A box; its title on the top border as a badge (`badge`: the badge's style, else the title colour)."""
+        a, b, c, d, hz, vt = BOXES[kind]
+        self.put(x, y, a + hz * (w - 2) + b, style)
         for yy in range(y + 1, y + h - 1):
-            self.put(x, yy, "│", style)
-            self.put(x + w - 1, yy, "│", style)
-        self.put(x, y + h - 1, "╰" + "─" * (w - 2) + "╯", style)
+            self.put(x, yy, vt, style)
+            self.put(x + w - 1, yy, vt, style)
+        self.put(x, y + h - 1, c + hz * (w - 2) + d, style)
         if title:
-            self.put(x + 2, y, f" {marks.plain(title)} ", "t")
+            self.put(x + 2, y, f" {marks.plain(title)} ", badge or "t")
 
     def line(self, x: int, y: int, line: Line, style: str = "", width: int | None = None,
              words: dict[int, str] | None = None) -> int:
@@ -158,8 +210,8 @@ class Frame:
                 row.append(_span(cur, "".join(buf)))
             rows.append("".join(row))
         body = "\n".join(rows)
-        return ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>body{margin:0;background:#1b1d23}"
-                "pre{margin:0;padding:12px;color:#d7d7d7;font:15px/1.25 'DejaVu Sans Mono',monospace}</style></head>"
+        return ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>body{margin:0;background:#12141b}"
+                "pre{margin:0;padding:14px;color:#dfe3ec;font:15px/1.18 'DejaVu Sans Mono',monospace}</style></head>"
                 f"<body><pre>{body}</pre></body></html>")
 
 

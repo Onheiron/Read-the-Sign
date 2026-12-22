@@ -122,7 +122,7 @@ def test_the_bridge_and_the_scan_draw_their_maps(tmp_path):
     b = next(b for b in ship.system.bodies if b.sites)
     h = play(game, ["DOWN"] * b.index, 110, 34)
     text = h.draw().text()
-    assert "THE BRIDGE" in text and "Planets" in text and text.count(str(b.name)) >= 3  # list, card, label on the map
+    assert "THE BRIDGE" in text and "PLANETS" in text and text.count(str(b.name)) >= 3  # list, card, label on the map
     assert "✶" in text
     h.key("ENTER")
     from read_the_sign import space
@@ -132,7 +132,7 @@ def test_the_bridge_and_the_scan_draw_their_maps(tmp_path):
         h.key("ENTER")
     assert isinstance(game.scene, PlanetScene)
     text = h.draw().text()
-    assert "IN ORBIT ABOVE" in text and "Sites" in text and "~" in text or "*" in text
+    assert "IN ORBIT ABOVE" in text and "SITES" in text and "~" in text or "*" in text
     assert str(b.sites[0].name) in text
 
 

@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import math
 
+from . import marks
 from .hud_map import LAND
-from .hud_panels import Row, _draw_row, _rule
+from .hud_panels import Row, _draw_row
 from .system import KINDS, MAP_H, MAP_W, Body, Site, System
 from .ui.frame import Frame, wrap
 
@@ -91,4 +92,5 @@ def para(text: str, width: int, style: str = "") -> list[Row]:
 
 
 def heading(text: str, width: int) -> Row:
-    return _rule(text, width)
+    """A section of a ship's screen, in the ship's colour (the HUD rehaul)."""
+    return [("◆ ", "Cv"), (marks.plain(text).upper(), "Cv"), (" " + "─" * max(0, width - len(marks.plain(text)) - 3), "d")]

@@ -26,7 +26,7 @@ class TextView(Panel):
     def draw(self, f: Frame, hud) -> None:
         x, y, w, h = _area(f)
         f.fill(x, y, w, h)
-        f.box(x, y, w, h, self.title, "b")
+        f.box(x, y, w, h, f"◆ {self.title.upper()}" if self.title else "", "Fc", "double", "Hc")
         lines = wrap(self.text, w - 4)
         rows = h - 2
         self.scroll = max(0, min(self.scroll, max(0, len(lines) - rows)))
@@ -587,13 +587,13 @@ class Journal(ListView):
     def draw(self, f: Frame, hud) -> None:
         x, y, w, h = _area(f)
         f.fill(x, y, w, h)
-        f.box(x, y, w, h, "Journal", "b")
+        f.box(x, y, w, h, "◆ JOURNAL", "Fv", "double", "Hv")
         cx = x + 2
         for i, name in enumerate(TABS):
             label = f" {name} "
             news = name == "Quest" and hud.journal_news()
-            cx = f.put(cx, y + 1, label + ("✦" if news else ""), "r" if i == self.tab else ("a" if news else "")) + 1
-        f.put(x + 1, y + 2, "─" * (w - 2), "d")
+            cx = f.put(cx, y + 1, label + ("✦ " if news else ""), "Hv" if i == self.tab else ("a" if news else "k")) + 1
+        f.put(x, y + 2, "╟" + "─" * (w - 2) + "╢", "Fv")
         body_y, body_h = y + 3, h - 4
         if self.name == "Encyclopedia":
             self.codex.draw(f, x + 2, body_y, w - 4, body_h, hud.world())
@@ -693,7 +693,7 @@ class Backpack(ListView):
     def draw(self, f: Frame, hud) -> None:
         x, y, w, h = _area(f)
         f.fill(x, y, w, h)
-        f.box(x, y, w, h, "Backpack", "b")
+        f.box(x, y, w, h, "◆ BACKPACK", "Fl", "double", "Hl")
         st = hud.game.state
         if st is None:
             return
@@ -868,7 +868,7 @@ class ItemView(TextView):
         self.text = item_detail(st.inventory[self.n], self.count, hud)
         x, y, w, h = _area(f)
         f.fill(x, y, w, h)
-        f.box(x, y, w, h, self.title, "b")
+        f.box(x, y, w, h, f"◆ {self.title.upper()}" if self.title else "", "Fc", "double", "Hc")
         lines = wrap(self.text, w - 4)
         for i, line in enumerate(lines[: h - 6]):
             f.line(x + 2, y + 1 + i, line)
