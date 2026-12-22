@@ -768,6 +768,7 @@ class AvatarScene(Scene):
     def hud_draw(self, f, x: int, y: int, w: int, h: int, chosen: str) -> None:
         from .hud_panels import stat_rows
         from .hud_ship import card, heading, para
+        from .ui.frame import wrap
 
         lw = max(30, min(48, w * 2 // 5))
         rw = w - lw - 3
@@ -824,9 +825,10 @@ class AvatarScene(Scene):
                                                                               if grown else "") + ".", rw, "d")
             if not plan:
                 right += para("Its body can live down there as it is.", rw, "g")
-            for n, gid, ok in plan:
-                right.append([("✓ " if ok else "✗ ", "g" if ok else "Mk"), (marks.cap(needs.NEEDS[n][0]), ""),
-                              (f": {needs.GEAR[gid][0]}" + ("" if ok else f" (not aboard, {needs.GEAR[gid][3]} credits)"), "d")])
+            for n, gid, ok in plan:  # each need on its own lines, wrapped: what is missing must be read whole
+                text = marks.cap(needs.NEEDS[n][0]) + f": {needs.GEAR[gid][0]}" + ("" if ok else f" (not aboard, {needs.GEAR[gid][3]} credits)")
+                for i, line in enumerate(wrap(text, rw - 2)):
+                    right.append([(("✓ " if ok else "✗ ") if i == 0 else "  ", "g" if ok else "Mk"), (line, "" if ok else "d")])
             missing = [n for n, _g, ok in plan if not ok]
             if missing and needs.deadly(missing):
                 right += para(f"Without the missing gear it would last about {needs.deadly(missing)}h.", rw, "a")

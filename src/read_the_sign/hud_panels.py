@@ -413,7 +413,7 @@ def avatar_rows(ws, width: int) -> list[Row]:
     rows.append([])
     hands = items.held(st.inventory)
     rows.append(_rule("Hands", width))
-    rows.append([("✋ ", "a"), (", ".join(items.name(i) for i in hands) if hands else "Both hands free", "b" if hands else "d")])
+    rows.append([("☛ ", "a"), (", ".join(items.name(i) for i in hands) if hands else "Both hands free", "b" if hands else "d")])
     rows.append([])
     if getattr(st, "companion", "") and st.companion in ws.species:  # a beast fed what it eats (ecology.py)
         from .cycle import COMPANION
@@ -441,7 +441,8 @@ def avatar_rows(ws, width: int) -> list[Row]:
 
 
 def _rule(title: str, width: int) -> Row:
-    return [(title + " ", "t"), ("─" * max(0, width - len(title) - 1), "d")]
+    """A section's heading: a diamond, its name, a rule to the edge (the HUD rehaul)."""
+    return [("◆ ", "t"), (title + " ", "t"), ("─" * max(0, width - len(title) - 3), "d")]
 
 
 def stat_rows(stats: dict[str, int], width: int, lost: dict[str, int] | None = None) -> list[Row]:
@@ -450,7 +451,7 @@ def stat_rows(stats: dict[str, int], width: int, lost: dict[str, int] | None = N
     from .character import HIGH, LEVELS
 
     lost = lost or {}
-    blocks = [[[(name + " ", "t"), ("─" * (COLUMN - len(name) - 3), "d")]] + [_stat_row(s, stats[s], lost.get(s, 0), LEVELS, HIGH) for s in names]
+    blocks = [[[("◆ ", "t"), (name + " ", "t"), ("─" * (COLUMN - len(name) - 5), "d")]] + [_stat_row(s, stats[s], lost.get(s, 0), LEVELS, HIGH) for s in names]
               for name, names in GROUPS]
     rows: list[Row] = []
     cols = max(1, width // COLUMN)
@@ -703,7 +704,7 @@ class Backpack(ListView):
         hands = items.held(st.inventory)
         row: Row = [("Gear ", "")] + _gauge(gear, cap, cap * 2, "t" if gear < cap else "a") + [(f" {gear}/{cap}", "b"),
                     ("     Food bag ", "")] + _gauge(food, items.FOOD_BAG, items.FOOD_BAG * 2, "g" if food < items.FOOD_BAG else "a") + \
-            [(f" {food}/{items.FOOD_BAG}", "b")] + [("     ✋ ", "a"), (", ".join(items.name(i) for i in hands) or "hands free", "b" if hands else "d")]
+            [(f" {food}/{items.FOOD_BAG}", "b")] + [("     ☛ ", "a"), (", ".join(items.name(i) for i in hands) or "hands free", "b" if hands else "d")]
         _draw_row(f, x + 3, y + 2, row, w - 6)
         ws = hud.world()
         if ws is not None:  # M22: what you carry in money (economy.py)
@@ -734,7 +735,7 @@ class Backpack(ListView):
                 on = j == self.sel
                 hand = any(st.inventory[n].get("held") for n in ns)
                 rows.append(([("▸ " if on else "  ", "t"), (icon + " ", ist), (f"{name}", "r" if on else ""),
-                              (f" ×{len(ns)}" if len(ns) > 1 else "", "b"), (f"  {rar}", f"R{r}"), ("  ✋ in hand" if hand else "", "a")], j))
+                              (f" ×{len(ns)}" if len(ns) > 1 else "", "b"), (f"  {rar}", f"R{r}"), ("  ☛ in hand" if hand else "", "a")], j))
             view = h - (top - y) - 2
             at = next(i for i, (_r, j) in enumerate(rows) if j == self.sel)
             self.top = max(0, min(self.top, at - 1))
@@ -799,7 +800,7 @@ def item_card(it: dict, count: int, name: str, width: int, hud) -> list[Row]:
         if d.uses:
             rows.append([(f"{it.get('uses', d.uses)} uses left", "d")])
         elif it["id"] in items.HELD:
-            rows.append([("✋ In your hand." if it.get("held") else
+            rows.append([("☛ In your hand." if it.get("held") else
                           "Held in one hand: it works while a hand is free to take it up; in hand it lets you do more.", "a" if it.get("held") else "d")])
         else:
             rows.append([("A tool: it helps for as long as you carry it.", "d")])
