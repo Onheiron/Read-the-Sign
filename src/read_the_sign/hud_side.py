@@ -177,7 +177,7 @@ def _choice(hud, ws, width: int, code: str, chosen: str) -> list[Row]:
     if hours:
         out.append([("⧗ ", "t"), (hours.group(1).replace("h", " hours") if hours.group(1).endswith("h") else hours.group(1), "")])
     if plain[:1] in ARROWS:
-        out.append([("➜ ", "t"), ("a move: you go, and the place opens a find", "d")])
+        out.append([("➜ ", "t"), ("a move; the place opens a find", "d")])
     return out if len(out) > 1 else []
 
 
