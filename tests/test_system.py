@@ -84,9 +84,15 @@ def test_from_the_bridge_to_a_site_and_back_aboard(tmp_path):
     ship, game = make_ship(tmp_path, out)
     peopled = next(b for b in ship.system.bodies if b.peoples)
     choose(game, f"Set course for {peopled.name}")
+    from read_the_sign import space
+
+    while isinstance(game.scene, (space.VoyageScene, space.TraderScene)):  # M33: the crossing and what happens on it
+        labels = [a.label for a in game.all_actions()]
+        calm = ("Come into orbit", "Wave", "Fly on", "Leave it", "Ignore", "Done", "Pay", "Work on")
+        choose(game, next((c for c in calm if any(label.startswith(c) for label in labels)), labels[0]))
     assert isinstance(game.scene, PlanetScene)
     crossing = ship.profile.days  # M32: the way there took days of the scout epoch
-    assert crossing >= 2 and ship.profile.at == peopled.index
+    assert crossing >= 2 and ship.profile.at == peopled.index and ship.profile.fuel < 100
     body = game.scene.body
     assert "help is needed" in game.scene.describe()
     choose(game, "Land at")
@@ -119,6 +125,11 @@ def test_the_bridge_and_the_scan_draw_their_maps(tmp_path):
     assert "THE BRIDGE" in text and "Planets" in text and text.count(str(b.name)) >= 3  # list, card, label on the map
     assert "✶" in text
     h.key("ENTER")
+    from read_the_sign import space
+
+    if isinstance(game.scene, space.VoyageScene):  # M33: a quiet crossing, then the orbit
+        game.scene.events = []
+        h.key("ENTER")
     assert isinstance(game.scene, PlanetScene)
     text = h.draw().text()
     assert "IN ORBIT ABOVE" in text and "Sites" in text and "~" in text or "*" in text

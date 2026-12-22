@@ -79,6 +79,7 @@ class PlanetRecord:
     standing: dict[str, int] = field(default_factory=dict)  # people index -> how they take anyone from your ship (deeds.py)
     push: list[str] = field(default_factory=list)  # problems grown from what was left undone here (deeds.ESCALATE)
     changes: list[dict] = field(default_factory=list)  # what landings left on the land here (changes.py)
+    aged: float = -1.0  # M33: the epoch when the site last went on without you (space.age)
     left: float = -1.0  # M32: the scout epoch (Profile.days) when the last landing here ended
 
     def endings(self) -> list[str]:
@@ -103,6 +104,11 @@ class Profile:
     days: float = 0.0  # M32 the scout epoch: days gone by in the universe, on planets and between them (the planets move)
     gear: dict[str, int] = field(default_factory=lambda: {"rebreather": 1, "thermal": 1, "cell": 2})  # M31: the ship's stores (needs.GEAR)
     presets: dict[str, list[str]] = field(default_factory=dict)  # M32 rebirth modifiers: "all", "avatar:<id>", "planet:<ref>"
+    fuel: int = 100  # M33 the ship itself (space.py): its tanks, its hull, what its hold keeps
+    hull: int = 10
+    relics: list[dict] = field(default_factory=list)
+    rival: dict = field(default_factory=dict)  # the other scout ship: how often met, how it takes you
+    moons: dict[str, int] = field(default_factory=dict)  # "planet:moon" -> expeditions made there
     at: int = -1  # M32: the planet the ship is orbiting (-1: the edge of the system, where it came in)
 
     def avatar(self, aid: str | None) -> Avatar | None:
@@ -141,6 +147,9 @@ class Profile:
             **({"gear": {str(k): int(v) for k, v in data["gear"].items()}} if "gear" in data else {}),
             presets={str(k): [str(m) for m in v] for k, v in data.get("presets", {}).items()},
             at=int(data.get("at", -1)),
+            fuel=int(data.get("fuel", 100)), hull=int(data.get("hull", 10)),
+            relics=[dict(x) for x in data.get("relics", [])], rival=dict(data.get("rival", {})),
+            moons={str(k): int(v) for k, v in data.get("moons", {}).items()},
         )
 
 

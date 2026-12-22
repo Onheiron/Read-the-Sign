@@ -1,0 +1,2204 @@
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 20. Fuel 100/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 28 days away)
+  2. Set course for Zalkhol, the second planet (barren; 26 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 24 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 22 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 18 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 14 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 9 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 7
+
+== VOYAGE ==
+[On the way to Ekhzal]
+The crossing will take 9 days. Your sensors find a derelict: a hulk of the ones who lived on Ekhzal before it died, tumbling slowly, dark.
+  1. Send Keeper across to board it
+  2. Send Wanderer across to board it
+  3. Leave it to the dark
+> 1
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+Keeper is out there, a hulk of the ones who lived on Ekhzal before it died: a machine still running on some old charge. 12h of air left; health 16/16.
+  1. Go on: a machine still running on some old charge (3h) [Intellect, even odds]
+  2. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  3. Come back to the ship
+> 1
+(Intellect roll 7: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-1 health)
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+Keeper is out there, further in: a machine still running on some old charge. 9h of air left; health 15/16.
+  1. Go on: a machine still running on some old charge (3h) [Intellect, even odds]
+  2. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  3. Come back to the ship
+> 1
+(Intellect roll 16: success)
+Its old charge still holds: you take what cells it has.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+Keeper is out there, further in: the ship's log, still talking to itself. 6h of air left; health 15/16.
+  1. Go on: the ship's log, still talking to itself (2h) [Memory, even odds]
+  2. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  3. Come back to the ship
+> 1
+(Memory roll 16: success)
+The log speaks in a voice that has been dead a long time: the ones before, a crew of eleven, and what went wrong. You take the log-crystal.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+Keeper is out there, further in: the ship's log, still talking to itself. 4h of air left; health 15/16.
+  1. Go on: the ship's log, still talking to itself (2h) [Memory, even odds]
+  2. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  3. Come back to the ship
+> 1
+(Memory roll 16: success)
+A badge of the the ones before, on a strap, in a cabin nobody came back to. You take the crew badge.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+Keeper is out there, further in: a machine still running on some old charge. 2h of air left; health 15/16.
+  1. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  2. Come back to the ship
+> 1
+A fresh cell clicks into the suit's back.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+Keeper is out there, further in: a machine still running on some old charge. 10h of air left; health 15/16.
+  1. Go on: a machine still running on some old charge (3h) [Intellect, even odds]
+  2. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  3. Come back to the ship
+> 1
+(Intellect roll 14: success)
+Its old charge still holds: you take what cells it has.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+There is nothing more to see. 7h of air left; health 15/16.
+  1. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  2. Come back to the ship
+> 1
+A fresh cell clicks into the suit's back.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+There is nothing more to see. 15h of air left; health 15/16.
+  1. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  2. Come back to the ship
+> 1
+A fresh cell clicks into the suit's back.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+There is nothing more to see. 23h of air left; health 15/16.
+  1. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  2. Come back to the ship
+> 1
+A fresh cell clicks into the suit's back.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+There is nothing more to see. 31h of air left; health 15/16.
+  1. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  2. Come back to the ship
+> 1
+A fresh cell clicks into the suit's back.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+There is nothing more to see. 39h of air left; health 15/16.
+  1. Come back to the ship
+> 1
+Keeper comes back aboard hurt; the cradle mends the body.
+
+== VOYAGE ==
+[On the way to Ekhzal]
+The crossing takes 9 days. Fuel 89/100, hull 10/10.
+  1. Come into orbit above Ekhzal
+> 1
+The ship crosses to Ekhzal: 9 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Ekhzal]
+Ekhzal turns below you: a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 1.1e+02 bar: carbon dioxide 64%, hydrogen 17%, nitrogen 13%.
+Mean surface 154°C. Seas of sulphuric acid cover 29% of it.
+No sign of life.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago). The seas boiled (6.6 billion years ago). The seas boiled (2 million years ago).
+Nobody lives there now. The scanner finds places worth going down to:
+  1. Cheupei: scorching and wet, a high country of hills and peaks, in the north. Land: hills, jungle, mountains, savanna.
+     Your ship's signal comes from under the water in Edthui. Whatever calls down there is older than every people here.
+  2. Puiqaelal: scorching and dry, an island in the open sea, near the equator. Land: badlands, hills, desert, mountains.
+     Your ship's signal comes from under the water in Leiluz. Whatever calls down there is older than every people here.
+  3. Ozaz: scorching and dry, a high country of hills and peaks, far to the south. Land: hills, mountains, desert, savanna.
+     The lander's drive burned out coming down; it can be mended, part by part, from what the Aediz left.
+  1. Land at Cheupei (scorching and wet, highlands)
+  2. Land at Puiqaelal (scorching and dry, an island)
+  3. Land at Ozaz (scorching and dry, highlands)
+  4. Send Keeper down to the moon Thalmam (an expedition)
+  5. Send Wanderer down to the moon Thalmam (an expedition)
+  6. Send Keeper down to the moon Elolthoukh (an expedition)
+  7. Send Wanderer down to the moon Elolthoukh (an expedition)
+  8. Send Keeper down to the moon Rouloukhmoukh (an expedition)
+  9. Send Wanderer down to the moon Rouloukhmoukh (an expedition)
+  10. Back to the bridge
+> 10
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 20. Fuel 89/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 29 days away)
+  2. Set course for Zalkhol, the second planet (barren; 20 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 33 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 36 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 32 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 42 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; in orbit)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 3
+
+== VOYAGE ==
+[On the way to Oukhloulakh]
+The crossing will take 33 days. A call for help on the old band: a small ship, its air running out, asks anyone who hears.
+  1. Read the ship before you go to it [Sensors, even odds]
+  2. Fly on: you cannot help everyone
+> 1
+(Sensors roll 10: neutral)
+They are real, and nearly dead. You take them aboard and set them down at the next trader; they pay what they have.
++4 credits.
+It costs you 1 days.
+
+== VOYAGE ==
+[On the way to Oukhloulakh]
+The crossing will take 34 days. The star throws off a flare: a wall of fire and particles rolls out toward you, hours away.
+  1. Turn the hull to it and shelter behind the shields [Shields, even odds]
+  2. Burn hard to outrun it (6 fuel) [Engines, even odds]
+  3. Find the shadow of a moon and hide in it [Sensors, poor odds]
+> 1
+(Shields roll 5: failure)
+You turn too late and the flare scours the hull.
+The hull takes it: 8/10.
+
+== VOYAGE ==
+[On the way to Oukhloulakh]
+The crossing takes 34 days. Fuel 49/100, hull 8/10.
+  1. Come into orbit above Oukhloulakh
+> 1
+The ship crosses to Oukhloulakh: 34 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Oukhloulakh]
+Oukhloulakh turns below you: a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon.
+Age 11.0 billion years. Formed of iron and rock, close to its star; no magnetic field shields it.
+Air at 0.45 bar: carbon dioxide 65%, nitrogen 21%, sulphur dioxide 12%.
+Mean surface 175°C. Seas of sulphuric acid cover 45% of it.
+Life, sulphur life, armoured against its own acid; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Ownoweiq, Ukhou.
+The scanner finds places where help is needed:
+  1. Oche: scorching and dry, a stretch of coast, the land running inland, far to the south. Land: badlands, desert, savanna, hills. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Stars fall on the land round Aehoekhoo: each night another field burns, and last night a house.
+  2. Souleihu: scorching and wet, a stretch of coast, the land running inland, near the equator. Land: jungle, hills, mountains, mangroves. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     The great rite of the Ukhou is near, and Ehei has nothing fit to offer.
+  3. Umimei: scorching and wet, an island in the open sea, far to the north. Land: jungle, hills, mangroves, mountains. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Kheumae of Uhae is to be judged by the elders, and nobody will speak for them.
+  4. Feiqnan: scorching and dry, an island in the open sea, in the north. Land: badlands, desert, hills, savanna. Peoples: Ownoweiq, Ukhou.
+     The Ownoweiq in the age of bred tools; the Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Aechoi needs the word of Choukhume, and Choukhume will not give it for nothing.
+  5. Ehiu: scorching and wet, a land far from the sea, lakes and rivers its only water, in the north. Land: jungle, hills, plains, mountains. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Esei needs a new mill; the Ukhou have the will, but not the stone, the hands or the money for it.
+  1. Land at Oche (scorching and dry, a coast)
+  2. Land at Souleihu (scorching and wet, a coast)
+  3. Land at Umimei (scorching and wet, an island)
+  4. Land at Feiqnan (scorching and dry, an island)
+  5. Land at Ehiu (scorching and wet, inland)
+  6. Send Keeper down to the moon Lemal (an expedition)
+  7. Send Wanderer down to the moon Lemal (an expedition)
+  8. Back to the bridge
+> 6
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, the moon Lemal: ice in a crater the sun never reaches. 12h of air left; health 16/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 18: success)
+The ice cracks off in blocks; the ship melts it into fuel. +20 fuel.
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, further in: a vent where the rock breathes out gas. 8h of air left; health 16/16.
+  1. Go on: a vent where the rock breathes out gas (3h) [Calm, even odds]
+  2. Come back to the ship
+> 1
+(Calm roll 15: success)
+Its old charge still holds: you take what cells it has.
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, further in: the rim of a crater, sharp as broken glass. 5h of air left; health 16/16.
+  1. Go on: the rim of a crater, sharp as broken glass (3h) [Agility, even odds]
+  2. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  3. Come back to the ship
+> 1
+(Agility roll 6: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-1 health)
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+There is nothing more to see. 2h of air left; health 15/16.
+  1. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  2. Come back to the ship
+> 1
+A fresh cell clicks into the suit's back.
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+There is nothing more to see. 10h of air left; health 15/16.
+  1. Come back to the ship
+> 1
+Keeper comes back aboard hurt; the cradle mends the body.
+
+== SCAN ==
+[In orbit above Oukhloulakh]
+Oukhloulakh turns below you: a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon.
+Age 11.0 billion years. Formed of iron and rock, close to its star; no magnetic field shields it.
+Air at 0.45 bar: carbon dioxide 65%, nitrogen 21%, sulphur dioxide 12%.
+Mean surface 175°C. Seas of sulphuric acid cover 45% of it.
+Life, sulphur life, armoured against its own acid; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Ownoweiq, Ukhou.
+The scanner finds places where help is needed:
+  1. Oche: scorching and dry, a stretch of coast, the land running inland, far to the south. Land: badlands, desert, savanna, hills. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Stars fall on the land round Aehoekhoo: each night another field burns, and last night a house.
+  2. Souleihu: scorching and wet, a stretch of coast, the land running inland, near the equator. Land: jungle, hills, mountains, mangroves. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     The great rite of the Ukhou is near, and Ehei has nothing fit to offer.
+  3. Umimei: scorching and wet, an island in the open sea, far to the north. Land: jungle, hills, mangroves, mountains. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Kheumae of Uhae is to be judged by the elders, and nobody will speak for them.
+  4. Feiqnan: scorching and dry, an island in the open sea, in the north. Land: badlands, desert, hills, savanna. Peoples: Ownoweiq, Ukhou.
+     The Ownoweiq in the age of bred tools; the Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Aechoi needs the word of Choukhume, and Choukhume will not give it for nothing.
+  5. Ehiu: scorching and wet, a land far from the sea, lakes and rivers its only water, in the north. Land: jungle, hills, plains, mountains. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Esei needs a new mill; the Ukhou have the will, but not the stone, the hands or the money for it.
+  1. Land at Oche (scorching and dry, a coast)
+  2. Land at Souleihu (scorching and wet, a coast)
+  3. Land at Umimei (scorching and wet, an island)
+  4. Land at Feiqnan (scorching and dry, an island)
+  5. Land at Ehiu (scorching and wet, inland)
+  6. Send Keeper down to the moon Lemal (an expedition)
+  7. Send Wanderer down to the moon Lemal (an expedition)
+  8. Back to the bridge
+> 6
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, the moon Lemal: ice in a crater the sun never reaches. 12h of air left; health 16/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 15: success)
+The ice cracks off in blocks; the ship melts it into fuel. +20 fuel.
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, further in: an old landing: legs, a ladder, a flag of no colour. 8h of air left; health 16/16.
+  1. Go on: an old landing: legs, a ladder, a flag of no colour (2h) [Memory, even odds]
+  2. Come back to the ship
+> 1
+(Memory roll 17: success)
+A rod of the moon's rock, pulled up long ago and left in its rack. You take the core sample.
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, further in: ice in a crater the sun never reaches. 6h of air left; health 16/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 6: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-2 health)
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, further in: ice in a crater the sun never reaches. 2h of air left; health 14/16.
+  1. Come back to the ship
+> 1
+Keeper comes back aboard hurt; the cradle mends the body.
+
+== SCAN ==
+[In orbit above Oukhloulakh]
+Oukhloulakh turns below you: a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon.
+Age 11.0 billion years. Formed of iron and rock, close to its star; no magnetic field shields it.
+Air at 0.45 bar: carbon dioxide 65%, nitrogen 21%, sulphur dioxide 12%.
+Mean surface 175°C. Seas of sulphuric acid cover 45% of it.
+Life, sulphur life, armoured against its own acid; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Ownoweiq, Ukhou.
+The scanner finds places where help is needed:
+  1. Oche: scorching and dry, a stretch of coast, the land running inland, far to the south. Land: badlands, desert, savanna, hills. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Stars fall on the land round Aehoekhoo: each night another field burns, and last night a house.
+  2. Souleihu: scorching and wet, a stretch of coast, the land running inland, near the equator. Land: jungle, hills, mountains, mangroves. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     The great rite of the Ukhou is near, and Ehei has nothing fit to offer.
+  3. Umimei: scorching and wet, an island in the open sea, far to the north. Land: jungle, hills, mangroves, mountains. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Kheumae of Uhae is to be judged by the elders, and nobody will speak for them.
+  4. Feiqnan: scorching and dry, an island in the open sea, in the north. Land: badlands, desert, hills, savanna. Peoples: Ownoweiq, Ukhou.
+     The Ownoweiq in the age of bred tools; the Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Aechoi needs the word of Choukhume, and Choukhume will not give it for nothing.
+  5. Ehiu: scorching and wet, a land far from the sea, lakes and rivers its only water, in the north. Land: jungle, hills, plains, mountains. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Esei needs a new mill; the Ukhou have the will, but not the stone, the hands or the money for it.
+  1. Land at Oche (scorching and dry, a coast)
+  2. Land at Souleihu (scorching and wet, a coast)
+  3. Land at Umimei (scorching and wet, an island)
+  4. Land at Feiqnan (scorching and dry, an island)
+  5. Land at Ehiu (scorching and wet, inland)
+  6. Send Keeper down to the moon Lemal (an expedition)
+  7. Send Wanderer down to the moon Lemal (an expedition)
+  8. Back to the bridge
+> 8
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 24. Fuel 89/100, hull 8/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 6 days away)
+  2. Set course for Zalkhol, the second planet (barren; 15 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; in orbit)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 5 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 8 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 28 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 22 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 1
+
+== VOYAGE ==
+[On the way to Oulsolam]
+The crossing will take 6 days. A trader's barge, all tanks and holds, hails you: fuel, repairs, cells, and an eye for relics.
+  1. Trade with them
+  2. Wave and fly on
+> 2
+
+== VOYAGE ==
+[On the way to Oulsolam]
+The crossing takes 6 days. Fuel 82/100, hull 8/10.
+  1. Come into orbit above Oulsolam
+> 1
+The ship crosses to Oulsolam: 6 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Oulsolam]
+Oulsolam turns below you: a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons.
+Age 11.0 billion years. Formed of iron and rock, close to its star; no magnetic field shields it.
+Air at 0.039 bar: carbon dioxide 67%, sulphur dioxide 18%, nitrogen 14%.
+Mean surface 237°C. Seas of sulphuric acid cover 31% of it.
+No sign of life.
+From orbit: The forming (11.0 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+No minds came out of its past: nobody down there needs your help.
+  1. Back to the bridge
+> 1
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 24. Fuel 82/100, hull 8/10.
+  1. Set course for Oulsolam, the first planet (hothouse; in orbit)
+  2. Set course for Zalkhol, the second planet (barren; 11 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 9 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 16 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 20 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 17 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 25 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 3
+
+== VOYAGE ==
+[On the way to Oukhloulakh]
+The crossing takes 9 days. Fuel 71/100, hull 8/10.
+  1. Come into orbit above Oukhloulakh
+> 1
+The ship crosses to Oukhloulakh: 9 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Oukhloulakh]
+Oukhloulakh turns below you: a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon.
+Age 11.0 billion years. Formed of iron and rock, close to its star; no magnetic field shields it.
+Air at 0.45 bar: carbon dioxide 65%, nitrogen 21%, sulphur dioxide 12%.
+Mean surface 175°C. Seas of sulphuric acid cover 45% of it.
+Life, sulphur life, armoured against its own acid; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Ownoweiq, Ukhou.
+The scanner finds places where help is needed:
+  1. Oche: scorching and dry, a stretch of coast, the land running inland, far to the south. Land: badlands, desert, savanna, hills. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Stars fall on the land round Aehoekhoo: each night another field burns, and last night a house.
+  2. Souleihu: scorching and wet, a stretch of coast, the land running inland, near the equator. Land: jungle, hills, mountains, mangroves. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     The great rite of the Ukhou is near, and Ehei has nothing fit to offer.
+  3. Umimei: scorching and wet, an island in the open sea, far to the north. Land: jungle, hills, mangroves, mountains. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Kheumae of Uhae is to be judged by the elders, and nobody will speak for them.
+  4. Feiqnan: scorching and dry, an island in the open sea, in the north. Land: badlands, desert, hills, savanna. Peoples: Ownoweiq, Ukhou.
+     The Ownoweiq in the age of bred tools; the Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Aechoi needs the word of Choukhume, and Choukhume will not give it for nothing.
+  5. Ehiu: scorching and wet, a land far from the sea, lakes and rivers its only water, in the north. Land: jungle, hills, plains, mountains. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Esei needs a new mill; the Ukhou have the will, but not the stone, the hands or the money for it.
+  1. Land at Oche (scorching and dry, a coast)
+  2. Land at Souleihu (scorching and wet, a coast)
+  3. Land at Umimei (scorching and wet, an island)
+  4. Land at Feiqnan (scorching and dry, an island)
+  5. Land at Ehiu (scorching and wet, inland)
+  6. Send Keeper down to the moon Lemal (an expedition)
+  7. Send Wanderer down to the moon Lemal (an expedition)
+  8. Back to the bridge
+> 8
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 24. Fuel 71/100, hull 8/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 14 days away)
+  2. Set course for Zalkhol, the second planet (barren; 12 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; in orbit)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 21 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 14 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 29 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 30 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 4
+
+== VOYAGE ==
+[On the way to Baezoukhmae]
+The crossing will take 21 days. The star throws off a flare: a wall of fire and particles rolls out toward you, hours away.
+  1. Turn the hull to it and shelter behind the shields [Shields, even odds]
+  2. Burn hard to outrun it (6 fuel) [Engines, even odds]
+  3. Find the shadow of a moon and hide in it [Sensors, poor odds]
+> 2
+(Engines roll 10: neutral)
+You burn hard to outrun it.
+
+== VOYAGE ==
+[On the way to Baezoukhmae]
+The crossing takes 21 days. Fuel 40/100, hull 8/10.
+  1. Come into orbit above Baezoukhmae
+> 1
+The ship crosses to Baezoukhmae: 21 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Baezoukhmae]
+Baezoukhmae turns below you: a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 63 bar: nitrogen 55%, carbon dioxide 41%, sulphur dioxide 4%.
+Mean surface 246°C. Seas of sulphuric acid cover 28% of it.
+Life on its land, sulphur life, armoured against its own acid.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago). The seas boiled (6.6 billion years ago). The growing crystals (2.1 billion years ago).
+Nobody lives there now. The scanner finds places worth going down to:
+  1. Aikhaflof: scorching, an island in the open sea, in the north. Land: savanna, desert, hills, plains.
+     the singing crystal near Pefi speaks, and nobody has ever answered it in its own way.
+  2. Lafipo: scorching and wet, a high country of hills and peaks, near the equator. Land: hills, jungle, mountains, savanna.
+     the singing crystal near Pawi speaks, and nobody has ever answered it in its own way.
+  3. Khawpofu: scorching and dry, a stretch of coast, the land running inland, far to the south. Land: badlands, hills, desert, savanna.
+     The crystals round Wuwa grow, seed and spread like living things. The ship wants to know whether they are.
+  1. Land at Aikhaflof (scorching, an island)
+  2. Land at Lafipo (scorching and wet, highlands)
+  3. Land at Khawpofu (scorching and dry, a coast)
+  4. Send Keeper down to the moon Zelchoum (an expedition)
+  5. Send Wanderer down to the moon Zelchoum (an expedition)
+  6. Back to the bridge
+> 6
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 24. Fuel 40/100, hull 8/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 11 days away)
+  2. Set course for Zalkhol, the second planet (barren; 19 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 14 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; in orbit)
+  5. Set course for Chemkhoum, the fifth planet (desert; 19 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 23 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 27 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 3
+
+== VOYAGE ==
+[On the way to Oukhloulakh]
+The crossing will take 14 days. Two lean ships come up out of the dark and match your speed. They want a toll, or your holds.
+  1. Run for it (8 fuel) [Engines, even odds]
+  2. Bluff: show them friends that are not there [Sensors, even odds]
+  3. Pay the toll (6 credits)
+> 2
+(Sensors roll 7: failure)
+They do not believe you. They fire a warning that is not quite a warning.
+The hull takes it: 6/10.
+You pay 6 credits. They let you go.
+
+== VOYAGE ==
+[On the way to Oukhloulakh]
+The crossing takes 14 days. Fuel 23/100, hull 6/10.
+  1. Come into orbit above Oukhloulakh
+> 1
+The ship crosses to Oukhloulakh: 14 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Oukhloulakh]
+Oukhloulakh turns below you: a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon.
+Age 11.0 billion years. Formed of iron and rock, close to its star; no magnetic field shields it.
+Air at 0.45 bar: carbon dioxide 65%, nitrogen 21%, sulphur dioxide 12%.
+Mean surface 175°C. Seas of sulphuric acid cover 45% of it.
+Life, sulphur life, armoured against its own acid; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Ownoweiq, Ukhou.
+The scanner finds places where help is needed:
+  1. Oche: scorching and dry, a stretch of coast, the land running inland, far to the south. Land: badlands, desert, savanna, hills. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Stars fall on the land round Aehoekhoo: each night another field burns, and last night a house.
+  2. Souleihu: scorching and wet, a stretch of coast, the land running inland, near the equator. Land: jungle, hills, mountains, mangroves. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     The great rite of the Ukhou is near, and Ehei has nothing fit to offer.
+  3. Umimei: scorching and wet, an island in the open sea, far to the north. Land: jungle, hills, mangroves, mountains. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Kheumae of Uhae is to be judged by the elders, and nobody will speak for them.
+  4. Feiqnan: scorching and dry, an island in the open sea, in the north. Land: badlands, desert, hills, savanna. Peoples: Ownoweiq, Ukhou.
+     The Ownoweiq in the age of bred tools; the Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Aechoi needs the word of Choukhume, and Choukhume will not give it for nothing.
+  5. Ehiu: scorching and wet, a land far from the sea, lakes and rivers its only water, in the north. Land: jungle, hills, plains, mountains. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Esei needs a new mill; the Ukhou have the will, but not the stone, the hands or the money for it.
+  1. Land at Oche (scorching and dry, a coast)
+  2. Land at Souleihu (scorching and wet, a coast)
+  3. Land at Umimei (scorching and wet, an island)
+  4. Land at Feiqnan (scorching and dry, an island)
+  5. Land at Ehiu (scorching and wet, inland)
+  6. Send Keeper down to the moon Lemal (an expedition)
+  7. Send Wanderer down to the moon Lemal (an expedition)
+  8. Back to the bridge
+> 6
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, the moon Lemal: ice in a crater the sun never reaches. 12h of air left; health 16/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 15: success)
+The ice cracks off in blocks; the ship melts it into fuel. +20 fuel.
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, further in: an old landing: legs, a ladder, a flag of no colour. 8h of air left; health 16/16.
+  1. Go on: an old landing: legs, a ladder, a flag of no colour (2h) [Memory, even odds]
+  2. Come back to the ship
+> 1
+(Memory roll 12: neutral)
+A beacon of someone, still trying to call someone home. You take the beacon.
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, further in: an old landing: legs, a ladder, a flag of no colour. 6h of air left; health 16/16.
+  1. Go on: an old landing: legs, a ladder, a flag of no colour (2h) [Memory, even odds]
+  2. Come back to the ship
+> 1
+(Memory roll 6: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-1 health)
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, further in: ice in a crater the sun never reaches. 4h of air left; health 15/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 19: success)
+The ice cracks off in blocks; the ship melts it into fuel. +20 fuel.
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+The ship has no gear for the vacuum: a rebreather and a pressure suit or shell. Keeper cannot go across.
+  1. Back to the ship
+> 1
+
+== SCAN ==
+[In orbit above Oukhloulakh]
+Oukhloulakh turns below you: a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon.
+Age 11.0 billion years. Formed of iron and rock, close to its star; no magnetic field shields it.
+Air at 0.45 bar: carbon dioxide 65%, nitrogen 21%, sulphur dioxide 12%.
+Mean surface 175°C. Seas of sulphuric acid cover 45% of it.
+Life, sulphur life, armoured against its own acid; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Ownoweiq, Ukhou.
+The scanner finds places where help is needed:
+  1. Oche: scorching and dry, a stretch of coast, the land running inland, far to the south. Land: badlands, desert, savanna, hills. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Stars fall on the land round Aehoekhoo: each night another field burns, and last night a house.
+  2. Souleihu: scorching and wet, a stretch of coast, the land running inland, near the equator. Land: jungle, hills, mountains, mangroves. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     The great rite of the Ukhou is near, and Ehei has nothing fit to offer.
+  3. Umimei: scorching and wet, an island in the open sea, far to the north. Land: jungle, hills, mangroves, mountains. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Kheumae of Uhae is to be judged by the elders, and nobody will speak for them.
+  4. Feiqnan: scorching and dry, an island in the open sea, in the north. Land: badlands, desert, hills, savanna. Peoples: Ownoweiq, Ukhou.
+     The Ownoweiq in the age of bred tools; the Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Aechoi needs the word of Choukhume, and Choukhume will not give it for nothing.
+  5. Ehiu: scorching and wet, a land far from the sea, lakes and rivers its only water, in the north. Land: jungle, hills, plains, mountains. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Esei needs a new mill; the Ukhou have the will, but not the stone, the hands or the money for it.
+  1. Land at Oche (scorching and dry, a coast)
+  2. Land at Souleihu (scorching and wet, a coast)
+  3. Land at Umimei (scorching and wet, an island)
+  4. Land at Feiqnan (scorching and dry, an island)
+  5. Land at Ehiu (scorching and wet, inland)
+  6. Send Keeper down to the moon Lemal (an expedition)
+  7. Send Wanderer down to the moon Lemal (an expedition)
+  8. Back to the bridge
+> 8
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 18. Fuel 63/100, hull 6/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 12 days away)
+  2. Set course for Zalkhol, the second planet (barren; 15 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; in orbit)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 18 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 18 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 13 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 20 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 4
+
+== VOYAGE ==
+[On the way to Baezoukhmae]
+The crossing will take 18 days. Two lean ships come up out of the dark and match your speed. They want a toll, or your holds.
+  1. Run for it (8 fuel) [Engines, even odds]
+  2. Bluff: show them friends that are not there [Sensors, even odds]
+  3. Pay the toll (4 credits)
+> 2
+(Sensors roll 5: failure)
+They do not believe you. They fire a warning that is not quite a warning.
+The hull takes it: 4/10.
+You pay 4 credits. They let you go.
+
+== VOYAGE ==
+[On the way to Baezoukhmae]
+The crossing takes 18 days. Fuel 41/100, hull 4/10.
+  1. Come into orbit above Baezoukhmae
+> 1
+The ship crosses to Baezoukhmae: 18 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Baezoukhmae]
+Baezoukhmae turns below you: a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 63 bar: nitrogen 55%, carbon dioxide 41%, sulphur dioxide 4%.
+Mean surface 246°C. Seas of sulphuric acid cover 28% of it.
+Life on its land, sulphur life, armoured against its own acid.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago). The seas boiled (6.6 billion years ago). The growing crystals (2.1 billion years ago).
+Nobody lives there now. The scanner finds places worth going down to:
+  1. Aikhaflof: scorching, an island in the open sea, in the north. Land: savanna, desert, hills, plains.
+     the singing crystal near Pefi speaks, and nobody has ever answered it in its own way.
+  2. Lafipo: scorching and wet, a high country of hills and peaks, near the equator. Land: hills, jungle, mountains, savanna.
+     the singing crystal near Pawi speaks, and nobody has ever answered it in its own way.
+  3. Khawpofu: scorching and dry, a stretch of coast, the land running inland, far to the south. Land: badlands, hills, desert, savanna.
+     The crystals round Wuwa grow, seed and spread like living things. The ship wants to know whether they are.
+  1. Land at Aikhaflof (scorching, an island)
+  2. Land at Lafipo (scorching and wet, highlands)
+  3. Land at Khawpofu (scorching and dry, a coast)
+  4. Send Keeper down to the moon Zelchoum (an expedition)
+  5. Send Wanderer down to the moon Zelchoum (an expedition)
+  6. Back to the bridge
+> 6
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 14. Fuel 41/100, hull 4/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 8 days away)
+  2. Set course for Zalkhol, the second planet (barren; 18 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 17 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; in orbit)
+  5. Set course for Chemkhoum, the fifth planet (desert; 26 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 11 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 27 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 9
+
+== SHIP ==
+[The galactic exchange]
+Traders from a dozen ships hang their wares in the dock. You have 14 credits.
+  rebreather (8 credits; 36h on a charge; the ship has 1): a mask and tanks that make air your body can breathe.
+  pressure suit (14 credits; 48h on a charge; the ship has 1): a sealed, pressed suit for air too thin to hold your blood in.
+  pressure shell (22 credits; 36h on a charge): a rigid hull you wear against air heavy enough to crush you.
+  sealed suit (8 credits; 60h on a charge): a skin of film over yours, against air that burns.
+  thermal suit (6 credits; 72h on a charge; the ship has 1): a heated suit for a cold your body was not made for.
+  cooling suit (8 credits; 48h on a charge): a suit of cold veins for a heat your body was not made for.
+  exo-frame (12 credits; 72h on a charge): struts along your limbs that carry the weight of a heavy world.
+  radiation cloak (6 credits; 120h on a charge): a lead-threaded cloak for a world whose sky does not shield it.
+  spectral visor (5 credits; 120h on a charge): lenses that show you the colours of another star.
+  digester (10 credits; 120h on a charge): a gut-pump that makes the food of another chemistry something you can live on.
+  spare cell (3 credits): charges one piece of gear anywhere.
+  1. Buy a rebreather (8 credits)
+  2. Buy a pressure suit (14 credits)
+  3. Buy a sealed suit (8 credits)
+  4. Buy a thermal suit (6 credits)
+  5. Buy a cooling suit (8 credits)
+  6. Buy a exo-frame (12 credits)
+  7. Buy a radiation cloak (6 credits)
+  8. Buy a spectral visor (5 credits)
+  9. Buy a digester (10 credits)
+  10. Buy a spare cell (3 credits)
+  11. Go to the yard (fuel 41/100, hull 4/10)
+  12. Back to the bridge
+> 11
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 41/100 (1 credit for 10), hull 4/10 (2 credits a point). You have 14 credits and 4 relics in the hold.
+  1. Fill the tanks (59 fuel for 6 credits)
+  2. Mend the hull (6 points for 12 credits)
+  3. Buy a spare cell (2 credits: cheaper than the exchange)
+  4. Sell the relic: log-crystal (5 credits)
+  5. Sell the relic: crew badge (5 credits)
+  6. Sell the relic: core sample (5 credits)
+  7. Sell the relic: beacon (4 credits)
+  8. Done trading
+> 1
+The hose thumps as the tanks fill.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 4/10 (2 credits a point). You have 8 credits and 4 relics in the hold.
+  1. Mend the hull (4 points for 8 credits)
+  2. Buy a spare cell (2 credits: cheaper than the exchange)
+  3. Sell the relic: log-crystal (5 credits)
+  4. Sell the relic: crew badge (5 credits)
+  5. Sell the relic: core sample (5 credits)
+  6. Sell the relic: beacon (4 credits)
+  7. Done trading
+> 1
+Their welders crawl over your hull like beetles.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 8/10 (2 credits a point). You have 0 credits and 4 relics in the hold.
+  1. Sell the relic: log-crystal (5 credits)
+  2. Sell the relic: crew badge (5 credits)
+  3. Sell the relic: core sample (5 credits)
+  4. Sell the relic: beacon (4 credits)
+  5. Done trading
+> 1
+They turn the log-crystal over and over, and pay.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 8/10 (2 credits a point). You have 5 credits and 3 relics in the hold.
+  1. Mend the hull (2 points for 4 credits)
+  2. Buy a spare cell (2 credits: cheaper than the exchange)
+  3. Sell the relic: crew badge (5 credits)
+  4. Sell the relic: core sample (5 credits)
+  5. Sell the relic: beacon (4 credits)
+  6. Done trading
+> 1
+Their welders crawl over your hull like beetles.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 1 credits and 3 relics in the hold.
+  1. Sell the relic: crew badge (5 credits)
+  2. Sell the relic: core sample (5 credits)
+  3. Sell the relic: beacon (4 credits)
+  4. Done trading
+> 1
+They turn the crew badge over and over, and pay.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 6 credits and 2 relics in the hold.
+  1. Buy a spare cell (2 credits: cheaper than the exchange)
+  2. Sell the relic: core sample (5 credits)
+  3. Sell the relic: beacon (4 credits)
+  4. Done trading
+> 2
+They turn the core sample over and over, and pay.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 11 credits and 1 relic in the hold.
+  1. Buy a spare cell (2 credits: cheaper than the exchange)
+  2. Sell the relic: beacon (4 credits)
+  3. Done trading
+> 2
+They turn the beacon over and over, and pay.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 15 credits.
+  1. Buy a spare cell (2 credits: cheaper than the exchange)
+  2. Done trading
+> 2
+
+== SHIP ==
+[The galactic exchange]
+Traders from a dozen ships hang their wares in the dock. You have 15 credits.
+  rebreather (8 credits; 36h on a charge; the ship has 1): a mask and tanks that make air your body can breathe.
+  pressure suit (14 credits; 48h on a charge; the ship has 1): a sealed, pressed suit for air too thin to hold your blood in.
+  pressure shell (22 credits; 36h on a charge): a rigid hull you wear against air heavy enough to crush you.
+  sealed suit (8 credits; 60h on a charge): a skin of film over yours, against air that burns.
+  thermal suit (6 credits; 72h on a charge; the ship has 1): a heated suit for a cold your body was not made for.
+  cooling suit (8 credits; 48h on a charge): a suit of cold veins for a heat your body was not made for.
+  exo-frame (12 credits; 72h on a charge): struts along your limbs that carry the weight of a heavy world.
+  radiation cloak (6 credits; 120h on a charge): a lead-threaded cloak for a world whose sky does not shield it.
+  spectral visor (5 credits; 120h on a charge): lenses that show you the colours of another star.
+  digester (10 credits; 120h on a charge): a gut-pump that makes the food of another chemistry something you can live on.
+  spare cell (3 credits): charges one piece of gear anywhere.
+  1. Buy a rebreather (8 credits)
+  2. Buy a pressure suit (14 credits)
+  3. Buy a sealed suit (8 credits)
+  4. Buy a thermal suit (6 credits)
+  5. Buy a cooling suit (8 credits)
+  6. Buy a exo-frame (12 credits)
+  7. Buy a radiation cloak (6 credits)
+  8. Buy a spectral visor (5 credits)
+  9. Buy a digester (10 credits)
+  10. Buy a spare cell (3 credits)
+  11. Back to the bridge
+> 11
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 15. Fuel 100/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 8 days away)
+  2. Set course for Zalkhol, the second planet (barren; 18 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 17 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; in orbit)
+  5. Set course for Chemkhoum, the fifth planet (desert; 26 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 11 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 27 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 1
+
+== VOYAGE ==
+[On the way to Oulsolam]
+The crossing will take 8 days. The star throws off a flare: a wall of fire and particles rolls out toward you, hours away.
+  1. Turn the hull to it and shelter behind the shields [Shields, even odds]
+  2. Burn hard to outrun it (6 fuel) [Engines, even odds]
+  3. Find the shadow of a moon and hide in it [Sensors, poor odds]
+> 3
+(Sensors roll 9: failure)
+You turn too late and the flare scours the hull.
+The hull takes it: 8/10.
+
+== VOYAGE ==
+[On the way to Oulsolam]
+The crossing takes 8 days. Fuel 90/100, hull 8/10.
+  1. Come into orbit above Oulsolam
+> 1
+The ship crosses to Oulsolam: 8 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Oulsolam]
+Oulsolam turns below you: a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons.
+Age 11.0 billion years. Formed of iron and rock, close to its star; no magnetic field shields it.
+Air at 0.039 bar: carbon dioxide 67%, sulphur dioxide 18%, nitrogen 14%.
+Mean surface 237°C. Seas of sulphuric acid cover 31% of it.
+No sign of life.
+From orbit: The forming (11.0 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+No minds came out of its past: nobody down there needs your help.
+  1. Back to the bridge
+> 1
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 15. Fuel 90/100, hull 8/10.
+  1. Set course for Oulsolam, the first planet (hothouse; in orbit)
+  2. Set course for Zalkhol, the second planet (barren; 11 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 7 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 17 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 13 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 21 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 22 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 3
+
+== VOYAGE ==
+[On the way to Oukhloulakh]
+The crossing will take 7 days. A trader's barge, all tanks and holds, hails you: fuel, repairs, cells, and an eye for relics.
+  1. Trade with them
+  2. Wave and fly on
+> 1
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 82/100 (1 credit for 10), hull 8/10 (2 credits a point). You have 15 credits.
+  1. Fill the tanks (18 fuel for 2 credits)
+  2. Mend the hull (2 points for 4 credits)
+  3. Buy a spare cell (2 credits: cheaper than the exchange)
+  4. Done trading
+> 1
+The hose thumps as the tanks fill.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 8/10 (2 credits a point). You have 13 credits.
+  1. Mend the hull (2 points for 4 credits)
+  2. Buy a spare cell (2 credits: cheaper than the exchange)
+  3. Done trading
+> 1
+Their welders crawl over your hull like beetles.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 9 credits.
+  1. Buy a spare cell (2 credits: cheaper than the exchange)
+  2. Done trading
+> 2
+
+== VOYAGE ==
+[On the way to Oukhloulakh]
+The crossing takes 7 days. Fuel 100/100, hull 10/10.
+  1. Come into orbit above Oukhloulakh
+> 1
+The ship crosses to Oukhloulakh: 7 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Oukhloulakh]
+Oukhloulakh turns below you: a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon.
+Age 11.0 billion years. Formed of iron and rock, close to its star; no magnetic field shields it.
+Air at 0.45 bar: carbon dioxide 65%, nitrogen 21%, sulphur dioxide 12%.
+Mean surface 175°C. Seas of sulphuric acid cover 45% of it.
+Life, sulphur life, armoured against its own acid; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Ownoweiq, Ukhou.
+The scanner finds places where help is needed:
+  1. Oche: scorching and dry, a stretch of coast, the land running inland, far to the south. Land: badlands, desert, savanna, hills. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Stars fall on the land round Aehoekhoo: each night another field burns, and last night a house.
+  2. Souleihu: scorching and wet, a stretch of coast, the land running inland, near the equator. Land: jungle, hills, mountains, mangroves. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     The great rite of the Ukhou is near, and Ehei has nothing fit to offer.
+  3. Umimei: scorching and wet, an island in the open sea, far to the north. Land: jungle, hills, mangroves, mountains. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Kheumae of Uhae is to be judged by the elders, and nobody will speak for them.
+  4. Feiqnan: scorching and dry, an island in the open sea, in the north. Land: badlands, desert, hills, savanna. Peoples: Ownoweiq, Ukhou.
+     The Ownoweiq in the age of bred tools; the Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Aechoi needs the word of Choukhume, and Choukhume will not give it for nothing.
+  5. Ehiu: scorching and wet, a land far from the sea, lakes and rivers its only water, in the north. Land: jungle, hills, plains, mountains. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Esei needs a new mill; the Ukhou have the will, but not the stone, the hands or the money for it.
+  1. Land at Oche (scorching and dry, a coast)
+  2. Land at Souleihu (scorching and wet, a coast)
+  3. Land at Umimei (scorching and wet, an island)
+  4. Land at Feiqnan (scorching and dry, an island)
+  5. Land at Ehiu (scorching and wet, inland)
+  6. Send Keeper down to the moon Lemal (an expedition)
+  7. Send Wanderer down to the moon Lemal (an expedition)
+  8. Back to the bridge
+> 6
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, the moon Lemal: a vent where the rock breathes out gas. 12h of air left; health 16/16.
+  1. Go on: a vent where the rock breathes out gas (3h) [Calm, even odds]
+  2. Come back to the ship
+> 1
+(Calm roll 9: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-1 health)
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, further in: an old landing: legs, a ladder, a flag of no colour. 9h of air left; health 15/16.
+  1. Go on: an old landing: legs, a ladder, a flag of no colour (2h) [Memory, even odds]
+  2. Come back to the ship
+> 1
+(Memory roll 1: epic failure)
+Something gives way and the suit is struck hard. (-9 health)
+
+== EXPEDITION ==
+[On the moon Lemal: Keeper]
+Keeper is out there, further in: the rim of a crater, sharp as broken glass. 7h of air left; health 6/16.
+  1. Go on: the rim of a crater, sharp as broken glass (3h) [Agility, even odds]
+  2. Come back to the ship
+> 2
+Keeper comes back aboard hurt; the cradle mends the body.
+
+== SCAN ==
+[In orbit above Oukhloulakh]
+Oukhloulakh turns below you: a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon.
+Age 11.0 billion years. Formed of iron and rock, close to its star; no magnetic field shields it.
+Air at 0.45 bar: carbon dioxide 65%, nitrogen 21%, sulphur dioxide 12%.
+Mean surface 175°C. Seas of sulphuric acid cover 45% of it.
+Life, sulphur life, armoured against its own acid; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The first seas of sulphuric acid (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Ownoweiq, Ukhou.
+The scanner finds places where help is needed:
+  1. Oche: scorching and dry, a stretch of coast, the land running inland, far to the south. Land: badlands, desert, savanna, hills. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Stars fall on the land round Aehoekhoo: each night another field burns, and last night a house.
+  2. Souleihu: scorching and wet, a stretch of coast, the land running inland, near the equator. Land: jungle, hills, mountains, mangroves. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     The great rite of the Ukhou is near, and Ehei has nothing fit to offer.
+  3. Umimei: scorching and wet, an island in the open sea, far to the north. Land: jungle, hills, mangroves, mountains. Peoples: Ukhou.
+     The Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Kheumae of Uhae is to be judged by the elders, and nobody will speak for them.
+  4. Feiqnan: scorching and dry, an island in the open sea, in the north. Land: badlands, desert, hills, savanna. Peoples: Ownoweiq, Ukhou.
+     The Ownoweiq in the age of bred tools; the Ukhou in the age of shell and bone. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Aechoi needs the word of Choukhume, and Choukhume will not give it for nothing.
+  5. Ehiu: scorching and wet, a land far from the sea, lakes and rivers its only water, in the north. Land: jungle, hills, plains, mountains. Peoples: Ukhou, Ownoweiq.
+     The Ukhou in the age of shell and bone; the Ownoweiq in the age of bred tools. Nothing in the scan looks like danger, and a great deal of it looks worth seeing.
+     Esei needs a new mill; the Ukhou have the will, but not the stone, the hands or the money for it.
+  1. Land at Oche (scorching and dry, a coast)
+  2. Land at Souleihu (scorching and wet, a coast)
+  3. Land at Umimei (scorching and wet, an island)
+  4. Land at Feiqnan (scorching and dry, an island)
+  5. Land at Ehiu (scorching and wet, inland)
+  6. Send Keeper down to the moon Lemal (an expedition)
+  7. Send Wanderer down to the moon Lemal (an expedition)
+  8. Back to the bridge
+> 8
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 9. Fuel 100/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 7 days away)
+  2. Set course for Zalkhol, the second planet (barren; 16 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; in orbit)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 14 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 24 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 25 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 29 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 5
+
+== VOYAGE ==
+[On the way to Chemkhoum]
+The crossing will take 24 days. Your sensors find a derelict: a hulk of the ones who lived on Ekhzal before it died, tumbling slowly, dark.
+  1. Send Keeper across to board it
+  2. Send Wanderer across to board it
+  3. Leave it to the dark
+> 1
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+Keeper is out there, a hulk of the ones who lived on Ekhzal before it died: a sealed hatch, its lock dead. 12h of air left; health 16/16.
+  1. Go on: a sealed hatch, its lock dead (2h) [Craft, even odds]
+  2. Come back to the ship
+> 1
+(Craft roll 3: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-2 health)
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+Keeper is out there, further in: the ship's log, still talking to itself. 10h of air left; health 14/16.
+  1. Go on: the ship's log, still talking to itself (2h) [Memory, even odds]
+  2. Come back to the ship
+> 1
+(Memory roll 10: neutral)
+A badge of the the ones before, on a strap, in a cabin nobody came back to. You take the crew badge.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+Keeper is out there, further in: the ship's log, still talking to itself. 8h of air left; health 14/16.
+  1. Go on: the ship's log, still talking to itself (2h) [Memory, even odds]
+  2. Come back to the ship
+> 1
+(Memory roll 14: success)
+A chart of this system as the ones before saw it, with routes marked that nobody flies now. You take the star chart.
+
+== EXPEDITION ==
+[Aboard the derelict: Keeper]
+There is nothing more to see. 6h of air left; health 14/16.
+  1. Come back to the ship
+> 1
+Keeper comes back aboard hurt; the cradle mends the body.
+
+== VOYAGE ==
+[On the way to Chemkhoum]
+The crossing takes 24 days. Fuel 71/100, hull 10/10.
+  1. Come into orbit above Chemkhoum
+> 1
+The ship crosses to Chemkhoum: 24 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Chemkhoum]
+Chemkhoum turns below you: a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 2.5 bar: nitrogen 85%, oxygen 12%, water vapour 2%.
+Mean surface 29°C. Seas of water cover 33% of it.
+Life, carbon in water; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of water (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Qoiguo, Khechsu, Biaba.
+The scanner finds places where help is needed:
+  1. Ailoo: scorching and dry, an island in the open sea, near the equator. Land: badlands, desert, hills, savanna. Peoples: Qoiguo, Khechsu.
+     The Qoiguo in the age of stone and bone, fallen from the age of lightning; the Khechsu in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Traders of Puadaggau and Qedfega each say the other cheats them; the market has closed.
+  2. Chegaig: mild, a stretch of coast, the land running inland, far to the south. Land: plains, forest, hills, mountains. Peoples: Khechsu, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The elder of Abowbe is dead, and two heirs claim the seat; the Biaba are splitting into two towns in one.
+  3. Aichpaikhaig: mild and dry, a stretch of coast, the land running inland, far to the north. Land: plains, hills, mountains, tundra. Peoples: Khechsu, Qoiguo.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Echseekheg is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.
+  4. Iwshea: scorching and wet, a stretch of coast, the land running inland, in the south. Land: forest, plains, hills, jungle. Peoples: Biaba, Qoiguo.
+     The Biaba in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The Fevede is rising behind its old bank above Oleu; when it breaks, the water will take one side of the valley or the other.
+  5. Qaiggaid: hot and dry, a land far from the sea, lakes and rivers its only water, far to the south. Land: plains, hills, desert, savanna. Peoples: Khechsu, Qoiguo, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The changed of Washa have a voice, and someone has to hear it before the town decides for them.
+  1. Land at Ailoo (scorching and dry, an island)
+  2. Land at Chegaig (mild, a coast)
+  3. Land at Aichpaikhaig (mild and dry, a coast)
+  4. Land at Iwshea (scorching and wet, a coast)
+  5. Land at Qaiggaid (hot and dry, inland)
+  6. Send Keeper down to the moon Thoebao (an expedition)
+  7. Send Wanderer down to the moon Thoebao (an expedition)
+  8. Send Keeper down to the moon Alrelol (an expedition)
+  9. Send Wanderer down to the moon Alrelol (an expedition)
+  10. Back to the bridge
+> 7
+
+== EXPEDITION ==
+[On the moon Thoebao: Wanderer]
+Wanderer is out there, the moon Thoebao: ice in a crater the sun never reaches. 12h of air left; health 16/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 7: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-2 health)
+
+== EXPEDITION ==
+[On the moon Thoebao: Wanderer]
+Wanderer is out there, further in: ice in a crater the sun never reaches. 8h of air left; health 14/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 8: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-2 health)
+
+== EXPEDITION ==
+[On the moon Thoebao: Wanderer]
+Wanderer is out there, further in: the rim of a crater, sharp as broken glass. 4h of air left; health 12/16.
+  1. Go on: the rim of a crater, sharp as broken glass (3h) [Agility, even odds]
+  2. Come back to the ship
+> 1
+(Agility roll 14: success)
+Behind it, a cache of things worth selling. +4 credits.
+
+== EXPEDITION ==
+[On the moon Thoebao: Wanderer]
+Wanderer is out there, further in: ice in a crater the sun never reaches. 1h of air left; health 12/16.
+  1. Come back to the ship
+> 1
+Wanderer comes back aboard hurt; the cradle mends the body.
+
+== SCAN ==
+[In orbit above Chemkhoum]
+Chemkhoum turns below you: a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 2.5 bar: nitrogen 85%, oxygen 12%, water vapour 2%.
+Mean surface 29°C. Seas of water cover 33% of it.
+Life, carbon in water; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of water (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Qoiguo, Khechsu, Biaba.
+The scanner finds places where help is needed:
+  1. Ailoo: scorching and dry, an island in the open sea, near the equator. Land: badlands, desert, hills, savanna. Peoples: Qoiguo, Khechsu.
+     The Qoiguo in the age of stone and bone, fallen from the age of lightning; the Khechsu in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Traders of Puadaggau and Qedfega each say the other cheats them; the market has closed.
+  2. Chegaig: mild, a stretch of coast, the land running inland, far to the south. Land: plains, forest, hills, mountains. Peoples: Khechsu, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The elder of Abowbe is dead, and two heirs claim the seat; the Biaba are splitting into two towns in one.
+  3. Aichpaikhaig: mild and dry, a stretch of coast, the land running inland, far to the north. Land: plains, hills, mountains, tundra. Peoples: Khechsu, Qoiguo.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Echseekheg is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.
+  4. Iwshea: scorching and wet, a stretch of coast, the land running inland, in the south. Land: forest, plains, hills, jungle. Peoples: Biaba, Qoiguo.
+     The Biaba in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The Fevede is rising behind its old bank above Oleu; when it breaks, the water will take one side of the valley or the other.
+  5. Qaiggaid: hot and dry, a land far from the sea, lakes and rivers its only water, far to the south. Land: plains, hills, desert, savanna. Peoples: Khechsu, Qoiguo, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The changed of Washa have a voice, and someone has to hear it before the town decides for them.
+  1. Land at Ailoo (scorching and dry, an island)
+  2. Land at Chegaig (mild, a coast)
+  3. Land at Aichpaikhaig (mild and dry, a coast)
+  4. Land at Iwshea (scorching and wet, a coast)
+  5. Land at Qaiggaid (hot and dry, inland)
+  6. Send Keeper down to the moon Thoebao (an expedition)
+  7. Send Wanderer down to the moon Thoebao (an expedition)
+  8. Send Keeper down to the moon Alrelol (an expedition)
+  9. Send Wanderer down to the moon Alrelol (an expedition)
+  10. Back to the bridge
+> 8
+
+== EXPEDITION ==
+[On the moon Alrelol: Keeper]
+Keeper is out there, the moon Alrelol: a vent where the rock breathes out gas. 12h of air left; health 16/16.
+  1. Go on: a vent where the rock breathes out gas (3h) [Calm, even odds]
+  2. Come back to the ship
+> 1
+(Calm roll 13: success)
+Its old charge still holds: you take what cells it has.
+
+== EXPEDITION ==
+[On the moon Alrelol: Keeper]
+Keeper is out there, further in: a vent where the rock breathes out gas. 9h of air left; health 16/16.
+  1. Go on: a vent where the rock breathes out gas (3h) [Calm, even odds]
+  2. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  3. Come back to the ship
+> 1
+(Calm roll 8: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-1 health)
+
+== EXPEDITION ==
+[On the moon Alrelol: Keeper]
+Keeper is out there, further in: a vent where the rock breathes out gas. 6h of air left; health 15/16.
+  1. Go on: a vent where the rock breathes out gas (3h) [Calm, even odds]
+  2. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  3. Come back to the ship
+> 1
+(Calm roll 5: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-2 health)
+
+== EXPEDITION ==
+[On the moon Alrelol: Keeper]
+Keeper is out there, further in: an old landing: legs, a ladder, a flag of no colour. 3h of air left; health 13/16.
+  1. Go on: an old landing: legs, a ladder, a flag of no colour (2h) [Memory, even odds]
+  2. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  3. Come back to the ship
+> 1
+(Memory roll 1: epic failure)
+Something gives way and the suit is struck hard. (-10 health)
+
+== EXPEDITION ==
+[On the moon Alrelol: Keeper]
+There is nothing more to see. 1h of air left; health 3/16.
+  1. Change a cell in the suit (+8h of air, 1 cell from the stores)
+  2. Come back to the ship
+> 1
+A fresh cell clicks into the suit's back.
+
+== EXPEDITION ==
+[On the moon Alrelol: Keeper]
+There is nothing more to see. 9h of air left; health 3/16.
+  1. Come back to the ship
+> 1
+Keeper comes back aboard hurt; the cradle mends the body.
+
+== SCAN ==
+[In orbit above Chemkhoum]
+Chemkhoum turns below you: a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 2.5 bar: nitrogen 85%, oxygen 12%, water vapour 2%.
+Mean surface 29°C. Seas of water cover 33% of it.
+Life, carbon in water; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of water (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Qoiguo, Khechsu, Biaba.
+The scanner finds places where help is needed:
+  1. Ailoo: scorching and dry, an island in the open sea, near the equator. Land: badlands, desert, hills, savanna. Peoples: Qoiguo, Khechsu.
+     The Qoiguo in the age of stone and bone, fallen from the age of lightning; the Khechsu in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Traders of Puadaggau and Qedfega each say the other cheats them; the market has closed.
+  2. Chegaig: mild, a stretch of coast, the land running inland, far to the south. Land: plains, forest, hills, mountains. Peoples: Khechsu, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The elder of Abowbe is dead, and two heirs claim the seat; the Biaba are splitting into two towns in one.
+  3. Aichpaikhaig: mild and dry, a stretch of coast, the land running inland, far to the north. Land: plains, hills, mountains, tundra. Peoples: Khechsu, Qoiguo.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Echseekheg is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.
+  4. Iwshea: scorching and wet, a stretch of coast, the land running inland, in the south. Land: forest, plains, hills, jungle. Peoples: Biaba, Qoiguo.
+     The Biaba in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The Fevede is rising behind its old bank above Oleu; when it breaks, the water will take one side of the valley or the other.
+  5. Qaiggaid: hot and dry, a land far from the sea, lakes and rivers its only water, far to the south. Land: plains, hills, desert, savanna. Peoples: Khechsu, Qoiguo, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The changed of Washa have a voice, and someone has to hear it before the town decides for them.
+  1. Land at Ailoo (scorching and dry, an island)
+  2. Land at Chegaig (mild, a coast)
+  3. Land at Aichpaikhaig (mild and dry, a coast)
+  4. Land at Iwshea (scorching and wet, a coast)
+  5. Land at Qaiggaid (hot and dry, inland)
+  6. Send Keeper down to the moon Thoebao (an expedition)
+  7. Send Wanderer down to the moon Thoebao (an expedition)
+  8. Send Keeper down to the moon Alrelol (an expedition)
+  9. Send Wanderer down to the moon Alrelol (an expedition)
+  10. Back to the bridge
+> 9
+
+== EXPEDITION ==
+[On the moon Alrelol: Wanderer]
+Wanderer is out there, the moon Alrelol: ice in a crater the sun never reaches. 12h of air left; health 16/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 13: success)
+The ice cracks off in blocks; the ship melts it into fuel. +20 fuel.
+
+== EXPEDITION ==
+[On the moon Alrelol: Wanderer]
+Wanderer is out there, further in: ice in a crater the sun never reaches. 8h of air left; health 16/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 9: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-2 health)
+
+== EXPEDITION ==
+[On the moon Alrelol: Wanderer]
+Wanderer is out there, further in: ice in a crater the sun never reaches. 4h of air left; health 14/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 7: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-1 health)
+
+== EXPEDITION ==
+[On the moon Alrelol: Wanderer]
+The ship has no gear for the vacuum: a rebreather and a pressure suit or shell. Wanderer cannot go across.
+  1. Back to the ship
+> 1
+
+== SCAN ==
+[In orbit above Chemkhoum]
+Chemkhoum turns below you: a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 2.5 bar: nitrogen 85%, oxygen 12%, water vapour 2%.
+Mean surface 29°C. Seas of water cover 33% of it.
+Life, carbon in water; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of water (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Qoiguo, Khechsu, Biaba.
+The scanner finds places where help is needed:
+  1. Ailoo: scorching and dry, an island in the open sea, near the equator. Land: badlands, desert, hills, savanna. Peoples: Qoiguo, Khechsu.
+     The Qoiguo in the age of stone and bone, fallen from the age of lightning; the Khechsu in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Traders of Puadaggau and Qedfega each say the other cheats them; the market has closed.
+  2. Chegaig: mild, a stretch of coast, the land running inland, far to the south. Land: plains, forest, hills, mountains. Peoples: Khechsu, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The elder of Abowbe is dead, and two heirs claim the seat; the Biaba are splitting into two towns in one.
+  3. Aichpaikhaig: mild and dry, a stretch of coast, the land running inland, far to the north. Land: plains, hills, mountains, tundra. Peoples: Khechsu, Qoiguo.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Echseekheg is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.
+  4. Iwshea: scorching and wet, a stretch of coast, the land running inland, in the south. Land: forest, plains, hills, jungle. Peoples: Biaba, Qoiguo.
+     The Biaba in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The Fevede is rising behind its old bank above Oleu; when it breaks, the water will take one side of the valley or the other.
+  5. Qaiggaid: hot and dry, a land far from the sea, lakes and rivers its only water, far to the south. Land: plains, hills, desert, savanna. Peoples: Khechsu, Qoiguo, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The changed of Washa have a voice, and someone has to hear it before the town decides for them.
+  1. Land at Ailoo (scorching and dry, an island)
+  2. Land at Chegaig (mild, a coast)
+  3. Land at Aichpaikhaig (mild and dry, a coast)
+  4. Land at Iwshea (scorching and wet, a coast)
+  5. Land at Qaiggaid (hot and dry, inland)
+  6. Send Keeper down to the moon Thoebao (an expedition)
+  7. Send Wanderer down to the moon Thoebao (an expedition)
+  8. Send Keeper down to the moon Alrelol (an expedition)
+  9. Send Wanderer down to the moon Alrelol (an expedition)
+  10. Back to the bridge
+> 9
+
+== EXPEDITION ==
+[On the moon Alrelol: Wanderer]
+Wanderer is out there, the moon Alrelol: the rim of a crater, sharp as broken glass. 12h of air left; health 16/16.
+  1. Go on: the rim of a crater, sharp as broken glass (3h) [Agility, even odds]
+  2. Come back to the ship
+> 1
+(Agility roll 8: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-3 health)
+
+== EXPEDITION ==
+[On the moon Alrelol: Wanderer]
+Wanderer is out there, further in: ice in a crater the sun never reaches. 9h of air left; health 13/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 19: success)
+The ice cracks off in blocks; the ship melts it into fuel. +20 fuel.
+
+== EXPEDITION ==
+[On the moon Alrelol: Wanderer]
+Wanderer is out there, further in: ice in a crater the sun never reaches. 5h of air left; health 13/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 15: success)
+The ice cracks off in blocks; the ship melts it into fuel. +20 fuel.
+
+== EXPEDITION ==
+[On the moon Alrelol: Wanderer]
+Wanderer is out there, further in: ice in a crater the sun never reaches. 1h of air left; health 13/16.
+  1. Come back to the ship
+> 1
+Wanderer comes back aboard hurt; the cradle mends the body.
+
+== SCAN ==
+[In orbit above Chemkhoum]
+Chemkhoum turns below you: a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 2.5 bar: nitrogen 85%, oxygen 12%, water vapour 2%.
+Mean surface 29°C. Seas of water cover 33% of it.
+Life, carbon in water; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of water (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Qoiguo, Khechsu, Biaba.
+The scanner finds places where help is needed:
+  1. Ailoo: scorching and dry, an island in the open sea, near the equator. Land: badlands, desert, hills, savanna. Peoples: Qoiguo, Khechsu.
+     The Qoiguo in the age of stone and bone, fallen from the age of lightning; the Khechsu in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Traders of Puadaggau and Qedfega each say the other cheats them; the market has closed.
+  2. Chegaig: mild, a stretch of coast, the land running inland, far to the south. Land: plains, forest, hills, mountains. Peoples: Khechsu, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The elder of Abowbe is dead, and two heirs claim the seat; the Biaba are splitting into two towns in one.
+  3. Aichpaikhaig: mild and dry, a stretch of coast, the land running inland, far to the north. Land: plains, hills, mountains, tundra. Peoples: Khechsu, Qoiguo.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Echseekheg is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.
+  4. Iwshea: scorching and wet, a stretch of coast, the land running inland, in the south. Land: forest, plains, hills, jungle. Peoples: Biaba, Qoiguo.
+     The Biaba in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The Fevede is rising behind its old bank above Oleu; when it breaks, the water will take one side of the valley or the other.
+  5. Qaiggaid: hot and dry, a land far from the sea, lakes and rivers its only water, far to the south. Land: plains, hills, desert, savanna. Peoples: Khechsu, Qoiguo, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The changed of Washa have a voice, and someone has to hear it before the town decides for them.
+  1. Land at Ailoo (scorching and dry, an island)
+  2. Land at Chegaig (mild, a coast)
+  3. Land at Aichpaikhaig (mild and dry, a coast)
+  4. Land at Iwshea (scorching and wet, a coast)
+  5. Land at Qaiggaid (hot and dry, inland)
+  6. Send Keeper down to the moon Thoebao (an expedition)
+  7. Send Wanderer down to the moon Thoebao (an expedition)
+  8. Send Keeper down to the moon Alrelol (an expedition)
+  9. Send Wanderer down to the moon Alrelol (an expedition)
+  10. Back to the bridge
+> 10
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 13. Fuel 100/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 20 days away)
+  2. Set course for Zalkhol, the second planet (barren; 11 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 13 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 21 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; in orbit)
+  6. Set course for Emoukhoul, the sixth planet (frost; 16 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 30 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 6
+
+== VOYAGE ==
+[On the way to Emoukhoul]
+The crossing will take 16 days. A trader's barge, all tanks and holds, hails you: fuel, repairs, cells, and an eye for relics.
+  1. Trade with them
+  2. Wave and fly on
+> 1
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 81/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 13 credits and 2 relics in the hold.
+  1. Fill the tanks (19 fuel for 2 credits)
+  2. Buy a spare cell (2 credits: cheaper than the exchange)
+  3. Sell the relic: crew badge (4 credits)
+  4. Sell the relic: star chart (5 credits)
+  5. Done trading
+> 1
+The hose thumps as the tanks fill.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 11 credits and 2 relics in the hold.
+  1. Buy a spare cell (2 credits: cheaper than the exchange)
+  2. Sell the relic: crew badge (4 credits)
+  3. Sell the relic: star chart (5 credits)
+  4. Done trading
+> 2
+They turn the crew badge over and over, and pay.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 15 credits and 1 relic in the hold.
+  1. Buy a spare cell (2 credits: cheaper than the exchange)
+  2. Sell the relic: star chart (5 credits)
+  3. Done trading
+> 2
+They turn the star chart over and over, and pay.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 20 credits.
+  1. Buy a spare cell (2 credits: cheaper than the exchange)
+  2. Done trading
+> 2
+
+== VOYAGE ==
+[On the way to Emoukhoul]
+The crossing takes 16 days. Fuel 100/100, hull 10/10.
+  1. Come into orbit above Emoukhoul
+> 1
+The ship crosses to Emoukhoul: 16 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Emoukhoul]
+Emoukhoul turns below you: a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons.
+Age 11.0 billion years. Formed of rock; no magnetic field shields it.
+Air at 0.042 bar: carbon dioxide 60%, nitrogen 33%, sulphur dioxide 7%.
+Mean surface -28°C. Nothing stays liquid on its surface.
+No sign of life.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The long bombardment (10.5 billion years ago).
+No minds came out of its past: nobody down there needs your help.
+  1. Send Keeper down to the moon Oukhdem (an expedition)
+  2. Send Wanderer down to the moon Oukhdem (an expedition)
+  3. Send Keeper down to the moon Oumokh (an expedition)
+  4. Send Wanderer down to the moon Oumokh (an expedition)
+  5. Back to the bridge
+> 5
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 20. Fuel 100/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 21 days away)
+  2. Set course for Zalkhol, the second planet (barren; 26 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 16 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 10 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 33 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; in orbit)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 32 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 2
+
+== VOYAGE ==
+[On the way to Zalkhol]
+The crossing will take 26 days. Another scout ship crosses your path: the Pohothu, out of some other cradle, on its own errands. It hails you.
+  1. Hail them back and share what you know [Sensors, even odds]
+  2. Race them to what they are after [Engines, even odds]
+  3. Ignore them
+> 2
+(Engines roll 7: failure)
+They get there first and laugh about it on the open band.
+
+== VOYAGE ==
+[On the way to Zalkhol]
+The crossing will take 26 days. The star throws off a flare: a wall of fire and particles rolls out toward you, hours away.
+  1. Turn the hull to it and shelter behind the shields [Shields, even odds]
+  2. Burn hard to outrun it (6 fuel) [Engines, even odds]
+  3. Find the shadow of a moon and hide in it [Sensors, poor odds]
+> 2
+(Engines roll 18: success)
+You burn hard to outrun it.
+
+== VOYAGE ==
+[On the way to Zalkhol]
+The crossing takes 26 days. Fuel 63/100, hull 10/10.
+  1. Come into orbit above Zalkhol
+> 1
+The ship crosses to Zalkhol: 26 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Zalkhol]
+Zalkhol turns below you: a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons.
+Age 11.0 billion years. Formed of rock; no magnetic field shields it.
+Almost no air: what it had, its weak pull or the star's wind took away.
+Mean surface 122°C. Nothing stays liquid on its surface.
+No sign of life.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The long bombardment (10.5 billion years ago). The air bled away (10.4 billion years ago). The seas boiled (460 thousand years ago).
+Nobody lives there now. The scanner finds places worth going down to:
+  1. Poppae: mild and dry, a land far from the sea, lakes and rivers its only water, in the south. Land: plains, hills, mountains, forest.
+     The ones before left something in Yaqnoopeo: one long message, carved and recorded, for whoever came after.
+  2. Noqthap: cold and dry, a land far from the sea, lakes and rivers its only water, far to the north. Land: tundra, hills, plains, glaciers.
+     Your ship's signal comes from under the water in Soppae. Whatever calls down there is older than every people here.
+  1. Land at Poppae (mild and dry, inland)
+  2. Land at Noqthap (cold and dry, inland)
+  3. Send Keeper down to the moon Momral (an expedition)
+  4. Send Wanderer down to the moon Momral (an expedition)
+  5. Send Keeper down to the moon Thoulrem (an expedition)
+  6. Send Wanderer down to the moon Thoulrem (an expedition)
+  7. Back to the bridge
+> 7
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 20. Fuel 63/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 11 days away)
+  2. Set course for Zalkhol, the second planet (barren; in orbit)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 7 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 9 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 18 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 16 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 20 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 6
+
+== VOYAGE ==
+[On the way to Emoukhoul]
+The crossing takes 16 days. Fuel 44/100, hull 10/10.
+  1. Come into orbit above Emoukhoul
+> 1
+The ship crosses to Emoukhoul: 16 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Emoukhoul]
+Emoukhoul turns below you: a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons.
+Age 11.0 billion years. Formed of rock; no magnetic field shields it.
+Air at 0.042 bar: carbon dioxide 60%, nitrogen 33%, sulphur dioxide 7%.
+Mean surface -28°C. Nothing stays liquid on its surface.
+No sign of life.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The long bombardment (10.5 billion years ago).
+No minds came out of its past: nobody down there needs your help.
+  1. Send Keeper down to the moon Oukhdem (an expedition)
+  2. Send Wanderer down to the moon Oukhdem (an expedition)
+  3. Send Keeper down to the moon Oumokh (an expedition)
+  4. Send Wanderer down to the moon Oumokh (an expedition)
+  5. Back to the bridge
+> 5
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 20. Fuel 44/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 21 days away)
+  2. Set course for Zalkhol, the second planet (barren; 26 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 15 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 31 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 10 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; in orbit)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 17 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 5
+
+== VOYAGE ==
+[On the way to Chemkhoum]
+The crossing will take 10 days. The star throws off a flare: a wall of fire and particles rolls out toward you, hours away.
+  1. Turn the hull to it and shelter behind the shields [Shields, even odds]
+  2. Burn hard to outrun it (6 fuel) [Engines, even odds]
+  3. Find the shadow of a moon and hide in it [Sensors, poor odds]
+> 2
+(Engines roll 12: neutral)
+You burn hard to outrun it.
+
+== VOYAGE ==
+[On the way to Chemkhoum]
+The crossing takes 10 days. Fuel 26/100, hull 10/10.
+  1. Come into orbit above Chemkhoum
+> 1
+The ship crosses to Chemkhoum: 10 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Chemkhoum]
+Chemkhoum turns below you: a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 2.5 bar: nitrogen 85%, oxygen 12%, water vapour 2%.
+Mean surface 29°C. Seas of water cover 33% of it.
+Life, carbon in water; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of water (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Qoiguo, Khechsu, Biaba.
+The scanner finds places where help is needed:
+  1. Ailoo: scorching and dry, an island in the open sea, near the equator. Land: badlands, desert, hills, savanna. Peoples: Qoiguo, Khechsu.
+     The Qoiguo in the age of stone and bone, fallen from the age of lightning; the Khechsu in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Traders of Puadaggau and Qedfega each say the other cheats them; the market has closed.
+  2. Chegaig: mild, a stretch of coast, the land running inland, far to the south. Land: plains, forest, hills, mountains. Peoples: Khechsu, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The elder of Abowbe is dead, and two heirs claim the seat; the Biaba are splitting into two towns in one.
+  3. Aichpaikhaig: mild and dry, a stretch of coast, the land running inland, far to the north. Land: plains, hills, mountains, tundra. Peoples: Khechsu, Qoiguo.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Echseekheg is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.
+  4. Iwshea: scorching and wet, a stretch of coast, the land running inland, in the south. Land: forest, plains, hills, jungle. Peoples: Biaba, Qoiguo.
+     The Biaba in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The Fevede is rising behind its old bank above Oleu; when it breaks, the water will take one side of the valley or the other.
+  5. Qaiggaid: hot and dry, a land far from the sea, lakes and rivers its only water, far to the south. Land: plains, hills, desert, savanna. Peoples: Khechsu, Qoiguo, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The changed of Washa have a voice, and someone has to hear it before the town decides for them.
+  1. Land at Ailoo (scorching and dry, an island)
+  2. Land at Chegaig (mild, a coast)
+  3. Land at Aichpaikhaig (mild and dry, a coast)
+  4. Land at Iwshea (scorching and wet, a coast)
+  5. Land at Qaiggaid (hot and dry, inland)
+  6. Send Keeper down to the moon Thoebao (an expedition)
+  7. Send Wanderer down to the moon Thoebao (an expedition)
+  8. Send Keeper down to the moon Alrelol (an expedition)
+  9. Send Wanderer down to the moon Alrelol (an expedition)
+  10. Back to the bridge
+> 7
+
+== EXPEDITION ==
+[On the moon Thoebao: Wanderer]
+Wanderer is out there, the moon Thoebao: a vent where the rock breathes out gas. 12h of air left; health 16/16.
+  1. Go on: a vent where the rock breathes out gas (3h) [Calm, even odds]
+  2. Come back to the ship
+> 1
+(Calm roll 9: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-1 health)
+
+== EXPEDITION ==
+[On the moon Thoebao: Wanderer]
+Wanderer is out there, further in: ice in a crater the sun never reaches. 9h of air left; health 15/16.
+  1. Go on: ice in a crater the sun never reaches (4h) [Endurance, even odds]
+  2. Come back to the ship
+> 1
+(Endurance roll 4: failure)
+A bad moment: a cut, a knock, a gasp of thin air. (-2 health)
+
+== EXPEDITION ==
+[On the moon Thoebao: Wanderer]
+Wanderer is out there, further in: the rim of a crater, sharp as broken glass. 5h of air left; health 13/16.
+  1. Go on: the rim of a crater, sharp as broken glass (3h) [Agility, even odds]
+  2. Come back to the ship
+> 1
+(Agility roll 18: success)
+Behind it, a cache of things worth selling. +4 credits.
+
+== EXPEDITION ==
+[On the moon Thoebao: Wanderer]
+Wanderer is out there, further in: ice in a crater the sun never reaches. 2h of air left; health 13/16.
+  1. Come back to the ship
+> 1
+Wanderer comes back aboard hurt; the cradle mends the body.
+
+== SCAN ==
+[In orbit above Chemkhoum]
+Chemkhoum turns below you: a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 2.5 bar: nitrogen 85%, oxygen 12%, water vapour 2%.
+Mean surface 29°C. Seas of water cover 33% of it.
+Life, carbon in water; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of water (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Qoiguo, Khechsu, Biaba.
+The scanner finds places where help is needed:
+  1. Ailoo: scorching and dry, an island in the open sea, near the equator. Land: badlands, desert, hills, savanna. Peoples: Qoiguo, Khechsu.
+     The Qoiguo in the age of stone and bone, fallen from the age of lightning; the Khechsu in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Traders of Puadaggau and Qedfega each say the other cheats them; the market has closed.
+  2. Chegaig: mild, a stretch of coast, the land running inland, far to the south. Land: plains, forest, hills, mountains. Peoples: Khechsu, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The elder of Abowbe is dead, and two heirs claim the seat; the Biaba are splitting into two towns in one.
+  3. Aichpaikhaig: mild and dry, a stretch of coast, the land running inland, far to the north. Land: plains, hills, mountains, tundra. Peoples: Khechsu, Qoiguo.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Echseekheg is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.
+  4. Iwshea: scorching and wet, a stretch of coast, the land running inland, in the south. Land: forest, plains, hills, jungle. Peoples: Biaba, Qoiguo.
+     The Biaba in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The Fevede is rising behind its old bank above Oleu; when it breaks, the water will take one side of the valley or the other.
+  5. Qaiggaid: hot and dry, a land far from the sea, lakes and rivers its only water, far to the south. Land: plains, hills, desert, savanna. Peoples: Khechsu, Qoiguo, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The changed of Washa have a voice, and someone has to hear it before the town decides for them.
+  1. Land at Ailoo (scorching and dry, an island)
+  2. Land at Chegaig (mild, a coast)
+  3. Land at Aichpaikhaig (mild and dry, a coast)
+  4. Land at Iwshea (scorching and wet, a coast)
+  5. Land at Qaiggaid (hot and dry, inland)
+  6. Send Keeper down to the moon Thoebao (an expedition)
+  7. Send Wanderer down to the moon Thoebao (an expedition)
+  8. Send Keeper down to the moon Alrelol (an expedition)
+  9. Send Wanderer down to the moon Alrelol (an expedition)
+  10. Back to the bridge
+> 10
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 24. Fuel 26/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 12 days away)
+  2. Set course for Zalkhol, the second planet (barren; 20 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 24 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 22 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; in orbit)
+  6. Set course for Emoukhoul, the sixth planet (frost; 24 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 39 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 9
+
+== SHIP ==
+[The galactic exchange]
+Traders from a dozen ships hang their wares in the dock. You have 24 credits.
+  rebreather (8 credits; 36h on a charge; the ship has 1): a mask and tanks that make air your body can breathe.
+  pressure suit (14 credits; 48h on a charge; the ship has 1): a sealed, pressed suit for air too thin to hold your blood in.
+  pressure shell (22 credits; 36h on a charge): a rigid hull you wear against air heavy enough to crush you.
+  sealed suit (8 credits; 60h on a charge): a skin of film over yours, against air that burns.
+  thermal suit (6 credits; 72h on a charge; the ship has 1): a heated suit for a cold your body was not made for.
+  cooling suit (8 credits; 48h on a charge): a suit of cold veins for a heat your body was not made for.
+  exo-frame (12 credits; 72h on a charge): struts along your limbs that carry the weight of a heavy world.
+  radiation cloak (6 credits; 120h on a charge): a lead-threaded cloak for a world whose sky does not shield it.
+  spectral visor (5 credits; 120h on a charge): lenses that show you the colours of another star.
+  digester (10 credits; 120h on a charge): a gut-pump that makes the food of another chemistry something you can live on.
+  spare cell (3 credits): charges one piece of gear anywhere.
+  1. Buy a rebreather (8 credits)
+  2. Buy a pressure suit (14 credits)
+  3. Buy a pressure shell (22 credits)
+  4. Buy a sealed suit (8 credits)
+  5. Buy a thermal suit (6 credits)
+  6. Buy a cooling suit (8 credits)
+  7. Buy a exo-frame (12 credits)
+  8. Buy a radiation cloak (6 credits)
+  9. Buy a spectral visor (5 credits)
+  10. Buy a digester (10 credits)
+  11. Buy a spare cell (3 credits)
+  12. Go to the yard (fuel 26/100, hull 10/10)
+  13. Back to the bridge
+> 12
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 26/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 24 credits.
+  1. Fill the tanks (74 fuel for 8 credits)
+  2. Buy a spare cell (2 credits: cheaper than the exchange)
+  3. Done trading
+> 1
+The hose thumps as the tanks fill.
+
+== VOYAGE ==
+[A trader's barge]
+Fuel 100/100 (1 credit for 10), hull 10/10 (2 credits a point). You have 16 credits.
+  1. Buy a spare cell (2 credits: cheaper than the exchange)
+  2. Done trading
+> 2
+
+== SHIP ==
+[The galactic exchange]
+Traders from a dozen ships hang their wares in the dock. You have 16 credits.
+  rebreather (8 credits; 36h on a charge; the ship has 1): a mask and tanks that make air your body can breathe.
+  pressure suit (14 credits; 48h on a charge; the ship has 1): a sealed, pressed suit for air too thin to hold your blood in.
+  pressure shell (22 credits; 36h on a charge): a rigid hull you wear against air heavy enough to crush you.
+  sealed suit (8 credits; 60h on a charge): a skin of film over yours, against air that burns.
+  thermal suit (6 credits; 72h on a charge; the ship has 1): a heated suit for a cold your body was not made for.
+  cooling suit (8 credits; 48h on a charge): a suit of cold veins for a heat your body was not made for.
+  exo-frame (12 credits; 72h on a charge): struts along your limbs that carry the weight of a heavy world.
+  radiation cloak (6 credits; 120h on a charge): a lead-threaded cloak for a world whose sky does not shield it.
+  spectral visor (5 credits; 120h on a charge): lenses that show you the colours of another star.
+  digester (10 credits; 120h on a charge): a gut-pump that makes the food of another chemistry something you can live on.
+  spare cell (3 credits): charges one piece of gear anywhere.
+  1. Buy a rebreather (8 credits)
+  2. Buy a pressure suit (14 credits)
+  3. Buy a sealed suit (8 credits)
+  4. Buy a thermal suit (6 credits)
+  5. Buy a cooling suit (8 credits)
+  6. Buy a exo-frame (12 credits)
+  7. Buy a radiation cloak (6 credits)
+  8. Buy a spectral visor (5 credits)
+  9. Buy a digester (10 credits)
+  10. Buy a spare cell (3 credits)
+  11. Back to the bridge
+> 11
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 16. Fuel 100/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 12 days away)
+  2. Set course for Zalkhol, the second planet (barren; 20 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 24 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 22 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; in orbit)
+  6. Set course for Emoukhoul, the sixth planet (frost; 24 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 39 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 2
+
+== VOYAGE ==
+[On the way to Zalkhol]
+The crossing will take 20 days. The pohothu again, the other scout ship. It hails you as someone it has met before.
+  1. Hail them back and share what you know [Sensors, even odds]
+  2. Race them to what they are after [Engines, even odds]
+  3. Ignore them
+> 2
+(Engines roll 17: success)
+You race them to the next drifting wreck they were heading for, and strip it first.
++6 credits.
+
+== VOYAGE ==
+[On the way to Zalkhol]
+The crossing takes 20 days. Fuel 76/100, hull 10/10.
+  1. Come into orbit above Zalkhol
+> 1
+The ship crosses to Zalkhol: 20 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Zalkhol]
+Zalkhol turns below you: a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons.
+Age 11.0 billion years. Formed of rock; no magnetic field shields it.
+Almost no air: what it had, its weak pull or the star's wind took away.
+Mean surface 122°C. Nothing stays liquid on its surface.
+No sign of life.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The long bombardment (10.5 billion years ago). The air bled away (10.4 billion years ago). The seas boiled (460 thousand years ago).
+Nobody lives there now. The scanner finds places worth going down to:
+  1. Poppae: mild and dry, a land far from the sea, lakes and rivers its only water, in the south. Land: plains, hills, mountains, forest.
+     The ones before left something in Yaqnoopeo: one long message, carved and recorded, for whoever came after.
+  2. Noqthap: cold and dry, a land far from the sea, lakes and rivers its only water, far to the north. Land: tundra, hills, plains, glaciers.
+     Your ship's signal comes from under the water in Soppae. Whatever calls down there is older than every people here.
+  1. Land at Poppae (mild and dry, inland)
+  2. Land at Noqthap (cold and dry, inland)
+  3. Send Keeper down to the moon Momral (an expedition)
+  4. Send Wanderer down to the moon Momral (an expedition)
+  5. Send Keeper down to the moon Thoulrem (an expedition)
+  6. Send Wanderer down to the moon Thoulrem (an expedition)
+  7. Back to the bridge
+> 7
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 22. Fuel 76/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 11 days away)
+  2. Set course for Zalkhol, the second planet (barren; in orbit)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 13 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 13 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; 11 days away)
+  6. Set course for Emoukhoul, the sixth planet (frost; 27 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 23 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 5
+
+== VOYAGE ==
+[On the way to Chemkhoum]
+The crossing takes 11 days. Fuel 63/100, hull 10/10.
+  1. Come into orbit above Chemkhoum
+> 1
+The ship crosses to Chemkhoum: 11 days go by in the system, and the planets move on.
+
+== SCAN ==
+[In orbit above Chemkhoum]
+Chemkhoum turns below you: a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons.
+Age 11.0 billion years. Formed of rock; its molten core gives it a magnetic field.
+Air at 2.5 bar: nitrogen 85%, oxygen 12%, water vapour 2%.
+Mean surface 29°C. Seas of water cover 33% of it.
+Life, carbon in water; and minds: peoples, cities.
+From orbit: The forming (11.0 billion years ago). The great collision (10.9 billion years ago). The first seas of water (10.6 billion years ago). The long bombardment (10.5 billion years ago).
+Peoples: Qoiguo, Khechsu, Biaba.
+The scanner finds places where help is needed:
+  1. Ailoo: scorching and dry, an island in the open sea, near the equator. Land: badlands, desert, hills, savanna. Peoples: Qoiguo, Khechsu.
+     The Qoiguo in the age of stone and bone, fallen from the age of lightning; the Khechsu in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Traders of Puadaggau and Qedfega each say the other cheats them; the market has closed.
+  2. Chegaig: mild, a stretch of coast, the land running inland, far to the south. Land: plains, forest, hills, mountains. Peoples: Khechsu, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The elder of Abowbe is dead, and two heirs claim the seat; the Biaba are splitting into two towns in one.
+  3. Aichpaikhaig: mild and dry, a stretch of coast, the land running inland, far to the north. Land: plains, hills, mountains, tundra. Peoples: Khechsu, Qoiguo.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     Echseekheg is cut off: no traders, no news, no help. Its people cross on rafts, and the river takes one every month.
+  4. Iwshea: scorching and wet, a stretch of coast, the land running inland, in the south. Land: forest, plains, hills, jungle. Peoples: Biaba, Qoiguo.
+     The Biaba in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The Fevede is rising behind its old bank above Oleu; when it breaks, the water will take one side of the valley or the other.
+  5. Qaiggaid: hot and dry, a land far from the sea, lakes and rivers its only water, far to the south. Land: plains, hills, desert, savanna. Peoples: Khechsu, Qoiguo, Biaba.
+     The Khechsu in the age of stone and bone, fallen from the age of lightning; the Qoiguo in the age of stone and bone, fallen from the age of lightning; the Biaba in the age of stone and bone, fallen from the age of lightning. The scan shows burned towns, and walls round the living ones.
+     The changed of Washa have a voice, and someone has to hear it before the town decides for them.
+  1. Land at Ailoo (scorching and dry, an island)
+  2. Land at Chegaig (mild, a coast)
+  3. Land at Aichpaikhaig (mild and dry, a coast)
+  4. Land at Iwshea (scorching and wet, a coast)
+  5. Land at Qaiggaid (hot and dry, inland)
+  6. Send Keeper down to the moon Thoebao (an expedition)
+  7. Send Wanderer down to the moon Thoebao (an expedition)
+  8. Send Keeper down to the moon Alrelol (an expedition)
+  9. Send Wanderer down to the moon Alrelol (an expedition)
+  10. Back to the bridge
+> 10
+
+== SHIP ==
+[The bridge: the Ekhthem system]
+The Ekhthem system: the red star Femkheolel. Seven planets circle it.
+  1. Oulsolam, a hothouse under acid clouds. A small world: a year of 8 days, a day of 25 hours, gravity 0.7, thin air, no moons. Never scanned.
+  2. Zalkhol, a dead rock under a black sky. A small world: a year of 8 days, a day of 32 hours, gravity 0.5, thin air, 2 moons. Never scanned.
+  3. Oukhloulakh, a hothouse under acid clouds. A medium world: a year of 10 days, a day of 35 hours, gravity 0.9, thin air, 1 moon. Never scanned.
+  4. Baezoukhmae, a hothouse under acid clouds. A large world: a year of 15 days, a day of 24 hours, gravity 1.5, thick air, 1 moon. Never scanned.
+  5. Chemkhoum, a dry world, its life in a few wet places. A large world: a year of 22 days, a day of 16 hours, gravity 1.6, normal air, 2 moons. Never scanned.
+  6. Emoukhoul, a frozen desert under a thin, cold sky. A small world: a year of 34 days, a day of 23 hours, gravity 0.8, thin air, 2 moons. Never scanned.
+  7. Ekhzal, a hothouse under acid clouds. A large world: a year of 48 days, a day of 31 hours, gravity 1.3, thick air, 3 moons. Never scanned.
+Avatars in the cradle: Keeper, one of the ship-born, Wanderer, one of the ship-born.
+Credits: 22. Fuel 63/100, hull 10/10.
+  1. Set course for Oulsolam, the first planet (hothouse; 20 days away)
+  2. Set course for Zalkhol, the second planet (barren; 16 days away)
+  3. Set course for Oukhloulakh, the third planet (hothouse; 19 days away)
+  4. Set course for Baezoukhmae, the fourth planet (hothouse; 25 days away)
+  5. Set course for Chemkhoum, the fifth planet (desert; in orbit)
+  6. Set course for Emoukhoul, the sixth planet (frost; 27 days away)
+  7. Set course for Ekhzal, the seventh planet (hothouse; 25 days away)
+  8. Visit the workshop
+  9. Visit the galactic exchange (gear for bodies on other worlds)
+  10. Leave the ship for now (quit)
+> 1
+DONE epoch day 249, credits 22, fuel 39, hull 10, relics 0, rival {'met': 2, 'mood': -2}, lost []

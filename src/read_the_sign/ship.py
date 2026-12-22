@@ -17,6 +17,7 @@ from .profile import Avatar, PlanetRecord, Profile, save_profile
 from .quest import ARCS, places
 from .save import load_run, save_run
 from .scenes import CreationScene, land, start_scene
+from .space import FITTINGS
 from .state import RunState
 from .system import SHAPES, Body, Site, System, site_of, system, world_for
 from .world import World
@@ -30,6 +31,7 @@ UNLOCKS = [
     ("medbay", "Cradle medbay", 10, "every body you grow is a little tougher (+2 health)"),
     ("stabilisers", "Lander stabilisers", 12, "landings are steadier (+2 on the landing roll)"),
 ]
+UNLOCKS += FITTINGS  # M33: the ship's own fittings (space.py)
 
 
 def recap(state: RunState) -> list[tuple[str, int]]:
@@ -244,8 +246,8 @@ class ShipScene(Scene):
             lines.append(f"  {b.index + 1}. {b.name}, {b.blurb()}. {_facts(b)}. {self._visits(b)}")
         alive = [a for a in self.profile.avatars if not a.lost]
         lines.append("Avatars in the cradle: " + (", ".join(f"{a.name}, one of the {a.race}" for a in alive) or "none yet") + ".")
-        lines.append(f"Credits: {self.profile.credits}." + (f" Fitted: {', '.join(u[1] for u in UNLOCKS if u[0] in self.profile.unlocks)}."
-                                                             if self.profile.unlocks else ""))
+        lines.append(f"Credits: {self.profile.credits}. Fuel {self.profile.fuel}/100, hull {self.profile.hull}/10."
+                     + (f" Fitted: {', '.join(u[1] for u in UNLOCKS if u[0] in self.profile.unlocks)}." if self.profile.unlocks else ""))
         pending = self._pending_run()
         if pending:
             lines.append(f"A landing is still in progress at {world_for(pending).name}.")
@@ -263,11 +265,9 @@ class ShipScene(Scene):
         def run() -> Scene:
             if body.index != self.profile.at:  # M32: the way between planets takes days of the scout epoch, not of yours
                 assert self.system is not None
-                days = travel_days(self.system, self.profile.at, body.index, self.profile.days)
-                self.profile.days += days
-                self.profile.at = body.index
-                save_profile(self.profile, self.profile_path)
-                self.write(f"The ship crosses to {body.name}: {days} days go by in the system, and the planets move on.")
+                from .space import VoyageScene  # M33: and things happen on the way
+
+                return VoyageScene(self, body, travel_days(self.system, self.profile.at, body.index, self.profile.days))
             return PlanetScene(self, body)
 
         return run
@@ -280,7 +280,8 @@ class ShipScene(Scene):
         star = sysm.stars[0]
         alive = len([a for a in self.profile.avatars if not a.lost])
         top = [("✶ ", STAR_STYLE.get(_colour(star), "S")), (_stars(sysm), ""), (f"  ·  scout epoch: day {int(self.profile.days) + 1}", "d")]
-        low = [("Credits ", "d"), (str(self.profile.credits), "S"), ("  ·  avatars in the cradle ", "d"), (str(alive), "b"),
+        low = [("Credits ", "d"), (str(self.profile.credits), "S"), ("  ·  fuel ", "d"), (str(self.profile.fuel), "b"),
+               ("  ·  hull ", "d"), (f"{self.profile.hull}/10", "b"), ("  ·  avatars in the cradle ", "d"), (str(alive), "b"),
                ("  ·  landings ", "d"), (str(sum(p.visits for p in self.profile.planets)), "b")]
         return top, low
 
@@ -382,6 +383,13 @@ class PlanetScene(Scene):
         self.ship = ship
         self.body = body
         self.landings: dict[str, int] = {}
+        from . import space
+
+        for site in body.sites:  # M33: what went on down there while the ship was away
+            rec = ship.profile.planet(site.seed)
+            for line in space.age(ship.profile, rec) if rec is not None else []:
+                self.write(f"{site.name}: {line}")
+        save_profile(ship.profile, ship.profile_path)
 
     def header(self) -> str:
         return f"== SCAN ==\n[In orbit above {self.body.name}]"
@@ -420,8 +428,22 @@ class PlanetScene(Scene):
             label = f"Land at {site.name} ({site.climate()}, {_shape_word(site.shape)})"
             self.landings[label] = site.index
             out.append(Action(label, self._land(site)))
+        from . import space
+
+        living = [a for a in self.ship.profile.avatars if not a.lost]
+        for moon in space.moons_of(self.body)[:3]:  # M33: an airless moon, an expedition in the ship's vacuum gear
+            for a in living[:3]:
+                out.append(Action(f"Send {a.name} down to the moon {moon.name} (an expedition)", self._moon(moon, a)))
         out.append(Action("Back to the bridge", lambda: self.ship))
         return out
+
+    def _moon(self, moon, avatar: Avatar):
+        def run() -> Scene:
+            from . import space
+
+            return space.moon_trip(self.ship, self.body, moon, avatar, self)
+
+        return run
 
     def _land(self, site: Site):
         def run() -> Scene:
@@ -630,6 +652,10 @@ class ShopScene(Scene):
                for gid, (name, _c, _h, cost, _w) in GEAR.items() if cost <= p.credits]
         if CELL_PRICE <= p.credits:
             out.append(Action(f"Buy a spare cell ({CELL_PRICE} credits)", self._buy("cell", CELL_PRICE)))
+        from .space import TraderScene
+
+        if p.fuel < 100 or p.hull < 10 or p.relics:  # M33: the yard fills the tanks, mends the hull, buys relics
+            out.append(Action(f"Go to the yard (fuel {p.fuel}/100, hull {p.hull}/10)", lambda: TraderScene(self, p)))
         out.append(Action("Back to the bridge", lambda: self.ship))
         return out
 
