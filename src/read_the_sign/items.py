@@ -51,6 +51,12 @@ ITEMS = [
     ItemDef("garb", "garb", "tool", "worn in their towns, you may pass for one of them; +{n} on passing unseen", 2.0),
     # M28: a work of your own hands (strange.py)
     ItemDef("masterwork", "masterwork", "tool", "folk know a master's hand: +{n} on rolls with any people", 0.6),
+    # M29: what carries you over the liquid or through the air (fluids.py): one fit for this world's liquid, or air thick enough
+    ItemDef("coracle", "coracle", "tool", "a hull you carry: it takes you over water or ammonia; +{n} on squalls", 1.0),
+    ItemDef("skiff", "insulated skiff", "tool", "a hull you carry, lined against the cold: it floats on the frozen seas; +{n} on squalls", 1.0),
+    ItemDef("glasshull", "glass hull", "tool", "a hull you carry that acid cannot eat; +{n} on squalls", 1.0),
+    ItemDef("float", "gas float", "tool", "a bladder of lifting gas: it takes you through thick air; +{n} on gusts", 1.0),
+    ItemDef("balloon", "balloon", "tool", "an envelope and a basket: it takes you through thick air, high and steady; +{n} on gusts", 1.5),
 ]
 BY_ID = {d.id: d for d in ITEMS}
 

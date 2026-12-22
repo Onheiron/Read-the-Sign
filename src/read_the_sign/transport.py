@@ -43,6 +43,7 @@ SERVICES = {
     "airship": ("Fly by airship", "straight over everything, high and slow and steady", 0.12, 0.0),
     "hauler": ("Ride on a bred hauler", "a beast the size of a house that knows the road", 0.6, 0.2),
     "flier": ("Fly on a grown flier", "a thing with wings that was bred to carry", 0.18, 0.0),
+    "ferry": ("Take the boat of the {P}", "a passage across the liquid, port to port", 0.4, 0.15),  # M29 (fluids.py)
 }
 PACES = {  # merged into cycle.PACES: name, slow (the tiles' own factor does the rest), what it is
     "ride": ("Ride", 1.0, "on your mount: fast on open land, led by hand on steep ground"),
@@ -85,6 +86,10 @@ def factor(scene, tile, pace: str) -> float:
         if v["kind"] == "wheels":
             return v["speed"] if road else (1.6 if biome in WOODS | STEEP else 0.9)
         return 1.5 if biome in STEEP else v["speed"]
+    if pace in ("sail", "fly"):  # M29 (fluids.py)
+        from . import fluids
+
+        return fluids.factor(scene, tile, pace)
     if pace in SERVICES:
         speed = SERVICES[pace][2]
         if pace in ("train", "coach", "cab", "caravan", "hauler"):
@@ -180,7 +185,8 @@ def board(scene, pace: str, dest: str, path=()) -> bool:
                  "cab": f"The driver nods at {dest} and pulls out into the street.",
                  "airship": "You climb the mast and step aboard; the ropes are cast off and the ground falls away under you.",
                  "hauler": f"You climb onto the back of the hauler, among the bales, for {dest}.",
-                 "flier": "The flier kneels for you, and then the ground is gone."}[pace])
+                 "flier": "The flier kneels for you, and then the ground is gone.",
+                 "ferry": f"The boatmen take your fare and push off for {dest}."}[pace])
     return True
 
 

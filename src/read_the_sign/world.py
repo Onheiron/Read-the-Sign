@@ -98,6 +98,7 @@ class World:
         else:
             self.language = site.language()  # place names are in the tongue of the people most at home here
             self.name = site.name
+        self.afloat: dict[tuple[int, int], str] = {}  # M29: towns that float on the liquid or lie under it (fluids.py)
         self._terrain()
         self._climate()
         self._rivers()
@@ -129,7 +130,7 @@ class World:
         base = fractal(self.seed, "altitude", self.width, self.height, cell=16, octaves=5)
         cx, cy = (self.width - 1) / 2, (self.height - 1) / 2
         shape = self.site.shape if self.site is not None else "island"
-        fine = fractal(self.seed, "islets", self.width, self.height, cell=7, octaves=3) if shape == "archipelago" else None
+        fine = fractal(self.seed, "islets", self.width, self.height, cell=7, octaves=3) if shape in ("archipelago", "sea") else None
         r = rng.stream(self.seed, "world", "shape")
         toward = r.uniform(0, 2 * math.pi)  # a coast: where the sea lies
         self.alt = []
@@ -145,6 +146,8 @@ class World:
                 elif shape == "coast":  # the sea on one side, the land running on past the map on the others
                     u = ((x - cx) / cx * math.cos(toward) + (y - cy) / cy * math.sin(toward))
                     a = base[y][x] * 0.9 + 0.5 - max(0.0, u + 0.25) ** 1.3 * 0.9
+                elif shape == "sea":  # M29: a world under its liquid: islets in a sea that covers nearly everything
+                    a = base[y][x] * 0.45 + fine[y][x] * 0.75 - 0.18 - (1.0 if edge else d) ** 1.2 * 0.4
                 elif shape == "highland":
                     a = base[y][x] * 1.1 + 0.42 - d**2 * 0.15
                 else:  # inland: land all round, its lakes in the hollows
@@ -304,6 +307,9 @@ class World:
         taken = list(self.landmarks)
         settlements, self.chronicle = civ.simulate(self, self.cultures, taken)
         self.settlements = settlements
+        from . import fluids
+
+        fluids.settle(self, settlements)  # M29: on a world all under its liquid, towns on it and under it
         alive = [s for s in settlements if s.fallen is None]
         for s in settlements:
             c = self.cultures[s.culture]
@@ -313,7 +319,7 @@ class World:
                 if len(peoples) > 1:
                     others = " and ".join(self.cultures[p].name for p in peoples if p != s.culture)
                     story += f" The {others} live there too now."
-                self.landmarks[s.pos] = Landmark(s.kind, s.name, s.pos, culture=s.culture, ancient=False, story=story,
+                self.landmarks[s.pos] = Landmark(s.kind, s.name, s.pos, culture=s.culture, ancient=False, story=story + fluids.story(self, s.pos),
                                                  peoples=peoples)
             else:
                 story = f"Once {s.name}, a {s.kind} of the {c.name}, burned by the {self.cultures[s.fallen_to].name} in year {s.fallen}."
@@ -440,7 +446,7 @@ class World:
         return [(x + dx, y + dy) for dx, dy in DIRS.values() if self.inside(x + dx, y + dy)]
 
     def walkable(self, x: int, y: int) -> bool:
-        return self.inside(x, y) and self.biome_at(x, y) not in WATER
+        return self.inside(x, y) and (self.biome_at(x, y) not in WATER or (x, y) in self.afloat)  # M29: a town on the liquid
 
     def biome_at(self, x: int, y: int) -> str:
         return self.biome[y][x]

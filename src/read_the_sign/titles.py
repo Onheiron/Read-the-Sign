@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
-from . import marks, people, perils, strange, twists, works
+from . import fluids, marks, people, perils, strange, twists, works
 
 # tag: (title word, the stats it leans on, the kinds of SOLVE it is about, what it is good for)
 TAGS = {
@@ -70,6 +70,7 @@ TAGS.update(twists.TAGS)  # M23: Guardian, Tracker
 TAGS.update(works.TAGS)  # M25: Merchant, Defender
 TAGS.update(people.TAGS)  # M27: Envoy, Go-between, Advocate, Mask
 TAGS.update(strange.TAGS)  # M28: Speaker, Trickster, Keeper, Master, Teacher
+TAGS.update(fluids.TAGS)  # M29: Navigator
 BAD = {"thief", "liar", "runner", "butcher", "oathbreaker", "outcast"}
 
 

@@ -13,6 +13,7 @@ from . import (
     eras,
     features,
     finds,
+    fluids,
     grammar,
     inquiry,
     items,
@@ -531,7 +532,10 @@ class WorldScene(Scene):
                 self.state.shown_roll = entry["n"]
                 mood = moods.line(self, rng.stream(self.state.event_seed, "mood", str(entry["n"])), period)
                 age = eras.horizon(self, rng.stream(self.state.event_seed, "era", str(entry["n"])), period)  # M20
-                mood = " ".join(x for x in (age, mood, twists.line(self)) if x)  # M23: the front, the target
+                sky = fluids.sky_line(self.world) if "sky:thick" not in self.state.claimed else ""  # M29: a thick air, told once
+                if sky:
+                    self.state.claimed.append("sky:thick")
+                mood = " ".join(x for x in (sky, age, mood, twists.line(self)) if x)  # M23: the front, the target
                 return grammar.describe(self.current(), self.world, r, extra, period, self.codex, self.pos, self._place_here, mood)
             return grammar.describe(self.current(), self.world, r, extra, period)
         return describe(self.current(), self.world, r)
@@ -610,7 +614,10 @@ class WorldScene(Scene):
 
     def _plan(self, target: tuple[int, int]) -> list[tuple[int, int]]:
         if self.cycle:
-            return cycle.route(self.world, self.pos, target, self.tile_factor)
+            path = cycle.route(self.world, self.pos, target, self.tile_factor)
+            if not path and (water := fluids.water_cost(self, target)) is not None:  # M29: over the liquid, in a hull or by ferry
+                path = cycle.route(self.world, self.pos, target, self.tile_factor, water=water)
+            return path
         path: list[tuple[int, int]] = []
         cur = self.pos
         for _ in range(2 if self.survive else TRAVEL_STEPS):  # short, direct moves
@@ -1644,7 +1651,7 @@ class WorldScene(Scene):
             cost.append(acc)
             p0 = t
         for i, tile in enumerate(path):
-            if not self.world.walkable(*tile):
+            if not self.world.walkable(*tile) and not fluids.afloat(self, tile, pace) and pace != "ferry":
                 break
             # the body pays as you go: eat when hungry, sleep when spent
             if walked:
@@ -1664,7 +1671,7 @@ class WorldScene(Scene):
                     tired = "you have nothing left to eat and no strength to go on"
                     enc = cycle.starving(self)
                     break
-            if pace not in transport.PASSENGER and not self._step_ok(tile):  # carried, someone else finds the way
+            if pace not in transport.PASSENGER and pace != "fly" and self.world.walkable(*tile) and not self._step_ok(tile):  # carried, someone else finds the way
                 tired = f"the {self.world.biome_at(*tile)} ahead rises too steeply to walk"
                 enc = cycle.slope(self, tile)
                 break
@@ -1689,6 +1696,7 @@ class WorldScene(Scene):
                 drained = int(total)
                 here += pack.auto_eat(st)
                 here += transport.on_tile(self, tile, pace, step)  # M21: your mount grazes, your vehicle burns
+                here += fluids.on_tile(self, tile, pace, step)  # M29: your boat comes with you
                 here += twists.on_tile(self, tile, pace, step)  # M23: your charge eats and knocks, the front burns
                 if st.food <= 0 and st.companion:  # nothing to share: it goes to find its own
                     sp = self.species.get(st.companion)
@@ -1765,7 +1773,7 @@ class WorldScene(Scene):
                     st.last_sure = to_name
         else:
             self.write(at(total, f"You stop: {tired or 'something is in the way'}. In all, {hrs}.", "stop"))
-        for line in transport.arrived(self, pace, total - rested):  # M21: what carrying you did
+        for line in transport.arrived(self, pace, total - rested) + fluids.arrived(self, pace):  # M21: what carrying you did; M29
             self.write(line)
         self._predrained = drained
         seen = [v for v in seen_herds.values() if v][:3] + list(seen_plants.values())[:2]
@@ -2644,16 +2652,30 @@ class PaceScene(Scene):
         base = self.back._hours(self.path)
         out = []
         dead = mysteries.dead(self.back.world)
+        ws = self.back
+        target = tuple(self.path[-1]) if self.path else ws.pos
+        over = [(pid, label, what, p) for pid, label, what, p in fluids.ways(ws, self.path, target)]  # M29: by liquid, by air
+        wet = any(not ws.world.walkable(*t) for t in self.path)
+        for pid, label, what, p in over:
+            h, prev = 0.0, ws.pos
+            for t in p:
+                h += cycle.tile_hours(ws.world, t) * (ws.walk_factor(t) if ws.world.walkable(*t) else 1.0) * math.dist(prev, t) * \
+                    (transport.factor(ws, t, pid) if pid == "ferry" else fluids.factor(ws, t, pid))
+                prev = t
+            out.append(Action(f"{label} (about {max(1, round(h))}h): {what}", self._go(pid, p)))
+        if wet:  # the way crosses the liquid: on foot it cannot be done
+            out.append(Action("Choose another place", lambda: self.back))
+            return out
         for pid, (name, slow, what) in cycle.PACES.items():
             if dead and pid in ("forage", "hunt"):  # M19: nothing out there to eat or to hunt for meat
                 continue
             if dead and pid == "stroll":
                 what = "slower; you rest whenever you can"
-            if pid in transport.PACES:
+            if pid in transport.PACES or pid in fluids.PACES:
                 continue  # offered below, when you have one or there is one to take
             when = mind.say(*mind.guess(self.back, self.path, slow)) if mind.on() else f"{max(1, math.ceil(base * slow))}h"
             out.append(Action(f"{name} ({when}): {what}", self._go(pid)))
-        out = self._carried() + out
+        out = out[:len(over)] + self._carried() + out[len(over):]
         out.append(Action("Choose another place", lambda: self.back))
         return out
 
@@ -2682,12 +2704,14 @@ class PaceScene(Scene):
             out.append(Action(f"{label} (about {max(1, round(h))}h): {what}", self._go(pid)))
         return out
 
-    def _go(self, pace: str):
+    def _go(self, pace: str, path=None):
+        path = path or self.path
+
         def run() -> Scene:
-            if not transport.board(self.back, pace, self.dest or "the place", self.path):  # a fare is paid before you go
+            if not transport.board(self.back, pace, self.dest or "the place", path):  # a fare is paid before you go
                 return self
             self.state.pace = pace
             self.back._dest_name = self.dest
-            return self.back._then_resume(lambda: self.back._walk(self.path))() or self.back
+            return self.back._then_resume(lambda: self.back._walk(path))() or self.back
 
         return run

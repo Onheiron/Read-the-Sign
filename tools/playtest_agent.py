@@ -6,18 +6,18 @@ Use fresh random seeds every time.
 """
 import tempfile
 import os, sys, random, pathlib, math; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
-from read_the_sign import features, quest
-from read_the_sign.marks import plain as P
+from read_the_sign import inquiry, quest
 from read_the_sign import mind as mind_mod
-from read_the_sign.state import RunState
-from read_the_sign import inquiry
-from read_the_sign.scenes import start_scene, WorldScene, EndingScene
-from read_the_sign.life import CombatScene, CardOfferScene
-from read_the_sign.game import Game
-from read_the_sign.pack import PackScene
-from read_the_sign.finds import FindScene
 from read_the_sign.cycle import EncounterScene
+from read_the_sign.finds import FindScene
+from read_the_sign.game import Game
+from read_the_sign.life import CardOfferScene, CombatScene
+from read_the_sign.marks import plain as P
+from read_the_sign.pack import PackScene
+from read_the_sign.scenes import EndingScene, WorldScene, start_scene
+from read_the_sign.state import RunState
 from read_the_sign.system import seeds
+
 _b, _site = seeds(sys.argv[1])
 out=[]; st=RunState(build_seed=_b, site=_site, event_seed=int(sys.argv[2]), planet_history=sys.argv[4].split(",") if len(sys.argv)>4 else []); r=random.Random(int(sys.argv[2]))
 steps=[0]; MAX=int(sys.argv[3]); tries={}
@@ -26,8 +26,7 @@ def read(_p):
     def has(k): return next((l for l in labels if l.startswith(k)), None)
     pick=None
     if steps[0]>MAX: pick="Save and quit"
-    elif isinstance(sc,CardOfferScene): pick=labels[0]
-    elif isinstance(sc,EndingScene): pick=labels[0]
+    elif isinstance(sc,CardOfferScene) or isinstance(sc,EndingScene): pick=labels[0]
     elif isinstance(sc,CombatScene):
         acts=[l for l in labels if l.startswith(("Strike","Drive it off","Try to flee"))]
         drive=next(l for l in acts if l.startswith("Drive"))
@@ -47,9 +46,9 @@ def read(_p):
         if st.hp<0.5*hpmax: want="Crawl"
         elif st.food<=5 and not safe_food: want="Forage"
         else: want=r.choice(["Walk","Walk","Walk","Rush","Stroll","Hunt"])
-        carried=[l for l in labels if l.startswith(("Ride your","Drive the","Take the","Join a caravan","Hire a cab","Fly ","Ride on"))
+        carried=[l for l in labels if l.startswith(("Ride your","Drive the","Take the","Join a caravan","Hire a cab","Fly ","Ride on","Sail your"))
                  and "nothing to pay" not in l and "dry" not in l]
-        pick=carried[0] if carried and st.hp>=0.5*hpmax else next((l for l in labels if l.startswith(want)), next(l for l in labels if l.startswith("Walk")))
+        pick=carried[0] if carried and st.hp>=0.5*hpmax else next((l for l in labels if l.startswith(want)), next((l for l in labels if l.startswith("Walk")), labels[0]))
     elif isinstance(sc,FindScene):
         # a careful player: food known to be safe first; learning which food is safe when the bag holds unknown food
         nfood=sum(1 for i in st.inventory if i["id"] in ("food","rations"))

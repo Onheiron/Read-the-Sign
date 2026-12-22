@@ -28,7 +28,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from . import inquiry, marks, mysteries, people, perils, rng, strange, tech, timing, troubles, twists, works
+from . import fluids, inquiry, marks, mysteries, people, perils, rng, strange, tech, timing, troubles, twists, works
 from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
@@ -201,6 +201,10 @@ class Facts:
                 continue
             for n in w.neighbours(*cur):
                 if not w.walkable(*n):
+                    if fluids.wet(w, n) and w.civ:  # M29: over the liquid, by boat: islands and towns on it are reachable
+                        if cost[cur] + 1.5 < cost.get(n, 1e9):
+                            cost[n], prev[n] = cost[cur] + 1.5, cur
+                            heapq.heappush(frontier, (cost[n], n))
                     continue
                 step = 0.6 if n in w.roads else {"mountain": 3.0, "peak": 4.0, "swamp": 2.0, "jungle": 2.0, "mangrove": 2.2,
                                                    "glacier": 2.5, "badlands": 1.8}.get(w.biome_at(*n), 1.0)
@@ -430,6 +434,7 @@ STORIES.update(works.STORIES)  # M25: great works and prices that move
 STORIES.update(timing.STORIES)  # M26: the hour, the season, the way
 STORIES.update(people.STORIES)  # M27: the people
 STORIES.update(strange.STORIES)  # M28: the strange
+STORIES.update(fluids.STORIES)  # M29: the liquid
 
 
 def _tell(pr: Problem, kind: str, people: int | None = None, **ctx: str) -> Problem:
@@ -600,6 +605,7 @@ def problems(f: Facts, r: random.Random, lair=None, done: frozenset = frozenset(
                 Fix("Find another way through the slopes", "Instinct", Act("reach", t.name, road[0]), [Need("Only the old ones remember the high paths.", ("know", "the ford"))]),
             ]), "slide", p, place=t.name, P=P)
     people.world(f, add)  # M27: the people nobody has met
+    fluids.problems(f, add)  # M29: wrecks, raiders, the fog, towns adrift or under the liquid
     perils.world(f, add)  # the perils of the whole land: sickness on every road, a waking mountain, falling stars and moons
     past = getattr(planet, "genesis", None) if planet is not None else None
     wars = any(s.fallen_to is not None for s in w.settlements)
@@ -774,6 +780,9 @@ class Engine:
         if river is not None and ("cross", river.name) not in self.crossed:
             self.crossed.add(("cross", river.name))
             out.append(Need(f"The {river.name} runs across the way, and there is no bridge on it.", ("cross", river.name)))
+        if any(fluids.wet(w, t) for t in path) and ("vessel",) not in self.crossed:  # M29: the way crosses the liquid
+            self.crossed.add(("vessel",))
+            out.append(Need(f"The way there crosses the {fluids.of(w).sea_word}.", ("vessel",)))
         high = [t for t in path if t in self.f.ranges]
         if len(high) >= 3:
             rid = self.f.ranges[high[0]]
@@ -796,7 +805,7 @@ class Engine:
         self.by_key[key] = wid
         fixes = list(fixes)
         choice = key[0] in ("culprit", "chose", "terms", "say")  # M24: a choice keeps every option, as it is
-        whole = choice or key[0] in ("part", "stop", "favour", "garb", "lesson")  # M25: a part of a work keeps every way to do it
+        whole = choice or key[0] in ("part", "stop", "favour", "garb", "lesson", "vessel")  # M25: a part of a work keeps every way to do it
         if not choice:
             self.r.shuffle(fixes)
         if depth <= 1 and not whole and not any(fx.act.verb == "pay" for fx in fixes):  # near the goal every way asks for something first (paying is enough)
@@ -1058,6 +1067,22 @@ class Engine:
         ln = ch["lines"][k]
         prev = [Need("First you must answer what it said before.", ("say", k - 1))] if k else []
         return ln["text"], ln["about"], [Fix(o["label"], "", Act("decide", o["label"], ch["at"]), list(prev)) for o in ln["options"]]
+
+    def rule_vessel(self) -> tuple[str, str, list[Fix]]:
+        """M29: a boat to go out on the liquid (fluids.py)."""
+        v = self.twist.get("vessel") or {}
+        fixes = list(v.get("fixes", []))
+        if not fixes:  # the nearest port to the landing, or a hull of your own on the shore
+            ports = sorted((t for t in self.f.towns if fluids.port(self.world, t) and self.world.walkable(*t.pos) and not fluids.wet(self.world, t.pos)),
+                           key=lambda t: (self.f.cost.get(t.pos, 99), t.pos))
+            if ports:
+                fixes = fluids.vessel_fixes(self.f, ports[0])
+            else:
+                shore = min((t for t in self.f.reach if not fluids.wet(self.world, t) and any(fluids.wet(self.world, n) for n in self.world.neighbours(*t))),
+                            key=lambda t: (self.f.cost.get(t, 99), t), default=self.world.start)
+                fixes = [Fix("Build a boat on the shore", "Craft", Act("build", "a boat", shore),
+                             [Need(f"A hull for the {fluids.of(self.world).sea_word}.", have(*fluids.LIQUIDS[fluids.of(self.world).solvent][3]))])]
+        return "Get a boat", f"What you must do lies over the {fluids.of(self.world).sea_word}.", fixes
 
     def rule_lesson(self, k: int) -> tuple[str, str, list[Fix]]:
         """M28: a lesson for an apprentice (strange.py)."""

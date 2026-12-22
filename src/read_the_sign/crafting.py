@@ -184,6 +184,11 @@ MAKES = [
     Make("vessel", "Make a sealed vessel", "Craft", ((("hard", 5), ("waterproof", 5)),)),
     Make("firekit", "Make a fire kit", "Craft", ((("flammable", 6), ("hard", 5)), (("flammable", 5), ("conductive", 5)))),
     Make("compass", "Make a lodestone needle", "Intellect", ((("magnetic", 6),),)),
+    # M29 (fluids.py): hulls for the liquid of this world, a float for its air
+    Make("coracle", "Build a coracle", "Craft", ((("buoyant", 5), ("waterproof", 5)),)),
+    Make("skiff", "Build an insulated skiff", "Craft", ((("buoyant", 5), ("insulating", 6)),)),
+    Make("glasshull", "Build a glass hull", "Craft", ((("hard", 6), ("waterproof", 6), ("brittle", 3)),)),
+    Make("float", "Sew a gas float", "Craft", ((("buoyant", 7), ("elastic", 4)),)),
 ]
 
 
@@ -313,8 +318,12 @@ def possible(scene) -> list[Craft]:
         bonus = items.bonus(st.inventory, "vessel") if pr.id == "distil" else 0
         out.append(Craft(_name(pr.label, a, b), pr.stat, pr.hours, used, result, "process", pr.id, use, bonus,
                          "your vessel" if bonus else "", [b] if pr.keeps and b else []))
+    from . import fluids
+
     for mk in MAKES:
         if mk.fire and not fire:
+            continue
+        if mk.item in fluids.CARRIED and not fluids.fit(mk.item, scene.world):  # M29: a hull this liquid would eat, a float this air will not hold
             continue
         for reqs in mk.ways:
             ms = cover(pool, reqs)

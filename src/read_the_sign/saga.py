@@ -280,7 +280,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
                     way.needs.append(child)
                     way.reasons.append(_first(b.text))
             node.ways.append(way)
-        if node.ways and not node.cause and not node.clue and not choice and not node.part and node.key[0] not in ("stop", "favour", "garb", "lesson") and node.ways[0].stat and \
+        if node.ways and not node.cause and not node.clue and not choice and not node.part and node.key[0] not in ("stop", "favour", "garb", "lesson", "vessel") and node.ways[0].stat and \
                 not any(nodes[c].choice for c in node.ways[0].needs):  # no trying anyway what you must choose first
             first = node.ways[0]
             node.ways.append(Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, dc=first.dc + ANYWAY, anyway=True))
@@ -399,6 +399,14 @@ class SagaPlay:
             if n.key[0] == "lair" and f"den:{n.key[1]}" in st.knowledge:  # found on the land already (ecology.py)
                 st.saga_cleared.append(n.id)
                 lines.append(f"Done: {marks.uncap(n.text)}. You found its ground yourself, reading its signs.")
+                continue
+            if n.key[0] == "vessel":  # M29: a hull of your own fit for this liquid, or a boat bought, will do
+                from . import fluids
+
+                own = st.boat.get("name") if st.boat else fluids.items_name(fluids._carried(scene, "liquid")) if fluids._carried(scene, "liquid") else ""
+                if own:
+                    st.saga_cleared.append(n.id)
+                    lines.append(f"Done: {marks.uncap(n.text)}. Your {own} will do {n.purpose or 'what you need'}.")
                 continue
             if n.material:
                 mats = Play.covers(st.inventory, n.key[1:])
@@ -598,6 +606,10 @@ class SagaPlay:
                 return lines + inquiry.learnt(self, node, scene)
             if node.part:  # M25: how well it was done is kept
                 lines += works.done_part(self, node, d)
+            if node.key[0] == "vessel":  # M29: a boat waits for you
+                from . import fluids
+
+                lines += fluids.lend(self, node, scene)
             if node.key[0] == "garb":  # M27: the garb is in your pack
                 lines += folkways.got_garb(self, node, scene)
             if nid == self.saga.goal and node.ways[way].root:

@@ -67,6 +67,7 @@ class RunState:
     sold: dict[str, int] = field(default_factory=dict)  # "town|thing" -> how many you sold there (the price falls)
     haggle: dict[str, float] = field(default_factory=dict)  # "town:day" -> how haggling went (prices lean by it)
     vehicle: dict = field(default_factory=dict)  # M21: what you drive: id, name, kind, fuel_need, speed, fuel
+    boat: dict = field(default_factory=dict)  # M29: your boat: id, name, speed, sails, at (where it is moored), level
     drive: int = 0  # how well you drive, 0-3
     saga_root: int = 0  # the goal was reached at the root of the trouble: 1 + the index of the cause (causes.py)
     deeds: list[str] = field(default_factory=list)  # what you did, as deeds.py counts it: "kind" or "kind:people:Name"
@@ -155,6 +156,7 @@ class RunState:
             mount=str(data.get("mount", "")),
             ride=int(data.get("ride", 0)),
             vehicle=dict(data.get("vehicle", {})),
+            boat=dict(data.get("boat", {})),
             money={str(k): int(v) for k, v in data.get("money", {}).items()},
             sold={str(k): int(v) for k, v in data.get("sold", {}).items()},
             haggle={str(k): float(v) for k, v in data.get("haggle", {}).items()},

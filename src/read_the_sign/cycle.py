@@ -32,6 +32,7 @@ from . import (
     deeds,
     ecology,
     eras,
+    fluids,
     inquiry,
     items,
     marks,
@@ -136,8 +137,9 @@ def tile_hours(world: World, t: tuple[int, int]) -> float:
 KNOWN, SEEN, UNKNOWN = 0.7, 0.9, 1.25  # a way you have walked, ground you have seen, ground you only guess at
 
 
-def route(world: World, start: tuple[int, int], goal: tuple[int, int], factor=None) -> list[tuple[int, int]]:
-    """The quickest walk as you know the land (roads fast, mountains slow, known ways faster), without the start tile."""
+def route(world: World, start: tuple[int, int], goal: tuple[int, int], factor=None, water=None) -> list[tuple[int, int]]:
+    """The quickest walk as you know the land (roads fast, mountains slow, known ways faster), without the start tile.
+    `water` (M29, fluids.py): the hours a tile of the liquid costs you, or None where you cannot go on it."""
     if start == goal:
         return []
     factor = factor or (lambda _t: 1.0)
@@ -152,9 +154,13 @@ def route(world: World, start: tuple[int, int], goal: tuple[int, int], factor=No
         if c > best[cur]:
             continue
         for n in world.neighbours(*cur):
-            if not world.walkable(*n):
+            wc = water(n) if water is not None else None
+            if wc is not None:  # over the liquid, in your hull
+                nc = c + wc * math.dist(cur, n)
+            elif not world.walkable(*n):
                 continue
-            nc = c + tile_hours(world, n) * factor(n) * math.dist(cur, n)
+            else:
+                nc = c + tile_hours(world, n) * factor(n) * math.dist(cur, n)
             if nc < best.get(n, 1e9):
                 best[n], prev[n] = nc, cur
                 heapq.heappush(frontier, (nc + math.dist(n, goal) * floor, nc, n))
@@ -382,6 +388,7 @@ PACES = {
     "crawl": ("Crawl", 1.8, "much slower, but little ever finds you"),
 }
 PACES.update(transport.PACES)  # M21: riding, driving, and the fares (transport.py)
+PACES.update(fluids.PACES)  # M29: sailing, flying (fluids.py)
 # Which events each pace draws more (or less) of
 PACE_EVENTS = {
     "rush": {"lost": 3.0, "stumble": 4.0},
@@ -390,6 +397,7 @@ PACE_EVENTS = {
     "crawl": {"*": 0.25},
 }
 PACE_EVENTS.update(transport.PACE_EVENTS)
+PACE_EVENTS.update(fluids.PACE_EVENTS)
 
 
 class Events:
@@ -413,6 +421,17 @@ class Events:
         if st.turn < 12:  # the first hours after landing are quiet
             return None
         r = self.r(f"{tile}", str(step))
+        if pace == "fly" or not w.walkable(*tile):  # M29: out on the liquid or up in the air, its own dangers
+            day = clock.moment(st.turn).day
+            for kind, p in fluids.table(self.s, tile, pace):
+                once = f"event:{kind}:{day}"
+                if kind not in met and once not in st.claimed and r.random() < p * quiet:
+                    met.add(kind)
+                    st.claimed.append(once)
+                    enc = fluids.event(self, kind)
+                    enc.kind = fluids.EVENTS[kind]
+                    return enc
+            return None
         period = clock.moment(st.turn).period
         night = period in ("night", "dusk")
         road = tile in w.roads
@@ -1271,6 +1290,7 @@ NODE_KIND.update(works.NODE_KIND)  # M25
 NODE_KIND.update(timing.NODE_KIND)  # M26
 NODE_KIND.update(people.NODE_KIND)  # M27
 NODE_KIND.update(strange.NODE_KIND)  # M28
+NODE_KIND.update(fluids.NODE_KIND)  # M29
 garb_passes = people.passes  # M27: inside functions `people` is often a local name
 
 

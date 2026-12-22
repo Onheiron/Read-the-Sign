@@ -355,8 +355,14 @@ def _sites(system_seed: int, index: int) -> tuple[Site, ...]:
         name = next((n for n in (fresh() for _ in range(8)) if n not in used), "")
         used.add(name)
         out.append(Site(system_seed, index, i, name, (x, y), round((y - (MAP_H - 1) / 2) / ((MAP_H - 1) / 2), 2),
-                        round(heat, 3), round(wet, 3), _shape(s, x, y), tuple(p.index for p in near[:count])))
+                        round(heat, 3), round(wet, 3), _sea(body) or _shape(s, x, y), tuple(p.index for p in near[:count])))
     return tuple(out)
+
+
+def _sea(body) -> str:
+    """M29 (fluids.py): on an ocean world every site is islets in a sea that covers nearly all."""
+    g = getattr(body.planet, "genesis", None)
+    return "sea" if g is not None and (g.kind == "ocean" or g.sea >= 0.85) else ""
 
 
 def _shape(s: Surface, x: int, y: int) -> str:

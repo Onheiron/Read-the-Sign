@@ -282,6 +282,10 @@ def settlement_here(lm, world: World, r: random.Random) -> str:
 
     aged = town_scene(lm, world, r)  # M20: as their age built it
     text = aged or f"You stand in the {busy} of {lm.name}, among {main.homes}."
+    from .fluids import town_line
+
+    if (afloat := town_line(world, lm.pos)):  # M29: a town on the liquid, or under it
+        text = afloat + " " + text
     if founders.index != main.index:
         text += f" The {founders.name} built it; the {main.name} rule it now."
     text += f" Most faces here are {main.name}: {main.look()}."
@@ -332,6 +336,13 @@ def describe(
     here_biome = next((f.subject for f in facts if f.kind == "here"), "")
     sentences: list[str] = []
     for f in facts:
+        if f.kind == "here" and f.subject in ("ocean", "lake"):  # M29: out on the liquid (fluids.py)
+            from .fluids import here_line
+
+            if pos is not None and tuple(pos) in getattr(world, "afloat", {}):
+                continue  # a town on it says so itself
+            sentences.append(here_line(world, f.subject, r, period == "night"))
+            continue
         if f.kind == "here":
             alien = codex.here(pos, r, period == "night") if codex is not None and pos is not None else []
             if alien:

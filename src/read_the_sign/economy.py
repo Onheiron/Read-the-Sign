@@ -37,7 +37,7 @@ NEEDS = {  # a town's trouble makes some qualities dear (questgen problem kinds)
     "bell": ("resonant", "hard"), "rebuild": ("hard", "fibrous"), "bridge": ("hard", "fibrous"), "wildfire": ("absorbent",),
     "flood": ("buoyant", "waterproof"), "beacon": ("glowing", "flammable"), "machine": ("conductive",), "reactor": ("conductive", "insulating"),
 }
-FARES = {"caravan": 3, "coach": 4, "train": 4, "cab": 3, "airship": 9, "hauler": 4, "flier": 9}
+FARES = {"caravan": 3, "coach": 4, "train": 4, "cab": 3, "airship": 9, "hauler": 4, "flier": 9, "ferry": 4}
 
 
 # --- money ---------------------------------------------------------------------------------------------------------
@@ -272,6 +272,17 @@ def stock(scene, lm, c) -> list[tuple[str, dict]]:
                 out.append(("vehicle", transport.vehicle(tech.path_of(c), what)))
             else:
                 out.append(("mount", {"id": what}))
+        from . import fluids  # M29: a port sells a boat; hulls and floats where they fit
+
+        boat = fluids.boat_for_sale(scene, lm, c)
+        if boat is not None:
+            out.append(("boat", boat))
+        for iid in ("coracle", "skiff", "glasshull"):
+            if fluids.port(w, lm) and fluids.fit(iid, w) and r.random() < 0.5:
+                out.append(("item", items.make(iid, "common")))
+                break
+        if fluids.air_lifts(w) and tech.level(c) >= 2 and r.random() < 0.4:
+            out.append(("item", items.make("balloon" if tech.path_of(c) != "growth" else "float", "uncommon")))
     return out
 
 
@@ -280,6 +291,10 @@ def stall_price(scene, lm, c, kind: str, thing: dict) -> int:
         return math.ceil((12 + 6 * tech.level(c)) * (2 - _hag(scene.state, lm)) / rate(c))
     if kind == "mount":
         return math.ceil(14 * (2 - _hag(scene.state, lm)) / rate(c))
+    if kind == "boat":  # M29
+        from . import fluids
+
+        return math.ceil(fluids.boat_price(c, thing) * (2 - _hag(scene.state, lm)))
     return price(scene, lm, c, thing)
 
 
@@ -319,6 +334,8 @@ class MarketScene(Scene):
                 out.append(Action(f"Buy {items.describe(t)} for {money(c, p)}" + (f" ({why})" if why else ""), self._buy(i, kind, t, p)))
             elif kind == "vehicle" and not st.vehicle:
                 out.append(Action(f"Buy the {t['name']} for {money(c, p)}", self._buy(i, kind, t, p)))
+            elif kind == "boat" and not st.boat:
+                out.append(Action(f"Buy the {t['name']} for {money(c, p)}: it stays moored here until you take it out", self._buy(i, kind, t, p)))
             elif kind == "mount" and not st.mount and t["id"] in ws.species:
                 out.append(Action(f"Buy a {ws.creature_word(ws.species[t['id']])} broken to ride for {money(c, p)}", self._buy(i, kind, t, p)))
         goods = sorted((g for g in st.inventory if not g.get("held")), key=lambda g: -worth(g))
@@ -369,6 +386,10 @@ class MarketScene(Scene):
 
                 if pack.add_item(st, self.write, dict(t)):
                     self.write(f"You buy {items.describe(t)} for {money(self.c, p)}.")
+            elif kind == "boat":  # M29
+                st.boat = dict(t)
+                self.write(f"The {t['name']} is yours, for {money(self.c, p)}. It lies moored at {self.lm.name}.")
+                ws._note(f"Bought a {t['name']} in {self.lm.name}.")
             elif kind == "vehicle":
                 st.vehicle = dict(t)
                 self.write(f"The {t['name']} is yours, for {money(self.c, p)}." + (f" It runs on anything {t['fuel_need']}: towns of its age fill it."
