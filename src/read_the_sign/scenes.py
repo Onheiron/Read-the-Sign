@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 
 from . import (
+    biology,
     changes,
     climate,
     clock,
@@ -21,6 +22,7 @@ from . import (
     mind,
     moods,
     mysteries,
+    needs,
     pack,
     people,
     quest,
@@ -834,8 +836,9 @@ class WorldScene(Scene):
 
         kin = kin_of(of_world(self.world), sp.kin)
         why = f" Of {kin.name}: {kin.why}" if kin is not None else ""  # how its world made it so (genesis.py)
+        life = biology.animal_line(self.world, sp, self.eco)  # M30: its senses, blood and breath, where it stands
         self.codex.add(f"animal:{sp.id}", marks.plain(self._creature_name(sp)).capitalize(),
-                       f"{sp.look().capitalize()}; {sp.temperament}; active by {when}.{why}")
+                       f"{sp.look().capitalize()}; {sp.temperament}; active by {when}.{why} {life}")
 
     def _creature_name(self, sp) -> str:
         """An animal as the text names it, marked as that animal: the one place its name is written in prose."""
@@ -1153,6 +1156,10 @@ class WorldScene(Scene):
             name = self.place_label(back)
             out.append((f"Go back to {name}", back, name))
             taken.add(back)
+        lander = tuple(self.world.start)
+        if lander not in taken and needs.wants_lander(self.state):  # M31: your gear runs low; the lander charges it
+            out.append(("Go back to your lander to charge your gear", lander, "your lander"))
+            taken.add(lander)
         if self.saga is not None:
             spots = [p for n in self.saga.open_next() for p in self.saga.places(n)]  # a cause: every place it can be found out
             for pos in sorted(dict.fromkeys(spots), key=lambda p: math.dist(p, self.pos)):
@@ -1944,7 +1951,7 @@ class WorldScene(Scene):
             name = plant_ref(self.codex, p)
             safe = f"safe:{p.id}" in st.knowledge and p.edible
             if safe and st.food < survival.FULL:
-                st.food = min(survival.FULL, st.food + p.food)
+                survival.eat(st, p.food)
                 st.hunger_clock = 0
                 out.append(f"You pick {name} as you go, and eat.")
             if (pace == "forage" and p.id not in picked and not any(i.get("plant") == p.id for i in st.inventory)
@@ -1957,7 +1964,7 @@ class WorldScene(Scene):
                 same = sum(1 for i in st.inventory if i.get("plant") == item.get("plant") and item.get("plant"))
                 if st.food <= 6 and (same > 1 or item.get("plant") in grows):
                     st.inventory.remove(item)
-                    st.food = min(survival.FULL, st.food + item["food"])
+                    survival.eat(st, item["food"])
                     out.append(f"You eat the {items.name(item)}, knowing where to find more.")
         return out
 
@@ -2051,6 +2058,8 @@ class WorldScene(Scene):
         for pl in growing(self.world, self.flora, tile):
             if pl.id not in plants and len(plants) < 4:
                 now = self.eco.plant_now(pl.id, season) if self.eco is not None else ""
+                if now in ("in bloom", "in fruit") and not biology.can_see(self.world, self.state):
+                    now = ""  # M30: its colours lie where your eyes cannot see
                 if now and self.codex is not None:
                     self.codex.note(pl.id, f"Seen {now} in {season}.")
                 plants[pl.id] = f"{plant_ref(self.codex, pl)}{f' {now}' if now else ''} growing in the {self.world.biome_at(*tile)}"
@@ -2079,7 +2088,8 @@ class WorldScene(Scene):
                 self._learn_ways(sp, "ways")
                 d = self.world.bearing(h.home, h.away) or "far"
                 out.append(f"The ground of the {cycle.plural(name)} lies empty; old tracks lead off to the {d}: they spend the {season} elsewhere.")
-            elif (period in ("dawn", "dusk") and math.dist(ground, tile) <= 5 and cycle.awake(sp, period)
+            elif (period in ("dawn", "dusk") and math.dist(ground, tile) <= (7 if biology.senses(self.world, sp, self.eco).hearing == "far" else 5)
+                  and cycle.awake(sp, period)  # M30: a thick air carries low calls further
                   and f"call:{h.id}:{st.turn // 24}" not in st.claimed and r.random() < 0.3 + 0.08 * c.mod("Hearing")):
                 st.claimed.append(f"call:{h.id}:{st.turn // 24}")
                 herds[f"sign:{h.id}"] = ""
@@ -2190,7 +2200,7 @@ class WorldScene(Scene):
             self.state.travellers.remove(t)
             if t["kind"] == "caravan" and self.life:
                 self.state.hp = min(self.character.hp_max, self.state.hp + 4)
-                self.state.food = min(survival.FULL, self.state.food + 3)
+                survival.eat(self.state, 3)
                 self.write(f"The {people} merchants share bread and water with you.")
             else:
                 self.write(f"The {people} travellers stop to talk.")

@@ -1,0 +1,638 @@
+Your body was grown for a garden world. Down there there is no air here your body can breathe; the sky lets the star's fire through.
+The ship sends down your radiation cloak and rebreather, charged: the lander will charge them again.
+READ THE SIGN
+Planet seed 5887799048116238005, event seed 2251.
+
+== CRADLE ==
+[Above Dyufeh, on Avuvthet]
+Your ship hangs in orbit above Dyufeh, on the planet Avuvthet.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Fithyt are squat and barrel-bodied, with overlapping grey scales and a deep, slow breath. They are tireless, quick to sense danger and sharp of hearing, but timid and dull of smell.
+- The Xiaxadao are lean and close to the ground, with deep green skin ringed with darker bands and a double tongue. They are quick with tongues, silent-footed and keen-nosed, but short-sighted and awkward with tools.
+  1. Become one of the Fithyt
+  2. Become one of the Xiaxadao
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Dyufeh, on Avuvthet]
+You will walk among the Fithyt. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Fuffid: tireless, with a deep chest, with no nose to speak of, with a sixth sense for danger and scatterbrained
+  2. Teiheit: with no nose to speak of, slow of thought, slow to tire and quick to sense trouble
+  3. Fukhe: tireless, with a deep chest, stiff and slow-jointed, able to hear a heart beat and with no nose to speak of
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Dyufeh:
+  Sun: Bathucheb, amber.
+  Utthuch, golden, circles Bathucheb every 6 days: the two rise and set almost together, one a little ahead of the other.
+  A day lasts 32 hours; a year, 23 days. The axis is nearly upright: the seasons are mild.
+  Moons: Tebvat (white), Achechtav (pale).
+  Gravity 0.9, close to what you know. The air is thin; the sky is dark blue, almost black.
+
+== MOVE ==
+The lander drops out of orbit toward Dyufeh.
+A medium blind-snouted delver with a black shell comes out at any hour and takes the Fithyt's herds.
+Pekhe, the elder of Peitduf finds you.
+Herders of Peitduf show you torn pens. Every night it comes, the Fithyt lose more; soon they will lose people.
+New goal: Stop the blind-snouted delver that raids Peitduf.
+GOAL: Stop the blind-snouted delver that raids Peitduf.
+  Find something strong-smelling, to lure the blind-snouted delver away from Peitduf with a strong smell, or to leave kills for the blind-snouted delver out where it used to hunt. Word is that you could take the snout of a blind-snouted delver; anything like it will do.
+  Find something sharp, to hunt the blind-snouted delver down. Word is that you could take the teeth of a ring-mouthed crawler, or take the teeth of a ring-mouthed wader; anything like it will do.
+  Find where the blind-snouted delver sleeps, to hunt the blind-snouted delver down, or to leave kills for the blind-snouted delver out where it used to hunt. Ways: Bait the blind-snouted delver with something it loves [Instinct, hard].
+  Why are the finned waders so few? Knowing it would let you make the Fithyt spare the finned waders. Ways: Count the finned waders at their grounds [Instinct, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Why does the blind-snouted delver come for the herds of Peitduf? Knowing it would let you leave kills for the blind-snouted delver out where it used to hunt, or to count the finned waders at their grounds. Ways: Read the old kills out in the wild [Perception, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Win the trust of the Fithyt, to make the Fithyt spare the finned waders. Ways: Bring the Fithyt a gift [Empathy, easy]; Speak to the Fithyt in their tongue [Tongues, fair].
+  Find something light enough to float, to bring the Fithyt a gift. Word is that you could gather blue reed fronds in the taiga, or gather purple wire-grass fronds in the tundra; anything like it will do.
+  Learn the Fithyt tongue, to speak to the Fithyt in their tongue. Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Helifkhit for days [Hearing, hard].
+The lander's scanner picks up more:
+  A place in the mountain to the north has to do with the way on; you do not know how far.
+  The village of Helifkhit to the southwest has to do with the way on; you do not know how far.
+  A place in the swamp to the southwest has to do with the way on; you do not know how far.
+  A place in the grassland to the southwest has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a dark blue, almost black sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, poor odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Luck roll 10: neutral)
+The lander settles with a lurch. Nothing broken.
+
+== LOOT ==
+[Find: common]
+You go through the lander's stores before you set out. You find Discovery: the charts mark the town of Aisheu to the northwest (not how far, nor the way), Tool: worn lantern (+1 sight at night) and Tool: worn coil of rope (+12% on steep climbs). Take one thing, or nothing.
+  1. Take: [common] Discovery: the charts mark the town of Aisheu to the northwest (not how far, nor the way)
+  2. Take: [common] Tool: worn lantern (+1 sight at night)
+  3. Take: [common] Tool: worn coil of rope (+12% on steep climbs)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+The lander's charts mark the town of Aisheu to the northwest. They say nothing of how far, nor of the way.
+
+== CHOOSE ==
+[Day 1, hour 11 of 32, autumn, cold | Fuffid | Health 17/17 | Attention 3/3 | fed, rested | 60 days left]
+Kheif trees crowd around you. Here and there you see fyhhey fungi. The amber sun Bathucheb and the golden sun Utthuch are up in the dark blue, almost black sky, and every shape casts 2 shadows. It is autumn. The kheif trees have opened wide to the light. The air smells of wet chalk, and all around there is a deep, slow throb from underground. Nearby, a plain of fyhhey fungi spreads to the northwest, more kheif trees spread to the west, and pale chalky hills loom to the north and the southeast.
+GOAL: Stop the blind-snouted delver that raids Peitduf.
+  Find something strong-smelling, to lure the blind-snouted delver away from Peitduf with a strong smell, or to leave kills for the blind-snouted delver out where it used to hunt. Word is that you could take the snout of a blind-snouted delver; anything like it will do.
+  Find something sharp, to hunt the blind-snouted delver down. Word is that you could take the teeth of a ring-mouthed crawler, or take the teeth of a ring-mouthed wader; anything like it will do.
+  Find where the blind-snouted delver sleeps, to hunt the blind-snouted delver down, or to leave kills for the blind-snouted delver out where it used to hunt (somewhere to the north; you do not know where). Ways: Bait the blind-snouted delver with something it loves [Instinct, hard].
+  Why are the finned waders so few? Knowing it would let you make the Fithyt spare the finned waders (somewhere to the southwest; you do not know where). Ways: Count the finned waders at their grounds [Instinct, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Why does the blind-snouted delver come for the herds of Peitduf? Knowing it would let you leave kills for the blind-snouted delver out where it used to hunt, or to count the finned waders at their grounds (somewhere to the southwest; you do not know where). Ways: Read the old kills out in the wild [Perception, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Win the trust of the Fithyt, to make the Fithyt spare the finned waders (somewhere to the southwest; you do not know where). Ways: Bring the Fithyt a gift [Empathy, easy]; Speak to the Fithyt in their tongue [Tongues, fair].
+  Find something light enough to float, to bring the Fithyt a gift. Word is that you could gather blue reed fronds in the taiga, or gather purple wire-grass fronds in the tundra; anything like it will do.
+  Learn the Fithyt tongue, to speak to the Fithyt in their tongue (somewhere to the southwest; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Helifkhit for days [Hearing, hard].
+  1. ↘ Reach the hills (about 6h)
+  2. ↑ Reach the hills (about 4h)
+  3. ↖ Walk into the fyhhey fungi (about 6h)
+  4. ↗ Walk on that way (about 7h)
+  5. → Walk on that way (about 6h)
+  6. ↓ Walk on that way (about 5h)
+  7. ↙ Walk on that way (about 10h)
+  8. ← Go deeper into the kheif trees (about 7h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the hills (rush).
+    0:00  North, across the taiga (1h 46m).
+    1:46  Northwest, across the tundra (1h 47m).
+    3:33  North, across the hills (1h 38m).
+    5:11  You reach the hills. In all, 5h 11m. You had thought it would take about 3h.
+[Day 1, hour 16 of 32, autumn, freezing | Fuffid | Health 17/17 | Attention 3/3 | fed, rested | 60 days left]
+The ground tilts under you: pale chalky stone, loose and sharp, with fyhhey fungi in the cracks. Between them grow myd ferns. The dark blue, almost black sky is hidden behind cloud. The fyhhey fungi have curled tight against the frost. Around you, kheif trees spread to the east and the south. A little further, pale chalky mountains loom to the northeast, and pale chalky hills stand to the southeast. In the distance, a lone pale chalky peak rises to the west.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather myd ferns
+  2. Gather fyhhey fungi
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The myd ferns]
+You look the myd ferns over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 5: failure)
+The myd ferns come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: handful of myd ferns (+5 food, unknown), Discovery: whether the fyhhey fungi are safe to eat and Discovery: whether the myd ferns are safe to eat. Take one thing, or nothing.
+  1. Take: [common] Food: handful of myd ferns (+5 food, unknown)
+  2. Take: [common] Discovery: whether the fyhhey fungi are safe to eat
+  3. Take: [common] Discovery: whether the myd ferns are safe to eat
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 1, hour 19 of 32, autumn, freezing | Fuffid | Health 17/17 | Attention 3/3 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Stop the blind-snouted delver that raids Peitduf.
+  Find something strong-smelling, to lure the blind-snouted delver away from Peitduf with a strong smell, or to leave kills for the blind-snouted delver out where it used to hunt. Word is that you could take the snout of a blind-snouted delver; anything like it will do.
+  Find something sharp, to hunt the blind-snouted delver down. Word is that you could take the teeth of a ring-mouthed crawler, or take the teeth of a ring-mouthed wader; anything like it will do.
+  Find where the blind-snouted delver sleeps, to hunt the blind-snouted delver down, or to leave kills for the blind-snouted delver out where it used to hunt (somewhere to the north of the kheif trees; you do not know where). Ways: Bait the blind-snouted delver with something it loves [Instinct, hard].
+  Why are the finned waders so few? Knowing it would let you make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Count the finned waders at their grounds [Instinct, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Why does the blind-snouted delver come for the herds of Peitduf? Knowing it would let you leave kills for the blind-snouted delver out where it used to hunt, or to count the finned waders at their grounds (somewhere to the southwest of the kheif trees; you do not know where). Ways: Read the old kills out in the wild [Perception, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Win the trust of the Fithyt, to make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Bring the Fithyt a gift [Empathy, easy]; Speak to the Fithyt in their tongue [Tongues, fair].
+  Find something light enough to float, to bring the Fithyt a gift. Word is that you could gather blue reed fronds in the taiga, or gather purple wire-grass fronds in the tundra; anything like it will do.
+  Learn the Fithyt tongue, to speak to the Fithyt in their tongue (somewhere to the southwest of the kheif trees; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Helifkhit for days [Hearing, hard].
+  1. ↓ Go back to the kheif trees (about 6h)
+  2. ↗ Climb the mountains (about 16h)
+  3. ← Climb the peak (about 22h)
+  4. → Enter the kheif trees (about 7h)
+  5. ↑ Walk on that way (about 8h)
+  6. ↘ Reach the hills (about 12h)
+  7. ↙ Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 8h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 5
+
+== CHOOSE ==
+[The way to the land to the north]
+How do you go to the land to the north?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 11h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 11h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 8h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 14h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the north (walk).
+    0:00  North, across the hills (2h 20m). You see fyhhey fungi, puh fungi, pei cacti, kheid bushes in fruit.
+    2:20  North, across the hills (3h 15m).
+    5:35  You reach the land to the north. In all, 5h 35m. You had thought it would take about 8h.
+[Day 1, hour 25 of 32, autumn, bitter cold | Fuffid | Health 17/17 | Attention 3/3 | fed, rested | 60 days left]
+The fyhhey fungi are dark shapes around you. It is night. The white moon Tebvat and the pale moon Achechtav are up. Close by, pale chalky mountains rise to the northeast and the northwest, their ridges sharp against the sky, and pale chalky hills rise to the east and the west. Beyond that, a lone pale chalky peak stands to the north, kheif trees stretch to the southeast, and fyhhey fungi spread to the southeast.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Gather fyhhey fungi
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The fyhhey fungi]
+You look the fyhhey fungi over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 17: success)
+You pack the fyhhey fungi roots: toxic 9, waterproof 7, corrosive 7.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Food: bundle of fyhhey fungi (+8 food, unknown), Discovery: whether the fyhhey fungi are safe to eat and Material: fyhhey fungi roots (toxic 9, waterproof 7, corrosive 7, oily 6, absorbent 4). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of fyhhey fungi (+8 food, unknown)
+  2. Take: [common] Discovery: whether the fyhhey fungi are safe to eat
+  3. Take: [common] Material: fyhhey fungi roots (toxic 9, waterproof 7, corrosive 7, oily 6, absorbent 4)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the fyhhey fungi roots.
+
+== CHOOSE ==
+[Day 1, hour 28 of 32, autumn, bitter cold | Fuffid | Health 17/17 | Attention 3/3 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Stop the blind-snouted delver that raids Peitduf.
+  Find something strong-smelling, to lure the blind-snouted delver away from Peitduf with a strong smell, or to leave kills for the blind-snouted delver out where it used to hunt. Word is that you could take the snout of a blind-snouted delver; anything like it will do.
+  Find something sharp, to hunt the blind-snouted delver down. Word is that you could take the teeth of a ring-mouthed crawler, or take the teeth of a ring-mouthed wader; anything like it will do.
+  Find where the blind-snouted delver sleeps, to hunt the blind-snouted delver down, or to leave kills for the blind-snouted delver out where it used to hunt (somewhere to the north of the kheif trees; you do not know where). Ways: Bait the blind-snouted delver with something it loves [Instinct, hard].
+  Why are the finned waders so few? Knowing it would let you make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Count the finned waders at their grounds [Instinct, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Why does the blind-snouted delver come for the herds of Peitduf? Knowing it would let you leave kills for the blind-snouted delver out where it used to hunt, or to count the finned waders at their grounds (somewhere to the southwest of the kheif trees; you do not know where). Ways: Read the old kills out in the wild [Perception, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Win the trust of the Fithyt, to make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Bring the Fithyt a gift [Empathy, easy]; Speak to the Fithyt in their tongue [Tongues, fair].
+  Find something light enough to float, to bring the Fithyt a gift. Word is that you could gather blue reed fronds in the taiga, or gather purple wire-grass fronds in the tundra; anything like it will do.
+  Learn the Fithyt tongue, to speak to the Fithyt in their tongue (somewhere to the southwest of the kheif trees; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Helifkhit for days [Hearing, hard].
+  1. ↓ Go back to the hills by the way you know (4h)
+  2. ↗ Climb the mountains (about 16h)
+  3. ↖ Climb the mountains [they look covered in khyfpiu moss] (about 8h)
+  4. ↑ Climb the peak (about 20h)
+  5. ↘ Walk into the fyhhey fungi (about 6h)
+  6. ↘ Enter the kheif trees (about 7h)
+  7. → Reach the hills (about 5h)
+  8. ↙ Walk on that way (about 4h)
+  9. ← Reach the hills (about 5h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the mountains]
+How do you go to the mountains?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 3
+== MOVE ==
+You set out for the mountains (stroll).
+    0:00  Northeast, across the hills (4h 18m). You lose sight of anything you know: you are no longer sure where you are. You see fyhhey fungi, puh fungi, pei cacti, kheid bushes in fruit.
+    4:18  North, across the mountain (7h 01m). alert:Your rebreather is running down: about 8h left. Your stomach growls. You need to eat soon. You are getting tired. You see a ring-mouthed wader.
+   11:19  You reach the mountains. In all, 11h 19m. You had thought it would take about 22h.
+[Day 2, hour 7 of 32, autumn, bitter cold | Fuffid | Health 17/16 | Attention 3/3 | hungry, tired | 59 days left]
+Pale chalky stone breaks through the ground here, between clumps of khyfpiu moss. The amber sun Bathucheb is rising, and the dark blue, almost black sky burns at the edges. The khyfpiu moss have curled tight against the frost. Nearby, a lone pale chalky peak stands to the north and the southwest, streaked with snow, pale chalky mountains stand to the west, and pale chalky hills stand to the south. Beyond that, fyhhey fungi stretch to the south, and lufu trees spread to the southeast. In the distance, defdyt trees spread to the southeast, and kheif trees spread to the southwest.
+
+== SOLVE ==
+[Mountain]
+What do you do here?
+  1. Look for food
+  2. Gather khyfpiu moss
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, poor odds]
+  2. Hunt something (3h) [Instinct, good odds]
+  3. Save
+  4. Save and quit
+> 2
+(Instinct roll 13: success)
+You bring down something small and eat it half raw.
+(+4 food)
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Discovery: whether the khyfpiu moss are safe to eat, Material: khyfpiu moss spines (resonant 9, pigmented 6, sweet 6, soft 5, insulating 5) and Food: handful of khyfpiu moss (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Discovery: whether the khyfpiu moss are safe to eat
+  2. Take: [uncommon] Material: khyfpiu moss spines (resonant 9, pigmented 6, sweet 6, soft 5, insulating 5)
+  3. Take: [common] Food: handful of khyfpiu moss (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the khyfpiu moss spines.
+
+== CHOOSE ==
+[Day 2, hour 10 of 32, autumn, freezing | Fuffid | Health 16/17 | Attention 3/3 | fed, tired | 59 days left]
+Around you, nothing has changed. The amber sun Bathucheb and the golden sun Utthuch are up in the dark blue, almost black sky, and every shape casts 2 shadows.
+GOAL: Stop the blind-snouted delver that raids Peitduf.
+  Find something strong-smelling, to lure the blind-snouted delver away from Peitduf with a strong smell, or to leave kills for the blind-snouted delver out where it used to hunt. Word is that you could take the snout of a blind-snouted delver; anything like it will do.
+  Find something sharp, to hunt the blind-snouted delver down. Word is that you could take the teeth of a ring-mouthed crawler, or take the teeth of a ring-mouthed wader; anything like it will do.
+  Find where the blind-snouted delver sleeps, to hunt the blind-snouted delver down, or to leave kills for the blind-snouted delver out where it used to hunt (somewhere to the north of the kheif trees; you do not know where). Ways: Bait the blind-snouted delver with something it loves [Instinct, hard].
+  Why are the finned waders so few? Knowing it would let you make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Count the finned waders at their grounds [Instinct, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Why does the blind-snouted delver come for the herds of Peitduf? Knowing it would let you leave kills for the blind-snouted delver out where it used to hunt, or to count the finned waders at their grounds (somewhere to the southwest of the kheif trees; you do not know where). Ways: Read the old kills out in the wild [Perception, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Win the trust of the Fithyt, to make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Bring the Fithyt a gift [Empathy, easy]; Speak to the Fithyt in their tongue [Tongues, fair].
+  Find something light enough to float, to bring the Fithyt a gift. Word is that you could gather blue reed fronds in the taiga, or gather purple wire-grass fronds in the tundra; anything like it will do.
+  Learn the Fithyt tongue, to speak to the Fithyt in their tongue (somewhere to the southwest of the kheif trees; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Helifkhit for days [Hearing, hard].
+You are not sure where you are: the mountain, somewhere within 2h of where you think. The last place you were sure of was the hills (north of your lander).
+  1. ↙ Go back to the hills (about 4h)
+  2. ↑ Climb the peak [they look covered in hei moss] (about 22h)
+  3. ↓ Reach the hills (about 3.5h)
+  4. ↙ Climb the peak (about 48h)
+  5. ↓ Walk into the fyhhey fungi (about 7h)
+  6. ↘ Enter the lufu trees (about 18h)
+  7. ↙ Enter the kheif trees (about 20h)
+  8. ↘ Enter the defdyt trees (about 28h)
+  9. ↗ Walk on that way (about 11h)
+  10. → Walk on that way (about 14h)
+  11. ← Climb the mountains (about 9h)
+  12. ↖ Walk on that way (about 7h)
+  13. ⟲ Look around again (1h, 1 attention, 3 left)
+  14. Open your pack
+  15. Read your encyclopedia
+  16. Check yourself and your journal
+  17. Save
+  18. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 8h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 11h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 16h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 11h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northeast (walk).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 2, hour 10 of 32, autumn, freezing | Fuffid | Health 16/17 | Attention 3/3 | fed, tired | 59 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 13: neutral)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the khyfpiu moss are safe to eat, Food: handful of khyfpiu moss (+4 food, unknown) and Material: khyfpiu moss spines (resonant 9, pigmented 6, sweet 6, soft 5, insulating 5). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the khyfpiu moss are safe to eat
+  2. Take: [common] Food: handful of khyfpiu moss (+4 food, unknown)
+  3. Take: [common] Material: khyfpiu moss spines (resonant 9, pigmented 6, sweet 6, soft 5, insulating 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You take the khyfpiu moss spines.
+
+== CHOOSE ==
+[Day 2, hour 12 of 32, autumn, bitter cold | Fuffid | Health 16/17 | Attention 3/3 | fed, tired | 59 days left]
+Around you, nothing has changed. The amber sun Bathucheb is a smear behind the clouds. Snow falls, tinted the colour of the sky.
+GOAL: Stop the blind-snouted delver that raids Peitduf.
+  Find something strong-smelling, to lure the blind-snouted delver away from Peitduf with a strong smell, or to leave kills for the blind-snouted delver out where it used to hunt. Word is that you could take the snout of a blind-snouted delver; anything like it will do.
+  Find something sharp, to hunt the blind-snouted delver down. Word is that you could take the teeth of a ring-mouthed crawler, or take the teeth of a ring-mouthed wader; anything like it will do.
+  Find where the blind-snouted delver sleeps, to hunt the blind-snouted delver down, or to leave kills for the blind-snouted delver out where it used to hunt (somewhere to the north of the kheif trees; you do not know where). Ways: Bait the blind-snouted delver with something it loves [Instinct, hard].
+  Why are the finned waders so few? Knowing it would let you make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Count the finned waders at their grounds [Instinct, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Why does the blind-snouted delver come for the herds of Peitduf? Knowing it would let you leave kills for the blind-snouted delver out where it used to hunt, or to count the finned waders at their grounds (somewhere to the southwest of the kheif trees; you do not know where). Ways: Read the old kills out in the wild [Perception, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Win the trust of the Fithyt, to make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Bring the Fithyt a gift [Empathy, easy]; Speak to the Fithyt in their tongue [Tongues, fair].
+  Find something light enough to float, to bring the Fithyt a gift. Word is that you could gather blue reed fronds in the taiga, or gather purple wire-grass fronds in the tundra; anything like it will do.
+  Learn the Fithyt tongue, to speak to the Fithyt in their tongue (somewhere to the southwest of the kheif trees; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Helifkhit for days [Hearing, hard].
+You are not sure where you are: the mountain, somewhere within 2h of where you think. The last place you were sure of was the hills (north of your lander).
+  1. ↙ Go back to the mountain (about 18h)
+  2. ↓ Reach the hills (about 7h)
+  3. ↘ Enter the lufu trees (about 16h)
+  4. ↓ Walk into the fyhhey fungi (about 18h)
+  5. ↙ Enter the kheif trees (about 22h)
+  6. ↘ Enter the defdyt trees (about 8h)
+  7. ↑ Walk on that way (about 5h)
+  8. ↗ Walk on that way (about 8h)
+  9. → Walk on that way (about 7h)
+  10. ← Climb the mountains (about 16h)
+  11. ↖ Walk on that way (about 11h)
+  12. ⟲ Look around again (1h, 1 attention, 3 left)
+  13. Open your pack
+  14. Read your encyclopedia
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 7
+
+== CHOOSE ==
+[The way to the land to the north]
+How do you go to the land to the north?
+  1. Rush (about 3.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 5h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 7h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 9h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the north (rush).
+    0:00  You stop: the mountain ahead rises too steeply to walk.
+[Day 2, hour 12 of 32, autumn, bitter cold | Fuffid | Health 16/17 | Attention 3/3 | fed, tired | 59 days left]
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Agility roll 15: neutral)
+You find holds in the rock and pull yourself up.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: sack of khyfpiu moss (+14 food, unknown), Material: khyfpiu moss spines (resonant 9, pigmented 7, sweet 7, soft 6, insulating 6) and Food: basket of khyfpiu moss (+10 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of khyfpiu moss (+14 food, unknown)
+  2. Take: [rare] Material: khyfpiu moss spines (resonant 9, pigmented 7, sweet 7, soft 6, insulating 6)
+  3. Take: [rare] Food: basket of khyfpiu moss (+10 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+Your pack is full: keep the khyfpiu moss spines, or leave it?
+
+[Your pack is full]
+You found: khyfpiu moss spines (resonant 9, pigmented 7, sweet 7, soft 6, insulating 6).
+Keep it and leave something you carry, or leave it here.
+  1. Leave the khyfpiu moss spines here
+  2. Take it, leave the worn rebreather (a mask and tanks that make air your body can breathe; 36h on a charge)
+  3. Take it, leave the worn radiation cloak (a lead-threaded cloak for a world whose sky does not shield it; 120h on a charge)
+  4. Take it, leave the worn spare cell (charges one piece of gear again, anywhere, 1 left)
+  5. Take it, leave the fyhhey fungi roots (toxic 9, waterproof 7, corrosive 7, oily 6, absorbent 4)
+  6. Take it, leave the khyfpiu moss spines (resonant 9, pigmented 6, sweet 6, soft 5, insulating 5)
+  7. Save
+  8. Save and quit
+> 1
+You leave the khyfpiu moss spines where you found it.
+
+== CHOOSE ==
+[Day 2, hour 14 of 32, autumn, bitter cold | Fuffid | Health 16/17 | Attention 3/3 | fed, tired | 59 days left]
+Around you, nothing has changed.
+GOAL: Stop the blind-snouted delver that raids Peitduf.
+  Find something strong-smelling, to lure the blind-snouted delver away from Peitduf with a strong smell, or to leave kills for the blind-snouted delver out where it used to hunt. Word is that you could take the snout of a blind-snouted delver; anything like it will do.
+  Find something sharp, to hunt the blind-snouted delver down. Word is that you could take the teeth of a ring-mouthed crawler, or take the teeth of a ring-mouthed wader; anything like it will do.
+  Find where the blind-snouted delver sleeps, to hunt the blind-snouted delver down, or to leave kills for the blind-snouted delver out where it used to hunt (somewhere to the north of the kheif trees; you do not know where). Ways: Bait the blind-snouted delver with something it loves [Instinct, hard].
+  Why are the finned waders so few? Knowing it would let you make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Count the finned waders at their grounds [Instinct, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Why does the blind-snouted delver come for the herds of Peitduf? Knowing it would let you leave kills for the blind-snouted delver out where it used to hunt, or to count the finned waders at their grounds (somewhere to the southwest of the kheif trees; you do not know where). Ways: Read the old kills out in the wild [Perception, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Win the trust of the Fithyt, to make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Bring the Fithyt a gift [Empathy, easy]; Speak to the Fithyt in their tongue [Tongues, fair].
+  Find something light enough to float, to bring the Fithyt a gift. Word is that you could gather blue reed fronds in the taiga, or gather purple wire-grass fronds in the tundra; anything like it will do.
+  Learn the Fithyt tongue, to speak to the Fithyt in their tongue (somewhere to the southwest of the kheif trees; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Helifkhit for days [Hearing, hard].
+You are not sure where you are: the mountain, somewhere within 2h of where you think. The last place you were sure of was the hills (north of your lander).
+  1. ↓ Go back to the mountain (about 4h)
+  2. ← Climb the peak (about 8h)
+  3. ↑ Climb the peak [they look covered in hei moss] (about 11h)
+  4. ↘ Enter the lufu trees (about 30h)
+  5. ↙ Enter the kheif trees (about 30h)
+  6. ↗ Walk on that way (about 6h)
+  7. → Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 9h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 11h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northeast (walk).
+    0:00  Northeast, across the mountain (10h 36m). Your rebreather runs dry; you change its cell. Your stomach growls. You need to eat soon. You are exhausted. Every step is an effort. You see khyfpiu moss.
+   10:36  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   20:36  You stop: the mountain ahead rises too steeply to walk. In all, 20h 36m (10h 36m on foot, 10h resting).
+[Day 3, hour 3 of 32, autumn, bitter cold | Fuffid | Health 16/16 | Attention 3/3 | hungry, rested | 58 days left]
+You feel your way through khyfpiu moss in the dark. Night has fallen; you can barely see. Out in the dark something screams, then stops. Then the eating starts. Close by, a lone pale chalky peak stands to the north and the southwest, pale chalky mountains stand to the northeast and the south, their ridges sharp against the sky, and pale chalky hills rise to the east. Far off, a wood of lufu trees lies to the south, and fyhhey fungi stretch to the southeast.
+
+== SOLVE ==
+[A steep slope]
+The ground ahead rises too steeply to walk.
+  1. Climb it (2h) [Agility, poor odds]
+  2. Look for a way round [Perception, even odds]
+  3. Save
+  4. Save and quit
+> 2
+(Perception roll 15: success)
+You find a longer way round, between the rocks.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Discovery: whether the khyfpiu moss are safe to eat, Food: bundle of khyfpiu moss (+6 food, unknown) and Discovery: fossils in the rock, from long before any people (the ship's archive pays for it). Take one thing, or nothing.
+  1. Take: [rare] Discovery: whether the khyfpiu moss are safe to eat
+  2. Take: [uncommon] Food: bundle of khyfpiu moss (+6 food, unknown)
+  3. Take: [uncommon] Discovery: fossils in the rock, from long before any people (the ship's archive pays for it)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 3
+You read the stone, layer by layer: 10.6 billion years ago: In warm pores of the sea floor, chemistry in water learned to copy itself. What caused it: the seas and the heat of the young crust. What it left: life.
+
+== CHOOSE ==
+[Day 3, hour 4 of 32, autumn, bitter cold | Fuffid | Health 16/16 | Attention 3/3 | hungry, rested | 58 days left]
+Around you, nothing has changed.
+GOAL: Stop the blind-snouted delver that raids Peitduf.
+  Find something strong-smelling, to lure the blind-snouted delver away from Peitduf with a strong smell, or to leave kills for the blind-snouted delver out where it used to hunt. Word is that you could take the snout of a blind-snouted delver; anything like it will do.
+  Find something sharp, to hunt the blind-snouted delver down. Word is that you could take the teeth of a ring-mouthed crawler, or take the teeth of a ring-mouthed wader; anything like it will do.
+  Find where the blind-snouted delver sleeps, to hunt the blind-snouted delver down, or to leave kills for the blind-snouted delver out where it used to hunt (somewhere to the north of the kheif trees; you do not know where). Ways: Bait the blind-snouted delver with something it loves [Instinct, hard].
+  Why are the finned waders so few? Knowing it would let you make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Count the finned waders at their grounds [Instinct, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Why does the blind-snouted delver come for the herds of Peitduf? Knowing it would let you leave kills for the blind-snouted delver out where it used to hunt, or to count the finned waders at their grounds (somewhere to the southwest of the kheif trees; you do not know where). Ways: Read the old kills out in the wild [Perception, easy]; Ask Mudhyd, the hunter of Helifkhit [Presence, hard].
+  Win the trust of the Fithyt, to make the Fithyt spare the finned waders (somewhere to the southwest of the kheif trees; you do not know where). Ways: Bring the Fithyt a gift [Empathy, easy]; Speak to the Fithyt in their tongue [Tongues, fair].
+  Find something light enough to float, to bring the Fithyt a gift. Word is that you could gather blue reed fronds in the taiga, or gather purple wire-grass fronds in the tundra; anything like it will do.
+  Learn the Fithyt tongue, to speak to the Fithyt in their tongue (somewhere to the southwest of the kheif trees; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Helifkhit for days [Hearing, hard].
+You are not sure where you are: the mountain, somewhere within 2h of where you think. The last place you were sure of was the hills (north of your lander).
+  1. ↙ Go back to the mountain (about 6h)
+  2. → Reach the hills (about 8h)
+  3. ↙ Climb the peak (about 12h)
+  4. ↑ Climb the peak (about 16h)
+  5. ↓ Enter the lufu trees (about 16h)
+  6. ↘ Walk into the fyhhey fungi (about 9h)
+  7. ↗ Climb the mountains (about 32h)
+  8. ← Walk on that way (about 14h)
+  9. ↖ Walk on that way (about 7h)
+  10. ⟲ Look around again (1h, 1 attention, 3 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 4
+
+== CHOOSE ==
+[The way to the peak]
+How do you go to the peak?
+  1. Rush (about 12h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 16h): as you always do
+  3. Stroll (about 22h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 24h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 16h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 30h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the peak (forage).
+    0:00  North, across the mountain (7h 34m). You are starving. Your strength is going. You take some khyfpiu moss along. You see a ring-mouthed wader, khyfpiu moss.
+    7:34  You stop: you have nothing left to eat and no strength to go on. In all, 7h 34m.
+[Day 3, hour 12 of 32, autumn, bitter cold | Fuffid | Health 16/16 | Attention 3/3 | starving, rested | 58 days left]
+Pale chalky stone breaks through the ground here, between clumps of khyfpiu moss. The amber sun Bathucheb is a smear behind the clouds. Snow falls, tinted the colour of the sky. The bones of a big beast lie picked clean among the khyfpiu moss; the flies are busy. Nearby, pale chalky mountains rise to the east. A short walk away, a lone pale chalky peak rises to the north and the southwest, streaked with snow. On the horizon, the broken walls of a ruin stand to the east, a wood of lufu trees spreads to the southeast, and a plain of fyhhey fungi spreads to the southeast.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Taste the handful of khyfpiu moss [Smell, poor odds]
+  2. Forage along the way (2h) [Smell, poor odds]
+  3. Hunt something (3h) [Instinct, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Instinct roll 4: failure)
+You chase shadows for hours and come back empty-handed.
+There is nothing left in you. You lie down by the way and do not get up again.
+(-15 health) (-1 energy)
+Your journey on this planet is over.
+DONE saga level 0 closed [] ending None title None over True day 3
+
+=== Encyclopedia at the end of the run ===
+* Defdyt trees: Waxy wine-dark bell-trees; their fronds change colour as you pass. Grows in: forest, savanna. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Leupus carry its pollen.
+* Fyhhey fungi: Waxy violet button-fungi; their roots fold up flat at your shadow. Grows in: hills, taiga, tundra. It feeds on what rots, breaking the dead back down into the soil. Its pollen goes on the wind. Its roots: toxic 9, waterproof 7, corrosive 7.
+* Hei moss: Spongy wine-dark crust-moss; their tips change colour as you pass. Grows in: badlands, glacier, peak. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Kheid bushes: Hairy indigo salt-bushes; their caps drip a slow, silver water. Grows in: desert, hills. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Tyds carry its pollen. Seen in fruit in autumn.
+* Kheif trees: Scaled indigo rib-trees; their spines drip a slow, silver water. Grows in: forest, savanna, taiga. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Duefus carry its pollen.
+* Khyfpiu moss: Velvety violet crust-moss; their spines chime when they knock together. Grows in: glacier, mountain. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Leih lichen: Papery indigo glass-lichen; their tips steam faintly in the cold. Grows in: badlands, glacier, hills. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Lufu trees: Hairy indigo lantern-trees; their husks crawl with tiny six-legged things. Grows in: mangrove, savanna, taiga. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Duefus carry its pollen.
+* Mee grass: Scaled wine-dark bead-grass; their tips whistle in the wind. Grows in: grassland, jungle. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Myd ferns: Rubbery violet frost-ferns; their fronds glow faintly in the shade. Grows in: hills. Like the other plants here it is purple, to drink the orange light and let the rest go. Its pollen goes on the wind.
+* Pei cacti: Brittle violet whip-cacti; their caps ooze a sweet-smelling resin. Grows in: badlands, hills. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are gold, to stand out against the purple of the leaves and the dark blue, almost black sky. Tyds carry its pollen.
+* Puf weed: Rubbery indigo scale-weed; their spines shed a glittering dust. Grows in: swamp. Like the other plants here it is purple, to drink the orange light and let the rest go. Its blooms and fruit are yellow, to stand out against the purple of the leaves and the dark blue, almost black sky. Fifs carry its pollen.
+* Puh fungi: Scaled purple button-fungi; their husks shed a glittering dust. Grows in: hills, jungle, taiga. It feeds on what rots, breaking the dead back down into the soil. Its pollen goes on the wind.
+* The air of Dyufeh: It smells of wet chalk; there is a deep, slow throb from underground.

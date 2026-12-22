@@ -32,6 +32,7 @@ def read(_p):
         drive=next(l for l in acts if l.startswith("Drive"))
         pick = next(l for l in acts if l.startswith("Strike")) if st.hp >= sc.character.hp_max*0.5 else \
             drive if ("good" in drive or "sure" in drive) else next(l for l in acts if l.startswith("Try to flee"))
+    elif isinstance(sc,WorldScene) and any("Go back to your lander" in l for l in labels): pick=next(l for l in labels if "Go back to your lander" in l)
     elif isinstance(sc,PackScene):
         recent=[x for o in out[-60:] for x in str(o).splitlines()]
         unsafe={l.split("  - ",1)[1].split(" (")[0] for l in recent if l.startswith("  - ") and "unknown" in l}
@@ -164,6 +165,11 @@ def read(_p):
             moves=[l for l in labels if l.startswith(("Head","Walk","Climb","Follow","Wander","Strike out","Go ","Reach","Enter"))]
             pick=r.choice(moves)
     i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
+if os.environ.get("PLAYTEST_GEAR"):  # M31: a ship-born body with the ship's stores, as if worn from the ship
+    from read_the_sign import needs
+    from read_the_sign.system import world_for
+    class _Stores: gear = {k: 1 for k in needs.GEAR} | {"cell": int(os.environ.get("PLAYTEST_GEAR"))}
+    out += needs.equip(st, dict(needs.STANDARD), world_for(st), _Stores())
 g=Game(st,pathlib.Path(tempfile.gettempdir()) / os.environ.get("PLAYTEST_SAVE", "playtest_agent.json"),read=read,write=out.append,scene=start_scene(st,out.append))
 g.run()
 print("\n".join(out))

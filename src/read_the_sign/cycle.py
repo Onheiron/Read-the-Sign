@@ -28,6 +28,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from . import (
+    biology,
     clock,
     deeds,
     ecology,
@@ -41,6 +42,7 @@ from . import (
     perils,
     rng,
     strange,
+    survival,
     timing,
     transport,
     troubles,
@@ -442,8 +444,9 @@ class Events:
         for herd, sp, pos in self.s.herds_near(tile, 2):
             guarding = (eco is not None and sp.temperament == "wary" and eco.breeding(sp.id, season)
                         and math.dist(tile, herd_ground(herd, season)) <= 2)
+            sense = biology.notice(w, sp, night, pace, eco)  # M30: heat-sight finds you by night, the eyeless hear you
             if (sp.temperament == "aggressive" or guarding) and herd.id not in met \
-                    and r.random() < (0.45 - 0.05 * c.mod("Stealth")) * quiet * warned:
+                    and r.random() < (0.45 - 0.05 * c.mod("Stealth")) * quiet * warned * sense:
                 met.add(herd.id)
                 enc = self.beast(herd, sp, pos)
                 enc.kind = "beast"
@@ -909,7 +912,7 @@ def starving(scene) -> Encounter:
             plant = flora.get(item.get("plant", ""))
             st.inventory.remove(item)
             if plant is None or plant.edible:
-                st.food = min(10, st.food + item["food"])
+                survival.eat(st, item["food"])
                 scene.write(f"You eat the {items.name(item)}. It stays down.")
                 if plant is not None:
                     pack.learn_plant(st, plant, safe=True, codex=scene.codex)
@@ -918,7 +921,7 @@ def starving(scene) -> Encounter:
                 scene.write(f"The first bite of {items.name(item)} numbs your tongue. You spit it out in time.")
             else:
                 harm = plant.harm + epic(scene, heavy=False) if d == 0 else plant.harm if d == 1 else max(1, plant.harm // 2)
-                st.food = min(10, st.food + 1)
+                survival.eat(st, 1)
                 scene.write(f"The {items.name(item)} burn in your throat. You retch and shake.")
                 wound(scene, harm, f"Poisoned by {plant.look()} on the road.")
             pack.learn_plant(st, plant, safe=False, codex=scene.codex)
@@ -944,7 +947,7 @@ def starving(scene) -> Encounter:
             return turned_on(scene, {"id": h.id, "species": sp.id, "pos": list(p)}, sp,
                              "What you chase turns, and it is bigger than you thought.")
         gain = {2: 2, 3: 4, 4: 6}[d]
-        st.food = min(10, st.food + gain)
+        survival.eat(st, gain)
         scene.write("You bring down something small and eat it half raw.")
         return
 
@@ -993,7 +996,7 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
         return
     if not good and d >= 3:  # a success always finds something: poison told by its smell, roots and grubs dug up instead
         n = d - 2
-        st.food = min(10, st.food + n)
+        survival.eat(st, n)
         if plants:
             pack.learn_plant(st, plants[0], safe=False, codex=scene.codex)
             scene.write(f"Your nose warns you off the {name_of(plants[0])}: poison. You dig instead, and find roots and grubs "
@@ -1004,11 +1007,11 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
     if (d == 2 or not good) and desperate:
         p = plants[0]
         if p.edible:
-            st.food = min(10, st.food + p.food)
+            survival.eat(st, p.food)
             scene.write(f"Too hungry to wait, you eat some {name_of(p)}. They stay down.")
             pack.learn_plant(st, p, safe=True, codex=scene.codex)
         else:
-            st.food = min(10, st.food + 1)
+            survival.eat(st, 1)
             scene.write(f"Too hungry to wait, you eat some {name_of(p)}. They burn in your throat.")
             pack.learn_plant(st, p, safe=False, codex=scene.codex)
             wound(scene, p.harm, f"Poisoned by {p.look()} on the road.")
@@ -1020,7 +1023,7 @@ def _forage(scene, d: int, desperate: bool = False) -> None:
         return
     if good:
         p = good[0]
-        st.food = min(10, st.food + p.food + (2 if d == 4 else 0))
+        survival.eat(st, p.food + (2 if d == 4 else 0))
         scene.write(f"You find {name_of(p)} and watch a small creature eat them first. Safe. You eat your fill.")
         pack.learn_plant(st, p, safe=True, codex=scene.codex)
     else:
@@ -1475,6 +1478,9 @@ def gather(scene, plant) -> Encounter:
         part = m.name.split()[-1]
         props = {p: min(9, v + (1 if d == 4 else 0)) for p, v in m.props.items()}
         now = scene.eco.plant_now(plant.id, scene.season()) if getattr(scene, "eco", None) is not None else ""
+        if now in ("in fruit", "in bloom") and not biology.can_see(scene.world, st):  # M30: colours your eyes cannot see
+            scene.write(biology.unseen_line(scene.world) + " You take what you can by touch.")
+            now = ""
         if now == "in fruit":  # the year of the plant (ecology.py): in fruit it feeds more, in bloom it smells stronger
             props["nutritious"] = min(9, props.get("nutritious", 0) + 2)
             scene.write(f"The {name} are heavy with fruit: you take the best of it.")
@@ -1514,6 +1520,10 @@ def hunt(scene, c, name: str) -> Encounter:
         scene._find_beast = sp
         deeds.did(st, "hunted")
         scene.write(f"You bring down the {name}.")
+        if sp.size != "small":
+            gather = biology.scavengers(scene, scene.pos)  # M30: what eats what others kill
+            if gather:
+                scene.write(gather)
         scene.queue_find(f"{sp.size}_creature", f"hunt:{c['id']}:{st.turn}", f"What is left of the {name}.", d - 2)
 
     snare = items.bonus(st.inventory, "snare")
@@ -1524,6 +1534,8 @@ def hunt(scene, c, name: str) -> Encounter:
     if f"signs:{sp.id}" in st.knowledge:
         help_, why = help_ + 1, why + ["you know its signs"]
     bait = 2 if best_prop(st, "scented") >= 5 else 0
+    sense, felt = biology.stalk(scene.world, sp, clock.moment(st.turn).period, getattr(scene, "eco", None))  # M30: its senses
+    help_, why = help_ + sense, why + felt
     stalk = ", ".join(why + (["a bait"] if bait else []))
     run = ", ".join(why + (["a snare"] if snare else []))
     return Encounter(f"The {name}", f"The {name} has not seen you yet.",

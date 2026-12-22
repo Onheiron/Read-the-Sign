@@ -263,6 +263,13 @@ def header(ws, words: bool = True) -> tuple[Row, Row, Row, Row]:
         gauges += g("ϟ", "t", "Energy", gauge(st.energy, survival.FULL, 5, "g" if st.energy > 3 else "a"), str(st.energy))
     gauges += g("◉", "U", "Attention", gauge(st.attention, c.attention_max, 4, "U"), str(st.attention))
     gauges += g("☀", "S", "Light", gauge(e.light, 1, 5, "S"), light_word(e.light))
+    from . import needs
+
+    low = needs.least(st)  # M31: the gear that runs out first, or a need nothing answers
+    if low is not None:
+        name, hours = low
+        gauges += [("⛨ ", "Mk" if hours < 8 else "U")] + ([(name.split()[-1] + " ", "")] if words else []) + \
+            [(f"{round(hours)}h  " if hours else "none!  ", "Mk" if hours < 8 else "b")]
     days: Row = []
     if getattr(ws, "cycle", False):  # the days this body has left on the planet
         left = survival.days_left(st)

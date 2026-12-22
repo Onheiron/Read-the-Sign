@@ -97,7 +97,11 @@ class Codex:
             return None
         name = self.plant_name(p)
         where = ", ".join(sorted(set(p.biomes)))
-        self.add(p.id, cap(name), f"{cap(p.look())}; {p.trait}. Grows in: {where}.")
+        from . import biology
+
+        life = biology.plant_line(self.world, p, getattr(self.world, "_ecology", None),
+                                  lambda a: marks.plural(marks.tag("animal", a.id, self.word(f"animal:{a.id}"))))  # M30
+        self.add(p.id, cap(name), f"{cap(p.look())}; {p.trait}. Grows in: {where}." + (f" {life}" if life else ""))
         return None
         r = random.Random(f"{p.id}-{self.language.seed}")
         look = r.choice([f"Up close, these {p.look()} are strange: {p.trait}.",

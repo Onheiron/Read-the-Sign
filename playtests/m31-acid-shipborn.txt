@@ -1,0 +1,546 @@
+Your body was grown for a garden world. Down there, there is no air here your body can breathe; the air burns your skin and eyes; it is hotter than your body can bear; the sky lets the star's fire through; what wants to be seen here wears colours your eyes do not see; the life here is of another chemistry: its food will not feed you.
+The ship sends down your cooling suit, digester, pressure suit, radiation cloak, rebreather and spectral visor, charged: the lander will charge them again.
+READ THE SIGN
+Planet seed 8074593443157005160, event seed 2965.
+
+== CRADLE ==
+[Above Lubaf, on Olaga]
+Your ship hangs in orbit above Lubaf, on the planet Olaga.
+Before landing, you must choose a body to wear down there. Two peoples live below:
+- The Ifefdub are stooped and long-armed, with a hard deep green shell on the back and a long, wet nose. They are keen-nosed, warm to strangers and commanding, but quick to tire and awkward with tools.
+- The Xaepochu are upright and spare, with fine blue-black fur and eyes of two colours. They are strangely lucky, long of memory and patient and watchful, but frail and dull of hearing.
+  1. Become one of the Ifefdub
+  2. Become one of the Xaepochu
+  3. Save
+  4. Save and quit
+> 1
+
+== CRADLE ==
+[Above Lubaf, on Olaga]
+You will walk among the Ifefdub. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Oblyf: thin-armed and slight, quick to tire, with no nose to speak of and quick on the feet
+  2. Biflu: quick to tire, loud in everything, able to hear a heart beat and able to smell rain a day away
+  3. Rodof: quick to tire, stiff and slow-jointed, able to smell rain a day away and with a sixth sense for danger
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Lubaf:
+  Sun: Waege, ember-red.
+  A day lasts 35 hours; a year, 9 days. The axis is steep: long summer days, long winter nights.
+  Moons: Leezei (gold), Zaidi (red), Weivoe (red).
+  Gravity 1.0, close to what you know. The air is thin; the sky is yellow-white.
+
+== MOVE ==
+The lander drops out of orbit toward Lubaf.
+The old tree of Olaepai has died; only a sapling of the first grove can take its place.
+Nopxoch, the elder of Olaepai finds you.
+The old tree in the square of Olaepai has died; a sapling of the first grove must be carried in before the Xaepochu lose heart.
+New goal: Bring a sapling of the first grove to Olaepai.
+⧗ 10 days left, before the sapling dries out.
+Not yet in your care: the sapling.
+GOAL: Bring a sapling of the first grove to Olaepai.
+  ⧗ 10 days left, before the sapling dries out.
+  Not yet in your care: the sapling.
+  Lift a sapling of the first grove, to plant the sapling in the square, or to sing the sapling in, as the Xaepochu do. Ways: Lift a sapling with its roots whole [Craft, hard]; Find the one sapling of the old tree's line [Perception, hard].
+  Find something hard and sharp, to lift a sapling with its roots whole. Word is that you could find where the violet-black thread-vine veins grow, or trade for carved bone in Emae; anything like it will do.
+  Find out which plants are safe, to find the one sapling of the old tree's line. Ways: Watch what the grazers eat [Perception, hard]; Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather dark purple pod-shrub leaves in the grassland, or gather rust-red glass-lichen pods in the hills; anything like it will do.
+  Get ready for a long road, to find the one sapling of the old tree's line. Ways: Go light and hunt on the way [Instinct, easy]; Go by the roads, from village to village [Presence, hard].
+  Find something nourishing, to plant the sapling in the square. Word is that you could gather dark purple filament tips in the hills, or find where the black bladder-palm leaves grow; anything like it will do.
+  Learn the Xaepochu tongue, to sing the sapling in, as the Xaepochu do. Ways: Listen in the market of Emae for days [Hearing, easy]; Travel with a Xaepochu caravan [Presence, fair].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days. Ways: Speak to the Xaepochu in their tongue [Tongues, easy]; Help Emae first [Endurance, hard].
+  Clean the poisoned well of Emae, to help Emae first. Ways: Teach the folk of Emae to filter their own water [Empathy, hard]; Filter the water of Emae [Craft, easy].
+  Find something able to soak up water, to filter the water of Emae. Word is that you could gather blue-black button-fungi roots in the savanna, or gather black crust-moss spines in the badlands; anything like it will do.
+  Find something light enough to float, to travel with a Xaepochu caravan, or to build a raft for the Fabkab. Word is that you could find where the violet-black bell-tree caps grow, or gather blue-black reed pods in the savanna; anything like it will do.
+  Cross the Fabkab, to sing the sapling in, as the Xaepochu do. Ways: Swing across the Fabkab on a line [Agility, fair]; Build a raft for the Fabkab [Craft, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather blue-black scale-weed roots in the savanna; anything like it will do.
+  Get a boat, to sing the sapling in, as the Xaepochu do. Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, easy].
+  Find something hard and proof against water, to build a boat on the shore.
+The lander's scanner picks up more:
+  The village of Olaepai to the north has to do with the way on; you do not know how far.
+  A place in the savanna to the north has to do with the way on; you do not know how far.
+  A place in the savanna to the north has to do with the way on; you do not know how far.
+  The village of Emae to the north has to do with the way on; you do not know how far.
+  A place in the hills to the north has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a yellow-white sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 6: failure)
+A rough landing: the hull groans, a crate splits open, your head hits the frame.
+(-3 health)
+
+== LOOT ==
+[Find: common]
+You go through the lander's stores before you set out. You find Discovery: the charts mark the ruin of Afeb to the north (not how far, nor the way), Supply: worn travel rations (+4 food, 2 left) and Supply: worn healing salve (heals 4 health, 1 left). Take one thing, or nothing.
+  1. Take: [common] Discovery: the charts mark the ruin of Afeb to the north (not how far, nor the way)
+  2. Take: [common] Supply: worn travel rations (+4 food, 2 left)
+  3. Take: [common] Supply: worn healing salve (heals 4 health, 1 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+The lander's charts mark the ruin of Afeb to the north. They say nothing of how far, nor of the way.
+
+== CHOOSE ==
+[Day 1, hour 12 of 35, winter, warm | Oblyf | Health 9/12 | Attention 6/6 | fed, rested | 60 days left]
+You wade through ebryb moss. Here and there you see abky shrubs. A sour, coloured mist rolls low over the ground. Ember-red light from Waege lies over everything. It is winter. The ebryb moss are half-open under the grey light. The air smells of sulphur, and all around there is nothing at all, a silence that presses on your ears. Close by, a plain of chibku moss stretches to the north, the east, the south and the west, and more ebryb moss spread to the south and the northwest.
+GOAL: Bring a sapling of the first grove to Olaepai.
+  ⧗ 10 days left, before the sapling dries out.
+  Not yet in your care: the sapling.
+  Lift a sapling of the first grove, to plant the sapling in the square, or to sing the sapling in, as the Xaepochu do (somewhere to the north; you do not know where). Ways: Lift a sapling with its roots whole [Craft, hard]; Find the one sapling of the old tree's line [Perception, hard].
+  Find something hard and sharp, to lift a sapling with its roots whole. Word is that you could find where the violet-black thread-vine veins grow, or trade for carved bone in Emae; anything like it will do.
+  Find out which plants are safe, to find the one sapling of the old tree's line (somewhere to the north; you do not know where). Ways: Watch what the grazers eat [Perception, hard]; Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather dark purple pod-shrub leaves in the grassland, or gather rust-red glass-lichen pods in the hills; anything like it will do.
+  Get ready for a long road, to find the one sapling of the old tree's line (somewhere to the north; you do not know where). Ways: Go light and hunt on the way [Instinct, easy]; Go by the roads, from village to village [Presence, hard].
+  Find something nourishing, to plant the sapling in the square. Word is that you could gather dark purple filament tips in the hills, or find where the black bladder-palm leaves grow; anything like it will do.
+  Learn the Xaepochu tongue, to sing the sapling in, as the Xaepochu do (somewhere to the north; you do not know where). Ways: Listen in the market of Emae for days [Hearing, easy]; Travel with a Xaepochu caravan [Presence, fair].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north; you do not know where). Ways: Speak to the Xaepochu in their tongue [Tongues, easy]; Help Emae first [Endurance, hard].
+  Clean the poisoned well of Emae, to help Emae first (somewhere to the north; you do not know where). Ways: Teach the folk of Emae to filter their own water [Empathy, hard]; Filter the water of Emae [Craft, easy].
+  Find something able to soak up water, to filter the water of Emae. Word is that you could gather blue-black button-fungi roots in the savanna, or gather black crust-moss spines in the badlands; anything like it will do.
+  Find something light enough to float, to travel with a Xaepochu caravan, or to build a raft for the Fabkab. Word is that you could find where the violet-black bell-tree caps grow, or gather blue-black reed pods in the savanna; anything like it will do.
+  Cross the Fabkab, to sing the sapling in, as the Xaepochu do (somewhere to the north; you do not know where). Ways: Swing across the Fabkab on a line [Agility, fair]; Build a raft for the Fabkab [Craft, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather blue-black scale-weed roots in the savanna; anything like it will do.
+  Get a boat, to sing the sapling in, as the Xaepochu do (somewhere to the north; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, easy].
+  Find something hard and proof against water, to build a boat on the shore.
+  1. → Walk into the chibku moss (about 5h)
+  2. ↑ Walk into the chibku moss (about 4h)
+  3. ← Walk into the chibku moss (about 4h)
+  4. ↓ Walk into the chibku moss (about 5h)
+  5. ↗ Walk on that way (about 4h)
+  6. ↘ Walk on that way (about 7h)
+  7. ↙ Walk on that way (about 5h)
+  8. ↖ Go deeper into the ebryb moss (about 3h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the chibku moss]
+How do you go to the chibku moss?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the chibku moss (hunt).
+    0:00  North, across the grassland (1h 48m). You lose sight of anything you know: you are no longer sure where you are. You see ebryb moss died back, fobkab reeds, abky shrubs died back, reb bushes died back.
+    1:48  North, across the savanna (1h 59m).
+    3:47  You reach the chibku moss. In all, 3h 47m. You had thought it would take about 4h.
+[Day 1, hour 16 of 35, winter, warm | Oblyf | Health 9/12 | Attention 6/6 | fed, rested | 60 days left]
+A plain of chibku moss stretches around you. Here and there you see lub trees. Ember-red light from Waege lies over everything. The chibku moss have opened wide to the light. Nearby, more chibku moss spread to the north, the east, the south and the west, and a plain of ebryb moss lies to the north, the east, the south and the west. A little further, a pale yellow lake of sulphuric acid shines to the northeast, a stretch of violet sand stretches to the northwest, and the glint of a river flows to the northeast. Also, a lone standing stone waits to the northwest.
+
+== SOLVE ==
+[Chibku moss]
+What do you do here?
+  1. Gather chibku moss: they could help to filter the water of Emae
+  2. Gather lub trees: they could help to lift a sapling with its roots whole
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The chibku moss]
+You look the chibku moss over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, even odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 14: success)
+You pack the chibku moss husks: pigmented 7, flammable 6, soft 6.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6), Discovery: whether the chibku moss are safe to eat and Food: handful of lub trees (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6) - could help to filter the water of Emae
+  2. Take: [common] Discovery: whether the chibku moss are safe to eat
+  3. Take: [common] Food: handful of lub trees (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the chibku moss husks.
+
+== CHOOSE ==
+[Day 1, hour 19 of 35, winter, hot | Oblyf | Health 9/12 | Attention 6/6 | fed, rested | 60 days left]
+Done: find something able to soak up water. The chibku moss husks in your pack will do to filter the water of Emae.
+Around you, nothing has changed.
+GOAL: Bring a sapling of the first grove to Olaepai.
+  ⧗ 10 days left, before the sapling dries out.
+  Not yet in your care: the sapling.
+  Lift a sapling of the first grove, to plant the sapling in the square, or to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Lift a sapling with its roots whole [Craft, hard]; Find the one sapling of the old tree's line [Perception, hard].
+  Find something hard and sharp, to lift a sapling with its roots whole. Word is that you could find where the violet-black thread-vine veins grow, or trade for carved bone in Emae; anything like it will do.
+  Find out which plants are safe, to find the one sapling of the old tree's line (somewhere to the north of the ebryb moss; you do not know where). Ways: Watch what the grazers eat [Perception, hard]; Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather dark purple pod-shrub leaves in the grassland, or gather rust-red glass-lichen pods in the hills; anything like it will do.
+  Get ready for a long road, to find the one sapling of the old tree's line (somewhere to the north of the ebryb moss; you do not know where). Ways: Go light and hunt on the way [Instinct, easy]; Go by the roads, from village to village [Presence, hard].
+  Find something nourishing, to plant the sapling in the square. Word is that you could gather dark purple filament tips in the hills, or find where the black bladder-palm leaves grow; anything like it will do.
+  Learn the Xaepochu tongue, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, easy]; Travel with a Xaepochu caravan [Presence, fair].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Speak to the Xaepochu in their tongue [Tongues, easy]; Help Emae first [Endurance, hard].
+  Clean the poisoned well of Emae, to help Emae first (somewhere to the north of the ebryb moss; you do not know where). Ways: Teach the folk of Emae to filter their own water [Empathy, hard]; Filter the water of Emae [Craft, easy].
+  Find something light enough to float, to travel with a Xaepochu caravan, or to build a raft for the Fabkab. Word is that you could find where the violet-black bell-tree caps grow, or gather blue-black reed pods in the savanna; anything like it will do.
+  Cross the Fabkab, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Swing across the Fabkab on a line [Agility, fair]; Build a raft for the Fabkab [Craft, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather blue-black scale-weed roots in the savanna; anything like it will do.
+  Get a boat, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, easy].
+  Find something hard and proof against water, to build a boat on the shore.
+You are not sure where you are: the chibku moss, somewhere within 2h of where you think.
+  1. ↓ Go back to the ebryb moss (about 5h)
+  2. ↖ Go to the standing stone (about 6h)
+  3. ↗ Go to the Fabkab (about 9h)
+  4. ↑ Walk into the ebryb moss (about 7h)
+  5. ← Walk into the ebryb moss (about 11h)
+  6. → Walk into the ebryb moss (about 11h)
+  7. ↖ Walk into the fofchyf bushes (about 14h)
+  8. ↘ Walk on that way (about 2.5h)
+  9. ↙ Walk on that way (about 7h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Read your encyclopedia
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the ebryb moss]
+How do you go to the ebryb moss?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 11h): as you always do
+  3. Stroll (about 14h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 14h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 11h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 20h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 5
+== MOVE ==
+You set out for the ebryb moss (hunt).
+    0:00  East, across the savanna (1h 59m). You see lub trees, ladub trees, chibku moss, fob fungi.
+    1:59  East, across the savanna (1h 59m).
+    3:58  East, across the savanna (1h 59m).
+    5:56  Southeast, across the grassland (2h 33m). You are getting tired.
+    8:29  You reach the ebryb moss. In all, 8h 29m. You had thought it would take about 11h.
+[Day 1, hour 27 of 35, winter, warm | Oblyf | Health 9/12 | Attention 6/6 | fed, tired | 60 days left]
+You feel your way through ebryb moss in the dark. It is night. The red moon Zaidi is up. The ebryb moss have folded shut for the night. Close by, chibku moss stretch to the north, the east and the west, and more ebryb moss stretch to the south.
+
+== SOLVE ==
+[Ebryb moss]
+What do you do here?
+  1. Work on what you carry
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the chibku moss husks (4h) [Craft, poor odds]
+  2. Save
+  3. Save and quit
+> 1
+(Craft roll 17: success)
+You make a plain bedroll: +3 energy when sleeping outdoors.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. You find Food: sack of ebryb moss (+14 food, unknown), Discovery: whether the ebryb moss are safe to eat and Food: basket of ebryb moss (+10 food, unknown). Take one thing, or nothing.
+  1. Take: [epic] Food: sack of ebryb moss (+14 food, unknown)
+  2. Take: [rare] Discovery: whether the ebryb moss are safe to eat
+  3. Take: [rare] Food: basket of ebryb moss (+10 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 1, hour 31 of 35, winter, warm | Oblyf | Health 9/12 | Attention 6/6 | fed, tired | 60 days left]
+Around you, nothing has changed. It is night. The red moon Zaidi is up.
+GOAL: Bring a sapling of the first grove to Olaepai.
+  ⧗ 10 days left, before the sapling dries out.
+  Not yet in your care: the sapling.
+  Lift a sapling of the first grove, to plant the sapling in the square, or to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Lift a sapling with its roots whole [Craft, hard]; Find the one sapling of the old tree's line [Perception, hard].
+  Find something hard and sharp, to lift a sapling with its roots whole. Word is that you could find where the violet-black thread-vine veins grow, or trade for carved bone in Emae; anything like it will do.
+  Find out which plants are safe, to find the one sapling of the old tree's line (somewhere to the north of the ebryb moss; you do not know where). Ways: Watch what the grazers eat [Perception, hard]; Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather dark purple pod-shrub leaves in the grassland, or gather rust-red glass-lichen pods in the hills; anything like it will do.
+  Get ready for a long road, to find the one sapling of the old tree's line (somewhere to the north of the ebryb moss; you do not know where). Ways: Go light and hunt on the way [Instinct, easy]; Go by the roads, from village to village [Presence, hard].
+  Find something nourishing, to plant the sapling in the square. Word is that you could gather dark purple filament tips in the hills, or find where the black bladder-palm leaves grow; anything like it will do.
+  Learn the Xaepochu tongue, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, easy]; Travel with a Xaepochu caravan [Presence, fair].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Speak to the Xaepochu in their tongue [Tongues, easy]; Help Emae first [Endurance, hard].
+  Clean the poisoned well of Emae, to help Emae first (somewhere to the north of the ebryb moss; you do not know where). Ways: Teach the folk of Emae to filter their own water [Empathy, hard]; Filter the water of Emae [Craft, easy].
+  Find something light enough to float, to travel with a Xaepochu caravan, or to build a raft for the Fabkab. Word is that you could find where the violet-black bell-tree caps grow, or gather blue-black reed pods in the savanna; anything like it will do.
+  Cross the Fabkab, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Swing across the Fabkab on a line [Agility, fair]; Build a raft for the Fabkab [Craft, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather blue-black scale-weed roots in the savanna; anything like it will do.
+  Get a boat, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, easy].
+  Find something hard and proof against water, to build a boat on the shore.
+You are not sure where you are: the ebryb moss, somewhere within 2h of where you think.
+  1. ← Go back to the chibku moss (about 10h)
+  2. → Walk into the chibku moss (about 3h)
+  3. ↑ Walk into the chibku moss (about 4h)
+  4. ↗ Walk on that way (about 12h)
+  5. ↘ Walk on that way (about 10h)
+  6. ↓ Go deeper into the ebryb moss (about 7h)
+  7. ↙ Walk on that way (about 4h)
+  8. ↖ Walk on that way (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the chibku moss]
+How do you go to the chibku moss?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the chibku moss (walk).
+    0:00  North, across the savanna (1h 59m). You are exhausted. Every step is an effort. You see ladub trees, bolef pines, chibku moss, cheflo moss.
+    1:59  Spent, you lie down in the open, rolled in your bedroll.
+    3:59  You stop: while you slept, something came. In all, 3h 59m (1h 59m on foot, 2h resting).
+[Day 2, hour 0 of 35, spring, warm | Oblyf | Health 9/12 | Attention 6/6 | fed, tired | 60 days left]
+The chibku moss are dark shapes around you. It is night. The red moon Zaidi and the red moon Weivoe are up. It is spring. The chibku moss have folded shut for the night. Nearby, a pale yellow lake of sulphuric acid lies to the north, more chibku moss spread to the east, the south and the west, and ebryb moss stretch to the northwest.
+
+== SOLVE ==
+[Woken]
+You sleep 2 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, even odds]
+  2. Slip away [Stealth, even odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Calm roll 7: neutral)
+You drive something off into the dark, and sleep no more that night.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6) and Food: handful of chibku moss (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  2. Take: [common] Food: handful of chibku moss (+4 food, unknown)
+  3. Take nothing
+  4. Save
+  5. Save and quit
+> 1
+You take the chibku moss husks.
+
+== CHOOSE ==
+[Day 2, hour 0 of 35, spring, warm | Oblyf | Health 9/12 | Attention 6/6 | fed, tired | 60 days left]
+Around you, nothing has changed.
+GOAL: Bring a sapling of the first grove to Olaepai.
+  ⧗ 10 days left, before the sapling dries out.
+  Not yet in your care: the sapling.
+  Lift a sapling of the first grove, to plant the sapling in the square, or to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Lift a sapling with its roots whole [Craft, hard]; Find the one sapling of the old tree's line [Perception, hard].
+  Find something hard and sharp, to lift a sapling with its roots whole. Word is that you could find where the violet-black thread-vine veins grow, or trade for carved bone in Emae; anything like it will do.
+  Find out which plants are safe, to find the one sapling of the old tree's line (somewhere to the north of the ebryb moss; you do not know where). Ways: Watch what the grazers eat [Perception, hard]; Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather dark purple pod-shrub leaves in the grassland, or gather rust-red glass-lichen pods in the hills; anything like it will do.
+  Get ready for a long road, to find the one sapling of the old tree's line (somewhere to the north of the ebryb moss; you do not know where). Ways: Go light and hunt on the way [Instinct, easy]; Go by the roads, from village to village [Presence, hard].
+  Find something nourishing, to plant the sapling in the square. Word is that you could gather dark purple filament tips in the hills, or find where the black bladder-palm leaves grow; anything like it will do.
+  Learn the Xaepochu tongue, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, easy]; Travel with a Xaepochu caravan [Presence, fair].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Speak to the Xaepochu in their tongue [Tongues, easy]; Help Emae first [Endurance, hard].
+  Clean the poisoned well of Emae, to help Emae first (somewhere to the north of the ebryb moss; you do not know where). Ways: Teach the folk of Emae to filter their own water [Empathy, hard]; Filter the water of Emae [Craft, easy].
+  Find something light enough to float, to travel with a Xaepochu caravan, or to build a raft for the Fabkab. Word is that you could find where the violet-black bell-tree caps grow, or gather blue-black reed pods in the savanna; anything like it will do.
+  Cross the Fabkab, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Swing across the Fabkab on a line [Agility, fair]; Build a raft for the Fabkab [Craft, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather blue-black scale-weed roots in the savanna; anything like it will do.
+  Get a boat, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, easy].
+  Find something hard and proof against water, to build a boat on the shore.
+You are not sure where you are: the chibku moss, somewhere within 4h of where you think.
+  1. ↓ Go back to the ebryb moss (about 1h)
+  2. ↖ Walk into the ebryb moss (about 7h)
+  3. ↑ Walk on that way (about 4h)
+  4. ↗ Walk on that way (about 6h)
+  5. → Go deeper into the chibku moss (about 10h)
+  6. ↘ Walk on that way (about 8h)
+  7. ↙ Walk on that way (about 7h)
+  8. ← Go deeper into the chibku moss (about 4h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 3
+
+== CHOOSE ==
+[The way to the land to the north]
+How do you go to the land to the north?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for the land to the north (forage).
+    0:00  North, across the savanna (2h 46m). Your stomach growls. You need to eat soon. You take some ladub trees along. You take some ifri trees along. You take some chibku moss along. You take some cheflo moss along. You take some lakaf cacti along. You take some dabef bushes along. You see 4 long-tailed skitterers, 3 dubs, ladub trees in bloom, ifri trees in bloom, chibku moss in bloom, cheflo moss in bloom.
+    2:46  You reach the land to the north. In all, 2h 46m. You had thought it would take about 5h.
+[Day 2, hour 3 of 35, spring, warm | Oblyf | Health 9/12 | Attention 6/6 | hungry, tired | 59 days left]
+The chibku moss are dark shapes around you. Around you, more chibku moss spread to the north, the east and the west, fukyb moss spread to the northeast, and ebryb moss spread to the south. Also, a winding river winds to the north.
+You are exhausted. Every step is an effort.
+
+== SOLVE ==
+[Chibku moss]
+What do you do here?
+  1. Work on what you carry
+  2. Gather chibku moss
+  3. Look for food
+  4. Save
+  5. Save and quit
+> 3
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Taste the handful of ladub trees [Smell, poor odds]
+  2. Taste the handful of ifri trees [Smell, poor odds]
+  3. Forage along the way (2h) [Smell, poor odds]
+  4. Hunt something (3h) [Instinct, even odds]
+  5. Save
+  6. Save and quit
+> 4
+(Instinct roll 6: failure)
+You chase shadows for hours and come back empty-handed.
+Your rebreather runs dry; you change its cell.
+Your pressure suit is running down: about 11h left.
+Your cooling suit is running down: about 11h left.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Food: bundle of chibku moss (+6 food, unknown), Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6) and Food: handful of chibku moss (+4 food, unknown). Take one thing, or nothing.
+  1. Take: [uncommon] Food: bundle of chibku moss (+6 food, unknown)
+  2. Take: [common] Material: chibku moss husks (pigmented 7, flammable 6, soft 6, absorbent 6, warm 6)
+  3. Take: [common] Food: handful of chibku moss (+4 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the chibku moss husks.
+
+== CHOOSE ==
+[Day 2, hour 6 of 35, spring, warm | Oblyf | Health 9/12 | Attention 6/4 | hungry, exhausted | 59 days left]
+Around you, nothing has changed. A sour, coloured mist rolls low over the ground. It is a black night, without a moon.
+GOAL: Bring a sapling of the first grove to Olaepai.
+  ⧗ 9 days left, before the sapling dries out.
+  Not yet in your care: the sapling.
+  Lift a sapling of the first grove, to plant the sapling in the square, or to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Lift a sapling with its roots whole [Craft, hard]; Find the one sapling of the old tree's line [Perception, hard].
+  Find something hard and sharp, to lift a sapling with its roots whole. Word is that you could find where the violet-black thread-vine veins grow, or trade for carved bone in Emae; anything like it will do.
+  Find out which plants are safe, to find the one sapling of the old tree's line (somewhere to the north of the ebryb moss; you do not know where). Ways: Watch what the grazers eat [Perception, hard]; Taste a little of each, and wait [Smell, easy].
+  Find something healing, to taste a little of each, and wait. Word is that you could gather dark purple pod-shrub leaves in the grassland, or gather rust-red glass-lichen pods in the hills; anything like it will do.
+  Get ready for a long road, to find the one sapling of the old tree's line (somewhere to the north of the ebryb moss; you do not know where). Ways: Go light and hunt on the way [Instinct, easy]; Go by the roads, from village to village [Presence, hard].
+  Find something nourishing, to plant the sapling in the square. Word is that you could gather dark purple filament tips in the hills, or find where the black bladder-palm leaves grow; anything like it will do.
+  Learn the Xaepochu tongue, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Listen in the market of Emae for days [Hearing, easy]; Travel with a Xaepochu caravan [Presence, fair].
+  Win the trust of the Xaepochu, to listen in the market of Emae for days (somewhere to the north of the ebryb moss; you do not know where). Ways: Speak to the Xaepochu in their tongue [Tongues, easy]; Help Emae first [Endurance, hard].
+  Clean the poisoned well of Emae, to help Emae first (somewhere to the north of the ebryb moss; you do not know where). Ways: Teach the folk of Emae to filter their own water [Empathy, hard]; Filter the water of Emae [Craft, easy].
+  Find something light enough to float, to travel with a Xaepochu caravan, or to build a raft for the Fabkab. Word is that you could find where the violet-black bell-tree caps grow, or gather blue-black reed pods in the savanna; anything like it will do.
+  Cross the Fabkab, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Swing across the Fabkab on a line [Agility, fair]; Build a raft for the Fabkab [Craft, fair].
+  Find something stretchy and tough-fibred, to swing across the Fabkab on a line. Word is that you could gather blue-black scale-weed roots in the savanna; anything like it will do.
+  Get a boat, to sing the sapling in, as the Xaepochu do (somewhere to the north of the ebryb moss; you do not know where). Ways: Hire a boat at Emae [paid]; Build a boat on the shore [Craft, easy].
+  Find something hard and proof against water, to build a boat on the shore.
+You are not sure where you are: the chibku moss, somewhere within 4h of where you think.
+  1. ↓ Go back to the chibku moss (about 2h)
+  2. ↙ Go back to your lander to charge your gear (about 4h)
+  3. ↑ Walk on that way (about 5h)
+  4. ↗ Walk on that way (about 2.5h)
+  5. → Walk on that way (about 3.5h)
+  6. ↘ Walk on that way (about 2.5h)
+  7. ← Walk on that way (about 8h)
+  8. ↖ Walk on that way (about 5h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to your lander]
+How do you go to your lander?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 6h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 8h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 4
+== MOVE ==
+You set out for your lander (forage).
+    0:00  West, across the savanna (2h 46m). Hungry, but all the food you carry is food you are not sure of. You leave it be. You see 3 dubs, ifri trees in bloom, ladub trees in bloom, chibku moss in bloom, cheflo moss in bloom.
+    2:46  Spent, you lie down in the open, rolled in your bedroll, and sleep 10 hours. (10h)
+   12:46  Southwest, across the savanna (3h 55m). The air burns your skin and eyes, and nothing you carry answers it. It is hotter than your body can bear, and nothing you carry answers it. You are starving. Your strength is going. Hungry, but all the food you carry is food you are not sure of. You leave it be.
+   16:42  You stop: you have nothing left to eat and no strength to go on. In all, 16h 42m (6h 42m on foot, 10h resting).
+[Day 2, hour 23 of 35, spring, hot | Oblyf | Health 7/12 | Attention 6/6 | starving, rested | 59 days left]
+A plain of chibku moss stretches around you. Between them grow lub trees. The yellow-white sky is hidden behind cloud. A rain of sulphuric acid falls, slow and heavy. The chibku moss hang limp in the heat. Around you, more chibku moss stretch to the north, the east and the west, ebryb moss stretch to the northeast, the southeast and the northwest, and a dub is watching you to the northeast. A short walk away, a still lake of sulphuric acid glitters to the northeast, and a winding river winds to the northeast.
+
+== SOLVE ==
+[Starving]
+Your stomach is a knot and your hands shake. You will not get much further without food.
+  1. Taste the handful of ladub trees [Smell, poor odds]
+  2. Taste the handful of ifri trees [Smell, poor odds]
+  3. Forage along the way (2h) [Smell, poor odds]
+  4. Hunt something (3h) [Instinct, even odds]
+  5. Save
+  6. Save and quit
+> 4
+(Instinct roll 8: failure)
+You chase shadows for hours and come back empty-handed.
+There is nothing left in you. You lie down by the way and do not get up again.
+(-6 health) (-1 energy)
+Your journey on this planet is over.
+DONE saga level 1 closed [] ending None title None over True day 2
+
+=== Encyclopedia at the end of the run ===
+* Abky shrubs: Glassy dark purple pod-shrubs; their leaves fold up flat at your shadow. Grows in: badlands, desert, grassland. Like the other plants here it is black, to drink every colour of a weak red light. Its blooms and fruit are deep crimson (heat, past red), to stand out against the black of the leaves and the yellow-white sky. Bubs carry its pollen. Seen died back in winter.
+* Bolef pines: Brittle grey-green knot-pines; their edges chime when they knock together. Grows in: savanna. Like the other plants here it is black, to drink every colour of a weak red light. Its blooms and fruit are heat-red (heat, past red), to stand out against the black of the leaves and the yellow-white sky. Dubs carry its pollen.
+* Byb trees: Velvety ochre fan-trees; their fronds smell of hot metal. Grows in: jungle. Like the other plants here it is black, to drink every colour of a weak red light. Its blooms and fruit are deep crimson (heat, past red), to stand out against the black of the leaves and the yellow-white sky. Lochobs carry its pollen.
+* Cheflo moss: Knobbled dark purple bubble-moss; their edges are warm to the touch. Grows in: savanna, tundra. Like the other plants here it is black, to drink every colour of a weak red light. Its pollen goes on the wind. Seen in bloom in spring.
+* Chibku moss: Papery ochre bubble-moss; their husks steam faintly in the cold. Grows in: hills, savanna, swamp. Like the other plants here it is black, to drink every colour of a weak red light. Its pollen goes on the wind. Its husks: pigmented 7, flammable 6, soft 6. Seen in bloom in spring.
+* Chybfaf grass: Knobbled dark purple wire-grass; their caps ooze a sweet-smelling resin. Grows in: jungle, savanna, swamp. Like the other plants here it is black, to drink every colour of a weak red light. Its pollen goes on the wind.
+* Dabef bushes: Papery violet-black salt-bushes; their fronds click softly against each other. Grows in: savanna. Like the other plants here it is black, to drink every colour of a weak red light. Its blooms and fruit are heat-red (heat, past red), to stand out against the black of the leaves and the yellow-white sky. Dubs carry its pollen.
+* Dub: A small glass-scaled crawler with glass scales; wary; active by day and night. Of the glass-skins: Its kin came out of the seas when the first bodies grew; its seas are acid, so its kind is sealed in glass and salt. Its eyes see heat, past red, the colour of the blooms it visits; it is cold-blooded, and slow until the day warms it; it ferments its food and barely breathes; its skin is armour against the acid. It lives on the blooms, and carries their pollen.
+* Ebryb moss: Glassy copper jelly-moss; their tips whistle in the wind. Grows in: grassland, taiga. Like the other plants here it is black, to drink every colour of a weak red light. Its pollen goes on the wind. Seen died back in winter.
+* Fob fungi: Brittle blue-black button-fungi; their roots are warm to the touch. Grows in: savanna, swamp, tundra. It feeds on what rots, breaking the dead back down into the soil. Its pollen goes on the wind.
+* Fobkab reeds: Brittle pink feather-reeds; their tips glow faintly in the shade. Grows in: grassland, swamp, taiga. Like the other plants here it is black, to drink every colour of a weak red light. Its pollen goes on the wind.
+* Fofchyf bushes: Knobbled black claw-bushes; their roots smell of hot metal. Grows in: desert, hills. Like the other plants here it is black, to drink every colour of a weak red light. Its blooms and fruit are heat-red (heat, past red), to stand out against the black of the leaves and the yellow-white sky. Ubfefs carry its pollen.
+* Fukyb moss: Glassy black jelly-moss; their spines are warm to the touch. Grows in: grassland, jungle. Like the other plants here it is black, to drink every colour of a weak red light. Its pollen goes on the wind.
+* Ifri trees: Knobbled gold lantern-trees; their veins leak a bright, sticky sap. Grows in: mangrove, savanna, taiga. Like the other plants here it is black, to drink every colour of a weak red light. Its blooms and fruit are deep crimson (heat, past red), to stand out against the black of the leaves and the yellow-white sky. Dubs carry its pollen. Seen in bloom in spring.
+* Ladub trees: Scaled blue-black stalk-trees; their tips turn slowly to follow you. Grows in: jungle, savanna. Like the other plants here it is black, to drink every colour of a weak red light. Its blooms and fruit are heat-red (heat, past red), to stand out against the black of the leaves and the yellow-white sky. Dubs carry its pollen. Seen in bloom in spring.
+* Lakaf cacti: Spongy black whip-cacti; their roots chime when they knock together. Grows in: badlands, beach, savanna. Like the other plants here it is black, to drink every colour of a weak red light. Its blooms and fruit are deep crimson (heat, past red), to stand out against the black of the leaves and the yellow-white sky. Bubs carry its pollen.
+* Lub trees: Glassy pale green spiral trunks; their seed-heads split open to show seeds like eyes. Grows in: mangrove, savanna. Like the other plants here it is black, to drink every colour of a weak red light. Its blooms and fruit are deep crimson (heat, past red), to stand out against the black of the leaves and the yellow-white sky. Dubs carry its pollen.
+* Reb bushes: Brittle blue-black husk-bushes; their pods click softly against each other. Grows in: beach, desert, grassland. Like the other plants here it is black, to drink every colour of a weak red light. Its blooms and fruit are deep crimson (heat, past red), to stand out against the black of the leaves and the yellow-white sky. Bubs carry its pollen.
+* The air of Lubaf: It smells of sulphur; there is nothing at all, a silence that presses on your ears.
+* Ybib: A small long-tailed skitterer with bare, ridged skin; skittish; active by night. Of the fan-crests: Its kin walked the first shores after a great dying; its world runs hot, so its kind is thin and wears its blood near the skin to cool it. Its eyes see heat, past red, the colour of the blooms it visits; it hears the least sound; it is cold-blooded, and slow until the day warms it; it ferments its food and barely breathes; its skin is armour against the acid. It lives on the blooms, and carries their pollen.

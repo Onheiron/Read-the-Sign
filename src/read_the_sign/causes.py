@@ -788,7 +788,7 @@ class Chains:
         if sp is None or t is None or herd is None:
             return []
         mid = ((herd.home[0] + herd.away[0]) // 2, (herd.home[1] + herd.away[1]) // 2)
-        hunters = [h for h in self.f.hunters if sp.id in self.f.eco.ways[h.id].eats]
+        hunters = [h for h in self.f.hunters if ("animal", sp.id) in self.f.eco.ways[h.id].eats]
         if hunters:
             h = hunters[0]
             return [Link(f"Why have the {beast(sp, True)} not come back?",

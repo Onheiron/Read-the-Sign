@@ -51,6 +51,18 @@ ITEMS = [
     ItemDef("garb", "garb", "tool", "worn in their towns, you may pass for one of them; +{n} on passing unseen", 2.0),
     # M28: a work of your own hands (strange.py)
     ItemDef("masterwork", "masterwork", "tool", "folk know a master's hand: +{n} on rolls with any people", 0.6),
+    # M31: gear for a body on a world it was not made for (needs.py): worn, it runs on a charge the lander renews
+    ItemDef("rebreather", "rebreather", "tool", "a mask and tanks that make air your body can breathe; 36h on a charge", 1.0),
+    ItemDef("psuit", "pressure suit", "tool", "a sealed, pressed suit for air too thin to hold your blood in; 48h on a charge", 1.0),
+    ItemDef("shell", "pressure shell", "tool", "a rigid hull you wear against air heavy enough to crush you; 36h on a charge", 1.0),
+    ItemDef("sealed", "sealed suit", "tool", "a skin of film over yours, against air that burns; 60h on a charge", 1.0),
+    ItemDef("thermal", "thermal suit", "tool", "a heated suit for a cold your body was not made for; 72h on a charge", 1.0),
+    ItemDef("cooling", "cooling suit", "tool", "a suit of cold veins for a heat your body was not made for; 48h on a charge", 1.0),
+    ItemDef("exo", "exo-frame", "tool", "struts along your limbs that carry the weight of a heavy world; 72h on a charge", 1.0),
+    ItemDef("radcloak", "radiation cloak", "tool", "a lead-threaded cloak for a world whose sky does not shield it; 120h on a charge", 1.0),
+    ItemDef("visor", "spectral visor", "tool", "lenses that show you the colours of another star; 120h on a charge", 1.0),
+    ItemDef("digester", "digester", "tool", "a gut-pump that makes food of another chemistry something you can live on; 120h on a charge", 1.0),
+    ItemDef("cell", "spare cell", "use", "charges one piece of gear again, anywhere", 1.0, 1),
     # M29: what carries you over the liquid or through the air (fluids.py): one fit for this world's liquid, or air thick enough
     ItemDef("coracle", "coracle", "tool", "a hull you carry: it takes you over water or ammonia; +{n} on squalls", 1.0),
     ItemDef("skiff", "insulated skiff", "tool", "a hull you carry, lined against the cold: it floats on the frozen seas; +{n} on squalls", 1.0),

@@ -56,6 +56,7 @@ class Ways:
     track: str = ""
     call: str = ""
     sign: str = ""
+    visits: list[str] = field(default_factory=list)  # M30 (biology.py): the plants whose blooms it visits and pollinates
 
 
 @dataclass
@@ -66,6 +67,7 @@ class Year:
     fruits: str
     dies_back: bool  # gone above ground in winter
     uses: list[tuple[str, str]] = field(default_factory=list)  # (use, how people say it)
+    pollinator: str = ""  # M30: the beast that carries its pollen ("wind" if the air does); none here = it sets no fruit
 
 
 class Ecology:
@@ -97,6 +99,8 @@ class Ecology:
                 plants = sorted(p.id for p in self.flora.values() if set(p.biomes) & set(s.biomes))
                 r.shuffle(plants)
                 w.eats = [("plant", p) for p in sorted(plants[:2])]
+                if s.size == "medium" and s.temperament == "wary" and r.random() < 0.4:  # M30: it eats what hunters leave
+                    w.eats.append(("carrion", ""))
         for p in self.flora.values():
             r = rng.stream(world.seed, "ecology", p.id)
             blooms = r.choice(("spring", "spring", "summer"))
@@ -109,6 +113,31 @@ class Ecology:
                 self.years[p.id] = Year(p.id, "", "", False, uses[:3])
                 continue
             self.years[p.id] = Year(p.id, blooms, fruits, p.layer in ("ground", "shrub") and r.random() < 0.5, uses[:3])
+        self._pollinate(world)
+
+    def _pollinate(self, world) -> None:
+        """M30 (biology.py): small beasts that graze by day and see the colour of the blooms carry their pollen; a plant
+        whose blooms nothing here visits flowers and sets no fruit. Wind-borne plants need nobody."""
+        from . import biology
+
+        if biology.of(world) is None:
+            return
+        carriers = sorted(s.id for s in self.species.values() if (s.size == "small" or s.size == "medium" and s.temperament == "skittish")
+                          and s.temperament != "aggressive" and not getattr(s, "machine", False) and s.body != "eyeless")
+        for p in sorted(self.flora.values(), key=lambda q: q.index):
+            y = self.years[p.id]
+            if not biology.bloom(world, p):
+                y.pollinator = "wind"
+                continue
+            near = [c for c in carriers if set(self.species[c].biomes) & set(p.biomes) and len(self.ways[c].visits) < 8]
+            if not near and p.index % 3 == 0:  # some set seed by themselves
+                y.pollinator = "self"
+            elif near:
+                c = near[p.index % len(near)]
+                y.pollinator = c
+                self.ways[c].visits.append(p.id)
+            else:
+                y.fruits = ""
 
     # -- the year --
     def plant_now(self, pid: str, season: str) -> str:
@@ -118,7 +147,7 @@ class Ecology:
             return ""
         if season == "winter" and y.dies_back:
             return "died back"
-        return "in bloom" if season == y.blooms else "in fruit" if season == y.fruits else ""
+        return "in bloom" if season == y.blooms else "in fruit" if y.fruits and season == y.fruits else ""
 
     def breeding(self, sid: str, season: str) -> bool:
         w = self.ways.get(sid)
@@ -133,7 +162,10 @@ class Ecology:
         w = self.ways.get(sid)
         if w is None or not w.eats:
             return ""
-        things = [name_plant(self.flora[i]) if k == "plant" else name_animal(self.species[i]) for k, i in w.eats]
+        things = [name_plant(self.flora[i]) if k == "plant" else "what hunters leave" if k == "carrion" else name_animal(self.species[i])
+                  for k, i in w.eats]
+        if w.visits:
+            things.append("the nectar of " + _and([name_plant(self.flora[i]) for i in w.visits]))
         return "It eats " + _and(things) + "."
 
     def uses_text(self, pid: str, people: str = "the peoples here") -> str:
@@ -145,6 +177,8 @@ class Ecology:
     def year_text(self, pid: str) -> str:
         y = self.years[pid]
         back = " It dies back in winter." if y.dies_back else ""
+        if not y.fruits:
+            return f"It blooms in {y.blooms}, but sets no fruit.{back}"
         return f"It blooms in {y.blooms} and fruits in {y.fruits}.{back}"
 
     def ways_text(self, sid: str) -> str:

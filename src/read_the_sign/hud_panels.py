@@ -371,10 +371,20 @@ def avatar_rows(ws, width: int) -> list[Row]:
         rows.append([(f"{label:<11}", "")] + _gauge(v, top, bar) + [(f" {v}/{top}".ljust(8), "b"), (word, "d")])
     rows.append([])
 
+    from . import needs
+
+    if st.needs:  # M31: what this world asks of a body grown for another
+        rows.append(_rule(f"Grown for {st.home.get('world', 'another world')}", width))
+        for line in needs.rows(st):
+            ok = "nothing answers" not in line
+            rows += [[("✓ " if ok else "✗ ", "g" if ok else "Mk"), (w.text, "" if ok else "a")] for w in wrap(line, width - 2)]
+        rows.append([])
+
     rows.append(_rule("Stats", width))
     lost: dict[str, int] = {s: base.stats[s] - now.stats[s] for s in base.stats if now.stats[s] < base.stats[s]}
     rows += stat_rows(base.stats, width, lost)
     why = survival.causes(st)
+    why = why + ([("too heavy", needs.weakened(st))] if needs.weakened(st) else [])
     if why:  # what the amber squares are
         rows.append([("■ ", "a"), ("taken away for now, it comes back:", "d")])
         rows += [[(f"  {w:<11}", "a"), (", ".join(f"{s} {v:+d}" for s, v in t.items()), "d")] for w, t in why]

@@ -15,7 +15,9 @@ def has_room(state: RunState, item: dict) -> bool:
     if item["id"] == "satchel":
         return True  # it makes more room than it takes
     is_food = item["id"] in ("food", "rations")
-    same = [i for i in state.inventory if (i["id"] in ("food", "rations")) == is_food]
+    if item.get("gear"):
+        return True  # M31: worn, not carried
+    same = [i for i in state.inventory if (i["id"] in ("food", "rations")) == is_food and not i.get("gear")]
     return len(same) < (items.FOOD_BAG if is_food else items.capacity(state.inventory))
 
 
@@ -104,15 +106,16 @@ def auto_eat(state: RunState, hungry_at: int = 3) -> list[str]:
             break
         fits = [m for m in meals if m[0] <= room]
         amount, it = max(fits, key=lambda m: m[0]) if fits else min(meals, key=lambda m: m[0])
-        state.food = min(survival.FULL, state.food + amount)
+        got = survival.eat(state, amount, local=it["id"] != "rations")
         if it["id"] == "rations":
             it["uses"] -= 1
             if it["uses"] <= 0:
                 state.inventory.remove(it)
-            out.append(f"On the way you eat some of your rations. {marks.change('food', amount)}")
+            out.append(f"On the way you eat some of your rations. {marks.change('food', got)}")
         else:
             state.inventory.remove(it)
-            out.append(f"On the way you eat the {items.name(it)}. {marks.change('food', amount)}")
+            poor = " Your body gets little from it: its chemistry is not yours." if got < amount else ""
+            out.append(f"On the way you eat the {items.name(it)}.{poor} {marks.change('food', got)}")
     return out
 
 
@@ -197,7 +200,7 @@ class PackScene(Scene):
                 plant = self.flora.get(item.get("plant", ""))
                 if plant is not None and not plant.edible:
                     s.hp -= plant.harm
-                    s.food = min(survival.FULL, s.food + 1)
+                    survival.eat(s, 1)
                     self.write(f"The {item['name'].removeprefix('handful of ')} burn in your throat. You retch and shake for an hour.")
                     s.turn += 1
                     learn_plant(s, plant, safe=False, codex=self.codex)
@@ -208,7 +211,7 @@ class PackScene(Scene):
                         s.hp, s.over = 0, True
                         s.journal.append(f"Poisoned by {plant.look()}.")
                 else:
-                    s.food = min(survival.FULL, s.food + item["food"])
+                    survival.eat(s, item["food"])
                     self.write(f"You eat the {items.name(item)}.")
                     if plant is not None:
                         learn_plant(s, plant, safe=True, codex=self.codex)
@@ -217,7 +220,7 @@ class PackScene(Scene):
                 d = items.BY_ID[item["id"]]
                 n_ = items.amount(item["id"], item["rarity"])
                 if d.id == "rations":
-                    s.food = min(survival.FULL, s.food + n_)
+                    survival.eat(s, n_, local=False)
                     self.write("You eat some of the rations.")
                 elif d.id == "salve":
                     s.hp += n_
@@ -225,6 +228,17 @@ class PackScene(Scene):
 
                     self.write("You rub the salve into your wounds. The pain eases." +
                                (" The fever breaks." if deeds.cure(s) else ""))
+                elif d.id == "cell":  # M31: the piece of gear lowest on charge
+                    from .needs import GEAR
+
+                    gear = [i for i in s.inventory if i.get("gear")]
+                    if gear:
+                        low = min(gear, key=lambda i: i.get("charge", 0) / GEAR[i["id"]][2])
+                        low["charge"] = GEAR[low["id"]][2]
+                        self.write(f"You slot the cell into your {GEAR[low['id']][0]}. It hums back to full.")
+                    else:
+                        item["uses"] += 1
+                        self.write("You have no gear to charge.")
                 elif d.id == "tonic":
                     s.energy = min(survival.FULL, s.energy + n_)
                     self.write("You drink the tonic. It tastes of rust, but you feel awake.")

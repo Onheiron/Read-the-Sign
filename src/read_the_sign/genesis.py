@@ -615,11 +615,9 @@ def plant_look(g: Genesis | None):
     """What a world's plants are like: the colours they wear against their star's light, the shapes their world allows."""
     if g is None:
         return None
-    colours = {"red": ["black", "indigo", "violet", "rust-red"], "orange": ["rust-red", "scarlet", "black", "ochre"],
-               "yellow": ["pale green", "grey-green", "teal", "gold"], "white": ["blue", "silver", "teal", "grey-green"],
-               "blue": ["silver", "bone-white", "copper", "amber"]}[g.star]
-    if "dark" in g.pressures:
-        colours = ["bone-white", "pink", "black", "violet"]
+    from .biology import leaf_colours
+
+    colours = leaf_colours(g)  # M30: what they drink of their star's light decides their colour (biology.py)
     if g.liquid == "methane":
         colours = ["amber", "ochre", "copper", "black"]
     forms = []

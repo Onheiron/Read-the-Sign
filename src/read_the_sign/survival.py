@@ -51,7 +51,11 @@ def effective(state: RunState) -> Character:
     """The character as it is right now, with what the body and the hunger take away."""
     assert state.character is not None
     c = Character.from_dict(state.character)
+    from . import needs
+
     for s, v in penalties(state).items():
+        c.stats[s] = max(1, c.stats[s] + v)
+    for s, v in needs.weakened(state).items():  # M31: the weight of a heavy world, with no exo-frame
         c.stats[s] = max(1, c.stats[s] + v)
     return c
 
@@ -66,9 +70,21 @@ def days_left(state: RunState) -> int:
     return max(0, LIFESPAN - state.turn // 24)
 
 
+def eat(state: RunState, n: int, local: bool = True) -> int:
+    """Eat a meal worth n: a body of another chemistry gets little from the food of this world (needs.py). Returns
+    what it got."""
+    from . import needs
+
+    got = max(1, round(n * needs.digest(state, local))) if n > 0 else 0
+    state.food = min(FULL, state.food + got)
+    return got
+
+
 def drain(state: RunState, hours: int, sleeping: bool = False) -> list[str]:
     """Let hours pass; returns what the body says about it."""
-    out = []
+    from . import needs
+
+    out = needs.tick(state, hours)  # M31: the gear runs down, and what it does not answer hurts
     before_food, before_energy = state.food, state.energy
     state.hunger_clock += hours if not sleeping else hours // 2
     every = state.food_hours or FOOD_HOURS  # a body grown for a dead world lives on little (mysteries.py)
@@ -79,6 +95,8 @@ def drain(state: RunState, hours: int, sleeping: bool = False) -> list[str]:
     state.hp -= starving
     if not sleeping:
         per = energy_hours(state)  # tireless bodies last an hour longer per point, frail ones less
+        if needs.weakened(state):
+            per = max(1, per // 2)  # M31: a world too heavy for the body tires it twice as fast
         state.tired_clock += hours
         lost = state.tired_clock // per
         state.tired_clock %= per

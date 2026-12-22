@@ -221,6 +221,7 @@ class ShipScene(Scene):
                 out.append(Action(label, self._orbit(b)))
             if any(u[0] not in self.profile.unlocks for u in UNLOCKS):
                 out.append(Action("Visit the workshop", lambda: WorkshopScene(self)))
+            out.append(Action("Visit the galactic exchange (gear for bodies on other worlds)", lambda: ShopScene(self)))
             out.append(Action("Leave the ship for now (quit)", self._leave))
             return out
         out.append(Action("Set course for a new planet", self._go(None)))
@@ -570,6 +571,54 @@ class WorkshopScene(Scene):
         return run
 
 
+class ShopScene(Scene):
+    """M31 the galactic exchange: gear for bodies on worlds they were not made for, bought with the ship's credits; it
+    stays in the ship's stores and goes down with the bodies that need it (needs.py)."""
+
+    in_run = False
+
+    def __init__(self, ship: ShipScene) -> None:
+        super().__init__(None, ship.write)  # type: ignore[arg-type]
+        self.ship = ship
+
+    def header(self) -> str:
+        return "== SHIP ==\n[The galactic exchange]"
+
+    def describe(self) -> str:
+        from .needs import CELL_PRICE, GEAR
+
+        p = self.ship.profile
+        lines = [f"Traders from a dozen ships hang their wares in the dock. You have {p.credits} credits."]
+        for gid, (name, _covers, hours, cost, what) in GEAR.items():
+            have = p.gear.get(gid, 0)
+            lines.append(f"  {name} ({cost} credits; {hours}h on a charge{f'; the ship has {have}' if have else ''}): {what}.")
+        cells = p.gear.get("cell", 0)
+        lines.append(f"  spare cell ({CELL_PRICE} credits{f'; the ship has {cells}' if cells else ''}): charges one piece of gear anywhere.")
+        return "\n".join(lines)
+
+    def actions(self) -> list[Action]:
+        from .needs import CELL_PRICE, GEAR
+
+        p = self.ship.profile
+        out = [Action(f"Buy a {name} ({cost} credits)", self._buy(gid, cost))
+               for gid, (name, _c, _h, cost, _w) in GEAR.items() if cost <= p.credits]
+        if CELL_PRICE <= p.credits:
+            out.append(Action(f"Buy a spare cell ({CELL_PRICE} credits)", self._buy("cell", CELL_PRICE)))
+        out.append(Action("Back to the bridge", lambda: self.ship))
+        return out
+
+    def _buy(self, gid: str, cost: int):
+        def run() -> Scene:
+            p = self.ship.profile
+            p.credits -= cost
+            p.gear[gid] = p.gear.get(gid, 0) + 1
+            save_profile(p, self.ship.profile_path)
+            self.write("It is stowed in the ship's stores, for any body that needs it.")
+            return self
+
+        return run
+
+
 class AvatarScene(Scene):
     in_run = False
 
@@ -604,14 +653,30 @@ class AvatarScene(Scene):
         lines.append("Which avatar will you wear?")
         return "\n".join(lines)
 
+    def needs_of(self, a: Avatar) -> list[tuple[str, str, bool]]:
+        """M31: what this body would need down there, and whether the ship has the gear for it."""
+        from . import needs
+
+        return needs.plan(needs.home_for(a), needs.env_of(self.world), self.ship.profile.gear)
+
     def actions(self) -> list[Action]:
-        out = [Action("Grow a new avatar", self._new)]
-        self.wearers: dict[str, Avatar | None] = {"Grow a new avatar": None}
-        for a in [a for a in self.ship.profile.avatars if not a.lost]:
+        from . import needs
+
+        living = [a for a in self.ship.profile.avatars if not a.lost]
+        grow = "Grow a new avatar" if self.world.cultures else "Grow a ship-born body"
+        # M31 (Carlo): where no people lives, the cradle has nobody to grow a body from: you wear one you have
+        out = [Action(grow, self._new)] if self.world.cultures or not living else []
+        self.wearers: dict[str, Avatar | None] = {grow: None} if out else {}
+        for a in living:
             rep = a.reputation.get(self.key, 0)
             known = f", known here ({rep})" if rep else ""
             titles = ", ".join(t["name"] for t in a.tags) or ", ".join(a.titles) or "no titles"
-            label = f"Wear {a.name} ({titles}{known})"
+            plan = self.needs_of(a)
+            missing = [n for n, _g, ok in plan if not ok]
+            fit = "" if not plan else f"; needs {len(plan)} gear, {len(missing)} missing" if missing else "; the ship has its gear"
+            if missing and needs.deadly(missing):
+                fit += f", would last ~{needs.deadly(missing)}h"
+            label = f"Wear {a.name} ({titles}{known}{fit})"
             self.wearers[label] = a
             out.append(Action(label, self._wear(a)))
         out.append(Action("Back to the bridge", lambda: self.ship))
@@ -671,13 +736,28 @@ class AvatarScene(Scene):
         if chosen in self.wearers and pick is None:
             right.append(heading("A new body", rw))
             right += para("The cradle grows a body of one of the peoples below: you choose the people, then one of three "
-                          "bodies. It starts with no titles and no name here.", rw, "d")
+                          "bodies. It starts with no titles and no name here." if self.world.cultures else
+                          "Nobody lives below to grow a body from: the cradle grows a ship-born body, made for the ship's "
+                          "own air, and it will need gear down there.", rw, "d")
         elif pick is not None:
             c = pick.character()
             right.append(heading(pick.name, rw))
             right += para(marks.cap(c.looks()) + ".", rw)
             rep = pick.reputation.get(self.key, 0)
             right += para(f"Landings: {pick.runs}  ·  known on this planet: {rep or 'not at all'}  ·  {pick.bonus_text()}.", rw, "d")
+            from . import needs
+
+            home = needs.home_for(pick)
+            plan = self.needs_of(pick)
+            right += para(f"Grown for {home.get('world', 'another world')}.", rw, "d")
+            if not plan:
+                right += para("Its body can live down there as it is.", rw, "g")
+            for n, gid, ok in plan:
+                right.append([("✓ " if ok else "✗ ", "g" if ok else "Mk"), (marks.cap(needs.NEEDS[n][0]), ""),
+                              (f": {needs.GEAR[gid][0]}" + ("" if ok else f" (not aboard, {needs.GEAR[gid][3]} credits)"), "d")])
+            missing = [n for n, _g, ok in plan if not ok]
+            if missing and needs.deadly(missing):
+                right += para(f"Without the missing gear it would last about {needs.deadly(missing)}h.", rw, "a")
             for t in pick.tags:
                 right.append([("✦ ", "a"), (str(t.get("name", "")), "b")])
             right.append([])
@@ -726,8 +806,14 @@ class AvatarScene(Scene):
         state = self._state()
 
         def created(character: Character) -> None:
+            from . import needs
+
             avatar = self.ship.profile.new_avatar(character)
+            if self.site is not None and self.world.cultures:  # M31: the world it is grown for is the one below
+                avatar.home = f"{self.site.system_seed}:{self.site.planet}:{self.site.heat}"
             state.avatar_id = avatar.id
+            for line in needs.equip(state, needs.home_for(avatar), self.world, self.ship.profile):
+                self.write(line)
             save_profile(self.ship.profile, self.ship.profile_path)
 
         save_run(state, self.ship.run_path)
@@ -748,6 +834,11 @@ class AvatarScene(Scene):
             state.pos = list(self.world.start)
             state.attention = c.attention_max
             state.journal.append(f"Landed on {self.world.name} wearing {avatar.name} again.")
+            from . import needs
+
+            for line in needs.equip(state, needs.home_for(avatar), self.world, self.ship.profile):  # M31: its gear goes down with it
+                self.write(line)
+            save_profile(self.ship.profile, self.ship.profile_path)
             save_run(state, self.ship.run_path)
             return land(state, self.write, self.world)
 
@@ -763,6 +854,11 @@ def after_run(ship: ShipScene, state: RunState) -> Scene:
 
         arc = generate(world, generate_species(world), state.event_seed, state.planet_history).arc
     record_run(ship.profile, state, world, arc)
+    avatar = ship.profile.avatar(state.avatar_id)
+    if avatar is not None and not avatar.lost:  # M31: the gear that came back goes into the stores
+        from . import needs
+
+        needs.stow(state, ship.profile)
     save_profile(ship.profile, ship.profile_path)
     if ship.run_path.exists():
         ship.run_path.unlink()

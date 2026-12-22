@@ -47,6 +47,7 @@ class Avatar:
     tags: list[dict] = field(default_factory=list)  # titles earned by mending problems (titles.Title)
     lost: bool = False  # faded when its days on a planet ran out: never worn again
     standing: dict[str, int] = field(default_factory=dict)  # "planet:people" -> how that people takes this body (deeds.py)
+    home: str = ""  # M31: "system:planet:heat" of the world it was grown for ("": the ship's standard body)
 
     def character(self) -> Character:
         stats = dict(self.stats)
@@ -99,6 +100,7 @@ class Profile:
     lost_bodies: list[str] = field(default_factory=list)  # stats of bodies lost for good: never grown again (Carlo)
     system_seed: int = 0  # the star system the ship sails (M11), made at the first start
     days: float = 0.0  # days spent on planets: the planets move on their orbits meanwhile
+    gear: dict[str, int] = field(default_factory=lambda: {"rebreather": 1, "thermal": 1, "cell": 2})  # M31: the ship's stores (needs.GEAR)
 
     def avatar(self, aid: str | None) -> Avatar | None:
         return next((a for a in self.avatars if a.id == aid), None)
@@ -133,6 +135,7 @@ class Profile:
             lost_bodies=[str(b) for b in data.get("lost_bodies", [])],
             system_seed=int(data.get("system_seed", 0)),
             days=float(data.get("days", 0.0)),
+            **({"gear": {str(k): int(v) for k, v in data["gear"].items()}} if "gear" in data else {}),
         )
 
 
