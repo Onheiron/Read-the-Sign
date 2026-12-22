@@ -1,0 +1,966 @@
+READ THE SIGN
+Planet seed 2246050850397798342, event seed 9636.
+
+== CRADLE ==
+[Above Shaevaeb, on Rouzuechae]
+Your ship hangs in orbit above Shaevaeb, on the planet Rouzuechae.
+Before landing, you must choose a body to wear down there. Nobody lives down there; the cradle offers bodies of its own making, shaped for this world. They come in these kinds:
+- The Hazobqaiz are upright and spare, with fine mottled brown fur and eyes of two colours. They are strangely lucky, steady and long of memory, but short-sighted and timid.
+- The Thaezxov are slender, with long jointed legs, with copper skin ringed with darker bands and a crest that rises when they speak. They are commanding, quick and quick to sense danger, but easily distracted and dull of smell.
+- The Abaiz are deep-chested and sturdy, with fine ochre fur and a deep, slow breath. They are tireless, clever with their hands and sharp of hearing, but forgetful and hot-tempered.
+  1. Take a body of the Hazobqaiz kind
+  2. Take a body of the Thaezxov kind
+  3. Take a body of the Abaiz kind
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[Above Shaevaeb, on Rouzuechae]
+You will wear a body of the Hazobqaiz kind. The cradle grows three; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Hezaiz: blind to danger, timid, touched by luck and heavy-shouldered
+  2. Thevpob: short-sighted, never forgetting a face or a word, calm as deep water and touched by luck
+  3. Aeveb: built like a cart-ox, able to smell rain a day away, timid and touched by luck
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Shaevaeb:
+  Sun: Rapoukhe, golden.
+  A day lasts 25 hours; a year, 9 days. The seasons are moderate.
+  Moons: Baqou (green), Xabou (green), Khoubou (white).
+  Gravity 0.9, close to what you know. The air is thick; the sky is sulphur-yellow.
+
+== MOVE ==
+The lander drops out of orbit toward Shaevaeb.
+You carry a ration pack from the ship. It will not last long.
+Nothing down there can be eaten. The cradle grew this body to live on very little, and the ship packed what rations it could spare, with foil and a charge-pack to work with: make them last.
+The thinking cloud near Shaezazpov speaks, and waits for an answer.
+the thinking cloud near Shaezazpov speaks, and nobody has ever answered it in its own way.
+New goal: Talk with the thinking cloud near Shaezazpov.
+What to put to them: 3 answers to give; nothing you found yet says which.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants. Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more. Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more. Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants. Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  Find something glowing, to listen to the hum of the ruin at night. Word is that you could use the ship's charge-pack the lander carries, or search Shaezazpov for a spent Ancient cell; anything like it will do.
+  Find something soft, to read the stone Ovvebev. Word is that you could use the roll of ship's foil the lander carries; anything like it will do.
+  What does it mean when it draws itself into a column above you? Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? Ways: Watch its weather through a day [Instinct, hard].
+The lander's scanner picks up more:
+  The standing stone Ovvebev to the north has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a sulphur-yellow sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, poor odds]
+  3. Leave it to the autopilot [Luck, good odds]
+  4. Save
+  5. Save and quit
+> 3
+(Luck roll 19: epic success)
+A perfect landing, and the hold opens without a scratch.
+
+== LOOT ==
+[Find: rare]
+You go through the lander's stores before you set out. You find Discovery: the charts mark the ruin of Ebdazab to the southwest (not how far, nor the way), Supply: plain travel rations (+6 food, 2 left) and Supply: plain bitter tonic (+5 energy, 1 left). Take one thing, or nothing.
+  1. Take: [rare] Discovery: the charts mark the ruin of Ebdazab to the southwest (not how far, nor the way)
+  2. Take: [uncommon] Supply: plain travel rations (+6 food, 2 left)
+  3. Take: [uncommon] Supply: plain bitter tonic (+5 energy, 1 left)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+The lander's charts mark the ruin of Ebdazab to the southwest. They say nothing of how far, nor of the way.
+
+== CHOOSE ==
+[Day 1, hour 8 of 25, winter, warm | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 60 days left]
+Done: find something glowing. The ship's charge-pack in your pack will do to listen to the hum of the ruin at night.
+Done: find something soft. The roll of ship's foil in your pack will do to read the stone Ovvebev.
+Wind runs in long waves over the grass around you. Small blue flowers grow low between the stalks. Golden light from Rapoukhe lies over everything. It is winter. Nearby, more grassland stretches to the east and the south, dry savanna spreads to the northeast, and rolling hills rise to the southwest and the northwest. A little further, a snow-capped peak rises to the north, streaked with snow, a wall of mountains stands to the northeast and the west, its ridges sharp against the sky, and a green wall of jungle lies to the south.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (the ruin of Shaezazpov, to the northwest). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (the ruin of Shaezazpov, to the northwest) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, hard].
+  1. ↖ Go to the ruin of Shaezazpov (about 42h)
+  2. ↖ Reach the hills (about 5h)
+  3. ↙ Reach the hills (about 3h)
+  4. ← Climb the mountains (about 14h)
+  5. ↗ Climb the mountains (about 9h)
+  6. ↑ Climb the peak (about 32h)
+  7. ↗ Walk into the savanna (about 3.5h)
+  8. ↓ Enter the jungle (about 7h)
+  9. → Go deeper into the grassland (about 2.5h)
+  10. ↘ Walk on that way (about 6h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 1
+
+== CHOOSE ==
+[The way to the ruin of Shaezazpov]
+How do you go to the ruin of Shaezazpov?
+  1. Rush (about 30h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 42h): as you always do
+  3. Stroll (about 2 days): slower; you rest whenever you can
+  4. Crawl (about 3 days): much slower, but little ever finds you
+  5. Choose another place
+  6. Save
+  7. Save and quit
+> 2
+== MOVE ==
+You set out for the ruin of Shaezazpov (walk).
+    0:00  Northwest, across the hills (3h 19m).
+    3:19  Northwest, across the hills (3h 19m).
+    6:37  Northwest, across the hills (4h 36m).
+   11:13  West, across the hills (3h 15m). You lose sight of anything you know: you are no longer sure where you are. You are getting tired.
+   14:28  West, across the hills (3h 15m).
+   17:43  Northwest, across the hills (4h 36m). You are exhausted. Every step is an effort.
+   22:19  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   32:19  Northwest, across the hills (4h 36m).
+   36:54  Northwest, across the hills (4h 36m).
+   41:30  Northwest, across the hills (4h 36m). You are getting tired.
+   46:06  Northwest, across the savanna (3h 53m).
+   49:59  West, across the savanna (2h 45m). You are exhausted. Every step is an effort.
+   52:44  Spent, you lie down in the open and sleep 10 hours. (10h)
+   62:44  West, across the savanna (2h 45m).
+   65:29  Northwest, across the savanna (3h 53m).
+   69:23  Northwest, across the savanna (3h 53m).
+   73:16  Northwest, across the savanna (3h 53m). You are getting tired. You note a standing stone to the northwest.
+   77:09  Northwest, across the savanna (3h 53m).
+   81:03  Spent, you lie down in the open.
+   87:03  You stop: while you slept, something came. In all, 87h 03m (61h 03m on foot, 26h resting).
+[Day 4, hour 20 of 25, summer, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 57 days left]
+The grass is waist-high and rasps in the hot wind. A trail of trampled grass leads to a lone tree. The golden sun Rapoukhe is setting, and the sulphur-yellow sky burns at the edges. It is summer. Close by, more savanna stretches to the north, the southeast and the west, pale desert stretches to the northeast and the southeast, and wide meadows stretch to the south. Also, a tall carved stone stands to the northwest. A little further, a winding river winds to the southeast.
+
+== SOLVE ==
+[Woken]
+You sleep 6 hours. You wake: something is moving close.
+  1. Stand and fight it off [Courage, poor odds]
+  2. Slip away [Stealth, even odds]
+  3. Lie still and wait [Calm, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Calm roll 7: neutral)
+You drive something off into the dark, and sleep no more that night.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 4, hour 20 of 25, summer, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 57 days left]
+The grass is waist-high and rasps in the hot wind. A trail of trampled grass leads to a lone tree. Close by, more savanna stretches to the north, the southeast and the west, pale desert stretches to the northeast and the southeast, and wide meadows stretch to the south. Also, a tall carved stone stands to the northwest. A little further, a winding river winds to the southeast.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (the ruin of Shaezazpov, to the northwest). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (the ruin of Shaezazpov, to the northwest) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, hard].
+You are not sure where you are: the savanna, somewhere within 10h of where you think.
+  1. ↘ Go back to the grassland (about 36h)
+  2. ↖ Go to the ruin of Shaezazpov (about 44h)
+  3. ↖ Go to the standing stone (about 5h)
+  4. ↘ Go to the Aivez (about 20h)
+  5. ↓ Walk into the grassland (about 3.5h)
+  6. ↗ Walk into the desert (about 2h)
+  7. ↘ Walk into the desert (about 6h)
+  8. ↑ Go deeper into the savanna (about 6h)
+  9. → Walk on that way (about 16h)
+  10. ↙ Walk on that way (about 11h)
+  11. ← Go deeper into the savanna (about 3h)
+  12. ⟲ Look around again (1h, 1 attention, 6 left)
+  13. Open your pack
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 13
+
+[Pack 2/6, food bag 2/6 | fed, rested | Health 16]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - sturdy travel rations (+10 food, 2 left)
+  - roll of ship's foil (insulating 7, waterproof 6, buoyant 6, soft 5, pigmented 4)
+  - ship's charge-pack (flammable 7, sticky 5, dense 4, conductive 4, glowing 4)
+  1. Eat the plain travel rations
+  2. Eat the sturdy travel rations
+  3. Throw away the plain travel rations
+  4. Throw away the sturdy travel rations
+  5. Throw away the roll of ship's foil
+  6. Throw away the ship's charge-pack
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 2/6, food bag 2/6 | fed, rested | Health 16]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - sturdy travel rations (+10 food, 2 left)
+  - roll of ship's foil (insulating 7, waterproof 6, buoyant 6, soft 5, pigmented 4)
+  - ship's charge-pack (flammable 7, sticky 5, dense 4, conductive 4, glowing 4)
+  1. Eat the plain travel rations
+  2. Eat the sturdy travel rations
+  3. Throw away the plain travel rations
+  4. Throw away the sturdy travel rations
+  5. Throw away the roll of ship's foil
+  6. Throw away the ship's charge-pack
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 7
+
+== CHOOSE ==
+[Day 4, hour 20 of 25, summer, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 57 days left]
+The grass is waist-high and rasps in the hot wind. A trail of trampled grass leads to a lone tree. Close by, more savanna stretches to the north, the southeast and the west, pale desert stretches to the northeast and the southeast, and wide meadows stretch to the south. Also, a tall carved stone stands to the northwest. A little further, a winding river winds to the southeast.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (the ruin of Shaezazpov, to the northwest). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (the ruin of Shaezazpov, to the northwest) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, hard].
+You are not sure where you are: the savanna, somewhere within 10h of where you think.
+  1. ↘ Go back to the grassland (about 36h)
+  2. ↖ Go to the ruin of Shaezazpov (about 44h)
+  3. ↖ Go to the standing stone (about 5h)
+  4. ↘ Go to the Aivez (about 20h)
+  5. ↓ Walk into the grassland (about 3.5h)
+  6. ↗ Walk into the desert (about 2h)
+  7. ↘ Walk into the desert (about 6h)
+  8. ↑ Go deeper into the savanna (about 6h)
+  9. → Walk on that way (about 16h)
+  10. ↙ Walk on that way (about 11h)
+  11. ← Go deeper into the savanna (about 3h)
+  12. ⟲ Look around again (1h, 1 attention, 6 left)
+  13. Open your pack
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the ruin of Shaezazpov]
+How do you go to the ruin of Shaezazpov?
+  1. Rush (about 30h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 44h): as you always do
+  3. Stroll (about 2 days): slower; you rest whenever you can
+  4. Crawl (about 3 days): much slower, but little ever finds you
+  5. Choose another place
+  6. Save
+  7. Save and quit
+> 2
+== MOVE ==
+You set out for the ruin of Shaezazpov (walk).
+    0:00  Northwest, across the savanna (2h 48m). You know where you are again: Aizhaz.
+    2:48  Northwest, across the savanna (2h 48m). You lose sight of anything you know: you are no longer sure where you are.
+    5:36  Northwest, across the savanna (2h 48m). You are getting tired.
+    8:24  Northwest, across the savanna (3h 53m).
+   12:17  Spent, you lie down in the open and sleep 9 hours. (9h)
+   21:17  North, across the desert (3h 45m).
+   25:02  Northwest, across the savanna (3h 53m).
+   28:56  Northwest, across the savanna (3h 53m).
+   32:49  North, across the savanna (2h 45m). You are getting tired.
+   35:34  North, across the hills (3h 15m).
+   38:49  North, across the hills (3h 15m). You are exhausted. Every step is an effort.
+   42:04  You stop: something off the path catches your eye. In all, 42h 04m (33h 04m on foot, 9h resting).
+[Day 6, hour 12 of 25, autumn, hot | Hezaiz | Health 16/16 | Attention 6/4 | fed, exhausted | 55 days left]
+You stand on a windy rise between the hills. The sulphur-yellow sky is hidden behind cloud. It is autumn. Close by, dunes spread to the north, the east, the south and the west, dry savanna lies to the northeast, the south and the west, and low green hills rise to the southeast, the southwest and the northwest. Beyond that, the broken walls of a ruin stand to the north, and a maze of dry ravines lies to the northwest.
+
+== SOLVE ==
+[Something off the path]
+Something catches the light a little way off the path.
+  1. Search for it (2h) [Perception, poor odds]
+  2. Leave it
+  3. Save
+  4. Save and quit
+> 2
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 6, hour 12 of 25, autumn, hot | Hezaiz | Health 16/16 | Attention 6/4 | fed, exhausted | 55 days left]
+You stand on a grassy hilltop with a wide view. Close by, dunes spread to the north, the east, the south and the west, dry savanna lies to the northeast, the south and the west, and low green hills rise to the southeast, the southwest and the northwest. Beyond that, the broken walls of a ruin stand to the north, and a maze of dry ravines lies to the northwest.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (the ruin of Shaezazpov, to the north). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (the ruin of Shaezazpov, to the north). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more (the ruin of Shaezazpov, to the north). Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (the ruin of Shaezazpov, to the north) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (the ruin of Shaezazpov, to the north) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (the ruin of Shaezazpov, to the north) Ways: Watch its weather through a day [Instinct, hard].
+You are not sure where you are: the hills, somewhere within 10h of where you think. The last place you were sure of was the stone Aizhaz.
+  1. ↘ Go back to the savanna (about 26h)
+  2. ↑ Go to the ruin of Shaezazpov (about 18h)
+  3. → Walk into the desert (about 10h)
+  4. ↑ Walk into the desert (about 5h)
+  5. ↓ Walk into the savanna (about 1.5h)
+  6. ← Walk into the desert (about 8h)
+  7. ← Walk into the savanna (about 18h)
+  8. ↓ Walk into the desert (about 3.5h)
+  9. ↗ Walk into the savanna (about 4 days)
+  10. ↖ Walk into the badlands (about 8h)
+  11. ↘ Walk to the stone Aizhaz (about 26h)
+  12. ↙ Reach the hills (about 8h)
+  13. ⟲ Look around again (1h, 1 attention, 6 left)
+  14. Open your pack
+  15. Check yourself and your journal
+  16. Save
+  17. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the desert]
+How do you go to the desert?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3.5h): as you always do
+  3. Stroll (about 5h): slower; you rest whenever you can
+  4. Crawl (about 7h): much slower, but little ever finds you
+  5. Choose another place
+  6. Save
+  7. Save and quit
+> 2
+== MOVE ==
+You set out for the desert (walk).
+    0:00  South, across the hills (2h 20m).
+    2:20  Spent, you lie down in the lee of a rock and sleep 10 hours. (10h)
+   12:20  South, across the savanna (1h 59m).
+   14:19  Southeast, across the desert (3h 49m).
+   18:08  You reach the desert. In all, 18h 08m (8h 08m on foot, 10h resting). You had thought it would take about 3.5h.
+[Day 7, hour 5 of 25, autumn, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 54 days left]
+The ground is dry and cracked under your boots. Faint tracks cross the sand and vanish. The golden sun Rapoukhe is rising, and the sulphur-yellow sky burns at the edges. Close by, more desert stretches to the north, the east and the south, tall yellow grass spreads to the south and the west, and a line of hills rises to the northeast and the northwest.
+
+== SOLVE ==
+[Desert]
+What do you do here?
+  1. Work on what you carry
+  2. Look for food
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the roll of ship's foil (4h) [Craft, poor odds]
+  2. Bind the roll of ship's foil with the ship's charge-pack (3h) [Craft, poor odds]
+  3. Save
+  4. Save and quit
+> 2
+(Craft roll 13: neutral)
+You make some roll of ship's foil bound with ship's charge-pack: insulating 7, flammable 7, waterproof 6.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 7, hour 8 of 25, autumn, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 54 days left]
+The ground is dry and cracked under your boots. Faint tracks cross the sand and vanish. Golden light from Rapoukhe lies over everything. Nearby, more desert stretches to the north, the east and the south, dry savanna lies to the south and the west, and rolling hills rise to the northeast and the northwest.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (the ruin of Shaezazpov, to the north). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (the ruin of Shaezazpov, to the north). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more (the ruin of Shaezazpov, to the north). Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (the ruin of Shaezazpov, to the north) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (the ruin of Shaezazpov, to the north) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (the ruin of Shaezazpov, to the north) Ways: Watch its weather through a day [Instinct, hard].
+You are not sure where you are: the desert, somewhere within 12h of where you think. The last place you were sure of was the stone Aizhaz.
+  1. ↑ Go back to the hills (about 20h)
+  2. ↑ Go to the ruin of Shaezazpov (about 14h)
+  3. ↗ Reach the hills (about 2.5h)
+  4. ↖ Reach the hills (about 3h)
+  5. ← Walk into the savanna (about 2.5h)
+  6. ↓ Walk into the savanna (about 3.5h)
+  7. ↘ Walk to the stone Aizhaz (about 9h)
+  8. → Go deeper into the desert (about 10h)
+  9. ↙ Walk on that way (about 4h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the ruin of Shaezazpov]
+How do you go to the ruin of Shaezazpov?
+  1. Rush (about 10h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 14h): as you always do
+  3. Stroll (about 20h): slower; you rest whenever you can
+  4. Crawl (about 26h): much slower, but little ever finds you
+  5. Choose another place
+  6. Save
+  7. Save and quit
+> 2
+== MOVE ==
+You set out for the ruin of Shaezazpov (walk).
+    0:00  Northwest, across the savanna (2h 48m).
+    2:48  North, across the hills (2h 20m). You are getting tired.
+    5:08  North, across the hills (2h 20m).
+    7:29  North, across the desert (2h 42m).
+   10:11  Spent, you lie down in the open and sleep 9 hours. (9h)
+   19:11  North, across the desert (2h 42m).
+   21:53  North, across the desert (2h 42m).
+   24:35  North, past an old ruin (2h 42m). You know where you are again: Shaezazpov.
+   27:17  You reach the ruin of Shaezazpov. In all, 27h 17m (18h 17m on foot, 9h resting). You had thought it would take about 14h.
+[Day 8, hour 10 of 25, autumn, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 53 days left]
+Sand and baked stone surround you. The sulphur-yellow sky is hidden behind cloud. Broken walls rise around you: you stand inside an old ruin. Nearby, more desert spreads to the east, the south and the west, tall yellow grass lies to the north, the east and the southwest, and a line of hills stands to the south and the northwest.
+
+== SOLVE ==
+[Ruin of Shaezazpov]
+What do you do here?
+  1. Talk with the thinking cloud near Shaezazpov
+  2. Search the ruin
+  3. Answer it when the air grows cold and thick around you
+  4. Go down under Shaezazpov
+  5. Work on what you carry
+  6. Look for food
+  7. Save
+  8. Save and quit
+> 6
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 8: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 8, hour 12 of 25, autumn, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 53 days left]
+Sand and baked stone surround you. The golden sun Rapoukhe hangs in a sulphur-yellow sky. Broken walls rise around you: you stand inside an old ruin. Nearby, more desert spreads to the east, the south and the west, tall yellow grass lies to the north, the east and the southwest, and a line of hills stands to the south and the northwest.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (right here). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (right here). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more (right here). Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (right here) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (right here) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (right here) Ways: Watch its weather through a day [Instinct, hard].
+  1. ↓ Go back to the desert (about 18h)
+  2. ↖ Reach the hills (about 4h)
+  3. ↓ Reach the hills (about 8h)
+  4. → Walk into the savanna (about 5h)
+  5. ↑ Walk into the savanna (about 4h)
+  6. ↙ Walk into the savanna (about 20h)
+  7. ↓ Walk to the stone Aizhaz (about 38h)
+  8. ↗ Walk on that way (about 7h)
+  9. ↘ Walk on that way (about 6h)
+  10. ← Go deeper into the desert (about 7h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 12
+
+[Pack 1/6, food bag 2/6 | fed, rested | Health 16]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - sturdy travel rations (+10 food, 2 left)
+  - roll of ship's foil bound with ship's charge-pack (insulating 7, flammable 7, waterproof 6, buoyant 6, soft 5)
+  1. Eat the plain travel rations
+  2. Eat the sturdy travel rations
+  3. Throw away the plain travel rations
+  4. Throw away the sturdy travel rations
+  5. Throw away the roll of ship's foil bound with ship's charge-pack
+  6. Close the pack
+  7. Save
+  8. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 1/6, food bag 1/6 | fed, rested | Health 16]
+In your pack:
+  - sturdy travel rations (+10 food, 2 left)
+  - roll of ship's foil bound with ship's charge-pack (insulating 7, flammable 7, waterproof 6, buoyant 6, soft 5)
+  1. Eat the sturdy travel rations
+  2. Throw away the sturdy travel rations
+  3. Throw away the roll of ship's foil bound with ship's charge-pack
+  4. Close the pack
+  5. Save
+  6. Save and quit
+> 4
+
+== CHOOSE ==
+[Day 8, hour 12 of 25, autumn, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 53 days left]
+Sand and baked stone surround you. Broken walls rise around you: you stand inside an old ruin. Nearby, more desert spreads to the east, the south and the west, dry savanna stretches to the north, the east and the southwest, and a line of hills stands to the south and the northwest.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (right here). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (right here). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more (right here). Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (right here) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (right here) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (right here) Ways: Watch its weather through a day [Instinct, hard].
+  1. ↓ Go back to the desert (about 18h)
+  2. ↖ Reach the hills (about 4h)
+  3. ↓ Reach the hills (about 8h)
+  4. → Walk into the savanna (about 5h)
+  5. ↑ Walk into the savanna (about 4h)
+  6. ↙ Walk into the savanna (about 20h)
+  7. ↓ Walk to the stone Aizhaz (about 38h)
+  8. ↗ Walk on that way (about 7h)
+  9. ↘ Walk on that way (about 6h)
+  10. ← Go deeper into the desert (about 7h)
+  11. ⟲ Look around again (1h, 1 attention, 6 left)
+  12. Open your pack
+  13. Check yourself and your journal
+  14. Save
+  15. Save and quit
+> 9
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 8h): slower; you rest whenever you can
+  4. Crawl (about 11h): much slower, but little ever finds you
+  5. Choose another place
+  6. Save
+  7. Save and quit
+> 3
+== MOVE ==
+You set out for the land to the southeast (stroll).
+    0:00  Southeast, across the desert (4h 58m). You are getting tired.
+    4:58  Spent, you lie down in the open and sleep 7 hours. (7h)
+   11:58  Southeast, across the desert (4h 58m).
+   16:56  You reach the land to the southeast. In all, 16h 56m (9h 56m on foot, 7h resting). You had thought it would take about 8h.
+[Day 9, hour 4 of 25, winter, cool | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 52 days left]
+The sand has turned cold around you. A rain of tiny glass beads patters on the ground. It is a black night, without a moon. It is winter. You can make out nothing further from here.
+
+== SOLVE ==
+[Desert]
+What do you do here?
+  1. Work on what you carry
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[Work on what you carry]
+You lay out what you carry. There is no fire here.
+  1. Make a bedroll from the roll of ship's foil bound with ship's charge-pack (4h) [Craft, poor odds]
+  2. Save
+  3. Save and quit
+> 1
+(Craft roll 9: failure)
+It does not come out right; you put the pieces back in your pack.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 9, hour 8 of 25, winter, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 52 days left]
+Word on the road (day 9): It has fallen quieter. The trouble has grown: its ways are harder now.
+The ground is dry and cracked under your boots. Faint tracks cross the sand and vanish. A rain of tiny glass beads patters on the ground. The golden sun Rapoukhe hangs in a sulphur-yellow sky. Nothing else stands out.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (the ruin of Shaezazpov, to the northwest). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (the ruin of Shaezazpov, to the northwest) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, hard].
+  1. ↖ Go back to the ruin of Shaezazpov by the way you know (6h)
+  2. ↓ Walk to the stone Aizhaz (about 34h)
+  3. ↑ Walk on that way (about 3.5h)
+  4. ↗ Walk on that way (about 8h)
+  5. → Walk on that way (about 4h)
+  6. ↘ Walk on that way (about 8h)
+  7. ↙ Walk on that way (about 7h)
+  8. ← Walk on that way (about 3.5h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Check yourself and your journal
+  12. Save
+  13. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southeast]
+How do you go to the land to the southeast?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 8h): as you always do
+  3. Stroll (about 11h): slower; you rest whenever you can
+  4. Crawl (about 14h): much slower, but little ever finds you
+  5. Choose another place
+  6. Save
+  7. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the southeast (walk).
+    0:00  Southeast, across the desert (3h 49m).
+    3:49  You stop: Followed stops you. In all, 3h 49m.
+[Day 9, hour 12 of 25, winter, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, rested | 52 days left]
+Heat shimmers over the sand around you. Faint tracks cross the sand and vanish. Golden light from Rapoukhe lies over everything. Close by, more desert spreads to the north, the southeast and the west, and low green hills stand to the east and the west. A short walk away, the broken walls of a ruin stand to the northwest, tall yellow grass spreads to the north, and broken badlands spread to the northeast.
+You are getting tired.
+
+== SOLVE ==
+[Followed]
+Steps behind you that stop when you stop. When you look, there is nothing there; the sounds of the land have gone quiet.
+  1. Turn and face it [Courage, poor odds]
+  2. Stand still and wait it out [Calm, even odds]
+  3. Hide and let it pass [Stealth, even odds]
+  4. Save
+  5. Save and quit
+> 3
+(Stealth roll 9: neutral)
+You keep still until the steps go past, and away.
+
+== LOOT ==
+[Find: uncommon]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 9, hour 12 of 25, winter, hot | Hezaiz | Health 16/16 | Attention 6/6 | fed, tired | 52 days left]
+Heat shimmers over the sand around you. Faint tracks cross the sand and vanish. Close by, more desert lies to the north, the southeast and the west, and low green hills loom to the east and the west. A little further, a ruin waits to the northwest, dry savanna spreads to the north, and broken badlands stretch to the northeast.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (the ruin of Shaezazpov, to the northwest). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (the ruin of Shaezazpov, to the northwest) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, hard].
+  1. ↖ Go back to the desert by the way you know (3h)
+  2. ↖ Go to the ruin of Shaezazpov by the way you know (9h)
+  3. → Reach the hills (about 2h)
+  4. ← Reach the hills (about 5h)
+  5. ↑ Walk into the savanna (about 8h)
+  6. ↗ Walk into the badlands (about 14h)
+  7. ↓ Walk to the stone Aizhaz (about 20h)
+  8. ↘ Go deeper into the desert (about 5h)
+  9. ↙ Walk on that way (about 14h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the ruin of Shaezazpov]
+How do you go to the ruin of Shaezazpov?
+  1. Rush (6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (9h): as you always do
+  3. Stroll (12h): slower; you rest whenever you can
+  4. Crawl (16h): much slower, but little ever finds you
+  5. Choose another place
+  6. Save
+  7. Save and quit
+> 2
+== MOVE ==
+You set out for the ruin of Shaezazpov (walk).
+    0:00  Northwest, across the desert (2h 58m).
+    2:58  Northwest, across the desert (2h 58m).
+    5:56  You stop: a trap stops you. In all, 5h 56m.
+[Day 9, hour 18 of 25, winter, warm | Hezaiz | Health 16/16 | Attention 6/6 | fed, tired | 52 days left]
+The ground is dry and cracked under your boots. The golden sun Rapoukhe is setting, and the sulphur-yellow sky burns at the edges. Around you, crumbling stonework stands to the northwest, more desert spreads to the east, the south and the west, and tall yellow grass lies to the north. Also, rolling hills stand to the south and the northwest.
+You are exhausted. Every step is an effort.
+
+== SOLVE ==
+[A trap]
+The grass ahead lies too flat, and a sapling is bent where no wind bends it.
+  1. Look for the trigger [Instinct, poor odds]
+  2. Jump clear of it [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 2
+(Agility roll 6: epic failure)
+Stakes spring up out of the grass. One goes through your leg.
+For a moment the pain is far away, and you watch yourself bleed as if it were someone else.
+(-13 health)
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 9, hour 24 of 25, winter, mild | Hezaiz | Health 3/16 | Attention 6/4 | fed, exhausted | 51 days left]
+The sand has turned cold around you. It is night. The green moon Baqou and the green moon Xabou and the white moon Khoubou are up. Close by, a ruin stands to the northwest.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 3 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (the ruin of Shaezazpov, to the northwest). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Answer it when it draws itself into a column above you, before it says more (the ruin of Shaezazpov, to the northwest). Ways: Pour your water out on the ground [your choice]; Hide your water [your choice]; Drink your water [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (the ruin of Shaezazpov, to the northwest) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (the ruin of Shaezazpov, to the northwest) Ways: Watch its weather through a day [Instinct, hard].
+  1. ↘ Go back to the desert by the way you know (6h)
+  2. ↖ Go to the ruin of Shaezazpov by the way you know (3h)
+  3. ↓ Walk to the stone Aizhaz (about 38h)
+  4. ↑ Walk on that way (about 7h)
+  5. ↗ Walk on that way (about 8h)
+  6. → Walk on that way (about 11h)
+  7. ↙ Walk on that way (about 14h)
+  8. ← Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Check yourself and your journal
+  12. Save
+  13. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the ruin of Shaezazpov]
+How do you go to the ruin of Shaezazpov?
+  1. Rush (2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (3h): as you always do
+  3. Stroll (4h): slower; you rest whenever you can
+  4. Crawl (5h): much slower, but little ever finds you
+  5. Choose another place
+  6. Save
+  7. Save and quit
+> 4
+== MOVE ==
+You set out for the ruin of Shaezazpov (crawl).
+    0:00  Northwest, past an old ruin (5h 21m).
+    5:21  You reach the ruin of Shaezazpov. In all, 5h 21m.
+[Day 10, hour 4 of 25, winter, mild | Hezaiz | Health 3/16 | Attention 6/4 | fed, exhausted | 51 days left]
+The sand has turned cold around you. Broken walls rise around you: you stand inside an old ruin. You can make out nothing further from here.
+
+== SOLVE ==
+[Ruin of Shaezazpov]
+What do you do here?
+  1. Talk with the thinking cloud near Shaezazpov
+  2. Search the ruin
+  3. Answer it when the air grows cold and thick around you
+  4. Go down under Shaezazpov
+  5. Work on what you carry
+  6. Save
+  7. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Talk with the thinking cloud near Shaezazpov]
+The thinking cloud near Shaezazpov speaks, and waits for an answer. It is worse than when you landed. What to put to them: 3 answers to give; nothing you found yet says which.
+  1. Pour your water out on the ground (a choice: a wrong answer and it falls silent for good)
+  2. Hide your water (a choice: a wrong answer and it falls silent for good)
+  3. Drink your water (a choice: a wrong answer and it falls silent for good)
+  4. Leave it for now
+  5. Save
+  6. Save and quit
+> 1
+You pour your water out on the ground. It answers: it has understood you.
+Now you can run for cover at the ruin of Shaezazpov.
+Now you can stand still in the rain at the ruin of Shaezazpov.
+Now you can light a fire against the wet at the ruin of Shaezazpov.
+
+== LOOT ==
+[Find: rare]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 10, hour 5 of 25, winter, mild | Hezaiz | Health 3/16 | Attention 6/4 | fed, exhausted | 51 days left]
+The sand has turned cold around you. Broken walls rise around you: you stand inside an old ruin. You can make out nothing further from here.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 2 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (right here). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (right here). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (right here) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (right here) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (right here) Ways: Watch its weather through a day [Instinct, hard].
+  1. ↘ Go back to the desert by the way you know (3h)
+  2. ↓ Walk to the stone Aizhaz (about 34h)
+  3. ↑ Walk on that way (about 2h)
+  4. ↗ Walk on that way (about 5h)
+  5. → Walk on that way (about 5h)
+  6. ↙ Walk on that way (about 9h)
+  7. ← Walk on that way (about 5h)
+  8. ↖ Walk on that way (about 9h)
+  9. ⟲ Look around again (1h, 1 attention, 6 left)
+  10. Open your pack
+  11. Check yourself and your journal
+  12. Save
+  13. Save and quit
+> 6
+
+== CHOOSE ==
+[The way to the land to the southwest]
+How do you go to the land to the southwest?
+  1. Rush (about 6h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 9h): as you always do
+  3. Stroll (about 12h): slower; you rest whenever you can
+  4. Crawl (about 16h): much slower, but little ever finds you
+  5. Choose another place
+  6. Save
+  7. Save and quit
+> 4
+== MOVE ==
+You set out for the land to the southwest (crawl).
+    0:00  Southwest, across the desert (6h 52m). You lose sight of anything you know: you are no longer sure where you are.
+    6:52  Spent, you lie down in the open and sleep 10 hours. (10h)
+   16:52  Southwest, across the desert (6h 52m).
+   23:45  You reach the land to the southwest. In all, 23h 45m (13h 45m on foot, 10h resting). You had thought it would take about 16h.
+[Day 11, hour 4 of 25, spring, mild | Hezaiz | Health 3/16 | Attention 6/6 | fed, rested | 50 days left]
+The sand has turned cold around you. It is night. The green moon Baqou and the green moon Xabou and the white moon Khoubou are up. It is spring. Close by, more desert stretches to the north, the east, the south and the west, tall yellow grass lies to the southwest, and low green hills loom to the southeast.
+
+== SOLVE ==
+[Desert]
+What do you do here?
+  1. Work on what you carry
+  2. Look for food
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 4: failure)
+You find nothing you dare to eat here.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. There is nothing worth taking.
+  1. Go on
+  2. Save
+  3. Save and quit
+> 1
+
+== CHOOSE ==
+[Day 11, hour 6 of 25, spring, warm | Hezaiz | Health 3/16 | Attention 6/6 | fed, rested | 50 days left]
+The ground is dry and cracked under your boots. The golden sun Rapoukhe is rising, and the sulphur-yellow sky burns at the edges. Around you, more desert stretches to the north, the east, the south and the west, grassland dotted with trees stretches to the southwest, and a line of hills rises to the southeast.
+GOAL: Talk with the thinking cloud near Shaezazpov.
+  What to put to them: 2 answers to give; nothing you found yet says which.
+  Answer it when the air grows cold and thick around you, to hear what the thinking cloud has to say, or to ask the thinking cloud what it wants (the ruin of Shaezazpov, to the northeast). Ways: Light a fire [your choice]; Wave it away [your choice]; Let the cold be, and make no fire [your choice].
+  Answer it when rain begins to fall on you alone, before it says more (the ruin of Shaezazpov, to the northeast). Ways: Run for cover [your choice]; Stand still in the rain [your choice]; Light a fire against the wet [your choice].
+  Learn the word that opens the Ancients' doors, to ask the thinking cloud what it wants (somewhere to the north of the grassland; you do not know where). Ways: Listen to the hum of the ruin at night [Hearing, easy]; Read the stone Ovvebev [Intellect, fair].
+  What does it mean when it draws itself into a column above you? (the ruin of Shaezazpov, to the northeast) Ways: Watch its weather through a day [Instinct, easy].
+  What does it mean when rain begins to fall on you alone? (the ruin of Shaezazpov, to the northeast) Ways: Sit still under it [Calm, fair].
+  What does it mean when the air grows cold and thick around you? (the ruin of Shaezazpov, to the northeast) Ways: Watch its weather through a day [Instinct, hard].
+You are not sure where you are: the desert, somewhere within 2h of where you think. The last place you were sure of was the ruin of Shaezazpov.
+  1. ↗ Go back to the ruin of Shaezazpov (about 6h)
+  2. ↘ Reach the hills (about 10h)
+  3. ↙ Walk into the savanna (about 6h)
+  4. ↘ Walk to the stone Aizhaz (about 2 days)
+  5. ↑ Go deeper into the desert (about 5h)
+  6. → Go deeper into the desert (about 5h)
+  7. ↓ Go deeper into the desert (about 6h)
+  8. ← Go deeper into the desert (about 7h)
+  9. ↖ Walk on that way (about 6h)
+  10. ⟲ Look around again (1h, 1 attention, 6 left)
+  11. Open your pack
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the hills]
+How do you go to the hills?
+  1. Rush (about 7h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 10h): as you always do
+  3. Stroll (about 12h): slower; you rest whenever you can
+  4. Crawl (about 18h): much slower, but little ever finds you
+  5. Choose another place
+  6. Save
+  7. Save and quit
+> 4
+== MOVE ==
+You set out for the hills (crawl).
+    0:00  South, across the desert (4h 52m). You are getting tired.
+    4:52  Southeast, across the hills (5h 57m). You are exhausted. Every step is an effort.
+   10:49  You reach the hills. In all, 10h 49m. You had thought it would take about 18h.
+[Day 11, hour 17 of 25, spring, hot | Hezaiz | Health 3/16 | Attention 6/4 | fed, exhausted | 50 days left]
+You stand on a windy rise between the hills. Golden light from Rapoukhe lies over everything. Nearby, dunes stretch to the north, the southeast and the west, tall yellow grass lies to the northeast, the southeast and the west, and low green hills loom to the north and the east. A short walk away, a ruin waits to the north, and red gullies stretch to the northwest.
+
+== SOLVE ==
+[Hills]
+What do you do here?
+  1. Work on what you carry
+  2. Look for food
+  3. Save
+  4. Save and quit
+> 2
+
+== SOLVE ==
+[Food]
+You look for something to eat.
+  1. Forage along the way (2h) [Smell, even odds]
+  2. Save
+  3. Save and quit
+> 1
+(Smell roll 3: epic failure)
+Something under the leaves bites your hand, and the bite swells and burns.
+(-3 health)
+It is too much. You fall. The last thing you hear is something coming closer, unhurried.
+Your journey on this planet is over.
+DONE saga level 3 closed [] ending None title None over True day 11
+
+=== Encyclopedia at the end of the run ===

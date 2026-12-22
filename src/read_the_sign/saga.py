@@ -297,6 +297,8 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
                 nodes[c].serves.append((n.id, i))
     for n in nodes.values():
         n.purpose = ", or ".join(f"to {marks.uncap(nodes[up].ways[i].text)}" for up, i in n.serves[:2])
+        if any(nodes[up].key[0] in ("say", "lesson") and nodes[up].key[0] == n.key[0] for up, _i in n.serves):  # M28: one line, one lesson, after another
+            n.purpose = "before it says more" if n.key[0] == "say" else "before the next lesson"
         if n.material:
             n.pos = None  # a thing to carry: done wherever you get it
     root = q.whats[q.root]

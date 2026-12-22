@@ -1,0 +1,560 @@
+READ THE SIGN
+Planet seed 2292964190580310945, event seed 7635.
+
+== CRADLE ==
+[Above Ethashi, on Wofeivsa]
+Your ship hangs in orbit above Ethashi, on the planet Wofeivsa.
+Before landing, you must choose a body to wear down there. Three peoples live below:
+- The Etheta are broad and heavy, with skin like river stone and heavy hands. They are strong, keen-eyed and sharp-minded, but easy to overlook and forgetful.
+- The Otthia are tall and thin-boned, with translucent skin and battle-scars worn with pride. They are bold, quick with tongues and clever with their hands, but easily distracted and forgetful.
+- The Sukequk are squat and barrel-bodied, with skin like river stone and still, folded hands. They are steady, tireless and commanding, but easily distracted and forgetful.
+  1. Become one of the Etheta
+  2. Become one of the Otthia
+  3. Become one of the Sukequk
+  4. Save
+  5. Save and quit
+> 1
+
+== CRADLE ==
+[Above Ethashi, on Wofeivsa]
+You will walk among the Etheta. The cradle grows three bodies; every one is different, and none is stronger than another, only shaped otherwise. Which will you wear?
+  1. Tharot: brilliant, forgetful, scatterbrained and heavy-shouldered
+  2. Eshu: built like a cart-ox, tireless, with a deep chest, with eyes that miss nothing and half deaf
+  3. Esath: built like a cart-ox, tireless, with a deep chest, forgetful and deaf to other tongues
+  4. Save
+  5. Save and quit
+> 1
+
+The ship's scanners sweep Ethashi:
+  Sun: Faivi, ember-red.
+  Ukowi, a far amber sun, drifts around the sky once a year: for part of the year it lights the night.
+  A day lasts 20 hours; a year, 32 days. The seasons are moderate.
+  Moons: Iforei (pale), Foubabei (pale), Suwkou (gold).
+  Gravity 1.7, heavy. The air is thick; the sky is rose.
+
+== MOVE ==
+The lander drops out of orbit toward Ethashi.
+You carry a ration pack from the ship. It will not last long.
+The Otthia of Inpin give the great low-slung delver what it wants.
+Oryatton, the elder of Inpin finds you.
+the great low-slung delver, which the Otthia of Inpin call god, takes what it wants from them.
+New goal: Fool the great low-slung delver, god of Inpin.
+What to put to them: nothing you found yet says which.
+GOAL: Fool the great low-slung delver, god of Inpin.
+  What to put to them: nothing you found yet says which.
+  Find how to fool the great low-slung delver, to spring the trick on the great low-slung delver, or to keep your nerve and see the trick through. Ways: Bait it with a glowing grazer tied out at dusk [your choice]; Promise it a tribute it will never get [your choice]; Lure it away in summer, with a call like its own [your choice].
+  Find something strong-smelling, to spring the trick on the great low-slung delver. Word is that you could gather black stone-flower roots in the beach, or gather pink fan-tree veins in the forest; anything like it will do.
+  Win the trust of the Otthia, to keep your nerve and see the trick through. Ways: Speak to the Otthia in their tongue [Tongues, easy]; Help Vipup first [Endurance, fair].
+  Learn the Otthia tongue, to speak to the Otthia in their tongue. Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Vipup for days [Hearing, hard].
+  Clean the poisoned well of Vipup, to help Vipup first. Ways: Teach the folk of Vipup to filter their own water [Empathy, fair]; Burn the pink fan-tree veins out around the well [Vigor, easy].
+  Find something quick to burn, to burn the pink fan-tree veins out around the well. Word is that you could gather pink knot-pine pods in the savanna, or gather bone-white thorn-ball spines in the grassland; anything like it will do.
+  What does the great low-slung delver want above all? Ways: Ask Ipun, the herder of Inpin [Empathy, fair]; Watch the great low-slung delver from cover [Stealth, hard].
+  What has failed against the great low-slung delver before? Ways: Read the old songs of it [Memory, easy]; Ask Oryatton, the elder of Inpin [Presence, hard].
+  What does the great low-slung delver never fall for? Ways: Read the ground round its lair [Perception, hard].
+The lander's scanner picks up more:
+  The village of Vipup to the south has to do with the way on; you do not know how far.
+  The town of Inpin to the southeast has to do with the way on; you do not know how far.
+
+== SOLVE ==
+[Landing]
+The lander shakes under a rose sky. The ground comes up fast. How do you bring it down?
+  1. Pick a clear patch and aim for it [Perception, even odds]
+  2. Fly it down by hand [Agility, even odds]
+  3. Leave it to the autopilot [Luck, even odds]
+  4. Save
+  5. Save and quit
+> 2
+(Agility roll 4: failure)
+A rough landing: the hull groans, a crate splits open, your head hits the frame.
+(-3 health)
+
+== LOOT ==
+[Find: common]
+You go through the lander's stores before you set out. You find Supply: worn healing salve (heals 4 health, 1 left), Discovery: the charts mark the ruin of Ashedu to the east (not how far, nor the way) and Tool: worn bedroll (+2 energy when sleeping outdoors). Take one thing, or nothing.
+  1. Take: [common] Supply: worn healing salve (heals 4 health, 1 left)
+  2. Take: [common] Discovery: the charts mark the ruin of Ashedu to the east (not how far, nor the way)
+  3. Take: [common] Tool: worn bedroll (+2 energy when sleeping outdoors)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the worn healing salve.
+
+== CHOOSE ==
+[Day 1, hour 7 of 20, spring, cool | Tharot | Health 14/17 | Attention 3/3 | fed, rested | 60 days left]
+Thuri flowers cover the ground around you. Between them grow lola bushes. The ember-red sun Faivi and the far sun Ukowi are up in the rose sky, and every shape casts 2 shadows. It is spring. The thuri flowers have opened wide to the light. The air smells of something like cinnamon, and all around there is far-off clicks and chimes. Your limbs feel heavy; every step costs more than it should. A dead pylon leans over the way, its wires on the ground. A burned cart lies on its side; whatever it carried is long gone. Close by, crumbling stonework stands to the west, more thuri flowers spread to the north and the east, and etli moss stretch to the west. A short walk away, a lone blue-grey peak rises to the southwest, streaked with snow, blue-grey mountains loom to the south and the west, their ridges sharp against the sky, and a plain of iteth flowers lies to the west. Also, blue-grey hills rise to the northwest.
+GOAL: Fool the great low-slung delver, god of Inpin.
+  What to put to them: nothing you found yet says which.
+  Find how to fool the great low-slung delver, to spring the trick on the great low-slung delver, or to keep your nerve and see the trick through (somewhere to the northeast; you do not know where). Ways: Bait it with a glowing grazer tied out at dusk [your choice]; Promise it a tribute it will never get [your choice]; Lure it away in summer, with a call like its own [your choice].
+  Find something strong-smelling, to spring the trick on the great low-slung delver. Word is that you could gather black stone-flower roots in the beach, or gather pink fan-tree veins in the forest; anything like it will do.
+  Win the trust of the Otthia, to keep your nerve and see the trick through (somewhere to the south; you do not know where). Ways: Speak to the Otthia in their tongue [Tongues, easy]; Help Vipup first [Endurance, fair].
+  Learn the Otthia tongue, to speak to the Otthia in their tongue (somewhere to the south; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Vipup for days [Hearing, hard].
+  Clean the poisoned well of Vipup, to help Vipup first (somewhere to the south; you do not know where). Ways: Teach the folk of Vipup to filter their own water [Empathy, fair]; Burn the pink fan-tree veins out around the well [Vigor, easy].
+  Find something quick to burn, to burn the pink fan-tree veins out around the well. Word is that you could gather pink knot-pine pods in the savanna, or gather bone-white thorn-ball spines in the grassland; anything like it will do.
+  What does the great low-slung delver want above all? (somewhere to the southeast; you do not know where) Ways: Ask Ipun, the herder of Inpin [Empathy, fair]; Watch the great low-slung delver from cover [Stealth, hard].
+  What has failed against the great low-slung delver before? (somewhere to the southeast; you do not know where) Ways: Read the old songs of it [Memory, easy]; Ask Oryatton, the elder of Inpin [Presence, hard].
+  What does the great low-slung delver never fall for? (somewhere to the northeast; you do not know where) Ways: Read the ground round its lair [Perception, hard].
+  1. ← Go to the ruin (about 5h)
+  2. ↖ Reach the hills (about 9h)
+  3. ↓ Climb the mountains [they look covered in osro lichen] (about 12h)
+  4. ← Climb the mountains [they look covered in osro lichen] (about 11h)
+  5. ↙ Climb the peak [they look covered in oshud moss] (about 14h)
+  6. ← Walk into the iteth flowers (about 5h)
+  7. ↑ Go deeper into the thuri flowers (about 6h)
+  8. ↗ Walk on that way (about 4h)
+  9. → Go deeper into the thuri flowers (about 3.5h)
+  10. ↘ Walk on that way (about 5h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 3h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 4h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 6h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 4h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 7h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 1
+== MOVE ==
+You set out for the land to the northeast (rush).
+    0:00  Northeast, across the grassland (1h 47m).
+    1:47  Northeast, across the grassland (1h 47m).
+    3:34  You reach the land to the northeast. In all, 3h 34m. You had thought it would take about 3h.
+[Day 1, hour 11 of 20, spring, mild | Tharot | Health 14/17 | Attention 3/3 | fed, rested | 60 days left]
+Thuri flowers cover the ground around you. Between them grow diresh bushes. The ember-red sun Faivi is a smear behind the clouds. The thuri flowers are half-open under the grey light. Nearby, more thuri flowers stretch to the east, the south and the west. Beyond that, crumbling stonework waits to the southwest, sheli grass spread to the north, and a plain of sheli grass spreads to the northwest. Also, blue-grey hills loom to the south and the west. Far off, a lone blue-grey peak rises to the southwest.
+
+== SOLVE ==
+[Thuri flowers]
+What do you do here?
+  1. Gather diresh bushes: they could help to burn the pink fan-tree veins out around the well
+  2. Gather thuri flowers
+  3. Save
+  4. Save and quit
+> 1
+
+== SOLVE ==
+[The diresh bushes]
+You look the diresh bushes over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 5: failure)
+The diresh bushes come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Material: diresh bushes spines (flammable 8, cold 8, brittle 5, corrosive 5, bitter 4), Discovery: whether the thuri flowers are safe to eat and Material: thuri flowers caps (warm 8, pigmented 7, sweet 5, toxic 5, bitter 5). Take one thing, or nothing.
+  1. Take: [common] Material: diresh bushes spines (flammable 8, cold 8, brittle 5, corrosive 5, bitter 4) - could help to burn the pink fan-tree veins out around the well
+  2. Take: [common] Discovery: whether the thuri flowers are safe to eat
+  3. Take: [common] Material: thuri flowers caps (warm 8, pigmented 7, sweet 5, toxic 5, bitter 5)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 1
+You take the diresh bushes spines.
+
+== CHOOSE ==
+[Day 1, hour 14 of 20, spring, mild | Tharot | Health 14/17 | Attention 3/3 | fed, rested | 60 days left]
+Done: find something quick to burn. The diresh bushes spines in your pack will do to burn the pink fan-tree veins out around the well.
+Around you, nothing has changed.
+GOAL: Fool the great low-slung delver, god of Inpin.
+  What to put to them: nothing you found yet says which.
+  Find how to fool the great low-slung delver, to spring the trick on the great low-slung delver, or to keep your nerve and see the trick through (somewhere to the northeast of the thuri flowers; you do not know where). Ways: Bait it with a glowing grazer tied out at dusk [your choice]; Promise it a tribute it will never get [your choice]; Lure it away in summer, with a call like its own [your choice].
+  Find something strong-smelling, to spring the trick on the great low-slung delver. Word is that you could gather black stone-flower roots in the beach, or gather pink fan-tree veins in the forest; anything like it will do.
+  Win the trust of the Otthia, to keep your nerve and see the trick through (somewhere to the south of the thuri flowers; you do not know where). Ways: Speak to the Otthia in their tongue [Tongues, easy]; Help Vipup first [Endurance, fair].
+  Learn the Otthia tongue, to speak to the Otthia in their tongue (somewhere to the south of the thuri flowers; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Vipup for days [Hearing, hard].
+  Clean the poisoned well of Vipup, to help Vipup first (somewhere to the south of the thuri flowers; you do not know where). Ways: Teach the folk of Vipup to filter their own water [Empathy, fair]; Burn the pink fan-tree veins out around the well [Vigor, easy].
+  What does the great low-slung delver want above all? (somewhere to the southeast of the thuri flowers; you do not know where) Ways: Ask Ipun, the herder of Inpin [Empathy, fair]; Watch the great low-slung delver from cover [Stealth, hard].
+  What has failed against the great low-slung delver before? (somewhere to the southeast of the thuri flowers; you do not know where) Ways: Read the old songs of it [Memory, easy]; Ask Oryatton, the elder of Inpin [Presence, hard].
+  What does the great low-slung delver never fall for? (somewhere to the northeast of the thuri flowers; you do not know where) Ways: Read the ground round its lair [Perception, hard].
+  1. ↙ Go back to the thuri flowers (about 5h)
+  2. ↙ Go to the ruin (about 10h)
+  3. ← Reach the hills (about 11h)
+  4. ↓ Reach the hills (about 12h)
+  5. ↙ Climb the peak (about 16h)
+  6. ↖ Walk into the sheli grass (about 12h)
+  7. ↑ Walk into the sheli grass (about 6h)
+  8. ↗ Walk on that way (about 3h)
+  9. → Go deeper into the thuri flowers (about 3.5h)
+  10. ↘ Walk on that way (about 4h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 8
+
+== CHOOSE ==
+[The way to the land to the northeast]
+How do you go to the land to the northeast?
+  1. Rush (about 2h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3h): as you always do
+  3. Stroll (about 4h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 4h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 5h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the land to the northeast (walk).
+    0:00  Northeast, across the grassland (2h 33m). You see thuri flowers, shado moss in bloom, diresh bushes in bloom, lola bushes in bloom.
+    2:33  Northeast, across the grassland (2h 33m).
+    5:05  You reach the land to the northeast. In all, 5h 05m. You had thought it would take about 3h.
+[Day 1, hour 19 of 20, spring, cool | Tharot | Health 14/17 | Attention 3/3 | fed, rested | 60 days left]
+You feel your way through thuri flowers in the dark. It is night. The pale moon Foubabei is up. The thuri flowers have folded shut for the night. A dead pylon leans over the way, its wires on the ground. Around you, a plain of sheli grass stretches to the northeast, and more thuri flowers spread to the south and the west. A little further, a stretch of pale, glittering sand spreads to the northeast.
+
+== SOLVE ==
+[Thuri flowers]
+What do you do here?
+  1. Gather thuri flowers
+  2. Save
+  3. Save and quit
+> 1
+
+== SOLVE ==
+[The thuri flowers]
+You look the thuri flowers over: what could they be good for?
+  1. Pick them with care (3h) [Perception, even odds]
+  2. Strip what you can, fast (3h) [Agility, poor odds]
+  3. Save
+  4. Save and quit
+> 1
+(Perception roll 7: failure)
+The thuri flowers come apart in your hands; nothing worth keeping.
+
+== LOOT ==
+[Find: common]
+You look over what the place offers. You find Discovery: whether the thuri flowers are safe to eat, Material: thuri flowers caps (warm 8, pigmented 7, sweet 5, toxic 5, bitter 5) and Food: handful of thuri flowers (+3 food, unknown). Take one thing, or nothing.
+  1. Take: [common] Discovery: whether the thuri flowers are safe to eat
+  2. Take: [common] Material: thuri flowers caps (warm 8, pigmented 7, sweet 5, toxic 5, bitter 5)
+  3. Take: [common] Food: handful of thuri flowers (+3 food, unknown)
+  4. Take nothing
+  5. Save
+  6. Save and quit
+> 2
+You take the thuri flowers caps.
+
+== CHOOSE ==
+[Day 2, hour 2 of 20, spring, cool | Tharot | Health 14/17 | Attention 3/3 | fed, rested | 60 days left]
+Around you, nothing has changed.
+GOAL: Fool the great low-slung delver, god of Inpin.
+  What to put to them: nothing you found yet says which.
+  Find how to fool the great low-slung delver, to spring the trick on the great low-slung delver, or to keep your nerve and see the trick through (somewhere to the northeast of the thuri flowers; you do not know where). Ways: Bait it with a glowing grazer tied out at dusk [your choice]; Promise it a tribute it will never get [your choice]; Lure it away in summer, with a call like its own [your choice].
+  Find something strong-smelling, to spring the trick on the great low-slung delver. Word is that you could gather black stone-flower roots in the beach, or gather pink fan-tree veins in the forest; anything like it will do.
+  Win the trust of the Otthia, to keep your nerve and see the trick through (somewhere to the south of the thuri flowers; you do not know where). Ways: Speak to the Otthia in their tongue [Tongues, easy]; Help Vipup first [Endurance, fair].
+  Learn the Otthia tongue, to speak to the Otthia in their tongue (somewhere to the south of the thuri flowers; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Vipup for days [Hearing, hard].
+  Clean the poisoned well of Vipup, to help Vipup first (somewhere to the south of the thuri flowers; you do not know where). Ways: Teach the folk of Vipup to filter their own water [Empathy, fair]; Burn the pink fan-tree veins out around the well [Vigor, easy].
+  What does the great low-slung delver want above all? (somewhere to the southeast of the thuri flowers; you do not know where) Ways: Ask Ipun, the herder of Inpin [Empathy, fair]; Watch the great low-slung delver from cover [Stealth, hard].
+  What has failed against the great low-slung delver before? (somewhere to the southeast of the thuri flowers; you do not know where) Ways: Read the old songs of it [Memory, easy]; Ask Oryatton, the elder of Inpin [Presence, hard].
+  What does the great low-slung delver never fall for? (somewhere to the northeast of the thuri flowers; you do not know where) Ways: Read the ground round its lair [Perception, hard].
+  1. ↙ Go back to the thuri flowers by the way you know (4h)
+  2. ↗ Walk into the share bushes (about 6h)
+  3. ↑ Walk on that way (about 5h)
+  4. → Walk on that way (about 4h)
+  5. ↘ Walk on that way (about 6h)
+  6. ↓ Go deeper into the thuri flowers (about 3h)
+  7. ← Go deeper into the thuri flowers (about 4h)
+  8. ↖ Walk on that way (about 6h)
+  9. ⟲ Look around again (1h, 1 attention, 3 left)
+  10. Open your pack
+  11. Read your encyclopedia
+  12. Check yourself and your journal
+  13. Save
+  14. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the share bushes]
+How do you go to the share bushes?
+  1. Rush (about 4h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 6h): as you always do
+  3. Stroll (about 7h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 8h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 6h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 10h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 2
+== MOVE ==
+You set out for the share bushes (walk).
+    0:00  Northeast, across the grassland (2h 33m). You lose sight of anything you know: you are no longer sure where you are. You see a floating strider, eshi grass in bloom, sheli grass, diresh bushes in bloom, lola bushes in bloom.
+    2:33  You stop: a uthi stops you. In all, 2h 33m.
+[Day 2, hour 5 of 20, spring, warm | Tharot | Health 14/17 | Attention 3/3 | fed, rested | 60 days left]
+You wade through eshi grass. Between them grow diresh bushes. The ember-red sun Faivi hangs in a rose sky. The eshi grass have opened wide to the light. A burned cart lies on its side; whatever it carried is long gone. Around you, a stretch of pale, glittering sand lies to the east, a stretch of pale, glittering sand stretches to the north, and a plain of sheli grass lies to the north and the west. Beyond that, the blue sea shines to the east, a stretch of pale, glittering sand stretches to the east, and a plain of sheli grass spreads to the north. Also, a broken paved road runs to the southeast. In the distance, a town of the Etheta waits to the southeast, and a plain of shado moss spreads to the east.
+You are getting tired.
+
+== SOLVE ==
+[A uthi]
+A large uthi with black plates stands to the north, and it has seen something move. It is hungry and it is not afraid.
+  1. Fight it
+  2. Slip away through cover [Stealth, even odds]
+  3. Stand tall and make noise [Courage, poor odds]
+  4. Save
+  5. Save and quit
+> 2
+(Stealth roll 7: failure)
+A stone turns under your foot. The uthi has you.
+The uthi lunges at you!
+The uthi hits you.
+(-5 health)
+
+[Fight | Tharot | Health 9/17]
+You face a large uthi. You cannot tell how hurt it is. You are wounded.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, poor odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 1
+You miss.
+The uthi misses.
+
+[Fight | Tharot | Health 9/17]
+You face a large uthi. It looks unhurt. You are wounded.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, poor odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 1
+You miss.
+The uthi misses.
+
+[Fight | Tharot | Health 9/17]
+You face a large uthi. It looks unhurt. You are wounded.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, poor odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 1
+You hit the uthi.
+The uthi hits you.
+
+[Fight | Tharot | Health 3/17]
+You face a large uthi. It looks lightly hurt. You are badly wounded.
+You are badly hurt. Running or driving it off may be wiser than another blow.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, poor odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 4
+You try to run, but it cuts you off. Next time you will know where the gap is.
+The uthi misses.
+
+[Fight | Tharot | Health 3/17]
+You face a large uthi. It looks lightly hurt. You are badly wounded.
+You are badly hurt. Running or driving it off may be wiser than another blow.
+  1. Strike [Agility, even odds]
+  2. Guard and wait for an opening [Calm]
+  3. Drive it off [Courage, poor odds]
+  4. Try to flee [Agility, even odds]
+  5. Save
+  6. Save and quit
+> 4
+You break away and run until it stops following.
+
+== CHOOSE ==
+[Day 2, hour 6 of 20, spring, warm | Tharot | Health 3/17 | Attention 3/3 | fed, tired | 60 days left]
+Around you, nothing has changed.
+GOAL: Fool the great low-slung delver, god of Inpin.
+  What to put to them: nothing you found yet says which.
+  Find how to fool the great low-slung delver, to spring the trick on the great low-slung delver, or to keep your nerve and see the trick through (the desert, to the northeast). Ways: Bait it with a glowing grazer tied out at dusk [your choice]; Promise it a tribute it will never get [your choice]; Lure it away in summer, with a call like its own [your choice].
+  Find something strong-smelling, to spring the trick on the great low-slung delver. Word is that you could gather black stone-flower roots in the beach, or gather pink fan-tree veins in the forest; anything like it will do.
+  Win the trust of the Otthia, to keep your nerve and see the trick through (somewhere to the south of the thuri flowers; you do not know where). Ways: Speak to the Otthia in their tongue [Tongues, easy]; Help Vipup first [Endurance, fair].
+  Learn the Otthia tongue, to speak to the Otthia in their tongue (somewhere to the south of the thuri flowers; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Vipup for days [Hearing, hard].
+  Clean the poisoned well of Vipup, to help Vipup first (somewhere to the south of the thuri flowers; you do not know where). Ways: Teach the folk of Vipup to filter their own water [Empathy, fair]; Burn the pink fan-tree veins out around the well [Vigor, easy].
+  What does the great low-slung delver want above all? (somewhere to the southeast of the thuri flowers; you do not know where) Ways: Ask Ipun, the herder of Inpin [Empathy, fair]; Watch the great low-slung delver from cover [Stealth, hard].
+  What has failed against the great low-slung delver before? (somewhere to the southeast of the thuri flowers; you do not know where) Ways: Read the old songs of it [Memory, easy]; Ask Oryatton, the elder of Inpin [Presence, hard].
+  What does the great low-slung delver never fall for? (the desert, to the northeast) Ways: Read the ground round its lair [Perception, hard].
+You are not sure where you are: the eshi grass, somewhere within 2h of where you think. The last place you were sure of was the thuri flowers (northeast of your lander).
+  1. ↙ Go back to the thuri flowers (about 2h)
+  2. ↗ Go to the desert (about 3.5h)
+  3. ↘ Walk to the town (about 10h)
+  4. ↘ Go to the road (about 8h)
+  5. → Walk into the share bushes (about 2.5h)
+  6. ↑ Walk into the dadit bushes (about 4h)
+  7. ↑ Walk into the sheli grass (about 8h)
+  8. ↓ Walk on that way (about 2.5h)
+  9. ← Walk into the sheli grass (about 2.5h)
+  10. ↖ Walk on that way (about 3.5h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 12
+
+[Pack 3/6, food bag 1/6 | fed, tired | Health 3]
+In your pack:
+  - plain travel rations (+6 food, 2 left)
+  - worn healing salve (heals 4 health, 1 left)
+  - diresh bushes spines (flammable 8, cold 8, brittle 5, corrosive 5, bitter 4)
+  - thuri flowers caps (warm 8, pigmented 7, sweet 5, toxic 5, bitter 5)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Use the worn healing salve
+  3. Throw away the plain travel rations
+  4. Throw away the worn healing salve
+  5. Throw away the diresh bushes spines
+  6. Throw away the thuri flowers caps
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 1
+You eat some of the rations.
+
+[Pack 3/6, food bag 1/6 | fed, tired | Health 3]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - worn healing salve (heals 4 health, 1 left)
+  - diresh bushes spines (flammable 8, cold 8, brittle 5, corrosive 5, bitter 4)
+  - thuri flowers caps (warm 8, pigmented 7, sweet 5, toxic 5, bitter 5)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Use the worn healing salve
+  3. Throw away the plain travel rations
+  4. Throw away the worn healing salve
+  5. Throw away the diresh bushes spines
+  6. Throw away the thuri flowers caps
+  7. Close the pack
+  8. Save
+  9. Save and quit
+> 2
+You rub the salve into your wounds. The pain eases.
+
+[Pack 2/6, food bag 1/6 | fed, tired | Health 7]
+In your pack:
+  - plain travel rations (+6 food, 1 left)
+  - diresh bushes spines (flammable 8, cold 8, brittle 5, corrosive 5, bitter 4)
+  - thuri flowers caps (warm 8, pigmented 7, sweet 5, toxic 5, bitter 5)
+Your purse: an empty purse.
+  1. Eat the plain travel rations
+  2. Throw away the plain travel rations
+  3. Throw away the diresh bushes spines
+  4. Throw away the thuri flowers caps
+  5. Close the pack
+  6. Save
+  7. Save and quit
+> 5
+
+== CHOOSE ==
+[Day 2, hour 6 of 20, spring, warm | Tharot | Health 7/17 | Attention 3/3 | fed, tired | 60 days left]
+Around you, nothing has changed.
+GOAL: Fool the great low-slung delver, god of Inpin.
+  What to put to them: nothing you found yet says which.
+  Find how to fool the great low-slung delver, to spring the trick on the great low-slung delver, or to keep your nerve and see the trick through (the desert, to the northeast). Ways: Bait it with a glowing grazer tied out at dusk [your choice]; Promise it a tribute it will never get [your choice]; Lure it away in summer, with a call like its own [your choice].
+  Find something strong-smelling, to spring the trick on the great low-slung delver. Word is that you could gather black stone-flower roots in the beach, or gather pink fan-tree veins in the forest; anything like it will do.
+  Win the trust of the Otthia, to keep your nerve and see the trick through (somewhere to the south of the thuri flowers; you do not know where). Ways: Speak to the Otthia in their tongue [Tongues, easy]; Help Vipup first [Endurance, fair].
+  Learn the Otthia tongue, to speak to the Otthia in their tongue (somewhere to the south of the thuri flowers; you do not know where). Ways: Puzzle out their signposts against the places you know [Memory, easy]; Listen in the market of Vipup for days [Hearing, hard].
+  Clean the poisoned well of Vipup, to help Vipup first (somewhere to the south of the thuri flowers; you do not know where). Ways: Teach the folk of Vipup to filter their own water [Empathy, fair]; Burn the pink fan-tree veins out around the well [Vigor, easy].
+  What does the great low-slung delver want above all? (somewhere to the southeast of the thuri flowers; you do not know where) Ways: Ask Ipun, the herder of Inpin [Empathy, fair]; Watch the great low-slung delver from cover [Stealth, hard].
+  What has failed against the great low-slung delver before? (somewhere to the southeast of the thuri flowers; you do not know where) Ways: Read the old songs of it [Memory, easy]; Ask Oryatton, the elder of Inpin [Presence, hard].
+  What does the great low-slung delver never fall for? (the desert, to the northeast) Ways: Read the ground round its lair [Perception, hard].
+You are not sure where you are: the eshi grass, somewhere within 2h of where you think. The last place you were sure of was the thuri flowers (northeast of your lander).
+  1. ↙ Go back to the thuri flowers (about 2h)
+  2. ↗ Go to the desert (about 3.5h)
+  3. ↘ Walk to the town (about 10h)
+  4. ↘ Go to the road (about 8h)
+  5. → Walk into the share bushes (about 2.5h)
+  6. ↑ Walk into the dadit bushes (about 4h)
+  7. ↑ Walk into the sheli grass (about 8h)
+  8. ↓ Walk on that way (about 2.5h)
+  9. ← Walk into the sheli grass (about 2.5h)
+  10. ↖ Walk on that way (about 3.5h)
+  11. ⟲ Look around again (1h, 1 attention, 3 left)
+  12. Open your pack
+  13. Read your encyclopedia
+  14. Check yourself and your journal
+  15. Save
+  16. Save and quit
+> 2
+
+== CHOOSE ==
+[The way to the desert]
+How do you go to the desert?
+  1. Rush (about 2.5h): faster, but you tire sooner, notice nothing on the way, and may get lost or hurt
+  2. Walk (about 3.5h): as you always do
+  3. Stroll (about 5h): slower; you pick food as you go, eat to stay fed, and rest whenever you can
+  4. Forage (about 5h): slower; you take one of every plant you pass and eat what you can spare; thorns and sap
+  5. Hunt (about 3.5h): you go after every creature you see: it takes hours, and it can hurt you
+  6. Crawl (about 6h): much slower, but little ever finds you
+  7. Choose another place
+  8. Save
+  9. Save and quit
+> 6
+== MOVE ==
+You set out for the desert (crawl).
+    0:00  North, across the grassland (3h 14m). You see sheli grass, uthsha reeds in bloom, lola bushes in bloom, diresh bushes in bloom.
+    3:14  Northeast, across the desert (6h 52m). You are exhausted. Every step is an effort.
+   10:07  You reach the desert. In all, 10h 07m. You had thought it would take about 6h.
+[Day 2, hour 16 of 20, spring, warm | Tharot | Health 7/17 | Attention 3/3 | fed, exhausted | 59 days left]
+Wind drags pale, glittering sand across the ground, among scattered dadit bushes. It is night, but the far sun Ukowi is up: the land lies in a amber half-light. The dadit bushes are half-open under the grey light. An engine lies on its side by the way, trees growing through it. Close by, sheli grass spread to the north, sheli grass spread to the north and the west, and a plain of eshi grass stretches to the south. A little further, a stretch of pale, glittering sand spreads to the northeast.
+
+== SOLVE ==
+[Desert]
+What do you do here?
+  1. Fool the great low-slung delver, god of Inpin
+  2. Gather dadit bushes
+  3. Find how to fool the great low-slung delver
+  4. Save
+  5. Save and quit
+> 1
+
+== SOLVE ==
+[Your goal: Fool the great low-slung delver, god of Inpin]
+The Otthia of Inpin give the great low-slung delver what it wants. What to put to them: nothing you found yet says which.
+  1. Bait it with a glowing grazer tied out at dusk (a choice: the wrong trick, and it sees through you)
+  2. Promise it a tribute it will never get (a choice: the wrong trick, and it sees through you)
+  3. Lure it away in summer, with a call like its own (a choice: the wrong trick, and it sees through you)
+  4. Leave it for now
+  5. Save
+  6. Save and quit
+> 1
+You bait it with a glowing grazer tied out at dusk. The great low-slung delver sees through it, and turns on the town in its anger.
+Nobody will let you try again.
+
+== THE END ==
+The great low-slung delver saw through your trick, and nobody will let you try again.
+the great low-slung delver sees through it, and its anger is on Inpin.
+Your journey on this planet is over.
+DONE saga level 1 closed [] ending failed title None over True day 2
+
+=== Encyclopedia at the end of the run ===
+* Ase: A small bladder-backed wader with a skin of gas-bags; wary; active by day. Of the floaters: Its kin came out of the seas after the white world; the air is thick enough to swim in, so its kind floats or rows through it.
+* Dadit bushes: Knobbled black husk-bushes; their edges fold up flat at your shadow. Grows in: beach, desert, hills.
+* Diresh bushes: Papery bone-white thorn-balls; their spines are cold as ice. Grows in: grassland, tundra. Seen in bloom in spring.
+* Eshi grass: Brittle black wire-grass; their stems drip a slow, silver water. Grows in: forest, grassland, savanna.
+* Etli moss: Rubbery pink moss-tufts; their pods chime when they knock together. Grows in: grassland, jungle, savanna.
+* Iteth flowers: Knobbled pale green cup-flowers; their fronds pulse slowly, as if breathing. Grows in: savanna, tundra.
+* Lola bushes: Papery blue claw-bushes; their stems change colour as you pass. Grows in: grassland. Seen in bloom in spring.
+* Oshud moss: Hairy pink crust-moss; their leaves drip a slow, silver water. Grows in: badlands, hills, peak.
+* Osro lichen: Velvety violet lichen plates; their pods steam faintly in the cold. Grows in: badlands, hills, mountain.
+* Shado moss: Papery black bubble-moss; their seed-heads pulse slowly, as if breathing. Grows in: grassland, jungle, savanna.
+* Share bushes: Hairy violet thorn-balls; their caps leak a bright, sticky sap. Grows in: beach, desert, hills.
+* Sheli grass: Papery violet filaments; their leaves click softly against each other. Grows in: grassland, savanna, tundra.
+* The air of Ethashi: It smells of something like cinnamon; there is far-off clicks and chimes.
+* Thuri flowers: Slick black cup-flowers; their caps are warm to the touch. Grows in: grassland, jungle.
+* Uthsha reeds: Scaled violet feather-reeds; their veins pulse slowly, as if breathing. Grows in: grassland, hills, swamp.

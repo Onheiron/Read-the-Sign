@@ -1325,7 +1325,8 @@ def challenge(scene, node) -> Encounter:
                 if need.choice and not play.done(need) and not play.closed(need) and \
                         any(math.dist(p, scene.pos) <= 1.5 for p in play.places(need)):
                     offered = True
-                    if need.id not in chosen:
+                    need = _first_choice(play, need, scene)  # M28: a talk is answered line by line, the first one first
+                    if need is not None and need.id not in chosen:
                         chosen.add(need.id)
                         opts += [_decide(scene, play, need, k, w) for k, w in enumerate(need.ways) if not play.way_closed(need, k)]
                 elif need.part and need.id not in chosen and not play.done(need) and not play.closed(need):  # M25: a part of the work done here
@@ -1383,6 +1384,20 @@ def _wait(scene, node, when: str, hours: int) -> Option:
         return EncounterScene(scene.state, scene.write, scene, challenge(scene, node))
 
     return Option(f"Wait here until {timing.until_words(when)} (about {timing.span(hours)})", None, wait)
+
+
+def _first_choice(play, node, scene):
+    """The choice to make first: this one if it can be made now, else the one it waits on."""
+    for _ in range(6):
+        ready = [w for w in node.ways if play.ready(node, w, scene)[0]]
+        if ready:
+            return node
+        nxt = next((play.saga.nodes[c] for w in node.ways for c in w.needs
+                    if play.saga.nodes[c].choice and not play.done(play.saga.nodes[c]) and not play.closed(play.saga.nodes[c])), None)
+        if nxt is None:
+            return None
+        node = nxt
+    return None
 
 
 def _decide(scene, play, node, i: int, way) -> Option:

@@ -117,7 +117,7 @@ def talk_choice(r, kind: str, at, what: str) -> dict:
     for k, (said, rule, right, *wrong) in enumerate(lines_[:3]):
         opts = [{"key": "right", "label": right}, {"key": "w0", "label": wrong[0]}, {"key": "w1", "label": wrong[1]}]
         r.shuffle(opts)
-        lines.append({"text": f"Answer it: {marks.uncap(said)}", "about": said, "options": opts, "real": "right", "said": said})
+        lines.append({"text": f"Answer it when {marks.uncap(said).rstrip('.')}", "about": said, "options": opts, "real": "right", "said": said})
         clues.append({"q": f"What does it mean when {marks.uncap(said).rstrip('.')}?", "a": f"{rule} ({right.lower()}).",
                       "points": f"{k}:right", "fixes": _clue_fixes(q, None, look if k % 2 == 0 else watch, ls if k % 2 == 0 else ws, at)})
     return {"kind": "talk", "text": f"Talk with {what}", "why": f"{marks.cap(what)} speaks in its own way.", "at": at,
@@ -185,8 +185,8 @@ def town(f, t, add, lair) -> None:
         name = f"the great {sp.short()}"
         ways = eco.ways.get(sp.id) if hasattr(eco, "ways") else None
         by = {s_.id: s_ for s_ in f.species}
-        prey = next((by[x].short() for x in getattr(ways, "eats", []) if x in by), None) if ways else None
-        prey = prey or "beast"
+        prey = next((by[x].short() for k_, x in getattr(ways, "eats", []) if k_ == "animal" and x in by), None) if ways else None
+        prey = prey or "grazer"
         season = getattr(ways, "breeds", "") if ways else ""
         tricks = [("bait", f"Bait it with a {prey} tied out at dusk", f"It cannot pass a {prey} on the ground: it forgets everything else."),
                   ("season", f"Lure it away {('in ' + season) if season else 'when it calls for a mate'}, with a call like its own",
