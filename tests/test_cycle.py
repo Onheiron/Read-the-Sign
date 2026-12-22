@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from read_the_sign import clock, cycle, features
+from read_the_sign import clock, cycle, features, survival
 from read_the_sign.fauna import generate_species
 from read_the_sign.scenes import WorldScene, start_scene
 from read_the_sign.state import RunState
@@ -229,14 +229,16 @@ def test_an_epic_failure_can_kill():
     assert all(o.stat for o in cycle.landing(ws).options)  # no safe landing either
 
 
-def test_starving_with_nothing_gained_kills():
+def test_starving_with_nothing_gained_goes_on_weaker():
     ws = land(41, 7)
     ws.state.food = 0
     ws.state.inventory = [i for i in ws.state.inventory if i["id"] not in ("food", "rations")]
     enc = cycle.starving(ws)
     forage = next(o for o in enc.options if o.label.startswith("Forage"))
-    forage.resolve(1)  # found nothing
-    assert ws.state.over and ws.state.hp == 0
+    forage.resolve(1)  # found nothing: M32, you go on and the hunger eats your health hour by hour
+    assert not ws.state.over and ws.state.hp > 0
+    survival.drain(ws.state, 4 * (ws.state.hp + 1))
+    assert ws.state.hp <= 0
 
 
 def test_an_epic_success_foraging_never_eats_poison():

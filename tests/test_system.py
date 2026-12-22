@@ -85,6 +85,8 @@ def test_from_the_bridge_to_a_site_and_back_aboard(tmp_path):
     peopled = next(b for b in ship.system.bodies if b.peoples)
     choose(game, f"Set course for {peopled.name}")
     assert isinstance(game.scene, PlanetScene)
+    crossing = ship.profile.days  # M32: the way there took days of the scout epoch
+    assert crossing >= 2 and ship.profile.at == peopled.index
     body = game.scene.body
     assert "help is needed" in game.scene.describe()
     choose(game, "Land at")
@@ -105,7 +107,7 @@ def test_from_the_bridge_to_a_site_and_back_aboard(tmp_path):
     assert back is ship
     rec = ship.profile.planet(site.seed)
     assert rec is not None and rec.planet == body.ref and rec.visits == 1
-    assert ship.profile.days == 2
+    assert ship.profile.days == crossing + 2 and rec.left == ship.profile.days
     assert AvatarScene(ship, site.seed, site)._state().event_seed != first  # a new adventure at the next landing
 
 
