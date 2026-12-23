@@ -229,6 +229,8 @@ def wound(scene, n: int, cause: str) -> int:
     was = st.hp
     n, spared = forward.spare(scene, n)  # M40: a body still whole is not killed by one blow
     st.hp = max(0, st.hp - n)
+    for line in sim_play.share_wound(scene, n, cause):  # M44: who walks with you is in it too
+        scene.write(line)
     if spared:
         scene.write(spared)
     if getattr(scene, "_ledger", None) is None:
@@ -342,7 +344,8 @@ class EncounterScene(Scene):
         held = [titles.Title.from_dict(t) for t in self.state.titles]
         n, why = titles.bonus(held, o.stat, self.enc.kind, self.state.build_seed, self.enc.people) if held else (0, "")
         m, how = deeds.people_bonus(self.state, self.enc.people)  # what this people thinks of you (deeds.py)
-        return n + m, ", ".join(w for w in (why, how) if w)
+        f, by = sim_play.follower_bonus(self.state, self.enc.kind, o.stat)  # M44: who walks with you
+        return n + m + f, ", ".join(w for w in (why, how, by) if w)
 
     def actions(self) -> list[Action]:
         stats = self.back.character.stats
@@ -1730,7 +1733,12 @@ def hunt(scene, c, name: str) -> Encounter:
         deeds.did(st, "hunted")
         scene.write(f"You bring down the {name}.")
         if not sp.machine:  # M43: one fewer in its herd, and the land's hunters notice
-            sim_play.act(scene, "hunt", species=sp.id, pos=list(scene.pos))
+            feed = sim_play.hungry_town_near(scene, 3)  # M44: a hungry town near comes out to carry it home
+            meat = {"small": 6, "medium": 30, "large": 90}.get(sp.size, 10)
+            sim_play.act(scene, "hunt", species=sp.id, pos=list(scene.pos), feed=feed[0] if feed else "", meat=meat if feed else 0)
+            if feed:
+                scene.write(f"Folk from {feed[1]} come out at the news and carry the {name} home between them: "
+                            "there will be meat in the town tonight.")
         if sp.size != "small":
             gather = biology.scavengers(scene, scene.pos)  # M30: what eats what others kill
             if gather:
@@ -1883,6 +1891,8 @@ def place_encounter(scene) -> Encounter | None:
     lm = scene.world.landmarks.get(scene.pos)
     if lm is not None and lm.kind in ("village", "town"):
         sim_play.arrive(scene)  # M42: a stranger in town is news
+        for line in sim_play.welcome(scene, lm):  # M44: what they have heard of you
+            scene.write(line)
         judged = deeds.trial(scene, lm)  # a people that thinks ill of you (deeds.py)
         if judged is not None:
             return judged
@@ -1923,7 +1933,7 @@ def place_encounter(scene) -> Encounter | None:
         if rite is not None:
             fixed.append(Option(rite.title, None, _step2(scene, rite)))
         market = scene.world.cultures[town_people] if town_people is not None and scene.world.cultures and \
-            (f"banned:{lm.name!s}" not in st.claimed or garb_passes(scene, town_people)) else None  # M27: in their garb
+            (f"banned:{lm.name!s}" not in st.claimed or garb_passes(scene, town_people)) and not sim_play.shunned(scene, lm) else None  # M27: in their garb
         from . import tales
 
         if market is not None and tales.events(scene.world) and f"old-days:{lm.name!s}:{st.turn // 24}" not in st.claimed \
@@ -1939,6 +1949,20 @@ def place_encounter(scene) -> Encounter | None:
                     scene.write(line)
                     scene._note(line)
             fixed.append(Option(f"Ask {hp.name} to show you how to {marks.uncap(hn.ways[hi].text)} (2h)", None, shown))
+        if f"stole:{lm.name!s}:{st.turn // 24}" not in st.claimed and sim_play.on():  # M44: or you could take what you need
+            fixed.append(Option(f"Steal food from the granary of {lm.name} by night", None, _step2(scene, _steal(scene, lm, town_people, "granary"))))
+            if market is not None:
+                extra.append(Option("Lift food from the market stalls", None, _step2(scene, _steal(scene, lm, town_people, "market"))))
+        for comp in sim_play.companions(scene):  # M44: someone who thinks well of you would walk with you
+            def come(_d, comp=comp):
+                st.turn += 1
+                scene.write(sim_play.follow(scene, comp))
+            extra.append(Option(f"Ask {comp.name}, the {comp.job}, to walk with you (1h)", None, come))
+        if st.follower and st.follower.get("town") == sim_play.town_key(scene):
+            def home(_d):
+                st.turn += 1
+                scene.write(sim_play.let_go(scene))
+            fixed.append(Option(f"Let {st.follower['name']} go home (1h)", None, home))
         short = sim_play.need(scene)  # M43: what the living town is short of, and what you could do about it
         gift = _gift(scene, lm, town_people, short)
         if gift is not None:
@@ -2019,6 +2043,9 @@ def place_encounter(scene) -> Encounter | None:
     from . import crafting
 
     crafts = crafting.possible(scene)
+    if not (lm is not None and lm.kind in ("village", "town")):
+        for trader in sim_play.travellers(scene)[:1]:  # M44: a trader of the living world on the road beside you
+            extra.append(Option(f"Rob {trader.name}, a trader on the road", None, _step2(scene, _rob(scene, trader))))
     if crafts:  # your hands are always there: what you carry can always be worked, when it can become something
         fixed.append(Option("Work on what you carry" + (f": you could make something to help {crafts[0].use}" if crafts[0].use else ""),
                             None, _step2(scene, work(scene, crafts))))
@@ -2215,6 +2242,12 @@ def _talk_to(scene, p) -> Callable[[int], None]:
         st = scene.state
         st.turn += ACT_HOURS
         meet(scene, p)
+        regard = sim_play.regard_of(scene, p)  # M44: what they have heard of you
+        if regard <= -40 and d <= 3:
+            scene.write(f"{p.name} has heard what you did, and turns away without a word.")
+            return
+        if regard >= 30:
+            scene.write(f"{p.name} greets you warmly: word of what you did has come before you.")
         if d <= 1:
             scene.write(f"{p.name} hears you out, then turns back to their work." if d else
                         f"{p.name} takes your questions badly, and the whole square watches you go.")
@@ -2226,8 +2259,6 @@ def _talk_to(scene, p) -> Callable[[int], None]:
             scene.write(f"{p.name} looks in your eyes, feels your brow, and brews you something foul. By evening the fever breaks.")
         for line in teach(scene, p):  # what their role sees of the land (ecology.py)
             scene.write(line)
-        from .sim import play as sim_play
-
         for line in sim_play.news(scene, p):  # M42: what they have heard lately, true or not
             scene.write(line)
         play = scene.saga
@@ -2307,7 +2338,7 @@ def _gift(scene, lm, people, short):
         for it in given:
             if it in st.inventory:
                 st.inventory.remove(it)
-        sim_play.act(scene, "give", town=sim_play.town_key(scene), food=round(n * 1.5))
+        sim_play.act(scene, "give", town=sim_play.town_key(scene), food=round(n * 4))  # a helping feeds a house for a meal
         deeds.did(st, "helped", people, scene.world.cultures[people].name if people is not None else "")
         if people is not None:
             deeds.shift(st, people, 1)
@@ -2355,3 +2386,76 @@ def _tend(scene, lm, people, short):
     text = f"The fever is in {short['fever']} of the folk of {lm.name}. Their families keep the doors shut."
     return Encounter(lm.name, text, [Option(label, "Empathy", tend, 2 if herb is not None else -2)], kind="people",
                      people=people, yields=True)
+
+
+def _steal(scene, lm, people, what: str):
+    """M44: take food from a town's granary by night [Stealth] or its stalls [Agility]. Seen, and the town knows it was you."""
+    from . import pack as pack_mod
+
+    st = scene.state
+
+    def go(d: int):
+        st.turn += ACT_HOURS
+        st.claimed.append(f"stole:{lm.name!s}:{st.turn // 24}")
+        n = {0: 0, 1: 0, 2: 4, 3: 6, 4: 10}[d]
+        seen = d <= 2
+        sim_play.act(scene, "steal", town=sim_play.town_key(scene), what=what, n=n * 3, seen=seen)
+        if n:
+            food = {"id": "food", "name": f"{'sack' if n > 6 else 'bundle'} of stolen {'grain' if what == 'granary' else 'food'}",
+                    "food": n, "safe": True, "uses": 1}
+            pack_mod.add_item(st, scene.write, food)
+        if seen:
+            deeds.did(st, "robbed", people, scene.world.cultures[people].name if people is not None else "")
+            deeds.shift(st, people, -1)
+        if d == 4:
+            scene.write("Nobody sees you come and nobody sees you go. In the morning they will count and count again.")
+        elif d == 3:
+            scene.write("You get away with it. A dog barks, and then is quiet.")
+        elif d == 2:
+            scene.write("You get away with it, but a face at a window saw you. By morning the whole town will know.")
+        elif d == 1:
+            scene.write("A shout goes up before you have anything. You run, and they know your face now.")
+        else:
+            scene.write("They catch you at it. They beat you and throw you out of the gate.")
+            wound(scene, 3, "Beaten for a thief.")
+            deeds.shift(st, people, -1)
+            st.claimed.append(f"banned:{lm.name!s}")
+
+    opt = (Option(f"Slip into the granary after dark ({ACT_HOURS}h)", "Stealth", go) if what == "granary" else
+           Option(f"Take what you can while the stallholders look away ({ACT_HOURS}h)", "Agility", go))
+    text = (f"The granary of {lm.name} is a dark shape at the edge of the square. What is in it is all they have."
+            if what == "granary" else f"The stalls of {lm.name} are crowded; nobody watches every basket.")
+    return Encounter(lm.name, text, [opt], kind="people", people=people, yields=True)
+
+
+def _rob(scene, trader):
+    """M44: rob a trader of the living world on the road. They will know your face, and say so in every town."""
+    from . import pack as pack_mod
+
+    st = scene.state
+
+    def go(d: int):
+        st.turn += 1
+        if d <= 1:
+            scene.write(f"{trader.name} is quicker than you thought, and fights like one who has been robbed before.")
+            wound(scene, 3 if d else 6, "Killed robbing a trader.")
+            deeds.did(st, "robbed", trader.people, scene.world.cultures[trader.people].name if scene.world.cultures else "")
+            return
+        got = sim_play.rob(scene, trader)
+        food = sum(int(float(x.split(":")[1])) for x in got.split(",") if x.startswith("food:")) if got else 0
+        coin = sum(int(float(x.split(":")[1])) for x in got.split(",") if x.startswith("coin:")) if got else 0
+        from . import economy
+
+        if coin and scene.world.cultures:
+            economy.add(st, trader.people, coin)
+        if food:
+            pack_mod.add_item(st, scene.write, {"id": "food", "name": "a trader's provisions", "food": min(8, food), "safe": True,
+                                                "uses": 1})
+        deeds.did(st, "robbed", trader.people, scene.world.cultures[trader.people].name if scene.world.cultures else "")
+        deeds.shift(st, trader.people, -1)
+        scene.write(f"You take what {trader.name} carries" + (f": {coin} in coin" if coin else "") + ". "
+                    f"{trader.name} looks at you a long while before going on: they will know your face in every town.")
+
+    return Encounter(f"{trader.name}, on the road", f"{trader.name}, a trader, is on the road beside you, alone, with a laden pack.",
+                     [Option("Take the pack by force (1h)", "Courage", go), Option("Threaten and see (1h)", "Presence", go)],
+                     kind="people", people=trader.people, yields=True)

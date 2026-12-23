@@ -124,3 +124,29 @@ def test_what_you_do_stays_done_when_the_world_is_rebuilt():
     assert b2.herds[herd.id].count == a.herds[herd.id].count
     assert any(e.kind == "stranger gave" for e in b2.events)
     clock.use_planet(None)
+
+
+def test_they_remember_what_you_did():
+    """M44: food given makes friends of who saw it and who hears it; a theft seen makes enemies; a companion is away."""
+    from read_the_sign.sim.engine import YOU
+
+    b, s = seeds("458451:6:0")
+    st = RunState(build_seed=b, site=s, event_seed=8)
+    w = world_for(st)
+    clock.use_planet(w.planet, clock.year_offset(8))
+    sim = Sim(w, [x for x in generate_species(w) if x.id != "machine"], generate_flora(w), 8)
+    sim.run(60)
+    towns = list(sim.towns.values())
+    good, bad = towns[0], towns[-1]
+    sim.act("give", {"town": good.key, "food": 30})
+    sim.act("steal", {"town": bad.key, "what": "granary", "n": 6, "seen": True})
+    sim.run(24 * 6)
+    assert sim.fondness(good) > 0 > sim.fondness(bad)
+    p = next(q for q in sim._townsfolk(good) if q.age > 20)
+    sim.act("follow", {"id": p.id})
+    pos = tuple(p.pos)
+    sim.run(24 * 7)
+    assert p.away and tuple(p.pos) == pos
+    sim.act("leave", {"id": p.id})
+    assert not p.away and p.opinion.get(YOU, 0) >= 0
+    clock.use_planet(None)

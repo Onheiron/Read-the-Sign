@@ -782,7 +782,9 @@ def status(play, scene=None) -> list[str]:
         else:
             out.append(f"{marks.cap(word)} has taken {sum(1 for d in fr.dist.values() if d <= fr.reach(_elapsed(play)))} tiles of land; meet it where it comes next.")
     from . import inquiry, people, strange, timing, works
+    from .sim import quests as sim_quests
 
+    out += sim_quests.status(scene, play)  # M44: where the living world stands on it
     return out + inquiry.board(play, scene) + works.status(play, scene) + timing.status(play, scene) + people.status(play, scene) + strange.status(play, scene)  # M24: suspects, the two stories, the side you took; M25: the work
 
 

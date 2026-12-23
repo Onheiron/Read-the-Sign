@@ -214,3 +214,157 @@ def need(scene) -> dict:
         elif kind == "fever":
             out["fever"] = len(d["sick"])
     return out
+
+
+def hungry_town_near(scene, reach: int):
+    """(key, name) of a town within reach whose granary is short, or None."""
+    if not on() or scene.world.planet is None:
+        return None
+    sim = of(scene)
+    for t in sorted(sim.towns.values(), key=lambda t: math.dist(t.pos, scene.pos)):
+        if math.dist(t.pos, scene.pos) > reach:
+            break
+        if any(k == "hunger" for k, _d in sim.troubles(t)):
+            return t.key, t.name
+    return None
+
+
+# --- M44: what they think of you, and who walks with you --------------------------------------------------------------
+JOB_KINDS = {"hunter": ("wild", "beast", "food"), "gatherer": ("wild", "food"), "herder": ("wild", "beast"),
+             "healer": ("food", "people"), "trader": ("people", "craft"), "crafter": ("craft", "build"),
+             "farmer": ("food",), "keeper": ("lore", "people"), "elder": ("people",)}
+JOB_WORDS = {"hunter": "knows the beasts", "gatherer": "knows what grows", "herder": "knows the herds",
+             "healer": "knows the sick", "trader": "knows the roads and the bargains", "crafter": "has clever hands",
+             "farmer": "knows the land", "keeper": "knows the old ways", "elder": "is listened to"}
+COMES = {"hunter", "gatherer", "herder", "healer", "trader", "crafter", "farmer"}  # who could leave their work to walk with you
+
+
+def regard_of(scene, folk_person) -> float:
+    p = person(scene, folk_person)
+    return scene._sim.regard(p) if p is not None else 0.0
+
+
+def welcome(scene, lm) -> list[str]:
+    """Walking into a town that has heard of you: once a day they take you in, or shut their doors."""
+    if not on() or scene.world.planet is None:
+        return []
+    sim = of(scene)
+    town = sim._town_at(scene.pos)
+    st = scene.state
+    if town is None:
+        return []
+    key = f"welcome:{town.key}:{st.turn // 24}"
+    if key in st.claimed:
+        return []
+    like = sim.fondness(town)
+    if like >= 18:
+        from .. import survival
+
+        st.claimed.append(key)
+        st.food = survival.FULL
+        return [(f"Word of you has come to {lm.name} before you. They take you in like one of their own: a full bowl, "
+                 "a place by the fire, children sent to fetch you water.")]
+    if like <= -30:
+        st.claimed.append(key)
+        st.claimed.append(f"shunned:{town.key}:{st.turn // 24}")
+        return [f"Doors close as you come into {lm.name}. They know what you did; nobody will feed you or sell to you today."]
+    return []
+
+
+def shunned(scene, lm) -> bool:
+    return f"shunned:{lm.pos[0]},{lm.pos[1]}:{scene.state.turn // 24}" in scene.state.claimed
+
+
+def companions(scene) -> list:
+    """Folk of this town who think well enough of you to leave their work and walk with you."""
+    if not on() or scene.world.planet is None or scene.state.follower:
+        return []
+    sim = of(scene)
+    town = sim._town_at(scene.pos)
+    if town is None:
+        return []
+    return sorted((p for p in sim._townsfolk(town) if 18 <= p.age <= 55 and p.job in COMES and not p.sick
+                   and p.health > 60 and sim.regard(p) >= 30), key=lambda p: (-sim.regard(p), p.id))[:2]
+
+
+def follow(scene, p) -> str:
+    sim = of(scene)
+    sim.act("follow", {"id": p.id})
+    scene.state.follower = {"id": p.id, "name": str(p.name), "job": p.job, "town": p.town, "hp": round(p.health), "hours": 0}
+    _save(scene, sim)
+    return (f"{p.name} talks it over with {'his' if p.sex == 'm' else 'her'} house, packs a bag, and falls in beside you. "
+            f"{'He' if p.sex == 'm' else 'She'} {JOB_WORDS.get(p.job, 'knows the land')}.")
+
+
+def let_go(scene) -> str:
+    f = scene.state.follower
+    if not f:
+        return ""
+    sim = of(scene)
+    sim.act("leave", {"id": f["id"], "pos": list(scene.pos)})
+    scene.state.follower = {}
+    _save(scene, sim)
+    return f"{f['name']} goes home to {sim.teller.names.place(f['town'])}, with your thanks and a story to tell."
+
+
+def follower_bonus(st, kind: str, stat) -> tuple[int, str]:
+    f = st.follower
+    if not f or not stat:
+        return 0, ""
+    if kind in JOB_KINDS.get(f["job"], ()):
+        return 2, f"{f['name']} at your side"
+    return 0, ""
+
+
+def share_wound(scene, n: int, cause: str) -> list[str]:
+    """A heavy blow to you may fall on who walks with you too; they can die of it."""
+    st = scene.state
+    f = st.follower
+    if not f or n < 3 or not on():
+        return []
+    from .. import rng
+
+    r = rng.stream(st.event_seed, "follower-hurt", str(st.turn), cause)
+    if r.random() > 0.35:
+        return []
+    hurt = n * 3
+    f["hp"] = f["hp"] - hurt
+    sim = of(scene)
+    sim.act("hurt", {"id": f["id"], "n": hurt})
+    _save(scene, sim)
+    if f["hp"] <= 0:
+        st.follower = {}
+        return [(f"{f['name']} is caught in it too, and does not get up. You carry {f['name']} as far as you can; "
+                 f"the news will reach {sim.teller.names.place(f['town'])} before you do.")]
+    return [f"{f['name']} is hurt in it too, and walks on gritting {'his' if sim.people[f['id']].sex == 'm' else 'her'} teeth."]
+
+
+def follower_trip(scene, hours: float) -> list[str]:
+    """Who walks with you eats from your food: one helping every 8 hours on the way."""
+    st = scene.state
+    f = st.follower
+    if not f:
+        return []
+    f["hours"] = f.get("hours", 0) + hours
+    meals = int(f["hours"] // 8)
+    if not meals:
+        return []
+    f["hours"] -= 8 * meals
+    st.food = max(0, st.food - meals)
+    return [f"{f['name']} shares your food on the way."]
+
+
+def travellers(scene) -> list:
+    """Traders of the living world on the road beside you."""
+    if not on() or scene.world.planet is None:
+        return []
+    sim = of(scene)
+    return [p for p in sim.people.values() if p.alive and not p.away and p.job == "trader" and p.path
+            and math.dist(p.pos, scene.pos) <= 1.5]
+
+
+def rob(scene, p) -> str:
+    sim = of(scene)
+    got = sim.act("rob", {"id": p.id, "pos": list(scene.pos)})
+    _save(scene, sim)
+    return got

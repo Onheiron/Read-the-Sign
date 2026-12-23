@@ -1025,6 +1025,13 @@ class WorldScene(Scene):
             for line in timing.tick(self.saga, self):  # M26: what you began has taken
                 self.write(line)
                 self._note(line)
+            from .sim import quests as sim_quests
+
+            done = sim_quests.settled(self, self.saga) if not self.saga.won() else ""
+            if done:  # M44: the living world says it is over, and you had a hand in it
+                self.write(done)
+                self._note(done)
+                self.state.saga_cleared.append(self.saga.saga.goal)
             if self.saga.won():
                 self.write("")
                 self.write("== THE END ==")
@@ -1839,7 +1846,9 @@ class WorldScene(Scene):
                     st.last_sure = to_name
         else:
             self.write(at(total, f"You stop: {tired or 'something is in the way'}. In all, {hrs}.", "stop"))
-        for line in transport.arrived(self, pace, total - rested) + fluids.arrived(self, pace):  # M21: what carrying you did; M29
+        from .sim import play as sim_play
+
+        for line in sim_play.follower_trip(self, total) + transport.arrived(self, pace, total - rested) + fluids.arrived(self, pace):  # M44, M21, M29
             self.write(line)
         self._predrained = drained
         seen = [v for v in seen_herds.values() if v][:3] + list(seen_plants.values())[:2]
@@ -1887,7 +1896,10 @@ class WorldScene(Scene):
         t = tuple(tile)
         lm = self.world.landmarks.get(t)
         if lm is not None and lm.kind in SETTLEMENTS:
-            banned = f"banned:{lm.name!s}" in self.state.claimed and not people.passes(self, lm.peoples[0] if lm.peoples else lm.culture)
+            from .sim import play as sim_play
+
+            banned = (f"banned:{lm.name!s}" in self.state.claimed and not people.passes(self, lm.peoples[0] if lm.peoples else lm.culture)
+                      or sim_play.shunned(self, lm))  # M44: a town that knows what you did
             return "" if banned else lm.name  # cast out by a trial (deeds.py), unless they take you for one of their own (M27)
         if t in self.world.camps and (not known_only or self.knows_tile(t)):
             return "a camp by the road"

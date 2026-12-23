@@ -48,6 +48,11 @@ def _hour_of(t: int):
     return clock.moment(t)
 
 
+YOU = "you"  # M44: the key of the stranger in everyone's opinions
+FEEL = {"stranger gave": 25, "stranger healed": 30, "stranger fed": 25, "stranger hunted": 2, "stranger stole": -45,
+        "stranger robbed": -55, "came home": 15}
+
+
 class Sim:
     def __init__(self, world, species, flora, seed: int, t0: int = 0) -> None:
         self.world, self.seed, self.t = world, seed, t0
@@ -254,7 +259,32 @@ class Sim:
             self.event("stranger hunted", pos, [], {"species": h.species, "left": h.count}, 2)
             if h.count <= 0:
                 self.event("gone", pos, [], {"species": h.species}, 3)
+            fed = self.towns.get(d.get("feed", ""))
+            if fed is not None and d.get("meat"):  # M44: the town's hunters come out to carry it home
+                fed.granary += d["meat"]
+                self.event("stranger fed", fed.pos, [], {"town": fed.key, "n": d["meat"], "species": h.species}, 3)
             return h.id
+        if kind in ("follow", "leave", "hurt", "rob"):  # one person: walks with you, comes home, is hurt, is robbed by you
+            p = self.people.get(d.get("id", ""))
+            if p is None or not p.alive:
+                return ""
+            if kind == "follow":
+                p.away, p.path, p.doing = True, [], "away"
+            elif kind == "leave":
+                p.away, p.hunger, p.fatigue = False, min(p.hunger, 40.0), min(p.fatigue, 60.0)
+                p.pos = tuple(self.towns[p.town].pos) if p.town in self.towns else pos
+                self.event("came home", p.pos, [p.id], {"town": p.town}, 2)
+            elif kind == "hurt":
+                p.health -= d.get("n", 10)
+                if p.health <= 0:
+                    p.away = False
+                    self._die(p, "with the stranger")
+            else:
+                took = {"coin": p.coin, **{k: v for k, v in p.carry.items()}}
+                p.coin, p.carry = 0, {}
+                self.event("stranger robbed", p.pos, [p.id], {"took": sorted(took)}, 3)
+                return ",".join(f"{k}:{v}" for k, v in took.items() if v)
+            return p.id
         town = self.towns.get(d.get("town", ""))
         if town is None:
             return ""
@@ -270,6 +300,17 @@ class Sim:
             if sick:
                 self.event("stranger healed", town.pos, [p.id for p in sick], {"town": town.key}, 3)
             return ",".join(p.id for p in sick)
+        if kind == "steal":  # M44: you took from their granary or their market; seen or not
+            n = min(d.get("n", 4), town.granary if d.get("what") == "granary" else town.market.get("food", 0))
+            if d.get("what") == "granary":
+                town.granary -= n
+            else:
+                town.market["food"] = town.market.get("food", 0) - n
+            if d.get("seen"):
+                self.event("stranger stole", town.pos, [], {"town": town.key, "what": d.get("what")}, 3)
+            else:
+                self.event("theft", town.pos, [], {"seen": False, "what": "food", "town": town.key}, 2)
+            return str(n)
         if kind == "market":  # food you sold to (+) or bought from (-) the market
             town.market["food"] = max(0, town.market.get("food", 0) + d["food"])
             return town.key
@@ -296,7 +337,7 @@ class Sim:
             for h in list(self.herds.values()):
                 self._herd(h)
         for p in list(self.people.values()):
-            if not p.alive:
+            if not p.alive or p.away:
                 continue
             self._body(p)
             if p.path:
@@ -362,9 +403,22 @@ class Sim:
         d.setdefault("at", list(e.pos))
         d.setdefault("weight", e.weight)
         p.beliefs[key] = Belief(key, d, e.t, self.t, source, hops).__dict__
+        feel = FEEL.get(d["kind"])
+        if feel:  # M44: what they hear of you, they feel about you: most if they saw it, most of all if it was done to them
+            near = 1.0 if hops == 0 else 0.5 if hops == 1 else 0.3
+            p.opinion[YOU] = p.opinion.get(YOU, 0) + feel * near * (1.6 if p.id in d.get("who", [])[:3] else 1)
         if len(p.beliefs) > 40:  # what matters least and is oldest is forgotten
             worst = min(p.beliefs.values(), key=lambda b: (b["data"].get("weight", 1), b["heard"]))
             del p.beliefs[worst["key"]]
+
+    def regard(self, p: Person) -> float:
+        """M44: what this person thinks of you (-100..100)."""
+        return max(-100.0, min(100.0, p.opinion.get(YOU, 0)))
+
+    def fondness(self, town: Town) -> float:
+        """What the grown folk of a town think of you, on the whole."""
+        folk = [p for p in self._townsfolk(town) if p.age > 14]
+        return sum(self.regard(p) for p in folk) / len(folk) if folk else 0.0
 
     def _recent(self, town: Town, kind: str, hours: int) -> list[Event]:
         return [e for e in self.events if e.kind == kind and self.t - e.t <= hours and math.dist(e.pos, town.pos) <= 1.5]

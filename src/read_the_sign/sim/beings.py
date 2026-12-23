@@ -65,6 +65,7 @@ class Person:
     outlaw: bool = False
     named: bool = False  # one of the folk of folk.py (the quest knows them)
     folk_id: str = ""
+    away: bool = False  # M44: walking with the stranger (play.py keeps them fed and hurt with you)
 
 
 @dataclass

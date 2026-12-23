@@ -12,6 +12,8 @@ mouths) is made here (`_famine`).
 
 from __future__ import annotations
 
+import math
+
 from .. import features
 
 _CACHE: dict = {}
@@ -131,3 +133,89 @@ def _famine(questgen, world, probs, town_name: str, d: dict):
                  Fix("Hunt for the town", "Instinct", Act("bring", "meat", pos), [Need("Meat must be filling.", have(("nutritious", 6)))])]
     pr = questgen.Problem(("famine", town_name), f"Feed {town_name} until the harvest", "", 1.0, fixes)
     return questgen._tell(pr, "famine", town.people, place=town_name, P=str(world.cultures[town.people].name))
+
+
+# --- M44: a quest of the living world is done when the world says so ----------------------------------------------------
+GOAL_DAYS = 6  # a granary that holds this many days is a town that will see the harvest
+
+
+def aim(play) -> tuple[str, str, str] | None:
+    """(kind, town name, species) of a quest that grew from the living world, or None."""
+    pr = play.saga.problem
+    if pr is None or not getattr(pr, "sim", False) or pr.key[0] not in ("famine", "fever", "beast"):
+        return None
+    return pr.key[0], str(pr.key[-1]), str(pr.key[1]) if pr.key[0] == "beast" else ""
+
+
+def _town(sim, name: str):
+    return next((t for t in sim.towns.values() if str(t.name) == name), None)
+
+
+def _helped(sim, town, kind: str, species: str) -> bool:
+    """Did you have a hand in it? (a world that mends itself while you look elsewhere wins you nothing)"""
+    want = {"famine": ("give", "hunt", "market"), "fever": ("heal",), "beast": ("hunt",)}[kind]
+    for _t, k, d in sim.acts:
+        if k not in want:
+            continue
+        if kind == "beast" and d.get("species") == species:
+            return True
+        if kind != "beast" and (d.get("town") == town.key or d.get("feed") == town.key):
+            return True
+    return False
+
+
+def state_of(scene, play) -> dict:
+    """Where the living world stands on the quest's trouble now."""
+    from . import play as sim_play
+
+    a = aim(play)
+    if a is None or not sim_play.on():
+        return {}
+    kind, name, species = a
+    sim = sim_play.of(scene)
+    town = _town(sim, name)
+    if town is None:
+        return {}
+    folk = sim._townsfolk(town)
+    out = {"kind": kind, "town": town, "helped": _helped(sim, town, kind, species)}
+    if kind == "famine":
+        out["days"] = round(town.granary / max(1.0, len(folk) * 0.9), 1)
+        out["done"] = out["days"] >= GOAL_DAYS
+    elif kind == "fever":
+        out["sick"] = sum(1 for p in folk if p.sick > 0)
+        out["done"] = out["sick"] == 0
+    else:
+        last = max((e.t for e in sim.events if e.kind in ("attacked", "kill") and e.data.get("species") == species
+                    and math.dist(e.pos, town.pos) <= 5), default=None)
+        out["since"] = None if last is None else (sim.t - last) // 24
+        left = sum(h.count for h in sim.herds.values() if h.wild and h.species == species and math.dist(h.home, town.pos) <= 10)
+        out["left"] = left
+        out["done"] = left == 0 or (out["since"] is None or out["since"] >= 6) and out["helped"]
+    return out
+
+
+def status(scene, play) -> list[str]:
+    """The quest sheet's line of where things stand, as the living world has it."""
+    s = state_of(scene, play) if scene is not None else {}
+    if not s:
+        return []
+    name = s["town"].name
+    if s["kind"] == "famine":
+        return [(f"The granary of {name}: food for about {s['days']:g} days; {GOAL_DAYS} will see them to the harvest. "
+                 "Food given, meat from your hunts, food sold in their market: all of it counts.")]
+    if s["kind"] == "fever":
+        return [f"The fever in {name}: {s['sick']} sick now. Every one you get back on their feet counts."
+                if s["sick"] else f"Nobody in {name} has the fever now."]
+    since = "it has not struck lately" if s["since"] is None else f"it last struck {s['since']} days ago"
+    return [f"The hunter of {name}: {since}; about {s['left']} of its kind left round the town."]
+
+
+def settled(scene, play) -> str:
+    """A line when the living world says the trouble is over and you had a hand in it (then the goal is done)."""
+    s = state_of(scene, play)
+    if not s or not s.get("done") or not s.get("helped"):
+        return ""
+    name = s["town"].name
+    return {"famine": f"The granary of {name} will hold until the harvest now. Nobody there will go hungry this year.",
+            "fever": f"The last of the sick of {name} is up again. The fever has gone out of the town.",
+            "beast": f"Nothing has come for the herds of {name} since you went after it. They let the young out again."}[s["kind"]]
