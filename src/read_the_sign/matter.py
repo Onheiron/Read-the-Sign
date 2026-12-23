@@ -61,10 +61,10 @@ PARTS = {
     "metal": ("plate", 5, 9.0), "grease": ("goo", 0, 0.5),
     # what markets sell (questgen.CRAFT_GIVES, tech.CRAFTS)
     "beads": ("bead", 2, 0.01), "cloth": ("sheet", 4, 0.4), "bone": ("stick", 3, 0.3), "tea": ("grain", 0, 0.1),
-    "tools": ("tool", 3, 1.0), "roots": ("lump", 3, 0.2), "mats": ("sheet", 4, 0.8), "knives": ("tool", 2, 0.2),
+    "tools": ("tool", 3, 1.0), "mats": ("sheet", 4, 0.8), "knives": ("tool", 2, 0.2),
     "blades": ("tool", 3, 0.4), "nets": ("fibre", 4, 0.6), "pots": ("shell", 3, 1.0), "rope": ("fibre", 4, 0.5),
     # made things (crafting.PROCESSES names)
-    "cord": ("fibre", 4, 0.1), "cloth": ("sheet", 4, 0.4), "essence": ("liquid", 0, 0.1), "brew": ("liquid", 0, 0.4),
+    "cord": ("fibre", 4, 0.1), "essence": ("liquid", 0, 0.1), "brew": ("liquid", 0, 0.4),
     "powder": ("grain", 0, 0.05),
 }
 GRIP = {"horn", "stick", "tool"}  # forms you can take in the hand and put your weight behind

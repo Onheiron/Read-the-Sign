@@ -474,9 +474,8 @@ class SagaPlay:
 
     def use_of(self, item: dict) -> str:
         """What a material could do for your quest, in words ("to dig a new well upstream"), or ""."""
-        from .questplay import Play
-
         from . import matter
+        from .questplay import Play
 
         later = ""
         for n in self.open_next() + self.held():
