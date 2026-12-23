@@ -72,10 +72,21 @@ class Sim:
         self.protected: set[str] = set()  # folk ids that must live (play.protect)
         self.acts: list = []  # M43: what you did to this world, [t, kind, data], done again at its hour on every load
         self._done_acts = 0
+        self.defaults()
         self._seed_land()
         self._seed_towns()
         self._seed_people()
         self._settle_in()
+
+    def defaults(self) -> None:
+        """M45: what a site keeps between landings (years.py), also set on a sim kept by an older version."""
+        d = self.__dict__
+        d.setdefault("base", 0)  # the sim's hour at which this landing's turn 0 falls
+        d.setdefault("met", set())  # who saw you in person this landing
+        d.setdefault("faces", {})  # avatar id -> who knows that body's face
+        d.setdefault("walked", {})  # avatar id -> who walked with that body
+        d.setdefault("body", "")  # the avatar down there now
+        d.setdefault("lived", 0)  # days lived, for the years (years.py)
 
     # ---------------------------------------------------------------------------------------------------- the start
     def _seed_land(self) -> None:
@@ -92,89 +103,98 @@ class Sim:
             self.herds[h.id] = Herd(h.id, s.id, n, h.home, h.home)
 
     def _seed_towns(self) -> None:
+        for lm in sorted(self.world.landmarks.values(), key=lambda x: x.pos):
+            if lm.kind in ("village", "town"):
+                self._make_town(lm)
+
+    def _make_town(self, lm) -> Town:
         from ..flora import growing
 
         w = self.world
-        for lm in sorted(w.landmarks.values(), key=lambda x: x.pos):
-            if lm.kind not in ("village", "town"):
-                continue
-            key = f"{lm.pos[0]},{lm.pos[1]}"
-            people = lm.peoples[0] if lm.peoples else (lm.culture or 0)
-            c = w.cultures[people] if w.cultures else None
-            near = [p for dx in range(-2, 3) for dy in range(-2, 3) if w.inside(lm.pos[0] + dx, lm.pos[1] + dy)
-                    for p in growing(w, self.flora, (lm.pos[0] + dx, lm.pos[1] + dy)) if p.edible]
-            low = [p for p in near if p.layer in ("ground", "shrub")] or near  # fields are sown with what grows low
-            crop = max(low, key=lambda p: (p.food, p.id)).id if low else ""
-            t = Town(key, str(lm.name), lm.kind, lm.pos, people, crop=crop, craft=c.craft if c else "")
-            self.towns[key] = t
-            tame = sorted((s for s in self.species.values() if s.temperament != "aggressive" and s.size != "small"
-                           and set(s.biomes) & {w.biome_at(*lm.pos)}), key=lambda s: s.id)
-            if tame:
-                s = tame[self.r.randrange(len(tame))]
-                hid = f"kept-{key}"
-                self.herds[hid] = Herd(hid, s.id, self.r.randint(8, 22), lm.pos, lm.pos, wild=False, owner=key)
-                t.herd = hid
+        key = f"{lm.pos[0]},{lm.pos[1]}"
+        people = lm.peoples[0] if lm.peoples else (lm.culture or 0)
+        c = w.cultures[people] if w.cultures else None
+        near = [p for dx in range(-2, 3) for dy in range(-2, 3) if w.inside(lm.pos[0] + dx, lm.pos[1] + dy)
+                for p in growing(w, self.flora, (lm.pos[0] + dx, lm.pos[1] + dy)) if p.edible]
+        low = [p for p in near if p.layer in ("ground", "shrub")] or near  # fields are sown with what grows low
+        crop = max(low, key=lambda p: (p.food, p.id)).id if low else ""
+        t = Town(key, str(lm.name), lm.kind, lm.pos, people, crop=crop, craft=c.craft if c else "")
+        self.towns[key] = t
+        tame = sorted((s for s in self.species.values() if s.temperament != "aggressive" and s.size != "small"
+                       and set(s.biomes) & {w.biome_at(*lm.pos)}), key=lambda s: s.id)
+        if tame:
+            s = tame[self.r.randrange(len(tame))]
+            hid = f"kept-{key}"
+            self.herds[hid] = Herd(hid, s.id, self.r.randint(8, 22), lm.pos, lm.pos, wild=False, owner=key)
+            t.herd = hid
+        return t
 
     def _seed_people(self) -> None:
         from .. import folk
 
-        w = self.world
         named = {}
-        for p in folk.everyone(w):
+        for p in folk.everyone(self.world):
             named.setdefault(f"{p.pos[0]},{p.pos[1]}", []).append(p)
-        n = 0
         for key, town in self.towns.items():
-            lang = w.cultures[town.people].language if w.cultures else None
-            lo, hi = PER_TOWN[town.kind]
-            folks = list(named.get(key, []))
-            for h in range(self.r.randint(lo, hi)):
-                hid = f"{key}/h{h}"
-                house = House(hid, key)
-                self.houses[hid] = house
-                town.houses.append(hid)
-                family = self._family()
-                ids = []
-                for rel, sex, age in family:
-                    n += 1
-                    pid = f"p{n}"
-                    job = "child" if age < 13 else "old" if age > 64 else ""
-                    p = Person(pid, lang.name(self.r, 2, 3) if lang else f"P{n}", sex, age, town.people, key, hid, job,
-                               town.pos)
-                    for trait in ("brave", "greed", "kind", "talk", "pious", "anger", "skill"):
-                        setattr(p, trait, round(min(1, max(0, self.r.gauss(0.5, 0.2))), 2))
-                    if not job and folks and rel in ("head", "partner"):  # the folk of folk.py are real persons here
-                        f = folks.pop(0)
-                        p.name, p.job, p.named, p.folk_id = str(f.name), _job_of(f.role), True, f.id
-                        if f.role == "elder":
-                            p.age = max(p.age, 52)
-                    self.people[pid] = p
-                    house.members.append(pid)
-                    ids.append((rel, pid))
-                self._kin(ids)
-                house.food = 4 + self.r.random() * 8
-            for pid in [m for h in town.houses for m in self.houses[h].members]:
-                p = self.people[pid]
-                if not p.job:
-                    p.job = self._trade(town, p)
-            # how well stocked the town begins: some towns are short (a trouble waiting to happen)
-            mouths = sum(len(self.houses[h].members) for h in town.houses)
-            town.fields = max(1, round(mouths / 6 * self.r.choice([0.6, 0.9, 1.0, 1.1, 1.3])))  # some towns sow too little
-            town.granary = mouths * self.r.choice([1.5, 3, 4, 8, 12, 16, 22])  # some come out of a hard year
-            if self.r.random() < 0.18:  # a fever already in a house when you come (M43: the quest may grow from it)
-                ill = [m for h in town.houses[:1] for m in self.houses[h].members][:2]
-                for pid in ill:
-                    self.people[pid].sick = self.r.randint(4, 8)
-            town.market = {"food": self.r.randint(5, 20), town.craft or "goods": self.r.randint(3, 10), "herbs": self.r.randint(0, 5)}
+            self._people_of(town, list(named.get(key, [])))
         # everyone knows everyone in their town a little
         by_town: dict[str, list[str]] = {}
         for p in self.people.values():
             by_town.setdefault(p.town, []).append(p.id)
         for ids in by_town.values():
-            for a in ids:
-                pa = self.people[a]
-                for b in self.r.sample(ids, min(len(ids), 8)):
-                    if b != a and b not in pa.opinion:
-                        pa.opinion[b] = round(self.r.gauss(10, 25))
+            self._acquainted(ids)
+
+    def _acquainted(self, ids: list[str]) -> None:
+        for a in ids:
+            pa = self.people[a]
+            for b in self.r.sample(ids, min(len(ids), 8)):
+                if b != a and b not in pa.opinion:
+                    pa.opinion[b] = round(self.r.gauss(10, 25))
+
+    def _people_of(self, town: Town, folks: list, fresh: bool = True) -> None:
+        """The households of a town; `folks` are the persons of folk.py who live there (they are among them)."""
+        w = self.world
+        lang = w.cultures[town.people].language if w.cultures else None
+        lo, hi = PER_TOWN[town.kind]
+        for _ in range(self.r.randint(lo, hi)):
+            hid = f"{town.key}/h{len(town.houses)}"
+            while hid in self.houses:
+                hid += "'"
+            house = House(hid, town.key)
+            self.houses[hid] = house
+            town.houses.append(hid)
+            ids = []
+            for rel, sex, age in self._family():
+                n = len(self.people) + 1
+                pid = f"p{n}"
+                job = "child" if age < 13 else "old" if age > 64 else ""
+                p = Person(pid, lang.name(self.r, 2, 3) if lang else f"P{n}", sex, age, town.people, town.key, hid, job,
+                           town.pos)
+                for trait in ("brave", "greed", "kind", "talk", "pious", "anger", "skill"):
+                    setattr(p, trait, round(min(1, max(0, self.r.gauss(0.5, 0.2))), 2))
+                if not job and folks and rel in ("head", "partner"):  # the folk of folk.py are real persons here
+                    f = folks.pop(0)
+                    p.name, p.job, p.named, p.folk_id = str(f.name), _job_of(f.role), True, f.id
+                    if f.role == "elder":
+                        p.age = max(p.age, 52)
+                self.people[pid] = p
+                house.members.append(pid)
+                ids.append((rel, pid))
+            self._kin(ids)
+            house.food = 4 + self.r.random() * 8
+        for pid in [m for h in town.houses for m in self.houses[h].members]:
+            p = self.people[pid]
+            if not p.job:
+                p.job = self._trade(town, p)
+        # how well stocked the town begins: some towns are short (a trouble waiting to happen)
+        mouths = sum(len(self.houses[h].members) for h in town.houses)
+        town.fields = max(1, round(mouths / 6 * self.r.choice([0.6, 0.9, 1.0, 1.1, 1.3])))  # some towns sow too little
+        town.granary = mouths * self.r.choice([1.5, 3, 4, 8, 12, 16, 22])  # some come out of a hard year
+        if fresh and self.r.random() < 0.18:  # a fever already in a house when you come (M43: the quest may grow from it)
+            ill = [m for h in town.houses[:1] for m in self.houses[h].members][:2]
+            for pid in ill:
+                self.people[pid].sick = self.r.randint(4, 8)
+        town.market = {"food": self.r.randint(5, 20), town.craft or "goods": self.r.randint(3, 10), "herbs": self.r.randint(0, 5)}
 
     def _family(self) -> list[tuple[str, str, int]]:
         r = self.r
@@ -227,6 +247,7 @@ class Sim:
 
     # ---------------------------------------------------------------------------------------------------- the clock
     def run(self, until: int) -> None:
+        until += self.base  # the landing's turns, in the site's own hours (M45)
         while self.t < until:
             self._replay()
             self.hour()
@@ -270,6 +291,9 @@ class Sim:
                 return ""
             if kind == "follow":
                 p.away, p.path, p.doing = True, [], "away"
+                self.met.add(p.id)
+                if p.id not in self.walked.setdefault(self.body, []):
+                    self.walked[self.body].append(p.id)
             elif kind == "leave":
                 p.away, p.hunger, p.fatigue = False, min(p.hunger, 40.0), min(p.fatigue, 60.0)
                 p.pos = tuple(self.towns[p.town].pos) if p.town in self.towns else pos
@@ -319,9 +343,9 @@ class Sim:
     def hour(self, quiet: bool = False) -> None:
         from .. import clock
 
-        m = _hour_of(self.t)
+        m = _hour_of(self.t - self.base)
         self.period = m.period
-        new_season = clock.season(self.t, self.seed)
+        new_season = clock.season(self.t - self.base, self.seed)
         if new_season != self.season:
             if self.season:
                 self.event("season", None, [], {"season": new_season, "was": self.season}, 1)
@@ -367,6 +391,9 @@ class Sim:
         for tile, c in list(self.carcasses.items()):
             if self.t - c["t"] > 72:
                 del self.carcasses[tile]
+        from . import years
+
+        years.day(self)
         for p in self.people.values():
             if p.alive:
                 p.grief = max(0, p.grief - 1)
@@ -375,7 +402,7 @@ class Sim:
                     if p.sick == 0:
                         p.sick = -1
                         self.event("recovered", p.pos, [p.id], {}, 1)
-                if self.r.random() < 0.00015 * max(0, p.age - 55) ** 1.5:
+                if self.r.random() < years.old_age(self, p):
                     self._die(p, "age")
         self._births()
         del self.events[:-MEMORY]
@@ -385,9 +412,12 @@ class Sim:
         e = Event(self.t, kind, tuple(pos) if pos else (-1, -1), list(who), dict(data), weight)
         self.events.append(e)
         if weight >= 2 and pos:  # those who saw it remember it
+            mine = kind.startswith("stranger")  # M45: who saw you know your face
             for p in self.people.values():
                 if p.alive and not p.path and math.dist(p.pos, pos) <= 1.5 and p.id not in who[:1]:
                     self._believe(p, e, "")
+                    if mine:
+                        self.met.add(p.id)
             for pid in who:
                 if pid in self.people:
                     self._believe(self.people[pid], e, "")
@@ -455,10 +485,12 @@ class Sim:
             house.members.remove(p.id)
 
     def _births(self) -> None:
+        from . import years
+
         for p in list(self.people.values()):
             if not (p.alive and p.sex == "f" and 18 <= p.age <= 40 and p.hunger < 60):
                 continue
-            if not any(rel == "partner" and self.people[k].alive for k, rel in p.kin.items()) or self.r.random() > 1 / 500:
+            if not any(rel == "partner" and self.people[k].alive for k, rel in p.kin.items()) or self.r.random() > years.births(self):
                 continue
             house = self.houses[p.house]
             n = len(self.people) + 1

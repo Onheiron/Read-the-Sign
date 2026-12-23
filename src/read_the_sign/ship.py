@@ -169,6 +169,9 @@ class ShipScene(Scene):
         self.profile = profile
         self.profile_path = profile_path
         self.run_path = run_path
+        from .sim import store
+
+        store.folder = Path(profile_path).parent  # M45: the sites' living worlds are kept beside the profile
         self.new_seed = new_seed
         self.quit = False
         self.system: System | None = None
@@ -863,6 +866,20 @@ class AvatarScene(Scene):
             state.knowledge += [f"noted:{p}" for p in rec.places]
         return state
 
+    def _alive(self, state: RunState) -> None:
+        """M45: the site's living world, taken up where the last landing left it, has lived through the days since."""
+        from .sim import play as sim_play
+        from .sim import store
+
+        if self.site is None or not sim_play.on():
+            return
+        from .fauna import generate_species
+        from .flora import generate_flora
+
+        news = store.advance(state, self.world, generate_species(self.world), generate_flora(self.world),
+                             self.ship.profile.days, self.ship.run_path)
+        state.planet_news = list(state.planet_news) + [n for n in news if n not in state.planet_news]
+
     def memory(self) -> list[str]:
         """What the ship's log tells at a landing on a site: who came here before and how it ended, what changed here,
         word from the planet's other sites (the same peoples live there), and the charts it keeps."""
@@ -887,6 +904,7 @@ class AvatarScene(Scene):
 
     def _new(self) -> Scene:
         state = self._state()
+        self._alive(state)
 
         def created(character: Character) -> None:
             from . import needs
@@ -909,6 +927,7 @@ class AvatarScene(Scene):
             state.character = c.to_dict()
             state.avatar_id = avatar.id
             state.titles = [dict(t) for t in avatar.tags]
+            self._alive(state)  # M45: after avatar_id, so the folk know this body's face
             state.reputation = avatar.reputation.get(self.key, 0)
             for k, n in avatar.standing.items():  # what each people of the planet remembers of this body (deeds.py)
                 planet, _, p = k.rpartition(":")
@@ -1079,6 +1098,10 @@ def after_run(ship: ShipScene, state: RunState) -> Scene:
 
         arc = generate(world, generate_species(world), state.event_seed, state.planet_history).arc
     record_run(ship.profile, state, world, arc)
+    from .sim import store
+
+    store.keep_site(state, world, ship.profile.days)  # M45: the site's living world goes on without you
+    store.drop(ship.run_path)
     keep_tale(ship.profile, state, world, ship.run_path)
     avatar = ship.profile.avatar(state.avatar_id)
     if avatar is not None and not avatar.lost:  # M31: the gear that came back goes into the stores

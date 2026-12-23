@@ -26,7 +26,6 @@ def of(scene):
     sim = getattr(scene, "_sim", None)
     if sim is None:
         from . import store
-        from .engine import Sim
         from .names import Names
         from .tell import Teller
 
@@ -35,8 +34,9 @@ def of(scene):
         acts = [list(a) for a in mem.get("acts", [])]
         sim = store.load(scene.state, scene.world, species, scene.flora, acts)  # M44: kept beside the save
         if sim is None:
-            sim = Sim(scene.world, species, scene.flora, scene.state.event_seed)
+            sim = store.start(scene.world, species, scene.flora, scene.state.event_seed)  # M45: the site's own, or new
             sim.acts = acts  # M43: what you did, done again at its hour
+        sim.body = scene.state.avatar_id or sim.body
         sim.protected = protect(scene)
         teller = Teller(sim, Names(sim, scene.codex))
         store.live(scene.state, sim)
@@ -49,6 +49,16 @@ def of(scene):
     sim.run(scene.state.turn)
     _known(scene, sim)
     return sim
+
+
+def rename_folk(world, names: dict) -> None:
+    """M45: a place the quests know (folk.py) held now by someone else, its old holder having died between landings."""
+    from .. import folk
+
+    for f in folk.everyone(world):
+        name = names.get(f.id)
+        if name and str(f.name) != name:
+            f.name = marks.Name(name, "folk", f.id)
 
 
 def protect(scene) -> set[str]:
@@ -258,21 +268,50 @@ def welcome(scene, lm) -> list[str]:
     st = scene.state
     if town is None:
         return []
+    out = _faces(sim, town, st)
     key = f"welcome:{town.key}:{st.turn // 24}"
     if key in st.claimed:
-        return []
+        return out
     like = sim.fondness(town)
     if like >= 18:
         from .. import survival
 
         st.claimed.append(key)
         st.food = survival.FULL
-        return [(f"Word of you has come to {lm.name} before you. They take you in like one of their own: a full bowl, "
+        return out + [(f"Word of you has come to {lm.name} before you. They take you in like one of their own: a full bowl, "
                  "a place by the fire, children sent to fetch you water.")]
     if like <= -30:
         st.claimed.append(key)
         st.claimed.append(f"shunned:{town.key}:{st.turn // 24}")
-        return [f"Doors close as you come into {lm.name}. They know what you did; nobody will feed you or sell to you today."]
+        return out + [f"Doors close as you come into {lm.name}. They know what you did; nobody will feed you or sell to you today."]
+    return out
+
+
+def _faces(sim, town, st) -> list[str]:
+    """M45, once a landing per town: those who knew this body on an earlier landing know it again; to the others you are
+    one more stranger from the sky, of the kind they have heard of."""
+    from . import years
+
+    key = f"face:{town.key}"
+    if key in st.claimed:
+        return []
+    st.claimed.append(key)
+    folk = [p for p in sim._townsfolk(town) if p.age > 6]
+    knew = sorted((p for p in folk if years.knows_face(sim, p)), key=lambda p: (-abs(sim.regard(p)), p.id))
+    walked = [p for p in knew if years.walked_before(sim, p)]
+    if walked:
+        p = walked[0]
+        return [f"{p.name} comes running when they see you: you walked together, the last time you came down."]
+    if knew:
+        p = knew[0]
+        how = ("and smiles" if sim.regard(p) >= 10 else "and looks away" if sim.regard(p) <= -10 else "and stares")
+        more = f"; {_count(len(knew) - 1)} more here know you too" if len(knew) > 1 else ""
+        return [f"{p.name} knows your face at once {how}: you have been here before, in this same body{more}."]
+    heard = [p.opinion.get("ship", 0) for p in folk if p.opinion.get("ship")]
+    if heard and abs(sum(heard) / len(folk)) >= 6:
+        good = sum(heard) > 0
+        return ["Nobody here knows your face, but they have heard of strangers who come down from the sky, "
+                + ("and they are glad of one." if good else "and they keep their children close.")]
     return []
 
 
@@ -288,8 +327,18 @@ def companions(scene) -> list:
     town = sim._town_at(scene.pos)
     if town is None:
         return []
-    return sorted((p for p in sim._townsfolk(town) if 18 <= p.age <= 55 and p.job in COMES and not p.sick
-                   and p.health > 60 and sim.regard(p) >= 30), key=lambda p: (-sim.regard(p), p.id))[:2]
+    from . import years
+
+    return sorted((p for p in sim._townsfolk(town) if 18 <= p.age <= 58 and p.job in COMES and not p.sick and p.health > 60
+                   and sim.regard(p) >= (15 if years.walked_before(sim, p) else 30)),
+                  key=lambda p: (not years.walked_before(sim, p), -sim.regard(p), p.id))[:2]
+
+
+def walked_before(scene, p) -> bool:
+    """M45: they walked with this body on an earlier landing."""
+    from . import years
+
+    return years.walked_before(of(scene), p)
 
 
 def follow(scene, p) -> str:
@@ -373,3 +422,7 @@ def rob(scene, p) -> str:
     got = sim.act("rob", {"id": p.id, "pos": list(scene.pos)})
     _save(scene, sim)
     return got
+
+
+def _count(n: int) -> str:
+    return ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] if n <= 10 else str(n)

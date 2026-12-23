@@ -96,6 +96,10 @@ def main() -> None:
             names.append("quest-try")
         if any(w in f.text() for w in ("is telling", "half empty", "tells you:", "says: \"")):  # M42: the living world on screen
             names.append("living")
+        for word, name in (("Tend the sick", "tend"), ("Give food to the granary", "give"), ("to walk with you", "companion"),
+                           ("Steal food", "steal"), ("Rob ", "rob"), ("knows your face", "face")):  # M44, M45
+            if word in f.text():
+                names.append(name)
         for name in names:
             if name not in seen:
                 seen.add(name)

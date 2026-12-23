@@ -31,12 +31,12 @@ def troubles(world, species, event_seed: int) -> dict[str, list]:
     if key not in _CACHE:
         from .. import clock
         from ..flora import generate_flora
-        from .engine import Sim
+        from .store import start
 
         old = (clock._planet, clock._offset)
         clock.use_planet(world.planet, clock.year_offset(event_seed))
         try:
-            sim = Sim(world, [s for s in species if s.id != "machine"], generate_flora(world), event_seed)
+            sim = start(world, [s for s in species if s.id != "machine"], generate_flora(world), event_seed)  # M45
             out = {}
             for t in sim.towns.values():
                 tr = [(k, d) for k, d in sim.troubles(t) if k in ("hunger", "fever", "beast")]

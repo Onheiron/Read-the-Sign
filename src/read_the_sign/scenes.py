@@ -356,6 +356,10 @@ class WorldScene(Scene):
         super().__init__(state, write)
         self.world = world
         clock.use_planet(world.planet, clock.year_offset(state.event_seed))
+        if state.folk_names:  # M45: who holds each place now, the living world having gone on between landings
+            from .sim import play as sim_play
+
+            sim_play.rename_folk(world, state.folk_names)
         self.life = features.enabled("life")
         self.species: dict[str, Species] = {s.id: s for s in generate_species(world)} if self.life else {}
         self.species[MACHINE.id] = MACHINE

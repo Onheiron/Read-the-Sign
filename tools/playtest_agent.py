@@ -232,8 +232,22 @@ if os.environ.get("PLAYTEST_GEAR"):  # M31: a ship-born body with the ship's sto
 else:
     from read_the_sign import needs
     st.locker = needs.LOCKER  # M32: the lander's locker
-g=Game(st,pathlib.Path(tempfile.gettempdir()) / os.environ.get("PLAYTEST_SAVE", "playtest_agent.json"),read=read,write=out.append,scene=start_scene(st,out.append))
+_save=pathlib.Path(tempfile.gettempdir()) / os.environ.get("PLAYTEST_SAVE", "playtest_agent.json")
+_keep=os.environ.get("PLAYTEST_KEEP")  # M45: "DIR:EPOCH:AVATAR": the site's living world kept in DIR between landings
+if _keep:
+    from read_the_sign.fauna import generate_species
+    from read_the_sign.flora import generate_flora
+    from read_the_sign.sim import store
+    from read_the_sign.system import world_for
+    _dir, _epoch, st.avatar_id = _keep.rsplit(":", 2)
+    store.folder = pathlib.Path(_dir)
+    _w = world_for(st)
+    st.planet_news = store.advance(st, _w, generate_species(_w), generate_flora(_w), float(_epoch), _save)
+g=Game(st,_save,read=read,write=out.append,scene=start_scene(st,out.append))
 g.run()
+if _keep:
+    store.keep_site(st, world_for(st), float(_epoch) + st.turn / 24)
+    store.drop(_save)
 print("\n".join(out))
 print("DONE", "saga level", (max([0]+st.saga_cleared) and len(st.saga_cleared)), "closed", st.saga_closed, "ending", st.ending, "title", st.title, "over", st.over, "day", __import__("read_the_sign.clock",fromlist=['x']).moment(st.turn).day)
 print("\n=== Encyclopedia at the end of the run ===")

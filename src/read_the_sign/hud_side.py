@@ -17,6 +17,7 @@ from .ui.frame import ODDS, Line, fit, wrap
 Row = list[tuple[object, str]]
 # what a choice is about, by how its label starts: (words, icon, style)
 ICONS = [
+    (("Tend the sick", "Give food to"), "♥", "g"), (("Steal", "Lift food", "Rob "), "✂", "Mk"), (("Let ",), "↩", "d"),
     (("Continue",), "»", "b"), (("Talk", "Ask", "Listen", "Hail"), "☻", "U"), (("Go to the market", "Buy", "Sell", "Change", "Haggle", "Fill", "Mend"), "¤", "a"),
     (("Gather", "Pick"), "✿", "P"), (("Hunt", "Strike", "Drive it off", "Fight"), "⚔", "Mk"), (("Try to flee", "Run", "Slip"), "➶", "d"),
     (("Search", "Go down", "Study", "Climb back"), "⌂", "L"), (("Test", "Eat", "Feed", "Taste", "Look for food"), "◒", "a"),

@@ -644,7 +644,7 @@ class SagaPlay:
     # -- what the text says --
     def intro(self) -> list[str]:
         pr = self.saga.problem
-        news = ["Since the last landing here:"] + [f"  {n}" for n in self.state.planet_news[-6:]] if self.state.planet_news else []
+        news = ["Since the last landing here:"] + [f"  {n}" for n in self.state.planet_news[-8:]] if self.state.planet_news else []
         asker = self.asker()
         stake = ([f"{marks.cap(asker.label())} finds you."] if asker is not None else []) + ([pr.stake] if pr is not None and pr.stake else [])
         out = news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}."] + twists.status(self)

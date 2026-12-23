@@ -1959,7 +1959,8 @@ def place_encounter(scene) -> Encounter | None:
             def come(_d, comp=comp):
                 st.turn += 1
                 scene.write(sim_play.follow(scene, comp))
-            extra.append(Option(f"Ask {comp.name}, the {comp.job}, to walk with you (1h)", None, come))
+            again = ", who walked with you before, to walk with you again" if sim_play.walked_before(scene, comp) else ", the " + comp.job + ", to walk with you"
+            extra.append(Option(f"Ask {comp.name}{again} (1h)", None, come))
         if st.follower and st.follower.get("town") == sim_play.town_key(scene):
             def home(_d):
                 st.turn += 1
