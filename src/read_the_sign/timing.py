@@ -184,7 +184,7 @@ def wait(scene, hours: int) -> list[str]:
             out.append("Your food is gone: you cannot wait any longer.")
             break
     scene._waited = getattr(scene, "_waited", 0) + _h + 1
-    head = f"You wait {span(_h + 1)}" + (f", {slept} of them asleep" if slept else "") + "."
+    head = f"You wait {span(_h + 1)}" + (f", {slept} hour{'' if slept == 1 else 's'} of it asleep" if slept else "") + "."
     return [head] + list(dict.fromkeys(out))
 
 
