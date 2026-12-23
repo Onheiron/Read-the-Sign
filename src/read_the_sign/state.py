@@ -98,7 +98,7 @@ class RunState:
     overflow: list[dict[str, Any]] = field(default_factory=list)  # what you chose but had no room for: keep or leave
     knowledge: list[str] = field(default_factory=list)  # keys of stories, gossip and lore already learned
     codex: dict[str, Any] = field(default_factory=dict)  # the encyclopedia: key -> {"title", "notes"}
-    pending_finds: list[list[str]] = field(default_factory=list)  # [source, key, rarity, intro]
+    pending_finds: list[list] = field(default_factory=list)  # [source, key, rarity, intro, (degree: M38)]
     shown_roll: int = -1  # the last view described in full
     sky_seen: str = ""  # the last sky described, so it is only told again when it changes
     # Survival (feature flag "survival")

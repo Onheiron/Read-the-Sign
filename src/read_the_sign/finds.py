@@ -262,17 +262,23 @@ def _goal_target(scene) -> str | None:
     return None
 
 
-def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
+def build(scene, source: str, rarity: str, r: random.Random, degree: int | None = None) -> list[dict]:
     """The options of a find: one of its rarity, the rest rolled from OTHER_SLOTS, rarest first, no repeats."""
+    from . import spoils
+
     c = scene.character
     count = 3 + (c.mod("Perception") >= 2) + ("rerolls" in getattr(scene.state, "unlocks", []))  # the workshop's "Second look"
+    if spoils.count(degree, c.mod("Perception")) is not None:  # M38: how well you did is how much you find
+        count = spoils.count(degree, c.mod("Perception")) + ("rerolls" in getattr(scene.state, "unlocks", []))
     kinds = dict(KINDS[source])
     if getattr(scene, "cycle", False):
         kinds["material"] = {"village": 1, "road": 0.5, "traveller": 1.5, "lander": 0}.get(source, 3)
         if source not in PEOPLE and source != "lander":
             kinds["tool"] = 0  # nobody left tools out in the wild for you
         kinds["money"] = {"village": 0.6, "traveller": 1, "road": 0.25}.get(source, 0)  # a purse: a gift, a thanks, a robber's bundle
-    kinds["discovery"] *= max(0.5, 1 + 0.25 * c.mod("Intellect"))
+    kinds = spoils.kinds(source, kinds)  # M38: only what this source has
+    if "discovery" in kinds:
+        kinds["discovery"] *= max(0.5, 1 + 0.25 * c.mod("Intellect"))
     out: list[dict] = []
     seen: set[str] = set()
     rarities = [rarity] + [r.choices(RARITIES, weights=OTHER_SLOTS[rarity])[0] for _ in range(count - 1)]
@@ -298,6 +304,8 @@ def build(scene, source: str, rarity: str, r: random.Random) -> list[dict]:
             if opt is None:
                 continue
             ident = opt.get("key") or describe(opt)
+            if spoils.on() and opt["kind"] == "food" and opt["item"].get("plant"):  # M38: one helping of a plant, not three sizes
+                ident = f"food:{opt['item']['plant']}"
             if ident in seen or (opt.get("what") == "heard" and any(o.get("what") == "heard" for o in out)):
                 continue  # one chart a find: two towns that differ only by direction are not a choice (Carlo)
             seen.add(ident)
@@ -327,7 +335,8 @@ class FindScene(Scene):
     """Opening a find (Carlo, 2026-12-18): it tells you what you found, and you take one thing or nothing. No rerolls, no
     counted skips."""
 
-    def __init__(self, state: RunState, write: Write, world_scene, source: str, key: str, rarity: str, intro: str) -> None:
+    def __init__(self, state: RunState, write: Write, world_scene, source: str, key: str, rarity: str, intro: str,
+                 degree: int | None = None) -> None:
         super().__init__(state, write)
         self.scene = world_scene
         self.source = source
@@ -335,7 +344,7 @@ class FindScene(Scene):
         self.rarity = rarity
         self.intro = intro
         r = rng.stream(self.state.event_seed, "find", self.key, "0")
-        self.options = build(self.scene, self.source, self.rarity, r)
+        self.options = build(self.scene, self.source, self.rarity, r, degree)
 
     def header(self) -> str:
         loot = "== LOOT ==\n" if getattr(self.scene, "cycle", False) else ""
@@ -347,11 +356,20 @@ class FindScene(Scene):
         return self.intro + " You find " + _listed([describe(o) for o in self.options]) + ". Take one thing, or nothing."
 
     def actions(self) -> list[Action]:
+        from . import spoils
+
         saga = getattr(self.scene, "saga", None)
 
         def use(o) -> str:  # Carlo: say so when something you find could answer a step of your quest
             u = saga.use_of(o["item"]) if saga is not None and o["kind"] == "material" else ""
-            return f" - could help {u}" if u else ""
+            if u:
+                return f" - could help {u}"
+            if o["kind"] == "material" and spoils.on():  # M38: what it is good for, when your quest has no use for it
+                from .crafting import could_become
+
+                can = could_become(o["item"])
+                return f" - could be worked: {can[0]}" if can else ""
+            return ""
 
         out = [Action(f"Take: [{o['rarity']}] {describe(o)}{use(o)}", self._take(o)) for o in self.options]
         out.append(Action("Take nothing" if self.options else "Go on", self._leave))

@@ -12,7 +12,7 @@ from read_the_sign.world import World
 
 @pytest.fixture(autouse=True)
 def flags(monkeypatch):
-    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "cycle,saga,plan,prep")
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "cycle,saga,plan,prep,spoils")
     features.configure(None)
     yield
     monkeypatch.delenv("READ_THE_SIGN_FEATURES")
@@ -95,3 +95,20 @@ def test_a_try_says_the_number_it_needs_and_you_can_prepare():
     labels = [o.label for o in enc.options]
     assert any(lb.startswith("Prepare:") for lb in labels) or not any(o.stat for o in enc.options)
     assert prep.need(3, 0) == 9 and prep.need(5, 10) == 1
+
+
+def test_loot_comes_from_what_you_did():
+    from read_the_sign import spoils
+    from read_the_sign.cycle import Encounter, Option
+
+    ws = _ws()
+    before = len(ws.state.pending_finds)
+    ws._arrival_loot()
+    assert len(ws.state.pending_finds) == before  # no find for reaching a place
+    ford = Encounter("A ford", "", [], kind="river")
+    talk = Encounter("Someone", "", [], kind="people")
+    go = Option("Go", "Agility", lambda d: None)
+    assert not spoils.after_solve(ford, go, 4)  # getting through is all a ford gives
+    assert spoils.after_solve(talk, go, 3) and not spoils.after_solve(talk, go, 2)
+    assert spoils.count(2) == 2 and spoils.count(4) == 4 and spoils.far(9.0) == 0.0
+    assert set(spoils.kinds("large_creature", {"food": 1, "tool": 1, "discovery": 1})) == {"food", "material"}

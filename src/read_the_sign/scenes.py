@@ -30,6 +30,7 @@ from . import (
     questplay,
     rng,
     saga,
+    spoils,
     strange,
     survival,
     tech,
@@ -669,8 +670,8 @@ class WorldScene(Scene):
                 self.write(line)
                 self._note(line)
         if self.state.pending_finds and self.state.ending != "pending":
-            source, key, rarity, intro = self.state.pending_finds.pop(0)
-            return finds.FindScene(self.state, self.write, self, source, key, rarity, intro)
+            source, key, rarity, intro, *rest = self.state.pending_finds.pop(0)
+            return finds.FindScene(self.state, self.write, self, source, key, rarity, intro, rest[0] if rest else None)
         if self.state.pending_rewards:
             source, key = self.state.pending_rewards.pop(0)
             return reward_scene(self.state, self.write, source, key, self)
@@ -876,22 +877,24 @@ class WorldScene(Scene):
         label = self._move_label(f)
         return "the " + label.split(" the ", 1)[1] if " the " in label else label.split(" ", 2)[-1]
 
-    def queue_find(self, source: str, key: str, intro: str, shift: int = 0) -> None:
+    def queue_find(self, source: str, key: str, intro: str, shift: int = 0, degree: int | None = None) -> None:
         """A find waits to be opened (once per key): its rarity is rolled now, moved by how well you did."""
         key = marks.plain(key)  # a key is data: the names in it are plain words
         if key in self.state.claimed:
             return
         self.state.claimed.append(key)
         r = rng.stream(self.state.event_seed, "find-rarity", key)
-        far = math.dist(self.pos, self.world.start) / 12
+        far = spoils.far(math.dist(self.pos, self.world.start) / 12)  # M38: rarity from the risk, not the distance
         rarity = finds.roll_rarity(source, r, self.character.mod("Luck"), far)
         if shift:
             rarity = finds.RARITIES[max(0, min(len(finds.RARITIES) - 2, finds.RARITIES.index(rarity) + shift))]
-        self.state.pending_finds.append([source, key, rarity, intro])
+        self.state.pending_finds.append([source, key, rarity, intro] + ([] if degree is None else [degree]))
 
     def _arrival_loot(self) -> None:
         """What a new place gives you as you reach it: a find, once a day for each place."""
         if not self.survive:
+            return
+        if self.loot and spoils.on() and self.cycle:  # M38: no find for reaching a place; what you do there gives
             return
         if self.loot:
             day = clock.moment(self.state.turn).day

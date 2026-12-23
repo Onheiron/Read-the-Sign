@@ -42,6 +42,7 @@ from . import (
     perils,
     prep,
     rng,
+    spoils,
     strange,
     survival,
     timing,
@@ -305,6 +306,7 @@ class Encounter:
     loot: str = ""  # how the LOOT is told
     kind: str = ""  # what sort of trouble it is, for titles: beast, river, people, weather, sick, food, sleep, wild, ...
     people: int | None = None  # whose people it is about, if anyone's
+    yields: bool = False  # M38: it gives what it gives itself (a plant gathered, a beast brought down): no find after it
 
 
 LOOT_INTRO = {"village": "Before you go, they press something into your hands.", "traveller": "You go through what there is.",
@@ -367,12 +369,17 @@ class EncounterScene(Scene):
             if self._degree == 0 and o.stat is not None and not self.state.over:
                 deeds.did(self.state, "epic_survived")
             if (len(self.state.pending_finds) == finds_before and not self.state.over
-                    and nxt is None and hasattr(self.back, "queue_find") and not (o.idle and prep.on())):  # M37: walking away wins nothing
+                    and nxt is None and hasattr(self.back, "queue_find") and not (o.idle and prep.on())  # M37: walking away wins nothing
+                    and spoils.after_solve(self.enc, o, self._degree)):  # M38: only what you did there gives
                 # every SOLVE ends in a LOOT: richer for a good outcome, poorer for a bad one or for walking away
                 d = 1 if o.idle else self._degree
                 source = self.enc.source or self.back.find_source()
+                if spoils.on() and not self.enc.source and self.enc.kind == "people":  # M38: people give what people have
+                    lm = self.back.world.landmarks.get(tuple(self.back.pos))
+                    source = "village" if lm is not None and lm.kind in ("village", "town") else "traveller"
                 intro = self.enc.loot or LOOT_INTRO.get(source, "You look over what the place offers.")
-                self.back.queue_find(source, f"solve:{self.state.turn}:{self.enc.title}:{o.label}", intro, d - 2)
+                self.back.queue_find(source, f"solve:{self.state.turn}:{self.enc.title}:{o.label}", intro, d - 2,
+                                     d if spoils.on() else None)
             body = getattr(self.back, "_body", None)
             if body is not None and getattr(self.back, "survive", False) and not self.state.over:
                 waited, self.back._waited = getattr(self.back, "_waited", 0), 0  # M26: hours waited were counted as they went
@@ -987,8 +994,8 @@ def starving(scene, early: bool = False) -> Encounter:
     if early:
         opts.append(Option("Push on and hope for better", None, lambda d: None, idle=True))
         return Encounter("Hungry", "You are hungry, and nothing in your bag is food you are sure of. Better find out now, "
-                         "while you still have the strength.", opts, kind="food")
-    return Encounter("Starving", "Your stomach is a knot and your hands shake. You will not get much further without food.", opts, kind="food")
+                         "while you still have the strength.", opts, kind="food", yields=spoils.on())
+    return Encounter("Starving", "Your stomach is a knot and your hands shake. You will not get much further without food.", opts, kind="food", yields=spoils.on())
 
 
 def test_food(scene, item: dict) -> Encounter:
@@ -1035,7 +1042,7 @@ def test_food(scene, item: dict) -> Encounter:
     return Encounter(f"Testing the {name}", f"You have some {name} in your bag and do not know if they are food.", [
         Option("Smell them, and think of what smelled so before (1h)", "Smell", smell),
         Option("Touch a crumb to your lip and wait (2h)", "Calm", lip),
-        Option("Leave them be", None, lambda d: scene.write("You leave them in the bag, untried."), idle=True)], kind="food")
+        Option("Leave them be", None, lambda d: scene.write("You leave them in the bag, untried."), idle=True)], kind="food", yields=spoils.on())
 
 
 def _patch_with(st) -> dict | None:
@@ -1630,6 +1637,12 @@ def gather(scene, plant) -> Encounter:
             scene.write(f"You pack the {items.name(item)}: {best}.")
             if scene.codex is not None:
                 scene.codex.note(plant.id, f"Its {part}: {best}.")
+        if spoils.on() and d >= 3 and plant.food and f"poison:{plant.id}" not in st.knowledge:  # M38: done well, some to eat too
+            food = {"id": "food", "plant": plant.id, "name": marks.plain(f"{'basket' if d == 4 else 'handful'} of {name}"),
+                    "food": plant.food * (3 if d == 4 else 2), "safe": f"safe:{plant.id}" in st.knowledge, "uses": 1}
+            if pack.add_item(st, scene.write, food):
+                scene.write(f"You also take a {items.name(food)} to eat"
+                            + ("." if food["safe"] else ", though you do not know yet if it is safe."))
 
     opts = [Option(f"Pick them with care ({ACT_HOURS}h)", "Perception", pick),
             Option(f"Strip what you can, fast ({ACT_HOURS}h)", "Agility", pick, -2)]
@@ -1637,7 +1650,8 @@ def gather(scene, plant) -> Encounter:
     if blade:  # a blade in hand cuts clean: more of the good part, and less of a mess
         opts.insert(0, Option(f"Cut them clean with your blade ({ACT_HOURS}h)", "Craft", pick, items.amount("blade", blade["rarity"]) + 1,
                               "a blade in hand"))
-    return Encounter(f"The {name}", f"You look the {name} over: what could they be good for?", kind="wild", options=opts)
+    return Encounter(f"The {name}", f"You look the {name} over: what could they be good for?", kind="wild", options=opts,
+                     yields=spoils.on())
 
 
 def hunt(scene, c, name: str) -> Encounter:
@@ -1659,7 +1673,8 @@ def hunt(scene, c, name: str) -> Encounter:
             gather = biology.scavengers(scene, scene.pos)  # M30: what eats what others kill
             if gather:
                 scene.write(gather)
-        scene.queue_find(f"{sp.size}_creature", f"hunt:{c['id']}:{st.turn}", f"What is left of the {name}.", d - 2)
+        scene.queue_find(f"{sp.size}_creature", f"hunt:{c['id']}:{st.turn}", f"What is left of the {name}.", d - 2,
+                         d if spoils.on() else None)
 
     snare = items.bonus(st.inventory, "snare")
     # what you know of the land helps (ecology.py): a poisoned edge, a bait it comes to, knowing its signs
@@ -1785,7 +1800,7 @@ def camp(scene) -> Encounter:
 def food(scene) -> Encounter:
     """Eating anywhere: forage what grows here, or hunt something small."""
     enc = starving(scene)
-    return Encounter("Food", "You look for something to eat.", enc.options, kind="food")
+    return Encounter("Food", "You look for something to eat.", enc.options, kind="food", yields=spoils.on())
 
 
 def _inspect_or_fall(scene, lm, d: int) -> None:
