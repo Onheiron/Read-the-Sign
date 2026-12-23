@@ -442,6 +442,13 @@ class Teller:
             return f"{who[1].name} has had a {'girl' if who[0].sex == 'f' else 'boy'}."
         if kind == "stranger":
             return f"A stranger came through {self.names.place(d.get('town', ''))}, from nobody knows where, asking questions.{hearsay}"
+        if kind == "stranger gave":
+            return f"A stranger brought food to the granary of {self.names.place(d.get('town', ''))}, and asked nothing for it.{hearsay}"
+        if kind == "stranger healed" and p:
+            return f"A stranger sat with the sick of {self.names.place(d.get('town', ''))}. {p.name} is up again.{hearsay}"
+        if kind == "stranger hunted":
+            few = " There are not many left." if d.get("left", 9) <= 3 else ""
+            return f"A stranger has been hunting the {self.names.beast(d.get('species', ''), 2)} {place}.{few}{hearsay}"
         if kind == "food given":
             return f"{self.names.place(d.get('from', ''))} gave food to a runner who came begging.{hearsay}"
         return ""

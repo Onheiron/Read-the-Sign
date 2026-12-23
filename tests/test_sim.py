@@ -76,3 +76,51 @@ def test_the_game_view_and_talk_read_the_living_world(monkeypatch):
         monkeypatch.delenv("READ_THE_SIGN_FEATURES")
         features.configure(None)
         clock.use_planet(None)
+
+
+def test_quests_grow_from_what_is_wrong_in_the_towns(monkeypatch):
+    """M43: what the living world has wrong at landing tells the planet's problems, and may be the quest."""
+    import random
+
+    from read_the_sign import features, questgen
+    from read_the_sign.sim import quests
+
+    for f in ("cycle", "sim"):
+        monkeypatch.setitem(features.DEFAULTS, f, True)
+    b, s = seeds("458451:6:0")
+    st = RunState(build_seed=b, site=s, event_seed=11)
+    w = world_for(st)
+    sp = generate_species(w)
+    found = quests.troubles(w, sp, 11)
+    assert found
+    probs = questgen.problems(questgen.Facts(w, sp), random.Random(1))
+    first = quests.apply(w, probs, found)
+    assert all(getattr(p, "sim", False) for p in first)
+    told = [p for p in probs if getattr(p, "sim", False)]
+    assert told and any("granary" in p.why or "fever" in p.why or "struck" in p.why for p in told)
+
+
+def test_what_you_do_stays_done_when_the_world_is_rebuilt():
+    """M43: an act (food given, the sick tended, a hunt) is kept and done again at its hour when the sim is rebuilt."""
+    b, s = seeds("458451:6:0")
+    st = RunState(build_seed=b, site=s, event_seed=5)
+    w = world_for(st)
+    clock.use_planet(w.planet, clock.year_offset(5))
+    sp = [x for x in generate_species(w) if x.id != "machine"]
+    fl = generate_flora(w)
+    a = Sim(w, sp, fl, 5)
+    a.run(80)
+    town = next(iter(a.towns.values()))
+    before = town.granary
+    a.act("give", {"town": town.key, "food": 40})
+    assert town.granary == before + 40
+    herd = next(h for h in a.herds.values() if h.wild and h.count > 1)
+    a.act("hunt", {"species": herd.species, "pos": list(herd.pos)})
+    a.run(200)
+    b2 = Sim(w, sp, fl, 5)
+    b2.acts = [list(x) for x in a.acts]
+    b2.run(200)
+    assert b2.towns[town.key].granary == a.towns[town.key].granary
+    assert b2.herds[herd.id].count == a.herds[herd.id].count
+    assert any(e.kind == "stranger gave" for e in b2.events)
+    clock.use_planet(None)

@@ -65,6 +65,8 @@ class Sim:
         self._routes: dict = {}
         self.season = ""
         self.protected: set[str] = set()  # folk ids that must live (play.protect)
+        self.acts: list = []  # M43: what you did to this world, [t, kind, data], done again at its hour on every load
+        self._done_acts = 0
         self._seed_land()
         self._seed_towns()
         self._seed_people()
@@ -152,7 +154,11 @@ class Sim:
             # how well stocked the town begins: some towns are short (a trouble waiting to happen)
             mouths = sum(len(self.houses[h].members) for h in town.houses)
             town.fields = max(1, round(mouths / 6 * self.r.choice([0.6, 0.9, 1.0, 1.1, 1.3])))  # some towns sow too little
-            town.granary = mouths * self.r.choice([4, 8, 12, 16, 22])
+            town.granary = mouths * self.r.choice([1.5, 3, 4, 8, 12, 16, 22])  # some come out of a hard year
+            if self.r.random() < 0.18:  # a fever already in a house when you come (M43: the quest may grow from it)
+                ill = [m for h in town.houses[:1] for m in self.houses[h].members][:2]
+                for pid in ill:
+                    self.people[pid].sick = self.r.randint(4, 8)
             town.market = {"food": self.r.randint(5, 20), town.craft or "goods": self.r.randint(3, 10), "herbs": self.r.randint(0, 5)}
         # everyone knows everyone in their town a little
         by_town: dict[str, list[str]] = {}
@@ -212,12 +218,62 @@ class Sim:
         """A few days run before you land, so the world is in motion when you arrive."""
         for _ in range(48):
             self.hour(quiet=True)
-        self.events.clear()
+        self.events = [e for e in self.events if e.kind in ("attacked", "kill", "gored", "theft", "death", "blight", "rationing")]
 
     # ---------------------------------------------------------------------------------------------------- the clock
     def run(self, until: int) -> None:
         while self.t < until:
+            self._replay()
             self.hour()
+        self._replay()
+
+    # ---------------------------------------------------------------------------------------------------- what you do
+    def _replay(self) -> None:
+        while self._done_acts < len(self.acts) and self.acts[self._done_acts][0] <= self.t:
+            _t, kind, data = self.acts[self._done_acts]
+            self._done_acts += 1
+            self._act(kind, data)
+
+    def act(self, kind: str, data: dict) -> str:
+        """Something you did, now: kept in `acts` so that the world rebuilt from its seed does it again at this hour."""
+        self.acts.append([self.t, kind, dict(data)])
+        self._done_acts = len(self.acts)
+        return self._act(kind, data)
+
+    def _act(self, kind: str, d: dict) -> str:
+        pos = tuple(d.get("pos", (-1, -1)))
+        if kind == "hunt":  # you brought down a beast of a wild herd: one fewer, and the hunters of the land notice
+            herds = [h for h in self.herds.values() if h.wild and h.species == d["species"] and h.count > 0
+                     and math.dist(h.pos, pos) <= 8]
+            if not herds:
+                return ""
+            h = min(herds, key=lambda h: (math.dist(h.pos, pos), h.id))
+            h.count -= 1
+            h.hunts += 1
+            h.fear = min(100, h.fear + 40)
+            self.event("stranger hunted", pos, [], {"species": h.species, "left": h.count}, 2)
+            if h.count <= 0:
+                self.event("gone", pos, [], {"species": h.species}, 3)
+            return h.id
+        town = self.towns.get(d.get("town", ""))
+        if town is None:
+            return ""
+        if kind == "give":  # food into the granary
+            town.granary += d["food"]
+            town.mood = min(1.0, town.mood + 0.2)
+            self.event("stranger gave", town.pos, [], {"town": town.key, "n": d["food"]}, 3)
+            return town.key
+        if kind == "heal":
+            sick = sorted((p for p in self._townsfolk(town) if p.sick > 0), key=lambda p: (p.health, p.id))[: d.get("n", 1)]
+            for p in sick:
+                p.sick, p.health = -1, max(p.health, 40)
+            if sick:
+                self.event("stranger healed", town.pos, [p.id for p in sick], {"town": town.key}, 3)
+            return ",".join(p.id for p in sick)
+        if kind == "market":  # food you sold to (+) or bought from (-) the market
+            town.market["food"] = max(0, town.market.get("food", 0) + d["food"])
+            return town.key
+        return ""
 
     def hour(self, quiet: bool = False) -> None:
         from .. import clock
@@ -989,7 +1045,7 @@ class Sim:
         out = []
         folk = self._townsfolk(town)
         per = town.granary / max(1, len(folk))
-        if per < 5 and self.season in ("winter", "autumn", "spring"):
+        if per < 3 or (per < 5 and self.season in ("winter", "autumn", "spring")):
             out.append(("hunger", {"days": round(per, 1)}))
         sick = [p.id for p in folk if p.sick > 0]
         if len(sick) >= 2:

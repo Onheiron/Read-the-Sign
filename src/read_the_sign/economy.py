@@ -460,6 +460,10 @@ class MarketScene(Scene):
                 k = f"{self.lm.name!s}|{key(g)}"
                 st.sold[k] = st.sold.get(k, 0) + 1
                 self.write(f"You sell your {items.name(g)} for {money(self.c, p)}.")
+                if g.get("id") in ("food", "rations"):  # M43: it is in their market now
+                    from .sim import play as sim_play
+
+                    sim_play.act(self.back, "market", town=sim_play.town_key(self.back), food=1)
             return self
 
         return run

@@ -34,6 +34,7 @@ def of(scene):
         sim.protected = protect(scene)
         teller = Teller(sim, Names(sim, scene.codex))
         mem = scene.state.sim
+        sim.acts = [list(a) for a in mem.get("acts", [])]  # M43: what you did, done again at its hour
         teller.told = set(mem.get("told", []))
         teller.seen = dict(mem.get("seen", {}))
         teller.last = dict(mem.get("last", {}))
@@ -69,7 +70,7 @@ def _known(scene, sim) -> None:
 def _save(scene, sim) -> None:
     t = sim.teller
     told = list(t.told)[-TOLD:]
-    scene.state.sim = {"told": told, "seen": t.seen, "last": t.last, "heard": list(t.heard_events)[-TOLD:]}
+    scene.state.sim = {"told": told, "seen": t.seen, "last": t.last, "heard": list(t.heard_events)[-TOLD:], "acts": sim.acts}
 
 
 def sight(scene) -> list[tuple[int, int]]:
@@ -161,7 +162,7 @@ def _trouble_line(sim, town, trouble) -> str:
     if kind == "hunger":
         return f"Everyone you speak to comes back to the same thing: the granary of {name} will not last the season."
     if kind == "fever":
-        return f"Half the talk is of the sick: {count(len(d['sick']))} houses have the fever."
+        return f"Half the talk is of the sick: {count(len(d['sick']))} of them have the fever."
     if kind == "beast":
         return f"Nobody goes out after dusk: {sim.teller.names.beast(d['species'], 1)} has struck near {name} {d['times']} times."
     if kind == "game":
@@ -178,3 +179,38 @@ def count(n: int) -> str:
     from .tell import count as c
 
     return c(n)
+
+
+# --- M43: what you do changes the world -------------------------------------------------------------------------------
+def act(scene, kind: str, **data) -> str:
+    """Tell the living world what you did (a hunt, food given, the sick tended, food sold or bought)."""
+    if not on() or scene.world.planet is None:
+        return ""
+    sim = of(scene)
+    got = sim.act(kind, data)
+    _save(scene, sim)
+    return got
+
+
+def town_key(scene) -> str:
+    if not on():
+        return ""
+    t = of(scene)._town_at(scene.pos)
+    return t.key if t is not None else ""
+
+
+def need(scene) -> dict:
+    """What the town you stand in is short of, as the living world has it: {"hunger": days, "fever": sick}."""
+    if not on() or scene.world.planet is None:
+        return {}
+    sim = of(scene)
+    town = sim._town_at(scene.pos)
+    if town is None:
+        return {}
+    out = {}
+    for kind, d in sim.troubles(town):
+        if kind == "hunger":
+            out["hunger"] = d["days"]
+        elif kind == "fever":
+            out["fever"] = len(d["sick"])
+    return out

@@ -186,6 +186,11 @@ class CombatScene(Scene):
 
         if self.species.id != "machine":
             deeds.did(self.state, "slew")
+            ws = self.back
+            if hasattr(ws, "world"):  # M43: the living world loses one of that herd
+                from .sim import play as sim_play
+
+                sim_play.act(ws, "hunt", species=self.species.id, pos=list(ws.pos))
             if self.species.size == "large":
                 deeds.did(self.state, "slew_large")
             if self.species.temperament != "aggressive":

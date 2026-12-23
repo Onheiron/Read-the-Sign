@@ -146,21 +146,14 @@ def words(item: dict) -> str:
 
 # --- jobs ---------------------------------------------------------------------------------------------------------------
 def job_of(text: str, reqs=()) -> str:
-    """What a need is for, read from its words (the need's text and purpose) and, failing that, its qualities."""
+    """What a need is for, read from its words (the need's text and purpose)."""
     t = marks.plain(text).lower()
     for job, (calls, _ask) in JOBS.items():
         if any(f" {w}" in f" {t}" for w in calls):
             if job == "tool" and not any(p in ("sharp", "hard") for p, _n in reqs):
                 continue
             return job
-    keys = {p for p, _n in reqs}
-    if {"sharp", "hard"} <= keys:
-        return "tool"
-    if "waterproof" in keys and "sticky" not in keys:
-        return "cover"
-    if "buoyant" in keys:
-        return "float"
-    return ""
+    return ""  # a gift, a cure, a bait: what it is matters, not its shape
 
 
 def unfit(item: dict, job: str) -> str:

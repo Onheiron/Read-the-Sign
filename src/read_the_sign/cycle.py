@@ -57,6 +57,7 @@ from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
 from .game import Action, Scene, Write
+from .sim import play as sim_play
 from .state import RunState
 from .world import World
 
@@ -1728,6 +1729,8 @@ def hunt(scene, c, name: str) -> Encounter:
         scene._find_beast = sp
         deeds.did(st, "hunted")
         scene.write(f"You bring down the {name}.")
+        if not sp.machine:  # M43: one fewer in its herd, and the land's hunters notice
+            sim_play.act(scene, "hunt", species=sp.id, pos=list(scene.pos))
         if sp.size != "small":
             gather = biology.scavengers(scene, scene.pos)  # M30: what eats what others kill
             if gather:
@@ -1879,8 +1882,6 @@ def place_encounter(scene) -> Encounter | None:
     st = scene.state
     lm = scene.world.landmarks.get(scene.pos)
     if lm is not None and lm.kind in ("village", "town"):
-        from .sim import play as sim_play
-
         sim_play.arrive(scene)  # M42: a stranger in town is news
         judged = deeds.trial(scene, lm)  # a people that thinks ill of you (deeds.py)
         if judged is not None:
@@ -1938,6 +1939,13 @@ def place_encounter(scene) -> Encounter | None:
                     scene.write(line)
                     scene._note(line)
             fixed.append(Option(f"Ask {hp.name} to show you how to {marks.uncap(hn.ways[hi].text)} (2h)", None, shown))
+        short = sim_play.need(scene)  # M43: what the living town is short of, and what you could do about it
+        gift = _gift(scene, lm, town_people, short)
+        if gift is not None:
+            fixed.append(Option(f"Give food to the granary of {lm.name}", None, _step2(scene, gift)))
+        tend = _tend(scene, lm, town_people, short)
+        if tend is not None:
+            fixed.append(Option(f"Tend the sick of {lm.name}", None, _step2(scene, tend)))
         if signs.on() and f"asked:{lm.name!s}:{st.turn // 24}" not in st.claimed:  # M39: the roads and the folk
             fixed.append(Option("Ask about the roads and the folk", None, _step2(scene, signs.ask(scene, lm, town_people))))
         if market is not None:  # M22: a market of prices and money (economy.py)
@@ -2278,3 +2286,72 @@ def landing(scene) -> Encounter:
                       Option("Fly it down by hand", "Agility", down, steady, why),
                       Option("Leave it to the autopilot", "Luck", down, steady, why)],
                      source="lander", loot="You go through the lander's stores before you set out.", kind="landing")
+
+
+# --- M43: what you do for a town of the living world ---------------------------------------------------------------------
+def _gift(scene, lm, people, short):
+    """Their granary is low: give them food you carry and know is safe. It goes into the granary (sim), and they remember."""
+    st = scene.state
+    if "hunger" not in short:
+        return None
+    food = [it for it in st.inventory if (it["id"] == "food" and (it.get("safe") or f"safe:{it.get('plant')}" in st.knowledge))
+            or it["id"] == "rations"]
+    if not food:
+        return None
+    worth = sum(it.get("food", 0) if it["id"] == "food" else 3 * it.get("uses", 1) for it in food)
+
+    def give(d: int, keep: bool = False):
+        st.turn += 1
+        given = [it for it in food if not keep or it["id"] == "food"]
+        n = sum(it.get("food", 0) if it["id"] == "food" else 3 * it.get("uses", 1) for it in given)
+        for it in given:
+            if it in st.inventory:
+                st.inventory.remove(it)
+        sim_play.act(scene, "give", town=sim_play.town_key(scene), food=round(n * 1.5))
+        deeds.did(st, "helped", people, scene.world.cultures[people].name if people is not None else "")
+        if people is not None:
+            deeds.shift(st, people, 1)
+        scene.write(f"You empty your bag into the granary of {lm.name}. It is not much against what they lack, "
+                    f"but they will not forget who gave it.")
+
+    days = short["hunger"]
+    text = (f"The granary of {lm.name} holds {'nothing' if days < 0.5 else f'food for about {days:g} days'}. "
+            f"What you carry would feed them for a few meals: worth about {worth}.")
+    opts = [Option("Give them everything you carry that is safe to eat (1h)", None, give)]
+    if any(it["id"] == "rations" for it in food) and any(it["id"] == "food" for it in food):
+        opts.append(Option("Give them the food, and keep your rations (1h)", None, lambda d: give(d, True)))
+    return Encounter(lm.name, text, opts, kind="people", people=people, yields=True)
+
+
+def _tend(scene, lm, people, short):
+    """The fever is in their houses: sit with the sick (Empathy), with something that heals if you carry it."""
+    st = scene.state
+    if not short.get("fever"):
+        return None
+    herb = max((m for m in st.inventory if m.get("id") == "material" and m["props"].get("healing", 0) >= 4),
+               key=lambda m: m["props"]["healing"], default=None)
+
+    def tend(d: int):
+        st.turn += ACT_HOURS
+        if d <= 1:
+            scene.write("You do what you can, and it is not enough: the fever does not break in any of them.")
+            if d == 0:
+                scene.write("By evening you are shivering yourself.")
+                st.ill_until = max(getattr(st, "ill_until", 0), st.turn + 48)
+            return
+        if herb is not None and herb in st.inventory:
+            st.inventory.remove(herb)
+        cured = sim_play.act(scene, "heal", town=sim_play.town_key(scene), n={2: 1, 3: 2, 4: 3}[d] + (herb is not None))
+        n = len([c for c in cured.split(",") if c])
+        deeds.did(st, "helped", people, scene.world.cultures[people].name if people is not None else "")
+        if people is not None and n:
+            deeds.shift(st, people, 1)
+        scene.write(f"You sit with the sick of {lm.name} through the worst of it. "
+                    + (f"By morning the fever has broken in {'one of them' if n == 1 else f'{n} of them'}." if n else
+                       "They are resting easier, but none of them is out of it."))
+
+    label = (f"Sit with them, with your {herb['name']} ({ACT_HOURS}h)" if herb is not None else
+             f"Sit with them, with nothing but water and patience ({ACT_HOURS}h)")
+    text = f"The fever is in {short['fever']} of the folk of {lm.name}. Their families keep the doors shut."
+    return Encounter(lm.name, text, [Option(label, "Empathy", tend, 2 if herb is not None else -2)], kind="people",
+                     people=people, yields=True)

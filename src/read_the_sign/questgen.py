@@ -1123,6 +1123,11 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
     probs = problems(e.f, e.r, e.lair, done) or problems(e.f, e.r, e.lair)
     if not probs:
         raise ValueError("this planet offers no problem to build a quest on")
+    from .sim import quests as sim_quests
+
+    found = sim_quests.troubles(world, species, event_seed)  # M43: what is really wrong down there now
+    sim_first = sim_quests.apply(world, probs, found) if found else []
+    take_sim = bool(sim_first) and e.r.random() < 0.75
     e.problem_keys = {pr.key for pr in probs}
     e.problem_by = {pr.key: pr for pr in probs}
     seen = {str(k).split("|", 1)[0] for k in done}
@@ -1135,6 +1140,8 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
     least = 2 if mysteries.dead(world) else 3  # a dead world's troubles are short walks to strange places; no one to win over
     while options:
         first = [j for j, pr in enumerate(options) if pushed(pr, push)]  # what grew from a problem left undone comes first
+        if not first and take_sim:  # M43: then what is really wrong in a town now (sim/quests.py)
+            first = [j for j, pr in enumerate(options) if pr in sim_first]
         # Carlo (2026-12-19, "always the same ones"): every kind of trouble is as likely as any other, and the kinds this site
         # has already seen come up far less (a weight above 1 no longer makes a kind rule)
         i = first[0] if first else e.r.choices(range(len(options)), weights=[
