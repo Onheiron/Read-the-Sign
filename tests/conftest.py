@@ -13,4 +13,5 @@ def no_landing_scene(monkeypatch):
     monkeypatch.setitem(features.DEFAULTS, "spoils", False)
     monkeypatch.setitem(features.DEFAULTS, "signs", False)
     monkeypatch.setitem(features.DEFAULTS, "forward", False)
-    monkeypatch.setitem(features.DEFAULTS, "sim", False)  # M42: test_sim.py
+    monkeypatch.setitem(features.DEFAULTS, "sim", False)
+    monkeypatch.setitem(features.DEFAULTS, "matter", False)  # M43: test_matter.py  # M42: test_sim.py

@@ -59,6 +59,31 @@ def _first(text: str) -> str:
     return t if t.endswith((".", "!", "?")) else t + "."
 
 
+def job_of(n) -> str:
+    """M43: what a material step is for (matter.JOBS), from its words."""
+    from . import matter
+
+    if not matter.on() or not getattr(n, "material", False):
+        return ""
+    return matter.job_of(f"{n.text} {n.purpose or ''} {getattr(n, 'about', '') or ''}", n.key[1:])
+
+
+def _advice(st, n) -> list[str]:
+    from . import matter, prep
+
+    job = job_of(n)
+    if not job:
+        return []
+    for ms in prep.choices(st.inventory, n.key[1:], n.much):
+        why = matter.unfit(ms[0], job)
+        key = f"unfit:{n.id}:{ms[0]['name']}"
+        if why and key not in st.knowledge:
+            st.knowledge.append(key)
+            aim = (n.purpose or "do it").removeprefix("to ")
+            return [f"To {aim}: {why}."]
+    return []
+
+
 def need_text(key: tuple) -> str:
     """A material need in words: "Find something hard and sharp"."""
     adj = [ADJ.get(p, p) for p, _n in key[1:]]
@@ -424,7 +449,9 @@ class SagaPlay:
                     lines.append(f"Done: {marks.uncap(n.text)}. Your {own} will do {n.purpose or 'what you need'}.")
                 continue
             if n.material and prep.on():  # M37: nothing is used for you; you are told once what could do
-                mats = next(iter(prep.choices(st.inventory, n.key[1:], n.much)), None)
+                mats = next(iter(prep.choices(st.inventory, n.key[1:], n.much, job_of(n))), None)
+                if not mats:  # M43: what has the qualities but not the body, said once with what would make it do
+                    lines += _advice(st, n)
                 if mats and f"fits:{n.id}:{mats[0]['name']}" not in st.knowledge:
                     st.knowledge.append(f"fits:{n.id}:{mats[0]['name']}")
                     lines.append(f"The {prep.names(mats)} you carry could do {n.purpose or 'for your quest'}: "
@@ -449,10 +476,15 @@ class SagaPlay:
         """What a material could do for your quest, in words ("to dig a new well upstream"), or ""."""
         from .questplay import Play
 
+        from . import matter
+
+        later = ""
         for n in self.open_next() + self.held():
             if n.material and Play.covers([item], n.key[1:]):
-                return n.purpose
-        return ""
+                if not matter.unfit(item, job_of(n)):
+                    return n.purpose
+                later = later or f"{n.purpose or 'your quest'}, once worked into the right shape"  # M43
+        return later
 
     def wanted(self) -> dict[str, Node]:
         """Beasts whose bodies would answer a material step: species id -> the step."""
@@ -527,7 +559,7 @@ class SagaPlay:
                 if self.done(need):
                     b += 2
                     continue
-                opts = prep.choices(scene.state.inventory, need.key[1:], need.much)
+                opts = prep.choices(scene.state.inventory, need.key[1:], need.much, job_of(need))
                 if not opts:
                     return False, 0, f"first: {marks.uncap(need.text)}"
                 b += prep.fit(opts[0], need.key[1:])
@@ -636,7 +668,13 @@ class SagaPlay:
         """M37: what you carry that could do for a material step, in words ("" if nothing or prep is off)."""
         if not prep.on() or not n.material or n.id in self.state.saga_cleared:
             return ""
-        opts = prep.choices(self.state.inventory, n.key[1:], n.much)
+        opts = prep.choices(self.state.inventory, n.key[1:], n.much, job_of(n))
+        if not opts:
+            from . import matter
+
+            near = [i for i in prep.choices(self.state.inventory, n.key[1:], n.much)[:1] for i in i]
+            why = matter.unfit(near[0], job_of(n)) if near else ""
+            return f"What you carry will not do as it is: {why}." if why else ""
         return f"You carry what could do: the {prep.names(opts[0])}; you choose what to use when you try." if opts else ""
 
     def aim(self, scene) -> list[str]:

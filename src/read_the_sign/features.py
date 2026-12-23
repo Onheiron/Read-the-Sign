@@ -38,6 +38,7 @@ DEFAULTS: dict[str, bool] = {
     "spoils": True,
     "signs": True,
     "forward": True,
+    "matter": True,  # M43: materials have a body (form, size, weight): a job asks for the right one; haft, forge, break; plants that sting
     "sim": True,  # M42: the living world: every person and beast of the site lives hour by hour; the view and talk read it  # M37: hard requirements, things used by choice, preparing before a try, a price to push a failure through
     "arcs": True, "questgen": True, "cycle": True, "saga": True,  # first visits draw their story from the planet: the signal, a feud between peoples, a beast
 }

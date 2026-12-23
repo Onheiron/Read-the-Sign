@@ -337,6 +337,9 @@ def possible(scene) -> list[Craft]:
             names = " and the ".join(marks.plain(m["name"]) for m in ms)
             out.append(Craft(f"{mk.label} from the {names}", mk.stat, 3 + len(ms), ms, result, "tool", mk.item))
             break
+    from . import matter
+
+    out += matter.crafts(scene)  # M43: haft, forge, break: making a thing whose body will do
     # what the quest could use, then tools you do not have, then the rest
     out.sort(key=lambda c: (not c.use, c.kind == "tool" and any(i["id"] == c.key for i in st.inventory), c.kind != "tool"))
     return out

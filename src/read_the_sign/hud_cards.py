@@ -283,6 +283,10 @@ def material(ws, it: dict, width: int) -> list[Row]:
         q.append([(f"  {prop:<12}", ""), *bar(v, 9, 14, "g" if v >= 6 else "a"), (f" {v}", "b")])
     secs: list[tuple[str, list[Row]]] = [("Qualities", q or hint("nothing you can name", cw))]
     secs.append(("What it is", para(marks.cap(marks.plain(items.describe(it))), cw)))
+    from . import matter
+
+    if matter.on():  # M43: what it is like to hold
+        secs.append(("In the hand", para(marks.cap(matter.words(it)) + ".", cw)))
     from .crafting import could_become
 
     could = could_become(it)

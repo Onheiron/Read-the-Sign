@@ -1545,7 +1545,9 @@ def challenge(scene, node) -> Encounter:
         dc = play.dc(node, way)
         mat = next((play.saga.nodes[c] for c in way.needs if play.saga.nodes[c].material and not play.done(play.saga.nodes[c])), None)
         if prep.on() and mat is not None:  # M37: you choose what to use; how well it fits is the bonus
-            choices = prep.choices(st.inventory, mat.key[1:], mat.much)
+            from .saga import job_of
+
+            choices = prep.choices(st.inventory, mat.key[1:], mat.much, job_of(mat))
             best = prep.fit(choices[0], mat.key[1:]) if choices else 0
             rest = ", ".join(x for x in why.split(", ") if x and not x.startswith("with the "))
             pos = forward.position(scene, play, node, i) if forward.on() else "risky"
@@ -1641,13 +1643,23 @@ def difficulty_word(dc: int) -> str:
 
 
 def gather(scene, plant) -> Encounter:
-    from . import materials
+    from . import materials, matter
 
     st = scene.state
     name = plant_ref(scene.codex, plant)
+    raw = materials.of_plant(scene.world.seed, plant)
+    guard = matter.guard(plant, raw.props) if matter.on() and not matter.tough_hands(st) else ""
 
-    def pick(d: int):
+    def pick(d: int, bare: bool = True):
         st.turn += ACT_HOURS
+        if guard and bare and d >= 1:  # M43: it fights bare hands
+            what, hurt = matter.GUARDS[guard]
+            if d <= 3:
+                scene.write(hurt)
+                wound(scene, 1 if d >= 2 else 2, f"Bled out from {what}.")
+                d = max(1, d - 1)
+            if scene.codex is not None:
+                scene.codex.note(plant.id, f"Bare hands suffer from {what}: take it with a blade or wrapped hands.")
         if d <= 1:
             if d:
                 scene.write(f"The {name} come apart in your hands; nothing worth keeping.")
@@ -1684,14 +1696,21 @@ def gather(scene, plant) -> Encounter:
                 scene.write(f"You also take a {items.name(food)} to eat"
                             + ("." if food["safe"] else ", though you do not know yet if it is safe."))
 
-    opts = [Option(f"Pick them with care ({ACT_HOURS}h)", "Perception", pick),
-            Option(f"Strip what you can, fast ({ACT_HOURS}h)", "Agility", pick, -2)]
+    warn = f" (bare-handed: {matter.GUARDS[guard][0]} will hurt)" if guard else ""
+    opts = [Option(f"Pick them with care{warn} ({ACT_HOURS}h)", "Perception", pick),
+            Option(f"Strip what you can, fast{warn} ({ACT_HOURS}h)", "Agility", pick, -2)]
     blade = items.in_hand(st.inventory, "blade")
     if blade:  # a blade in hand cuts clean: more of the good part, and less of a mess
-        opts.insert(0, Option(f"Cut them clean with your blade ({ACT_HOURS}h)", "Craft", pick, items.amount("blade", blade["rarity"]) + 1,
-                              "a blade in hand"))
-    return Encounter(f"The {name}", f"You look the {name} over: what could they be good for?", kind="wild", options=opts,
-                     yields=spoils.on())
+        opts.insert(0, Option(f"Cut them clean with your blade ({ACT_HOURS}h)", "Craft", lambda d: pick(d, False),
+                              items.amount("blade", blade["rarity"]) + 1, "a blade in hand"))
+    wrap = matter.wraps(st) if guard else None
+    if wrap is not None:  # M43: a hide or a cloth round your hands
+        opts.insert(0, Option(f"Wrap your hands in the {wrap['name']} and pick them ({ACT_HOURS}h)", "Perception",
+                              lambda d: pick(d, False)))
+    text = f"You look the {name} over: what could they be good for?"
+    if guard:
+        text += f" {marks.cap(matter.GUARDS[guard][0])} would not be kind to bare hands."
+    return Encounter(f"The {name}", text, kind="wild", options=opts, yields=spoils.on())
 
 
 def hunt(scene, c, name: str) -> Encounter:

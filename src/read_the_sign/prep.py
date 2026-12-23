@@ -49,10 +49,13 @@ def fit(mats: list[dict], reqs) -> int:
 MUCH, MUCH_WORDS = 3, "a lot of it"  # a need that says it wants a lot of it: so many helpings of one kind
 
 
-def choices(inventory: list[dict], reqs, much: int = 1) -> list[list[dict]]:
+def choices(inventory: list[dict], reqs, much: int = 1, job: str = "") -> list[list[dict]]:
     """What in your pack could meet a need: each thing that does alone, else pairs; the best first, at most three.
-    A need for a lot of something takes `much` helpings of one kind, never a handful."""
-    mats = [i for i in inventory if i.get("id") == "material"]
+    A need for a lot of something takes `much` helpings of one kind, never a handful. M43: a thing whose body will not do
+    the job (`matter.unfit`: too small, too heavy, no grip, no sheet) is left out, however good its qualities."""
+    from . import matter
+
+    mats = [i for i in inventory if i.get("id") == "material" and not matter.unfit(i, job)]
     alone = [[m] for m in mats if all(m["props"].get(p, 0) >= n for p, n in reqs)]
     if much > 1:
         kinds: dict = {}
