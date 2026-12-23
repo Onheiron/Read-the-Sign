@@ -124,7 +124,7 @@ class Teller:
                 after.append(ln)
         intro = [ln for ln in block[1:] if not ln.startswith(("[", ">")) and not OPTION.match(ln) and not ROLL.match(ln)]
         intro = intro[: intro.index(after[0])] if after and after[0] in intro else intro
-        intro = [re.sub(r"\s*(?:Not yet|Elsewhere): .*$", "", ln) for ln in intro]  # what cannot be tried here is the menu's business
+        intro = [re.sub(r"\s*(?:Not yet|Elsewhere): .*$", "", ln) for ln in intro if ln != "What do you do here?"]  # what cannot be tried here is the menu's business
         if pick.startswith(("Gather ", "Look the place over", "Test the", "Leave it for now", "Leave them be")) and not \
                 any(w in " ".join(after) for w in ("could help", "Now you can", "done", "poison", "bites")):
             return
@@ -132,7 +132,7 @@ class Teller:
         if pick.startswith("Test the") or title.startswith("Testing the") or (title == "Work on what you carry" and "You make" not in said) or \
                 (intro[:1] and intro[0].startswith("In your sleep") and "You wake sure" not in said):
             return
-        mattered = any(w in said for w in ("could help", "Now you can", "poison", "bites", "badly", "You make"))
+        mattered = any(w in said for w in ("could help", "Now you can", "poison", "bites", "badly", "You make", "shows you how"))
         if intro[:1] and intro[0].startswith(ROUTINE) and not mattered:
             return
         quest = "critical" in " ".join(opts.values()) or "minor" in " ".join(opts.values()) or title.startswith("Your goal")
@@ -151,6 +151,7 @@ class Teller:
             how = {"epic failure": " It went as badly as it could.", "failure": " It did not work.",
                    "epic success": " It went better than anyone could have hoped."}.get(roll.group(2), "")
         tale = f"{head} {'You chose to ' + did + '.' if did and not did.startswith(('take it', 'leave')) else ''}{how} {_sentences(after)}"
+        tale = re.sub(r"\s{2,}", " ", tale)
         if quest:
             tale = "★ " + tale.strip()
         self.flush_trip()
