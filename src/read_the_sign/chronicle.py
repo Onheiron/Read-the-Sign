@@ -252,7 +252,11 @@ class Teller:
                 self.cradle(block)
             elif phase == "MOVE":
                 if any(ln.startswith("The lander drops") for ln in block):
-                    asked = [ln for ln in block if not ln.startswith(("GOAL", "  ", "The lander's scanner", "New goal", "⧗"))]
+                    asked, since = [], False
+                    for ln in block:  # what the ship heard of the site since the last landing is told too (M45)
+                        since = ln.startswith("Since the last landing here") or (since and ln.startswith("  "))
+                        if since or not ln.startswith(("GOAL", "  ", "The lander's scanner", "New goal", "⧗")):
+                            asked.append(ln.strip())
                     self.para(_sentences(asked))
                 else:
                     self.move(block)
