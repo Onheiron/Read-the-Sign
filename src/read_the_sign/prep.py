@@ -46,10 +46,21 @@ def fit(mats: list[dict], reqs) -> int:
     return 1 + min(3, max(0, margin) // 2)
 
 
-def choices(inventory: list[dict], reqs) -> list[list[dict]]:
-    """What in your pack could meet a need: each thing that does alone, else pairs; the best first, at most three."""
+MUCH, MUCH_WORDS = 3, "a lot of it"  # a need that says it wants a lot of it: so many helpings of one kind
+
+
+def choices(inventory: list[dict], reqs, much: int = 1) -> list[list[dict]]:
+    """What in your pack could meet a need: each thing that does alone, else pairs; the best first, at most three.
+    A need for a lot of something takes `much` helpings of one kind, never a handful."""
     mats = [i for i in inventory if i.get("id") == "material"]
     alone = [[m] for m in mats if all(m["props"].get(p, 0) >= n for p, n in reqs)]
+    if much > 1:
+        kinds: dict = {}
+        for (m,) in alone:
+            kinds.setdefault(m["name"], []).append(m)
+        out = [ms[:much] for ms in kinds.values() if len(ms) >= much]
+        out.sort(key=lambda ms: -fit(ms, reqs))
+        return out[:3]
     out = alone
     if not out and len(reqs) == 2:
         a = [m for m in mats if m["props"].get(reqs[0][0], 0) >= reqs[0][1]]
@@ -66,6 +77,8 @@ def choices(inventory: list[dict], reqs) -> list[list[dict]]:
 
 
 def names(mats: list[dict]) -> str:
+    if len(mats) > 1 and len({m["name"] for m in mats}) == 1:  # so many helpings of one kind
+        return f"{len(mats)} {mats[0]['name']}"
     return " and the ".join(m["name"] for m in mats)
 
 

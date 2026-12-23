@@ -110,8 +110,10 @@ def read(_p):
                 tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
             elif has("Ask about the roads") and tries.get(("ask",tuple(st.pos)),0)<1:
                 tries[("ask",tuple(st.pos))]=1; pick=has("Ask about the roads")  # M39: read the roads and the folk first
+            elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<len(chal):  # the quest's own steps here first, the questions first
+                chal.sort(key=lambda l: not l.endswith("?")); k=tries.get(("chal",p0,st.turn//24),0)
+                tries[("chal",p0,st.turn//24)]=k+1; pick=chal[k]
             elif any("could help" in l for l in labels): pick=next(l for l in labels if "could help" in l)
-            elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<1: tries[("chal",p0,st.turn//24)]=1; pick=chal[0]
             elif has("Go down under") and tries.get(("down",tuple(st.pos)),0)<1: tries[("down",tuple(st.pos))]=1; pick=has("Go down under")
             elif has("Talk to the") and tries.get(("talk",tuple(st.pos)),0)<1: tries[("talk",tuple(st.pos))]=1; pick=has("Talk to the")
             else: pick=r.choice([l for l in labels if l not in ("Make camp and sleep","Look for food") and not l.startswith("Save")] or labels)

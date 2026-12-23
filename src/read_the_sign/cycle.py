@@ -1517,7 +1517,7 @@ def challenge(scene, node) -> Encounter:
         dc = play.dc(node, way)
         mat = next((play.saga.nodes[c] for c in way.needs if play.saga.nodes[c].material and not play.done(play.saga.nodes[c])), None)
         if prep.on() and mat is not None:  # M37: you choose what to use; how well it fits is the bonus
-            choices = prep.choices(st.inventory, mat.key[1:])
+            choices = prep.choices(st.inventory, mat.key[1:], mat.much)
             best = prep.fit(choices[0], mat.key[1:]) if choices else 0
             rest = ", ".join(x for x in why.split(", ") if x and not x.startswith("with the "))
             for ms in choices:

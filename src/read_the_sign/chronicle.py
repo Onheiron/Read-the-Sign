@@ -22,6 +22,7 @@ from . import marks
 
 PHASE = re.compile(r"^== ([A-Z ]+) ==$")
 STATUS = re.compile(r"^\[Day (\d+), hour \d+ of \d+, ([a-z]+), [^|]*\| ([^|]+) \| Health (\d+)/(\d+)")
+CARD = re.compile(r"^[A-Z][\w\-' ]+ \((?:common|uncommon|rare|epic|legendary|mythic)\): ")
 OPTION = re.compile(r"^\s+(\d+)\. (.*)$")
 ROLL = re.compile(r"^\((\w+) roll -?\d+: ([a-z ]+)\)$")
 CHANGE = re.compile(r"\((?:[+-]\d+ [a-z]+(?:, [^)]*)?)\)")
@@ -35,6 +36,11 @@ def _clean(line: str) -> str:
     line = CHANGE.sub("", line)
     line = re.sub(r"\s*\[[A-Z][a-z]+(?:, [^\]]*)?\]", "", line)  # [Stat, odds]
     line = re.sub(r"\s*\((?:about )?\d+h[^)]*\)", "", line)  # (4h, easy, minor)
+    line = re.sub(r"\s*\(\+\d+; [^)]*\)", "", line)  # (+2; 4h, very hard, minor)
+    line = re.sub(r"\s*\(\d+\+ on the d20\)", "", line)  # the number a roll needed is the menu's
+    line = re.sub(r"\s*\((?:-\d+ health|sure)\)", "", line)
+    line = line.replace(" Choose what you become:", "")
+    line = re.sub(r" \((\d+) health\)", "", line)
     line = re.sub(r"\s{2,}", " ", line)
     return line.strip()
 
@@ -78,6 +84,8 @@ class Teller:
                 self.who = name
                 self.para(f"It was named {name}:{what}.")
 
+    at_step = ""  # the quest step the last ★ was about
+
     def solve(self, block: list[str]) -> None:
         title = next((ln[1:-1] for ln in block if ln.startswith("[") and ln.endswith("]") and not ln.startswith("[Day")), "")
         if not title or title in SKIP_TITLES:
@@ -85,21 +93,38 @@ class Teller:
                 said = [ln for ln in block if not ln.startswith(("[", ">", "(")) and not OPTION.match(ln)]
                 self.para(_sentences(said[-1:]))
             return
-        opts = {m.group(1): m.group(2) for ln in block if (m := OPTION.match(ln))}
-        pick = next((opts.get(ln[2:].strip(), "") for ln in block if ln.startswith("> ")), "")
+        # the choices are read in order: each "> N" picks from the options listed just before it
+        menus: list[dict] = []
+        cur: dict = {}
+        picks: list[str] = []
+        for ln in block:
+            if (m := OPTION.match(ln)):
+                cur[m.group(1)] = m.group(2)
+            elif ln.startswith("> "):
+                picks.append(cur.get(ln[2:].strip(), ""))
+                menus.append(cur)
+                cur = {}
+        opts = menus[0] if menus else cur
+        pick = picks[0] if picks else ""
         if pick in ("Save", "Save and quit"):
             return
         roll = next((m for ln in block if (m := ROLL.match(ln))), None)
         after = []
-        seen_pick = False
+        seen_pick, n = False, 0
         for ln in block:
             if ln.startswith("> "):
+                if seen_pick and n < len(picks):  # a later choice in the same scene: a price paid, a card taken
+                    later = _clean(picks[n])
+                    if later and not CARD.match(picks[n]) and not later.startswith(("Save", "Reroll", "Take nothing", "Leave")):
+                        after.append(f"You chose to {later[0].lower() + later[1:]}.")
                 seen_pick = True
+                n += 1
                 continue
             if seen_pick and not OPTION.match(ln) and not ROLL.match(ln) and not ln.startswith("["):
                 after.append(ln)
         intro = [ln for ln in block[1:] if not ln.startswith(("[", ">")) and not OPTION.match(ln) and not ROLL.match(ln)]
         intro = intro[: intro.index(after[0])] if after and after[0] in intro else intro
+        intro = [re.sub(r"\s*(?:Not yet|Elsewhere): .*$", "", ln) for ln in intro]  # what cannot be tried here is the menu's business
         if pick.startswith(("Gather ", "Look the place over", "Test the", "Leave it for now", "Leave them be")) and not \
                 any(w in " ".join(after) for w in ("could help", "Now you can", "done", "poison", "bites")):
             return
@@ -112,6 +137,13 @@ class Teller:
             return
         quest = "critical" in " ".join(opts.values()) or "minor" in " ".join(opts.values()) or title.startswith("Your goal")
         head = _sentences(intro[:2]) if not pick or quest or len(intro) <= 2 else _sentences(intro[:1])
+        self.flush_trip()  # the way here is told first
+        if quest:  # a quest step is told by its name, once while you stay at it
+            name = title.removeprefix("Your goal: ")
+            head = "" if name == self.at_step else name + ("" if name.endswith(("?", ".", "!")) else ".")
+            if title.startswith("Your goal") and name != self.at_step:
+                head += " " + _sentences([ln for ln in intro[:2] if "much worse" in ln or "worse than" in ln][:1])
+            self.at_step = name
         did = _clean(pick)
         did = did[0].lower() + did[1:] if did else ""
         how = ""
@@ -152,6 +184,7 @@ class Teller:
         """The day's walking in one line: the places you made for by name, and what the way was like."""
         if not self.trip:
             return
+        self.at_step = ""  # you left: a step met again is named again
         named: list[str] = []
         for dest, _ in self.trip:
             if (dest[:1].isupper() or dest.startswith(("the stone", "the ruin", "the town", "the village", "your lander", "the signpost"))) \

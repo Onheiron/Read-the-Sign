@@ -230,8 +230,11 @@ def quest_rows(ws, width: int) -> list[Row]:
             mark, ms = ("★ ", "a") if is_goal else ("○ ", "t")
         if n.material:
             have = n.id in st.saga_cleared
+            carried = sg.carried(n)
             rows.extend(note_row(lead, mark, ms, n.text, [("carry it" if not have else "you have it", "d")], "b" if not have else ""))
-            if not have and n.sources:
+            if carried:
+                rows.extend([[(cont + "   ", "d"), (line, "g")] for line in wrap(carried, max(10, width - len(cont) - 3))])
+            elif not have and n.sources:
                 rows.extend([[(cont + "   ", "d"), (line, "k")] for line in wrap(n.sources.strip(), max(10, width - len(cont) - 3))])
             return
         where = marks.plain(ws.where_text(n.pos)) if n.pos else ""

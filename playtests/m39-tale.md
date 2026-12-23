@@ -1,179 +1,169 @@
-Above Fukhniru, on Khybe.
+Above Oukhkou, on Taiqui.
 
-The cradle grew a body of the Rukhthuhath.
+The cradle grew a body of the Abokh.
 
-It was named Ekhukh: fast as a thrown stone, with eyes that miss nothing, half deaf and cold to others.
+It was named Abukh: thin-armed and slight, quick to tire, silent as a shadow and all thumbs.
 
-The task: Seal the old power-house of Oulke.
+The task: Bring the water back to Cheupue.
 
-The lander drops out of orbit toward Fukhniru. You carry a ration pack from the ship. It will not last long. The old power-house of Oulke was left running when the old world fell, and it leaks. Oukfi, the elder of Oulke finds you. Something in the power-house of Oulke is leaking. Dead swimmers float in the river, and the children's hair comes out in handfuls.
+The lander drops out of orbit toward Oukhkou. You carry a ration pack from the ship. It will not last long. The river that fed Cheupue has jumped its bed in a flood. Ewukh, the elder of Cheupue finds you. The river that fed Cheupue has changed course in the night. The fields are drying.
 
 — Day 2, summer —
 
-You went on through the wild.
+You went on through the wild. Somewhere along it you lost your bearings. You slept where you dropped.
 
-Steps behind you that stop when you stop. When you look, there is nothing there; the sounds of the land have gone quiet. You chose to stand still and wait it out (5+ on the d20). You stand your ground. Whatever it is, it goes.
+★ Cross the Ekhikh. You chose to prepare: Look it over and work out how it is best done. You are better placed now: +2 when you try.
 
-You went on to Oulke.
+★ You chose to ford the Ekhikh where it runs shallow. It is done. Now you can walk up the Ekhikh to where it turned at Cheupue. You are getting tired.
 
-A group of Kifoukh travellers in harnesses hung with beads comes along the road. You chose to ask for news (11+ on the d20). It did not work. They have no time for a stranger.
-
-— Day 3, autumn —
-
-You went back to Oulke.
-
-Kifoukh in harnesses hung with beads come out to meet you at the edge of Oulke. Like all the Kifoukh, they count the days by the moons, not the suns. You chose to greet them in their own words (7+ on the d20). It did not work. They are polite, but no more.
-
-— Day 4, autumn —
-
-You went on to Piha.
-
-Rukhthuhath in layered, many-coloured scarves come out to meet you at the edge of Piha. Like all the Rukhthuhath, they sing to their dead every evening. You chose to show open hands and wait (5+ on the d20). They make you welcome in Piha, and someone runs to fetch the elders.
-
-You went back to Oulke.
-
-Four Rukhthuhath men step out on the road ahead, blades out. One holds out an open hand. You chose to fight them (9+ on the d20). It did not work. They are too many. They beat you and take what they want. You have nothing to lose but your strength: taken by the robbers.
-
-— Day 5, autumn —
-
-You went back to Piha.
-
-In Piha people know the roads, and each other. You chose to ask the carters and the old ones (13+ on the d20). Pekhpe, the elder of Piha values anything scented.
-
-You went back to Oulke.
-
-The ground gives way under your foot. You chose to grab for a hold (9+ on the d20). You catch yourself in time.
+— Day 3, summer —
 
 You went on through the wild.
 
-A group of Rukhthuhath travellers in layered, many-coloured scarves comes along the road. You chose to ask for news (11+ on the d20). They talk for a while. They tell you of the ruin of Vovpife, to the west.
+★ Why did the river leave Cheupue? You chose to walk up the Ekhikh to where it turned. Now you know why: a slide came down into the Ekhikh upstream and pushed it out of its bed. There is a way at the root of it: clear the slide out of the Ekhikh at Cheupue. But that is not the whole of it: why did the slope come down? You are exhausted. Every step is an effort.
+
+You went on through the wild. You slept where you dropped.
+
+— Day 4, summer —
+
+You went on to your lander.
+
+Something catches the light a little way off the path. You chose to search for it. There it is, half buried under the leaves.
+
+You went back to your lander.
+
+— Day 5, summer —
 
 You went on through the wild.
 
-A small othe with chitin plates stands right in front of you, and it has seen something move. It is their breeding season, and it is guarding its young. You chose to drive it off. It did not work. Your shout only makes the othe angry. You face a small othe. It looks unhurt. You are unhurt. You miss. The othe misses. You face a small othe. It looks unhurt. You are unhurt. You hit the othe. The othe misses. You face a small othe. It looks wounded. You are unhurt. You hit the othe. The othe falls still.
+The water you drank sits wrong. Your skin goes cold and your guts cramp. You chose to rest and let it pass. You shake it off.
 
-You went back to Piha.
+You went back to your lander, and through the wild between. You slept where you dropped.
 
-★ Every engine of the old days answers to the words it was made with. You need it to cool Oulke before it burns through, or to shut the controls down from its own controls. Not yet: Search the old halls of Fikhdotha for its makers' marks: first: find something glowing. You chose to ask the keepers of the Rukhthuhath for the old records (6+ on the d20). It did not work.
+— Day 6, summer —
 
-It has not worked, but it is not lost yet. You could still get it through, at a price. You chose to four-Leaf (uncommon): +2 Luck. You push through it with everything you have, and it costs you: you are hurt (4 health). You get through, but with nothing to show for it. Someone who heard of it pays you for your trouble: 4 Oun shells. One thing less before you can cool Oulke before it burns through. One thing less before you can shut the controls down from its own controls. You feel something change in you. Choose what you become: You take Four-Leaf.
+You went on through the wild. You slept where you dropped.
 
-— Day 7, winter —
-
-You went back to Oulke.
-
-In Oulke people know the roads, and each other. You chose to ask the carters and the old ones (13+ on the d20). It did not work. They shrug at a stranger's questions.
-
-You went on to Nekhou.
-
-The noriv has not seen you yet. You chose to run it down (2+ on the d20). It went better than anyone could have hoped. You bring down the noriv.
-
-You went back to Oulke.
-
-— Day 8, winter —
-
-You went on through the wild. Somewhere along it you lost your bearings.
-
-By the way sits a Kifoukh traveller in harnesses hung with beads, holding a wound that will not stop bleeding. You chose to guide them to their own (9+ on the d20). You walk them, slowly, to where their own can find them. They tell you of the town of Koulan, to the southwest.
-
-Word on the road (day 9): Dead swimmers float belly-up in the river below Oulke. The trouble has grown: its ways are harder now.
-
-— Day 9, winter —
-
-You went on to your lander. You slept where you dropped.
-
-— Day 10, winter —
-
-You went back to Oulke.
-
-Steps behind you that stop when you stop. When you look, there is nothing there; the sounds of the land have gone quiet. You chose to stand still and wait it out (5+ on the d20). You stand your ground. Whatever it is, it goes.
-
-You went back to Oulke, and through the wild between.
-
-Four Kifoukh men step out on the road ahead, blades out. One holds out an open hand. You chose to fight them (9+ on the d20). It went better than anyone could have hoped. You knock the leader down; the rest run, leaving their bundles.
-
-— Day 11, spring —
-
-You went back to Oulke.
-
-The ground gives way under your foot. You chose to grab for a hold (9+ on the d20). It went as badly as it could. You go down hard on the rocks, and lie there a long while before you can stand. For a moment the pain is far away, and you watch yourself bleed as if it were someone else. You are exhausted. Every step is an effort.
-
-You went back to Oulke. You slept where you dropped.
-
-— Day 12, spring —
-
-You went back to Oulke, and through the wild between.
-
-A group of Kifoukh travellers in harnesses hung with beads comes along the road. You chose to ask for news (11+ on the d20). It did not work. They have no time for a stranger.
-
-— Day 13, spring —
-
-You went back to Oulke, and through the wild between.
-
-By the way sits a Kifoukh traveller in harnesses hung with beads, holding a wound that will not stop bleeding. You chose to guide them to their own (8+ on the d20). You walk them, slowly, to where their own can find them. They tell you of the town of Khevshoshikh, to the southeast. You are getting tired.
-
-— Day 14, summer —
-
-You went back to Oulke and the ruin.
-
-A medium divduth with a ribbed hide stands to the north, and it has seen something move. It is their breeding season, and it is guarding its young. You chose to stand tall and make noise (9+ on the d20). The divduth hesitates, then turns away.
-
-You went on to the signpost.
-
-— Day 15, summer —
-
-You went back to Oulke.
-
-— Day 16, summer —
+You sleep 3 hours. You wake: something is moving close. You chose to lie still and wait. It went better than anyone could have hoped. Something goes, and leaves its tracks behind: you learn its ways.
 
 You went on through the wild.
 
-The sky goes black and a storm breaks over you. You chose to find shelter (9+ on the d20). You find good shelter and rest while it passes. You are getting tired.
+The sky goes black and a storm breaks over you. You chose to find shelter. You find good shelter and rest while it passes.
 
-Word on the road (day 17): The ground round the power-house of Oulke is warm to the touch. The trouble has grown: its ways are harder now.
+You went on through the wild.
 
-You went back to your lander. Somewhere along it you lost your bearings. You slept where you dropped.
+The grass ahead lies too flat, and a sapling is bent where no wind bends it. You chose to jump clear of it. It did not work. A noose snaps tight round your ankle and hoists you off the ground.
 
-— Day 17, summer —
+— Day 7, summer —
 
-You went back to your lander. Hunger went with you.
+You went on through the wild.
 
-Your stomach is a knot and your hands shake. You will not get much further without food. You chose to forage along the way (9+ on the d20). It did not work. You find nothing you dare to eat here. You find nothing. You go on with nothing in you: at this rate the hunger will have you in about 60h.
+— Day 9, summer —
 
-You went back to your lander. You slept where you dropped.
+Word on the road (day 9): The old bed by Cheupue is cracking dry. The trouble has grown: its ways are harder now.
 
-Your stomach is a knot and your hands shake. You will not get much further without food. You chose to forage along the way (9+ on the d20). It did not work. You find nothing you dare to eat here. You find nothing. You go on with nothing in you: at this rate the hunger will have you in about 40h.
+You went on through the wild. Somewhere along it you lost your bearings. You slept where you dropped.
+
+A medium liavoukh with a coat that changes with the season stands to the east, and it has seen something move. It is their breeding season, and it is guarding its young. You chose to slip away through cover. The liavoukh watches you go a long way round. You are exhausted. Every step is an effort.
+
+— Day 10, autumn —
+
+You went on through the wild. Somewhere along it you lost your bearings. You slept where you dropped.
+
+— Day 12, autumn —
+
+You went on through the wild. Somewhere along it you lost your bearings. You slept where you dropped.
+
+The grass ahead lies too flat, and a sapling is bent where no wind bends it. You chose to jump clear of it. You step over the snare.
+
+You went on through the wild.
+
+A hand in your pack, a face gone in the crowd: your chou sponges tips is gone. You chose to follow them. You catch them at the edge of the road and take back your chou sponges tips.
+
+You went on through the wild.
+
+The Ekhikh runs fast and deep across your way, and there is no bridge here. You chose to look for stepping stones. It did not work. The Ekhikh takes your legs. You come out far downstream, bruised.
+
+— Day 13, autumn —
+
+You went on through the wild. You slept where you dropped.
+
+— Day 14, autumn —
+
+You went on through the wild. Somewhere along it you lost your bearings. You slept where you dropped.
+
+The okhbou has not seen you yet. You chose to run it down. You bring down the okhbou. Before you are done, okhbous come to the smell of the kill and wait at a distance.
+
+You went on through the wild.
+
+★ Why did the slope come down? You chose to prepare: Look it over and work out how it is best done. You are better placed now: +2 when you try.
+
+★ You chose to look at the bare slopes. Now you know why: the slopes above the Ekhikh were stripped bare; nothing held them when the rain came. There is a way at the root of it: plant ochre ribbon-weed on the bare slope to hold it at Cheupue. You are exhausted. Every step is an effort.
+
+— Day 16, autumn —
+
+You went on to Cheupue. Somewhere along it you lost your bearings. You slept where you dropped.
+
+Fuefupoe in loose white wraps come out to meet you at the edge of Cheupue. Like all the Fuefupoe, they leave food out for the Ancients. You chose to greet them in their own words. It went better than anyone could have hoped. They make you welcome in Cheupue, and someone runs to fetch the elders. They tell you of the town of Thuibaegei, to the northwest.
+
+Word on the road (day 17): The Fuefupoe of Cheupue carry water from far off. The trouble has grown: its ways are harder now.
+
+— Day 17, autumn —
+
+You went back to Cheupue, and through the wild between. You slept where you dropped.
+
+The okhbou has not seen you yet. You chose to run it down. You bring down the okhbou. Before you are done, okhbous come to the smell of the kill and wait at a distance. You are getting tired.
 
 — Day 18, autumn —
 
-You went back to your lander.
+You went back to Cheupue.
 
-Your stomach is a knot and your hands shake. You will not get much further without food. You chose to forage along the way (9+ on the d20). Too hungry to wait, you eat some path trees. They stay down. Your stomach growls. You need to eat soon.
+In Cheupue people know the roads, and each other. You chose to buy a round and listen. Uynoe, the elder of Weudoo values anything sharp.
+
+You went on through the wild.
+
+The okhbou has not seen you yet. You chose to run it down. You bring down the okhbou. Before you are done, okhbous come to the smell of the kill and wait at a distance. You are getting tired.
 
 — Day 19, autumn —
 
-You went back to your lander and back to Oulke. You slept where you dropped.
+You went back to Cheupue, and through the wild between. You slept where you dropped.
 
-You are hungry, and nothing in your bag is food you are sure of. Better find out now, while you still have the strength. You chose to forage along the way (9+ on the d20). It did not work. You find nothing you dare to eat here.
+★ Bring the water back to Cheupue. The river that fed Cheupue has jumped its bed in a flood. It is much worse than when you landed. You chose to prepare: Look it over and work out how it is best done. You are better placed now: +2 when you try.
+
+★ You chose to prepare: Ask the folk here how they would go about it. You are better placed now: +2 when you try.
+
+★ You chose to plant ochre ribbon-weed on the bare slope to hold it, using the chou sponges tips. It went as badly as it could. The chou sponges tips go to ruin. You try to plant ochre ribbon-weed on the bare slope to hold it. It breaks and lays your arm open. That way is closed to you now. 3 other ways to bring the water back to Cheupue remain. You come out of it badly hurt.
+
+You went on through the wild.
 
 — Day 20, autumn —
 
-You went back to Oulke. You slept where you dropped.
+You went on through the wild. You slept where you dropped.
 
-Your stomach is a knot and your hands shake. You will not get much further without food. You chose to forage along the way (9+ on the d20). You find panrokh moss and watch a small creature eat them first. Safe. You eat your fill. Your stomach growls. You need to eat soon.
+A group of Fuefupoe travellers in loose white wraps comes along the road. You chose to ask for news. They talk for a while. They tell you of the village of Ikhib, to the northwest.
 
-You went back to your lander.
+— Day 21, autumn —
 
-You are hungry, and nothing in your bag is food you are sure of. Better find out now, while you still have the strength. You chose to forage along the way (9+ on the d20). Too hungry to wait, you eat some diha grass. They burn in your throat. Your stomach growls. You need to eat soon.
+You went back to Cheupue, and through the wild between. You slept where you dropped.
 
-You went back to your lander.
+You sleep 5 hours. You wake: a liavoukh is moving close. You chose to lie still and wait. You drive a liavoukh off into the dark, and sleep no more that night.
 
-A medium divduth with a ribbed hide stands to the west, and it has seen something move. It is hungry and it is not afraid. You chose to drive it off. It did not work. Your shout only makes the divduth angry. You face a medium divduth. It looks unhurt. You are wounded. You miss. The divduth misses. You face a medium divduth. It looks unhurt. You are wounded. You hit the divduth. The divduth hits you. You face a medium divduth. It looks lightly hurt. You are badly wounded. You are badly hurt. Running or driving it off may be wiser than another blow. You try to run, but it cuts you off. Next time you will know where the gap is. The divduth hits you. You face a medium divduth. It looks lightly hurt. You are badly wounded. You are badly hurt. Running or driving it off may be wiser than another blow. You break away and run until it stops following.
+You went back to Cheupue.
 
-— Day 21, winter —
+— Day 22, autumn —
 
-You went back to Oulke.
+You went back to Cheupue, and through the wild between. Somewhere along it you lost your bearings. You slept where you dropped.
 
-★ The old power-house of Oulke was left running when the old world fell, and it leaks. It is much worse than when you landed. Not yet: Shut the controls down from its own controls: first: find something that carries a current. A way at the root of it, once you know why: first find out: why does the power-house of Oulke leak? You chose to cool Oulke before it burns through, using the diha grass leaves (+2; 4h, very hard, minor) (8+ on the d20). The diha grass leaves go into it. You get through, but with nothing to show for it. Those you helped press a purse on you: 20 Oun shells.
+— Day 23, autumn —
 
-THE END. The power-house of Oulke is quiet and sealed. The Kifoukh put a fence round it, and your name on the fence. But you never went to the root of it: the silted channels are still there. They will call you Machinist of Oulke from now on. The title stays with this body: it helps with engines, and what they do, more on this planet, most among the people who gave it. Your journey on this planet is over.
+You went back to Cheupue.
+
+★ Bring the water back to Cheupue. The river that fed Cheupue has jumped its bed in a flood. It is much worse than when you landed. You chose to prepare: Look it over and work out how it is best done. You are better placed now: +2 when you try.
+
+★ You chose to prepare: Ask the folk here how they would go about it. You are better placed now: +2 when you try.
+
+★ You chose to clear the slide out of the Ekhikh, using the oub grass seed-heads. It did not work.
+
+It has not worked, but it is not lost yet. You could still get it through, at a price. You chose to push through, whatever it costs your body. You push through it with everything you have, and it costs you: you are hurt. The oub grass seed-heads go into it. You get through, but with nothing to show for it. Those you helped press a purse on you: 40 Khoecho seeds.
+
+THE END. Water runs back into the fields of Cheupue. The Fuefupoe dance in the channel. And it will not come back: you went to the root of it, the slide upstream. They will call you Builder of Cheupue from now on. The title stays with this body: it helps with building and old walls, more on this planet, most among the people who gave it. Your journey on this planet is over.

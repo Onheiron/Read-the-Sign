@@ -131,3 +131,14 @@ def test_signs_watched_roads_and_wants():
     signs.learn_want(ws.state, elder)
     ws.state.inventory.append({"id": "material", "name": "gift", "props": {elder.want: 8}, "rarity": "common"})
     assert signs.gift(ws.state, elder)["name"] == "gift"
+
+
+def test_a_lot_of_it_takes_three_of_a_kind():
+    from read_the_sign import prep
+
+    leaf = lambda: {"id": "material", "name": "leaves", "props": {"cold": 7}}  # noqa: E731
+    inv = [leaf(), leaf(), {"id": "material", "name": "ice", "props": {"cold": 9}}]
+    assert prep.choices(inv, (("cold", 6),), 3) == []  # a handful will not do
+    inv.append(leaf())
+    got = prep.choices(inv, (("cold", 6),), 3)
+    assert len(got) == 1 and len(got[0]) == 3 and prep.names(got[0]) == "3 leaves"

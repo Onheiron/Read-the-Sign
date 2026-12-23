@@ -140,6 +140,7 @@ class Node:
     sources: str = ""  # a material step: where such a thing might come from
     beasts: list[str] = field(default_factory=list)  # a material step: species whose bodies would do
     leads: list = field(default_factory=list)  # M36: a material step: (what to do, where) for each source that has a place
+    much: int = 1  # a material step that wants a lot of it: so many helpings of one kind (prep.choices)
     learn: str = ""  # a cause: what you find out once it is done
 
     @property
@@ -282,6 +283,9 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
                 if child not in way.needs and child != nid:
                     way.needs.append(child)
                     way.reasons.append(_first(b.text))
+                    if prep.MUCH_WORDS in b.text and nodes[child].material:  # a handful will not do
+                        nodes[child].much = prep.MUCH
+                        nodes[child].text += f" ({prep.MUCH} of one kind)"
             node.ways.append(way)
         if node.ways and not node.cause and not node.clue and not choice and not node.part and node.key[0] not in ("stop", "favour", "garb", "lesson", "vessel") and node.ways[0].stat and \
                 not any(nodes[c].choice for c in node.ways[0].needs) and \
@@ -418,7 +422,7 @@ class SagaPlay:
                     lines.append(f"Done: {marks.uncap(n.text)}. Your {own} will do {n.purpose or 'what you need'}.")
                 continue
             if n.material and prep.on():  # M37: nothing is used for you; you are told once what could do
-                mats = Play.covers(st.inventory, n.key[1:])
+                mats = next(iter(prep.choices(st.inventory, n.key[1:], n.much)), None)
                 if mats and f"fits:{n.id}:{mats[0]['name']}" not in st.knowledge:
                     st.knowledge.append(f"fits:{n.id}:{mats[0]['name']}")
                     lines.append(f"The {prep.names(mats)} you carry could do {n.purpose or 'for your quest'}: "
@@ -521,7 +525,7 @@ class SagaPlay:
                 if self.done(need):
                     b += 2
                     continue
-                opts = prep.choices(scene.state.inventory, need.key[1:])
+                opts = prep.choices(scene.state.inventory, need.key[1:], need.much)
                 if not opts:
                     return False, 0, f"first: {marks.uncap(need.text)}"
                 b += prep.fit(opts[0], need.key[1:])
@@ -622,6 +626,13 @@ class SagaPlay:
     def progress(self) -> tuple[int, int]:
         return len([i for i in self.state.saga_cleared if i in self.saga.nodes]), len(self.saga.nodes)
 
+    def carried(self, n) -> str:
+        """M37: what you carry that could do for a material step, in words ("" if nothing or prep is off)."""
+        if not prep.on() or not n.material or n.id in self.state.saga_cleared:
+            return ""
+        opts = prep.choices(self.state.inventory, n.key[1:], n.much)
+        return f"You carry what could do: the {prep.names(opts[0])}; you choose what to use when you try." if opts else ""
+
     def aim(self, scene) -> list[str]:
         """The goal and the steps still open, each with why and how hard (the plain text's quest sheet)."""
         out = [f"GOAL: {self.saga.goal_text}."] + [f"  {x}" for x in twists.status(self, scene)]
@@ -632,7 +643,8 @@ class SagaPlay:
             if n.text.endswith("?") and n.purpose:  # a question: what knowing it would let you do
                 why = f" Knowing it would let you {n.purpose.removeprefix('to ')}"
             if n.material:
-                out.append(f"  {n.text}{why}.{n.sources}")
+                have = self.carried(n)
+                out.append(f"  {n.text}{why}." + (f" {have}" if have else n.sources))
             else:
                 ways = "; ".join(f"{self.way_label(n, i)} [{f'{w.stat}, {difficulty(w.dc)}' if w.stat else 'paid' if w.cost else 'your choice'}]" for i, w in enumerate(n.ways)
                                  if not w.anyway and not self.way_closed(n, i))
