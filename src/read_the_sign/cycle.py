@@ -40,6 +40,7 @@ from . import (
     moods,
     people,
     perils,
+    prep,
     rng,
     strange,
     survival,
@@ -282,7 +283,7 @@ def chance_of_success(stat: int, bonus: int) -> float:
 
 def odds(stat: int, bonus: int) -> str:
     c = chance_of_success(stat, bonus)
-    return "sure" if c >= 0.9 else "good odds" if c >= 0.6 else "even odds" if c >= 0.35 else "poor odds"
+    return "sure" if c >= (1.0 if prep.on() else 0.9) else "good odds" if c >= 0.6 else "even odds" if c >= 0.35 else "poor odds"
 
 
 @dataclass
@@ -345,7 +346,8 @@ class EncounterScene(Scene):
                 extra, title = self.titled(o)
                 helped = ", ".join(w for w in (o.why, title) if w)
                 helped = f", {helped}" if helped else ""
-                out.append(Action(f"{o.label} [{o.stat}{helped}, {odds(stats[o.stat], o.bonus + extra)}]", self._pick(o)))
+                sure = f" ({prep.need(stats[o.stat], o.bonus + extra)}+ on the d20)" if prep.on() else ""  # M37: the exact number
+                out.append(Action(f"{o.label} [{o.stat}{helped}, {odds(stats[o.stat], o.bonus + extra)}]{sure}", self._pick(o)))
         return out
 
     def _pick(self, o: Option):
@@ -365,7 +367,7 @@ class EncounterScene(Scene):
             if self._degree == 0 and o.stat is not None and not self.state.over:
                 deeds.did(self.state, "epic_survived")
             if (len(self.state.pending_finds) == finds_before and not self.state.over
-                    and nxt is None and hasattr(self.back, "queue_find")):
+                    and nxt is None and hasattr(self.back, "queue_find") and not (o.idle and prep.on())):  # M37: walking away wins nothing
                 # every SOLVE ends in a LOOT: richer for a good outcome, poorer for a bad one or for walking away
                 d = 1 if o.idle else self._degree
                 source = self.enc.source or self.back.find_source()
@@ -1477,12 +1479,21 @@ def challenge(scene, node) -> Encounter:
                 waiting.append(line)
             continue
 
-        def attempt(d: int, i=i):
+        def attempt(d: int, i=i, using=None, tried=0):
             st.turn += scene.quest_hours
-            for line in play.resolve(node.id, i, d, scene):
-                scene.write(line)
-                scene._note(line)
-            scene._saga_check()
+
+            def settle(d: int):
+                play.using, play.tried_bonus = list(using or []), tried
+                for line in play.resolve(node.id, i, d, scene):
+                    scene.write(line)
+                    scene._note(line)
+                scene._saga_check()
+
+            if d == 1 and prep.on():  # M37: it failed; you may pay to get it through
+                offer = prep.bargain(scene, play, node, i, settle)
+                if offer is not None:
+                    return offer
+            settle(d)
 
         if way.cost:  # M25: paid, not rolled
             opts.append(_pay(scene, play, node, i, way))
@@ -1490,10 +1501,22 @@ def challenge(scene, node) -> Encounter:
         if not way.stat:  # M24: a choice, not a roll
             opts.append(_decide(scene, play, node, i, way))
             continue
-        label = way.text + (f" {why}" if why.startswith("with the ") else "")
         stake = "⚠ critical" if play.critical(node, i) else "minor"
         dc = play.dc(node, way)
-        opts.append(Option(f"{label} ({scene.quest_hours}h, {difficulty_word(dc)}, {stake})", way.stat, attempt, bonus + DC - dc,
+        mat = next((play.saga.nodes[c] for c in way.needs if play.saga.nodes[c].material and not play.done(play.saga.nodes[c])), None)
+        if prep.on() and mat is not None:  # M37: you choose what to use; how well it fits is the bonus
+            choices = prep.choices(st.inventory, mat.key[1:])
+            best = prep.fit(choices[0], mat.key[1:]) if choices else 0
+            rest = ", ".join(x for x in why.split(", ") if x and not x.startswith("with the "))
+            for ms in choices:
+                b = bonus - best + prep.fit(ms, mat.key[1:])
+                opts.append(Option(f"{way.text}, using the {prep.names(ms)} (+{prep.fit(ms, mat.key[1:])}; {scene.quest_hours}h, "
+                                   f"{difficulty_word(dc)}, {stake})", way.stat,
+                                   lambda d, a=attempt, ms=ms, b=b: a(d, using=ms, tried=b), b + DC - dc, rest))
+            continue
+        label = way.text + (f" {why}" if why.startswith("with the ") else "")
+        opts.append(Option(f"{label} ({scene.quest_hours}h, {difficulty_word(dc)}, {stake})", way.stat,
+                           lambda d, a=attempt, b=bonus: a(d, tried=b), bonus + DC - dc,
                            "" if why.startswith("with the ") else why))
     if waiting:
         text += " Not yet: " + " ".join(waiting)
@@ -1501,6 +1524,8 @@ def challenge(scene, node) -> Encounter:
         text += " Elsewhere: " + " ".join(elsewhere)
     if any("critical" in o.label for o in opts):
         text += " A critical way is your last chance: if it fails, the quest is lost."
+    if prep.on() and any(o.stat for o in opts):  # M37: get ready before you try
+        opts += prep.options(scene, node)
     if not opts:
         text += " There is nothing you can try here yet."
     opts.append(Option("Leave it for now", None, lambda d: None, idle=True))

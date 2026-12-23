@@ -5,7 +5,7 @@ BUILD_SEED is a lone island's number, or a site of a star system as SYSTEM:PLANE
 Use fresh random seeds every time.
 """
 import tempfile
-import os, sys, random, pathlib, math; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+import os, re, sys, random, pathlib, math; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 from read_the_sign import inquiry, quest
 from read_the_sign import mind as mind_mod
 from read_the_sign.cycle import EncounterScene
@@ -21,11 +21,16 @@ from read_the_sign.system import seeds
 _b, _site = seeds(sys.argv[1])
 out=[]; st=RunState(build_seed=_b, site=_site, event_seed=int(sys.argv[2]), planet_history=sys.argv[4].split(",") if len(sys.argv)>4 else []); r=random.Random(int(sys.argv[2]))
 steps=[0]; MAX=int(sys.argv[3]); tries={}
+RANDOM=bool(os.environ.get("PLAYTEST_RANDOM"))
 def read(_p):
     sc=g.scene; labels=[a.plain for a in g.all_actions()]; steps[0]+=1
     def has(k): return next((l for l in labels if l.startswith(k)), None)
     pick=None
     if steps[0]>MAX: pick="Save and quit"
+    elif RANDOM:  # the baseline: a player who chooses at random (never saving, quitting or calling the ship)
+        pick=r.choice([l for l in labels if l not in ("Save","Save and quit") and not l.startswith(("Call the ship","Close the pack"))] or labels)
+    elif P(getattr(getattr(sc,"enc",None),"title","")) == "It is slipping away":  # M37: pay to push a failure through
+        pick=(has("Push through") if st.hp>=0.6*sc.back.character.hp_max else None) or has("Pay what it takes") or has("Let it go")
     elif isinstance(sc,CardOfferScene) or isinstance(sc,EndingScene): pick=labels[0]
     elif isinstance(sc,SwapScene):  # M35: never drop what the quest needs; make room with something it does not
         spare=[l for l in labels if l.startswith("Take it, leave") and "quest could use" not in l and "salve" not in l]
@@ -44,6 +49,9 @@ def read(_p):
         heal=has("Use the") if st.hp<0.5*g.scene.back.character.hp_max else None
         if st.energy<=2 and any("tonic" in l for l in labels): heal=next(l for l in labels if "tonic" in l and l.startswith("Use"))
         pick = (eat[0] if eat and st.food<=6 else None) or heal or "Close the pack"
+    elif type(sc).__name__=="PaceScene" and not sc.way and tries.get(("look",sc.dest,st.turn),0)<1 and \
+            (has("Look at the safer way") or (st.food<=5 and has("Look at the way by"))):
+        tries[("look",sc.dest,st.turn)]=1; pick=has("Look at the safer way") or has("Look at the way by")  # M36
     elif type(sc).__name__=="PaceScene":
         hpmax=sc.back.character.hp_max
         safe_food=any(i["id"] in ("food","rations") and (i.get("safe") or i["id"]=="rations") for i in st.inventory)
@@ -66,14 +74,18 @@ def read(_p):
             next((l for l in labels if "Food:" not in l and "Discovery: whether" not in l and not l.startswith("Save")), labels[0])
     elif isinstance(sc,EncounterScene):
         rank={"sure":0,"good odds":1,"even odds":2,"poor odds":3}
-        rated=sorted((rank.get(l.rsplit(", ",1)[-1].rstrip("]"),9),l) for l in labels if l.endswith("]"))
+        _bare=lambda l: re.sub(r" \(\d+\+ on the d20\)$","",l)
+        _need=lambda l: int(m.group(1)) if (m:=re.search(r"\((\d+)\+ on the d20\)$",l)) else 10
+        rated=sorted((rank.get(_bare(l).rsplit(", ",1)[-1].rstrip("]"),9),l) for l in labels if _bare(l).endswith("]"))
+        prep_first = bool(rated) and bool(has("Prepare:")) and _need(rated[0][1])>8 and P(sc.enc.text)!="What do you do here?"
         event = P(sc.enc.title).startswith("Step ")
         step1 = P(sc.enc.text) == "What do you do here?"
         chal=[l for l in labels for n in (sc.back.saga.here(tuple(st.pos)) if getattr(sc.back,"saga",None) else []) if l==P(n.text)]
         paid=[l for l in labels if "no roll)" in l]
         choices=[l for l in labels if "(a choice:" in l]
         waits=[l for l in labels if l.startswith("Wait here until")]
-        if paid and not step1: pick=paid[0]
+        if prep_first: pick=has("Prepare:")  # M37: get ready before a hard try
+        elif paid and not step1: pick=paid[0]
         elif waits and not step1 and not rated and st.food>4: pick=waits[0]  # M26: wait for the hour when nothing else can be tried  # M25: pay what a step costs when the purse holds it
         elif choices and not step1:  # M24: name who the clues point to, else one not cleared; else any side
             board=" ".join(inquiry.board(sc.back.saga)) if getattr(sc.back,"saga",None) else ""
@@ -131,11 +143,21 @@ def read(_p):
         if pick: i=labels.index(pick)+1; out.append(f"> {i}"); return str(i)
         if sc.cycle:
             bare=lambda l: l.lstrip("↑↗→↘↓↙←↖· ")  # moves start with the arrow of their direction
-            ev=[l for l in labels if any(bare(l).startswith(f"Go to {P(sc.place_label(n.pos))}") for n in sc.saga.open_next() if n.pos)]
+            nodes=[n for n in sc.saga.open_next() if n.pos]
+            can=[n for n in nodes if any(sc.saga.ready(n,w,sc)[0] for i,w in enumerate(n.ways) if not sc.saga.way_closed(n,i))
+                 or n.cause or n.clue]  # M36: places where something can be done now first
+            ends={tuple(n.pos) for n in (can or nodes)}
+            ev=[l for l in labels if any(bare(l).startswith(f"Go to {P(sc.place_label(n.pos))}") for n in (can or nodes))] or \
+                [P(r_["label"]) for r_ in getattr(sc,"routes",[]) if tuple(r_["path"][-1]) in ends and P(r_["label"]) in labels]
+            if not can and r.random()<0.6: ev=[]  # nothing can be done there yet: get what it needs first
             told=[n.pos for n in sc.saga.open_next() if n.pos and mind_mod.heard_from(st, n.pos) is not None]
             way=[l for l in labels if told and l[:1]==sc._arrow(told[0]) and not bare(l).startswith("Go back")]
+            leads=[l for l in labels if bare(l).startswith("Go where you could")]
+            marked=[l for l in labels if bare(l).startswith("Make for")]
             if ev and r.random()<0.85: pick=ev[0]
+            elif leads and r.random()<0.8: pick=leads[0]  # M36: go where word says the thing you need is had
             elif way and r.random()<0.7: pick=r.choice(way)  # head the way you were told
+            elif marked and r.random()<0.5: pick=marked[0]  # M36: see what the scan marked
             else:
                 m=[l for l in labels if bare(l).startswith(("Go ","Walk","Reach","Enter","Climb","Wander","Strike out"))]
                 pick=r.choice(m) if m else labels[0]

@@ -52,7 +52,8 @@ def hear(state, pos, origin) -> bool:
 
 def error(scene) -> float:
     """How far off a guess by eye can be (a share of the time): Perception sharpens it, being lost blurs it."""
-    return max(0.08, 0.3 - 0.06 * scene.character.mod("Perception")) + 0.06 * scene.state.unsure
+    off = max(0.08, 0.3 - 0.06 * scene.character.mod("Perception")) + 0.06 * scene.state.unsure
+    return off * (0.5 if _charted(scene) else 1.0)  # M36: the scan's map makes a guess by eye much better
 
 
 def guess(scene, path, slow: float = 1.0) -> tuple[float, bool]:
@@ -63,6 +64,8 @@ def guess(scene, path, slow: float = 1.0) -> tuple[float, bool]:
     for t in path:
         step = math.dist(prev, t) if prev != t else 1.0
         how = scene.knows_tile(t)
+        if not how and _charted(scene):  # M36: the land charted from orbit is judged as land seen
+            how = "seen"
         if how == "walked":
             known += cycle.tile_hours(world, t) * scene.walk_factor(t) * step
         elif how == "seen":
@@ -77,6 +80,12 @@ def guess(scene, path, slow: float = 1.0) -> tuple[float, bool]:
         r = rng.stream(scene.state.event_seed, "guess", f"{end}", f"{scene.pos}", str(clock.moment(scene.state.turn).day))
         judged *= math.exp(r.gauss(0, error(scene)))
     return (known + judged) * slow, exact
+
+
+def _charted(scene) -> bool:
+    from . import plan
+
+    return plan.charted(scene.state)
 
 
 def say(hours: float, exact: bool) -> str:

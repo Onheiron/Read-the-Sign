@@ -13,6 +13,7 @@ import collections
 import concurrent.futures as cf
 import pathlib
 import random
+import os
 import re
 import subprocess
 import sys
@@ -63,7 +64,8 @@ def play(args) -> dict:
     site, event, steps, out = args
     path = out / f"run-{site.replace(':', '_')}-{event}.txt"
     save = out / f"save-{site.replace(':', '_')}-{event}.json"
-    env = {"PLAYTEST_SAVE": str(save), "PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin:/usr/local/bin"}
+    env = {"PLAYTEST_SAVE": str(save), "PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin:/usr/local/bin",
+           **{k: v for k, v in os.environ.items() if k.startswith(("PLAYTEST_RANDOM", "PLAYTEST_GEAR", "PLAYTEST_MODS", "READ_THE_SIGN"))}}
     try:
         res = subprocess.run([sys.executable, str(ROOT / "tools" / "playtest_agent.py"), site, str(event), str(steps)],
                              capture_output=True, text=True, timeout=900, env=env, check=False)

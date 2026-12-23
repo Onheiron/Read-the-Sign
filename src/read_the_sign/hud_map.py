@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import math
 
-from . import marks, mind, twists
+from . import marks, mind, plan, twists
 from .ui.frame import Frame, fit, wrap
 
 LAND = {"ocean": ("~", "Mo"), "lake": ("~", "Mr"), "beach": (".", "Ms"), "desert": (":", "Ms"), "grassland": ('"', "Mg"),
@@ -50,6 +50,10 @@ def cell(ws, pos, quest: dict, last: set) -> tuple[str, str]:
     known = ws.knows_tile(pos)
     lm = world.landmarks.get(pos)
     place = lm is not None and (bool(known) or mind.knows_place(st, pos))  # a village you saw is on the map
+    if lm is not None and not place and plan.orbit_only(st, pos):
+        return "?", "Mq"  # M36: a mark on the scan: somebody lives, or lived, there
+    if not known and plan.charted(st):
+        known = "charted"  # M36: the land as the scan charted it, dimmer than what you saw
     if pos in quest:
         return "!", "Mk"
     if pos == tuple(world.start) and (known or place):
@@ -66,6 +70,11 @@ def cell(ws, pos, quest: dict, last: set) -> tuple[str, str]:
     if pos in world.camps:
         return "c", "Mq"
     dim = "" if known == "walked" else "."
+    if known == "charted" and pos not in last:
+        style = LAND.get(world.biome_at(x, y), ("?", ""))[1]
+        glyph = "#" if pos in world.roads else "~" if pos in world.river_at and world.biome_at(x, y) not in ("ocean", "lake") \
+            else LAND.get(world.biome_at(x, y), ("?", ""))[0]
+        return glyph, (style + "." if style else "")
     biome = world.biome_at(x, y)
     if pos in world.roads:
         glyph, style = "#", "Mn"

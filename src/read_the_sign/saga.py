@@ -19,7 +19,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from . import folk, inquiry, marks, questgen, rng, timing, twists, works
+from . import folk, inquiry, marks, prep, questgen, rng, timing, twists, works
 from . import people as folkways  # M27 (inside functions `people` is often a local name)
 from .fauna import Species
 from .world import World
@@ -139,6 +139,7 @@ class Node:
     purpose: str = ""  # what it is for, in a few words: "to catch it in a net"
     sources: str = ""  # a material step: where such a thing might come from
     beasts: list[str] = field(default_factory=list)  # a material step: species whose bodies would do
+    leads: list = field(default_factory=list)  # M36: a material step: (what to do, where) for each source that has a place
     learn: str = ""  # a cause: what you find out once it is done
 
     @property
@@ -252,6 +253,8 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         if w.key[0] == "have":  # a thing to carry: no ways to roll, only word of where it might come from
             node.sources = _sources(q, w)
             node.beasts = [q.hows[h].act.ref for h in w.hows if q.hows[h].act.verb == "defeat" and q.hows[h].act.ref]
+            node.leads = [(q.hows[h].text, tuple(q.hows[h].act.pos)) for h in w.hows
+                          if q.hows[h].act.pos is not None and not q.hows[h].text.startswith("Bind")]
             return nid
         hows = [q.hows[h] for h in w.hows]
 
@@ -281,7 +284,8 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
                     way.reasons.append(_first(b.text))
             node.ways.append(way)
         if node.ways and not node.cause and not node.clue and not choice and not node.part and node.key[0] not in ("stop", "favour", "garb", "lesson", "vessel") and node.ways[0].stat and \
-                not any(nodes[c].choice for c in node.ways[0].needs):  # no trying anyway what you must choose first
+                not any(nodes[c].choice for c in node.ways[0].needs) and \
+                (not prep.on() or any(nodes[c].part for c in node.ways[0].needs)):  # M37: only a work may be tried with parts missing
             first = node.ways[0]
             node.ways.append(Way(f"Try it anyway: {marks.uncap(first.text)}", first.stat, dc=first.dc + ANYWAY, anyway=True))
         return nid
@@ -413,6 +417,13 @@ class SagaPlay:
                     st.saga_cleared.append(n.id)
                     lines.append(f"Done: {marks.uncap(n.text)}. Your {own} will do {n.purpose or 'what you need'}.")
                 continue
+            if n.material and prep.on():  # M37: nothing is used for you; you are told once what could do
+                mats = Play.covers(st.inventory, n.key[1:])
+                if mats and f"fits:{n.id}:{mats[0]['name']}" not in st.knowledge:
+                    st.knowledge.append(f"fits:{n.id}:{mats[0]['name']}")
+                    lines.append(f"The {prep.names(mats)} you carry could do {n.purpose or 'for your quest'}: "
+                                 "you choose what to use when you try.")
+                continue
             if n.material:
                 mats = Play.covers(st.inventory, n.key[1:])
                 if mats:
@@ -506,6 +517,16 @@ class SagaPlay:
             return False, 0, f"first find out: {marks.uncap(first.text)}"
         for c in way.needs:
             need = self.saga.nodes[c]
+            if need.material and prep.on():  # M37: the best of what could do; you choose when you try (cycle.challenge)
+                if self.done(need):
+                    b += 2
+                    continue
+                opts = prep.choices(scene.state.inventory, need.key[1:])
+                if not opts:
+                    return False, 0, f"first: {marks.uncap(need.text)}"
+                b += prep.fit(opts[0], need.key[1:])
+                why.append("with the " + prep.names(opts[0]))
+                continue
             if need.material:
                 mats = Play.covers(scene.state.inventory, need.key[1:])
                 if mats is None:
@@ -550,6 +571,16 @@ class SagaPlay:
         if way.stat == "Agility" and items.bonus(scene.state.inventory, "rope"):
             b += 2
             why.append("a rope")
+        if prep.on():  # M37: what you did to get ready, and whether you bring more than when it failed
+            pb = prep.bonus(scene.state, node.id)
+            if pb:
+                b += pb
+                why.append("you prepared")
+            i = node.ways.index(way) if way in node.ways else -1
+            was = prep.barred(scene.state, node.id, i) if i >= 0 else None
+            if was is not None and b <= was:
+                return False, 0, ("it failed when you tried; try again once you bring more to it "
+                                  "(a better thing to use, preparing, someone's help)")
         return True, b, ", ".join(dict.fromkeys(why))
 
     def stake(self, node: Node, i: int) -> str:
@@ -613,6 +644,26 @@ class SagaPlay:
         node = self.saga.nodes[nid]
         st = scene.state
         lines: list[str] = []
+        if prep.on():  # M37: what you used, how you prepared
+            using, self.using = getattr(self, "using", []), []
+            prep.clear(st, nid)
+            if d >= 2 or d == 0:
+                prep.spend(st, using)
+                if using:
+                    lines.append(f"The {prep.names(using)} {'go' if len(using) > 1 or using[0]['name'].endswith('s') else 'goes'} "
+                                 + ("into it." if d >= 2 else "to ruin."))
+            if d >= 2:
+                prep.unbar(st, nid, way)
+                for c in node.ways[way].needs:
+                    if self.saga.nodes[c].material and c not in st.saga_cleared:
+                        st.saga_cleared.append(c)
+            if d == 1:
+                w = node.ways[way]
+                prep.block(st, nid, way, getattr(self, "tried_bonus", 0))
+                tried = marks.uncap(w.text).removeprefix("try it anyway: ")
+                return [f"You try to {tried}. {FAIL_TEXT.get(w.stat, 'It does not work.')}",
+                        ("That way is barred to you until you bring more to it: a better thing to use, more preparation, "
+                         "someone's help.")]
         if d >= 2 and node.ways[way].ripen and timing.pending(self, node) is None:  # M26: a slow way: it takes in days
             return timing.plant(self, node, node.ways[way], scene)
         if d >= 2:

@@ -25,6 +25,7 @@ from . import (
     needs,
     pack,
     people,
+    plan,
     quest,
     questplay,
     rng,
@@ -119,6 +120,9 @@ def land(state: RunState, write: Write, world: World) -> Scene:
         write(f"\nThe ship's scanners sweep {world.name}:")
         for line in world.planet.summary():
             write(f"  {line}")
+    if state.turn == 0:
+        for line in plan.chart(state, world):  # M36: the land as the scan charted it
+            write(line)
     scene = WorldScene(state, write, world)
     if scene.cycle and state.turn == 0:
         write("\n== MOVE ==")
@@ -1101,7 +1105,8 @@ class WorldScene(Scene):
         moving = twists.located(self.saga, pos) if getattr(self, "saga", None) is not None else None  # M23: a target that moves
         if moving is not None:
             return moving
-        return mind.knows_place(self.state, pos) or bool(self.knows_tile(pos))
+        return mind.knows_place(self.state, pos) or bool(self.knows_tile(pos)) or plan.orbit_known(self.state, pos) or \
+            (plan.charted(self.state) and mind.heard_from(self.state, pos) is not None)  # M36: told of it, on a charted land
 
     def kind_of(self, pos) -> str:
         """What a place is, with its name once you were told of it (Carlo: who tells you which way names it too)."""
@@ -1131,11 +1136,14 @@ class WorldScene(Scene):
         if self.saga is None:
             return out
         for n in self.saga.open_next():
-            if n.pos is None or self.located(n.pos) or not mind.hear(self.state, n.pos, self.pos):
+            if n.pos is None:
                 continue
-            d = self.world.bearing(self.pos, n.pos) or "here"
-            out.append(marks.cap(self.kind_of(n.pos)) + f" to the {d} has to do with the way on; "
-                       "you do not know how far.")
+            known = self.located(n.pos) and not plan.orbit_only(self.state, n.pos)
+            if known or not mind.hear(self.state, n.pos, self.pos):
+                continue
+            d = self.world.bearing(self.pos, n.pos)
+            out.append(marks.cap(self.kind_of(n.pos)) + (f" to the {d} has to do with the way on; you do not know how far."
+                                                         if d else ", right here, has to do with the way on."))
         return out
 
     def _detail(self, f: Fact) -> str:
@@ -1170,6 +1178,9 @@ class WorldScene(Scene):
             for pos in sorted(dict.fromkeys(spots), key=lambda p: math.dist(p, self.pos)):
                 if pos in taken or not self.located(pos):
                     continue  # you leave after a SOLVE; and you cannot head for a place you do not know where it is
+                if plan.orbit_only(self.state, pos) and mind.heard_from(self.state, pos) is None and \
+                        not mind.knows_place(self.state, pos):
+                    continue  # M36: a mark on the scan, but nobody told you it has to do with your quest
                 name = self.place_label(pos)
                 out.append((f"Go to {name}", pos, name))
                 taken.add(pos)
@@ -1188,6 +1199,17 @@ class WorldScene(Scene):
         for lm in known[:4]:
             out.append((f"Walk to {self.place_label(lm.pos)}", lm.pos, self.place_label(lm.pos)))
             taken.add(lm.pos)
+        if plan.charted(self.state):  # M36: what the scan marked, and where word says your quest's things are had
+            for text, pos in plan.leads(self):
+                if pos not in taken and self.world.walkable(*pos):
+                    out.append((f"Go where you could {text}", pos, self.place_label(pos)))
+                    taken.add(pos)
+            marked = sorted((lm for lm in self.world.landmarks.values() if lm.pos not in taken
+                             and plan.orbit_only(self.state, lm.pos)), key=lambda lm: math.dist(lm.pos, self.pos))
+            for lm in marked[:3]:
+                name = self.place_label(lm.pos)
+                out.append((f"Make for {name} the scan marked", lm.pos, name))
+                taken.add(lm.pos)
         # Every way you can set foot (Carlo): toward what the description told of that way, by the name it told;
         # where it told nothing, you can still walk on that way, toward nothing named.
         told = [f for f in told if f.direction and f.pos and f.kind in ("land", "relief", "road", "river", "landmark")]
@@ -2710,15 +2732,31 @@ class BeamScene(Scene):
 class PaceScene(Scene):
     """CHOOSE, second half: how you go there (cycle.PACES)."""
 
-    def __init__(self, back: WorldScene, path: list[tuple[int, int]], dest: str) -> None:
+    def __init__(self, back: WorldScene, path: list[tuple[int, int]], dest: str, way: str = "") -> None:
         super().__init__(back.state, back.write)
         self.back, self.path, self.dest = back, path, dest
+        self.way = way  # M36: "" the quickest way, else which other way this is
+        self.others: list[tuple[str, list]] = []
+        if plan.on() and not way and path and all(back.world.walkable(*t) for t in path):
+            target = tuple(path[-1])
+            safe = plan.safer(back, target, path)
+            if safe:
+                self.others.append(("the safer way", safe))
+            rest = plan.by_rest(back, target, path)
+            if rest:
+                self.others.append((f"the way by {rest[0]}", rest[1]))
 
     def header(self) -> str:
         return f"== CHOOSE ==\n[The way to {self.dest or 'the place'}]"
 
     def describe(self) -> str:
-        return f"How do you go to {self.dest or 'the place'}?"
+        text = f"How do you go to {self.dest or 'the place'}" + (f", by {self.way}?" if self.way else "?")
+        if plan.on() and self.path:
+            text += "\n" + "\n".join(plan.card(self.back, self.path))
+        return text
+
+    def _other(self, name: str, path):
+        return lambda: PaceScene(self.back, path, self.dest, way=name)
 
     def actions(self) -> list[Action]:
         base = self.back._hours(self.path)
@@ -2748,6 +2786,13 @@ class PaceScene(Scene):
             when = mind.say(*mind.guess(self.back, self.path, slow)) if mind.on() else f"{max(1, math.ceil(base * slow))}h"
             out.append(Action(f"{name} ({when}): {what}", self._go(pid)))
         out = out[:len(over)] + self._carried() + out[len(over):]
+        for name, path in self.others:  # M36: the other ways there, told by what they avoid or where they rest
+            hours, exact = mind.guess(self.back, path)
+            d = plan.risks(self.back, path)
+            what = ("dangers you know of: " + "; ".join(d)) if d else "no danger you know of"
+            out.append(Action(f"Look at {name} ({marks.plain(mind.say(hours, exact))}): {what}", self._other(name, path)))
+        if self.way:
+            out.append(Action("Look at the quickest way again", lambda: PaceScene(self.back, self.back._plan(tuple(self.path[-1])), self.dest)))
         out.append(Action("Choose another place", lambda: self.back))
         return out
 

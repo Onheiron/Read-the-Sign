@@ -1,0 +1,97 @@
+"""M36 the map and the trip (plan.py), M37 requirements and preparation (prep.py)."""
+
+import pytest
+
+from read_the_sign import clock, features, plan, prep, saga
+from read_the_sign.cycle import challenge
+from read_the_sign.fauna import generate_species
+from read_the_sign.scenes import PaceScene, WorldScene, start_scene
+from read_the_sign.state import RunState
+from read_the_sign.world import World
+
+
+@pytest.fixture(autouse=True)
+def flags(monkeypatch):
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "cycle,saga,plan,prep")
+    features.configure(None)
+    yield
+    monkeypatch.delenv("READ_THE_SIGN_FEATURES")
+    features.configure(None)
+    clock.use_planet(None)
+
+
+def _ws(build=17):
+    state = RunState(build_seed=build, event_seed=4)
+    scene = start_scene(state, lambda _t: None)
+    scene = scene.actions()[0].run() or scene
+    ws = scene.actions()[0].run()
+    assert isinstance(ws, WorldScene) and ws.saga is not None
+    return ws
+
+
+def test_the_land_is_charted_and_places_are_marks_to_head_for():
+    ws = _ws()
+    assert plan.charted(ws.state)
+    marked = [lm for lm in ws.world.landmarks.values() if plan.orbit_only(ws.state, lm.pos)]
+    assert marked and all(ws.located(lm.pos) for lm in marked)
+    labels = [a.plain for a in ws._go_moves()]
+    assert any("the scan marked" in lb for lb in labels)
+
+
+def test_a_way_is_told_before_you_set_out():
+    ws = _ws()
+    lm = min((lm for lm in ws.world.landmarks.values() if lm.kind in ("village", "town", "ruin") and lm.pos != ws.pos),
+             key=lambda lm: abs(lm.pos[0] - ws.pos[0]) + abs(lm.pos[1] - ws.pos[1]))
+    path = ws._plan(lm.pos)
+    text = PaceScene(ws, path, "there").describe()
+    assert "The way:" in text and "Food: about" in text and ("Dangers you know of" in text or "No danger" in text)
+
+
+def test_no_trying_anyway_and_things_are_chosen_not_found():
+    world = World(17)
+    s = saga.generate(world, generate_species(world), 51)
+    for n in s.nodes.values():
+        assert not any(w.anyway for w in n.ways) or any(s.nodes[c].part for w in n.ways for c in w.needs)
+    ws = _ws()
+    mat = next((n for n in ws.saga.saga.nodes.values() if n.material), None)
+    if mat is None:
+        return
+    props = {p: 9 for p, _n in mat.key[1:]}
+    ws.state.inventory.append({"id": "material", "name": "test stuff", "props": props, "rarity": "common"})
+    ws.saga.check_pack(ws)
+    assert mat.id not in ws.state.saga_cleared  # carrying it is not using it
+    up, i = mat.serves[0]
+    node = ws.saga.saga.nodes[up]
+    ws.state.saga_cleared += [c for c in node.ways[i].needs if c != mat.id]
+    ok, b, why = ws.saga.ready(node, node.ways[i], ws)
+    assert ok and "test stuff" in why and b >= prep.fit([ws.state.inventory[-1]], mat.key[1:])
+    ws.saga.using = [ws.state.inventory[-1]]
+    ws.saga.resolve(node.id, i, 3, ws)
+    assert mat.id in ws.state.saga_cleared and not any(it.get("name") == "test stuff" for it in ws.state.inventory)
+
+
+def test_a_failure_bars_the_way_until_you_bring_more():
+    ws = _ws()
+    goal = ws.saga.saga.nodes[ws.saga.saga.goal]
+    k = next(i for i, w in enumerate(goal.ways) if w.stat)
+    ws.saga.tried_bonus = 0
+    out = ws.saga.resolve(goal.id, k, 1, ws)
+    assert "barred" in out[-1] and not ws.saga.way_closed(goal, k) and not ws.saga.lost()
+    ws.state.saga_cleared += [c for c in goal.ways[k].needs]
+    ok, _b, why = ws.saga.ready(goal, goal.ways[k], ws)
+    if not ok:
+        assert "bring more" in why
+    ws.state.knowledge += [f"prep:{goal.id}:study", f"prep:{goal.id}:ask"]
+    assert ws.saga.ready(goal, goal.ways[k], ws)[0]  # prepared, you bring more than when it failed
+
+
+def test_a_try_says_the_number_it_needs_and_you_can_prepare():
+    ws = _ws()
+    goal = ws.saga.saga.nodes[ws.saga.saga.goal]
+    for w in goal.ways:
+        ws.state.saga_cleared += list(w.needs)
+    ws.state.pos = list(goal.pos) if goal.pos else ws.state.pos
+    enc = challenge(ws, goal)
+    labels = [o.label for o in enc.options]
+    assert any(lb.startswith("Prepare:") for lb in labels) or not any(o.stat for o in enc.options)
+    assert prep.need(3, 0) == 9 and prep.need(5, 10) == 1

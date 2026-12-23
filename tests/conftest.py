@@ -7,3 +7,6 @@ from read_the_sign import features
 def no_landing_scene(monkeypatch):
     """Most tests start on the ground: the landing SOLVE has its own test."""
     monkeypatch.setitem(features.DEFAULTS, "landing", False)
+    # M36, M37 have their own tests (test_plan.py); the older tests play the old way
+    monkeypatch.setitem(features.DEFAULTS, "plan", False)
+    monkeypatch.setitem(features.DEFAULTS, "prep", False)
