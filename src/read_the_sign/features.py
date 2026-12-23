@@ -35,7 +35,8 @@ DEFAULTS: dict[str, bool] = {
     "system": True,  # M11: a whole star system made at the first start; the ship scans planets for sites to land at
     "plan": True,  # M36: the land charted from orbit, places as marks to head for, ways planned with their hours, food and dangers
     "prep": True,
-    "spoils": True,  # M37: hard requirements, things used by choice, preparing before a try, a price to push a failure through
+    "spoils": True,
+    "signs": True,  # M37: hard requirements, things used by choice, preparing before a try, a price to push a failure through
     "arcs": True, "questgen": True, "cycle": True, "saga": True,  # first visits draw their story from the planet: the signal, a feud between peoples, a beast
 }
 

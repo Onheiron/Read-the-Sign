@@ -42,6 +42,7 @@ from . import (
     perils,
     prep,
     rng,
+    signs,
     spoils,
     strange,
     survival,
@@ -479,7 +480,7 @@ class Events:
         towns = [lm for lm in w.landmarks.values() if lm.kind in ("village", "town", "ruin")]
         near_town = any(math.dist(tile, lm.pos) <= 3 for lm in towns)
         table = [
-            ("robbers", (0.01 + 0.02 * night) if road else 0.0),
+            ("robbers", signs.robbers(self.s, tile, (0.01 + 0.02 * night) if road else 0.0)),  # M39: they keep to watched stretches
             ("travellers", 0.025 if road and not night else 0.0),
             ("trap", 0.03 if near_town and not road else 0.0),
             ("lost", max(0.0, 0.05 - 0.012 * c.mod("Perception")) * self.s.lost_factor(tile) if biome in WOODS and not road else 0.0),
@@ -701,6 +702,8 @@ class Events:
             else:
                 self.s.write("They talk for a while.")
                 self.s.rumour(self.r("news"))
+                for line in signs.tell_roads(self.s, self.s.pos, 1) if signs.on() else []:  # M39: they know the roads
+                    self.s.write(line)
 
         return Encounter("Travellers", f"A group of {who} comes along the road.", [
             Option("Offer to trade", "Empathy", trade),
@@ -1869,6 +1872,8 @@ def place_encounter(scene) -> Encounter | None:
                 f"The old ones of {lm.name} sit in the shade; the {market.name} remember things their own way.", [
                     Option(f"Sit with them and listen ({ACT_HOURS}h)", "Empathy", lambda d: _old_days(scene, lm, town_people, d))]),
                 town_people))))
+        if signs.on() and f"asked:{lm.name!s}:{st.turn // 24}" not in st.claimed:  # M39: the roads and the folk
+            fixed.append(Option("Ask about the roads and the folk", None, _step2(scene, signs.ask(scene, lm, town_people))))
         if market is not None:  # M22: a market of prices and money (economy.py)
             from . import economy
 
@@ -2137,6 +2142,9 @@ def _talk_to(scene, p) -> Callable[[int], None]:
             scene.write(f"{p.name} hears you out, then turns back to their work." if d else
                         f"{p.name} takes your questions badly, and the whole square watches you go.")
             return
+        if signs.on() and signs.learn_want(st, p):  # M39: what they really value
+            scene.write(f"{p.name} would value anything {p.want}.")
+            st.quest_notes.append(marks.plain(f"{p.label()} values anything {p.want}."))
         if p.role == "healer" and deeds.cure(st):  # a long fever (deeds.py)
             scene.write(f"{p.name} looks in your eyes, feels your brow, and brews you something foul. By evening the fever breaks.")
         for line in teach(scene, p):  # what their role sees of the land (ecology.py)

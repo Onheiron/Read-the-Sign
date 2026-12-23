@@ -40,6 +40,7 @@ from . import (
     works,
 )
 from . import game as game_mod
+from . import signs as readsigns  # M39 (`signs` is a local name in the journey)
 from .character import Character
 from .codex import Codex, plant_ref
 from .fauna import DOING, MACHINE, SIZES, Species, generate_species, spawn
@@ -1759,6 +1760,9 @@ class WorldScene(Scene):
                 if saw:
                     here.append("You see " + ", ".join(x.split(" growing in ")[0].split(" in the ")[0] for x in saw) + ".")
                 here += signs
+                mark = readsigns.spot(self, tile)  # M39: the robbers' marks on a watched stretch
+                if mark:
+                    here.append(mark)
                 if thinking:
                     here += self._notice(tile)
             log.append(at(when, f"{self._step_words(tile, prev)} ({_span(step)})." + ("" if not here else " " + " ".join(dict.fromkeys(here)))))

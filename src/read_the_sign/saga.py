@@ -19,7 +19,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from . import folk, inquiry, marks, prep, questgen, rng, timing, twists, works
+from . import folk, inquiry, marks, prep, questgen, rng, signs, timing, twists, works
 from . import people as folkways  # M27 (inside functions `people` is often a local name)
 from .fauna import Species
 from .world import World
@@ -571,6 +571,10 @@ class SagaPlay:
         if way.stat == "Agility" and items.bonus(scene.state.inventory, "rope"):
             b += 2
             why.append("a rope")
+        gb, gwhy, _gift = signs.gift_bonus(scene, node)  # M39: you bring the elder what they value
+        if gb:
+            b += gb
+            why.append(gwhy)
         if prep.on():  # M37: what you did to get ready, and whether you bring more than when it failed
             pb = prep.bonus(scene.state, node.id)
             if pb:
@@ -664,6 +668,10 @@ class SagaPlay:
                 return [f"You try to {tried}. {FAIL_TEXT.get(w.stat, 'It does not work.')}",
                         ("That way is barred to you until you bring more to it: a better thing to use, more preparation, "
                          "someone's help.")]
+        if d >= 2 and signs.on() and node.key[0] == "trust":  # M39: the gift you brought is given
+            given = signs.give(scene, node)
+            if given:
+                lines.append(given)
         if d >= 2 and node.ways[way].ripen and timing.pending(self, node) is None:  # M26: a slow way: it takes in days
             return timing.plant(self, node, node.ways[way], scene)
         if d >= 2:

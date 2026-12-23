@@ -12,7 +12,7 @@ from read_the_sign.world import World
 
 @pytest.fixture(autouse=True)
 def flags(monkeypatch):
-    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "cycle,saga,plan,prep,spoils")
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "cycle,saga,plan,prep,spoils,signs")
     features.configure(None)
     yield
     monkeypatch.delenv("READ_THE_SIGN_FEATURES")
@@ -112,3 +112,22 @@ def test_loot_comes_from_what_you_did():
     assert spoils.after_solve(talk, go, 3) and not spoils.after_solve(talk, go, 2)
     assert spoils.count(2) == 2 and spoils.count(4) == 4 and spoils.far(9.0) == 0.0
     assert set(spoils.kinds("large_creature", {"food": 1, "tool": 1, "discovery": 1})) == {"food", "material"}
+
+
+def test_signs_watched_roads_and_wants():
+    from read_the_sign import folk, signs
+
+    ws = _ws()
+    roads = signs.watched(ws.world, ws.state.event_seed)
+    if roads:
+        tile = next(iter(roads))
+        assert signs.robbers(ws, tile, 0.01) > signs.robbers(ws, (-9, -9), 0.01)
+        c = roads[tile]
+        assert not signs.known(ws.state, c) and signs.learn(ws.state, c) and signs.known(ws.state, c)
+    elder = next((p for p in folk.everyone(ws.world) if p.role == "elder"), None)
+    if elder is None:
+        return
+    assert signs.gift(ws.state, elder) is None  # you do not know what they value yet
+    signs.learn_want(ws.state, elder)
+    ws.state.inventory.append({"id": "material", "name": "gift", "props": {elder.want: 8}, "rarity": "common"})
+    assert signs.gift(ws.state, elder)["name"] == "gift"

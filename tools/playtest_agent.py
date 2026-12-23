@@ -108,6 +108,8 @@ def read(_p):
             elif st.food<=5 and has("Look for food"): pick=has("Look for food")
             elif st.energy<=3 or (st.hp<0.9*sc.back.character.hp_max and tries.get(("heal",st.turn//12),0)<1):
                 tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
+            elif has("Ask about the roads") and tries.get(("ask",tuple(st.pos)),0)<1:
+                tries[("ask",tuple(st.pos))]=1; pick=has("Ask about the roads")  # M39: read the roads and the folk first
             elif any("could help" in l for l in labels): pick=next(l for l in labels if "could help" in l)
             elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<1: tries[("chal",p0,st.turn//24)]=1; pick=chal[0]
             elif has("Go down under") and tries.get(("down",tuple(st.pos)),0)<1: tries[("down",tuple(st.pos))]=1; pick=has("Go down under")

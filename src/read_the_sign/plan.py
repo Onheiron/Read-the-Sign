@@ -20,7 +20,7 @@ import math
 
 from . import clock, cycle, features, marks, mind
 
-DANGER = {"ford": 4.0, "woods": 1.4, "beast": 6.0, "fever": 1.6, "steep": 1.5}  # how much the safer way shuns each
+DANGER = {"ford": 4.0, "woods": 1.4, "beast": 6.0, "fever": 1.6, "steep": 1.5, "watched": 6.0}  # how much the safer way shuns each
 
 
 def on() -> bool:
@@ -92,6 +92,11 @@ def _danger(scene, t, prev, beasts) -> list[str]:
         out.append("fever")
     if biome == "mountain":
         out.append("steep")
+    from . import signs
+
+    c = signs.watched(w, scene.state.event_seed).get(tuple(t)) if signs.on() else None
+    if c is not None and signs.known(scene.state, c):  # M39: a stretch you know the robbers watch
+        out.append("watched")
     return out
 
 
@@ -118,6 +123,8 @@ def risks(scene, path) -> list[str]:
                 fever += h
             elif d == "steep":
                 steep += 1
+            elif d == "watched" and "watched" not in met:
+                met.append("watched")
         if t in w.roads and clock.moment(int(hour)).period in ("night", "dusk"):
             night_road += h
         hour += h
@@ -127,6 +134,9 @@ def risks(scene, path) -> list[str]:
         out.append(f"a ford across the {name}")
     if woods >= 2:
         out.append(f"about {round(woods)}h of woods off the road, where you can lose your way")
+    if "watched" in met:
+        met.remove("watched")
+        out.append("a stretch of road the robbers watch")
     for sid in met:
         out.append(f"the grounds of the {marks.plain(scene._creature_name(scene.species[sid]))}, which you know attacks")
     if fever >= 2:
