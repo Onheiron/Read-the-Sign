@@ -82,12 +82,12 @@ def test_word_of_a_body_reaches_the_other_sites_of_the_planet(tmp_path):
     for p in sim.people.values():
         if p.people == 0 and p.age > 14:
             p.opinion["you:a1"] = -60
-    sim.event("stranger stole", _big_town(sim).pos, [], {"town": _big_town(sim).key}, 2)
+    sim.acts = [[0, "steal", {}]]
     fame.record(tmp_path, st, w, sim, 10.0)
     other, _ = make(ev=46)
     st2 = RunState(build_seed=w.seed + 1, site=[0, 0, 1], event_seed=46, avatar_id="a1")
     news = fame.spread(tmp_path, st2, other.world, other, -1.0)
-    assert news and "stole from their granary" in news[0]
+    assert news and "stole from them" in news[0]
     years.arrive_as(other, "a1")
     folk = [p for p in other.people.values() if p.people == 0 and p.age > 14]
     assert sum(other.regard(p) for p in folk) / len(folk) < -5

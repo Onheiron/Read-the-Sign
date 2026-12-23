@@ -127,6 +127,8 @@ def read(_p):
                 pick=has("Steal food")
             elif os.environ.get("PLAYTEST_THIEF") and (has("Rob ") or has("Steal food") or has("Lift food")) and tries.get(("thief",st.turn//24),0)<1:
                 tries[("thief",st.turn//24)]=1; pick=has("Rob ") or has("Steal food") or has("Lift food")  # M47: a body that takes
+            elif has("Talk to the") and st.food>=3 and tries.get(("talk",tuple(st.pos),st.turn//48),0)<1:
+                tries[("talk",tuple(st.pos),st.turn//48)]=1; pick=has("Talk to the")  # M47: meet the folk, every other day a town
             elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<len(chal):  # the quest's own steps here first, the questions first
                 chal.sort(key=lambda l: not l.endswith("?")); k=tries.get(("chal",p0,st.turn//24),0)
                 tries[("chal",p0,st.turn//24)]=k+1; pick=chal[k]

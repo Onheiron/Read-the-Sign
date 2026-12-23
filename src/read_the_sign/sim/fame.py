@@ -15,9 +15,11 @@ import json
 from pathlib import Path
 
 SHARE = 0.35  # how much of what they thought over there reaches here, by word of mouth
-DEEDS = {"stranger stole": "stole from their granary", "stranger robbed": "robbed one of theirs on the road",
+DEEDS = {"stranger stole": "stole from them", "stranger robbed": "robbed one of theirs on the road",
          "stranger healed": "tended their sick", "stranger fed": "fed a hungry town", "stranger gave": "brought them food",
          "stranger made amends": "made amends for a wrong", "made peace": "made peace between two houses"}
+ACTS = {"steal": "stranger stole", "rob": "stranger robbed", "heal": "stranger healed", "give": "stranger fed",
+        "amends": "stranger made amends", "reconcile": "made peace"}
 GOOD = {"stranger healed", "stranger fed", "stranger gave", "stranger made amends", "made peace"}
 
 
@@ -48,9 +50,10 @@ def record(folder, state, world, sim, epoch: float) -> None:
         if v and p.alive and p.age > 12 and p.people < len(world.cultures):
             by.setdefault(str(world.cultures[p.people].name), []).append(v)
     deeds: dict[str, int] = {}
-    for e in sim.events:
-        if e.kind in DEEDS and e.t >= sim.base:
-            deeds[e.kind] = deeds.get(e.kind, 0) + 1
+    for _t, kind, _d in sim.acts:  # what the body did on this landing (the world's own events are forgotten after a while)
+        k = ACTS.get(kind)
+        if k:
+            deeds[k] = deeds.get(k, 0) + 1
     data = _load(path)
     sites = data.setdefault("sites", {})
     mine = sites.setdefault(str(state.build_seed), {"name": str(world.name), "bodies": {}})
@@ -87,7 +90,7 @@ def spread(folder, state, world, sim, since: float) -> list[str]:
                 p.opinion[key] = round(p.opinion.get(key, 0) * 0.5 + v * SHARE * (0.5 + p.talk), 1)
         deeds = body.get("deeds", {})
         told = [DEEDS[k] for k, _n in sorted(deeds.items(), key=lambda kv: (-kv[1], kv[0]))][:2]
-        people = next(iter(sorted(body.get("regard", {}), key=lambda k: -abs(body["regard"][k]))), "")
+        people = max((k for k in body.get("regard", {}) if k in names), key=lambda k: abs(body["regard"][k]))
         if not told:
             mood = sum(here.values()) / len(here)
             if abs(mood) < 8:

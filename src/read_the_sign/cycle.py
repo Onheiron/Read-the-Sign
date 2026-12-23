@@ -2247,6 +2247,10 @@ def meet(scene, p) -> None:
     key = f"talked:{p.people}:"
     if f"{key}{p.id}" not in scene.state.deeds:
         scene.state.deeds.append(f"{key}{p.id}")
+    from .sim import play as sim_play
+
+    if sim_play.on():  # M47: who they are goes into the journal's People tab
+        sim_play.met(scene, p)
     if scene.codex is None:
         return
     c = scene.world.cultures[p.people] if scene.world.cultures else None

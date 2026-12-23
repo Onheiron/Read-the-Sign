@@ -132,6 +132,13 @@ def alive(scene, folk_person) -> bool:
     return p is None or p.alive
 
 
+def met(scene, folk_person) -> None:
+    """M47: someone of folk.py you spoke to: what you saw of them, kept in the People tab."""
+    p = person(scene, folk_person)
+    if p is not None and p.alive:
+        known.person(scene, scene._sim, p, "talked")
+
+
 INTRODUCE = 35  # M47: what someone must think of you to take you home to their own
 
 

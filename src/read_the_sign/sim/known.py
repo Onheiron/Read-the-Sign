@@ -110,8 +110,10 @@ def _when(rec: dict, key: str = "when") -> str:
 
 
 def _town_text(rec: dict) -> list[str]:
-    how = "you saw" if rec.get("how") == "seen" else f"{rec.get('by', 'someone')} told you"
-    out = [f"{how}, {_when(rec)}"]
+    if rec.get("how") == "seen":
+        out = [f"you saw it, {_when(rec)}"]
+    else:
+        out = [f"word from {rec.get('by', 'someone')}, as it was {_when(rec)}"]
     bits = []
     if rec.get("leader"):
         bits.append(f"led by {rec['leader']}")
@@ -122,7 +124,8 @@ def _town_text(rec: dict) -> list[str]:
         bits.append(f"{rec['sick']} sick")
     out.append(", ".join(bits))
     if rec.get("how") == "seen":
-        out.append(f"they are {feel(rec.get('feel', 0)).replace('of you', 'of strangers like you')}".replace("they are neither", "neither"))
+        n = rec.get("feel", 0)
+        out.append("the town is " + (feel(n) if abs(n) >= 15 else "neither warm nor cold to you"))
     return out
 
 
