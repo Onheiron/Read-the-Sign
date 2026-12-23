@@ -106,6 +106,8 @@ def read(_p):
                     next((l for l in choices if f"{low(l)}: ruled out" not in P(board).lower()), choices[0])
             else:
                 pick=r.choice(choices)
+        elif getattr(getattr(sc,"enc",None),"title","")=="Starving" and st.hp<=2 and has("Taste the"):
+            pick=has("Taste the")  # M46: no hours left to test or forage: eat what you carry and hope
         elif getattr(getattr(sc,"enc",None),"title","") in ("Hungry","Starving") and has("Test the") and tries.get(("test",has("Test the")),0)<2:
             tries[("test",has("Test the"))]=tries.get(("test",has("Test the")),0)+1; pick=has("Test the")
         elif step1:

@@ -991,22 +991,30 @@ def starving(scene, early: bool = False) -> Encounter:
         """M32: starving with nothing found, you do not drop dead there: you go on, and the hunger eats your health hour
         by hour (survival.drain) until you find food, a village or your lander's locker."""
         def run(d: int):
+            began = st.turn
             fight = resolve(d)
             if fight is not None:
                 return fight  # the quarry turned on you: the fight comes first, the hunger after
             if st.food <= 0 and not st.over:
-                hours = max(1, st.hp) * (st.food_hours or survival.FOOD_HOURS)
-                scene.write(f"You find nothing. You go on with nothing in you: at this rate the hunger will have you in about {hours}h.")
+                hours = max(1, st.hp) * (st.food_hours or survival.FOOD_HOURS) - (st.turn - began)  # M46: the hours it took count
+                scene.write(f"You find nothing. You go on with nothing in you: at this rate the hunger will have you in about {hours}h."
+                            if hours > 1 else "You find nothing, and you have nothing left to go on with.")
         return run
+
+    left = max(1, st.hp) * (st.food_hours or survival.FOOD_HOURS) if st.food <= 0 else 99
+
+    def short(h: int) -> str:
+        """M46: what you would spend of the little time the hunger leaves you."""
+        return f"; you have about {left}h left in you" if left <= 2 * h else ""
 
     unknown = [i for i in st.inventory if i["id"] == "food" and not i.get("safe")  # M46: never what you know is poison
                and f"poison:{i.get('plant')}" not in st.knowledge]
     unknown.sort(key=lambda i: f"tested:{i.get('plant')}" in st.claimed)  # what you have not tested yet comes first
-    opts = [Option(f"Test the {items.name(i)} before you eat (1h)", None, _step2(scene, test_food(scene, i))) for i in unknown[:1]]
+    opts = [Option(f"Test the {items.name(i)} before you eat (1h{short(1)})", None, _step2(scene, test_food(scene, i))) for i in unknown[:1]]
     opts += [Option(f"Taste the {items.name(i)}", "Smell", or_die(eat_unknown(i))) for i in unknown[:2]]
-    opts.append(Option("Forage along the way (2h)", "Smell", or_die(forage)))
+    opts.append(Option(f"Forage along the way (2h{short(2)})", "Smell", or_die(forage)))
     if any(True for _ in scene.herds_near(scene.pos, 4)):
-        opts.append(Option("Hunt something (3h)", "Instinct", or_die(hunt), items.bonus(st.inventory, "snare"),
+        opts.append(Option(f"Hunt something (3h{short(3)})", "Instinct", or_die(hunt), items.bonus(st.inventory, "snare"),
                            "a snare" if items.bonus(st.inventory, "snare") else ""))
     if early:
         opts.append(Option("Push on and hope for better", None, lambda d: None, idle=True))
@@ -1669,7 +1677,8 @@ def gather(scene, plant) -> Encounter:
             what, hurt = matter.GUARDS[guard]
             if d <= 3:
                 scene.write(hurt)
-                wound(scene, 1 if d >= 2 else 2, f"Bled out from {what}.")
+                cut = 1 if d >= 2 else 2
+                wound(scene, min(cut, st.hp - 1) if d >= 2 else cut, f"Bled out from {what}.")  # M46: done well, it hurts but does not kill
                 d = max(1, d - 1)
             if scene.codex is not None:
                 scene.codex.note(plant.id, f"Bare hands suffer from {what}: take it with a blade or wrapped hands.")

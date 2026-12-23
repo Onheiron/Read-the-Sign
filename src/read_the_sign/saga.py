@@ -646,7 +646,8 @@ class SagaPlay:
         pr = self.saga.problem
         news = ["Since the last landing here:"] + [f"  {n}" for n in self.state.planet_news[-8:]] if self.state.planet_news else []
         asker = self.asker()
-        stake = ([f"{marks.cap(asker.label())} finds you."] if asker is not None else []) + ([pr.stake] if pr is not None and pr.stake else [])
+        who = marks.cap(asker.label()) if asker is not None else ""
+        stake = ([f"{who}{',' if ', ' in marks.plain(who) else ''} finds you."] if asker is not None else []) + ([pr.stake] if pr is not None and pr.stake else [])
         out = news + [self.saga.why] + stake + [f"New goal: {self.saga.goal_text}."] + twists.status(self)
         return out + (["Your journal holds the quest: what to do, where and why (J)."] if _hud() else self.aim(None))
 
