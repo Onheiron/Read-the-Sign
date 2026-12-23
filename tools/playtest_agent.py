@@ -30,7 +30,8 @@ def read(_p):
     elif RANDOM:  # the baseline: a player who chooses at random (never saving, quitting or calling the ship)
         pick=r.choice([l for l in labels if l not in ("Save","Save and quit") and not l.startswith(("Call the ship","Close the pack"))] or labels)
     elif P(getattr(getattr(sc,"enc",None),"title","")) == "It is slipping away":  # M37: pay to push a failure through
-        pick=(has("Push through") if st.hp>=0.6*sc.back.character.hp_max else None) or has("Pay what it takes") or has("Let it go")
+        pick=(next((l for l in labels if "could show you how" in l),None) if __import__("read_the_sign.survival",fromlist=["x"]).days_left(st)>15 else None) or \
+            (has("Push through") if st.hp>=0.6*sc.back.character.hp_max else None) or has("Pay what it takes") or has("Let it go")  # M40
     elif isinstance(sc,CardOfferScene) or isinstance(sc,EndingScene): pick=labels[0]
     elif isinstance(sc,SwapScene):  # M35: never drop what the quest needs; make room with something it does not
         spare=[l for l in labels if l.startswith("Take it, leave") and "quest could use" not in l and "salve" not in l]
@@ -84,7 +85,10 @@ def read(_p):
         paid=[l for l in labels if "no roll)" in l]
         choices=[l for l in labels if "(a choice:" in l]
         waits=[l for l in labels if l.startswith("Wait here until")]
-        if prep_first: pick=has("Prepare:")  # M37: get ready before a hard try
+        if P(sc.enc.title)=="A steep slope" and has("no roll") and st.hp<0.6*sc.back.character.hp_max: pick=has("no roll")  # M40: no climbing hurt
+        elif step1 and any(l.startswith("Ask ") and " to show you how" in l for l in labels):
+            pick=next(l for l in labels if l.startswith("Ask ") and " to show you how" in l)  # M40: who saw you fail shows you how
+        elif prep_first: pick=has("Prepare:")  # M37: get ready before a hard try
         elif paid and not step1: pick=paid[0]
         elif waits and not step1 and not rated and st.food>4: pick=waits[0]  # M26: wait for the hour when nothing else can be tried  # M25: pay what a step costs when the purse holds it
         elif choices and not step1:  # M24: name who the clues point to, else one not cleared; else any side
@@ -158,7 +162,12 @@ def read(_p):
             way=[l for l in labels if told and l[:1]==sc._arrow(told[0]) and not bare(l).startswith("Go back")]
             leads=[l for l in labels if bare(l).startswith("Go where you could")]
             marked=[l for l in labels if bare(l).startswith("Make for")]
-            if ev and r.random()<0.85: pick=ev[0]
+            towns={P(str(lm.name)) for lm in sc.world.landmarks.values() if lm.kind in ("village","town")}
+            rests=[l for l in labels if "your lander" in l or any(f" {t} " in l+" " or l.endswith(t) for t in towns)]
+            rests=[l for l in rests if "(about" not in l or int(re.search(r"\(about (\d+)h",l).group(1) if re.search(r"\(about (\d+)h",l) else 99)<=20]
+            if st.hp<=0.5*sc.character.hp_max and rests and not any(sc.world.landmarks.get(p) and sc.world.landmarks[p].kind in ("village","town") for _ in [0]):
+                pick=rests[0]  # M40: hurt, the bot makes for a bed before anything else
+            elif ev and r.random()<0.85: pick=ev[0]
             elif leads and r.random()<0.8: pick=leads[0]  # M36: go where word says the thing you need is had
             elif way and r.random()<0.7: pick=r.choice(way)  # head the way you were told
             elif marked and r.random()<0.5: pick=marked[0]  # M36: see what the scan marked

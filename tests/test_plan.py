@@ -12,7 +12,7 @@ from read_the_sign.world import World
 
 @pytest.fixture(autouse=True)
 def flags(monkeypatch):
-    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "cycle,saga,plan,prep,spoils,signs")
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "cycle,saga,plan,prep,spoils,signs,forward")
     features.configure(None)
     yield
     monkeypatch.delenv("READ_THE_SIGN_FEATURES")
@@ -142,3 +142,28 @@ def test_a_lot_of_it_takes_three_of_a_kind():
     inv.append(leaf())
     got = prep.choices(inv, (("cold", 6),), 3)
     assert len(got) == 1 and len(got[0]) == 3 and prep.names(got[0]) == "3 leaves"
+
+
+def test_failing_forward_position_help_and_allies():
+    from read_the_sign import forward
+    from read_the_sign.cycle import slope
+
+    ws = _ws()
+    play = ws.saga
+    node = next(n for n in play.saga.nodes.values() if n.ways and n.id != play.saga.goal)
+    assert forward.position(ws, play, node, 0) in ("controlled", "risky", "desperate")
+    ws.state.hp = 1
+    assert forward.position(ws, play, node, 0) == "desperate"  # a bad failure would kill you as you stand
+    ws.state.hp = ws.character.hp_max
+    said = forward.complication(ws, play, node, 0)
+    if said:  # someone saw it and offers to show you how; their town is now known
+        k = next(k for k in ws.state.knowledge if k.startswith(f"helper:{node.id}:0:"))
+        pid = k.split(":", 3)[3]
+        p = next(p for p in __import__("read_the_sign.folk", fromlist=["x"]).everyone(ws.world) if p.id == pid)
+        ws.state.pos = list(p.pos)
+        got = forward.helpers(ws)
+        assert got and got[0][2].id == pid
+        forward.show(ws, node, 0, p)
+        assert forward.bonus(ws, play, node, 0)[0] >= forward.HELP
+    labels = [o.label for o in slope(ws, tuple(ws.state.pos)).options]
+    assert any("no roll" in lb for lb in labels)

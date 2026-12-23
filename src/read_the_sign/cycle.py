@@ -34,6 +34,7 @@ from . import (
     ecology,
     eras,
     fluids,
+    forward,
     inquiry,
     items,
     marks,
@@ -225,7 +226,10 @@ def wound(scene, n: int, cause: str) -> int:
     """Lose health, told as a badge (in a SOLVE with everything else it changed so far); at zero the run is over."""
     st = scene.state
     was = st.hp
+    n, spared = forward.spare(scene, n)  # M40: a body still whole is not killed by one blow
     st.hp = max(0, st.hp - n)
+    if spared:
+        scene.write(spared)
     if getattr(scene, "_ledger", None) is None:
         if was - st.hp:
             scene.write(marks.change("health", st.hp - was))
@@ -347,7 +351,8 @@ class EncounterScene(Scene):
                 out.append(Action(o.label, self._pick(o)))
             else:
                 extra, title = self.titled(o)
-                helped = ", ".join(w for w in (o.why, title) if w)
+                frail = forward.on() and forward.frail(self.state, self.back.character.hp_max)  # M40: said before, not after
+                helped = ", ".join(w for w in ("⚠ a bad failure could kill you" if frail else "", o.why, title) if w)
                 helped = f", {helped}" if helped else ""
                 sure = f" ({prep.need(stats[o.stat], o.bonus + extra)}+ on the d20)" if prep.on() else ""  # M37: the exact number
                 out.append(Action(f"{o.label} [{o.stat}{helped}, {odds(stats[o.stat], o.bonus + extra)}]{sure}", self._pick(o)))
@@ -1176,11 +1181,19 @@ def slope(scene, tile) -> Encounter:
             scene.write("Loose stones come down on you while you search.")
             wound(scene, n, "Crushed by falling stones.")
 
+    def go_round(_d: int):  # M40: no roll, only hours
+        block()
+        st.turn += 4
+        scene.write("You turn back and take the long way round. It costs you hours, nothing more.")
+
     rope = items.bonus(st.inventory, "rope")
-    return Encounter("A steep slope", "The ground ahead rises too steeply to walk.", [
-        Option("Climb it (2h)", "Agility", climb, rope // 10 if rope else 0, "a rope" if rope else ""),
-        Option("Look for a way round", "Perception", round_it),
-    ], kind="climb")
+    deadly = forward.on() and st.hp <= max(2, scene.character.hp_max // 2)
+    opts = [Option("Climb it (2h" + ("; a fall could kill you as you are" if deadly else "") + ")", "Agility", climb,
+                   rope // 10 if rope else 0, "a rope" if rope else ""),
+            Option("Look for a way round", "Perception", round_it)]
+    if forward.on():
+        opts.append(Option("Turn back and go the long way round (4h, no roll)", None, go_round))
+    return Encounter("A steep slope", "The ground ahead rises too steeply to walk.", opts, kind="climb")
 
 
 def woken(scene, why: str) -> Encounter:
@@ -1491,14 +1504,29 @@ def challenge(scene, node) -> Encounter:
                 waiting.append(line)
             continue
 
-        def attempt(d: int, i=i, using=None, tried=0):
+        def attempt(d: int, i=i, using=None, tried=0, pos="risky", eff="standard"):
             st.turn += scene.quest_hours
+            if forward.on():  # M40: what the spot risks and what the try can win
+                if pos == "controlled" and d == 0:
+                    scene.write(forward.careful(scene))
+                    d = 1
+                if eff == "great" and d == 2:
+                    d = 3
+                if eff == "limited" and d == 2:
+                    for line in forward.half(scene, node, i):
+                        scene.write(line)
+                        scene._note(line)
+                    prep.clear(st, node.id)
+                    return None
 
             def settle(d: int):
                 play.using, play.tried_bonus = list(using or []), tried
                 for line in play.resolve(node.id, i, d, scene):
                     scene.write(line)
                     scene._note(line)
+                if d == 1 and forward.on() and pos == "desperate" and not st.over:
+                    for line in forward.hurt(scene):
+                        scene.write(line)
                 scene._saga_check()
 
             if d == 1 and prep.on():  # M37: it failed; you may pay to get it through
@@ -1520,15 +1548,22 @@ def challenge(scene, node) -> Encounter:
             choices = prep.choices(st.inventory, mat.key[1:], mat.much)
             best = prep.fit(choices[0], mat.key[1:]) if choices else 0
             rest = ", ".join(x for x in why.split(", ") if x and not x.startswith("with the "))
+            pos = forward.position(scene, play, node, i) if forward.on() else "risky"
             for ms in choices:
                 b = bonus - best + prep.fit(ms, mat.key[1:])
+                eff = forward.effect(scene, play, node, i, prep.fit(ms, mat.key[1:])) if forward.on() else "standard"
+                said = f", {forward.words(pos, eff)}" if forward.on() else ""
                 opts.append(Option(f"{way.text}, using the {prep.names(ms)} (+{prep.fit(ms, mat.key[1:])}; {scene.quest_hours}h, "
-                                   f"{difficulty_word(dc)}, {stake})", way.stat,
-                                   lambda d, a=attempt, ms=ms, b=b: a(d, using=ms, tried=b), b + DC - dc, rest))
+                                   f"{difficulty_word(dc)}, {stake}{said})", way.stat,
+                                   lambda d, a=attempt, ms=ms, b=b, pos=pos, eff=eff: a(d, using=ms, tried=b, pos=pos, eff=eff),
+                                   b + DC - dc, rest))
             continue
         label = way.text + (f" {why}" if why.startswith("with the ") else "")
-        opts.append(Option(f"{label} ({scene.quest_hours}h, {difficulty_word(dc)}, {stake})", way.stat,
-                           lambda d, a=attempt, b=bonus: a(d, tried=b), bonus + DC - dc,
+        pos = forward.position(scene, play, node, i) if forward.on() else "risky"
+        eff = forward.effect(scene, play, node, i) if forward.on() else "standard"
+        said = f", {forward.words(pos, eff)}" if forward.on() else ""
+        opts.append(Option(f"{label} ({scene.quest_hours}h, {difficulty_word(dc)}, {stake}{said})", way.stat,
+                           lambda d, a=attempt, b=bonus, pos=pos, eff=eff: a(d, tried=b, pos=pos, eff=eff), bonus + DC - dc,
                            "" if why.startswith("with the ") else why))
     if waiting:
         text += " Not yet: " + " ".join(waiting)
@@ -1874,6 +1909,13 @@ def place_encounter(scene) -> Encounter | None:
                 f"The old ones of {lm.name} sit in the shade; the {market.name} remember things their own way.", [
                     Option(f"Sit with them and listen ({ACT_HOURS}h)", "Empathy", lambda d: _old_days(scene, lm, town_people, d))]),
                 town_people))))
+        for hn, hi, hp in forward.helpers(scene) if forward.on() else []:  # M40: someone offered to show you how
+            def shown(_d, hn=hn, hi=hi, hp=hp):
+                st.turn += 2
+                for line in forward.show(scene, hn, hi, hp):
+                    scene.write(line)
+                    scene._note(line)
+            fixed.append(Option(f"Ask {hp.name} to show you how to {marks.uncap(hn.ways[hi].text)} (2h)", None, shown))
         if signs.on() and f"asked:{lm.name!s}:{st.turn // 24}" not in st.claimed:  # M39: the roads and the folk
             fixed.append(Option("Ask about the roads and the folk", None, _step2(scene, signs.ask(scene, lm, town_people))))
         if market is not None:  # M22: a market of prices and money (economy.py)

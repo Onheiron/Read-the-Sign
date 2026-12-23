@@ -176,6 +176,11 @@ def card(scene, path, slow: float = 1.0) -> list[str]:
     out.append("Rest on the way: " + ", ".join(r) + "." if r else "No place you know to rest on the way.")
     d = risks(scene, path)
     out.append("Dangers you know of: " + "; ".join(d) + "." if d else "No danger you know of on the way.")
+    from . import forward
+
+    if forward.on() and forward.frail(scene.state, scene.character.hp_max):  # M40: told before, not after
+        out.append("You are badly hurt: a bad step or a night in the open could kill you" +
+                   ("; a bed on the way would mend you." if r else ", and there is no bed you know of on this way."))
     return out
 
 

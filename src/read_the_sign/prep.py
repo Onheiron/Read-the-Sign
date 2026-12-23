@@ -182,7 +182,15 @@ def bargain(scene, play, node, i: int, settle):
             opts.append(Option(f"Pay what it takes ({marks.plain(economy.money(c, price))})", None, pay))
     if not opts:
         return None
-    opts.append(Option("Let it go: the way is barred until something changes", None, lambda _d: settle(1)))
+    from . import forward
+
+    helper = forward._helper(scene, node) if forward.on() else None
+    if helper is not None:  # M40: someone saw it, and could show you how
+        town = scene.world.landmarks.get(tuple(helper.pos))
+        opts.append(Option(f"Let it go: {helper.name} saw it, and could show you how in {town.name if town else 'their town'}",
+                           None, lambda _d: settle(1)))
+    else:
+        opts.append(Option("Let it go: the way is barred until something changes", None, lambda _d: settle(1)))
     enc = Encounter("It is slipping away", "It has not worked, but it is not lost yet. You could still get it through, at a price.",
                     opts, kind="")
     return EncounterScene(st, scene.write, scene, enc)

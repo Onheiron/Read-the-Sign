@@ -92,7 +92,7 @@ def main() -> None:
     jobs = int(sys.argv[3]) if len(sys.argv) > 3 else 6
     out = pathlib.Path(sys.argv[4]) if len(sys.argv) > 4 else pathlib.Path(tempfile.mkdtemp(prefix="balance-"))
     out.mkdir(parents=True, exist_ok=True)
-    r = random.Random()
+    r = random.Random(int(os.environ["BALANCE_SEED"])) if os.environ.get("BALANCE_SEED") else random.Random()  # paired runs
     runs = [(pick_site(r), r.randrange(1, 10**6), steps, out) for _ in range(n)]
     with cf.ThreadPoolExecutor(jobs) as ex:
         results = list(ex.map(play, runs))

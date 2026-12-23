@@ -12,3 +12,4 @@ def no_landing_scene(monkeypatch):
     monkeypatch.setitem(features.DEFAULTS, "prep", False)
     monkeypatch.setitem(features.DEFAULTS, "spoils", False)
     monkeypatch.setitem(features.DEFAULTS, "signs", False)
+    monkeypatch.setitem(features.DEFAULTS, "forward", False)
