@@ -30,8 +30,11 @@ def test_a_seat_taken_while_away_is_claimed_by_another(tmp_path, monkeypatch):
     assert any(k == "heir" for trs in found.values() for k, _d in trs)
     e = questgen.Engine(w, sp, 77)
     probs = questgen.problems(e.f, e.r, e.lair)
-    first = quests.apply(w, probs, found)
-    seat = next(pr for pr in first if pr.key[0] == "succession")
+    quests.apply(w, probs, found)
+    seat = next(pr for pr in probs if pr.key[0] == "succession" and getattr(pr, "years", None))
+    again = questgen.problems(e.f, e.r, e.lair)
+    quests.apply(w, again, found, done=frozenset({"|".join(seat.key)}))
+    assert not any(getattr(pr, "years", None) for pr in again)  # settled once, it stays settled
     assert after.people[heir["rival"]].name in seat.why and seat.twist["choice"]["kind"] == "side"
     assert sum(pr.key == seat.key for pr in probs) == 1  # it takes the place of the town's made-up heirs
 

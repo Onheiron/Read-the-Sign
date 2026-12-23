@@ -1128,7 +1128,7 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
     from .sim import quests as sim_quests
 
     found = sim_quests.troubles(world, species, event_seed)  # M43: what is really wrong down there now
-    sim_first = sim_quests.apply(world, probs, found) if found else []
+    sim_first = sim_quests.apply(world, probs, found, done, event_seed) if found else []
     take_sim = bool(sim_first) and e.r.random() < 0.75
     e.problem_keys = {pr.key for pr in probs}
     e.problem_by = {pr.key: pr for pr in probs}

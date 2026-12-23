@@ -1731,6 +1731,8 @@ class WorldScene(Scene):
                         tired = "you wake from a dream" if enc is not None and enc.title == "A dream" else "while you slept, something came"
                         break
                 hunger_key = f"starving:{st.turn // (12 if st.hp > self.character.hp_max // 3 else 4)}"  # weak, it stops you sooner
+                if st.food <= 0 and st.hp <= 2 and not st.over:  # M46: the next stretch would be the last: stop while you can
+                    hunger_key = f"dying:{st.turn}"
                 if st.food <= 0 and hunger_key not in st.claimed:  # M35: every 12h, then you push on, weaker
                     st.claimed.append(hunger_key)
                     tired = "you have nothing left to eat and no strength to go on"
@@ -2584,11 +2586,12 @@ class WorldScene(Scene):
 
     def _wander(self) -> Scene | None:
         r = rng.stream(self.state.event_seed, "wander", str(self.state.turn))
-        dx, dy = r.choice(list(DIRS.values()))
         x, y = self.pos
-        t = (x + dx, y + dy)
-        if self.world.inside(*t):
-            self._dest_name = f"the {self.world.biome_at(*t)} to the {self.world.bearing(self.pos, t)}"
+        ways = [(x + dx, y + dy) for dx, dy in DIRS.values() if self.world.inside(x + dx, y + dy)]  # never off the edge of the map
+        if not ways:
+            return None
+        t = r.choice(ways)
+        self._dest_name = f"the {self.world.biome_at(*t)} to the {self.world.bearing(self.pos, t)}"
         return self._walk([t])
 
     def _inspect(self) -> Scene | None:

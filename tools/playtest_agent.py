@@ -174,7 +174,13 @@ def read(_p):
             towns={P(str(lm.name)) for lm in sc.world.landmarks.values() if lm.kind in ("village","town")}
             rests=[l for l in labels if "your lander" in l or any(f" {t} " in l+" " or l.endswith(t) for t in towns)]
             rests=[l for l in rests if "(about" not in l or int(re.search(r"\(about (\d+)h",l).group(1) if re.search(r"\(about (\d+)h",l) else 99)<=20]
-            if st.hp<=0.5*sc.character.hp_max and rests and not any(sc.world.landmarks.get(p) and sc.world.landmarks[p].kind in ("village","town") for _ in [0]):
+            hrs=lambda l: int(re.search(r"\(about (\d+)h",l).group(1)) if re.search(r"\(about (\d+)h",l) else (0 if "(about" not in l else 99)
+            rests.sort(key=hrs)
+            fed=any(i["id"]=="rations" or (i["id"]=="food" and i.get("safe")) for i in st.inventory)
+            here_rest=sc.world.landmarks.get(tuple(st.pos)) is not None and sc.world.landmarks[tuple(st.pos)].kind in ("village","town")
+            if st.food<=1 and not fed and rests and not here_rest:
+                pick=rests[0]  # M46: starving with nothing safe to eat: the nearest table, before anything else
+            elif st.hp<=0.5*sc.character.hp_max and rests and not any(sc.world.landmarks.get(p) and sc.world.landmarks[p].kind in ("village","town") for _ in [0]):
                 pick=rests[0]  # M40: hurt, the bot makes for a bed before anything else
             elif ev and r.random()<0.85: pick=ev[0]
             elif leads and r.random()<0.8: pick=leads[0]  # M36: go where word says the thing you need is had

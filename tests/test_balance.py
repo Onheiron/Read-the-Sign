@@ -54,3 +54,15 @@ def test_hunger_with_only_untried_food_offers_a_safe_test():
     assert enc.title == "Hungry" and any(lb.startswith("Test the") for lb in labels)
     assert any(o.stat is None and o.idle for o in enc.options)  # you may push on
     assert items.name(ws.state.inventory[-1])
+
+
+def test_food_known_to_be_poison_is_never_offered_when_starving():
+    ws = land()
+    ws.state.inventory = [i for i in ws.state.inventory if i["id"] not in ("food", "rations")]
+    bad, good = [x for x in ws.flora if x.food][:2]
+    for p in (bad, good):
+        ws.state.inventory.append({"id": "food", "name": p.look(), "plant": p.id, "food": p.food})
+    ws.state.knowledge.append(f"poison:{bad.id}")
+    labels = [o.label for o in cycle.starving(ws).options]
+    assert not any(items.name(ws.state.inventory[0]) in lb for lb in labels)
+    assert any(items.name(ws.state.inventory[1]) in lb for lb in labels)

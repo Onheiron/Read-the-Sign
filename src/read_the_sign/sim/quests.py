@@ -79,9 +79,12 @@ def serious(kind: str, d: dict) -> bool:
     return False
 
 
-def apply(world, probs: list, found: dict[str, list]) -> list:
+YEARS_FIRST = 0.35  # M46: how often a story of the years is the quest when it is there (it must not be every landing)
+
+
+def apply(world, probs: list, found: dict[str, list], done: frozenset = frozenset(), event_seed: int = 0) -> list:
     """Tell the planet's problems from the living world; the serious ones are returned (they come first)."""
-    from .. import questgen
+    from .. import questgen, rng
 
     first = []
     by_key = {pr.key: pr for pr in probs}
@@ -109,11 +112,12 @@ def apply(world, probs: list, found: dict[str, list]) -> list:
                 from . import history
 
                 made = history.apply(questgen, world, probs, town, kind, d)
-                if made is None:
+                if made is None or "|".join(map(str, made.key)) in done:  # settled on an earlier landing: it stays settled
                     continue
                 probs[:] = [p for p in probs if p.key != made.key] + [made]
                 by_key[made.key] = made
-                first.append(made)
+                if rng.stream(event_seed, "years-first", "|".join(map(str, made.key))).random() < YEARS_FIRST:
+                    first.append(made)
                 continue
             elif kind == "beast":
                 pr = next((p for k, p in by_key.items() if k[0] == "beast" and k[1] == d["species"] and k[-1] == town), None)

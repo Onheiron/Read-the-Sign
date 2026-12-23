@@ -999,7 +999,9 @@ def starving(scene, early: bool = False) -> Encounter:
                 scene.write(f"You find nothing. You go on with nothing in you: at this rate the hunger will have you in about {hours}h.")
         return run
 
-    unknown = [i for i in st.inventory if i["id"] == "food" and not i.get("safe")]
+    unknown = [i for i in st.inventory if i["id"] == "food" and not i.get("safe")  # M46: never what you know is poison
+               and f"poison:{i.get('plant')}" not in st.knowledge]
+    unknown.sort(key=lambda i: f"tested:{i.get('plant')}" in st.claimed)  # what you have not tested yet comes first
     opts = [Option(f"Test the {items.name(i)} before you eat (1h)", None, _step2(scene, test_food(scene, i))) for i in unknown[:1]]
     opts += [Option(f"Taste the {items.name(i)}", "Smell", or_die(eat_unknown(i))) for i in unknown[:2]]
     opts.append(Option("Forage along the way (2h)", "Smell", or_die(forage)))
@@ -1028,6 +1030,9 @@ def test_food(scene, item: dict) -> Encounter:
         for i in st.inventory:
             if i.get("plant") == item.get("plant") and safe:
                 i["safe"] = True
+
+    if f"tested:{item.get('plant')}" not in st.claimed:
+        st.claimed.append(f"tested:{item.get('plant')}")
 
     def smell(d: int):
         st.turn += 1
