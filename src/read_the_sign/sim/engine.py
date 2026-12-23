@@ -64,6 +64,7 @@ class Sim:
         self.graves: dict[str, list] = {}  # town -> [(person id, t)]
         self._routes: dict = {}
         self.season = ""
+        self.protected: set[str] = set()  # folk ids that must live (play.protect)
         self._seed_land()
         self._seed_towns()
         self._seed_people()
@@ -95,7 +96,8 @@ class Sim:
             c = w.cultures[people] if w.cultures else None
             near = [p for dx in range(-2, 3) for dy in range(-2, 3) if w.inside(lm.pos[0] + dx, lm.pos[1] + dy)
                     for p in growing(w, self.flora, (lm.pos[0] + dx, lm.pos[1] + dy)) if p.edible]
-            crop = max(near, key=lambda p: (p.food, p.id)).id if near else ""
+            low = [p for p in near if p.layer in ("ground", "shrub")] or near  # fields are sown with what grows low
+            crop = max(low, key=lambda p: (p.food, p.id)).id if low else ""
             t = Town(key, str(lm.name), lm.kind, lm.pos, people, crop=crop, craft=c.craft if c else "")
             self.towns[key] = t
             tame = sorted((s for s in self.species.values() if s.temperament != "aggressive" and s.size != "small"
@@ -327,6 +329,9 @@ class Sim:
 
     def _die(self, p: Person, cause: str) -> None:
         if not p.alive:
+            return
+        if p.folk_id and p.folk_id in self.protected:  # someone the quest needs: badly hurt, not dead
+            p.health = 5.0
             return
         p.alive, p.died, p.cause, p.doing, p.path = False, self.t, cause, "dead", []
         self.event("death", p.pos, [p.id], {"cause": cause, "age": p.age, "job": p.job}, 3)

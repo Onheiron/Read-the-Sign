@@ -26,7 +26,7 @@ DOING = {  # what an activity looks like: (alone, a group) ; {crop} {item} {who}
     "thresh": ("is threshing {crop} on a hide", "are threshing {crop}; the flails keep time"),
     "mend": ("is mending a fence", "are mending fences and roofs before the weather turns"),
     "herd": ("is watching over the herd", "are out with the herd"),
-    "craft": ("is working at {item}", "are working at {item} in the doorways"),
+    "craft": ("is making {item}", "are making {item} in the doorways"),
     "sell": ("is laying out {item} for sale", "are laying out {item} for sale"),
     "haggle": ("is haggling over a price", "are haggling, voices rising and falling"),
     "tend": ("is bent over a sick bed", "go from one sick bed to the next"),
@@ -371,7 +371,10 @@ class Teller:
                  "feeding": "are feeding on a kill"}.get(h.doing, "are there")
         if n == 1:
             doing = {"graze": "grazes", "rest": "rests", "prowl": "prowls"}.get(doing, doing.replace("are ", "is "))
-        wary = " They lift their heads at every sound: they have been hunted lately." if h.hunts >= 3 and s.temperament != "aggressive" else ""
+        wary = ""
+        if h.hunts >= 3 and s.temperament != "aggressive" and self.sim.t - self.last.get(f"wary:{h.id}", -10**6) > 24 * 6:
+            self.last[f"wary:{h.id}"] = self.sim.t
+            wary = " They lift their heads at every sound: they have been hunted lately."
         return f"{where.capitalize()}, {lead} {doing}{young}.{wary}"
 
     def _walker(self, p: Person, pos) -> str:
@@ -437,13 +440,17 @@ class Teller:
             return f"{p.name} and {who[1].name} are at each other's throats again, over {_over(d.get('over'))}."
         if kind == "birth" and len(who) > 1 and who[1]:
             return f"{who[1].name} has had a {'girl' if who[0].sex == 'f' else 'boy'}."
+        if kind == "stranger":
+            return f"A stranger came through {self.names.place(d.get('town', ''))}, from nobody knows where, asking questions.{hearsay}"
         if kind == "food given":
             return f"{self.names.place(d.get('from', ''))} gave food to a runner who came begging.{hearsay}"
         return ""
 
     def news(self, p: Person, town=None, n: int = 2) -> list[str]:
-        """What someone tells you when you ask what is happening: their weightiest, freshest beliefs."""
-        bs = sorted(p.beliefs.values(), key=lambda b: (-b["data"].get("weight", 1), -b["heard"]))
+        """What someone tells you when you ask what is happening: their weightiest, freshest beliefs (not the stranger:
+        that is you, and they talk of you behind your back)."""
+        bs = sorted((b for b in p.beliefs.values() if b["data"].get("kind") != "stranger"),
+                    key=lambda b: (-b["data"].get("weight", 1), -b["heard"]))
         out = []
         for b in bs:
             line = self.gossip(b, p, town)

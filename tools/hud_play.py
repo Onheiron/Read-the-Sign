@@ -94,6 +94,8 @@ def main() -> None:
         if any("on the d20" in marks.plain(lab) and ("risky" in marks.plain(lab) or "controlled" in marks.plain(lab)
                                                       or "desperate" in marks.plain(lab)) for lab, _ in hud.choices()):
             names.append("quest-try")
+        if any(w in f.text() for w in ("is telling", "half empty", "tells you:", "says: \"")):  # M42: the living world on screen
+            names.append("living")
         for name in names:
             if name not in seen:
                 seen.add(name)

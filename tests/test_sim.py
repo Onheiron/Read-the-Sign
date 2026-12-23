@@ -49,3 +49,30 @@ def test_the_narrator_does_not_repeat_itself():
         said += teller.here(town.pos, [(town.pos[0] + 1, town.pos[1])])
     assert said
     assert len(said) == len(set(said))
+
+
+def test_the_game_view_and_talk_read_the_living_world(monkeypatch):
+    from read_the_sign import features, marks
+    from read_the_sign.scenes import WorldScene, start_scene
+    from read_the_sign.sim import play
+
+    monkeypatch.setenv("READ_THE_SIGN_FEATURES", "cycle,saga,sim")
+    features.configure(None)
+    try:
+        state = RunState(build_seed=17, event_seed=4)
+        scene = start_scene(state, lambda _t: None)
+        scene = scene.actions()[0].run() or scene
+        ws = scene.actions()[0].run()
+        assert isinstance(ws, WorldScene)
+        town = next(lm for lm in ws.world.landmarks.values() if lm.kind in ("village", "town"))
+        ws.state.pos = list(town.pos)
+        ws.state.turn += 30
+        lines = marks.plain(play.view(ws))
+        assert lines and ws.state.sim["told"]
+        again = marks.plain(play.view(ws))
+        assert not (set(again.split(". ")) & set(lines.split(". ")) - {""})
+        assert isinstance(play.square(ws), list)
+    finally:
+        monkeypatch.delenv("READ_THE_SIGN_FEATURES")
+        features.configure(None)
+        clock.use_planet(None)

@@ -1860,6 +1860,9 @@ def place_encounter(scene) -> Encounter | None:
     st = scene.state
     lm = scene.world.landmarks.get(scene.pos)
     if lm is not None and lm.kind in ("village", "town"):
+        from .sim import play as sim_play
+
+        sim_play.arrive(scene)  # M42: a stranger in town is news
         judged = deeds.trial(scene, lm)  # a people that thinks ill of you (deeds.py)
         if judged is not None:
             return judged
@@ -2149,6 +2152,9 @@ def _folk_here(scene) -> list:
             node = play.cause_node(i)
             if lk.knower is not None and node is not None and not play.done(node):
                 knowers.add(lk.knower.id)
+    from .sim import play as sim_play
+
+    here = [p for p in here if p.id in knowers or sim_play.alive(scene, p)]  # M42: the dead are not asked
     return sorted(here, key=lambda p: (p.id not in knowers, p.role != "elder", p.id))[:3]
 
 
@@ -2192,6 +2198,10 @@ def _talk_to(scene, p) -> Callable[[int], None]:
         if p.role == "healer" and deeds.cure(st):  # a long fever (deeds.py)
             scene.write(f"{p.name} looks in your eyes, feels your brow, and brews you something foul. By evening the fever breaks.")
         for line in teach(scene, p):  # what their role sees of the land (ecology.py)
+            scene.write(line)
+        from .sim import play as sim_play
+
+        for line in sim_play.news(scene, p):  # M42: what they have heard lately, true or not
             scene.write(line)
         play = scene.saga
         if play is None or play.won() or play.lost():

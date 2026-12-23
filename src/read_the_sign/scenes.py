@@ -502,6 +502,14 @@ class WorldScene(Scene):
         if self.cycle and self.state.over:  # M41: no view of the land under a body that fell
             return ""
         view = self.view()
+        if self.cycle:  # M42: the world goes on round you, even where the land has not changed
+            from .sim import play as sim_play
+
+            alive = sim_play.view(self)
+            if alive and view.startswith("Around you, nothing has changed."):  # the land, not its people
+                view = "The land around you is as it was." + view[len("Around you, nothing has changed."):]
+            if alive:
+                view = (view + "\n\n" + alive) if view else alive
         if self.cycle and self.saga is not None and not self.state.over:
             found = self.saga.check_pack(self) + changes.grows(self.saga, self.state)  # the trouble does not wait
             for line in found:
@@ -2445,6 +2453,10 @@ class WorldScene(Scene):
         if len(self.state.quest_done) > before:
             return
         r = rng.stream(self.state.event_seed, "talk", str(self.state.turn))
+        from .sim import play as sim_play
+
+        for line in sim_play.square(self):  # M42: what people here are really saying
+            self.write(line)
         if self.loot:
             self.state.claimed.append(self._talk_key())
             kin = 0.1 if self._kin(lm) else 0.0
