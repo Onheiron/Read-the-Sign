@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 
 from . import fluids, folk, inquiry, marks, people, perils, strange, timing, twists, works
 from .questgen import CRAFT_GIVES, Act, Facts, Fix, Need, have
+from .sim import history as sim_history
 
 plural = marks.plural
 
@@ -61,6 +62,7 @@ FAMILY = {"well": "water", "drought": "water", "fever": "sick", "herd": "sick", 
 
 
 FAMILY.update(perils.FAMILY)
+FAMILY.update(sim_history.FAMILY)  # M46: the stories of the years
 FAMILY.update(twists.FAMILY)  # M23
 FAMILY.update(inquiry.FAMILY)  # M24
 FAMILY.update(works.FAMILY)  # M25

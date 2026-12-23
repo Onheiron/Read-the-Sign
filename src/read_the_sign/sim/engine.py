@@ -50,7 +50,7 @@ def _hour_of(t: int):
 
 YOU = "you"  # M44: the key of the stranger in everyone's opinions
 FEEL = {"stranger gave": 25, "stranger healed": 30, "stranger fed": 25, "stranger hunted": 2, "stranger stole": -45,
-        "stranger robbed": -55, "came home": 15}
+        "stranger robbed": -55, "came home": 15, "stranger made amends": 30}
 
 
 class Sim:
@@ -308,6 +308,23 @@ class Sim:
                 p.coin, p.carry = 0, {}
                 self.event("stranger robbed", p.pos, [p.id], {"took": sorted(took)}, 3)
                 return ",".join(f"{k}:{v}" for k, v in took.items() if v)
+            return p.id
+        if kind in ("amends", "seat"):  # M46: what a quest of the years settled (history.py)
+            p = self.people.get(d.get("id", ""))
+            if p is None or not p.alive:
+                return ""
+            if kind == "amends":
+                p.opinion[YOU] = max(p.opinion.get(YOU, 0) + 90, 30)
+                self.event("stranger made amends", p.pos, [p.id], {"town": p.town}, 3)
+                return p.id
+            was = self.people.get(d.get("was", ""))
+            old = p.job
+            if was is not None:  # they change places: the one unseated takes up the other's trade (and its place in folk.py)
+                p.folk_id, was.folk_id = was.folk_id, p.folk_id
+                p.named, was.named = bool(p.folk_id) or p.named, bool(was.folk_id)
+                was.job = old if old not in ("elder", "child", "old") else "farmer"
+            p.job = "elder"
+            self.event("took up", p.pos, [p.id, d.get("was", "")], {"job": "elder", "town": p.town, "seated": True}, 2)
             return p.id
         town = self.towns.get(d.get("town", ""))
         if town is None:

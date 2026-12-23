@@ -51,6 +51,7 @@ from .narration import describe, short_name
 from .perception import Fact, gather_facts, resolve, roll, sight_radius, visible_tiles
 from .profile import body_signature
 from .races import Race, generate_races
+from .sim import history as sim_history
 from .state import RunState
 from .world import DIRS, SETTLEMENTS, TALL_COVER, World
 
@@ -150,6 +151,10 @@ def land(state: RunState, write: Write, world: World) -> Scene:
             write(line)
             if line.startswith("New goal:"):
                 state.journal.append("Goal: " + line[len("New goal: "):].rstrip("."))
+        if scene.saga:
+            for line in sim_history.vouch(scene):  # M46: a friend of an earlier landing speaks for you
+                write(line)
+                state.journal.append(line)
         told = scene.tell_steps()  # the lander's scanner: what lies which way, never where
         if told:
             note = ["The lander's scanner picks up more:"] + [f"  {t}" for t in told]
@@ -1040,7 +1045,7 @@ class WorldScene(Scene):
                 self.write("")
                 self.write("== THE END ==")
                 self.write(pr.win if pr is not None and pr.win else f"{self.saga.saga.goal_text}: it is done.")
-                for line in self._root_news(pr, "")[2] + inquiry.after_win(self.saga) + people.after_win(self.saga) + works.after_win(self.saga, self) + strange.after_win(self.saga, self):  # M24, M25, M27, M28
+                for line in self._root_news(pr, "")[2] + inquiry.after_win(self.saga) + people.after_win(self.saga) + works.after_win(self.saga, self) + strange.after_win(self.saga, self) + sim_history.after_win(self.saga, self):  # M24, M25, M27, M28, M46
                     self.write(line)
                 self.state.ending = "mended"
                 if pr is not None and pr.tag:

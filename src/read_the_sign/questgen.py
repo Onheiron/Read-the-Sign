@@ -33,6 +33,7 @@ from .character import STATS
 from .fauna import Species
 from .flora import generate_flora, growing
 from .materials import Material, planet_materials
+from .sim import history as sim_history
 from .world import World
 
 APPROACH = {s.lower(): s for s in STATS}  # kept for callers that list the stats
@@ -439,6 +440,7 @@ STORIES = {
 }
 STORIES.update(troubles.STORIES)
 STORIES.update(perils.STORIES)  # Carlo (2026-12-19): his own list of perils
+STORIES.update(sim_history.STORIES)  # M46: the stories of the years
 STORIES.update(twists.STORIES)  # M23: troubles with a twist
 STORIES.update(inquiry.STORIES)  # M24: troubles that come as a choice
 STORIES.update(works.STORIES)  # M25: great works and prices that move

@@ -57,6 +57,7 @@ from .codex import plant_ref
 from .fauna import SIZES, Species
 from .flora import growing
 from .game import Action, Scene, Write
+from .sim import history as sim_history
 from .sim import play as sim_play
 from .state import RunState
 from .world import World
@@ -1428,6 +1429,7 @@ NODE_KIND = {"swarm": "food", "migration": "food", "trust": "people", "know": "l
              "ore": "build", "lights": "lore", "time": "ruin", "ice": "wild", "message": "lore", "works": "ruin", "cloud": "lore", "crystal": "lore"}
 NODE_KIND.update(troubles.NODE_KIND)  # Carlo (2026-12-19): the troubles of troubles.py
 NODE_KIND.update(perils.NODE_KIND)
+NODE_KIND.update(sim_history.NODE_KIND)  # M46: the stories of the years
 NODE_KIND.update(twists.NODE_KIND)  # M23
 NODE_KIND.update(inquiry.NODE_KIND)  # M24
 NODE_KIND.update(works.NODE_KIND)  # M25

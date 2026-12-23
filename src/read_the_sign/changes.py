@@ -17,6 +17,7 @@ from __future__ import annotations
 import math
 
 from . import fluids, inquiry, marks, people, perils, rng, strange, timing, troubles, twists, works
+from .sim import history as sim_history
 
 DAYS = 8  # the trouble grows every so many days
 STAGES = 3
@@ -64,6 +65,7 @@ GROWS = {
 }
 GROWS.update(troubles.GROWS)  # Carlo (2026-12-19): the troubles of troubles.py
 GROWS.update(perils.GROWS)
+GROWS.update(sim_history.GROWS)  # M46: the stories of the years
 GROWS.update(twists.GROWS)  # M23
 GROWS.update(inquiry.GROWS)  # M24
 GROWS.update(works.GROWS)  # M25

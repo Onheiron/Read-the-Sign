@@ -27,7 +27,9 @@ def troubles(world, species, event_seed: int) -> dict[str, list]:
     """Town name -> [(kind, data)] as the living world has them at landing."""
     if not on() or world.planet is None or not world.cultures:
         return {}
-    key = (world.seed, event_seed, getattr(world, "name", ""))
+    from . import store as _store
+
+    key = (world.seed, event_seed, getattr(world, "name", ""), str(_store._BASE.get(event_seed, "")))  # M45: a kept world is another
     if key not in _CACHE:
         from .. import clock
         from ..flora import generate_flora
@@ -42,6 +44,10 @@ def troubles(world, species, event_seed: int) -> dict[str, list]:
                 tr = [(k, d) for k, d in sim.troubles(t) if k in ("hunger", "fever", "beast")]
                 if k_ := [(k, _facts(sim, t, k, d)) for k, d in tr]:
                     out[str(t.name)] = k_
+            from . import history
+
+            for town, told in history.read(sim).items():  # M46: what the years and your deeds left
+                out.setdefault(town, []).extend(told)
         finally:
             clock._planet, clock._offset = old
         if len(_CACHE) > 16:
@@ -99,6 +105,16 @@ def apply(world, probs: list, found: dict[str, list]) -> list:
                 pr.text = f"Stop the fever in {town}"
                 dead = f"; it has already killed {d['dead']}" if d.get("dead") else ""
                 pr.why = f"The fever is in {d['houses']} houses of {town}{dead}, and it is spreading."
+            elif kind in ("heir", "outlaw", "grudge"):  # M46: a story of the years (history.py)
+                from . import history
+
+                made = history.apply(questgen, world, probs, town, kind, d)
+                if made is None:
+                    continue
+                probs[:] = [p for p in probs if p.key != made.key] + [made]
+                by_key[made.key] = made
+                first.append(made)
+                continue
             elif kind == "beast":
                 pr = next((p for k, p in by_key.items() if k[0] == "beast" and k[1] == d["species"] and k[-1] == town), None)
                 if pr is None:

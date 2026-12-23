@@ -21,6 +21,7 @@ from __future__ import annotations
 from collections import Counter
 
 from . import fluids, inquiry, items, marks, people, perils, rng, strange, timing, troubles, twists, works
+from .sim import history as sim_history
 
 # A problem left undone becomes this one at the next landing, in the same place: (kind, what you are told)
 ESCALATE = {
@@ -42,6 +43,7 @@ ESCALATE = {
 }
 ESCALATE.update(troubles.ESCALATE)  # Carlo (2026-12-19): the troubles of troubles.py
 ESCALATE.update(perils.ESCALATE)
+ESCALATE.update(sim_history.ESCALATE)  # M46: the stories of the years
 ESCALATE.update(twists.ESCALATE)  # M23
 ESCALATE.update(inquiry.ESCALATE)  # M24
 ESCALATE.update(works.ESCALATE)  # M25
