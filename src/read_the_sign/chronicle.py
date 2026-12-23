@@ -161,8 +161,10 @@ class Teller:
         notes = " ".join(n for _, n in self.trip)
         said = [f"back to {n}" if n in self.been else n for n in named]
         self.been.update(named)
-        to = (" to " + ", ".join(said[:-1]) + (" and " if len(said) > 1 else "") + said[-1]) if said else ""
-        line = f"You went on{to}{', and through the wild between' if wild and named else ' through the wild' if wild else ''}."
+        if said and not said[0].startswith("back to "):
+            said[0] = "on to " + said[0]
+        to = (" " + ", ".join(said[:-1]) + (" and " if len(said) > 1 else "") + said[-1]) if said else ""
+        line = f"You went{to or ' on'}{', and through the wild between' if wild and named else ' through the wild' if wild else ''}."
         extra = []
         if "you lose" in notes or "no longer sure" in notes:
             extra.append("Somewhere along it you lost your bearings.")

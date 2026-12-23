@@ -203,7 +203,7 @@ def stranger(ev) -> object:
     s, st = ev.s, ev.s.state
     people = s.nearest_people(s.pos)
     c = _culture(s, people)
-    who = f"a {c.name} traveller in {c.dress}" if c else "a traveller"
+    who = f"{'an' if marks.plain(c.name)[:1] in 'AEIOU' else 'a'} {c.name} traveller in {c.dress}" if c else "a traveller"
     name = c.name if c else ""
     salve = next((i for i in st.inventory if i["id"] == "salve"), None)
     herb = max((i for i in st.inventory if i["id"] == "material" and i["props"].get("healing", 0) >= 4),

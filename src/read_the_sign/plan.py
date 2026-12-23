@@ -199,6 +199,8 @@ def safer(scene, target, quick) -> list[tuple[int, int]] | None:
             f *= DANGER["fever"]
         if biome == "mountain":
             f *= DANGER["steep"]
+        if "watched" in _danger(scene, t, None, ()):
+            f *= DANGER["watched"]
         return f
 
     path = cycle.route(w, scene.pos, target, weigh)

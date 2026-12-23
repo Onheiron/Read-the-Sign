@@ -397,7 +397,7 @@ can be done, prepares before hard tries, chooses what to use, pays to push throu
 M38 (approved 2026-12-23, "Procedi"): `spoils.py` above. Bot (24 runs): 9 won, 2.0 quest steps on average (1.2 before).
 Proposed next: M39 reading the signs.
 
-M39 (approved 2026-12-23, "Vai di M39"): `signs.py` above. Bot (24 runs): 8 won, 4 dead (7 before), 1.6 steps; the lost
+M39 (approved 2026-12-23, "Vai di M39"): `signs.py` above. Bot (24 runs): 8 won, 4 dead (7 before), 1.6 steps; after robbers lie low 3 days on a stretch where they struck (`QUIET`, `ambushed` teaches it) and the safer way shuns known stretches, 16 runs: 8 won, 1 dead, 2.5 steps; the lost
 quests were wrong accusations, wrong terms and deadlines. The rehaul's milestones M36-M39 are all in.
 
 Open points and likely next steps (ask Carlo before starting a milestone):

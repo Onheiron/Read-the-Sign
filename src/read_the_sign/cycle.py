@@ -511,6 +511,8 @@ class Events:
                 enc = getattr(self, kind)()
                 if enc is None:
                     continue
+                if kind == "robbers":  # M39: now you know they watch this stretch
+                    signs.ambushed(self.s, tile)
                 enc.kind = {"robbers": "people", "travellers": "people", "trap": "wild", "lost": "wild", "weather": "weather",
                             "sickness": "sick", "glint": "wild", "stumble": "wild", "sap": "sick", "stranger": "people",
                             "thief": "people", **moods.EVENTS, **eras.EVENTS, **transport.EVENTS}[kind]

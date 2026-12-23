@@ -23,7 +23,8 @@ from . import features, marks, rng
 STRETCHES = 3  # watched stretches of road on a site
 REACH = 2  # how far along the road a watched stretch runs
 NEAR = 16  # how far off the folk of a town know the roads
-WATCHED, ELSEWHERE = 5.0, 0.3  # robbers on a watched stretch and elsewhere, against the old chance
+WATCHED, ELSEWHERE = 3.0, 0.3  # robbers on a watched stretch and elsewhere, against the old chance
+QUIET = 3  # days they lie low on a stretch after a hold-up
 
 
 def on() -> bool:
@@ -72,7 +73,20 @@ def robbers(scene, tile, chance: float) -> float:
     """The robbers' chance on this tile."""
     if not on() or chance <= 0:
         return chance
-    return chance * (WATCHED if tile in watched(scene.world, scene.state.event_seed) else ELSEWHERE)
+    c = watched(scene.world, scene.state.event_seed).get(tuple(tile))
+    if c is None:
+        return chance * ELSEWHERE
+    if f"robbed:{c[0]},{c[1]}:{scene.state.turn // 24 // QUIET}" in scene.state.claimed:
+        return chance * ELSEWHERE  # they lie low after a hold-up
+    return chance * WATCHED
+
+
+def ambushed(scene, tile) -> None:
+    """Robbers met on a watched stretch: you know it now, and they keep off it a few days."""
+    c = watched(scene.world, scene.state.event_seed).get(tuple(tile)) if on() else None
+    if c is not None:
+        learn(scene.state, c)
+        scene.state.claimed.append(f"robbed:{c[0]},{c[1]}:{scene.state.turn // 24 // QUIET}")
 
 
 def where(scene, centre) -> str:
