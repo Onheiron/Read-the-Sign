@@ -25,16 +25,21 @@ def on() -> bool:
 def of(scene):
     sim = getattr(scene, "_sim", None)
     if sim is None:
+        from . import store
         from .engine import Sim
         from .names import Names
         from .tell import Teller
 
         species = list(scene.species.values()) if isinstance(scene.species, dict) else list(scene.species)
-        sim = Sim(scene.world, species, scene.flora, scene.state.event_seed)
+        mem = scene.state.sim
+        acts = [list(a) for a in mem.get("acts", [])]
+        sim = store.load(scene.state, scene.world, species, scene.flora, acts)  # M44: kept beside the save
+        if sim is None:
+            sim = Sim(scene.world, species, scene.flora, scene.state.event_seed)
+            sim.acts = acts  # M43: what you did, done again at its hour
         sim.protected = protect(scene)
         teller = Teller(sim, Names(sim, scene.codex))
-        mem = scene.state.sim
-        sim.acts = [list(a) for a in mem.get("acts", [])]  # M43: what you did, done again at its hour
+        store.live(scene.state, sim)
         teller.told = set(mem.get("told", []))
         teller.seen = dict(mem.get("seen", {}))
         teller.last = dict(mem.get("last", {}))

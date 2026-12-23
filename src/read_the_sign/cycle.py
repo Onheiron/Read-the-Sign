@@ -1950,7 +1950,7 @@ def place_encounter(scene) -> Encounter | None:
                     scene._note(line)
             fixed.append(Option(f"Ask {hp.name} to show you how to {marks.uncap(hn.ways[hi].text)} (2h)", None, shown))
         if f"stole:{lm.name!s}:{st.turn // 24}" not in st.claimed and sim_play.on():  # M44: or you could take what you need
-            fixed.append(Option(f"Steal food from the granary of {lm.name} by night", None, _step2(scene, _steal(scene, lm, town_people, "granary"))))
+            extra.append(Option(f"Steal food from the granary of {lm.name} by night", None, _step2(scene, _steal(scene, lm, town_people, "granary"))))
             if market is not None:
                 extra.append(Option("Lift food from the market stalls", None, _step2(scene, _steal(scene, lm, town_people, "market"))))
         for comp in sim_play.companions(scene):  # M44: someone who thinks well of you would walk with you

@@ -81,6 +81,7 @@ def read(_p):
         prep_first = bool(rated) and bool(has("Prepare:")) and _need(rated[0][1])>8 and P(sc.enc.text)!="What do you do here?"
         event = P(sc.enc.title).startswith("Step ")
         step1 = P(sc.enc.text) == "What do you do here?"
+        goal_txt = P(sc.back.saga.saga.goal_text) if getattr(sc.back,"saga",None) else ""
         chal=[l for l in labels for n in (sc.back.saga.here(tuple(st.pos)) if getattr(sc.back,"saga",None) else []) if l==P(n.text)]
         paid=[l for l in labels if "no roll)" in l]
         choices=[l for l in labels if "(a choice:" in l]
@@ -114,6 +115,14 @@ def read(_p):
                 tries[("heal",st.turn//12)]=1; pick=has("Take a bed") or has("Make camp") or labels[0]
             elif has("Ask about the roads") and tries.get(("ask",tuple(st.pos)),0)<1:
                 tries[("ask",tuple(st.pos))]=1; pick=has("Ask about the roads")  # M39: read the roads and the folk first
+            elif has("Tend the sick") and tries.get(("tend",tuple(st.pos),st.turn//24),0)<1 and ("fever" in goal_txt or tries.get(("tend",tuple(st.pos)),0)<1):
+                tries[("tend",tuple(st.pos),st.turn//24)]=1; tries[("tend",tuple(st.pos))]=1; pick=has("Tend the sick")  # M44: the living town's sick
+            elif has("Give food to the granary") and ("Feed " in goal_txt and st.food>=6) and tries.get(("give",st.turn//24),0)<1:
+                tries[("give",st.turn//24)]=1; pick=has("Give food to the granary")
+            elif not st.follower and any("to walk with you" in l for l in labels) and tries.get(("follow",),0)<1:
+                tries[("follow",)]=1; pick=next(l for l in labels if "to walk with you" in l)  # M44: someone who thinks well of you
+            elif st.food<=1 and has("Steal food") and not any(l.startswith("Eat") for l in labels):
+                pick=has("Steal food")
             elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<len(chal):  # the quest's own steps here first, the questions first
                 chal.sort(key=lambda l: not l.endswith("?")); k=tries.get(("chal",p0,st.turn//24),0)
                 tries[("chal",p0,st.turn//24)]=k+1; pick=chal[k]

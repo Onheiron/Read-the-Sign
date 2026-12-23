@@ -150,3 +150,31 @@ def test_they_remember_what_you_did():
     sim.act("leave", {"id": p.id})
     assert not p.away and p.opinion.get(YOU, 0) >= 0
     clock.use_planet(None)
+
+
+def test_the_living_world_is_kept_beside_the_save(tmp_path):
+    """M44: a sim pickled beside the save comes back as it was, and runs on to the same world as one rebuilt from its seed."""
+    from read_the_sign.sim import store
+
+    b, s = seeds("458451:6:0")
+    st = RunState(build_seed=b, site=s, event_seed=21)
+    w = world_for(st)
+    clock.use_planet(w.planet, clock.year_offset(21))
+    sp = [x for x in generate_species(w) if x.id != "machine"]
+    fl = generate_flora(w)
+    sim = Sim(w, sp, fl, 21)
+    sim.run(100)
+    sim.act("give", {"town": next(iter(sim.towns)), "food": 20})
+    st.turn = 100
+    path = tmp_path / "run.json"
+    store.live(st, sim)
+    store._KEPT.pop(21, None)
+    store.save(st, path)
+    st.turn = 160
+    back = store.load(st, w, sp, fl, [list(a) for a in sim.acts])
+    assert back is not None and back.t == 100
+    back.run(160)
+    sim.run(160)
+    assert {k: t.granary for k, t in back.towns.items()} == {k: t.granary for k, t in sim.towns.items()}
+    assert store.load(st, w, sp, fl, []) is None  # what you did must agree
+    clock.use_planet(None)
