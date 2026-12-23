@@ -503,7 +503,7 @@ class Hud:
         from .hud_side import rows as side_rows
 
         self.hint = hint_for(self) if not self.panels and self.explain is None else self.hint
-        if self.hint and not self._side():  # no room for the side card: a note, once
+        if self.hint and not self._side() and self._drawn() is None:  # no room for the side card: a note, once
             from . import hud_help
 
             seen, self.hint = self.hint, ""
@@ -534,6 +534,10 @@ class Hud:
             from .hud_text import layout
 
             said = layout(p.said, self.w - 4 - 2 * PAD)[: max(0, view - 8)]
+            if self.hint:  # M41: a screen that draws itself has the first-time hint above it
+                from . import hud_help
+
+                said = [Line(ln.text, []) for ln in wrap("▲ First time: " + hud_help.HINTS[self.hint], self.w - 4 - 2 * PAD)] + said
             for i, line in enumerate(said):
                 f.line(2 + PAD, top + 1 + i, line)
             skip = len(said) + bool(said)
