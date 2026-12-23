@@ -1452,14 +1452,16 @@ def challenge(scene, node) -> Encounter:
     title = ("Your goal: " if goal else "") + marks.cap(node.text)
     kind = NODE_KIND.get(str(node.key[0]), "")
     people = node.key[1] if node.key[0] == "trust" and isinstance(node.key[1], int) else None
-    text = node.about or ""
+    from . import changes
+    from .sim import quests as sim_quests
+
+    live = goal and bool(sim_quests.aim(play))  # M44: a trouble of the living world is told as it is now (twists.status)
+    text = "" if live else node.about or ""
     if node.purpose:
         text += f" You need it {node.purpose}."
-    from . import changes
-
-    if goal and changes.pressure(st):  # the trouble grew while you were on your way (changes.py)
+    if goal and changes.pressure(st, play):  # the trouble grew while you were on your way (changes.py)
         text += " " + ["", "It is worse than when you landed.", "It is much worse than when you landed.",
-                       "It has grown as bad as it can be."][changes.pressure(st)]
+                       "It has grown as bad as it can be."][changes.pressure(st, play)]
     if goal:  # M23: the days left, the one in your care, the target, the front
         text += "".join(" " + x for x in twists.status(play, scene))
     elif node.part:  # M25: the work as it stands

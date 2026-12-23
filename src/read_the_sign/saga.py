@@ -421,7 +421,7 @@ class SagaPlay:
         """How hard a way is now: the goal's ways get harder as the trouble grows while you are away (changes.py)."""
         from . import changes
 
-        return way.dc + (changes.pressure(self.state) if node.id == self.saga.goal else 0)
+        return way.dc + (changes.pressure(self.state, self) if node.id == self.saga.goal else 0)
 
     # -- what you carry --
     def check_pack(self, scene) -> list[str]:

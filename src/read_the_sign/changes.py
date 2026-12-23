@@ -275,9 +275,12 @@ def herds(world, species: list, out: list) -> list:
 
 
 # --- what moves during a run --------------------------------------------------------------------------------------------
-def pressure(state) -> int:
-    """How far the trouble you came for has grown since you landed: 0 .. STAGES. A trouble mended or lost stops."""
+def pressure(state, play=None) -> int:
+    """How far the trouble you came for has grown since you landed: 0 .. STAGES. A trouble mended or lost stops. A trouble of
+    the living world (M44, sim/quests.py) grows or shrinks as the world does, never by the calendar."""
     if state.over or state.ending:
+        return 0
+    if play is not None and getattr(play.saga.problem, "sim", False):
         return 0
     return min(STAGES, max(0, state.turn) // 24 // DAYS)
 
@@ -287,7 +290,7 @@ def grows(play, state) -> list[str]:
     pr = play.saga.problem
     if pr is None or play.won() or play.lost():
         return []
-    now = pressure(state)
+    now = pressure(state, play)
     out = []
     while state.pressure_told < now:
         state.pressure_told += 1
