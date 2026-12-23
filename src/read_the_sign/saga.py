@@ -208,7 +208,9 @@ def generate(world: World, species: list[Species], event_seed: int, done: frozen
         homes.setdefault(h.species, h.home)
 
     def it(text: str, target: str) -> str:
-        return re.sub(r"\bit\b", target, text, count=1) if target and re.match(r"\w+ it\b", text) else text
+        if not target or not re.match(r"\w+ it\b", text) or marks.plain(target).lower() in marks.plain(text).lower():
+            return text  # "Piece it together from the old singers": "it" is not the singers
+        return re.sub(r"\bit\b", target, text, count=1)
 
     def where(w, anchor) -> tuple[int, int] | None:
         pos = next((q.hows[h].act.pos for h in w.hows if q.hows[h].act.pos), None)

@@ -327,6 +327,15 @@ def quest_rows(ws, width: int) -> list[Row]:
     elif lost:
         rows.append([("✗ ", "Mk"), ("No way to the goal is left to you.", "a")])
     rows.append([])
+    from . import forward
+
+    helping = forward.offers(ws) if forward.on() else []
+    if helping:  # M41: who can show you how, who walks with you
+        rows.append(_rule("Help at hand", width))
+        for n in helping:
+            for i, line in enumerate(wrap(n, width - 2)):
+                rows.append([("✚ " if i == 0 else "  ", "g"), (line, "")])
+        rows.append([])
     word = [n for n in st.quest_notes if not marks.plain(n).startswith("Step ")]
     if word:
         rows.append(_rule("Word along the way", width))

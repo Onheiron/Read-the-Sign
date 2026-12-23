@@ -499,6 +499,8 @@ class WorldScene(Scene):
         gone = self._fade()
         if gone:
             return gone
+        if self.cycle and self.state.over:  # M41: no view of the land under a body that fell
+            return ""
         view = self.view()
         if self.cycle and self.saga is not None and not self.state.over:
             found = self.saga.check_pack(self) + changes.grows(self.saga, self.state)  # the trouble does not wait

@@ -24,7 +24,7 @@ def erase_all(folder: Path, also: Path | None = None) -> int:
     gone = 0
     paths = []
     if folder.is_dir():
-        paths += [p for p in folder.iterdir() if p.is_file() and (p.name in ("profile.json", "current.json")
+        paths += [p for p in folder.iterdir() if p.is_file() and (p.name in ("profile.json", "current.json", "settings.json")
                   or (p.name.startswith("planet-") and p.suffix == ".json") or p.name.endswith((".json.tmp", ".tale.log")))]
     if also is not None and also.is_file() and also not in paths:
         paths.append(also)

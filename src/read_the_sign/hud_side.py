@@ -15,7 +15,6 @@ from . import marks
 from .ui.frame import ODDS, Line, fit, wrap
 
 Row = list[tuple[object, str]]
-PILL = re.compile(r"\s*\[([A-Z][\w ]*?)(?:, ([a-z ]+odds|sure))?\]")
 # what a choice is about, by how its label starts: (words, icon, style)
 ICONS = [
     (("Continue",), "»", "b"), (("Talk", "Ask", "Listen", "Hail"), "☻", "U"), (("Go to the market", "Buy", "Sell", "Change", "Haggle", "Fill", "Mend"), "¤", "a"),
@@ -29,17 +28,46 @@ ICONS = [
 ARROWS = "←↑→↓↖↗↘↙⟲"
 
 
+ROLL = re.compile(r"\s*\[(?P<stat>[A-Z][a-z]+)(?P<extra>(?:, [^\]]*?)?)(?:, (?P<odds>[a-z ]+odds|sure))?\]"
+                  r"(?:\s*\((?P<need>\d+)\+ on the d20\))?\s*$")
+POSITION = re.compile(r"\b(controlled|risky|desperate)(?:, (limited|great) effect)?\)")
+# M41: what the position and the effect of a quest try mean (forward.py)
+MEANS = {"controlled": ("g", "Controlled: you looked it over; a bad failure only bars the way"),
+         "risky": ("a", "Risky: a failure bars the way, a bad one hurts"),
+         "desperate": ("Mk", "Desperate: no room for a mistake, even a failure hurts"),
+         "limited": ("a", "Limited effect: a bare success gets it only half done"),
+         "great": ("g", "Great effect: what you bring fits; a bare success counts as clean")}
+KILL = "a bad failure could kill you"
+
+
+def roll_of(plain: str) -> dict | None:
+    """What a choice's label says of its roll: stat, odds, the d20 it needs, what helps, the warning, position, effect;
+    `start` is where the roll's bracket begins."""
+    m = ROLL.search(plain)
+    if not m:
+        return None
+    extra = [x.strip() for x in m.group("extra").split(", ") if x.strip()]
+    warn = any(KILL in x for x in extra)
+    pos = POSITION.search(plain[: m.start()])
+    return {"stat": m.group("stat"), "odds": m.group("odds") or "", "need": m.group("need") or "", "warn": warn,
+            "helps": [x for x in extra if KILL not in x], "position": pos.group(1) if pos else "",
+            "effect": (pos.group(2) or "") if pos else "", "start": m.start()}
+
+
 def choice_parts(label: str, quest: bool) -> tuple[str, str, Line, tuple[str, str] | None]:
     """A choice as the HUD lays it out: (icon, its style, the label without its roll, the pill (text, style) or None)."""
     plain = marks.plain(label)
-    m = PILL.search(plain)
+    r = roll_of(plain)
     pill = None
     line = fit(label, 400)
-    if m and m.end() >= len(plain.rstrip()) - 1:
-        stat, odds = m.group(1), m.group(2) or ""
-        pill = (f" {stat}{' · ' + odds.replace(' odds', '') if odds else ''} ", ODDS.get(odds, "t"))
-        cut = len(line.text.rstrip()) - (len(plain.rstrip()) - m.start())
+    if r is not None:
+        odds = r["odds"].replace(" odds", "")
+        pill = (f" {r['stat']}{' · ' + odds if odds else ''}{' · ' + r['need'] + '+' if r['need'] else ''} ",
+                ODDS.get(r["odds"], "t"))
+        cut = len(line.text.rstrip()) - (len(plain.rstrip()) - r["start"])
         line = Line(line.text[:cut], [k for k in line.marks if k.start < cut])
+        if r["warn"]:  # M40: it could kill you, before anything else
+            return "▲", "Mk", line, pill
     if quest:
         return "★", "a", line, pill
     if plain[:1] in ARROWS:
@@ -60,6 +88,13 @@ def rows(hud, width: int, code: str, chosen: str) -> list[Row]:
     if ws is None or ws.state is None:
         return []
     out: list[Row] = []
+    hint = getattr(hud, "hint", "")
+    if hint:  # M41: the first time this comes up, how to read it
+        from .hud_help import HINTS
+
+        out.append(heading("First time", width, code))
+        out += [[(ln, "t")] for ln in wrap(HINTS[hint], width)]
+        out.append([])
     alerts = _alerts(ws)
     if alerts:
         out.append(heading("Needs you", width, code))
@@ -69,7 +104,21 @@ def rows(hud, width: int, code: str, chosen: str) -> list[Row]:
     this = _choice(hud, ws, width, code, chosen)
     out += this + ([[]] if this else [])
     out += _goal(ws, width, code)
+    out += _help(ws, width, code)
     return out
+
+
+def _help(ws, width: int, code: str) -> list[Row]:
+    """M41: who offered to show you how a step is done, and who walks with you (forward.py)."""
+    from . import forward
+
+    lines = forward.offers(ws) if forward.on() else []
+    if not lines:
+        return []
+    out: list[Row] = [heading("Help at hand", width, code)]
+    for text in lines:
+        out += [[("✚ " if i == 0 else "  ", "g"), (ln, "")] for i, ln in enumerate(wrap(text, width - 2))]
+    return out + [[]]
 
 
 def _alerts(ws) -> list[tuple[str, str]]:
@@ -155,11 +204,13 @@ def _choice(hud, ws, width: int, code: str, chosen: str) -> list[Row]:
         return []
     plain = marks.plain(chosen)
     out: list[Row] = [heading("This choice", width, code)]
-    m = PILL.search(plain)
+    r = roll_of(plain)
     opt = _option(hud, plain)
-    if m:
-        stat, odds = m.group(1), m.group(2) or ""
+    if r is not None:
+        stat, odds = r["stat"], r["odds"]
         out.append([("Rolls ", "d"), (stat, "b")] + ([("  ", ""), (f" {odds} ", ODDS.get(odds, "t"))] if odds else []))
+        if r["need"]:
+            out.append([("Needs ", "d"), (f"{r['need']}+", "b"), (" on the d20", "d")])
         st = ws.state
         if st.character and stat in st.character.get("stats", {}):
             from . import survival
@@ -167,16 +218,20 @@ def _choice(hud, ws, width: int, code: str, chosen: str) -> list[Row]:
 
             v = max(0, min(5, survival.current(st).stats.get(stat, 3)))  # hunger can take a stat to 0
             out.append([("Your ", "d"), (stat, ""), (f" {'●' * v}{'○' * (5 - v)} ", "t"), (LEVELS.get(v, ""), "d")])
-            hp_max = getattr(getattr(ws, "character", None), "hp_max", 0) or 0
-            if hp_max and st.hp <= hp_max // 2:  # M35: say it before the roll, not after the fall
-                worst = "a bad failure could kill you" if st.hp <= hp_max // 4 else "a bad failure here could finish you"
-                out.append([("▲ ", "Mk"), (f"{worst} (health {st.hp}/{hp_max})", "Mk")])
+        hp_max = getattr(getattr(ws, "character", None), "hp_max", 0) or 0
+        if r["warn"] or (hp_max and st.hp <= hp_max // 2):  # M35/M40: said before the roll, not after the fall
+            warn = f"{KILL} (health {st.hp}/{hp_max})" if hp_max else KILL
+            out += [[("▲ " if i == 0 else "  ", "Mk"), (ln, "Mk")] for i, ln in enumerate(wrap(warn, width - 2))]
+        for what in (r["position"], r["effect"]):
+            if what:
+                sty, text = MEANS[what]
+                out += [[("◇ " if i == 0 else "  ", sty), (ln, sty)] for i, ln in enumerate(wrap(text, width - 2))]
     if opt is not None and getattr(opt, "why", ""):
         out += [[("✚ " if i == 0 else "  ", "g"), (ln, "g")] for i, ln in enumerate(wrap(f"helped by {opt.why}", width - 2))]
     if "⚠ critical" in plain or "critical" in plain.split("·")[-1]:
         out.append([("⚠ ", "Mk"), ("critical: fail it and the quest is lost", "Mk")])
     elif re.search(r"\bminor\b", plain):
-        out.append([("· ", "d"), ("minor: a failure costs only this way", "d")])
+        out += [[("· " if i == 0 else "  ", "d"), (ln, "d")] for i, ln in enumerate(wrap("minor: a failure costs only this way", width - 2))]
     hours = re.search(r"\((?:about )?(\d+(?:h| days?))[^)]*\)", plain)
     if hours:
         out.append([("⧗ ", "t"), (hours.group(1).replace("h", " hours") if hours.group(1).endswith("h") else hours.group(1), "")])

@@ -25,7 +25,7 @@ Row = list[tuple[str, str]]
 
 PHASE = re.compile(r"^== (\w+) ==$")
 STATUS = re.compile(r"^\[(Day|Turn) .*\|.*\]$")
-HINTS = "↑↓ choose · Enter confirm · E explain · J journal · M map · B backpack · P pause"
+HINTS = "↑↓ choose · Enter confirm · E explain · J journal · M map · B backpack · H help · P pause"
 # the title in a small block font (two rows), for windows big enough to spare them
 PAD = 2  # the room between the text and its box
 
@@ -92,6 +92,30 @@ class Note(Menu):
             hud.close(self)
 
 
+class HelpPanel(Panel):
+    """M41, H: the keys and the symbols (hud_help.HELP)."""
+
+    def draw(self, f: Frame, hud: Hud) -> None:
+        from .hud_help import help_columns
+        from .hud_panels import _draw_row
+
+        w = min(f.w - 6, 96)
+        cols = help_columns(w - 4)
+        h = min(f.h - 2, max(len(c) for c in cols) + 2)
+        x, y = (f.w - w) // 2, max(1, (f.h - h) // 2)
+        f.fill(x, y, w, h)
+        f.box(x, y, w, h, "◆ HELP", "Fc", "double", "Hc")
+        cw = (w - 4) // len(cols)
+        for j, rows in enumerate(cols):
+            for i, row in enumerate(rows[: h - 2]):
+                _draw_row(f, x + 2 + j * (cw + 1), y + 1 + i, row, cw - 1)
+        f.put(x + 2, y + h - 1, " Esc back ", "k")
+
+    def key(self, k: str, hud: Hud) -> None:
+        if k in ("ESC", "ENTER", "h", "H", "?"):
+            hud.close(self)
+
+
 class Hud:
     def __init__(self, width: int = 100, height: int = 32) -> None:
         self.w, self.h = width, height
@@ -107,6 +131,10 @@ class Hud:
         self.journal_seen = ""  # what the quest said when you last looked (for "Journal updated")
         self.explain: int | None = None  # E: which special word of the text is selected (None: the choices have the focus)
         self.words: list[list[tuple[int, Mark]]] = []  # E: the words you can ask about, each as its pieces (line, mark)
+        from .hud_help import Settings
+
+        self.settings = Settings()  # M41: read from beside the saves in `start`
+        self.hint = ""  # M41: the first-time hint this screen shows (hud_help.HINTS)
 
     # --- wiring -------------------------------------------------------------------------------
     def write(self, text: str) -> None:
@@ -120,7 +148,11 @@ class Hud:
     write.marks = True  # type: ignore[attr-defined]  # the HUD reads marked text (marks.wants)
 
     def start(self, g: Game) -> None:
+        from .hud_help import Settings
+
         self.game = g
+        if g.save_path is not None:
+            self.settings = Settings(g.save_path.parent / "settings.json")
         g.write = chronicle.tee(self.write)
         game_mod.UI["hud"] = True
         self._paginate()
@@ -190,7 +222,21 @@ class Hud:
         if len(self.pages) > 1:
             return [("Continue", self._next_page)]
         acts = self.game.scene.actions()
-        return [(a.label, lambda a=a: self._choose(a)) for a in acts]
+        return [(a.label, lambda a=a: self._maybe(a)) for a in acts]
+
+    def _maybe(self, action: Action) -> None:
+        """M41: a choice that could kill you or lose the quest asks first (Settings.confirm)."""
+        from .hud_help import risky
+
+        if not (self.settings.confirm and risky(action.label)) or \
+                all(risky(a.label) for a in self.game.scene.actions()):  # nothing safer to pick: no question
+            self._choose(action)
+            return
+        why = "A bad failure could kill you as you are." if "could kill you" in marks.plain(action.label) else \
+            "Fail it and the quest is lost."
+        self.open(Menu("Are you sure?", [("No, look again", lambda: self.close()),
+                                         ("Yes, do it", lambda: (self.close(), self._choose(action)))],
+                       f"{why} (P, Settings turns this question off.)"))
 
     def _next_page(self) -> None:
         self.phase = self.pages.pop(0).phase or self.phase
@@ -212,6 +258,10 @@ class Hud:
         return bool(sig) and sig != self.journal_seen
 
     def _choose(self, action: Action) -> None:
+        if self.hint:  # M41: seen once, then never again
+            self.settings.seen.add(self.hint)
+            self.settings.save()
+            self.hint = ""
         self.phase = self.page().phase or self.phase
         self.game.choose(action)
         self._paginate()
@@ -238,13 +288,40 @@ class Hud:
             items.append(("Save and quit", lambda: (g._quit(), self.close())))
         else:
             items.append(("Quit", lambda: self._stop()))
-        items.append(("Settings", lambda: self.open(Note("Settings", "Nothing to set yet: sound, music and video come later."))))
+        items.append(("Settings", lambda: self.open(self.settings_menu())))
+        items.append(("Help: keys and symbols", lambda: self.open(HelpPanel())))
         items.append(("Erase all saves (full reset)", lambda: self.open(Menu("Erase all saves?", [
             ("No, go back", lambda: self.close()),
             ("Yes, erase everything: ship, avatars, planets, this run", self._erase)],
             "Every avatar, every planet, the credits and the run in progress are gone for good. The game closes; "
             "the next time you start, everything begins anew."))))
         return Menu("Pause", items)
+
+    def settings_menu(self) -> Menu:
+        """M41: what the player can set (hud_help.Settings); Enter toggles, the menu stays open."""
+        s = self.settings
+
+        def flip(what):
+            def run():
+                s.toggle(what)
+                self.panels[-1] = self.settings_menu()
+                self.panels[-1].sel = order.index(what)
+            return run
+
+        order = ["hints", "colour", "confirm", "reset"]
+
+        def reset():
+            s.seen = set()
+            s.save()
+            self.close()
+            self._toast("The first-time hints will show again.")
+
+        return Menu("Settings", [
+            (f"First-time hints: {'on' if s.hints else 'off'}", flip("hints")),
+            (f"Colours: {'full' if s.colour else 'none (plain terminal)'}", flip("colour")),
+            (f"Ask before a choice that could kill you or lose the quest: {'yes' if s.confirm else 'no'}", flip("confirm")),
+            ("Show the first-time hints again", reset)],
+            "Enter changes a setting. They are kept for the next time you play. Sound and music: none, by design.")
 
     def _erase(self) -> None:
         """Full reset: every save goes, and the game closes without saving again."""
@@ -300,6 +377,8 @@ class Hud:
             self.scroll = max(0, self.scroll - max(1, self._text_rows() - 2))
         elif k in ("p", "P", "ESC"):
             self.open(self.pause())
+        elif k in ("h", "H", "?"):
+            self.open(HelpPanel())
         elif k in ("e", "E"):
             self._find_words()
             if self.words:
@@ -419,8 +498,18 @@ class Hud:
         return self.w - 4 - 2 * PAD - (side + 1 if side else 0) - 2 * explaining
 
     def _draw(self) -> Frame:
+        from .hud_help import hint_for
         from .hud_side import choice_parts
         from .hud_side import rows as side_rows
+
+        self.hint = hint_for(self) if not self.panels and self.explain is None else self.hint
+        if self.hint and not self._side():  # no room for the side card: a note, once
+            from . import hud_help
+
+            seen, self.hint = self.hint, ""
+            self.settings.seen.add(seen)
+            self.settings.save()
+            self.open(Note("First time", hud_help.HINTS[seen]))
 
         f = Frame(self.w, self.h)
         p = self.page()

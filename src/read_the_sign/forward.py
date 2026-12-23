@@ -194,3 +194,26 @@ def bonus(scene, play, node, i: int) -> tuple[int, list[str]]:
         b += ALLY
         why.append(f"with {names[0]} at your side")
     return b, why
+
+
+def offers(scene) -> list[str]:
+    """M41, for the side card and the journal: who offered to show you how a step is done and has not yet, and who walks
+    with you."""
+    st, play = scene.state, getattr(scene, "saga", None)
+    if st is None or play is None:
+        return []
+    people = {p.id: p for p in folk.everyone(scene.world)}
+    out = []
+    for k in st.knowledge:
+        if not k.startswith("helper:"):
+            continue
+        _, nid, i, pid = k.split(":", 3)
+        p, node = people.get(pid), play.saga.nodes.get(int(nid))
+        if p is None or node is None or play.done(node) or play.way_closed(node, int(i)) or f"shown:{nid}:{i}" in st.knowledge:
+            continue
+        town = scene.world.landmarks.get(tuple(p.pos))
+        where = marks.plain(town.name) if town is not None else "their town"
+        out.append(f"{marks.plain(p.name)} in {where} can show you how to {marks.plain(marks.uncap(node.ways[int(i)].text))} "
+                   f"(+{HELP}).")
+    out += [f"{marks.plain(n)} walks with you (+{ALLY} on every step)." for n in allies(scene)]
+    return out

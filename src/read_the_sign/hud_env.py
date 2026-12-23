@@ -197,7 +197,7 @@ def now_rows(ws, width: int) -> list[Row]:
     rows.append(_rule("Warmth", width))
     tstyle = "Mi" if e.temp < 0 else "t" if e.temp < 15 else "g" if e.temp < 25 else "a" if e.temp < 32 else "Mk"
     body = f"{e.feel}, to a body made for {e.past.liquid_word()}" if e.past is not None and e.past.liquid not in ("", "water") else e.feel
-    rows.append(line("Warmth", gauge(e.temp, 45, bar, tstyle, low=-25), f"{round(e.real)}°", body, "b"))
+    rows.append(line("Warmth", gauge(e.temp, 45, bar, tstyle, low=-25), f"{round(e.real)}°C", body, "b"))
     rows.append([])
 
     rows.append(_rule("Air and weather", width))
@@ -249,7 +249,7 @@ def header(ws, words: bool = True) -> tuple[Row, Row, Row, Row]:
     st, c = ws.state, survival.current(ws.state)
     place: Row = [(marks.plain(ws.place_title()), "L")]
     sky = [("☀", "S")] * len(e.suns()) + [("☾", "t")] * len(e.moons())
-    top: Row = [(e.moment.label(), "T"), (" · ", "d"), (e.season, "b"), (" · ", "d"), (f"{round(e.real)}° {e.feel}", "b"),
+    top: Row = [(e.moment.label(), "T"), (" · ", "d"), (e.season, "b"), (" · ", "d"), (f"{round(e.real)}°C {e.feel}", "b"),
                 (" · ", "d"), (e.weather, "")]
     if sky:
         top += [(" · ", "d")] + sky

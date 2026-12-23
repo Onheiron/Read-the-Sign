@@ -100,6 +100,17 @@ style("Pu", PAPER, "#f0c46a", bold=True)  # a pill of the unknown
 ODDS = {"sure": "O0", "good odds": "O1", "even odds": "O2", "poor odds": "O3"}
 
 
+PLAIN = False  # M41 (hud_help.Settings): no colours, only bold and the chosen line in reverse
+
+
+def _plain(s: str) -> str:
+    if s in ("r", "rd"):
+        return "\033[0;7m"
+    if s[:1] in ("H", "C") or s in ("b", "a", "Mk", "Pk", "O0", "O3"):
+        return "\033[0;1m"
+    return "\033[0m"
+
+
 def phase_code(phase: str) -> str:
     return PHASES.get(phase, PHASES[""])[0]
 
@@ -185,7 +196,7 @@ class Frame:
             for x in range(self.w):
                 s = self.styles[y][x]
                 if s != cur:
-                    out.append(ANSI.get(s, ANSI[""]))
+                    out.append(_plain(s) if PLAIN else ANSI.get(s, ANSI[""]))
                     cur = s
                 out.append(self.chars[y][x])
             if y < self.h - 1:
