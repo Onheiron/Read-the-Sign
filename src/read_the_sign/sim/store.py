@@ -142,8 +142,15 @@ def keep_site(state, world, epoch: float) -> None:
     try:
         sim.run(state.turn)
         years.depart(sim, state.avatar_id)
+        from . import fame
+
+        fame.record(folder, state, world, sim, epoch)  # M47: word of it goes to the planet's other sites
         sim.acts, sim._done_acts, sim.protected = [], 0, set()
-        _write(path, {"epoch": epoch, "offset": offset, "sim": _keep(sim)})
+        before = _read(path) or {}
+        kept = dict(before.get("known", {}))  # M47: what each body knew of the folk here (sim/known.py)
+        if state.avatar_id and state.folk_known:
+            kept[state.avatar_id] = state.folk_known
+        _write(path, {"epoch": epoch, "offset": offset, "sim": _keep(sim), "known": kept})
     finally:
         clock._planet, clock._offset = old
     _LIVE.pop(state.event_seed, None)
@@ -153,13 +160,34 @@ def advance(state, world, species, flora, epoch: float, run_path: Path) -> list[
     """A landing begins on a site the ship has seen: its world is taken up where the last landing left it and lives
     through the days that went by (years.py). Kept as this landing's start (`base_path`); returns the news."""
     from .. import clock
-    from . import years
+    from . import fame, known, years
 
     data = _read(site_path(state.build_seed))
     _BASE.pop(state.event_seed, None)
-    if data is None or world.planet is None:
+    if world.planet is None or not world.cultures:
         return []
+    if data is None:  # a site never landed on: only word of you from the planet's other sites can be waiting here
+        if not fame.path_for(folder, list(state.site or [])) or not fame._load(fame.path_for(folder, list(state.site or []))):
+            return []
+        old = (clock._planet, clock._offset)
+        clock.use_planet(world.planet, clock.year_offset(state.event_seed))
+        try:
+            from .engine import Sim
+
+            sim = Sim(world, [s for s in species if s.id != "machine"], flora, state.event_seed)
+            news = fame.spread(folder, state, world, sim, -1.0)
+            if not news:
+                return []
+            years.arrive_as(sim, state.avatar_id)
+        finally:
+            clock._planet, clock._offset = old
+        sim.base, sim.acts, sim._done_acts = sim.t, [], 0
+        path = base_path(Path(run_path))
+        if _write(path, {"seed": state.event_seed, "sim": _keep(sim)}):
+            _BASE[state.event_seed] = path
+        return news
     sim = _rebuild(data["sim"], world, [s for s in species if s.id != "machine"], flora)
+    known.carried(state, data.get("known", {}).get(state.avatar_id, {}))  # M47: what this body knew here before
     old = (clock._planet, clock._offset)
     clock.use_planet(world.planet, data.get("offset", 0.0))
     try:
@@ -171,6 +199,7 @@ def advance(state, world, species, flora, epoch: float, run_path: Path) -> list[
         news = years.digest(sim, state.avatar_id, alive, count, early, since)
         news += years.reconcile(sim, world)
         years.heirs(sim)
+        news += fame.spread(folder, state, world, sim, data.get("epoch", 0.0))  # M47: word from the planet's other sites
         years.arrive_as(sim, state.avatar_id)
     finally:
         clock._planet, clock._offset = old

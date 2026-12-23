@@ -1522,6 +1522,12 @@ class WorldScene(Scene):
             self.write("Ways you know:")
             for line in mind.legs_text(self.state):
                 self.write(f"  - {line}")
+        if self.state.folk_known:  # M47: the folk and towns you know of
+            from .sim import known
+
+            self.write("People you know:")
+            for line in known.lines(self.state):
+                self.write(f"  {line}")
         self.write("Journal:")
         for line in self.state.journal[-8:]:
             self.write(f"  - {line}")

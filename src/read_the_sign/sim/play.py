@@ -14,6 +14,7 @@ from __future__ import annotations
 import math
 
 from .. import clock, features, marks
+from . import known
 
 TOLD = 800  # sentences remembered (the oldest are let go)
 
@@ -131,6 +132,9 @@ def alive(scene, folk_person) -> bool:
     return p is None or p.alive
 
 
+INTRODUCE = 35  # M47: what someone must think of you to take you home to their own
+
+
 def news(scene, folk_person, n: int = 2) -> list[str]:
     p = person(scene, folk_person)
     if p is None or not p.alive:
@@ -138,8 +142,29 @@ def news(scene, folk_person, n: int = 2) -> list[str]:
     sim = scene._sim
     sim.teller.known.add(p.id)
     said = sim.teller.news(p, sim._town_at(scene.pos), n)
+    known.person(scene, sim, p, "talked")  # M47
+    told = known.heard(scene, sim, p)
     _save(scene, sim)
-    return [f"{folk_person.name} tells you: \"{marks.cap(line)}\"" for line in said if line]
+    out = [f"{folk_person.name} tells you: \"{marks.cap(line)}\"" for line in said if line]
+    if told:
+        rec = scene.state.folk_known["towns"].get(next(k for k, t in sim.towns.items() if str(t.name) == told), {})
+        bits = [f"food for about {rec['days']:g} days" if rec.get("days", 0) >= 0.5 else "the granary empty"]
+        if rec.get("sick"):
+            bits.append(f"{rec['sick']} sick")
+        if rec.get("leader"):
+            bits.append(f"{rec['leader']} leads them")
+        out.append(f"{folk_person.name} has had word from {told}: {', '.join(bits)}.")
+    kin = [sim.people[k] for k in sorted(p.kin) if k in sim.people and sim.people[k].alive and sim.people[k].age > 6]
+    if kin and sim.regard(p) >= INTRODUCE and f"intro:{p.id}" not in scene.state.claimed:  # M47: a friend's house
+        scene.state.claimed.append(f"intro:{p.id}")
+        sim.act("introduce", {"id": p.id})
+        for k in kin:
+            known.person(scene, sim, k, "introduced")
+        names = ", ".join(f"{k.name} ({p.kin[k.id]})" for k in kin[:4])
+        out.append(f"{folk_person.name} takes you home to meet their house: {names}. What {folk_person.name} says of you, "
+                   "they will believe.")
+        _save(scene, sim)
+    return out
 
 
 def square(scene, n: int = 3) -> list[str]:
@@ -268,7 +293,8 @@ def welcome(scene, lm) -> list[str]:
     st = scene.state
     if town is None:
         return []
-    out = _faces(sim, town, st)
+    out = _faces(sim, town, st, scene)
+    known.town(scene, sim, town)  # M47: what you see of it, kept in the journal's People tab
     key = f"welcome:{town.key}:{st.turn // 24}"
     if key in st.claimed:
         return out
@@ -287,7 +313,7 @@ def welcome(scene, lm) -> list[str]:
     return out
 
 
-def _faces(sim, town, st) -> list[str]:
+def _faces(sim, town, st, scene=None) -> list[str]:
     """M45, once a landing per town: those who knew this body on an earlier landing know it again; to the others you are
     one more stranger from the sky, of the kind they have heard of."""
     from . import years
@@ -299,6 +325,9 @@ def _faces(sim, town, st) -> list[str]:
     folk = [p for p in sim._townsfolk(town) if p.age > 6]
     knew = sorted((p for p in folk if years.knows_face(sim, p)), key=lambda p: (-abs(sim.regard(p)), p.id))
     walked = [p for p in knew if years.walked_before(sim, p)]
+    if scene is not None:
+        for p in knew[:6]:
+            known.person(scene, sim, p, "knew your face")
     if walked:
         p = walked[0]
         return [f"{p.name} comes running when they see you: you walked together, the last time you came down."]
@@ -344,6 +373,7 @@ def walked_before(scene, p) -> bool:
 def follow(scene, p) -> str:
     sim = of(scene)
     sim.act("follow", {"id": p.id})
+    known.person(scene, sim, p, "walked")
     scene.state.follower = {"id": p.id, "name": str(p.name), "job": p.job, "town": p.town, "hp": round(p.health), "hours": 0}
     _save(scene, sim)
     return (f"{p.name} talks it over with {'his' if p.sex == 'm' else 'her'} house, packs a bag, and falls in beside you. "

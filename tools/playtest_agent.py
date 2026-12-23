@@ -125,6 +125,8 @@ def read(_p):
                 tries[("follow",)]=1; pick=next(l for l in labels if "to walk with you" in l)  # M44: someone who thinks well of you
             elif st.food<=1 and has("Steal food") and not any(l.startswith("Eat") for l in labels):
                 pick=has("Steal food")
+            elif os.environ.get("PLAYTEST_THIEF") and (has("Rob ") or has("Steal food") or has("Lift food")) and tries.get(("thief",st.turn//24),0)<1:
+                tries[("thief",st.turn//24)]=1; pick=has("Rob ") or has("Steal food") or has("Lift food")  # M47: a body that takes
             elif chal and tries.get(("chal",p0:=tuple(st.pos),st.turn//24),0)<len(chal):  # the quest's own steps here first, the questions first
                 chal.sort(key=lambda l: not l.endswith("?")); k=tries.get(("chal",p0,st.turn//24),0)
                 tries[("chal",p0,st.turn//24)]=k+1; pick=chal[k]

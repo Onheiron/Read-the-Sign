@@ -10,7 +10,7 @@ from . import climate, items, marks, mind, timing, twists, works
 from .hud import Panel
 from .ui.frame import Frame, Line, fit, wrap
 
-TABS = ["Now", "Map", "Encyclopedia", "Quest", "Avatar", "Log"]
+TABS = ["Now", "Map", "Encyclopedia", "Quest", "People", "Avatar", "Log"]
 
 
 def _area(f: Frame) -> tuple[int, int, int, int]:
@@ -623,8 +623,9 @@ class Journal(ListView):
             if self.name == "Quest":
                 hud.journal_seen = hud.quest_signature()
             from .hud_env import now_rows
+            from .sim.known import rows as people_rows
 
-            rows = {"Now": now_rows, "Quest": quest_rows, "Avatar": avatar_rows}.get(self.name)
+            rows = {"Now": now_rows, "Quest": quest_rows, "People": people_rows, "Avatar": avatar_rows}.get(self.name)
             lines = rows(hud.world(), w - 4) if rows else wrap(self.text(hud), w - 4)
             if self.name == "Log" and self.scroll < 0:
                 self.scroll = max(0, len(lines) - body_h)

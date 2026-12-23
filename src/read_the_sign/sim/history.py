@@ -25,14 +25,19 @@ FRIEND = 40  # ... or to speak for you
 
 # kind -> (title tag, stake, win, lose): merged into questgen.STORIES
 STORIES = {
+    "houses": ("peacemaker", "Two houses of {place} no longer speak, and the {P} take sides: {thing}.",
+               "{thing} share a meal in the square of {place}, their children between them. The {P} breathe again.",
+               "The houses of {thing} split {place} in two. Neither side will buy from the other."),
     "grudge": ("peacemaker", "{thing} of {place} has not forgotten what you did, and the {P} listen to them.",
                "{thing} takes your hand before the whole of {place}. What was done is done; the {P} will speak of it no more.",
                "{thing} will not hear you. The {P} of {place} remember you as the stranger who wronged one of their own."),
 }
-NODE_KIND = {"grudge": "people"}
-ESCALATE = {"grudge": ("exile", "{town} closed its doors to strangers from the sky.")}
-GROWS = {"grudge": ["{thing} tells everyone in {place} what you did.", "Children of {place} throw stones at strangers now."]}
-FAMILY = {"grudge": "ways"}
+NODE_KIND = {"grudge": "people", "houses": "people"}
+ESCALATE = {"grudge": ("exile", "{town} closed its doors to strangers from the sky."),
+            "houses": ("exile", "One of the houses of {town} was driven out.")}
+GROWS = {"grudge": ["{thing} tells everyone in {place} what you did.", "Children of {place} throw stones at strangers now."],
+         "houses": ["The houses of {thing} came to blows again in {place}.", "Half of {place} will not sell to the other half."]}
+FAMILY = {"grudge": "ways", "houses": "ways"}
 
 
 def read(sim) -> dict[str, list]:
@@ -40,12 +45,23 @@ def read(sim) -> dict[str, list]:
     from . import years
 
     out: dict[str, list] = {}
-    if not sim.faces and not sim.base:
-        return out
 
     def add(town, kind, d):
         if town is not None:
             out.setdefault(str(town.name), []).append((kind, d))
+
+    for t in sorted(sim.towns.values(), key=lambda t: t.key):  # M47: two houses at odds, on any landing
+        for k, d in sim.troubles(t):
+            if k == "feud":
+                a, b = (sim.people[x] for x in d["pair"])
+                fights = [e for e in sim.events if e.kind == "quarrel" and set(e.who[:2]) == {a.id, b.id}]
+                over = fights[-1].data.get("over", "an old slight") if fights else "an old slight"
+                add(t, "houses", {"a": a.id, "b": b.id, "names": [a.name, b.name], "jobs": [a.job, b.job], "over": over,
+                                  "fought": any(e.data.get("fight") for e in fights),
+                                  "kin": [len([x for x in a.kin if sim.people.get(x) and sim.people[x].alive]),
+                                          len([x for x in b.kin if sim.people.get(x) and sim.people[x].alive])]})
+    if not sim.faces and not sim.base:
+        return out
 
     for e in sim.events:  # a seat taken up while the ship was away, and someone who says it was theirs
         if e.kind != "took up" or e.data.get("job") != "elder" or len(e.who) < 2:
@@ -105,6 +121,8 @@ def apply(questgen, world, probs: list, town: str, kind: str, d: dict):
             roam["what"] = f"the outlaw {name}"
         pr.years = {"kind": "outlaw", "id": d["id"]}
         return questgen._tell(pr, "outlaw", p, place=town, P=P, thing=name)
+    if kind == "houses":
+        return _houses(questgen, world, lm, p, P, d)
     if kind == "grudge":
         Fix, Act, Need, have = questgen.Fix, questgen.Act, questgen.Need, questgen.have
         name, why = d["name"], d["why"]
@@ -118,6 +136,27 @@ def apply(questgen, world, probs: list, town: str, kind: str, d: dict):
         pr.years = {"kind": "grudge", "id": d["id"]}
         return questgen._tell(pr, "grudge", p, place=town, P=P, thing=name)
     return None
+
+
+def _houses(questgen, world, lm, p: int, P: str, d: dict):
+    """M47: two houses of a town at odds (the sim's feud): bring them to one table, or have the elder judge it."""
+    Fix, Act, Need, have = questgen.Fix, questgen.Act, questgen.Need, questgen.have
+    town = str(lm.name)
+    a, b = d["names"]
+    over = d.get("over", "an old slight")
+    over = over if over in ("food", "a debt", "a fence", "the herd", "an old slight") else "what was said of the other"
+    blood = " It has come to blows." if d.get("fought") else ""
+    pr = questgen.Problem(("houses", town), f"Make peace between the houses of {a} and {b}",
+                          f"{a} the {d['jobs'][0]} and {b} the {d['jobs'][1]} of {town} fell out over {over}, and their houses "
+                          f"with them; the town is taking sides.{blood}", 0.9, [
+        Fix(f"Bring {a} and {b} to one table", "Empathy", Act("talk", "both houses", lm.pos),
+            [Need("Both must trust you enough to sit down with you.", ("trust", p)),
+             Need("You cannot sit down to an empty table: bring something filling.", have(("nutritious", 6)))]),
+        Fix("Have the elder judge it, with you to speak for both", "Presence", Act("talk", "the elder", lm.pos),
+            [Need(f"You must speak the {P} tongue well enough to be heard.", ("know", f"tongue:{p}"))]),
+    ])
+    pr.years = {"kind": "houses", "a": d["a"], "b": d["b"]}
+    return questgen._tell(pr, "houses", p, place=town, P=P, thing=f"{a} and {b}")
 
 
 def _succession(questgen, world, lm, p: int, o: int, d: dict):
@@ -187,6 +226,9 @@ def after_win(play_, scene) -> list[str]:
         return []
     if yrs["kind"] == "grudge":
         play.act(scene, "amends", id=yrs["id"])
+        return []
+    if yrs["kind"] == "houses":
+        play.act(scene, "reconcile", a=yrs["a"], b=yrs["b"])
         return []
     if yrs["kind"] == "heir":
         chose_b = any(n.key == ("chose", "b") and n.id in scene.state.saga_cleared for n in play_.saga.nodes.values())

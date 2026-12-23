@@ -82,6 +82,7 @@ class RunState:
     sim: dict = field(default_factory=dict)  # M42: what the narrator of the living world already told (sim/play.py)
     follower: dict = field(default_factory=dict)  # M44: someone of the living world walking with you (sim/play.py)
     folk_names: dict = field(default_factory=dict)  # M45: folk.py id -> who holds that place now (sim/years.heirs)
+    folk_known: dict = field(default_factory=dict)  # M47: what you saw and were told of the folk and towns (sim/known.py)
     twist: dict = field(default_factory=dict)  # M23: the quest's clock, charge and target, as this run has them (twists.py)
     earned_more: list[dict] = field(default_factory=list)  # titles earned by deeds this run (titles.Title)
     planet_push: list[str] = field(default_factory=list)  # problems that grew from what was left undone (deeds.ESCALATE)
@@ -158,6 +159,7 @@ class RunState:
             sim=dict(data.get("sim", {})),
             follower=dict(data.get("follower", {})),
             folk_names=dict(data.get("folk_names", {})),
+            folk_known=dict(data.get("folk_known", {})),
             settled=dict(data.get("settled", {})),
             unlocks=[str(x) for x in data.get("unlocks", [])],
             planet_done=[str(x) for x in data.get("planet_done", [])],

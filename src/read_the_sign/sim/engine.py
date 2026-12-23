@@ -309,6 +309,29 @@ class Sim:
                 self.event("stranger robbed", p.pos, [p.id], {"took": sorted(took)}, 3)
                 return ",".join(f"{k}:{v}" for k, v in took.items() if v)
             return p.id
+        if kind == "introduce":  # M47: a friend speaks of you to their own house
+            p = self.people.get(d.get("id", ""))
+            if p is None or not p.alive:
+                return ""
+            for kid in sorted(p.kin):
+                k = self.people.get(kid)
+                if k is not None and k.alive:
+                    k.opinion[YOU] = k.opinion.get(YOU, 0) + 12 * (0.5 + p.talk)
+            self.event("stranger introduced", p.pos, [p.id], {"town": p.town}, 1)
+            return p.id
+        if kind == "reconcile":  # M47: two houses at odds brought to one table
+            a, b = self.people.get(d.get("a", "")), self.people.get(d.get("b", ""))
+            if a is None or b is None:
+                return ""
+            for x, y in ((a, b), (b, a)):
+                for xid in [x.id] + list(x.kin):
+                    q = self.people.get(xid)
+                    if q is not None:
+                        for yid in [y.id] + list(y.kin):
+                            if q.opinion.get(yid, 0) < 10:
+                                q.opinion[yid] = 10
+            self.event("made peace", a.pos, [a.id, b.id], {"town": a.town}, 3)
+            return a.id
         if kind in ("amends", "seat"):  # M46: what a quest of the years settled (history.py)
             p = self.people.get(d.get("id", ""))
             if p is None or not p.alive:
@@ -438,6 +461,11 @@ class Sim:
             for pid in who:
                 if pid in self.people:
                     self._believe(self.people[pid], e, "")
+                    if mine:  # M47: what a stranger did to one of a house, the house hears of that night
+                        for kid in self.people[pid].kin:
+                            k = self.people.get(kid)
+                            if k is not None and k.alive:
+                                self._believe(k, e, pid, 1)
         return e
 
     def _believe(self, p: Person, e: Event, source: str, hops: int = 0, data: dict | None = None) -> None:
@@ -453,7 +481,8 @@ class Sim:
         feel = FEEL.get(d["kind"])
         if feel:  # M44: what they hear of you, they feel about you: most if they saw it, most of all if it was done to them
             near = 1.0 if hops == 0 else 0.5 if hops == 1 else 0.3
-            p.opinion[YOU] = p.opinion.get(YOU, 0) + feel * near * (1.6 if p.id in d.get("who", [])[:3] else 1)
+            kin = 1.3 if any(w in p.kin for w in d.get("who", [])[:3]) else 1  # M47: done to their own blood, they feel it too
+            p.opinion[YOU] = p.opinion.get(YOU, 0) + feel * near * (1.6 if p.id in d.get("who", [])[:3] else kin)
         if len(p.beliefs) > 40:  # what matters least and is oldest is forgotten
             worst = min(p.beliefs.values(), key=lambda b: (b["data"].get("weight", 1), b["heard"]))
             del p.beliefs[worst["key"]]

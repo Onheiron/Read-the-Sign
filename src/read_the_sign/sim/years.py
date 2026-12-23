@@ -228,10 +228,11 @@ def arrive_as(sim, aid: str) -> None:
     for p in sim.people.values():
         p.opinion.pop(YOU, None)
         mine = p.opinion.get(f"you:{aid}") if aid else None
+        heard = p.opinion.get(f"fame:{aid}", 0) if aid else 0  # M47: what word from the planet's other sites says of you
         if p.id in known and mine is not None:
             p.opinion[YOU] = mine
-        elif p.opinion.get("ship"):
-            p.opinion[YOU] = round(0.3 * p.opinion["ship"])
+        elif p.opinion.get("ship") or heard:
+            p.opinion[YOU] = round(0.3 * p.opinion.get("ship", 0) + heard)
     sim.met = set()
 
 

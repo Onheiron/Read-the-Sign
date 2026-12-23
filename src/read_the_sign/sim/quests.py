@@ -108,7 +108,7 @@ def apply(world, probs: list, found: dict[str, list], done: frozenset = frozense
                 pr.text = f"Stop the fever in {town}"
                 dead = f"; it has already killed {d['dead']}" if d.get("dead") else ""
                 pr.why = f"The fever is in {d['houses']} houses of {town}{dead}, and it is spreading."
-            elif kind in ("heir", "outlaw", "grudge"):  # M46: a story of the years (history.py)
+            elif kind in ("heir", "outlaw", "grudge", "houses"):  # M46, M47: a story of the years and the houses (history.py)
                 from . import history
 
                 made = history.apply(questgen, world, probs, town, kind, d)
