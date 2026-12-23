@@ -136,7 +136,7 @@ def test_signs_watched_roads_and_wants():
 def test_a_lot_of_it_takes_three_of_a_kind():
     from read_the_sign import prep
 
-    leaf = lambda: {"id": "material", "name": "leaves", "props": {"cold": 7}}  # noqa: E731
+    leaf = lambda: {"id": "material", "name": "leaves", "props": {"cold": 7}}
     inv = [leaf(), leaf(), {"id": "material", "name": "ice", "props": {"cold": 9}}]
     assert prep.choices(inv, (("cold", 6),), 3) == []  # a handful will not do
     inv.append(leaf())
