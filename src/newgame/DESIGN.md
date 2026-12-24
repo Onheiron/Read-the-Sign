@@ -102,13 +102,15 @@ The analysis of 2026-12-23 found the same faults in every layer. Each principle 
 
 ```
 newgame/
-  core/      rng streams, store (entities, facts, queries), events + log, Known, actions, rolls, registry + validator
-  gen/       cosmos, planet, climate, terrain, life, peoples, tongue, tech, history (rationalised), places
-  sim/       the present: people with needs and the same Actions, herds, fields, granaries, prices; runs hour by hour
-  story/     patterns (sifting troubles), motives, strategies, quest grammar, mission graph, casting, validator, director
-  narrate/   query of the moment, rule database, grammar, perspectives, names in tongues
-  front/     text loop, HUD (the look of the old one, re-drawn from Known), bot
-  data/      the content: rules, strategies, patterns, parts, materials, words
+  core/      rng streams, store (entities, facts, lookups), Known (+ its map), events + effects, actions, rolls
+  gen/       cosmos and sky, land (terrain, water, climate, kinds of land), places; later life, peoples, tongue, history
+  sense/     perception: what the world shows you goes into Known (sight now; hearing, being told later)
+  play/      the actions: walk, look, wait; the body; ways across the land
+  narrate/   the rule database, the grammar, the view told from Known
+  data/      the content: words and the rules' lines
+  front/     text loop, map from Known, bot (later the HUD)
+  sim/, story/   to come (S2, S3)
+  world.py   the world of a site, changed only by events;  game.py  the game the front ends see
 ```
 
 **The store.**
@@ -160,10 +162,22 @@ Every slice ends playable from the text loop, played by the bot *and* by Carlo, 
 | **S5 body and ship** | survival, gear, bodies, the ship hub, the system, the epoch, many landings | the old game's loop, whole |
 | **S6 HUD** | the HUD redrawn on Known | replaces the old game; the old code is deleted |
 
-## 8. Questions for Carlo
+## 8. Decisions (Carlo, 2026-12-24)
 
-1. **Language and dependencies:** still Python, standard library only? (Proposal: yes.)
-2. **Saves:** the new game starts from nothing, with no old avatars or planets. (Proposal: yes; the old game stays playable until S6.)
-3. **First slice:** S0 on a hand-written valley, so the engine is judged before the generators. Or would you rather see S0+S1 together on a real generated site?
-4. **What comes back:** after S5, do we bring back every old feature (47 milestones), or only what you find fun once you have played the slices? (Proposal: you choose, from a list.)
-5. **Where:** a `newgame/` package beside `src/read_the_sign/`, run with `python -m newgame`. A different name is fine.
+1. Python, with whatever libraries solve a hard problem well (numpy is in: the land, sight).
+2. Start from nothing: no old saves or avatars are kept.
+3. S0 and S1 together, on a real generated site.
+4. What comes back from the old game is chosen together: Claude suggests, Carlo decides.
+5. The package is `newgame/` (`src/newgame`), run with `python -m newgame` or `read-the-sign-new`.
+
+## 9. Where it stands
+
+S0 and S1 are in (`src/newgame`, tests in `tests/ng`):
+- **core:** rng streams, the store, Known with sources and its map, Events and effects, Actions and Choices, rolls.
+- **gen:** the planet and sky, the land (height, priority-flood drainage, lakes held by rain, rivers, climate with rain shadow, 16 kinds of land), places (peaks, lakes, springs, river forks and mouths, falls, caves).
+- **sense:** sight with the planet's curve, woods that hide, light, weather and Perception.
+- **play:** walking hour by hour on the way you know, planned again as you learn; looking; waiting and sleeping.
+- **narrate:** rules (most specific wins, never the same line twice while another is fresh), grammar, the view told only from what was learnt, one word for each kind of land.
+- **front:** the text loop, the map from Known, the bot.
+
+A save is the seed and the choices; loading plays them again. A test checks that the layers import one way (what draws never reaches the world).

@@ -1,0 +1,172 @@
+# seed 386
+The lander settles. Outside, a swollen red sun hangs low and the light is the colour of embers.
+You are on the shore, the water's edge a few steps off. To the east and south there is high ground. Open woodland lies to the east, southeast, south and southwest. Far off to the east and southeast lies a mountain wall. The sea is close to the north. A river passes close by, running from the southeast to the south. To the south, a river opens into the sea. Full day now. The sky is clear. It is spring here. The air is mild.
+> ← Walk on that way (about 4h)
+You head for the land to the west.
+You stop after 1h 42m.
+To the southwest, tangled forest. The land rises to the east.
+> ↖ Walk on that way (about 10h)
+You walk on toward the land to the northwest.
+9h 42m: night comes down and you can no longer see the ground. You stop.
+Open woodland lies to the east. A river runs to the south. It is dark now. The air is warm.
+> ☾ Sleep until it is light
+You sleep through 10h of dark.
+The sea is close to the north, northeast and northwest. To the northeast, east and southeast, open woodland. A river runs to the southeast. Full day now. The air is mild.
+> ↘ Enter the woodland (about 4h)
+You head for the land to the southeast.
+2h 20m: you come into open woodland.
+4h 40m on, you stop.
+You are among trees: open woodland, the ground rolling underfoot. Dry grassland with lone trees spreads to the southeast. To the southeast, open grass. A river passes close by, running to the southwest.
+> ← Walk to the river mouth (about 6h)
+You make for the river mouth.
+6h 06m: you wade across a river.
+6h 06m: you come into shore.
+You reach the river mouth after 6h 06m.
+You stand where the river spreads out into the sea, fresh water and salt meeting.
+A river runs beside you through the shore. To the north and northwest, the flat line of the sea. The light goes long and low: dusk. The air is warm.
+> ↘ Enter the woodland (about 6h)
+You walk on toward the woodland to the southeast.
+1h 38m: you come into open woodland.
+1h 38m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. Night falls.
+> ☾ Sleep until it is light
+You sleep through 9h of dark.
+The sky pales in the east. The air is mild.
+> ↘ Walk on through the woodland (about 5h)
+You head for the woodland to the southeast.
+After 4h 41m you stop and look about.
+You are among trees: open woodland, the ground hilly underfoot. Dry grassland with lone trees lies to the southeast. A river passes close by, running to the south. Full day now. The sky has closed over, flat and grey. The air is warm.
+> ↘ Cross onto the savanna (about 4h)
+You walk on toward the land to the southeast.
+1h 32m: you come into dry grassland with lone trees.
+3h 57m: you come into open woodland.
+3h 57m on, you stop.
+A river passes close by, running to the south.
+> ↘ Walk on through the woodland (about 4h)
+You head for the land to the southeast.
+3h 54m: you come into open grass.
+After 3h 54m you stop and look about.
+Around you is open grass, rolling ground. A river passes close by, running to the southwest. It is dark now. The air is mild.
+> ☾ Sleep until it is light
+You sleep through 10h of dark.
+To the southwest, open woodland. A river runs to the south. Dawn comes up, grey, then coloured. Rain is falling.
+> ↓ Go down to the river (about 3h)
+You walk on toward the grassland to the south.
+3h 03m: you wade across a river.
+3h 03m on, you stop.
+A river passes close by, running to the southeast. Full day now.
+> ↓ Walk on across the grassland (about 2h)
+You head for the land to the south.
+1h 03m: a meeting of rivers comes into sight to the southeast.
+After 2h 05m you stop and look about.
+To the east, southeast and south there is high ground. In the distance, to the east and southeast, high peaks. A river runs to the east. Clouds drift over.
+> → Walk to where the rivers meet (about 3h)
+You set out for where the rivers meet.
+3h 01m: you wade across a river.
+You reach where the rivers meet after 3h 01m.
+You stand where two rivers run together into one.
+A river runs beside you through the open grass. A stream passes close by, running from the east to the southeast.
+> ↗ Walk on across the grassland (about 3h)
+You walk on toward the grassland to the northeast.
+3h 04m on, you stop.
+You stand on open grass, the land hilly about you. Dusk comes on. The clouds break up; the sky is clear. The air is warm.
+> ↗ Walk on across the grassland (about 3h)
+You head for the land to the northeast.
+1h 31m: night comes down and you can no longer see the ground. You stop.
+Night falls. The air is mild.
+> ☾ Sleep until it is light
+You sleep through 9h of dark.
+The land rises to the south. The sky pales in the east.
+> → Walk on across the grassland (about 3h)
+You walk on toward the land to the east.
+After 2h 09m you stop and look about.
+Around you is open grass, rolling ground. Full day now. A storm breaks: wind and hard rain.
+> ↗ Walk on across the grassland (about 3h)
+You head for the grassland to the northeast.
+2h 55m on, you stop.
+> ↗ Walk on across the grassland (about 3h)
+You walk on toward the land to the northeast.
+After 2h 54m you stop and look about.
+Dry waste lies to the southeast. A stream runs to the southeast. It begins to rain.
+> ↖ Walk on across the grassland (about 3h)
+You head for the land to the northwest.
+2h 54m on, you stop.
+You stand on open grass, the land hilly about you. To the north, northeast and northwest, open woodland. To the east there is high ground. Far off to the east lies high peaks. The sky is clear.
+> ↑ Enter the woodland (about 3h)
+You walk on toward the woodland to the north.
+1h 39m: you come into open woodland.
+1h 39m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. It is dark now.
+> ☾ Sleep until it is light
+You sleep through 10h of dark.
+Full day now.
+> ↑ Walk on through the woodland (about 3h)
+You head for the land to the north.
+After 3h 17m you stop and look about.
+> ↗ Walk on through the woodland (about 4h)
+You walk on toward the land to the northeast.
+4h 34m on, you stop.
+> ↑ Walk on through the woodland (about 3h)
+You head for the land to the north.
+After 3h 16m you stop and look about.
+Open grass lies to the northeast. The light goes long and low: dusk. Cloud comes across the sky. It is summer here. The air is warm.
+> ↖ Walk on through the woodland (about 4h)
+You walk on toward the land to the northwest.
+2h 19m: night comes down and you can no longer see the ground. You stop.
+Night falls. The air is mild.
+> ☾ Sleep until it is light
+You sleep through 8h of dark.
+Dawn comes up, grey, then coloured.
+> ↖ Cross onto the savanna (about 3h)
+You head for the land to the northwest.
+1h 28m: you come into dry grassland with lone trees.
+3h 46m: you come into open woodland.
+3h 46m on, you stop.
+Full day now. The clouds break up; the sky is clear.
+> ↑ Walk on through the woodland (about 3h)
+You walk on toward the woodland to the north.
+After 3h 14m you stop and look about.
+You are among trees: open woodland, the ground rolling underfoot. The air is hot.
+> ↑ Walk on through the woodland (about 3h)
+You head for the land to the north.
+3h 14m on, you stop.
+A river passes close by, running to the northeast.
+> ↑ Walk on through the woodland (about 3h)
+You walk on toward the land to the north.
+4h 12m: you wade across a river.
+4h 12m: a river mouth comes into sight to the northwest.
+After 4h 12m you stop and look about.
+A river passes close by, running to the northwest. It is dark now. The sky has closed over, flat and grey. The air is warm.
+> ☾ Sleep until it is light
+You sleep through 8h of dark.
+The sky pales in the east. The air is mild.
+> ↖ Walk to the river mouth (about 3h)
+You make for the river mouth.
+2h 43m: you wade across a river.
+2h 43m: you come into shore.
+You reach the river mouth after 2h 43m.
+You stand where the river spreads out into the sea, fresh water and salt meeting.
+A river runs beside you through the shore. The sea is close to the north, southwest, west and northwest. To the north, northeast and southwest, open woodland. The land rises to the south. Full day now. The air is warm.
+> ↑ Walk on across the shore (about 3h)
+You head for the land to the north.
+2h 25m on, you stop.
+> → Enter the woodland (about 3h)
+You walk on toward the land to the east.
+1h 40m: you come into open woodland.
+After 3h 20m you stop and look about.
+Trees close round you; the open woodland goes on as far as you can see in it.
+> → Walk on through the woodland (about 3h)
+You head for the land to the east.
+3h 21m on, you stop.
+Dusk comes on.
+> ↗ Walk on through the woodland (about 4h)
+You walk on toward the land to the northeast.
+2h 20m: the light is gone. You will not find your way in the dark; you stop.
+Night falls.
+> ☾ Sleep until it is light
+You sleep through 8h of dark.
+Dawn comes up, grey, then coloured. Fog has come down; you can hardly see.
+> ↗ Walk on through the woodland (about 4h)
+You head for the land to the northeast.
+After 4h 33m you stop and look about.
+Full day now. Clouds drift over.

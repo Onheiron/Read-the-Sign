@@ -1,0 +1,146 @@
+"""Seeing: what lies in your line of sight is copied from the world into Known.
+
+Rays go out from your eye over the land. A tile is in sight when its top stands above
+every angle the rays met before it, after the planet's curve has dropped it away. Woods
+hide what lies behind and below them. How well you see a tile depends on its distance,
+the light, the weather and your Perception: close by you see the land itself, further
+what kind of land it is, far off only its shape against the sky.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from ..core.known import BROAD, CLOSE, OUTLINE, Known, Source
+from ..gen import biomes as B
+from ..gen.biomes import SEA_WATER
+from ..gen.climate import warmth, weather
+from ..gen.land import TILE_KM
+
+EYE = 1.7
+RAYS = 720
+MAX_TILES = 40
+CANOPY = np.array([b.canopy for b in B.BIOMES], np.float32)
+# How far (tiles) each weather lets you see at all, and see land by kind.
+WEATHER_RANGE = {"clear": 40, "cloud": 30, "rain": 5, "storm": 3, "fog": 1.2, "snow": 3}
+
+
+@dataclass
+class Sight:
+    """What one look saw: every tile in sight, and what was learnt for the first time."""
+    visible: list[tuple[int, int, int]] = field(default_factory=list)   # x, y, detail
+    learned: list[tuple[int, int, int]] = field(default_factory=list)  # seen better than before
+    new_places: list[str] = field(default_factory=list)
+    sky: dict[str, object] = field(default_factory=dict)              # what changed in the sky
+    here_changed: bool = False
+
+
+def _reach(light: float, wx: str, perception: int, careful: bool) -> tuple[float, float, float]:
+    """(see at all, see the kind of land, see the land itself), in tiles."""
+    far = WEATHER_RANGE[wx]
+    if light < 0.15:
+        far = min(far, 1.5 + light * 20)
+    elif light < 0.5:
+        far = min(far, 6 + light * 30)
+    bonus = (perception - 3) * 0.12 + (0.25 if careful else 0)
+    broad = min(far, (6.5 + 2.0 * (perception - 3)) * min(1.0, light + 0.25) * (1.3 if careful else 1.0))
+    close = min(far, 1.5 + max(0.0, bonus) * 4)
+    return max(far * (1 + bonus * 0.5), 1.0), max(broad, 1.0), max(close, 1.0)
+
+
+def line_of_sight(world, x: int, y: int, reach: float) -> list[tuple[int, int, float]]:
+    """Tiles in sight from (x, y) within ``reach`` tiles, with their distance in tiles."""
+    land = world.land
+    n = land.w
+    ground = np.clip(land.height, 0, None)
+    top = ground + CANOPY[land.biome]
+    here = int(land.biome[y, x])
+    eye = float(ground[y, x]) + EYE
+    in_wood = B.BIOMES[here].wooded
+    radius_m = world.planet.radius_km * 1000.0
+    angles = np.linspace(0, 2 * math.pi, RAYS, endpoint=False)
+    dx, dy = np.cos(angles), np.sin(angles)
+    best = np.full(RAYS, -np.inf)
+    seen: dict[tuple[int, int], float] = {(x, y): 0.0}
+    steps = np.arange(0.5, min(reach, MAX_TILES) + 0.01, 0.5)
+    for r in steps:
+        px = np.rint(x + dx * r).astype(int)
+        py = np.rint(y + dy * r).astype(int)
+        ok = (px >= 0) & (px < n) & (py >= 0) & (py < n) & ~((px == x) & (py == y))
+        pxc, pyc = np.clip(px, 0, n - 1), np.clip(py, 0, n - 1)
+        dist = r * TILE_KM * 1000.0
+        drop = dist * dist / (2 * radius_m)
+        t = top[pyc, pxc] - eye - drop
+        g = ground[pyc, pxc] - eye - drop
+        # Seen if the tile's top rises over what was in the way; inside woods only the next trees are.
+        visible = ok & ((t / dist >= best) | (r <= 1.5))
+        if in_wood and r > 1.0:
+            visible &= g / dist >= best + 0.002
+        for i in np.nonzero(visible)[0]:
+            key = (int(px[i]), int(py[i]))
+            if key not in seen:
+                seen[key] = float(r)
+        best = np.maximum(best, np.where(ok, t / dist, best))
+    return [(tx, ty, d) for (tx, ty), d in seen.items()]
+
+
+def look(world, known: Known, perception: int, careful: bool = False) -> Sight:
+    """Look about from where you stand; copy what you see into Known."""
+    x, y = world.you()
+    hour = world.hour
+    sky = world.sky()
+    wx = weather(world, x, y, hour)
+    far, broad, close = _reach(sky.light, wx, perception, careful)
+    land = world.land
+    sight = Sight()
+    src = Source("seen", hour)
+    known.learn("you", "x", x, src)
+    known.learn("you", "y", y, src)
+    for tx, ty, d in line_of_sight(world, x, y, far):
+        detail = CLOSE if d <= close else BROAD if d <= broad else OUTLINE
+        if detail == OUTLINE and land.relief[ty, tx] == 0 and land.water[ty, tx] != SEA_WATER and d > 3:
+            continue    # flat land far off is no shape against the sky: only the sea's line is
+        if known.map.see(tx, ty, detail, hour, height=float(land.height[ty, tx]), biome=int(land.biome[ty, tx]),
+                         water=int(land.water[ty, tx]), river=int(land.river[ty, tx]) if detail >= BROAD else 0):
+            sight.learned.append((tx, ty, detail))
+        sight.visible.append((tx, ty, detail))
+    in_sight = {(tx, ty): det for tx, ty, det in sight.visible}
+    for eid in world.store.of_kind("place"):
+        px, py = world.store.get(eid, "x"), world.store.get(eid, "y")
+        det = in_sight.get((px, py), 0)
+        if det >= world.store.get(eid, "seen_by") and not known.knows(eid):
+            for attr, value in world.store.attrs(eid).items():
+                if attr != "seen_by":
+                    known.learn(eid, attr, value, src)
+            sight.new_places.append(eid)
+    # the sky as you see it now; only what changed is news
+    for attr, value in (("period", sky.period), ("weather", wx), ("season", sky.season)):
+        if known.learn("sky", attr, value, src):
+            sight.sky[attr] = value
+    up = any(el > 2 and lit > 0.08 for el, lit in sky.moons) and sky.period in ("night", "dusk")
+    if known.learn("sky", "moon", up, src) and up:
+        sight.sky["moons"] = "up"
+    feel = _feel(warmth(world, x, y, hour))
+    was = known.get("sky", "warmth")
+    if was is None or abs(_FEELS.index(feel) - _FEELS.index(was)) >= 2 or "period" in sight.sky and feel != was:
+        known.learn("sky", "warmth", feel, src)
+        sight.sky["warmth"] = feel
+    sight.here_changed = known.learn("you", "on", int(land.biome[y, x]), src) | known.learn(
+        "you", "relief", int(land.relief[y, x]), src)
+    return sight
+
+
+FEEL = ((-15, "bitter"), (-3, "freezing"), (5, "cold"), (12, "cool"), (20, "mild"), (27, "warm"), (34, "hot"))
+
+
+_FEELS = [w for _, w in FEEL] + ["scorching"]
+
+
+def _feel(celsius: float) -> str:
+    for limit, word in FEEL:
+        if celsius < limit:
+            return word
+    return "scorching"

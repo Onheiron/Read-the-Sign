@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "A text-based sci-fantasy roguelite RPG for your terminal"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
@@ -16,9 +16,10 @@ dev = ["pytest>=8"]
 [project.scripts]
 read-the-sign = "read_the_sign.__main__:main"
 read-the-sign-inspect = "read_the_sign.inspector:main"
+read-the-sign-new = "newgame.__main__:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/read_the_sign"]
+packages = ["src/read_the_sign", "src/newgame"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

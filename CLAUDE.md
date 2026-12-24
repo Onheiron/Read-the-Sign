@@ -4,6 +4,17 @@ Read this first. It holds what the owner (Carlo, GitHub `Onheiron`) decided,
 how the code is laid out, where the game stands and what he complained about
 last. Keep it up to date when something important changes.
 
+## The rewrite (from 2026-12-24)
+
+Carlo (2026-12-23/24): no more patches. The game is being rewritten from scratch in `src/newgame` (design, sources, principles
+and slices in `src/newgame/DESIGN.md`; tests in `tests/ng`). The old game in `src/read_the_sign` stays playable but gets no
+new work; it is deleted when the new one replaces it (slice S6). Decisions: Python, any library that solves a hard problem
+(numpy is in); no old saves kept; S0+S1 done together; what comes back from the old game is chosen with Carlo (Claude
+suggests, he decides). Core rules of the new code: one truth (the world store), the player's own store **Known** (every fact
+with its source; the screen is drawn only from Known, a test checks the imports), everything happens as Events, a save is the
+seed plus the choices (replayed on load), content as data checked at start, no feature flags, imports one way.
+Run: `PYTHONPATH=src python -m newgame [SEED]`, bot: `python -m newgame SEED --bot STEPS`.
+
 ## How Carlo works
 
 - He writes in Italian; answer in Italian, short and plain. Game text is English only.

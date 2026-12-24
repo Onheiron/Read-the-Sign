@@ -1,0 +1,92 @@
+"""Telling: Beats and the view become paragraphs, through the rules."""
+
+from __future__ import annotations
+
+import math
+import random
+from collections.abc import Callable
+
+from ..core.actions import Beat, View
+from . import view as V
+from .rules import Narrator
+
+PLACE_NOUN = {
+    "peak": "a peak", "lake": "a lake", "spring": "a spring", "fork": "a meeting of rivers",
+    "mouth": "a river mouth", "falls": "a waterfall", "cave": "a cave mouth",
+}
+
+
+def place_noun(view: View, eid: str) -> str:
+    k = view.known
+    noun = PLACE_NOUN[k.get(eid, "type")]
+    if k.get(eid, "size") == "great" and k.get(eid, "type") in ("peak", "lake", "falls"):
+        noun = noun.replace("a ", "a great ", 1)
+    return noun
+
+
+class Teller:
+    def __init__(self, narrator: Narrator, rng: Callable[[str, int], random.Random]) -> None:
+        self.narrator = narrator
+        self.rng = rng
+        self.n = 0
+
+    def _say(self, view: View, concept: str, query: dict) -> str | None:
+        self.n += 1
+        return self.narrator.say(concept, query, self.rng(concept, self.n), view.hour)
+
+    def tell(self, view: View, beats: list[Beat], learned: list[tuple[int, int, int]], new_places: list[str],
+             sky: dict[str, object], here: bool) -> list[str]:
+        """Paragraphs: what happened, then the view of what was learnt."""
+        out: list[str] = []
+        trip: list[str] = []
+        told_places: set[str] = set()
+        for beat in beats:
+            a = dict(beat.about)
+            if beat.concept == "trip.sight":
+                eid = a["place"]
+                fx, fy = a["from"]
+                px, py = view.known.get(eid, "x"), view.known.get(eid, "y")
+                where = "close by" if math.hypot(px - fx, py - fy) < 1 else V.where([V.sector(fx, fy, px, py)])
+                line = self._say(view, "trip.step", {"what": "sight", "noun": place_noun(view, eid), "where": where,
+                                                     "time": a["time"]})
+                told_places.add(eid)
+            else:
+                line = self._say(view, beat.concept, a)
+            if line is None:
+                continue
+            (trip if beat.concept.startswith("trip.") else out).append(line)
+        if trip:
+            out.insert(0, "\n".join(trip))
+        seen: list[str] = []
+        if here:
+            line = self._say(view, *V.here(view))
+            if line:
+                seen.append(line)
+        for concept, query in V.around(view, learned):
+            line = self._say(view, concept, query)
+            if line:
+                seen.append(line)
+        for eid in new_places:
+            if eid not in told_places:
+                line = self._say(view, *V.place(view, eid))
+                if line:
+                    seen.append(line)
+        for what in ("period", "weather", "season", "warmth", "moons"):
+            if what in sky:
+                value = sky[what]
+                if value == "":
+                    continue
+                if what == "moons":
+                    if not value:
+                        continue
+                    value = "up"
+                line = self._say(view, "sky", {"what": what, "value": str(value), "key": what})
+                if line:
+                    seen.append(line)
+        if seen:
+            out.append(" ".join(seen))
+        elif not out or beats and beats[-1].concept in ("look", "wait"):
+            line = self._say(view, "unchanged", {})
+            if line:
+                out.append(line)
+        return out
