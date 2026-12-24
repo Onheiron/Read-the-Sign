@@ -1,0 +1,1839 @@
+READ THE SIGN (new game, slice S3) — seed 15121, played by the bot
+
+The lander settles. Outside, a swollen red sun hangs low and the light is the colour of embers.
+The sea is right beside you, beyond the strand. To the east and southeast there is high ground. To the east and southeast, open woodland. In the distance, to the northeast and east, mountains. The sea is close to the southeast, south and southwest. A stream runs from the east to the southeast. Full day now. Clouds drift over. The air is cold. Uvae bushes grow in clumps, thorned-leaved and dark red, with berries among the leaves. Feugaib bushes grow in clumps, waxy-leaved and black, with berries among the leaves.
+
+> ← Walk on across the shore (about 3h)
+You walk on toward the land to the west.
+After 2h 25m you stop and look about.
+The land rises to the southeast. Far off to the east lies mountains. Unea shrubs grow in clumps, waxy-leaved and black, with pods among the leaves.
+> ← Walk on across the shore (about 3h)
+You head for the land to the west.
+1h 12m: a town comes into sight to the east.
+2h 24m on, you stop.
+To the southeast there is high ground.
+> → Walk to the town (about 12h)
+You make for the town.
+4h 50m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. The air is cool. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 9h of dark.
+Full day now. Fog has come down; you can hardly see. The air is cold.
+> → Walk to the town (about 7h)
+You set out for the town.
+5h 05m: you come into open woodland.
+You reach the town after 5h 57m.
+You come into Ethub, a town of many houses; folk turn to watch you pass.
+Trees close round you; the open woodland goes on as far as you can see in it. A stream passes close by, running to the southeast. Rain is falling. Aefeiv vines hang from the branches, broad-leaved, black, with gourds. Teatei trees stand over the rest: deep purple crowns of lacy leaves, heavy with cones. A few folk are about the houses; the rest are out working the land.
+> ? Ask an old woman what troubles the folk here (1h)
+Eikha says all is well enough here, for now.
+> ? Ask a woman what troubles the folk here (1h)
+Aisheuwev thinks, then shakes their head: nothing is wrong here that they know of.
+> ↙ Walk down to the shore (about 2h)
+You walk on toward the shore to the southwest.
+1h 43m: you come into strand.
+After 1h 43m you stop and look about.
+You are on the strand, the water's edge a few steps off. It is dark now. Fog has come down; you can hardly see. The air is cool. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 9h of dark.
+Open woodland lies to the east and southeast. The land rises to the north and northeast. The sea is close to the southwest. A stream runs from the east to the south. The sky pales in the east. The sky is clear. The air is cold.
+> ↖ Enter the woodland (about 4h)
+You head for the woodland to the northwest.
+3h 59m: you come into open woodland.
+3h 59m on, you stop.
+You are among trees: open woodland, the ground rolling underfoot. Full day now. The sky has closed over, flat and grey. The air is cool. Low aevaib herbs spread over the ground, frilled and dark red. Usha vines hang from the branches, lacy-leaved, dark red, with pods.
+> ↖ Walk on through the woodland (about 4h)
+You walk on toward the woodland to the northwest.
+1h 13m: you come into strand.
+4h 01m: you come into open woodland.
+After 4h 01m you stop and look about.
+A stream passes close by, running to the northeast.
+> ↗ Go down to the stream (about 5h)
+You head for the land to the northeast.
+2h 36m: you wade across a stream.
+2h 36m: night comes down and you can no longer see the ground. You stop.
+A stream passes close by, running from the northeast to the southeast. Night falls. The clouds break up; the sky is clear. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 9h of dark.
+Full day now. Cloud comes across the sky. The air is cold.
+> ↑ Walk on through the woodland (about 3h)
+You walk on toward the land to the north.
+3h 37m: you wade across a stream.
+3h 37m on, you stop.
+A stream passes close by, running to the northeast. It begins to rain.
+> ↙ Walk on through the woodland (about 5h)
+You head for the woodland to the southwest.
+After 4h 31m you stop and look about.
+> ↖ Walk on through the woodland (about 4h)
+You walk on toward the land to the northwest.
+2h 18m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now. Fog has come down; you can hardly see. The air is cool. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 8h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over. The air is cold.
+> ↖ Walk on through the woodland (about 4h)
+You head for the land to the northwest.
+4h 33m: a village comes into sight to the northwest.
+4h 33m on, you stop.
+A stream passes close by, running from the north to the northeast. Full day now. The air is cool.
+> ↖ Walk to the village (about 2h)
+You make for the village.
+You reach the village after 2h 15m.
+You walk in among the houses. Someone calls out the name of the place to you: Eraib.
+Trees close round you; the open woodland goes on as far as you can see in it. The sky is clear. A few folk are about the houses; the rest are out working the land.
+> ? Ask a young woman what troubles the folk here (1h)
+Avei says all is well enough here, for now.
+> ? Ask a young woman what troubles the folk here (1h)
+Akhae thinks, then shakes their head: nothing is wrong here that they know of.
+> ☻ Talk to Avei, the crafter (1h)
+You speak with Avei again.
+Avei tells you Aidae died some days ago, in Eiteb.
+> ← Walk on through the woodland (about 3h)
+You walk on toward the land to the west.
+1h 38m: night comes down and you can no longer see the ground. You stop.
+The sea is close to the southwest. Night falls. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 8h of dark.
+The sky pales in the east. The sky has closed over, flat and grey. The air is cold.
+> ↑ Walk on through the woodland (about 3h)
+You head for the land to the north.
+After 3h 14m you stop and look about.
+Full day now. The air is cool.
+> ← Walk on through the woodland (about 3h)
+You walk on toward the land to the west.
+You stop after 1h 36m.
+> ↑ Walk on through the woodland (about 3h)
+You head for the land to the north.
+2h 50m: you come into strand.
+2h 50m on, you stop.
+The sea is right beside you, beyond the strand. The sea is close to the north, southwest, west and northwest.
+> ↘ Walk to Ethub (about 17h)
+You set out for Ethub.
+2h 20m: you come into open woodland.
+2h 20m: the light is gone. You will not find your way in the dark; you stop.
+You are among trees: open woodland, the ground gently rolling underfoot. It is dark now. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 9h of dark.
+Dawn comes up, grey, then coloured. The air is cold.
+> ↖ Walk down to the shore (1h 33m)
+You walk on toward the shore to the northwest.
+1h 43m: you come into strand.
+After 1h 43m you stop and look about.
+The sea is right beside you, beyond the strand. Full day now. The air is cool.
+> ↗ Enter the woodland (about 4h)
+You head for the land to the northeast.
+2h 18m: you come into open woodland.
+4h 38m on, you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. The sea is close to the northwest.
+> ↑ Walk on through the woodland (about 2h)
+You walk on toward the land to the north.
+1h 39m: you come into strand.
+After 1h 39m you stop and look about.
+The sea is right beside you, beyond the strand. To the northeast and east, open woodland.
+> ↗ Enter the woodland (about 3h)
+You head for the land to the northeast.
+1h 09m: you come into open woodland.
+3h 28m on, you stop.
+You are among trees: open woodland, the ground hilly underfoot. Night falls. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 8h of dark.
+Full day now. The air is cold.
+> ↑ Walk on through the woodland (about 3h)
+You walk on toward the land to the north.
+You stop after 1h 37m.
+> ↗ Walk on through the woodland (about 3h)
+You head for the land to the northeast.
+After 3h 31m you stop and look about.
+> ↑ Walk on through the woodland (about 3h)
+You walk on toward the land to the north.
+3h 15m on, you stop.
+A stream runs to the northeast.
+> ↑ Walk down to the shore (about 3h)
+You head for the land to the north.
+1h 13m: you come into strand.
+1h 13m: night comes down and you can no longer see the ground. You stop.
+The sea is right beside you, beyond the strand. It is dark now. The air is cool. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 9h of dark.
+Open woodland stretches to the northeast. The sky pales in the east. The air is cold.
+> ↘ Enter the woodland (about 4h)
+You walk on toward the land to the southeast.
+2h 28m: you come into open woodland.
+2h 28m: a village comes into sight to the north.
+After 4h 59m you stop and look about.
+Trees close round you; the open woodland goes on as far as you can see in it. A stream runs to the northeast. Full day now. The clouds break up; the sky is clear. The air is cool.
+> ↑ Walk to the village (about 6h)
+You make for the village.
+5h 18m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 9h of dark.
+Dawn comes up, grey, then coloured. Cloud comes across the sky. The air is cold.
+> ↘ Go down to the stream (about 5h)
+You head for the land to the southeast.
+2h 41m: you wade across a stream.
+5h 01m on, you stop.
+Full day now. The air is cool.
+> ↖ Walk to the village (about 5h)
+You set out for the village.
+2h 35m: you wade across a stream.
+4h 53m: night comes down and you can no longer see the ground. You stop.
+It is dark now. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 9h of dark.
+The sky pales in the east. Rain is falling. The air is cold.
+> ↑ Walk to the village (about 1h)
+You make for the village.
+You reach the village after 48m.
+This is Aifeiguv, a village, they tell you, staring at your suit.
+You are among trees: open woodland, the ground steep, hilly underfoot. Full day now. A few folk go about their business.
+> ? Ask an old woman what troubles the folk here (1h)
+There is a fever in a house here, Aevu says, lowering their voice; Khaeva is nursing them.
+A few folk are at work; children run between the houses.
+> ☻ Ask for Khaeva (1h)
+Khaeva is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+> ☻ Ask for Khaeva (1h)
+Khaeva is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Khaeva (1h)
+Khaeva is out at work, they tell you; back by dusk.
+Clouds drift over.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+Night falls. The air is cool. A moon is up.
+> ☻ Ask for Khaeva (1h)
+You ask for Khaeva; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ? Ask Khaeva what troubles the folk here (1h)
+Khaeva says Teavaeb is down with a fever and getting no better. They have done what they know. If you could find something that would help...
+Everyone is asleep; only a light or two shows.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │ ● Fever in Aifeiguv, asked by Khaeva
+   │     ◌ wait in Aifeiguv for the healer to come: you do not know yet what it takes. Ask about.
+   │     ◌ give the cure to Teavaeb: you do not know yet what it takes. Ask about.
+   │ 
+   └────────────────────────────────────────────────────────
+
+> ☾ Sleep until it is light
+You sleep through 6h of dark.
+Dawn comes up, grey, then coloured. The sky is clear. The air is cold. A few folk go about their business.
+> ? Ask Khaeva what would ease the fever (1h)
+Khaeva does not know, but Anug of Aevaezai would.
+Next, you could ask Anug to come and tend the sick of Aifeiguv.
+Full day now. The air is cool. A few folk go about their business.
+> ↑ Walk to Aevaezai (about 15h)
+You set out for Aevaezai.
+9h 24m: you wade across a stream.
+You reach Aevaezai after 9h 24m.
+You come into Aevaezai, a town of many houses; folk turn to watch you pass.
+Trees close round you; the open woodland goes on as far as you can see in it. A river passes close by, running to the northeast. It is dark now. It begins to rain. A moon has risen. Some ten folk are about the houses; the rest are out working the land.
+> ☻ Ask for Anug (1h)
+You ask for Anug; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ★ Ask Anug what would ease the fever (1h)
+Anug wants something first: naufa. Then they will talk.
+The town sleeps. A dog-like thing barks somewhere, then stops.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │ ● Fever in Aifeiguv, asked by Khaeva
+   │     ○ ask Anug to come and tend the sick of Aifeiguv (here)
+   │     ○ gather naufa (to the east)
+   │     ◌ bring Anug some naufa, once you gather naufa
+   │     ◌ ask Anug what would ease the fever, once you bring Anug some naufa
+   │     ◌ wait in Aifeiguv for the healer to come, once you ask Anug to come and tend the sick of Aifeiguv
+   │     ◌ give the cure to Teavaeb: you do not know yet what it takes. Ask about.
+   │ 
+   └────────────────────────────────────────────────────────
+
+> ☻ Ask for Anug (1h)
+Anug is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ☻ Ask for Anug (1h)
+You ask for Anug; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ★ Ask Anug to come and tend the sick of Aifeiguv [Empathy, 90%] (1h)
+[Empathy: success]
+Anug gathers their things: they will come.
+The sky pales in the east. The air is cold. A few folk go about their business.
+> ? Ask Anug what troubles the folk here (1h)
+Anug, the healer has gone off before you can speak to them.
+Full day now. The air is cool. Some ten folk are at work; children run between the houses.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ? Ask an old man what would ease the fever (1h)
+An old man does not know, but Anug of Aevaezai would.
+Fog has come down; you can hardly see.
+> ? Ask Aikha what troubles the folk here (1h)
+Two of them will not speak to each other, Aikha says; Aina frets about it.
+> ☻ Ask for Aina (1h)
+You ask for Aina; someone goes to fetch them, and they come.
+> ? Ask Aina what would ease the fever (1h)
+Aina does not know, but Anug of Aevaezai would.
+The sky has closed over, flat and grey.
+> → Walk to where the naufa grows (about 16h)
+You make for where the naufa grows.
+4h 44m: the light is gone. You will not find your way in the dark; you stop.
+You are among trees: open woodland, the ground gently rolling underfoot. A stream passes close by, running to the east. Night falls. A moon is up.
+> ↖ Walk to Aevaezai (4h 21m)
+You set out for Aevaezai.
+4h 50m: you wade across a stream.
+You reach Aevaezai after 4h 50m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+A few folk go about their business.
+> ☻ Ask for Aina (1h)
+You ask for Aina; someone goes to fetch them, and they come.
+The clouds break up; the sky is clear. A few folk go about their business.
+> ? Ask an old man what would ease the fever (1h)
+An old man does not know, but Anug of Aevaezai would.
+A few folk go about their business.
+> ? Ask Aina what troubles the folk here (1h)
+Aina says Efaeb and Awezai have been at each other's throats, and it is tearing the place apart. Someone outside it might get them to talk.
+Full day now. A few folk go about their business.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │ ● A feud in Aevaezai, asked by Aina
+   │     ○ find Eshe (here)
+   │     ○ find Awezai (here)
+   │     ○ find Efaeb (here)
+   │     ◌ hear Awezai's side of the quarrel, once you find Awezai
+   │     ◌ hear Efaeb's side of the quarrel, once you find Efaeb
+   │     ◌ ask Eshe to hear Efaeb and Awezai and judge between them, once you find Eshe, hear Efaeb's side of the quarrel and hear Awezai's side of the quarrel
+   │     ◌ ask Efaeb to make peace with Awezai: you do not know yet what it takes. Ask about.
+   │ 
+   │ ● Fever in Aifeiguv, asked by Khaeva
+   │     ✓ ask Anug to come and tend the sick of Aifeiguv
+   │     ○ wait in Aifeiguv for the healer to come (in Aifeiguv, to the south)
+   │     ○ gather naufa (to the east)
+   │     ◌ bring Anug some naufa, once you gather naufa
+   │     ◌ ask Anug what would ease the fever, once you bring Anug some naufa
+   │     ◌ give the cure to Teavaeb: you do not know yet what it takes. Ask about.
+   │ 
+   └────────────────────────────────────────────────────────
+
+> ☻ Ask for Eshe (1h)
+You ask for Eshe; someone goes to fetch them, and they come.
+Some ten folk are at work; children run between the houses.
+> ☻ Ask for Awezai (1h)
+Awezai is out at work, they tell you; back by dusk.
+> ☻ Ask for Efaeb (1h)
+Efaeb is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+Some twenty folk are at work; children run between the houses.
+> ☻ Ask for Awezai (1h)
+Awezai is out at work, they tell you; back by dusk.
+> ☻ Ask for Efaeb (1h)
+Efaeb is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+The light goes long and low: dusk. A moon has risen.
+> ☻ Ask for Awezai (1h)
+Awezai is out at work, they tell you; back by dusk.
+It is dark now.
+> ☻ Ask for Efaeb (1h)
+You ask for Efaeb; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ★ Ask Efaeb for their side of the quarrel (1h)
+Efaeb tells you their side of it, at length, and none of it kindly.
+Now you could give the cure to Awezai.
+Everyone is asleep; only a light or two shows.
+> ☻ Ask for Awezai (1h)
+Awezai is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+A few folk go about their business.
+> ☻ Ask for Awezai (1h)
+You ask for Awezai; someone goes to fetch them, and they come.
+Dawn comes up, grey, then coloured.
+> ★ Ask Awezai for their side of the quarrel (1h)
+Awezai tells you their side of it, at length, and none of it kindly.
+Full day now. Some twenty folk are at work; children run between the houses.
+> ☻ Ask for Eshe (1h)
+You ask for Eshe; someone goes to fetch them, and they come.
+> ★ Ask Eshe to hear Efaeb and Awezai and judge between them [Presence, 65%] (1h)
+[Presence: epic success]
+Eshe calls the two of them and hears them both. What is decided, both will keep.
+The two in Aevaezai speak again.
+Cloud comes across the sky.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │ ● Fever in Aifeiguv, asked by Khaeva
+   │     ✓ ask Anug to come and tend the sick of Aifeiguv
+   │     ○ wait in Aifeiguv for the healer to come (in Aifeiguv, to the south)
+   │     ○ gather naufa (to the east)
+   │     ◌ bring Anug some naufa, once you gather naufa
+   │     ◌ ask Anug what would ease the fever, once you bring Anug some naufa
+   │     ◌ give the cure to Teavaeb: you do not know yet what it takes. Ask about.
+   │ 
+   │   A feud in Aevaezai: mended.
+   └────────────────────────────────────────────────────────
+
+> ? Ask a man what would ease the fever (1h)
+A man does not know, but Anug of Aevaezai would.
+> → Walk to where the naufa grows (about 16h)
+You make for where the naufa grows.
+1h 54m: you wade across a stream.
+5h 09m: a meeting of rivers comes into sight to the northeast.
+6h 50m: night comes down and you can no longer see the ground. You stop.
+Trees close round you; the open woodland goes on as far as you can see in it. A stream passes close by, running from the northeast to the east. Night falls. Rain is falling. A moon is up.
+> ← Walk to Aevaezai (6h 20m)
+You set out for Aevaezai.
+5h 08m: you wade across a stream.
+7h 03m: you wade across a stream.
+You reach Aevaezai after 7h 03m.
+Aevaezai again.
+You are among trees: open woodland, the ground level underfoot. A few folk go about their business.
+> ? Ask Awezai what would ease the fever (1h)
+Awezai does not know, but Anug of Aevaezai would.
+The sky pales in the east. The air is cold. A few folk go about their business.
+> ? Ask Eizaib what troubles the folk here (1h)
+Two of them will not speak to each other, Eizaib says; Aina frets about it.
+Full day now. The air is cool. A few folk go about their business.
+> ? Ask a young woman what would ease the fever (1h)
+A young woman does not know, but Anug of Aevaezai would.
+Some ten folk are about the houses; the rest are out working the land.
+> → Walk to where the naufa grows (about 16h)
+You make for where the naufa grows.
+9h 03m: you wade across a stream.
+9h 03m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. A stream passes close by, running to the southeast. It is dark now. A moon has risen.
+> ↖ Walk to Aevaezai (7h 52m)
+You set out for Aevaezai.
+8h 44m: you wade across a stream.
+You reach Aevaezai after 8h 44m.
+You are back in Aevaezai.
+You are among trees: open woodland, the ground level underfoot. Full day now. Fog has come down; you can hardly see. The air is cool. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Some twenty folk are at work; children run between the houses.
+> ? Ask Aebug what troubles the folk here (1h)
+Two of them will not speak to each other, Aebug says; Aina frets about it.
+> → Walk to where the naufa grows (about 17h)
+You make for where the naufa grows.
+1h 54m: you wade across a stream.
+9h 13m: night comes down and you can no longer see the ground. You stop.
+Trees close round you; the open woodland goes on as far as you can see in it. A stream passes close by, running to the east. Night falls. Clouds drift over. A moon is up.
+> ← Walk to Aevaezai (8h 25m)
+You set out for Aevaezai.
+7h 27m: you wade across a stream.
+9h 21m: you wade across a stream.
+You reach Aevaezai after 9h 21m.
+Aevaezai again.
+You are among trees: open woodland, the ground level underfoot. Full day now. The air is cold. Some ten folk are at work; children run between the houses.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> → Walk to where the naufa grows (about 17h)
+You make for where the naufa grows.
+1h 54m: you wade across a stream.
+6h 50m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. It is dark now. The air is cool. A moon has risen.
+> ← Walk to Aevaezai (6h 20m)
+You set out for Aevaezai.
+5h 08m: you wade across a stream.
+7h 03m: you wade across a stream.
+You reach Aevaezai after 7h 03m.
+You are back in Aevaezai.
+You are among trees: open woodland, the ground flat underfoot. The sky has closed over, flat and grey. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+A few folk go about their business.
+> → Walk to where the naufa grows (about 17h)
+You make for where the naufa grows.
+1h 54m: you wade across a stream.
+16h 04m: you wade across a stream.
+19h 44m: you come into conifer forest.
+You reach where the naufa grows after 19h 44m.
+You are there.
+You stand under close-set evergreens; the ground is soft with needles. A stream runs from the southeast to the south. Dawn comes up, grey, then coloured. It begins to rain. The air is cold. A moon is up.
+> ✿ Gather the naufa mat (2h)
+You gather what you can of the naufa mat.
+Full day now.
+> ← Walk to Aevaezai (17h 18m)
+You set out for Aevaezai.
+1h 40m: you come into open woodland.
+3h 37m: you wade across a stream.
+9h 53m: night comes down and you can no longer see the ground. You stop.
+Trees close round you; the open woodland goes on as far as you can see in it. Night falls. Cloud comes across the sky. The air is cool. A moon has risen.
+> ← Walk to Aevaezai (8h 25m)
+You make for Aevaezai.
+7h 27m: you wade across a stream.
+9h 21m: you wade across a stream.
+You reach Aevaezai after 9h 21m.
+Aevaezai again.
+You are among trees: open woodland, the ground flat underfoot. Full day now. The air is cool. Some ten folk are about the houses; the rest are out working the land.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │ ● Fever in Aifeiguv, asked by Khaeva
+   │     ✓ ask Anug to come and tend the sick of Aifeiguv
+   │     ✓ gather naufa
+   │     ○ wait in Aifeiguv for the healer to come (in Aifeiguv, to the south)
+   │     ○ bring Anug some naufa (here)
+   │     ◌ ask Anug what would ease the fever, once you bring Anug some naufa
+   │     ◌ give the cure to Teavaeb: you do not know yet what it takes. Ask about.
+   │ 
+   │   A feud in Aevaezai: mended.
+   └────────────────────────────────────────────────────────
+
+> ☻ Talk to Aebug, the crafter (1h)
+You speak with Aebug again.
+Aebug looks at you: the whole place knows a stranger came in some days ago.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ↙ Walk on through the woodland (about 4h)
+You walk on toward the land to the southwest.
+After 4h 33m you stop and look about.
+To the southwest, strand. Dusk comes on.
+> ↗ Walk to Aevaezai (4h 20m)
+You set out for Aevaezai.
+2h 16m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now.
+> ↗ Walk to Aevaezai (2h 18m)
+You make for Aevaezai.
+2h 34m: you wade across a stream.
+You reach Aevaezai after 2h 34m.
+You are back in Aevaezai.
+Trees close round you; the open woodland goes on as far as you can see in it. A moon is up. The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☾ Sleep until it is light
+You sleep through 5h of dark.
+The sky pales in the east. A few folk go about their business.
+> ? Ask Efaeb what would ease the fever (1h)
+Efaeb does not know, but Anug of Aevaezai would.
+Full day now. Some ten folk are at work; children run between the houses.
+> ? Ask an old woman what would ease the fever (1h)
+An old woman does not know, but Anug of Aevaezai would.
+> ☻ Talk to Eitheita (1h)
+You speak with Eitheita again.
+Eitheita looks at you: the whole place knows a stranger came in a few days ago.
+> ↑ Walk down to the shore (about 3h)
+You head for the land to the north.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+1h 30m: a river mouth comes into sight to the north.
+3h 42m: you wade across a river.
+3h 42m on, you stop.
+The sea is right beside you, beyond the strand. Far off, to the southeast and south, uplands. Open woodland spreads to the northeast, southeast and south. The sea is close to the northwest.
+> ↓ Walk to Aevaezai (3h 05m)
+You set out for Aevaezai.
+1h 30m: you wade across a stream.
+3h 25m: you wade across a stream.
+3h 25m: you come into open woodland.
+You reach Aevaezai after 3h 25m.
+Aevaezai again.
+A stream runs beside you through the open woodland. Night falls.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 8h of dark.
+Dawn comes up, grey, then coloured. A few folk go about their business.
+> → Walk to where the rivers meet (about 8h)
+You make for where the rivers meet.
+1h 54m: you wade across a stream.
+8h 27m: you wade across a river.
+You reach where the rivers meet after 8h 27m.
+You stand where two rivers run together into one.
+You are among trees: open woodland, the ground gently rolling underfoot. Full day now. The sky is clear.
+> ← Walk to Aevaezai (6h 55m)
+You set out for Aevaezai.
+2h 16m: night comes down and you can no longer see the ground. You stop.
+It is dark now.
+> ← Walk to Aevaezai (4h 52m)
+You make for Aevaezai.
+3h 31m: you wade across a stream.
+5h 25m: you wade across a stream.
+You reach Aevaezai after 5h 25m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. A moon has risen. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+A few folk go about their business.
+> ? Ask Eitheita what troubles the folk here (1h)
+Two of them will not speak to each other, Eitheita says; Aina frets about it.
+Clouds drift over. A few folk go about their business.
+> ? Ask a young man what would ease the fever (1h)
+A young man does not know, but Anug of Aevaezai would.
+The sky pales in the east. A few folk go about their business.
+> ? Ask Aera what troubles the folk here (1h)
+Two of them will not speak to each other, Aera says; Aina frets about it.
+Full day now. Some ten folk are about the houses; the rest are out working the land.
+> → Walk to where the uthaegue grows (about 36h)
+You set out for where the uthaegue grows.
+9h 26m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. Night falls. Fog has come down; you can hardly see. A moon is up.
+> ↖ Walk to Aevaezai (8h 28m)
+You make for Aevaezai.
+9h 24m: you wade across a stream.
+You reach Aevaezai after 9h 24m.
+Aevaezai again.
+You are among trees: open woodland, the ground flat underfoot. Full day now. The sky has closed over, flat and grey. A moon has risen.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> → Walk to where the uthaegue grows (about 36h)
+You set out for where the uthaegue grows.
+9h 26m: night comes down and you can no longer see the ground. You stop.
+Trees close round you; the open woodland goes on as far as you can see in it. It is dark now. A moon is up.
+> ↖ Walk to Aevaezai (8h 28m)
+You make for Aevaezai.
+9h 24m: you wade across a stream.
+You reach Aevaezai after 9h 24m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. Full day now. A moon has risen.
+> ↗ Walk on through the woodland (about 5h)
+You walk on toward the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+After 5h 25m you stop and look about.
+You are among trees: open woodland, the ground rolling underfoot. The clouds break up; the sky is clear.
+> ↙ Walk to Aevaezai (4h 58m)
+You set out for Aevaezai.
+3h 37m: you wade across a stream.
+3h 37m: you come into strand.
+3h 37m: the light is gone. You will not find your way in the dark; you stop.
+The sea is right beside you, beyond the strand. Night falls. Cloud comes across the sky. A moon is up.
+> ↓ Walk to Aevaezai (1h 43m)
+You make for Aevaezai.
+1h 55m: you wade across a stream.
+1h 55m: you come into open woodland.
+You reach Aevaezai after 1h 55m.
+Aevaezai again.
+Trees close round you; the open woodland goes on as far as you can see in it. Everyone is asleep; only a light or two shows.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ☾ Sleep until it is light
+You sleep through 6h of dark.
+Full day now. A few folk go about their business.
+> → Walk to where the uthaegue grows (about 36h)
+You set out for where the uthaegue grows.
+11h 49m: a spring comes into sight to the east.
+11h 49m: night comes down and you can no longer see the ground. You stop.
+You are among trees: open woodland, the ground steep, hilly underfoot. A stream passes close by, running to the east. It is dark now. Clouds drift over. A moon has risen.
+> ↖ Walk to Aevaezai (10h 32m)
+You make for Aevaezai.
+11h 42m: you wade across a stream.
+You reach Aevaezai after 11h 42m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. Full day now. The sky is clear. A moon is up. Some ten folk are at work; children run between the houses.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ? Ask an old woman what would ease the fever (1h)
+An old woman does not know, but Anug of Aevaezai would.
+> ? Ask Baevaetae what troubles the folk here (1h)
+Two of them will not speak to each other, Baevaetae says; Aina frets about it.
+> ☻ Talk to Baevaetae (1h)
+You speak with Baevaetae again.
+Khaeva is dead, Baevaetae says: some days ago.
+> ✿ Gather the aevaib herbs (2h)
+You gather what you can of the aevaib herbs.
+Night falls. A moon has risen.
+> ♦ Give Baevaetae the aevaib (1h)
+You give Baevaetae the aevaib. They are pleased.
+The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☾ Sleep until it is light
+You sleep through 7h of dark.
+Dawn comes up, grey, then coloured. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Full day now. The sky has closed over, flat and grey. A few folk go about their business.
+> ☻ Talk to a man (1h)
+You go up to a man. Udaib of the house of Feureb, they say; a fisher.
+Udaib looks at you: the whole place knows a stranger came in yesterday.
+> ? Ask Udaib what would ease the fever (1h)
+Udaib does not know, but Anug of Aevaezai would.
+Some ten folk are at work; children run between the houses.
+> ☻ Talk to Aikha (1h)
+You speak with Aikha again.
+Aikha looks at you: the whole place knows a stranger came in a few days ago.
+> ↗ Walk to where the aidag grows (about 5h)
+You set out for where the aidag grows.
+1h 54m: you wade across a stream.
+5h 10m: you wade across a river.
+You reach where the aidag grows after 5h 10m.
+You are there.
+A river runs beside you through the open woodland. Rain is falling.
+> ✿ Gather the aidag vines (2h)
+You gather what you can of the aidag vines.
+It is dark now. A moon is up.
+> ↙ Walk to Aevaezai (4h 01m)
+You make for Aevaezai.
+2h 34m: you wade across a stream.
+4h 28m: you wade across a stream.
+You reach Aevaezai after 4h 28m.
+Aevaezai again.
+A stream runs beside you through the open woodland. A few folk go about their business.
+> ♦ Give Aikha the aidag (1h)
+You give Aikha the aidag. They are pleased.
+A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 3h of dark.
+The sky pales in the east. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Full day now. Some twenty folk are at work; children run between the houses.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+9h 26m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. Night falls. The clouds break up; the sky is clear. A moon has risen.
+> ↖ Walk to Aevaezai (8h 28m)
+You make for Aevaezai.
+9h 24m: you wade across a stream.
+You reach Aevaezai after 9h 24m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. Full day now. Cloud comes across the sky. Some ten folk are about the houses; the rest are out working the land.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+9h 26m: night comes down and you can no longer see the ground. You stop.
+You are among trees: open woodland, the ground rolling underfoot. It is dark now. Fog has come down; you can hardly see. A moon is up.
+> ↖ Walk to Aevaezai (8h 28m)
+You make for Aevaezai.
+9h 24m: you wade across a stream.
+You reach Aevaezai after 9h 24m.
+Aevaezai again.
+A stream runs beside you through the open woodland. Full day now. Clouds drift over. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Some ten folk are about the houses; the rest are out working the land.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+9h 26m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. Night falls. A moon has risen.
+> ↖ Walk to Aevaezai (8h 28m)
+You make for Aevaezai.
+9h 24m: you wade across a stream.
+You reach Aevaezai after 9h 24m.
+You are back in Aevaezai.
+You are among trees: open woodland, the ground flat underfoot. Full day now.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ↗ Walk on through the woodland (4h 52m)
+You head for the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+5h 25m on, you stop.
+Trees close round you; the open woodland goes on as far as you can see in it.
+> ↙ Walk to Aevaezai (4h 58m)
+You set out for Aevaezai.
+3h 37m: you wade across a stream.
+3h 37m: you come into strand.
+3h 37m: night comes down and you can no longer see the ground. You stop.
+The sea is right beside you, beyond the strand. It is dark now. A moon is up.
+> ✿ Gather the ubufau reeds (2h)
+You gather what you can of the ubufau reeds.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │ ● Fever in Aifeiguv, asked by Khaeva
+   │     ✓ ask Anug to come and tend the sick of Aifeiguv
+   │     ✓ gather naufa
+   │     ○ wait in Aifeiguv for the healer to come (in Aifeiguv, to the south)
+   │     ○ bring Anug some naufa (in Aevaezai, close by)
+   │     ◌ ask Anug what would ease the fever, once you bring Anug some naufa
+   │     ◌ give the cure to Teavaeb: you do not know yet what it takes. Ask about.
+   │ 
+   │   A feud in Aevaezai: mended.
+   └────────────────────────────────────────────────────────
+
+> ↓ Walk to Aevaezai (1h 43m)
+You make for Aevaezai.
+1h 55m: you wade across a stream.
+1h 55m: you come into open woodland.
+You reach Aevaezai after 1h 55m.
+Aevaezai again.
+A stream runs beside you through the open woodland. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+A few folk go about their business.
+> ? Ask a young woman what would ease the fever (1h)
+A young woman does not know, but Anug of Aevaezai would.
+A few folk go about their business.
+> ? Ask a young man what would ease the fever (1h)
+A young man does not know, but Anug of Aevaezai would.
+A few folk go about their business.
+> ? Ask a man what would ease the fever (1h)
+A man does not know, but Anug of Aevaezai would.
+Full day now. A few folk go about their business.
+> ? Ask a woman what would ease the fever (1h)
+A woman does not know, but Anug of Aevaezai would.
+Some ten folk are at work; children run between the houses.
+> ☻ Talk to an old woman (1h)
+An old woman takes your hand in both of theirs: Aiteivai, of the Eiru house.
+Aiteivai looks at you: the whole place knows a stranger came in a few days ago.
+> ? Ask Aiteivai what troubles the folk here (1h)
+Two of them will not speak to each other, Aiteivai says; Aina frets about it.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+7h 05m: the light is gone. You will not find your way in the dark; you stop.
+You are among trees: open woodland, the ground gently rolling underfoot. Night falls. A moon has risen.
+> ↖ Walk to Aevaezai (6h 24m)
+You make for Aevaezai.
+7h 07m: you wade across a stream.
+You reach Aevaezai after 7h 07m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. Fog has come down; you can hardly see. A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 2h of dark.
+Full day now. It begins to rain. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Some ten folk are at work; children run between the houses.
+> ? Ask an old man what would ease the fever (1h)
+An old man does not know, but Anug of Aevaezai would.
+> ☻ Talk to Duasha (1h)
+You speak with Duasha again.
+Duasha looks at you: the whole place knows a stranger came in today.
+> ? Ask Duasha what troubles the folk here (1h)
+Two of them will not speak to each other, Duasha says; Aina frets about it.
+> ↗ Walk on through the woodland (4h 52m)
+You walk on toward the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+After 5h 25m you stop and look about.
+Trees close round you; the open woodland goes on as far as you can see in it. The light goes long and low: dusk. Fog has come down; you can hardly see. A moon is up.
+> ↙ Walk to Aevaezai (4h 58m)
+You set out for Aevaezai.
+1h 37m: night comes down and you can no longer see the ground. You stop.
+You are among trees: open woodland, the ground level underfoot. It is dark now.
+> ↙ Walk to Aevaezai (3h 31m)
+You make for Aevaezai.
+2h: you wade across a stream.
+2h: you come into strand.
+3h 55m: you wade across a stream.
+3h 55m: you come into open woodland.
+You reach Aevaezai after 3h 55m.
+Aevaezai again.
+A stream runs beside you through the open woodland. The sky has closed over, flat and grey. A few folk go about their business.
+> ? Ask a young man what would ease the fever (1h)
+A young man does not know, but Anug of Aevaezai would.
+Fog has come down; you can hardly see. A few folk go about their business.
+> ? Ask a young woman what troubles the folk here (1h)
+Two of them will not speak to each other, Agatu says; Aina frets about it.
+A few folk go about their business.
+> ☻ Talk to Agatu, the crafter (1h)
+You speak with Agatu again.
+Agatu has heard a stranger walked into in Eraib some days ago.
+> ? Ask Agatu what would ease the fever (1h)
+Agatu does not know, but Anug of Aevaezai would.
+Full day now. A few folk go about their business.
+> ☻ Talk to Eiguv, the farmer (1h)
+You speak with Eiguv again.
+Eiguv tells you Teavaeb died some days ago, in Aifeiguv.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+9h 26m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. Night falls. Cloud comes across the sky. A moon has risen.
+> ↖ Walk to Aevaezai (8h 28m)
+You make for Aevaezai.
+9h 24m: you wade across a stream.
+You reach Aevaezai after 9h 24m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. Full day now. The sky is clear. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Some ten folk are about the houses; the rest are out working the land.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+9h 26m: night comes down and you can no longer see the ground. You stop.
+You are among trees: open woodland, the ground rolling underfoot. It is dark now. A moon is up.
+> ↖ Walk to Aevaezai (8h 28m)
+You make for Aevaezai.
+9h 24m: you wade across a stream.
+You reach Aevaezai after 9h 24m.
+Aevaezai again.
+A stream runs beside you through the open woodland. Full day now. Some ten folk are at work; children run between the houses.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+9h 26m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. Night falls. Fog has come down; you can hardly see. A moon has risen.
+> ↖ Walk to Aevaezai (8h 28m)
+You make for Aevaezai.
+9h 24m: you wade across a stream.
+You reach Aevaezai after 9h 24m.
+You are back in Aevaezai.
+You are among trees: open woodland, the ground flat underfoot. Full day now. Rain is falling.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+7h 05m: night comes down and you can no longer see the ground. You stop.
+Trees close round you; the open woodland goes on as far as you can see in it. It is dark now. Fog has come down; you can hardly see. A moon is up.
+> ↖ Walk to Aevaezai (6h 24m)
+You make for Aevaezai.
+7h 07m: you wade across a stream.
+You reach Aevaezai after 7h 07m.
+Aevaezai again.
+You are among trees: open woodland, the ground flat underfoot. A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 1h of dark.
+Dawn comes up, grey, then coloured. A few folk go about their business.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+11h 49m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. Night falls. Clouds drift over. A moon has risen.
+> ↖ Walk to Aevaezai (10h 32m)
+You make for Aevaezai.
+11h 42m: you wade across a stream.
+You reach Aevaezai after 11h 42m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. Full day now. The clouds break up; the sky is clear. Some ten folk are about the houses; the rest are out working the land.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+7h 05m: night comes down and you can no longer see the ground. You stop.
+You are among trees: open woodland, the ground rolling underfoot. It is dark now. The air is cool. A moon is up.
+> ↖ Walk to Aevaezai (6h 24m)
+You make for Aevaezai.
+7h 07m: you wade across a stream.
+You reach Aevaezai after 7h 07m.
+Aevaezai again.
+Trees close round you; the open woodland goes on as far as you can see in it. The sky pales in the east. A few folk go about their business.
+> ↙ Walk on through the woodland (4h 06m)
+You head for the woodland to the southwest.
+4h 33m on, you stop.
+Full day now.
+> ↗ Walk to Aevaezai (4h 20m)
+You set out for Aevaezai.
+4h 49m: you wade across a stream.
+You reach Aevaezai after 4h 49m.
+You are back in Aevaezai.
+You are among trees: open woodland, the ground level underfoot. Dusk comes on. The air is mild. A moon has risen. Some ten folk are about the houses; the rest are out working the land.
+> ↘ Walk to the spring (about 13h)
+You make for the spring.
+49m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. Night falls. The air is cool.
+> ↑ Walk to Aevaezai (52m)
+You set out for Aevaezai.
+57m: you wade across a stream.
+You reach Aevaezai after 57m.
+Aevaezai again.
+A stream runs beside you through the open woodland. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Everyone is asleep; only a light or two shows.
+> ☾ Sleep until it is light
+You sleep through 7h of dark.
+Dawn comes up, grey, then coloured. A few folk go about their business.
+> ? Ask a young man what would ease the fever (1h)
+A young man does not know, but Anug of Aevaezai would.
+Full day now. Some ten folk are at work; children run between the houses.
+> ↘ Walk to the spring (about 13h)
+You make for the spring.
+9h 26m: night comes down and you can no longer see the ground. You stop.
+You are among trees: open woodland, the ground rolling underfoot. It is dark now. The sky is clear. A moon is up.
+> ↖ Walk to Aevaezai (8h 28m)
+You set out for Aevaezai.
+9h 24m: you wade across a stream.
+You reach Aevaezai after 9h 24m.
+You are back in Aevaezai.
+Trees close round you; the open woodland goes on as far as you can see in it. Full day now.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ← Walk down to the shore (about 2h)
+You walk on toward the shore to the west.
+1h 12m: you come into strand.
+After 2h 24m you stop and look about.
+You are on the strand, the water's edge a few steps off. The sea is close to the west and northwest. To the east, open woodland.
+> → Walk to Aevaezai (2h 49m)
+You make for Aevaezai.
+3h 07m: you wade across a stream.
+3h 07m: you come into open woodland.
+You reach Aevaezai after 3h 07m.
+Aevaezai again.
+You are among trees: open woodland, the ground level underfoot. Some twenty folk are at work; children run between the houses.
+> ? Ask Baevaetae what troubles the folk here (1h)
+Two of them will not speak to each other, Baevaetae says; Aina frets about it.
+> ↑ Walk down to the shore (3h 20m)
+You head for the shore to the north.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 42m: you wade across a river.
+3h 42m on, you stop.
+You are on the strand, the water's edge a few steps off. Night falls. The air is cool. A moon has risen.
+> ↓ Walk to Aevaezai (3h 05m)
+You set out for Aevaezai.
+1h 30m: you wade across a stream.
+3h 25m: you wade across a stream.
+3h 25m: you come into open woodland.
+You reach Aevaezai after 3h 25m.
+You are back in Aevaezai.
+Trees close round you; the open woodland goes on as far as you can see in it. A few folk go about their business.
+> ? Ask a woman what would ease the fever (1h)
+A woman does not know, but Anug of Aevaezai would.
+A few folk go about their business.
+> ♦ Give Udaib the ubufau (1h)
+You give Udaib the ubufau. They are pleased.
+A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 1h of dark.
+The sky pales in the east. A few folk go about their business.
+> ? Ask a man what would ease the fever (1h)
+A man does not know, but Anug of Aevaezai would.
+Full day now. A few folk go about their business.
+> ? Ask Udaib what troubles the folk here (1h)
+Two of them will not speak to each other, Udaib says; Aina frets about it.
+Some ten folk are about the houses; the rest are out working the land.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │ ● Fever in Aifeiguv, asked by Khaeva
+   │     ✓ ask Anug to come and tend the sick of Aifeiguv
+   │     ✓ gather naufa
+   │     ○ wait in Aifeiguv for the healer to come (in Aifeiguv, to the south)
+   │     ○ bring Anug some naufa (here)
+   │     ◌ ask Anug what would ease the fever, once you bring Anug some naufa
+   │     ◌ give the cure to Teavaeb: you do not know yet what it takes. Ask about.
+   │ 
+   │   A feud in Aevaezai: mended.
+   └────────────────────────────────────────────────────────
+
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ↗ Walk on through the woodland (4h 52m)
+You walk on toward the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+After 5h 25m you stop and look about.
+You are among trees: open woodland, the ground gently rolling underfoot. The sky has closed over, flat and grey.
+> ↙ Walk to Aevaezai (4h 58m)
+You make for Aevaezai.
+3h 37m: you wade across a stream.
+3h 37m: you come into strand.
+3h 37m: the light is gone. You will not find your way in the dark; you stop.
+The sea is right beside you, beyond the strand. It is dark now. A moon is up.
+> ↓ Walk to Aevaezai (1h 43m)
+You set out for Aevaezai.
+1h 55m: you wade across a stream.
+1h 55m: you come into open woodland.
+You reach Aevaezai after 1h 55m.
+Aevaezai again.
+A stream runs beside you through the open woodland. The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☾ Sleep until it is light
+You sleep through 6h of dark.
+Full day now. A few folk go about their business.
+> ? Ask a woman what would ease the fever (1h)
+A woman does not know, but Anug of Aevaezai would.
+Some ten folk are about the houses; the rest are out working the land.
+> ↖ Walk down to the shore (about 2h)
+You head for the shore to the northwest.
+2h: you wade across a stream.
+2h: you come into strand.
+2h on, you stop.
+A stream runs beside you through the strand. Open woodland spreads to the east. Far off to the southeast lies uplands. A stream runs to the east.
+> ↘ Walk to Aevaezai (2h 19m)
+You make for Aevaezai.
+2h 35m: you wade across a stream.
+2h 35m: you come into open woodland.
+You reach Aevaezai after 2h 35m.
+You are back in Aevaezai.
+Trees close round you; the open woodland goes on as far as you can see in it.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+4h 44m: night comes down and you can no longer see the ground. You stop.
+You are among trees: open woodland, the ground gently rolling underfoot. Night falls. A moon has risen.
+> ↖ Walk to Aevaezai (4h 21m)
+You make for Aevaezai.
+4h 50m: you wade across a stream.
+You reach Aevaezai after 4h 50m.
+Aevaezai again.
+A stream runs beside you through the open woodland. The clouds break up; the sky is clear. A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 3h of dark.
+Full day now. A few folk go about their business.
+> ? Ask a woman what would ease the fever (1h)
+A woman does not know, but Anug of Aevaezai would.
+A few folk go about their business.
+> ☻ Talk to Aeveg, the fisher (1h)
+You speak with Aeveg again.
+Aeveg looks at you: the whole place knows a stranger came in today.
+> ? Ask Aeveg what troubles the folk here (1h)
+Two of them will not speak to each other, Aeveg says; Aina frets about it.
+Some ten folk are about the houses; the rest are out working the land.
+> ↘ Walk to the spring (about 13h)
+You set out for the spring.
+7h 05m: the light is gone. You will not find your way in the dark; you stop.
+Trees close round you; the open woodland goes on as far as you can see in it. It is dark now.
+> ↖ Walk to Aevaezai (6h 24m)
+You make for Aevaezai.
+7h 07m: you wade across a stream.
+You reach Aevaezai after 7h 07m.
+You are back in Aevaezai.
+You are among trees: open woodland, the ground level underfoot. Cloud comes across the sky. A moon is up. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+A few folk go about their business.
+> ? Ask a young man what would ease the fever (1h)
+A young man does not know, but Anug of Aevaezai would.
+Full day now. A few folk go about their business.
+> ☻ Talk to Awezai, the farmer (1h)
+You speak with Awezai again.
+Awezai looks at you: the whole place knows a stranger came in a few days ago.
+> ↗ Walk on through the woodland (4h 52m)
+You walk on toward the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+After 5h 25m you stop and look about.
+Trees close round you; the open woodland goes on as far as you can see in it. Fog has come down; you can hardly see.
+> ↙ Walk to Aevaezai (4h 58m)
+You set out for Aevaezai.
+3h 37m: you wade across a stream.
+3h 37m: you come into strand.
+3h 37m: night comes down and you can no longer see the ground. You stop.
+A stream runs beside you through the strand. Night falls. Clouds drift over.
+> ↓ Walk to Aevaezai (1h 43m)
+You make for Aevaezai.
+1h 55m: you wade across a stream.
+1h 55m: you come into open woodland.
+You reach Aevaezai after 1h 55m.
+Aevaezai again.
+You are among trees: open woodland, the ground level underfoot. Everyone is asleep; only a light or two shows.
+> ☾ Sleep until it is light
+You sleep through 7h of dark.
+Dawn comes up, grey, then coloured. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Full day now. Some ten folk are about the houses; the rest are out working the land.
+> ☻ Talk to Eshe, the elder (1h)
+You speak with Eshe again.
+Eshe looks at you: the whole place knows a stranger came in a few days ago.
+> ? Ask Eshe what would ease the fever (1h)
+Eshe does not know, but Anug of Aevaezai would.
+> ← Walk to where the anuvub grows (1h 05m)
+You set out for where the anuvub grows.
+1h 12m: you come into strand.
+You reach where the anuvub grows after 1h 12m.
+You are there.
+The sea is right beside you, beyond the strand.
+> ✿ Gather the anuvub rushes (2h)
+You gather what you can of the anuvub rushes.
+> → Walk to Aevaezai (1h 43m)
+You make for Aevaezai.
+1h 55m: you wade across a stream.
+1h 55m: you come into open woodland.
+You reach Aevaezai after 1h 55m.
+You are back in Aevaezai.
+Trees close round you; the open woodland goes on as far as you can see in it.
+> ↗ Walk on through the woodland (4h 52m)
+You head for the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+3h 47m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now.
+> ↙ Walk to Aevaezai (3h 31m)
+You set out for Aevaezai.
+2h: you wade across a stream.
+2h: you come into strand.
+3h 55m: you wade across a stream.
+3h 55m: you come into open woodland.
+You reach Aevaezai after 3h 55m.
+Aevaezai again.
+A stream runs beside you through the open woodland. The sky is clear. A moon has risen. A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 3h of dark.
+The sky pales in the east. A few folk go about their business.
+> ? Ask Erueg what troubles the folk here (1h)
+Two of them will not speak to each other, Erueg says; Aina frets about it.
+Full day now. A few folk go about their business.
+> ☻ Talk to Eisheag, the farmer (1h)
+You speak with Eisheag again.
+Eisheag looks at you: the whole place knows a stranger came in some days ago.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Some ten folk are at work; children run between the houses.
+> ? Ask Aiteivai what would ease the fever (1h)
+Aiteivai does not know, but Anug of Aevaezai would.
+> ? Ask Aiteivai what troubles the folk here (1h)
+Two of them will not speak to each other, Aiteivai says; Aina frets about it.
+Some twenty folk are at work; children run between the houses.
+> ↗ Walk on through the woodland (4h 52m)
+You walk on toward the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+5h 25m on, you stop.
+You are among trees: open woodland, the ground gently rolling underfoot. Night falls. The sky has closed over, flat and grey.
+> ↙ Walk to Aevaezai (4h 58m)
+You make for Aevaezai.
+3h 37m: you wade across a stream.
+3h 37m: you come into strand.
+5h 32m: you wade across a stream.
+5h 32m: you come into open woodland.
+You reach Aevaezai after 5h 32m.
+You are back in Aevaezai.
+Trees close round you; the open woodland goes on as far as you can see in it. A moon is up. A few folk go about their business.
+> ? Ask a man what troubles the folk here (1h)
+Two of them will not speak to each other, Aibev says; Aina frets about it.
+A few folk go about their business.
+> ? Ask a man what would ease the fever (1h)
+A man does not know, but Anug of Aevaezai would.
+A few folk go about their business.
+> ? Ask a young man what would ease the fever (1h)
+A young man does not know, but Anug of Aevaezai would.
+Dawn comes up, grey, then coloured. A few folk go about their business.
+> ? Ask a woman what would ease the fever (1h)
+A woman does not know, but Anug of Aevaezai would.
+Full day now. A few folk go about their business.
+> ? Ask Aekhaigea what troubles the folk here (1h)
+Two of them will not speak to each other, Aekhaigea says; Aina frets about it.
+Some ten folk are about the houses; the rest are out working the land.
+> ↙ Walk on through the woodland (4h 06m)
+You head for the woodland to the southwest.
+After 4h 33m you stop and look about.
+> ↗ Walk to Aevaezai (4h 20m)
+You set out for Aevaezai.
+4h 49m: you wade across a stream.
+You reach Aevaezai after 4h 49m.
+Aevaezai again.
+You are among trees: open woodland, the ground flat underfoot. It is dark now. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☾ Sleep until it is light
+You sleep through 7h of dark.
+The sky pales in the east. The clouds break up; the sky is clear. A few folk go about their business.
+> ? Ask an old woman what would ease the fever (1h)
+An old woman does not know, but Anug of Aevaezai would.
+Full day now. Some ten folk are about the houses; the rest are out working the land.
+> ? Ask a young woman what would ease the fever (1h)
+A young woman does not know, but Anug of Aevaezai would.
+> ☻ Talk to Egav (1h)
+You speak with Egav again.
+Egav looks at you: the whole place knows a stranger came in today.
+> ☻ Talk to Ukhaina, the trader (1h)
+You speak with Ukhaina again.
+Ukhaina says an efav killed Aezatev in Eiteb, some days ago; they will not go out alone now.
+> ← Walk down to the shore (2h 10m)
+You walk on toward the shore to the west.
+1h 12m: you come into strand.
+2h 24m on, you stop.
+The sea is right beside you, beyond the strand. Cloud comes across the sky.
+> → Walk to Aevaezai (2h 49m)
+You make for Aevaezai.
+3h 07m: you wade across a stream.
+3h 07m: you come into open woodland.
+You reach Aevaezai after 3h 07m.
+You are back in Aevaezai.
+Trees close round you; the open woodland goes on as far as you can see in it. The light goes long and low: dusk. Fog has come down; you can hardly see. The air is mild.
+> ? Ask Egav what troubles the folk here (1h)
+Two of them will not speak to each other, Egav says; Aina frets about it.
+Night falls. It begins to rain. The air is cool.
+> ☾ Sleep until it is light
+You sleep through 8h of dark.
+Dawn comes up, grey, then coloured. Fog has come down; you can hardly see. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Full day now. Clouds drift over. A few folk go about their business.
+> ? Ask an old man what troubles the folk here (1h)
+Two of them will not speak to each other, Etaifae says; Aina frets about it.
+Some ten folk are about the houses; the rest are out working the land.
+> ☻ Talk to Etaifae (1h)
+You speak with Etaifae again.
+Etaifae looks at you: the whole place knows a stranger came in a few days ago.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │ ● Fever in Aifeiguv, asked by Khaeva
+   │     ✓ ask Anug to come and tend the sick of Aifeiguv
+   │     ✓ gather naufa
+   │     ○ wait in Aifeiguv for the healer to come (in Aifeiguv, to the south)
+   │     ○ bring Anug some naufa (here)
+   │     ◌ ask Anug what would ease the fever, once you bring Anug some naufa
+   │     ◌ give the cure to Teavaeb: you do not know yet what it takes. Ask about.
+   │ 
+   │   A feud in Aevaezai: mended.
+   └────────────────────────────────────────────────────────
+
+> ↑ Walk down to the shore (3h 20m)
+You head for the shore to the north.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 42m: you wade across a river.
+After 3h 42m you stop and look about.
+A river runs beside you through the strand.
+> ↓ Walk to Aevaezai (3h 05m)
+You set out for Aevaezai.
+1h 30m: you wade across a stream.
+3h 25m: you wade across a stream.
+3h 25m: you come into open woodland.
+You reach Aevaezai after 3h 25m.
+Aevaezai again.
+You are among trees: open woodland, the ground level underfoot. Dusk comes on. A moon has risen.
+> ↖ Walk down to the shore (1h 48m)
+You walk on toward the shore to the northwest.
+2h: you wade across a stream.
+2h: you come into strand.
+2h on, you stop.
+You are on the strand, the water's edge a few steps off. It is dark now.
+> ↘ Walk to Aevaezai (2h 19m)
+You make for Aevaezai.
+2h 35m: you wade across a stream.
+2h 35m: you come into open woodland.
+You reach Aevaezai after 2h 35m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. Everyone is asleep; only a light or two shows.
+> ☾ Sleep until it is light
+You sleep through 5h of dark.
+The sky pales in the east. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Full day now. Some ten folk are at work; children run between the houses.
+> ? Ask an old woman what troubles the folk here (1h)
+Two of them will not speak to each other, Edaub says; Aina frets about it.
+> ☻ Talk to Edaub (1h)
+You speak with Edaub again.
+Edaub looks at you: the whole place knows a stranger came in yesterday.
+> ? Ask Edaub what would ease the fever (1h)
+Edaub does not know, but Anug of Aevaezai would.
+Fog has come down; you can hardly see.
+> ? Ask Eitheita what troubles the folk here (1h)
+Two of them will not speak to each other, Eitheita says; Aina frets about it.
+> ↑ Walk down to the shore (3h 20m)
+You head for the shore to the north.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 42m: you wade across a river.
+After 3h 42m you stop and look about.
+You are on the strand, the water's edge a few steps off. Rain is falling.
+> ↓ Walk to Aevaezai (3h 05m)
+You set out for Aevaezai.
+1h 30m: you wade across a stream.
+1h 30m: night comes down and you can no longer see the ground. You stop.
+Night falls. A moon is up.
+> ↓ Walk to Aevaezai (1h 43m)
+You make for Aevaezai.
+1h 55m: you wade across a stream.
+1h 55m: you come into open woodland.
+You reach Aevaezai after 1h 55m.
+Aevaezai again.
+A stream runs beside you through the open woodland. The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☾ Sleep until it is light
+You sleep through 7h of dark.
+Dawn comes up, grey, then coloured. The sky has closed over, flat and grey. A few folk go about their business.
+> ? Ask a young woman what would ease the fever (1h)
+A young woman does not know, but Anug of Aevaezai would.
+Full day now. Some ten folk are about the houses; the rest are out working the land.
+> ? Ask Aikha what troubles the folk here (1h)
+Two of them will not speak to each other, Aikha says; Aina frets about it.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ↖ Walk down to the shore (1h 48m)
+You walk on toward the shore to the northwest.
+2h: you wade across a stream.
+2h: you come into strand.
+2h on, you stop.
+The sea is right beside you, beyond the strand.
+> ↘ Walk to Aevaezai (2h 19m)
+You set out for Aevaezai.
+2h 35m: you wade across a stream.
+2h 35m: you come into open woodland.
+You reach Aevaezai after 2h 35m.
+You are back in Aevaezai.
+Trees close round you; the open woodland goes on as far as you can see in it.
+> ↗ Walk on through the woodland (4h 52m)
+You head for the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+3h 47m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now. A moon has risen.
+> ↙ Walk to Aevaezai (3h 31m)
+You make for Aevaezai.
+2h: you wade across a stream.
+2h: you come into strand.
+3h 55m: you wade across a stream.
+3h 55m: you come into open woodland.
+You reach Aevaezai after 3h 55m.
+Aevaezai again.
+A stream runs beside you through the open woodland. Fog has come down; you can hardly see. A few folk go about their business.
+> ? Ask a woman what would ease the fever (1h)
+A woman does not know, but Anug of Aevaezai would.
+A few folk go about their business.
+> ? Ask a man what troubles the folk here (1h)
+Two of them will not speak to each other, Thaubuefe says; Aina frets about it.
+A few folk go about their business.
+> ☻ Talk to a woman (1h)
+A woman looks you over, then gives a name: Eibaib, a farmer of the Ugei house.
+Eibaib looks at you: the whole place knows a stranger came in some days ago.
+> ? Ask Eibaib what would ease the fever (1h)
+Eibaib does not know, but Anug of Aevaezai would.
+Full day now. A few folk go about their business.
+> ☻ Talk to Thaubuefe, the farmer (1h)
+You speak with Thaubuefe again.
+Thaubuefe says someone and Feagai came to blows in Aifeiguv, some days ago.
+> ? Ask Thaubuefe what would ease the fever (1h)
+Thaubuefe does not know, but Anug of Aevaezai would.
+Cloud comes across the sky. Some ten folk are at work; children run between the houses.
+> ↗ Walk on through the woodland (4h 52m)
+You walk on toward the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+After 5h 25m you stop and look about.
+You are among trees: open woodland, the ground gently rolling underfoot.
+> ↙ Walk to Aevaezai (4h 58m)
+You set out for Aevaezai.
+3h 37m: you wade across a stream.
+3h 37m: you come into strand.
+3h 37m: night comes down and you can no longer see the ground. You stop.
+The sea is right beside you, beyond the strand. Night falls. A moon is up.
+> ↓ Walk to Aevaezai (1h 43m)
+You make for Aevaezai.
+1h 55m: you wade across a stream.
+1h 55m: you come into open woodland.
+You reach Aevaezai after 1h 55m.
+You are back in Aevaezai.
+Trees close round you; the open woodland goes on as far as you can see in it. Everyone is asleep; only a light or two shows.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ☾ Sleep until it is light
+You sleep through 5h of dark.
+The sky pales in the east. The sky is clear. A few folk go about their business.
+> ? Ask a young man what would ease the fever (1h)
+A young man does not know, but Anug of Aevaezai would.
+Full day now.
+> ☻ Talk to Eithaeb, the farmer (1h)
+You speak with Eithaeb again.
+Eithaeb looks at you: the whole place knows a stranger came in yesterday.
+> ? Ask Eithaeb what troubles the folk here (1h)
+Two of them will not speak to each other, Eithaeb says; Aina frets about it.
+Some ten folk are about the houses; the rest are out working the land.
+> ↙ Walk on through the woodland (4h 06m)
+You head for the woodland to the southwest.
+4h 33m on, you stop.
+Clouds drift over.
+> ↗ Walk to Aevaezai (4h 20m)
+You set out for Aevaezai.
+4h 49m: you wade across a stream.
+You reach Aevaezai after 4h 49m.
+Aevaezai again.
+You are among trees: open woodland, the ground level underfoot. It is dark now. A moon has risen. The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ☾ Sleep until it is light
+You sleep through 6h of dark.
+Full day now. A few folk go about their business.
+> ? Ask a young woman what would ease the fever (1h)
+A young woman does not know, but Anug of Aevaezai would.
+Some ten folk are at work; children run between the houses.
+> ☻ Talk to Aina, the crafter (1h)
+You speak with Aina again.
+Aina looks at you: the whole place knows a stranger came in a few days ago.
+> ? Ask Aina what troubles the folk here (1h)
+Aina tells you what is wrong, then waves it away: nothing anyone could do now.
+> ↗ Walk on through the woodland (4h 52m)
+You walk on toward the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+After 5h 25m you stop and look about.
+Trees close round you; the open woodland goes on as far as you can see in it.
+> ↙ Walk to Aevaezai (4h 58m)
+You make for Aevaezai.
+1h 37m: the light is gone. You will not find your way in the dark; you stop.
+The sea is right beside you, beyond the open woodland. Night falls. Fog has come down; you can hardly see. A moon is up.
+> ↙ Walk to Aevaezai (3h 31m)
+You set out for Aevaezai.
+2h: you wade across a stream.
+2h: you come into strand.
+3h 55m: you wade across a stream.
+3h 55m: you come into open woodland.
+You reach Aevaezai after 3h 55m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 5h of dark.
+Dawn comes up, grey, then coloured. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Full day now. Some ten folk are about the houses; the rest are out working the land.
+> ↑ Walk down to the shore (3h 20m)
+You head for the shore to the north.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 42m: you wade across a river.
+3h 42m on, you stop.
+A river runs beside you through the strand. The sky has closed over, flat and grey.
+> ↓ Walk to Aevaezai (3h 05m)
+You make for Aevaezai.
+1h 30m: you wade across a stream.
+3h 25m: you wade across a stream.
+3h 25m: you come into open woodland.
+You reach Aevaezai after 3h 25m.
+Aevaezai again.
+You are among trees: open woodland, the ground flat underfoot.
+> ↖ Walk down to the shore (1h 48m)
+You walk on toward the shore to the northwest.
+2h: you wade across a stream.
+2h: you come into strand.
+After 2h you stop and look about.
+A stream runs beside you through the strand. It is dark now. A moon has risen.
+> ↘ Walk to Aevaezai (2h 19m)
+You set out for Aevaezai.
+2h 35m: you wade across a stream.
+2h 35m: you come into open woodland.
+You reach Aevaezai after 2h 35m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. Everyone is asleep; only a light or two shows.
+> ☾ Sleep until it is light
+You sleep through 6h of dark.
+The sky pales in the east. A few folk go about their business.
+> ? Ask a woman what would ease the fever (1h)
+A woman does not know, but Anug of Aevaezai would.
+Full day now.
+> ? Ask a young woman what would ease the fever (1h)
+A young woman does not know, but Anug of Aevaezai would.
+Some ten folk are about the houses; the rest are out working the land.
+> ☻ Talk to a man (1h)
+You go up to a man. Atuv of the house of Aiweg, they say; a crafter.
+A beast came out of the wild in Eiteb some days ago, Atuv says: an efav took Aeve.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ? Ask Aiteivai what troubles the folk here (1h)
+Two of them will not speak to each other, Aiteivai says; Aina frets about it.
+> ↖ Walk down to the shore (1h 48m)
+You head for the shore to the northwest.
+2h: you wade across a stream.
+2h: you come into strand.
+2h on, you stop.
+A stream runs beside you through the strand.
+> ↘ Walk to Aevaezai (2h 19m)
+You make for Aevaezai.
+2h 35m: you wade across a stream.
+2h 35m: you come into open woodland.
+You reach Aevaezai after 2h 35m.
+Aevaezai again.
+Trees close round you; the open woodland goes on as far as you can see in it. The light goes long and low: dusk. The clouds break up; the sky is clear. A moon is up.
+> ↖ Walk down to the shore (1h 48m)
+You walk on toward the shore to the northwest.
+2h: you wade across a stream.
+2h: you come into strand.
+After 2h you stop and look about.
+The sea is right beside you, beyond the strand. Night falls.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │ ● Fever in Aifeiguv, asked by Khaeva
+   │     ✓ ask Anug to come and tend the sick of Aifeiguv
+   │     ✓ gather naufa
+   │     ○ wait in Aifeiguv for the healer to come (in Aifeiguv, to the south)
+   │     ○ bring Anug some naufa (in Aevaezai, to the southeast)
+   │     ◌ ask Anug what would ease the fever, once you bring Anug some naufa
+   │     ◌ give the cure to Teavaeb: you do not know yet what it takes. Ask about.
+   │ 
+   │   A feud in Aevaezai: mended.
+   └────────────────────────────────────────────────────────
+
+> ↘ Walk to Aevaezai (2h 19m)
+You set out for Aevaezai.
+2h 35m: you wade across a stream.
+2h 35m: you come into open woodland.
+You reach Aevaezai after 2h 35m.
+You are back in Aevaezai.
+A stream runs beside you through the open woodland. The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☾ Sleep until it is light
+You sleep through 5h of dark.
+Dawn comes up, grey, then coloured. A few folk go about their business.
+> ? Ask Duasha what troubles the folk here (1h)
+Two of them will not speak to each other, Duasha says; Aina frets about it.
+Full day now. Some ten folk are at work; children run between the houses.
+> ↗ Walk on through the woodland (4h 52m)
+You head for the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+5h 25m on, you stop.
+You are among trees: open woodland, the ground gently rolling underfoot. Cloud comes across the sky.
+> ↙ Walk to Aevaezai (4h 58m)
+You make for Aevaezai.
+3h 37m: you wade across a stream.
+3h 37m: you come into strand.
+5h 32m: you wade across a stream.
+5h 32m: you come into open woodland.
+You reach Aevaezai after 5h 32m.
+Aevaezai again.
+Trees close round you; the open woodland goes on as far as you can see in it. It is dark now. A moon has risen. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+Everyone is asleep; only a light or two shows.
+> ☾ Sleep until it is light
+You sleep through 6h of dark.
+The sky pales in the east. Fog has come down; you can hardly see. A few folk go about their business.
+> ? Ask Aethafae what troubles the folk here (1h)
+Two of them will not speak to each other, Aethafae says; Aina frets about it.
+Full day now.
+> ? Ask Ebueb what troubles the folk here (1h)
+Two of them will not speak to each other, Ebueb says; Aina frets about it.
+Some ten folk are at work; children run between the houses.
+> ☻ Talk to Aethafae (1h)
+You speak with Aethafae again.
+Aethafae looks at you: the whole place knows a stranger came in some days ago.
+> ↖ Walk down to the shore (1h 48m)
+You walk on toward the shore to the northwest.
+2h: you wade across a stream.
+2h: you come into strand.
+After 2h you stop and look about.
+The sea is right beside you, beyond the strand. Clouds drift over.
+> ↘ Walk to Aevaezai (2h 19m)
+You set out for Aevaezai.
+2h 35m: you wade across a stream.
+2h 35m: you come into open woodland.
+You reach Aevaezai after 2h 35m.
+You are back in Aevaezai.
+You are among trees: open woodland, the ground level underfoot.
+> ↗ Walk on through the woodland (4h 52m)
+You head for the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+3h 47m: night comes down and you can no longer see the ground. You stop.
+Night falls. A moon is up.
+> ↙ Walk to Aevaezai (3h 31m)
+You make for Aevaezai.
+2h: you wade across a stream.
+2h: you come into strand.
+3h 55m: you wade across a stream.
+3h 55m: you come into open woodland.
+You reach Aevaezai after 3h 55m.
+Aevaezai again.
+Trees close round you; the open woodland goes on as far as you can see in it. A few folk go about their business.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+A few folk go about their business.
+> ? Ask Eithaeg what troubles the folk here (1h)
+Two of them will not speak to each other, Eithaeg says; Aina frets about it.
+The sky is clear. A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 2h of dark.
+Dawn comes up, grey, then coloured. A few folk go about their business.
+> ? Ask a young man what would ease the fever (1h)
+A young man does not know, but Anug of Aevaezai would.
+Full day now. Some ten folk are about the houses; the rest are out working the land.
+> ⟲ Look around carefully (1h)
+You look about carefully and see nothing you had not seen.
+Nothing has changed.
+> ↗ Walk on through the woodland (4h 52m)
+You walk on toward the woodland to the northeast.
+1h 30m: you wade across a stream.
+1h 30m: you come into strand.
+3h 47m: you come into open woodland.
+5h 25m on, you stop.
+You are among trees: open woodland, the ground gently rolling underfoot.
+> ↙ Walk to Aevaezai (4h 58m)
+You set out for Aevaezai.
+3h 37m: you wade across a stream.
+3h 37m: you come into strand.
+3h 37m: the light is gone. You will not find your way in the dark; you stop.
+You are on the strand, the water's edge a few steps off. It is dark now. A moon has risen.
+> ↓ Walk to Aevaezai (1h 43m)
+You make for Aevaezai.
+1h 55m: you wade across a stream.
+1h 55m: you come into open woodland.
+You reach Aevaezai after 1h 55m.
+You are back in Aevaezai.
+Trees close round you; the open woodland goes on as far as you can see in it. The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☾ Sleep until it is light
+You sleep through 6h of dark.
+The sky pales in the east. A few folk go about their business.
+> ♦ Give Awezai the anuvub (1h)
+You give Awezai the anuvub. They are pleased.
+Full day now. Some ten folk are about the houses; the rest are out working the land.
+> ☻ Ask for Anug (1h)
+Anug is not here: gone to Aifeiguv, they say.
+> ? Ask Aibev what would ease the fever (1h)
+Aibev knows it: unea, boiled, eases a fever. They tell you where it grows.
+That opens a way: gather unea.
+> ✿ Gather the unea shrubs (2h)
+You gather what you can of the unea shrubs.
+The sky has closed over, flat and grey.
+> ↓ Walk to Aifeiguv (8h 30m)
+You set out for Aifeiguv.
+5h 15m: night comes down and you can no longer see the ground. You stop.
+You are among trees: open woodland, the ground rolling underfoot. Night falls. The clouds break up; the sky is clear. A moon is up.
+> ↓ Walk to Aifeiguv (3h 47m)
+You make for Aifeiguv.
+You reach Aifeiguv after 4h 12m.
+Aifeiguv again.
+The fever has gone from Aifeiguv.
+Trees close round you; the open woodland goes on as far as you can see in it. Everyone is asleep; only a light or two shows.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │   A feud in Aevaezai: mended.
+   │   Fever in Aifeiguv: mended.
+   └────────────────────────────────────────────────────────
+
+> ☾ Sleep until it is light
+You sleep through 5h of dark.
+Dawn comes up, grey, then coloured. Cloud comes across the sky. The air is cold. A few folk go about their business.
+> ? Ask a man what troubles the folk here (1h)
+Two of them will not speak to each other, Eikhub says; Ethai frets about it.
+Full day now. The air is cool. A few folk are at work; children run between the houses.
+> ☻ Ask for Ethai (1h)
+Ethai is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Ethai (1h)
+Ethai is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+> ☻ Ask for Ethai (1h)
+Ethai is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+It is dark now. A moon has risen.
+> ☻ Ask for Ethai (1h)
+You ask for Ethai; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ? Ask Ethai what troubles the folk here (1h)
+Ethai says Feagai and Khaeva have been at each other's throats, and it is tearing the place apart. Someone outside it might get them to talk.
+The town sleeps. A dog-like thing barks somewhere, then stops.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │ ● A feud in Aifeiguv, asked by Ethai
+   │     ○ hear Khaeva's side of the quarrel (here)
+   │     ○ find Feagai (here)
+   │     ◌ hear Feagai's side of the quarrel, once you find Feagai
+   │     ◌ ask Aevu to hear Feagai and Khaeva and judge between them, once you hear Feagai's side of the quarrel and hear Khaeva's side of the quarrel
+   │     ◌ ask Feagai to make peace with Khaeva: you do not know yet what it takes. Ask about.
+   │ 
+   │   A feud in Aevaezai: mended.
+   │   Fever in Aifeiguv: mended.
+   └────────────────────────────────────────────────────────
+
+> ☻ Ask for Khaeva (1h)
+Khaeva is asleep; nobody will wake them for a stranger.
+> ☻ Ask for Feagai (1h)
+Feagai is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ☻ Ask for Khaeva (1h)
+You ask for Khaeva; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ★ Ask Khaeva for their side of the quarrel (1h)
+Khaeva tells you their side of it, at length, and none of it kindly.
+Next, you could give aevaib to Khaeva.
+The sky pales in the east. The air is cold. A few folk go about their business.
+> ☻ Talk to Khaeva, the hunter (1h)
+You speak with Khaeva again.
+Khaeva says an ushuzei killed Eigushev in Eraib, some days ago; they will not go out alone now.
+> ♦ Give Khaeva the aevaib (1h)
+You give Khaeva the aevaib. They are pleased.
+Full day now. The air is cool. Some ten folk are at work; children run between the houses.
+> ★ Ask Feagai to make peace with Khaeva [Presence, 60%] (1h)
+[Presence: failure]
+Feagai will not, not now. Perhaps another day.
+> ☻ Talk to a woman (1h)
+A woman looks you over, then gives a name: Feagai, a crafter of the Eigau house.
+Feagai has heard a stranger walked into in Aevaezai some days ago.
+> ★ Ask Feagai for their side of the quarrel (1h)
+Feagai tells you their side of it, at length, and none of it kindly.
+The sky is clear.
+> ☻ Ask for Aevu (1h)
+You ask for Aevu; someone goes to fetch them, and they come.
+> ★ Ask Aevu to hear Feagai and Khaeva and judge between them [Presence, 65%] (1h)
+[Presence: failure]
+Aevu will not, not now. Perhaps another day.
+> ? Ask Aevu what troubles the folk here (1h)
+Aevu says all is well enough here, for now.
+> ★ Ask Aevu to hear Feagai and Khaeva and judge between them [Presence, 65%] (1h)
+[Presence: partial]
+Aevu calls the two of them and hears them both. What is decided, both will keep.
+The two in Aifeiguv speak again.
+A few folk are about the houses; the rest are out working the land.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │   A feud in Aifeiguv: mended.
+   │   A feud in Aevaezai: mended.
+   │   Fever in Aifeiguv: mended.
+   └────────────────────────────────────────────────────────
+
+> ? Ask Feagai what troubles the folk here (1h)
+Two of them will not speak to each other, Feagai says; Ethai frets about it.
+Night falls. A moon is up. A few folk are about the houses; the rest are out working the land.
+> ? Ask an old woman what troubles the folk here (1h)
+Two of them will not speak to each other, Uvaib says; Ethai frets about it.
+A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 8h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over. The air is cold. A few folk go about their business.
+> ? Ask a young man what troubles the folk here (1h)
+Two of them will not speak to each other, Raesharu says; Ethai frets about it.
+Full day now. A few folk go about their business.
+> ? Ask a woman what troubles the folk here (1h)
+Two of them will not speak to each other, Utai says; Ethai frets about it.
+Some ten folk are at work; children run between the houses.
+
+   ┌─ journal (j) ────────────────────────────────────────
+   │ JOURNAL
+   │ 
+   │   A feud in Aifeiguv: mended.
+   │   A feud in Aevaezai: mended.
+   │   Fever in Aifeiguv: mended.
+   └────────────────────────────────────────────────────────
+

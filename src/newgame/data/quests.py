@@ -1,6 +1,7 @@
 """Quests as data: the strategies that answer each trouble, and what each kind of step asks.
 
-A strategy is a list of symbols, after Doran and Parberry: ``<learn F>`` and ``<have I>``
+A strategy is a list of symbols done in order; a tuple of symbols in it can be done in any order
+(each starts from what came before, and what follows waits on all of them). After Doran and Parberry: ``<learn F>`` and ``<have I>``
 are expanded by the story's grammar against what you already know and carry (nothing to do
 if you do), the rest are steps you do yourself: ask, gather, hunt, give, persuade, face,
 lure, show, accuse, await. Roles in a strategy (``sick``, ``donor``, ``cure``...) are cast
@@ -19,15 +20,15 @@ STRATEGIES = {
     },
     "beast": {
         "slay": ("<learn ground beast>", "face beast"),
-        "lure": ("<learn ground beast>", "<have meat prey>", "lure beast"),
+        "lure": (("<learn ground beast>", "<have meat prey>"), "lure beast"),
     },
     "theft": {
         "witness": ("<learn thief>", "accuse thief"),
         "make good": ("<have food loss>", "give food house"),
     },
     "feud": {
-        "between": ("<learn side a>", "<learn side b>", "<have want b>", "give want b", "persuade a peace"),
-        "elder": ("<learn side a>", "<learn side b>", "persuade elder judge"),
+        "between": (("<learn side a>", "<learn side b>", "<have want b>"), "give want b", "persuade a peace"),
+        "elder": (("<learn side a>", "<learn side b>"), "persuade elder judge"),
     },
 }
 

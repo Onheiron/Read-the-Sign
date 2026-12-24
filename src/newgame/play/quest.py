@@ -32,7 +32,7 @@ TOPIC = {
     "look": "what they saw the night of the theft",
     "house": "where the stolen food was carried",
     "named": "what came into their house that night",
-    "side": "their side of the quarrel",
+    "side": "for their side of the quarrel",
 }
 
 
@@ -126,7 +126,7 @@ def reveal(game, qid: str, sids: list[str], src: Source) -> list[str]:
         roles = visible(world, known, s)
         at = s.at if s.at in roles.values() or s.at == q.town or known.get(s.at, "name") else ""
         for attr, value in (("kind", "step"), ("quest", qid), ("verb", s.verb), ("roles", roles), ("at", at),
-                            ("needs", s.needs), ("way", s.way), ("stat", s.stat), ("dc", s.dc), ("hours", s.hours)):
+                            ("needs", shown_needs(known, q, s)), ("way", s.way), ("stat", s.stat), ("dc", s.dc), ("hours", s.hours)):
             known.learn(sid, attr, value, src)
         for eid in roles.values():
             if isinstance(eid, str) and eid.split(":")[0] in ("person", "place", "species", "herd"):
@@ -137,6 +137,12 @@ def reveal(game, qid: str, sids: list[str], src: Source) -> list[str]:
     return new
 
 
+def shown_needs(known, q, s) -> tuple:
+    """What a step waits on as far as you can tell: a favour nobody has asked of you yet is not there."""
+    hidden = {f for f in favours(q) if not known.get(f, "verb")}
+    return tuple(tuple(n for n in alt if n not in hidden) for alt in s.needs)
+
+
 def refresh(game, qid: str) -> None:
     """What you have found out since fills in the steps you knew of."""
     world, known = game.world, game.known
@@ -144,6 +150,9 @@ def refresh(game, qid: str) -> None:
     seen = Source("seen", world.hour)
     for sid in known.get(qid, "steps", ()):
         s = q.steps[sid]
+        needs = shown_needs(known, q, s)
+        if needs != known.get(sid, "needs"):
+            known.learn(sid, "needs", needs, seen)
         roles = visible(world, known, s)
         if roles != known.get(sid, "roles"):
             known.learn(sid, "roles", roles, seen)
@@ -315,7 +324,7 @@ class AskTrouble:
             asked = view.known.get(pid, "asked")
             if asked is not None and view.hour - asked < 24:
                 continue
-            out.append(Choice(("trouble", pid), f"Ask {who(view, pid)} what troubles the folk here (1h)", "folk", 1.0,
+            out.append(Choice(("trouble", pid), f"Ask {name_of(view, pid)} what troubles the folk here (1h)", "folk", 1.0,
                               rank=10 + i, glyph="?"))
         return out
 
@@ -338,7 +347,7 @@ class AskTrouble:
             if tr.giver == pid and tr.key not in taken:
                 return self._give(game, pid, tr)
         for tr in here:
-            if tr.giver != pid:
+            if tr.giver != pid and tr.key not in taken:
                 _learn_name(world, known, tr.giver, said)
                 known.learn(tr.giver, "troubled", tr.kind, said)
                 return [Beat("trouble.elsewhere", {"teller": name_of(game.view(), pid), "kind": tr.kind,
@@ -362,8 +371,8 @@ class AskTrouble:
                 _learn_name(world, known, eid, said)
         if "sick" in tr.roles:
             known.learn(tr.roles["sick"], "sick", True, said)
-        first = [s.id for s in q.steps.values() if s.needs == ((),)] + list(q.ways.values())
-        reveal(game, qid, first, said)
+        reveal(game, qid, list(q.ways.values()), said)
+        reveal(game, qid, knowable(game, q), said)
         return [Beat("quest.given", {"teller": name_of(game.view(), pid), "kind": tr.kind, "key": qid,
                                      **{r: name_of(game.view(), e) for r, e in tr.roles.items()
                                         if r in ("sick", "a", "b", "beast", "victim")}})]
@@ -446,7 +455,7 @@ class Ask:
                     if not self._worth(view, qid, pid, fact):
                         continue
                     sid = _step_for(view, "ask", person=pid, fact=fact)
-                    if sid and _refused(view, sid):
+                    if sid and (_refused(view, sid) or not known_ready(view, sid)):
                         continue
                     label = TOPIC[fact]
                     if fact == "ground" and k.get(qid, "beast"):
@@ -508,6 +517,9 @@ class Ask:
             if other:
                 beat.about["other"] = name_of(game.view(), other)
                 beat.about["place"] = name_of(game.view(), world.store.get(other, "town"))
+                theirs = [st.id for st in q.steps.values() if st.verb in ("ask", "meet") and st.roles["person"] == other
+                          and st.id not in favours(q) and (st.verb == "meet" or st.roles["fact"] == fact)]
+                reveal(game, qid, theirs, said)
             return [beat]
         lore.teach(world, known, q, pid, fact, value)
         known.learn(qid, f"heard:{fact}", pid, said)
@@ -846,24 +858,19 @@ def update(game) -> list[Beat]:
         if q.status != "open":
             continue
         refresh(game, qid)
-        opened = []
-        for sid in known.get(qid, "steps", ()):
-            s = q.steps[sid]
-            if known.get(sid, "done"):
-                continue
-            if s.verb == "await" and here != q.town:
-                continue
-            if step_done(world, known, q, s):
-                known.learn(sid, "done", world.hour, seen)
-                beats.append(Beat("step.done", {"verb": s.verb, "key": sid}))
-                nxt = [o.id for o in q.steps.values() if any(sid in alt for alt in o.needs)]
-                opened += reveal(game, qid, nxt, Source("seen", world.hour))
+        opened = reveal(game, qid, knowable(game, q), seen)
+        while True:
+            fresh = _check(game, q, here, beats) + reveal(game, qid, knowable(game, q), seen)
+            if not fresh:
+                break
+            opened += fresh
+        if opened:
+            said = [words(view, o) for o in opened if not known.get(o, "done")]
+            if said:
+                beats.append(Beat("step.opened", {"what": _or(said[:3]), "key": qid}))
         for sid in q.closed:
             if known.get(sid, "verb") and not known.get(sid, "closed"):
                 known.learn(sid, "closed", True, seen)
-        if opened:
-            said = [words(view, o) for o in opened if not known.get(o, "done")]
-            beats.append(Beat("step.opened", {"what": _or(said[:3]), "key": qid}))
         if here != q.town and q.kind not in ("theft",):
             continue
         status = ""
@@ -880,12 +887,71 @@ def update(game) -> list[Beat]:
     return beats
 
 
+def _and(parts: list[str]) -> str:
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
 def cap(text: str) -> str:
     return text[:1].upper() + text[1:]
 
 
 def _or(parts: list[str]) -> str:
     return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " or " + parts[-1]
+
+
+def favours(q) -> set[str]:
+    """The steps of a favour someone will ask of you: you learn of them when they ask."""
+    out, todo = set(), [s.id for s in q.steps.values() if s.verb == "give" and s.roles.get("favour")]
+    while todo:
+        sid = todo.pop()
+        if sid not in out:
+            out.add(sid)
+            todo += [n for alt in q.steps[sid].needs for n in alt]
+    return out
+
+
+def knowable(game, q) -> list[str]:
+    """Steps you can work out for yourself: what a step you know of waits on, when it is about folk you
+    know by name (hear both sides, find the elder). Who knows a cure, or where food is to spare, you
+    learn only by asking; a favour, only when it is asked of you."""
+    known = game.known
+    hidden = favours(q)
+    out: list[str] = []
+    todo = list(known.get(q.id, "steps", ()))
+    seen = set(todo)
+    while todo:
+        sid = todo.pop()
+        for alt in q.steps[sid].needs:
+            for n in alt:
+                if n in seen or n in hidden:
+                    continue
+                s = q.steps[n]
+                persons = [v for k, v in s.roles.items() if k in ("person", "a", "b") and isinstance(v, str)]
+                if s.verb in ("meet", "ask", "persuade") and persons and all(known.get(p, "name") for p in persons):
+                    seen.add(n)
+                    out.append(n)
+                    todo.append(n)
+    return out
+
+
+def _check(game, q, here: str, beats: list[Beat]) -> list[str]:
+    """Steps done since you last looked; the steps they open, learnt of."""
+    world, known = game.world, game.known
+    qid = q.id
+    seen = Source("seen", world.hour)
+    opened: list[str] = []
+    for sid in known.get(qid, "steps", ()):
+        s = q.steps[sid]
+        if known.get(sid, "done"):
+            continue
+        if s.verb == "await" and here != q.town:
+            continue
+        if step_done(world, known, q, s):
+            known.learn(sid, "done", world.hour, seen)
+            beats.append(Beat("step.done", {"verb": s.verb, "key": sid}))
+            nxt = [o.id for o in q.steps.values() if any(sid in alt for alt in o.needs) and o.id not in favours(q)]
+            opened += reveal(game, qid, nxt, Source("seen", world.hour))
+    return opened
 
 
 def blocked(view: View, qid: str) -> list[tuple[str, list[str]]]:
@@ -897,7 +963,7 @@ def blocked(view: View, qid: str) -> list[tuple[str, list[str]]]:
         if any(all(k.get(n, "done") for n in alt) for alt in needs):
             out.append((sid, []))
             continue
-        best = min(needs, key=lambda alt: sum(not k.get(n, "done") for n in alt))
+        best = min(needs, key=lambda alt: (any(not k.get(n, "verb") for n in alt), sum(not k.get(n, "done") for n in alt)))
         out.append((sid, [n for n in best if not k.get(n, "done")]))
     return out
 

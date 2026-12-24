@@ -307,7 +307,7 @@ class Builder:
         return self.step("give", {"item": want, "to": pid, "favour": True}, self.town_of(pid), got)
 
     def ask(self, pid: str, fact: str, about: object, after: Dnf, **more: object) -> Dnf:
-        first = self.meet(pid, after)
+        first = and_(self.meet(pid, TRUE), after)    # finding them waits on nothing; asking waits on both
         if fact in D.KNOWERS:
             first = self.favour(pid, first)
         return self.step("ask", {"person": pid, "fact": fact, "about": about, **more}, self.town_of(pid), first)
@@ -446,7 +446,7 @@ class Builder:
                 roles["meals"] = round(self.need_meals())
             if what in ("peace", "judge"):
                 roles["a"], roles["b"] = r("a"), r("b")
-            first = self.meet(pid, after) if what != "peace" else after
+            first = and_(self.meet(pid, TRUE), after) if what != "peace" else after
             return self.step("persuade", roles, self.town_of(pid), first, stat, dc)
         if verb == "await":
             what = args[0]
@@ -473,28 +473,33 @@ class Builder:
             return self.step("accuse", {"person": r("thief"), "theft": self.trouble.event, "to": town}, town, after)
         raise ValueError(f"no step {verb} {args}")
 
-    def strategy(self, name: str, symbols: tuple[str, ...]) -> None:
+    def symbol(self, sym: str, done: Dnf) -> Dnf:
+        if sym.startswith("<"):
+            verb, *args = sym.strip("<>").split()
+            arg = args[1] if len(args) > 1 else ""
+            if verb == "learn":
+                return self.learn(args[0], arg, done)
+            if verb == "have":
+                return self.have(args[0], arg, done)
+            if verb == "meet":
+                return self.meet(str(self.role(args[0])), done)
+            raise ValueError(sym)
+        verb, *args = sym.split()
+        return self.plain(verb, args, done)
+
+    def strategy(self, name: str, symbols: tuple) -> None:
         self.way = name
         before = dict(self.q.steps)
         cast = dict(self.q.cast)
         try:
             done = TRUE
             for sym in symbols:
-                if sym.startswith("<"):
-                    verb, *args = sym.strip("<>").split()
-                    if verb == "learn":
-                        done = self.learn(args[0], args[1] if len(args) > 1 else "", done)
-                    elif verb == "have":
-                        done = self.have(args[0], args[1] if len(args) > 1 else "", done)
-                    elif verb == "meet":
-                        done = self.meet(str(self.role(args[0])), done)
-                    else:
-                        raise ValueError(sym)
+                if isinstance(sym, tuple):
+                    done = and_(*(self.symbol(s, done) for s in sym))
                 else:
-                    verb, *args = sym.split()
-                    done = self.plain(verb, args, done)
+                    done = self.symbol(sym, done)
                 if not done:
-                    raise CastFailed(sym)
+                    raise CastFailed(str(sym))
             if done == TRUE or len(done) != 1 or len(done[0]) != 1:
                 raise CastFailed("a way must end in one step")
             self.q.ways[name] = done[0][0]

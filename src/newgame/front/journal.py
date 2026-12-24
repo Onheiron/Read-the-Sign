@@ -42,9 +42,12 @@ def render(view: View) -> list[str]:
             (later if wait else now).append((sid, wait))
         for sid, _ in now:
             out.append(f"    ○ {Q.words(view, sid)}{_where(view, sid)}")
-        for sid, wait in later:
-            first = "; ".join(Q.words(view, w) for w in wait[:2])
-            out.append(f"    ◌ {Q.words(view, sid)}, once you {first}")
+        for sid, wait in reversed(later):
+            told = [w for w in wait if k.get(w, "verb")]
+            if len(told) < len(wait):
+                out.append(f"    ◌ {Q.words(view, sid)}: you do not know yet what it takes. Ask about.")
+            else:
+                out.append(f"    ◌ {Q.words(view, sid)}, once you {Q._and([Q.words(view, w) for w in told[:3]])}")
         if not now and not later:
             out.append("    Nothing you know of is left to try.")
         out.append("")
@@ -62,7 +65,10 @@ def _where(view: View, sid: str) -> str:
         spot = f"spot:{r.get(key)}"
         if r.get(key) and k.knows(spot, "x"):
             return f" ({_bearing(view, k.get(spot, 'x'), k.get(spot, 'y'))})"
-    town = k.get(r["person"], "town") if r.get("person") else at if at.startswith("place:") else ""
+    if k.get(sid, "verb") == "await":
+        town = r.get("to", "")
+    else:
+        town = k.get(r["person"], "town") if r.get("person") else at if at.startswith("place:") else ""
     if not town or not k.knows(town, "x"):
         return ""
     if (k.get(town, "x"), k.get(town, "y")) == view.here:
