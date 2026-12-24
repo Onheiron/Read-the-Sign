@@ -12,7 +12,7 @@ from .core.events import Event, effect
 from .core.rng import stream
 from .core.store import Store
 from .gen import biomes as B
-from .gen import folk, life, places, tongue
+from .gen import folk, history, life, peoples, places, tongue
 from .gen import land as landgen
 from .gen.cosmos import Planet, Sky, make_planet, sky_at
 from .gen.land import Land
@@ -29,9 +29,10 @@ class World:
     land: Land
     store: Store
     life: Life
-    namer: tongue.Namer
+    namer: tongue.Namer   # the tongue the land's things are named in (the first people's)
     start: float          # the planet's hour count at the landing
     hour: float = 0.0     # hours since the landing
+    namers: dict = field(default_factory=dict)    # people -> its namer (towns, persons, things in its tongue)
     sim: Any = None       # the living site (sim.engine.Sim), made last
     deeds: list = field(default_factory=list)     # what you did, as Events (the story reads them)
     quests: dict = field(default_factory=dict)    # quest id -> story.quest.Quest, once given
@@ -78,11 +79,15 @@ def build(seed: int) -> World:
     places.find(seed, land, store)
     name = tongue.Namer(tongue.make(seed, "people:0"), stream(seed, "names"))
     alive = life.build(seed, land, store, planet.star, name)
-    folk.build(seed, land, store, name)
+    spots = history.sites(seed, land, folk.score(land))
+    ids, namers = peoples.make_peoples(seed, store, history.peoples_for(seed, spots), name.used)
+    past = history.build(seed, land, store, ids, namers, spots)
+    town_ids = folk.build(seed, land, store, namers, past)
+    history.write(seed, land, store, past, town_ids)
     x, y = _landing(seed, land, store)
     store.put("you", kind="body", x=x, y=y)
     start = (rng.uniform(0, planet.year_days) // 1 + 0.3) * planet.day_hours
-    world = World(seed, planet, latitude, shape, land, store, alive, name, start)
+    world = World(seed, planet, latitude, shape, land, store, alive, name, start, namers=namers)
     world.sim = Sim(world)
     return world
 

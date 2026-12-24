@@ -24,7 +24,7 @@ ARROWS = ("↑", "↗", "→", "↘", "↓", "↙", "←", "↖")
 DIRS = ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))
 PLACE_LABEL = {
     "peak": "the peak", "lake": "the lake", "spring": "the spring", "fork": "where the rivers meet",
-    "mouth": "the river mouth", "falls": "the falls", "cave": "the cave",
+    "mouth": "the river mouth", "falls": "the falls", "cave": "the cave", "ruin": "the ruins", "stone": "the standing stone",
 }
 MAX_PLACES = 5
 MAX_STEPS = 60
@@ -44,6 +44,8 @@ def place_name(view: View, eid: str) -> str:
         if k.get(eid, "type") == "herd":
             return f"where the {k.get(k.get(of, 'species'), 'name')} bed down"
         return f"where the {k.get(of, 'name')} grows"
+    if k.get(eid, "type") == "ruin" and k.get(eid, "name"):
+        return f"the ruins of {k.get(eid, 'name')}"
     name = PLACE_LABEL[k.get(eid, "type")]
     if k.get(eid, "size") == "great" and k.get(eid, "type") in ("peak", "lake", "falls"):
         name = name.replace("the ", "the great ")
@@ -213,7 +215,9 @@ class Walk:
             known.learn(town, "visited", True, known.when(town, "name"))
         elif arrived and kind == "to":
             beats.append(Beat("at", {"key": goal_place, "type": known.get(goal_place, "type"),
-                                     "size": known.get(goal_place, "size", "middling")}))
+                                     "size": known.get(goal_place, "size", "middling"),
+                                     "fate": str(known.get(goal_place, "fate") or ""),
+                                     "look": str(known.get(goal_place, "look") or "")}))
         return beats
 
 

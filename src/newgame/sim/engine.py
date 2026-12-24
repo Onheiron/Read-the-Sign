@@ -90,6 +90,12 @@ class Sim:
         self.trade = np.array([T[st.get(p, "trade")] for p in self.ids], np.int8)
         self.house = np.array([self.house_of[st.get(p, "house")] for p in self.ids], np.int32)
         self.home = np.array([self.town_of[st.get(p, "town")] for p in self.ids], np.int32)
+        self.peoples = [p for p in st.of_kind("people") if not st.get(p, "gone")]
+        self.folk = np.array([self.peoples.index(st.get(p, "people")) for p in self.ids], np.int8)
+        k = len(self.peoples)
+        self.feel = np.array([[st.get(a, f"feels:{b}", 0.0) if a != b else 1.0 for b in self.peoples]
+                              for a in self.peoples]).reshape(k, k)
+        self.mixed = [len(set(self.folk[self.home == t].tolist())) > 1 for t in range(len(self.towns))]
         self.at = self.home.copy()
         self.hunger = g.uniform(0, 40, n)
         self.fatigue = g.uniform(0, 40, n)
@@ -478,6 +484,7 @@ class Sim:
         self.row[pid] = len(self.ids)
         self.ids.append(pid)
         for name, value in (("alive", True), ("age", 0.0), ("trade", T["child"]), ("house", self.house[like]),
+                            ("folk", self.folk[like]),
                             ("home", self.home[like]), ("at", self.at[like]), ("hunger", 20.0), ("fatigue", 0.0),
                             ("health", 100.0), ("fever", 0.0), ("immune", 24.0 * 60), ("kind", self.np.beta(4, 3)),
                             ("chatty", self.np.beta(3, 3)), ("doing", HOME), ("last_meal", self.hour)):
@@ -587,6 +594,16 @@ class Sim:
             for x, y in ((a, b), (b, a)):
                 self.opinion[x][self.ids[y]] = self.opinion[x].get(self.ids[y], 0) - 20
             self.event("quarrel", self.ids[a], whom=self.ids[b], town=t, witnesses=[a, b] + self._present(t, 4))
+        if self.mixed[t] and len(rows) >= 2:
+            # where two peoples live side by side, an old wrong between them flares up now and then
+            a, b = self.r.sample(rows, 2)
+            fa, fb = self.folk[a], self.folk[b]
+            bad = min(self.feel[fa, fb], self.feel[fb, fa])
+            if fa != fb and bad < -0.5 and self.r.random() < 0.05 * -bad:
+                for x, y in ((a, b), (b, a)):
+                    self.opinion[x][self.ids[y]] = self.opinion[x].get(self.ids[y], 0) - 25
+                self.event("quarrel", self.ids[a], whom=self.ids[b], town=t, cause="old wrong",
+                           witnesses=[a, b] + self._present(t, 4))
 
     def _forget(self) -> None:
         old = self.hour - R.FORGET_DAYS * 24
@@ -699,7 +716,8 @@ class Sim:
         st = self.world.store
         years = self.age[i] / YEAR_H
         age = "child" if years < F.GROWN else "young" if years < 30 else "old" if years >= 60 else "grown"
-        seen = {"sex": st.get(self.ids[i], "sex"), "age": age, "doing": DOING[self.doing[i]]}
+        seen = {"sex": st.get(self.ids[i], "sex"), "age": age, "doing": DOING[self.doing[i]],
+                "people": self.peoples[self.folk[i]]}
         if self.doing[i] == CRAFT:
             seen["trade"] = TRADES[self.trade[i]]
         return seen
@@ -751,8 +769,9 @@ def _born(world, event: Event) -> None:
     mother = event.actor
     m = sim.row[mother]
     house = st.get(mother, "house")
-    child = st.new("person", name=world.namer(), sex=sim.r.choice("fm"), age=0, house=house, town=st.get(mother, "town"),
-                   mother=mother, father=st.get(mother, "spouse"), trade="child")
+    people = st.get(mother, "people")
+    child = st.new("person", name=world.namers[people](), sex=sim.r.choice("fm"), age=0, house=house,
+                   town=st.get(mother, "town"), mother=mother, father=st.get(mother, "spouse"), trade="child", people=people)
     st.set(house, "members", (*st.get(house, "members", ()), child))
     event.roles["whom"] = child
     sim.add(child, m)

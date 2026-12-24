@@ -136,7 +136,7 @@ def place(view: View, eid: str) -> Moment:
     d = math.hypot(px - x, py - y)
     w = "close by" if d < 1 else where([sector(x, y, px, py)])
     return "place", {"type": k.get(eid, "type"), "size": k.get(eid, "size", "middling"), "where": w, "band": band(d),
-                     "key": eid}
+                     "fate": str(k.get(eid, "fate") or ""), "look": str(k.get(eid, "look") or ""), "key": eid}
 
 
 def outline_only(detail: int) -> bool:

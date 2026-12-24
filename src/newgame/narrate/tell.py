@@ -14,6 +14,7 @@ from .rules import Narrator
 PLACE_NOUN = {
     "peak": "a peak", "lake": "a lake", "spring": "a spring", "fork": "a meeting of rivers",
     "mouth": "a river mouth", "falls": "a waterfall", "cave": "a cave mouth", "village": "a village", "town": "a town",
+    "ruin": "ruins", "stone": "a standing stone",
 }
 
 

@@ -54,7 +54,7 @@ rules(
     ({"close": "yes"}, ("A #size# passes close by, running #course#.",)),
 )
 
-concept("place", "type", "size", "where", "band", "drop")
+concept("place", "type", "size", "where", "band", "drop", "fate", "look")
 rules(
     "place",
     ({}, "#where.cap# there is something worth a look."),
@@ -70,6 +70,14 @@ rules(
     ({"type": "cave"}, ("There is a cave mouth in the slope #where#, dark and cold.",)),
     ({"type": "village"}, ("#where.cap#, roofs: a village, smoke going up from it.", "A village lies #where#.")),
     ({"type": "town"}, ("#where.cap# there is a town, many roofs close together.",)),
+    ({"type": "ruin"}, ("#where.cap# stand walls with no roofs: a ruin.",)),
+    ({"type": "ruin", "fate": "burned"}, ("#where.cap#, blackened walls without roofs: a town that burned.",
+                                          "#where.cap# there are the black shells of houses, long burned out.")),
+    ({"type": "ruin", "fate": "left"}, ("#where.cap#, walls stand empty in the weeds: a town nobody lives in now.",
+                                        "#where.cap# there are houses with their roofs fallen in and no smoke over them.")),
+    ({"type": "ruin", "fate": "old"}, ("#where.cap# there are ruins of a kind you have not seen elsewhere: #look#.",
+                                       "#where.cap#, something old: #look#.")),
+    ({"type": "stone"}, ("#where.cap# a standing stone rises alone.", "A standing stone stands #where#, taller than a man.")),
 )
 
 concept("sky", "what", "value", "period", "weather")
@@ -92,7 +100,7 @@ rules(
     ({"what": "moons", "value": "up"}, ("A moon is up.", "A moon has risen.")),
 )
 
-concept("at", "type", "size", "drop")
+concept("at", "type", "size", "drop", "fate", "look")
 rules(
     "at",
     ({}, "You are there."),
@@ -106,6 +114,51 @@ rules(
     ({"type": "mouth"}, ("You stand where the river spreads out into the sea, fresh water and salt meeting.",)),
     ({"type": "falls"}, ("You stand by the falls. The water drops past you and the noise fills everything.",)),
     ({"type": "cave"}, ("You stand at the cave mouth. Cold air breathes out of the dark.",)),
+    ({"type": "ruin"}, ("You walk among the fallen houses.",)),
+    ({"type": "ruin", "fate": "burned"}, ("You walk among the burned houses. The walls are black to the height of a man and grass grows in the hearths.",
+                                          "Charred beams lie where the roofs fell. Whatever happened here, it happened by fire.")),
+    ({"type": "ruin", "fate": "left"}, ("You walk the empty lanes. The roofs have fallen in; the doors stand open on nothing.",
+                                        "Nobody has lived here for a long time. There is no mark of fire: they simply went.")),
+    ({"type": "ruin", "fate": "old"}, ("You stand among the ruins of whoever was here before: #look#. Nothing in it is like what folk build here now.",)),
+    ({"type": "stone"}, ("You stand at the foot of the stone. Its face is cut with rows of marks, worn but clear.",
+                         "The stone is taller than you; someone set it here on purpose and cut words into it.")),
+)
+
+concept("search", "name", "maker", "relic", "fate")
+rules(
+    "search",
+    ({}, ("You turn over the rubble and find #name#.", "Among the fallen stones you find #name#.")),
+    ({"maker": lambda v: bool(v)}, ("You turn over the rubble and find #name#, of the kind the #maker# make.",
+                                    "Among the fallen stones you find #name#: #maker# work, by the look of it.")),
+    ({"relic": "yes"}, ("Under the fallen stones, wrapped in what was once cloth, lies #name#. This was no common thing: someone made it with great care, and others kept it.",)),
+)
+concept("search.none", "fate")
+rules("search.none", ({}, ("You search a long while and find nothing more.", "There is nothing more here that you can find.")))
+
+concept("people.first", "name", "build", "skin", "feature", "dress", "homes")
+rules(
+    "people.first",
+    ({}, ("The folk here are #build#. They have #skin# and #feature#. They wear #dress# and live in #homes#. They call themselves the #name#.",
+          "They call themselves the #name#: #build#, with #skin# and #feature#. They go in #dress#; their homes are #homes#.")),
+)
+concept("people.again", "name")
+rules("people.again", ({}, ("The folk here are #name# too.", "#name# live here, as in the other town.")))
+concept("people.among", "name", "build", "skin", "known")
+rules(
+    "people.among",
+    ({}, ("Not everyone here is of one people: some are #build#, and have #skin#.",)),
+    ({"known": "yes"}, ("Some of the folk here are #name#.", "There are #name# living here too, among the others.")),
+)
+concept("craft", "craft", "name")
+rules(
+    "craft",
+    ({}, ("You see what their hands make.",)),
+    ({"craft": "pottery"}, ("Kilns smoke between the houses; pots are drying in rows. They are potters.",)),
+    ({"craft": "weaving"}, ("Looms stand in the doorways and bright cloth hangs to dry: they weave.",)),
+    ({"craft": "woodcarving"}, ("Every doorpost is carved, faces and beasts one over another: they work wood.",)),
+    ({"craft": "stonework"}, ("The walls are of cut stone, fitted close; you hear chisels: they work stone.",)),
+    ({"craft": "boat-building"}, ("Hulls lie keel-up on trestles: they build boats.",)),
+    ({"craft": "leatherwork"}, ("Hides are stretched on frames everywhere: they work leather.",)),
 )
 
 concept("unchanged")

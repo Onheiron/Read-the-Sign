@@ -1,9 +1,10 @@
-"""The folk of a site: where they built, the roads between, their houses, their names and trades.
+"""The folk of a site: the towns the history left standing, the roads between, houses, names, trades.
 
-Towns stand on good dry land by fresh water, far enough apart to farm round each. Roads
-are the quickest ways between neighbours, laid on the land. Each town is a place entity
-(type village or town) and holds houses; a house is a family: a couple, their children,
-sometimes an old parent. Every person is an entity with a name, an age, kin and a trade.
+Which towns stand, whose they are and who else lives in them comes from the past
+(gen.history). Roads are the quickest ways between neighbours, laid on the land. Each town is
+a place entity (type village or town) and holds houses; a house is a family of one people: a
+couple, their children, sometimes an old parent, named in their own tongue. Every person is
+an entity with a name, an age, kin, a people and a trade.
 """
 
 from __future__ import annotations
@@ -22,11 +23,10 @@ from . import biomes as B
 from .land import NEIGHBOURS, Land
 from .tongue import Namer
 
-GAP = 10            # tiles between towns at least
-MAX_TOWNS = 8
 
 
-def _score(land: Land) -> np.ndarray:
+def score(land: Land) -> np.ndarray:
+    """How good each tile is to build a town on (-1e9 where none can stand)."""
     fert = np.array([D.FERTILE.get(b.name, 0.0) for b in B.BIOMES])[land.biome]
     pad = np.pad(fert, 2)
     around = sum(pad[2 + dy:2 + dy + land.h, 2 + dx:2 + dx + land.w] for dy in range(-2, 3) for dx in range(-2, 3))
@@ -80,20 +80,6 @@ def _route(land: Land, a: tuple[int, int], b: tuple[int, int]) -> tuple[list[tup
     return None
 
 
-def _towns(seed: int, land: Land) -> list[tuple[int, int, float]]:
-    score = _score(land)
-    rng = stream(seed, "folk", "towns")
-    flat = [(float(score[y, x]) + rng.random() * 6, x, y) for y in range(land.h) for x in range(land.w) if score[y, x] > 0]
-    flat.sort(reverse=True)
-    chosen: list[tuple[int, int, float]] = []
-    for s, x, y in flat:
-        if len(chosen) >= MAX_TOWNS:
-            break
-        if all(max(abs(x - a), abs(y - b)) >= GAP for a, b, _ in chosen):
-            chosen.append((x, y, s))
-    return chosen
-
-
 def _roads(land: Land, towns: list[tuple[int, int, float]]) -> list[tuple[int, int, float]]:
     """Join every town to its nearest neighbours (a spanning tree and a few more), and lay the roads."""
     pairs = sorted((math.dist(a[:2], b[:2]), i, j) for i, a in enumerate(towns) for j, b in enumerate(towns) if i < j)
@@ -124,35 +110,40 @@ def _roads(land: Land, towns: list[tuple[int, int, float]]) -> list[tuple[int, i
     return links
 
 
-def _people(seed: int, store: Store, town: str, pop: int, rng: random.Random, name: Namer, trades: list[str]) -> None:
+def _people(seed: int, store: Store, town: str, pop: int, rng: random.Random, namers: dict[str, Namer],
+            trades: list[str], shares: list[tuple[str, float]]) -> None:
     left = pop
     houses = []
     while left > 0:
-        hid = store.new("house", town=town, name=name(2))
+        people = rng.choices([p for p, _ in shares], weights=[w for _, w in shares])[0]
+        name = namers[people]
+        hid = store.new("house", town=town, name=name(2), people=people)
         houses.append(hid)
         size = min(left, rng.choice((2, 3, 4, 4, 5, 5, 6, 7)))
         left -= size
         members: list[str] = []
         if size == 1 or rng.random() < 0.06:
-            members.append(store.new("person", name=name(), sex=rng.choice("fm"), age=rng.randint(45, 80), house=hid, town=town))
+            members.append(store.new("person", name=name(), sex=rng.choice("fm"), age=rng.randint(45, 80), house=hid, town=town,
+                                     people=people))
             left += size - 1
             store.set(hid, "members", tuple(members))
             continue
         a_age = rng.randint(20, 55)
-        man = store.new("person", name=name(), sex="m", age=a_age + rng.randint(-4, 6), house=hid, town=town)
-        woman = store.new("person", name=name(), sex="f", age=a_age, house=hid, town=town)
+        man = store.new("person", name=name(), sex="m", age=a_age + rng.randint(-4, 6), house=hid, town=town, people=people)
+        woman = store.new("person", name=name(), sex="f", age=a_age, house=hid, town=town, people=people)
         store.set(man, "spouse", woman)
         store.set(woman, "spouse", man)
         members += [man, woman]
         for _ in range(size - 2):
             if a_age > 45 and rng.random() < 0.35:
-                old = store.new("person", name=name(), sex=rng.choice("fm"), age=a_age + rng.randint(22, 30), house=hid, town=town)
+                old = store.new("person", name=name(), sex=rng.choice("fm"), age=a_age + rng.randint(22, 30), house=hid, town=town,
+                                people=people)
                 store.set(rng.choice((man, woman)), "parent", old)
                 members.append(old)
                 continue
             child_age = rng.randint(0, max(0, min(a_age - 17, 30)))
             child = store.new("person", name=name(), sex=rng.choice("fm"), age=child_age, house=hid, town=town,
-                              mother=woman, father=man)
+                              mother=woman, father=man, people=people)
             members.append(child)
         store.set(hid, "members", tuple(members))
     # trades: the eldest hale adult leads, then the trades the land round allows
@@ -160,7 +151,9 @@ def _people(seed: int, store: Store, town: str, pop: int, rng: random.Random, na
     adults = sorted((p for p in folk if store.get(p, "age") >= D.GROWN), key=lambda p: -store.get(p, "age"))
     for p in folk:
         store.set(p, "trade", "child" if store.get(p, "age") < D.GROWN else "")
-    elder = next((p for p in adults if store.get(p, "age") < 78), adults[0] if adults else None)
+    main = shares[0][0]
+    elder = next((p for p in adults if store.get(p, "age") < 78 and store.get(p, "people") == main),
+                 next((p for p in adults if store.get(p, "age") < 78), adults[0] if adults else None))
     if elder:
         store.set(elder, "trade", "elder")
         store.set(town, "elder", elder)
@@ -182,16 +175,18 @@ def _people(seed: int, store: Store, town: str, pop: int, rng: random.Random, na
     store.set(town, "houses", tuple(houses))
 
 
-def build(seed: int, land: Land, store: Store, name: Namer) -> None:
+def build(seed: int, land: Land, store: Store, namers: dict[str, Namer], history) -> dict[int, str]:
+    """The towns standing now, peopled; returns each history site's town id."""
     rng = stream(seed, "folk")
-    people = store.new("people", name=name(2))
-    towns = _towns(seed, land)
+    sites = history.living()
+    towns = [(s.x, s.y, s.score) for s in sites]
     links = _roads(land, towns)
     game = any(store.get(s, "diet") in ("grazer", "browser") for s in store.of_kind("species"))
     ids = []
     best = max((s for *_, s in towns), default=1.0)
     for i, (x, y, s) in enumerate(towns):
-        pop = int(np.clip(12 + 95 * (s / best) ** 3 + rng.uniform(-8, 12), 16, 120))
+        site = sites[i]
+        pop = int(np.clip(6 + 60 * (s / best) ** 3 + site.size * 4 + rng.uniform(-8, 12), 16, 110))
         near = land.biome[max(0, y - 3):y + 4, max(0, x - 3):x + 4]
         water = bool((land.water[max(0, y - 2):y + 3, max(0, x - 2):x + 3] > 0).any() or land.river[max(0, y - 1):y + 2, max(0, x - 1):x + 2].any())
         has = {
@@ -200,14 +195,16 @@ def build(seed: int, land: Land, store: Store, name: Namer) -> None:
             "game": game, "water": water, "road": any(i in (a, b) for a, b, _ in links), "": True,
         }
         trades = [t for t, (_, need) in D.TRADES.items() if has[need]]
-        tid = store.new("place", type="town" if pop >= 80 else "village", x=x, y=y, height=round(float(land.height[y, x])),
-                        seen_by=BROAD, size="great" if pop >= 120 else "middling", name=name(), people=people,
-                        hidden=("name", "elder", "houses", "pop", "people"), pop=pop)
+        shares = [(site.people, 1.0 - sum(site.mix.values())), *sorted(site.mix.items())]
+        tid = store.new("place", type="town" if pop >= 75 else "village", x=x, y=y, height=round(float(land.height[y, x])),
+                        seen_by=BROAD, size="great" if pop >= 100 else "middling", name=site.name, people=site.people,
+                        hidden=("name", "elder", "houses", "pop", "people", "founded", "names", "older", "mix"), pop=pop)
         ids.append(tid)
-        _people(seed, store, tid, pop, stream(seed, "folk", "people", i), name, trades)
+        _people(seed, store, tid, pop, stream(seed, "folk", "people", i), namers, trades, shares)
     for a, b, hours in links:
         store.new("road", a=ids[a], b=ids[b], hours=round(hours, 1))
     _wants(seed, store)
+    return {s.i: ids[k] for k, s in enumerate(sites)}
 
 
 def _wants(seed: int, store: Store) -> None:

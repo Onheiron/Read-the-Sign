@@ -47,9 +47,46 @@ def arrive(game, tid: str) -> list[Beat]:
     sim = world.sim
     sim.stranger(sim.town_of[tid])
     game.apply(Event("arrived", hour, "you", {"town": tid}))
-    return [Beat("town", {"name": known.get(tid, "name"), "type": known.get(tid, "type"),
-                          "size": known.get(tid, "size", "middling"), "key": tid,
-                          "first": "no" if known.get(tid, "visited") else "yes"})]
+    beats = [Beat("town", {"name": known.get(tid, "name"), "type": known.get(tid, "type"),
+                           "size": known.get(tid, "size", "middling"), "key": tid,
+                           "first": "no" if known.get(tid, "visited") else "yes"})]
+    return beats + meet_people(game, tid)
+
+
+LOOKS = ("build", "skin", "feature", "dress", "homes", "craft")
+
+
+def meet_people(game, tid: str) -> list[Beat]:
+    """Who the folk of a town are: told their name, seen their looks, their homes, what their hands make."""
+    world, known = game.world, game.known
+    st = world.store
+    hour = world.hour
+    told, seen = Source("told", hour, by="the folk"), Source("seen", hour)
+    pid = st.get(tid, "people")
+    first_visit = not known.get(tid, "visited")
+    known.learn(tid, "people", pid, told)
+    beats = []
+    if not known.get(pid, "name"):
+        known.learn(pid, "name", st.get(pid, "name"), told)
+        for attr in LOOKS:
+            known.learn(pid, attr, st.get(pid, attr), seen)
+        beats.append(Beat("people.first", {a: str(known.get(pid, a)) for a in ("name", *LOOKS)} | {"key": pid}))
+        beats.append(Beat("craft", {"craft": str(known.get(pid, "craft")), "name": str(known.get(pid, "name")),
+                                    "key": f"craft:{pid}"}))
+    elif first_visit:
+        beats.append(Beat("people.again", {"name": str(known.get(pid, "name")), "key": tid}))
+    if first_visit:
+        for other, share in st.get(tid, "mix", ()):
+            if share < 0.1:
+                continue
+            known.learn(tid, "mix", (*known.get(tid, "mix", ()), other), seen)
+            had = bool(known.get(other, "name"))
+            for attr in ("build", "skin"):
+                known.learn(other, attr, st.get(other, attr), seen)
+            beats.append(Beat("people.among", {"name": str(known.get(other, "name") or ""), "known": "yes" if had else "no",
+                                               "build": str(known.get(other, "build")), "skin": str(known.get(other, "skin")),
+                                               "key": f"{tid}:{other}"}))
+    return beats
 
 
 @action
