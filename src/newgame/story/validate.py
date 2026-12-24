@@ -195,9 +195,8 @@ def _knows(world, known: Known, q: Quest, s: Step) -> list[str]:
             out.append("named by someone not of the thief's house")
         if fact != "named" and pid == about:
             out.append("the thief as their own witness")
-    elif fact == "side":
-        if pid not in (q.trouble.roles["a"], q.trouble.roles["b"]):
-            out.append("a side told by someone not in the quarrel")
+    elif fact == "side" and pid not in (q.trouble.roles["a"], q.trouble.roles["b"]):
+        out.append("a side told by someone not in the quarrel")
     return out
 
 
