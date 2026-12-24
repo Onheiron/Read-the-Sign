@@ -5,7 +5,7 @@ The world changes only by Events (``World.apply``); generation makes it from the
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from .core.events import Event, effect
@@ -33,6 +33,8 @@ class World:
     start: float          # the planet's hour count at the landing
     hour: float = 0.0     # hours since the landing
     sim: Any = None       # the living site (sim.engine.Sim), made last
+    deeds: list = field(default_factory=list)     # what you did, as Events (the story reads them)
+    quests: dict = field(default_factory=dict)    # quest id -> story.quest.Quest, once given
 
     def sky(self) -> Sky:
         return sky_at(self.planet, self.latitude, self.hour, self.start)

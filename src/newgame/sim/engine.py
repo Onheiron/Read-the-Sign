@@ -26,17 +26,29 @@ T = {t: i for i, t in enumerate(TRADES)}
 OUTSIDE = np.array([t in ("farmer", "herder", "hunter", "gatherer", "fisher") for t in TRADES])
 WORKS = np.array([t not in ("child", "old") for t in TRADES])
 # Meals an hour of work brings home.
-YIELD = np.array([{"farmer": 0.6, "herder": 0.45, "gatherer": 0.4, "fisher": 0.45}.get(t, 0.0) for t in TRADES])
+YIELD = np.array([{"farmer": 0.27, "herder": 0.2, "gatherer": 0.18, "fisher": 0.2}.get(t, 0.0) for t in TRADES])
 SEASON = {"spring": 0.6, "summer": 1.0, "autumn": 1.6, "winter": 0.1, "": 0.8}
 YEAR_H = 8766.0             # hours in a year of age (folk count years as their kind always has)
 MEAL = 45.0                 # how much hunger a meal takes away
 NEED = 24 * 2.0 / MEAL      # meals a person eats in 24 hours, near enough
-PRE_DAYS = 8                # the site lives this long before the landing
+PRE_DAYS = 20               # the site lives this long before the landing (so it has troubles of its own)
+STARVE = 0.25               # health lost an hour with nothing to eat (some two weeks to die)
 MEAT = {"small": 6, "medium": 18, "large": 40}
 
 # what people are doing
 SLEEP, HOME, WORK, CRAFT, SICK, AWAY, PLAY = range(7)
 DOING = ("asleep", "at home", "at work outside", "at work in the town", "sick abed", "away", "about the town")
+
+
+@dataclass(frozen=True)
+class Trip:
+    """Someone on the road between two towns."""
+    to: int
+    arrive: float       # the hour they get there
+    carry: float        # meals they bring
+    frm: int
+    left: float         # the hour they set out
+    why: str = "trade"  # trade, food (sent for), heal (called to the sick)
 
 
 @dataclass(frozen=True)
@@ -90,8 +102,8 @@ class Sim:
         self.last_meal = np.full(n, -1e9)
         self.beliefs: list[dict[int, Tale]] = [{} for _ in range(n)]
         self.opinion: list[dict[str, float]] = [{} for _ in range(n)]
-        # trips: row -> (to town, hour of arrival, meals carried)
-        self.trips: dict[int, tuple[int, float, float]] = {}
+        self.trips: dict[int, Trip] = {}
+        self.shown: dict[int, tuple[str, float]] = {}   # town -> a herd shown to its hunters, until when
         self.stay: dict[int, float] = {}          # row -> hour a trader means to leave
         nt = len(self.towns)
         pops = np.bincount(self.home, minlength=nt).astype(float)
@@ -192,6 +204,10 @@ class Sim:
                 t = self.at[i]
                 if self.granary[t] >= 1.0:
                     self.granary[t] -= 1.0
+                elif self.r.random() < self.fruit[t].get(self.season, 0.05) * 0.5 + 0.05:
+                    self.hunger[i] = max(0.0, self.hunger[i] - MEAL * 0.5)   # what the wild gives the hungry
+                    self.last_meal[i] = self.hour
+                    continue
                 else:
                     continue
             self.hunger[i] = max(0.0, self.hunger[i] - MEAL)
@@ -208,7 +224,7 @@ class Sim:
         healer[self.at[hl]] = True
         harm = np.where(ill, 0.22 * np.where(frail, 1.5, 1.0) * np.where(healer[self.at], 0.5, 1.0)
                         * np.where(self.hunger > 70, 1.5, 1.0), 0.0)
-        harm += np.where(starving, 1.2, 0.0)
+        harm += np.where(starving, STARVE, 0.0)
         mend = np.where(live & ~ill & (self.hunger < 70), 0.35, 0.0)
         self.health = np.clip(self.health - harm + mend, 0, 100)
         self.fever = np.where(ill, self.fever - 1, self.fever)
@@ -364,19 +380,28 @@ class Sim:
         g = self.np
         hunters = np.nonzero(self.alive & (self.trade == T["hunter"]) & (self.health > 50) & (self.at == self.home))[0]
         for i in hunters:
-            if i in self.trips or g.random() > 0.12:
+            odds = 0.5 if int(self.home[i]) in self.shown and self.hour < self.shown[int(self.home[i])][1] else 0.12
+            if i in self.trips or g.random() > odds:
                 continue
             tid = self.towns[self.home[i]]
             tx, ty = st.get(tid, "x"), st.get(tid, "y")
             game = [h for h in self.herds if st.get(h, "count") > 0
                     and st.get(st.get(h, "species"), "diet") in ("grazer", "browser")
                     and max(abs(st.get(h, "x") - tx), abs(st.get(h, "y") - ty)) <= 8]
-            if not game:
+            shown = self.shown.get(int(self.home[i]))
+            if shown and self.hour < shown[1] and st.get(shown[0], "count") > 0:
+                h = shown[0]
+            elif game:
+                h = game[int(g.integers(len(game)))]
+            else:
                 continue
-            h = game[int(g.integers(len(game)))]
             sid = st.get(h, "species")
             st.set(h, "count", st.get(h, "count") - 1)
-            self.food[self.house[i]] += MEAT[st.get(sid, "size")]
+            meat = MEAT[st.get(sid, "size")]
+            if h == (shown or ("",))[0]:
+                self.granary[self.home[i]] += meat * 0.75     # the hunt was for the town: most goes to the stores
+                meat *= 0.25
+            self.food[self.house[i]] += meat
             self.event("hunted", self.ids[i], whom=sid, town=self.home[i], count=1, witnesses=self._house(i))
 
     # ---------------------------------------------------------------------------------------- folk
@@ -400,7 +425,7 @@ class Sim:
                 seen = g.random() < 0.35
                 head = self.ids[victims[0]] if victims else "someone"
                 self.event("theft", self.ids[i] if seen else "someone", whom=head, town=t, count=round(took),
-                           witnesses=victims[:3])
+                           witnesses=victims[:3], data={"thief": self.ids[i], "house": self.houses[h]})
                 if seen:
                     for v in victims:
                         self.opinion[v][self.ids[i]] = self.opinion[v].get(self.ids[i], 0) - 40
@@ -428,19 +453,24 @@ class Sim:
         if self.granary[here] > pop * NEED * 20:
             carry = min(40.0, self.granary[here] * 0.1)
             self.granary[here] -= carry
-        self.trips[i] = (to, self.hour + hours * 1.1, carry)
+        self.trips[i] = Trip(to, self.hour + hours * 1.1, carry, here, self.hour)
 
     def _arrivals(self) -> None:
-        for i, (to, when, carry) in list(self.trips.items()):
-            if self.hour < when:
+        for i, trip in list(self.trips.items()):
+            if self.hour < trip.arrive:
                 continue
             del self.trips[i]
-            frm = int(self.at[i])
+            to = trip.to
             self.at[i] = to
-            self.granary[to] += carry
+            self.granary[to] += trip.carry
             self.stay[i] = self.hour + 30.0
-            if to != self.home[i]:
-                self.event("trader came", self.ids[i], whom=self.towns[frm], town=to, count=round(carry),
+            if trip.why == "heal":
+                self._tend(i, to)
+            elif trip.why == "food":
+                self.event("sent food", self.ids[i], whom=self.towns[trip.frm], town=to, count=round(trip.carry),
+                           witnesses=self._present(to, 12))
+            elif to != self.home[i]:
+                self.event("trader came", self.ids[i], whom=self.towns[trip.frm], town=to, count=round(trip.carry),
                            witnesses=self._present(to, 8))
 
     def add(self, pid: str, like: int) -> None:
@@ -472,9 +502,9 @@ class Sim:
         return [int(j) for j in np.nonzero((self.house == self.house[i]) & self.alive)[0]]
 
     def event(self, verb: str, who: str, *, whom: str = "", town: int, count: int = 0, cause: str = "",
-              witnesses: list[int] = ()) -> Event:
+              witnesses: list[int] = (), data: dict | None = None) -> Event:
         place = self.towns[town] if town >= 0 else ""
-        e = Event(verb, self.hour, who, {"whom": whom, "town": place}, {"count": count, "cause": cause})
+        e = Event(verb, self.hour, who, {"whom": whom, "town": place}, {"count": count, "cause": cause, **(data or {})})
         root = self.log.add(e)
         fx = EFFECTS.get(f"sim:{verb}")
         if fx:
@@ -569,6 +599,81 @@ class Sim:
         """You walked in: those about the town saw you."""
         self.event("stranger came", "you", town=town, witnesses=self._present(town, 10))
 
+    def gave(self, town: int, meals: float, whom: str = "") -> None:
+        """You put food into a town's stores, or into a house."""
+        if whom and whom.startswith("house:"):
+            self.food[self.house_of[whom]] += meals
+        else:
+            self.granary[town] += meals
+        self.event("gave food", "you", whom=whom or self.towns[town], town=town, count=round(meals),
+                   witnesses=self._present(town, 10))
+
+    def send_food(self, frm: int, to: int, meals: float) -> int:
+        """A town sends a load of food along the road: a trader of theirs, else a grown hand, carries it."""
+        rows = [int(i) for i in np.nonzero(self.alive & (self.home == frm) & (self.at == frm) & (self.health > 50))[0]
+                if i not in self.trips]
+        rows.sort(key=lambda i: (self.trade[i] != T["trader"], self.trade[i] in (T["child"], T["old"], T["elder"])))
+        if not rows:
+            return -1
+        i = rows[0]
+        meals = min(meals, self.granary[frm])
+        self.granary[frm] -= meals
+        hours = next((h for b, h in self.links[frm] if b == to), None) or road_hours(self, frm, to)
+        self.trips[i] = Trip(to, self.hour + hours * 1.1, meals, frm, self.hour, "food")
+        return i
+
+    def call_healer(self, i: int, to: int) -> None:
+        """A healer sets out for a town where the sick need them."""
+        frm = int(self.at[i])
+        hours = next((h for b, h in self.links[frm] if b == to), None) or road_hours(self, frm, to)
+        self.trips[i] = Trip(to, self.hour + hours * 1.1, 0.0, frm, self.hour, "heal")
+
+    def _tend(self, i: int, t: int) -> None:
+        """A healer come to a town tends every sick person in it."""
+        sick = [int(j) for j in np.nonzero(self.alive & (self.at == t) & (self.fever > 0))[0]]
+        for j in sick:
+            self.fever[j] = 0.0
+            self.immune[j] = 24 * 40
+        self.event("healer came", self.ids[i], whom=self.towns[int(self.home[i])], town=t, count=len(sick),
+                   witnesses=self._present(t, 12) + sick)
+
+    def cure(self, rows: list[int], t: int) -> None:
+        """You gave the sick something that breaks the fever."""
+        for j in rows:
+            self.fever[j] = 0.0
+            self.immune[j] = 24 * 40
+        self.event("cured", "you", whom=self.ids[rows[0]] if rows else "", town=t, count=len(rows),
+                   witnesses=rows + self._present(t, 8))
+
+    def show_herd(self, t: int, herd: str, days: float = 12.0) -> None:
+        """You told the hunters of a town where a herd grazes; they hunt it for the town."""
+        self.shown[t] = (herd, self.hour + days * 24)
+        self.event("showed the herd", "you", whom=self.world.store.get(herd, "species"), town=t,
+                   witnesses=self._present(t, 8))
+
+    def reconcile(self, a: str, b: str, t: int, by: str = "you") -> None:
+        ia, ib = self.row[a], self.row[b]
+        self.opinion[ia][b] = max(10.0, self.opinion[ia].get(b, 0))
+        self.opinion[ib][a] = max(10.0, self.opinion[ib].get(a, 0))
+        self.event("made peace", a, whom=b, town=t, cause=by, witnesses=self._house(ia) + self._house(ib) + self._present(t, 6))
+
+    def judge(self, thief: str, theft: Event, t: int) -> None:
+        """The elder heard who stole: what is left is given back, and the town thinks ill of the thief."""
+        i = self.row[thief]
+        h = self.house_of[theft.data["house"]]
+        back = min(self.food[self.house[i]], float(theft.data["count"]))
+        self.food[self.house[i]] -= back
+        self.food[h] += back
+        for j in np.nonzero(self.alive & (self.home == t))[0]:
+            if j != i:
+                self.opinion[j][thief] = self.opinion[j].get(thief, 0) - 25
+        self.event("judged", thief, whom=theft.roles.get("whom", ""), town=t, count=round(back),
+                   witnesses=self._present(t, 14) + self._house(i))
+
+    def granary_days(self, t: int) -> float:
+        pop = int((self.alive & (self.home == t)).sum())
+        return float(self.granary[t] / max(1, pop * NEED))
+
     def present(self, town: int) -> list[int]:
         """Who is about the town now and could be spoken to, in a steady order."""
         rows = [int(i) for i in np.nonzero(self.alive & (self.at == town) & np.isin(self.doing, (HOME, CRAFT, PLAY)))[0]
@@ -615,6 +720,24 @@ class Sim:
                     by[s] = by.get(s, 0.0) + float(area[k])
             out.append({s: min(1.0, v * 2) for s, v in by.items()})
         return out
+
+
+def road_hours(sim: Sim, a: int, b: int) -> float:
+    """Hours along the roads from one town to another (by the fewest hours), or a long way if none joins them."""
+    best = {a: 0.0}
+    todo = [(0.0, a)]
+    while todo:
+        todo.sort()
+        d, t = todo.pop(0)
+        if t == b:
+            return d
+        for n, h in sim.links[t]:
+            if d + h < best.get(n, 1e9):
+                best[n] = d + h
+                todo.append((d + h, n))
+    st = sim.world.store
+    ta, tb = sim.towns[a], sim.towns[b]
+    return 1.8 * max(abs(st.get(ta, "x") - st.get(tb, "x")), abs(st.get(ta, "y") - st.get(tb, "y")))
 
 
 def _few(k: int) -> int:

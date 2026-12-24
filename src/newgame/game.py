@@ -17,15 +17,18 @@ from .core.events import EFFECTS, Event, Log
 from .core.known import Known, Source
 from .core.rng import stream
 from .data import lines as _lines  # noqa: F401  (registers the rules)
+from .data.quests import HEALTH
 from .data.words import NOUN, WORDS
 from .narrate.rules import Narrator, check
 from .narrate.tell import Teller
 from .play import folk as _folk  # noqa: F401  (registers the actions)
+from .play import quest as quests
 from .play import walk as _walk  # noqa: F401
 from .play.body import roll_stats
+from .play.deeds import DEEDS  # noqa: F401  (registers the deeds' effects)
 from .sense.sight import Sight, look
 
-GROUPS = ("folk", "move", "look", "rest")
+GROUPS = ("quest", "folk", "move", "look", "rest")
 
 _problems = check(WORDS)
 if _problems:
@@ -53,6 +56,8 @@ class Game:
                 self.known.learn("lexicon", cls, stream(seed, "lexicon", cls).choice(nouns), Source("self", 0.0))
         for name, value in self.stats.items():
             self.known.learn("you", name, value, Source("seen", 0.0))
+        self.world.store.set("you", "health", HEALTH)
+        self.known.learn("you", "health", HEALTH, Source("seen", 0.0))
         self.teller = Teller(Narrator(WORDS, self.known.told), self._rng)
         sight = self.look()
         landing = Beat("landing", {"star": p.star, "day": str(p.day_hours), "moons": str(len(p.moons)),
@@ -63,7 +68,13 @@ class Game:
     def view(self) -> View:
         return View(self.known, self.world.hour)
 
+    @property
+    def over(self) -> bool:
+        return self.world.store.get("you", "health", HEALTH) <= 0
+
     def choices(self) -> list[Choice]:
+        if self.over:
+            return []
         view = self.view()
         out = [c for a in ACTIONS.values() for c in a.offer(view)]
         return sorted(out, key=lambda c: (GROUPS.index(c.group), c.rank, c.label))
@@ -79,6 +90,9 @@ class Game:
         self.new_plants = []
         self.last_sight = Sight()
         beats = ACTIONS[key[0]].perform(self, choice)
+        beats += quests.update(self)
+        if self.over:
+            beats.append(Beat("fallen", {}))
         arrived = key[:2] == ("walk", "to") and any(b.about.get("arrived") == "yes" for b in beats)
         self.text = self._tell(beats, self.last_sight, here=arrived)
         return self.text
@@ -87,6 +101,11 @@ class Game:
     def apply(self, event: Event) -> None:
         self.log.add(event)
         EFFECTS[event.verb](self.world, event)
+
+    def apply_hours(self, hours: float) -> None:
+        """Time passes where you stand: the world goes on, and you see what changed."""
+        self.apply(Event("passed", self.world.hour, "you", data={"hours": hours}))
+        self.last_sight = self.look()
 
     def look(self, careful: bool = False) -> Sight:
         sight = look(self.world, self.known, self.stats["Perception"], careful)

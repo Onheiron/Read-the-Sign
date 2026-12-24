@@ -65,7 +65,7 @@ class Teller:
                         line += " " + extra
             else:
                 line = self._say(view, beat.concept, a)
-            if line is None:
+            if not line:
                 continue
             (trip if beat.concept.startswith("trip.") else out).append(line)
         if trip:

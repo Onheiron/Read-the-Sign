@@ -101,6 +101,7 @@ def look(world, known: Known, perception: int, careful: bool = False) -> Sight:
     land = world.land
     sight = Sight()
     src = Source("seen", hour)
+    known.learn("you", "hour_seen", hour, src)
     known.learn("you", "x", x, src)
     known.learn("you", "y", y, src)
     for tx, ty, d in line_of_sight(world, x, y, far):
@@ -142,7 +143,7 @@ def look(world, known: Known, perception: int, careful: bool = False) -> Sight:
 
 
 PLANT_LOOKS = ("name", "form", "noun", "layer", "leaf", "colour", "bloom", "bears", "tall")
-BEAST_LOOKS = ("name", "size", "legs", "cover", "feature", "active")
+BEAST_LOOKS = ("name", "size", "legs", "cover", "feature", "active", "diet")
 HERD_AGAIN = 6.0        # hours before a herd you saw is news again
 
 
@@ -158,6 +159,13 @@ def _life(world, known: Known, sight: Sight, in_sight: dict, broad: float, perio
                 for attr in PLANT_LOOKS:
                     known.learn(pid, attr, st.get(pid, attr), src)
                 sight.new_plants.append(pid)
+    here = tuple(life.plants[k] for k in np.nonzero(life.grows[:, y, x])[0])
+    for pid in here:
+        if not known.knows(pid, "name"):
+            for attr in PLANT_LOOKS:
+                known.learn(pid, attr, st.get(pid, attr), src)
+            sight.new_plants.append(pid)
+    known.learn(f"tile:{x},{y}", "plants", here, src)
     for hid in st.of_kind("herd"):
         n = st.get(hid, "count")
         hx, hy = st.get(hid, "x"), st.get(hid, "y")
@@ -190,7 +198,10 @@ def _folk(world, known: Known, sight: Sight, x: int, y: int, src: Source) -> Non
     if known.learn(tid, "busy", counts, src):
         sight.folk = tid
     faces = []
-    for i in sim.present(t)[:FACES]:
+    present = sim.present(t)
+    kept = [sim.row[p] for p in known.get(tid, "faces", ()) if sim.row[p] in present]
+    sought = [i for i in present if hour_since(known, sim.ids[i]) < 3]
+    for i in list(dict.fromkeys(sought + kept + present))[:FACES + len(sought)]:
         pid = sim.ids[i]
         for attr, value in sim.looks(i).items():
             known.learn(pid, attr, value, src)
@@ -199,6 +210,12 @@ def _folk(world, known: Known, sight: Sight, x: int, y: int, src: Source) -> Non
 
 
 FACES = 4
+
+
+def hour_since(known: Known, pid: str) -> float:
+    """Hours since you asked for someone by name (they stay with you a while)."""
+    at = known.get(pid, "sought")
+    return 99.0 if at is None else known.get("you", "hour_seen", 0.0) - at
 
 FEEL = ((-15, "bitter"), (-3, "freezing"), (5, "cold"), (12, "cool"), (20, "mild"), (27, "warm"), (34, "hot"))
 

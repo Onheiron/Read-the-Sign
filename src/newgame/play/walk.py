@@ -17,6 +17,7 @@ from ..gen import biomes as B
 from ..gen.biomes import LAKE_WATER, SEA_WATER
 from .folk import TOWNS, arrive, town_here
 from .hours import guess, span
+from .quest import quest_places
 from .route import FORD, plan, step_hours
 
 ARROWS = ("↑", "↗", "→", "↘", "↓", "↙", "←", "↖")
@@ -38,6 +39,11 @@ def place_name(view: View, eid: str) -> str:
     k = view.known
     if k.get(eid, "type") in TOWNS:
         return str(k.get(eid, "name") or f"the {k.get(eid, 'type')}")
+    if k.get(eid, "kind") == "spot":
+        of = k.get(eid, "of")
+        if k.get(eid, "type") == "herd":
+            return f"where the {k.get(k.get(of, 'species'), 'name')} bed down"
+        return f"where the {k.get(of, 'name')} grows"
     name = PLACE_LABEL[k.get(eid, "type")]
     if k.get(eid, "size") == "great" and k.get(eid, "type") in ("peak", "lake", "falls"):
         name = name.replace("the ", "the great ")
@@ -95,12 +101,15 @@ class Walk:
         x, y = view.here
         out: list[Choice] = []
         places = []
-        for eid in k.of_kind("place"):
+        for eid in k.of_kind("place") + k.of_kind("spot"):
             px, py = k.get(eid, "x"), k.get(eid, "y")
             if px is None or (px, py) == (x, y):
                 continue
             places.append((math.hypot(px - x, py - y), eid, px, py))
-        for _d, eid, px, py in sorted(places)[:MAX_PLACES]:
+        wanted = quest_places(view)
+        places.sort()
+        chosen = places[:MAX_PLACES] + [p for p in places[MAX_PLACES:] if p[1] in wanted]
+        for _d, eid, px, py in chosen:
             found = plan(k, (x, y), (px, py))
             if found is None:
                 continue

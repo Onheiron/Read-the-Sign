@@ -243,6 +243,15 @@ rules(
     ({"verb": "trader came", "here": "no"}, ("#teller# says #who# from #whom# went through #place# #when#, trading.",)),
     ({"verb": "trader came", "here": "no", "fromhere": "yes"}, ("#teller# says #who# went off with goods to #place#; they were there #when#.",)),
     ({"verb": "stranger came"}, ("#teller# has heard a stranger walked into #where# #when#.",)),
+    ({"verb": "gave food"}, ("#teller# says #who# gave food to the stores #where#, #when#.",)),
+    ({"verb": "sent food"}, ("#teller# says #who# came in from #whom# with food for the granary #where#, #when#.",)),
+    ({"verb": "healer came"}, ("#teller# says #who#, a healer from #whom#, came to tend the sick #where#, #when#.",)),
+    ({"verb": "cured"}, ("#teller# says #who# broke the fever of #whom# #where#, #when#, with some plant.",)),
+    ({"verb": "beast slain"}, ("#teller# says #who# killed one of the #whom# #where#, #when#, and the rest went off.",)),
+    ({"verb": "beast driven off"}, ("#teller# says #who# led the #whom# away from #where#, #when#.",)),
+    ({"verb": "judged"}, ("#teller# says #who# was shown to be the thief #where#, #when#, before the elder.",)),
+    ({"verb": "made peace"}, ("#teller# says #who# and #whom# made it up #where#, #when#.",)),
+    ({"verb": "showed the herd"}, ("#teller# says #who# showed the hunters #where# where the #whom# graze.",)),
     ({"verb": "stranger came", "here": "yes"}, ("#teller# looks at you: the whole place knows a stranger came in #when#.",)),
 )
 
@@ -261,3 +270,167 @@ rules("tale.same", ({}, ("#other# told you the same.",)))
 
 concept("linger")
 rules("linger", ({}, ("You stay a while and watch the town.", "You sit by the houses and let the time go by.")))
+
+# ---------------------------------------------------------------------------------------------- quests
+KIND_WORD = {"hunger": "hunger", "fever": "fever", "beast": "beast", "theft": "theft", "feud": "feud"}
+
+concept("trouble.none", "teller")
+rules("trouble.none", ({}, ("#teller.cap# thinks, then shakes their head: nothing is wrong here that they know of.",
+                            "#teller.cap# says all is well enough here, for now.")))
+
+concept("trouble.elsewhere", "teller", "kind", "giver")
+rules(
+    "trouble.elsewhere",
+    ({}, ("#teller.cap# says something is wrong here, but it is not theirs to tell: ask #giver#.",)),
+    ({"kind": "hunger"}, ("The granary is near empty, #teller# says; #giver# would tell you more.",)),
+    ({"kind": "fever"}, ("There is a fever in a house here, #teller# says, lowering their voice; #giver# is nursing them.",)),
+    ({"kind": "beast"}, ("A beast has been coming in from the wild, #teller# says. Ask #giver#: it was theirs it struck.",)),
+    ({"kind": "theft"}, ("Someone was robbed, #teller# says, and nobody saw who. #giver.cap# was the one robbed.",)),
+    ({"kind": "feud"}, ("Two of them will not speak to each other, #teller# says; #giver# frets about it.",)),
+)
+
+concept("trouble.hopeless", "teller", "kind")
+rules("trouble.hopeless", ({}, ("#teller.cap# tells you what is wrong, then waves it away: nothing anyone could do now.",)))
+
+concept("quest.given", "teller", "kind", "sick", "a", "b", "beast", "victim")
+rules(
+    "quest.given",
+    ({}, ("#teller.cap# tells you what is wrong, and asks if you will help.",)),
+    ({"kind": "hunger"}, (("#teller.cap# takes you to the granary: a few sacks in the corner, the rest swept bare. "
+                          "They will not last till the next harvest. Will you help them find food?"),)),
+    ({"kind": "fever"}, (("#teller.cap# says #sick# is down with a fever and getting no better. "
+                         "They have done what they know. If you could find something that would help..."),)),
+    ({"kind": "beast"}, (("#teller.cap# tells you of the #beast# that comes in from the wild. It will be back. "
+                         "Someone has to deal with it."),)),
+    ({"kind": "beast", "victim": lambda v: bool(v)}, (("#teller.cap# shows you where the #beast# struck #victim#. "
+                                                      "It will come back, they say, unless someone stops it."),)),
+    ({"kind": "theft"}, (("#teller.cap# says someone came in the night and took food from their stores, and nobody saw who. "
+                         "Will you find out who, or help them make it good?"),)),
+    ({"kind": "feud"}, (("#teller.cap# says #a# and #b# have been at each other's throats, and it is tearing the place apart. "
+                        "Someone outside it might get them to talk."),)),
+)
+
+concept("seek", "name", "where", "place")
+rules(
+    "seek",
+    ({}, ("You ask for #name#.",)),
+    ({"where": "here"}, ("You ask for #name#; someone goes to fetch them, and they come.",)),
+    ({"where": "out"}, ("#name# is out at work, they tell you; back by dusk.",)),
+    ({"where": "asleep"}, ("#name# is asleep; nobody will wake them for a stranger.",)),
+    ({"where": "away"}, ("#name# is not here: gone to #place#, they say.",)),
+    ({"where": "dead"}, ("They look at you strangely. #name# is dead.",)),
+)
+
+concept("ask.told", "teller", "fact", "what")
+rules(
+    "ask.told",
+    ({}, ("#teller.cap# tells you what they know.",)),
+    ({"fact": "cure"}, ("#teller.cap# knows it: #what#, boiled, eases a fever. They tell you where it grows.",)),
+    ({"fact": "plenty"}, ("#teller.cap# says #what# had a good year; they would have food to spare, if anyone asked.",)),
+    ({"fact": "ground"}, ("#teller.cap# knows where the #what# bed down, and tells you the way.",)),
+    ({"fact": "side"}, ("#teller.cap# tells you their side of it, at length, and none of it kindly.",)),
+    ({"fact": "look"}, ("#teller.cap# saw someone that night, they admit: not their face, but enough to know them again.",)),
+    ({"fact": "house"}, ("#teller.cap# saw food carried into a house that night, and tells you whose.",)),
+    ({"fact": "named"}, ("#teller.cap# looks at the floor a long while, then names them: #what#.",)),
+)
+
+concept("ask.nothing", "teller", "fact", "other", "place")
+rules(
+    "ask.nothing",
+    ({}, ("#teller.cap# does not know.", "#teller.cap# cannot help you there.")),
+    ({"other": lambda v: bool(v)}, ("#teller.cap# does not know, but #other# of #place# would.",)),
+)
+
+concept("ask.favour", "teller", "want", "new")
+rules("ask.favour", ({}, ("#teller.cap# might tell you, they say, if you brought them #want#.",
+                          "#teller.cap# wants something first: #want#. Then they will talk.")))
+
+concept("ask.refused", "teller", "degree")
+rules("ask.refused", ({}, ("#teller.cap# will not speak of it. Not today.",)))
+
+concept("roll", "stat", "degree")
+rules("roll", ({}, ("[#stat#: #degree#]",)))
+
+concept("gather", "name", "noun", "bears")
+rules("gather", ({}, ("You gather what you can of the #name# #noun#.",)))
+concept("gather.none", "name")
+rules("gather.none", ({}, ("There is no #name# here after all.",)))
+
+concept("hunt", "name", "degree")
+rules("hunt", ({}, ("You bring down one of the #name#.",)), ({"degree": "partial"}, ("You bring down one of the #name#, a poor one.",)))
+concept("hunt.gone", "name")
+rules("hunt.gone", ({}, ("The #name# are gone from where you saw them.",)))
+concept("hunt.missed", "name")
+rules("hunt.missed", ({}, ("The #name# get away from you.",)))
+
+concept("hurt", "harm", "left", "by")
+rules("hurt", ({}, ("You are hurt by #by#.",)), ({"left": "low"}, ("You are hurt by #by#, and badly: you cannot take much more.",)))
+
+concept("face", "name", "town")
+rules("face", ({}, ("You stand your ground. It comes at you and you kill it. The rest of the #name# go, far from #town#.",)))
+concept("face.failed", "name")
+rules("face.failed", ({}, ("The #name# is too much for you; you get away from it.",)))
+concept("lure", "name", "town")
+rules("lure", ({}, ("The #name# follow the meat a long way. When you leave them, they are far from #town#.",)))
+concept("lure.failed", "name")
+rules("lure.failed", ({}, ("The #name# will not follow.",)))
+
+concept("gave", "what", "to", "whom")
+rules(
+    "gave",
+    ({}, ("You give it.",)),
+    ({"to": "granary"}, ("You give the food you carry to the granary.",)),
+    ({"to": "house"}, ("You give the robbed house food for what they lost.",)),
+    ({"to": "sick"}, ("You give the #what# to the sick, as you were told. By evening the fever has broken.",)),
+    ({"to": "person"}, ("You give #whom# the #what#. They are pleased.",)),
+)
+
+concept("persuaded", "who", "what")
+rules(
+    "persuaded",
+    ({}, ("#who.cap# agrees.",)),
+    ({"what": "send"}, ("#who.cap# hears you out and agrees: they will send food along the road.",)),
+    ({"what": "come"}, ("#who.cap# gathers their things: they will come.",)),
+    ({"what": "peace"}, ("#who.cap# is quiet a long time, then goes to find the other. You do not hear what they say.",)),
+    ({"what": "judge"}, ("#who.cap# calls the two of them and hears them both. What is decided, both will keep.",)),
+)
+concept("persuade.refused", "who")
+rules("persuade.refused", ({}, ("#who.cap# will not, not now. Perhaps another day.",)))
+concept("persuade.closed", "who")
+rules("persuade.closed", ({}, ("You say the wrong thing. #who.cap# will not hear of it again.",)))
+concept("persuade.early", "who")
+rules("persuade.early", ({}, ("#who.cap# is not ready to hear it yet.",)))
+
+concept("showed", "name")
+rules("showed", ({}, ("You tell the hunters where the #name# graze. They will go out for the town.",)))
+
+concept("accused", "name", "right")
+rules(
+    "accused",
+    ({}, ("You name #name# before the elder.",)),
+    ({"right": "yes"}, ("You name #name# before the elder. They deny it, then cannot. What is left is given back.",)),
+    ({"right": "no"}, ("You name #name# before the elder. It is not so, and everyone knows it soon: you were wrong.",)),
+)
+
+concept("step.done", "verb")
+rules("step.done", ({}, ("",)))
+concept("step.opened", "what")
+rules("step.opened", ({}, ("Now you could #what#.", "That opens a way: #what#.", "Next, you could #what#.")))
+
+concept("quest.ended", "how", "kind", "town")
+rules(
+    "quest.ended",
+    ({}, ("It is over.",)),
+    ({"how": "mended"}, ("It is mended: #town# can breathe again.",)),
+    ({"how": "mended", "kind": "hunger"}, ("The granary of #town# holds enough now to see them through.",)),
+    ({"how": "mended", "kind": "fever"}, ("The fever has gone from #town#.",)),
+    ({"how": "mended", "kind": "beast"}, ("The beast will not trouble #town# again.",)),
+    ({"how": "mended", "kind": "theft"}, ("The theft in #town# is settled.",)),
+    ({"how": "mended", "kind": "feud"}, ("The two in #town# speak again.",)),
+    ({"how": "passed"}, ("What was wrong in #town# has come right, though not by anything you did.",)),
+    ({"how": "lost"}, ("There is nothing more to be done for #town#.",)),
+    ({"how": "lost", "kind": "fever"}, ("You are too late: the sick of #town# has died.",)),
+)
+
+concept("fallen")
+rules("fallen", ({}, ("You fall, and do not get up.",)))

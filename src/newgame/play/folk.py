@@ -7,6 +7,8 @@ the names of those they speak of, are learnt the same way.
 
 from __future__ import annotations
 
+import numpy as np
+
 from ..core.actions import Beat, Choice, View, action
 from ..core.events import Event
 from ..core.known import Source
@@ -80,6 +82,7 @@ class Talk:
             known.learn(pid, attr, st.get(pid, attr), said)
         known.learn(pid, "family", st.get(st.get(pid, "house"), "name"), said)
         known.learn(pid, "met", True, Source("seen", hour))
+        tell_want(world, known, pid, said)
         beats = [Beat("talk", {"who": before, "name": known.get(pid, "name"), "trade": known.get(pid, "trade"),
                                "family": known.get(pid, "family"), "first": "yes" if first else "no", "key": pid})]
         heard_from_them = set(known.get(pid, "told", ()))
@@ -109,6 +112,28 @@ class Talk:
                     known.learn(eid, "town", st.get(eid, "town"), said)
         others = [e for e in known.of_kind("tale") if known.get(e, "root") == tale.root and e != tid]
         return Beat("tale", {"key": tid, "other": others[0] if others else "", "teller": pid})
+
+
+def tell_want(world, known, pid: str, said: Source) -> None:
+    """What they value, said in passing, and where it grows if it is a plant of the land."""
+    st = world.store
+    want = st.get(pid, "want")
+    if not want:
+        return
+    known.learn(pid, "want", want, said)
+    if want == "meat":
+        return
+    for attr in ("name", "noun", "form", "food"):
+        if not known.get(want, attr):
+            known.learn(want, attr, st.get(want, attr), said)
+    life = world.life
+    k = life.plants.index(want)
+    ys, xs = np.nonzero(life.grows[k])
+    if len(xs) and not known.knows(f"spot:{want}", "x"):
+        tx, ty = st.get(st.get(pid, "town"), "x"), st.get(st.get(pid, "town"), "y")
+        j = int(np.argmin(np.hypot(xs - tx, ys - ty)))
+        for attr, value in (("kind", "spot"), ("type", "plant"), ("of", want), ("x", int(xs[j])), ("y", int(ys[j]))):
+            known.learn(f"spot:{want}", attr, value, said)
 
 
 @action

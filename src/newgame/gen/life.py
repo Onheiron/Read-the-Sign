@@ -62,11 +62,30 @@ def _plants(seed: int, land: Land, store: Store, star: str, name: Namer) -> Life
         masks.append(mask)
         weights.append((2.0 if layer == "canopy" else 1.0) + rng.random())
     grows = np.array(masks)
+    _healers(seed, store, ids, grows)
     score = grows * np.array(weights)[:, None, None]
     order = np.argsort(-score, axis=0)[:2]
     top = np.take_along_axis(score, order, axis=0)
     showy = np.where(top > 0, order, -1).transpose(1, 2, 0).astype(np.int16)
     return Life(ids, grows, showy)
+
+
+HEALING_FORMS = ("herb", "moss", "shrub", "reed", "succulent", "grass")
+
+
+def _healers(seed: int, store: Store, ids: list[str], grows: np.ndarray) -> None:
+    """Some plants that are no poison ease a fever; at least two, of those that grow here at all."""
+    rng = stream(seed, "life", "heals")
+    can = [i for i, p in enumerate(ids) if store.get(p, "form") in HEALING_FORMS and store.get(p, "food") != "poison"
+           and grows[i].sum() >= 6]
+    chosen = [i for i in can if rng.random() < 0.25]
+    for i in rng.sample(can, len(can)):
+        if len(chosen) >= 2:
+            break
+        if i not in chosen:
+            chosen.append(i)
+    for i, p in enumerate(ids):
+        store.set(p, "heals", "fever" if i in chosen else "")
 
 
 def _beasts(seed: int, land: Land, store: Store, life: Life, name: Namer) -> None:

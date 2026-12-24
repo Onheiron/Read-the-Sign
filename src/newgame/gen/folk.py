@@ -207,3 +207,14 @@ def build(seed: int, land: Land, store: Store, name: Namer) -> None:
         _people(seed, store, tid, pop, stream(seed, "folk", "people", i), name, trades)
     for a, b, hours in links:
         store.new("road", a=ids[a], b=ids[b], hours=round(hours, 1))
+    _wants(seed, store)
+
+
+def _wants(seed: int, store: Store) -> None:
+    """What each grown person values: a plant of the land (to eat or for its use), or meat."""
+    rng = stream(seed, "folk", "wants")
+    plants = [p for p in store.of_kind("plant") if store.get(p, "food") == "good" or store.get(p, "heals")]
+    for p in store.of_kind("person"):
+        if store.get(p, "trade") == "child":
+            continue
+        store.set(p, "want", "meat" if not plants or rng.random() < 0.3 else rng.choice(plants))

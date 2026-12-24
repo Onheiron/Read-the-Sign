@@ -109,7 +109,8 @@ newgame/
   narrate/   the rule database, the grammar, the view told from Known
   data/      the content: words and the rules' lines
   front/     text loop, map from Known, bot (later the HUD)
-  sim/, story/   to come (S2, S3)
+  sim/       the living world on numpy rows: needs, work, food, fever, talk, trips, beasts
+  story/     troubles read from the sim, quests built from them, the validator, what folk truly know
   world.py   the world of a site, changed only by events;  game.py  the game the front ends see
 ```
 
@@ -157,8 +158,8 @@ Every slice ends playable from the text loop, played by the bot *and* by Carlo, 
 | **S0 core** | store, Known, events + log + replay, Action pipeline, rolls, registry + validator, rule narrator, text loop; a tiny hand-written valley with 2 hamlets and 6 people | save = seed + log + Known; reload gives the same world; nothing on screen comes from outside Known (a test checks every line) |
 | **S1 land** | planet, climate, terrain, rivers, sky; perception into Known; walking, trips, the map from Known | walk a site, read it, nothing out of nowhere |
 | **S2 life and folk** | species, plants, ecology; towns, persons, kin; the sim on the store; talk carries beliefs | a town lives for 40 days in under a second; rumours change as they travel |
-| **S3 quests** | patterns → troubles → motives → strategies → grammar → mission graph → casting → validator; journal from the graph; director | 1,000 generated quests pass the validator; Carlo finds none that contradicts itself |
-| **S4 past and peoples** | peoples, tongues, tech, rationalised history, tales by perspective, ruins and relics from history | history makes things you can find, told differently by each side |
+| **S3 quests** | patterns → troubles → motives → strategies → grammar → mission graph → casting → validator; journal from the graph | 1,000 generated quests pass the validator; Carlo finds none that contradicts itself |
+| **S4 past and peoples** | peoples, tongues, tech, rationalised history, tales by perspective, ruins and relics from history; the director (moved from S3: it paces the trip's events, and trips have none yet) | history makes things you can find, told differently by each side |
 | **S5 body and ship** | survival, gear, bodies, the ship hub, the system, the epoch, many landings | the old game's loop, whole |
 | **S6 HUD** | the HUD redrawn on Known | replaces the old game; the old code is deleted |
 
@@ -188,3 +189,14 @@ S2 is in:
 - **gen/folk:** towns on good land by water, roads laid by the quickest way, houses of kin (couples, children, old parents), trades by what the land round allows, an elder for each town.
 - **sim/engine:** every person as a row of numbers (hunger, tiredness, health, fever, where, what they do), every hour in a few numpy steps: work by trade and season, meals from the house then the granary, fever that spreads in houses, births, old age, herds that breed and are hunted, beasts that strike when hungry, thieves at night, quarrels, traders who carry food and news between towns and stay a day. What happens is an Event; who saw it believes a Tale; at dusk folk tell what they heard, and each mouth may change it (a count grows, a name is forgotten, the day slips, a quarrel becomes a fight, "someone" becomes the one the teller dislikes). Forty days of a site take about 0.4 s.
 - **play:** sight sees plants close by, herds that are awake, the folk of a town and who is about; walking into a town tells you its name and makes you news; "Talk to" someone teaches their name, trade and house, and their version of the news, kept in Known as told by them; a second version says how it differs.
+
+S3 is in:
+- **story/troubles:** patterns read what is wrong in each town from the sim: a granary under 4 days (hunger), a sick person (fever), a beast that struck near it (beast), a theft nobody saw with the thief alive (theft), two of different houses who hate each other (feud). Each has a giver, someone it hurts, with a motive.
+- **story/quest:** strategies are data (`data/quests.py`: hunger by plenty or by the hunt, fever by the cure or the healer, a beast slain or led away, a theft by witnesses or made good, a feud talked out or judged). The grammar expands what a way needs (`<learn F>`, `<have I>`) into steps, with nothing to do for what you know or carry already; casting picks real folk by thresholds (alive, grown, hale, within reach); a knower may want a favour first (what they value). A quest is a graph of steps whose needs are alternatives of steps (DNF); steps cast for an alternative that came to nothing are pruned.
+- **story/truth:** one answer to who knows what (a healer the cure, a trader or elder where there is food to spare, a hunter or herder the grounds near their town), read by the casting, the validator and the talk, so a knower never says "I do not know".
+- **story/validate:** every step can open, no rings, every step serves a way, nothing already done, every person, town, herd and plant spot real and reachable, the knowers truly know, clues point to one person only, a donor has the food and a herd the meat. `tools/ng_quests.py 30`: 1108 quests (698 distinct) on 30 sites, no problem (a test asks for 1,000).
+- **story/progress:** a step is done in the world's terms: Known facts for what you learnt, the pack for what you carry, the deeds for what you did, the sim's events for what others did; a goal is measured in the sim (the granary holds 6 days, the sick are well, the beast is gone or far, the two think no ill of each other); lost when the sick or a party dies.
+- **play/quest, play/deeds:** ask a town what troubles it (the one it hurts gives you the quest, others name them), ask for someone by name (out at work, asleep, away), ask what a step needs (a favour first, a roll for the hard ones), gather, hunt, face or lure a beast, give (food to a granary, a cure to the sick, a gift), persuade (send food, come and heal, make peace, judge), tell the hunters where game grazes, name a thief. Every deed is an Event the sim answers (food sent along the road, a healer who comes, a herd driven off). A step tells you only what you were told or know (the thief's name, the cure, the donor stay hidden until found out); what you learn fills the steps in. After every choice you see which steps are done and what that opens.
+- **front/journal:** `j` in the text loop: your troubles, what you did, what you can do now and where, what each step waits on, all from Known.
+- The bot takes troubles on and follows the steps: 7 runs of 700 choices, 18 quests mended of 22 taken.
+

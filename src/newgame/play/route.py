@@ -8,28 +8,10 @@ import math
 import numpy as np
 
 from ..core.known import Known
-from ..gen import biomes as B
 from ..gen.land import NEIGHBOURS
+from ..gen.ways import FORD, step_hours  # noqa: F401  (walk reads FORD here)
 
 UNKNOWN_HOURS = 1.4
-FORD = {1: 0.3, 2: 1.0, 3: 3.0}        # hours to get over a stream, a river, a great river
-STEEP = 1500.0                         # metres a tile you cannot climb
-
-
-ROAD_HOURS = 0.8                       # a road across a tile, on the flat
-
-
-def step_hours(biome: int, river: int, rise: float, diagonal: bool, road: bool = False) -> float | None:
-    base = B.BIOMES[biome].hours
-    if base is None:
-        return None
-    if abs(rise) > STEEP:
-        return None
-    if road:
-        base = min(base, ROAD_HOURS)
-    h = base * (1.41 if diagonal else 1.0)
-    h += max(rise, 0.0) / 600.0 + max(-rise, 0.0) / 1800.0
-    return h + FORD.get(river, 0.0) * (0.5 if road else 1.0)
 
 
 def known_cost(known: Known, x: int, y: int, nx: int, ny: int) -> float | None:

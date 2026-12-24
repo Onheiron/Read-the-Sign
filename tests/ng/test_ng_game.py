@@ -50,10 +50,11 @@ ALLOWED = {
     "gen": {"core", "gen", "data"},
     "sense": {"core", "gen", "sense"},
     "sim": {"core", "gen", "data", "sim"},
-    "play": {"core", "gen", "sense", "play", "data"},
+    "story": {"core", "gen", "data", "sim", "story"},
+    "play": {"core", "gen", "sense", "play", "data", "sim", "story"},
     "data": {"narrate", "data"},
     "narrate": {"core", "data", "narrate", "gen.biomes"},
-    "front": {"core", "front", "game", "play.walk", "narrate"},
+    "front": {"core", "front", "game", "play.walk", "play.quest", "narrate"},
 }
 
 
@@ -64,7 +65,8 @@ def _imports(path: Path) -> list[str]:
         if isinstance(node, ast.ImportFrom) and node.level:
             parts = path.relative_to(PACKAGE).parts[:-1]
             base = list(parts[: len(parts) - (node.level - 1)])
-            out.append(".".join(base + ([node.module] if node.module else [])))
+            mod = ".".join(base + ([node.module] if node.module else [])).lstrip(".")
+            out += [f"{mod}.{a.name}" for a in node.names]   # "from ..play import quest" is play.quest
         elif isinstance(node, ast.Import):
             out += [a.name for a in node.names if a.name.startswith("newgame")]
     return out

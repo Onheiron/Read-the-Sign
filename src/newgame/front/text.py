@@ -6,9 +6,9 @@ import sys
 import textwrap
 
 from ..game import Game
-from . import mapview
+from . import journal, mapview
 
-KEYS = "m map · s save · q quit"
+KEYS = "m map · j journal · s save · q quit"
 
 
 def page(game: Game, width: int = 88) -> str:
@@ -37,6 +37,9 @@ def run(game: Game, save_path: str) -> None:
         if raw == "s":
             game.save(save_path)
             print(f"Saved to {save_path}.")
+            continue
+        if raw == "j":
+            print("\n".join(journal.render(game.view())))
             continue
         if raw == "m":
             print("\n".join(mapview.render(game.view())))

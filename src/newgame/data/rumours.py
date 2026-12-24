@@ -19,6 +19,16 @@ NEWS = {
     "blight": (3, "", ""),
     "trader came": (1, "", ""),
     "stranger came": (3, "", ""),
+    # what the stranger does among them
+    "gave food": (3, "count", ""),
+    "sent food": (3, "count", ""),
+    "healer came": (3, "", ""),
+    "cured": (3, "count", ""),
+    "beast slain": (5, "", ""),
+    "beast driven off": (4, "", ""),
+    "judged": (4, "", ""),
+    "made peace": (3, "", ""),
+    "showed the herd": (2, "", ""),
 }
 NEGATIVE = ("theft", "quarrel", "fight")      # verbs that make the listeners think worse of who did it
 
