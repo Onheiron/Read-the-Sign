@@ -6,15 +6,18 @@ The world changes only by Events (``World.apply``); generation makes it from the
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 from .core.events import Event, effect
 from .core.rng import stream
 from .core.store import Store
 from .gen import biomes as B
+from .gen import folk, life, places, tongue
 from .gen import land as landgen
-from .gen import places
 from .gen.cosmos import Planet, Sky, make_planet, sky_at
 from .gen.land import Land
+from .gen.life import Life
+from .sim.engine import Sim
 
 
 @dataclass
@@ -25,8 +28,11 @@ class World:
     shape: str
     land: Land
     store: Store
+    life: Life
+    namer: tongue.Namer
     start: float          # the planet's hour count at the landing
     hour: float = 0.0     # hours since the landing
+    sim: Any = None       # the living site (sim.engine.Sim), made last
 
     def sky(self) -> Sky:
         return sky_at(self.planet, self.latitude, self.hour, self.start)
@@ -35,9 +41,12 @@ class World:
         return self.store.get("you", "x"), self.store.get("you", "y")
 
 
-def _landing(seed: int, land: Land) -> tuple[int, int]:
+def _landing(seed: int, land: Land, store: Store) -> tuple[int, int]:
+    """Open lowland near a river, away from where folk live: a day's walk or so from a town."""
     rng = stream(seed, "landing")
     n = land.w
+    towns = [(store.get(e, "x"), store.get(e, "y")) for e in store.of_kind("place")
+             if store.get(e, "type") in ("village", "town")]
     good = []
     for y in range(6, n - 6):
         for x in range(6, n - 6):
@@ -46,6 +55,10 @@ def _landing(seed: int, land: Land) -> tuple[int, int]:
                 continue
             near_river = any(land.river[y + dy, x + dx] for dx in range(-3, 4) for dy in range(-3, 4))
             centre = abs(x - n / 2) + abs(y - n / 2)
+            near = min((max(abs(x - a), abs(y - b)) for a, b in towns), default=8)
+            if near < 4:
+                continue
+            centre += abs(near - 7) * 3
             good.append((-(near_river * 30) + centre + float(land.height[y, x]) / 40 + rng.random() * 25, x, y))
     if not good:
         good = [(0, x, y) for y in range(n) for x in range(n) if not land.water[y, x]]
@@ -61,10 +74,15 @@ def build(seed: int) -> World:
     land = landgen.build(seed, shape, latitude, planet.mean_temp)
     store = Store()
     places.find(seed, land, store)
-    x, y = _landing(seed, land)
+    name = tongue.Namer(tongue.make(seed, "people:0"), stream(seed, "names"))
+    alive = life.build(seed, land, store, planet.star, name)
+    folk.build(seed, land, store, name)
+    x, y = _landing(seed, land, store)
     store.put("you", kind="body", x=x, y=y)
     start = (rng.uniform(0, planet.year_days) // 1 + 0.3) * planet.day_hours
-    return World(seed, planet, latitude, shape, land, store, start)
+    world = World(seed, planet, latitude, shape, land, store, alive, name, start)
+    world.sim = Sim(world)
+    return world
 
 
 @effect("moved")
@@ -75,3 +93,10 @@ def _moved(world: World, event: Event) -> None:
 @effect("passed")
 def _passed(world: World, event: Event) -> None:
     world.hour += event.data["hours"]
+    if world.sim is not None:
+        world.sim.run_to(world.hour)
+
+
+@effect("arrived")
+def _arrived(world: World, event: Event) -> None:
+    world.store.set("you", "town", event.roles["town"])

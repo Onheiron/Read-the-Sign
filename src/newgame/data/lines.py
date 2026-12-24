@@ -68,6 +68,8 @@ rules(
     ({"type": "mouth"}, ("#where.cap#, a river opens into the sea.",)),
     ({"type": "falls"}, ("Water falls #where#; you can hear it from here.", "A waterfall drops #where#.")),
     ({"type": "cave"}, ("There is a cave mouth in the slope #where#, dark and cold.",)),
+    ({"type": "village"}, ("#where.cap#, roofs: a village, smoke going up from it.", "A village lies #where#.")),
+    ({"type": "town"}, ("#where.cap# there is a town, many roofs close together.",)),
 )
 
 concept("sky", "what", "value", "period", "weather")
@@ -148,3 +150,114 @@ rules(
 )
 
 __all__ = ["Rule"]
+
+concept("plant", "name", "form", "noun", "leaf", "colour", "bloom", "bears", "layer")
+rules(
+    "plant",
+    ({}, ("You see #name# #noun# for the first time: #leaf# leaves, #colour#, bearing #bears#.",)),
+    ({"form": "tree"}, ("Among the trees are #name# #noun#, tall, with #leaf# #colour# leaves and #bears# hanging under them.",
+                        "#name.cap# #noun# stand over the rest: #colour# crowns of #leaf# leaves, heavy with #bears#.")),
+    ({"form": "tree", "bloom": lambda b: b != "none"}, ("#name.cap# #noun# rise here, #colour#-leaved, hung with #bloom#.",)),
+    ({"form": "grass"}, ("The ground is covered in #name# #noun#, #leaf# and #colour#, gone to #bears#.",)),
+    ({"form": "reed"}, ("#name.cap# #noun# stand in the wet, #colour# and #leaf#-leaved.",)),
+    ({"form": "moss"}, ("A #colour# #name# #noun# covers the ground, #leaf# underfoot.",)),
+    ({"form": "vine"}, ("#name.cap# #noun# hang from the branches, #leaf#-leaved, #colour#, with #bears#.",)),
+    ({"form": "succulent"}, ("Squat #name# #noun# grow among the stones, #leaf# and #colour#.",)),
+    ({"form": "shrub"}, ("#name.cap# #noun# grow in clumps, #leaf#-leaved and #colour#, with #bears# among the leaves.",)),
+    ({"form": "herb"}, ("Low #name# #noun# spread over the ground, #leaf# and #colour#.",)),
+)
+
+concept("herd", "name", "many", "lone", "where", "size", "legs", "cover", "feature", "first", "band")
+rules(
+    "herd",
+    ({}, ("#many.cap# #name# #where#.", "#where.cap#, #many# #name#.")),
+    ({"lone": "yes"}, ("A lone #name# #where#.", "#where.cap#, one #name#, alone.")),
+    ({"first": "yes"}, ("#where.cap#, #many# beasts: #legs#, #cover#, #feature#, #size#. #name.cap#, they are called.",
+                        "#many.cap# beasts #where#, #legs# and #cover#, #feature#, #size#: #name#.")),
+    ({"first": "yes", "lone": "yes"}, ("#where.cap# a single beast: #legs#, #cover#, #feature#, #size#. A #name#.",)),
+)
+
+concept("folk", "children", "working", "about", "sick", "out", "quiet", "period")
+rules(
+    "folk",
+    ({}, ("A few folk go about their business.",)),
+    ({"quiet": "yes"}, ("The houses are quiet; hardly anyone is about.",)),
+    ({"quiet": "yes", "period": "night"}, ("The town sleeps. A dog-like thing barks somewhere, then stops.",
+                                           "Everyone is asleep; only a light or two shows.")),
+    ({"working": lambda w: w != "no"}, ("#working.cap# folk are at work in the lanes and yards.",)),
+    ({"working": lambda w: w != "no", "children": "yes"}, ("#working.cap# folk are at work; children run between the houses.",)),
+    ({"about": lambda w: w != "no", "out": "yes"}, ("#about.cap# folk are about the houses; the rest are out working the land.",)),
+    ({"about": lambda w: w != "no", "period": "dusk"}, ("Folk are coming together as the light goes, #about# of them, talking.",)),
+    ({"sick": lambda w: w != "no"}, ("There is sickness here: you see #sick# lying abed through open doors.",)),
+)
+
+concept("town", "name", "type", "size", "first")
+rules(
+    "town",
+    ({}, ("You walk into #name#.",)),
+    ({"first": "yes"}, ("You walk in among the houses. Someone calls out the name of the place to you: #name#.",
+                        "This is #name#, a #type#, they tell you, staring at your suit.")),
+    ({"first": "yes", "type": "town"}, ("You come into #name#, a town of many houses; folk turn to watch you pass.",)),
+    ({"first": "no"}, ("You are back in #name#.", "#name# again.")),
+)
+
+concept("talk", "who", "name", "trade", "family", "first")
+rules(
+    "talk",
+    ({}, ("You speak with #name# again.",)),
+    ({"first": "yes"}, ("You go up to #who#. #name# of the house of #family#, they say; a #trade#.",
+                        "#who.cap# looks you over, then gives a name: #name#, a #trade# of the #family# house.")),
+    ({"first": "yes", "trade": "elder"}, ("#who.cap# is the elder here: #name# of the #family# house.",)),
+    ({"first": "yes", "trade": "old"}, ("#who.cap# takes your hand in both of theirs: #name#, of the #family# house.",)),
+)
+
+concept("talk.gone", "who")
+rules("talk.gone", ({}, ("#who.cap# has gone off before you can speak to them.",)))
+
+concept("tale.none", "name")
+rules("tale.none", ({}, ("#name# has nothing to tell you that you have not heard.", "#name# shrugs: nothing new.")))
+
+concept("tale", "verb", "who", "whom", "where", "here", "when", "count", "many", "you", "teller", "place", "fromhere")
+rules(
+    "tale",
+    ({}, ("#teller# tells you that #who# #verb# #where#, #when#.",)),
+    ({"verb": "fell ill"}, ("#teller# tells you #who# has fallen ill #where#, #when#.",)),
+    ({"verb": "fell ill", "here": "yes"}, ("#teller# says #who# took a fever #when#; they keep away from that house.",)),
+    ({"verb": "recovered"}, ("#teller# says #who# is up again after the fever.",)),
+    ({"verb": "died"}, ("#teller# tells you #who# died #when#, #where#.", "#who.cap# is dead, #teller# says: #when#.")),
+    ({"verb": "died", "here": "yes"}, ("#teller# lowers their voice: #who# died #when#. They buried them by the houses.",)),
+    ({"verb": "born"}, ("#teller# says #who# had a child #when#, #where#.",)),
+    ({"verb": "beast struck"}, ("A beast came out of the wild #where# #when#, #teller# says: #who# took #whom#.",
+                                "#teller# says #who# struck at #whom# #where#, #when#.")),
+    ({"verb": "beast struck", "whom": "the flock"}, ("#teller# says #who# got in among the flock #where# #when#, and #many# of the beasts are gone.",)),
+    ({"verb": "beast killed"}, ("#teller# says #who# killed #whom# #where#, #when#; they will not go out alone now.",)),
+    ({"verb": "hunted"}, ("#teller# says #who# brought down #whom# #when#; there was meat for all the house.",)),
+    ({"verb": "theft"}, ("Someone's stores were robbed #where# #when#, #teller# says: #many# meals' worth gone from #whom#. #who.cap# did it, they say.",)),
+    ({"verb": "theft", "who": "someone"}, ("#teller# says the stores of #whom# were robbed #where# #when#; nobody saw who.",)),
+    ({"verb": "quarrel"}, ("#teller# says #who# and #whom# had words #where#, #when#.",)),
+    ({"verb": "fight"}, ("#teller# says #who# and #whom# came to blows #where#, #when#.",)),
+    ({"verb": "short of food"}, ("#teller# says the granary #where# is nearly empty; #who# told them so #when#.",)),
+    ({"verb": "starving"}, ("#teller# says folk are starving #where#.",)),
+    ({"verb": "blight"}, ("#teller# says a blight is on the fields #where#; the crop is spoiling.",)),
+    ({"verb": "trader came"}, ("#teller# says #who# came in from #whom# #when#, with goods.",)),
+    ({"verb": "trader came", "here": "no"}, ("#teller# says #who# from #whom# went through #place# #when#, trading.",)),
+    ({"verb": "trader came", "here": "no", "fromhere": "yes"}, ("#teller# says #who# went off with goods to #place#; they were there #when#.",)),
+    ({"verb": "stranger came"}, ("#teller# has heard a stranger walked into #where# #when#.",)),
+    ({"verb": "stranger came", "here": "yes"}, ("#teller# looks at you: the whole place knows a stranger came in #when#.",)),
+)
+
+concept("tale.differs", "other", "what")
+rules(
+    "tale.differs",
+    ({}, ("That is not how #other# told it.",)),
+    ({"what": "count"}, ("#other# had told it with other numbers.",)),
+    ({"what": "who"}, ("#other# put another name to it.",)),
+    ({"what": "verb"}, ("#other# told it otherwise: not so bad, or worse.",)),
+    ({"what": "day"}, ("#other# had another day for it.",)),
+)
+
+concept("tale.same", "other")
+rules("tale.same", ({}, ("#other# told you the same.",)))
+
+concept("linger")
+rules("linger", ({}, ("You stay a while and watch the town.", "You sit by the houses and let the time go by.")))

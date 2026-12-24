@@ -19,6 +19,7 @@ from ..gen import biomes as B
 from ..gen.biomes import SEA_WATER
 from ..gen.climate import warmth, weather
 from ..gen.land import TILE_KM
+from ..gen.life import awake
 
 EYE = 1.7
 RAYS = 720
@@ -34,6 +35,9 @@ class Sight:
     visible: list[tuple[int, int, int]] = field(default_factory=list)   # x, y, detail
     learned: list[tuple[int, int, int]] = field(default_factory=list)  # seen better than before
     new_places: list[str] = field(default_factory=list)
+    new_plants: list[str] = field(default_factory=list)                # plants seen for the first time
+    herds: list[str] = field(default_factory=list)                     # herds in sight, not seen of late
+    folk: str = ""                                                     # the town you stand in, if what folk do changed
     sky: dict[str, object] = field(default_factory=dict)              # what changed in the sky
     here_changed: bool = False
 
@@ -104,18 +108,22 @@ def look(world, known: Known, perception: int, careful: bool = False) -> Sight:
         if detail == OUTLINE and land.relief[ty, tx] == 0 and land.water[ty, tx] != SEA_WATER and d > 3:
             continue    # flat land far off is no shape against the sky: only the sea's line is
         if known.map.see(tx, ty, detail, hour, height=float(land.height[ty, tx]), biome=int(land.biome[ty, tx]),
-                         water=int(land.water[ty, tx]), river=int(land.river[ty, tx]) if detail >= BROAD else 0):
+                         water=int(land.water[ty, tx]), river=int(land.river[ty, tx]) if detail >= BROAD else 0,
+                         road=int(land.road[ty, tx]) if detail >= BROAD else 0):
             sight.learned.append((tx, ty, detail))
         sight.visible.append((tx, ty, detail))
     in_sight = {(tx, ty): det for tx, ty, det in sight.visible}
     for eid in world.store.of_kind("place"):
         px, py = world.store.get(eid, "x"), world.store.get(eid, "y")
         det = in_sight.get((px, py), 0)
-        if det >= world.store.get(eid, "seen_by") and not known.knows(eid):
+        if det >= world.store.get(eid, "seen_by") and not known.knows(eid, "x"):
+            hidden = world.store.get(eid, "hidden", ())
             for attr, value in world.store.attrs(eid).items():
-                if attr != "seen_by":
+                if attr not in ("seen_by", "hidden") and attr not in hidden:
                     known.learn(eid, attr, value, src)
             sight.new_places.append(eid)
+    _life(world, known, sight, in_sight, broad, sky.period, src)
+    _folk(world, known, sight, x, y, src)
     # the sky as you see it now; only what changed is news
     for attr, value in (("period", sky.period), ("weather", wx), ("season", sky.season)):
         if known.learn("sky", attr, value, src):
@@ -132,6 +140,65 @@ def look(world, known: Known, perception: int, careful: bool = False) -> Sight:
         "you", "relief", int(land.relief[y, x]), src)
     return sight
 
+
+PLANT_LOOKS = ("name", "form", "noun", "layer", "leaf", "colour", "bloom", "bears", "tall")
+BEAST_LOOKS = ("name", "size", "legs", "cover", "feature", "active")
+HERD_AGAIN = 6.0        # hours before a herd you saw is news again
+
+
+def _life(world, known: Known, sight: Sight, in_sight: dict, broad: float, period: str, src: Source) -> None:
+    """Plants on the tiles you see well; herds that are about where you can see them. Names on sight."""
+    st, life = world.store, world.life
+    x, y = world.you()
+    for (tx, ty), det in in_sight.items():
+        if det < CLOSE:
+            continue
+        for pid in life.on(tx, ty):
+            if not known.knows(pid, "name"):
+                for attr in PLANT_LOOKS:
+                    known.learn(pid, attr, st.get(pid, attr), src)
+                sight.new_plants.append(pid)
+    for hid in st.of_kind("herd"):
+        n = st.get(hid, "count")
+        hx, hy = st.get(hid, "x"), st.get(hid, "y")
+        if n <= 0 or (hx, hy) not in in_sight or math.hypot(hx - x, hy - y) > broad:
+            continue
+        sid = st.get(hid, "species")
+        if not awake(st.get(sid, "active"), period):
+            continue
+        for attr in BEAST_LOOKS:
+            known.learn(sid, attr, st.get(sid, attr), src)
+        last = known.get(hid, "seen", -99.0)
+        known.learn(hid, "species", sid, src)
+        known.learn(hid, "x", hx, src)
+        known.learn(hid, "y", hy, src)
+        known.learn(hid, "count", n, src)
+        known.learn(hid, "seen", world.hour, src)
+        if world.hour - last >= HERD_AGAIN:
+            sight.herds.append(hid)
+
+
+def _folk(world, known: Known, sight: Sight, x: int, y: int, src: Source) -> None:
+    """In a town you see who is about and what the town is doing."""
+    st, sim = world.store, world.sim
+    here = [e for e in st.where("x", x) if st.get(e, "y") == y and st.get(e, "type") in ("village", "town")]
+    if not here or sim is None:
+        return
+    tid = here[0]
+    t = sim.town_of[tid]
+    counts = sim.busy(t)
+    if known.learn(tid, "busy", counts, src):
+        sight.folk = tid
+    faces = []
+    for i in sim.present(t)[:FACES]:
+        pid = sim.ids[i]
+        for attr, value in sim.looks(i).items():
+            known.learn(pid, attr, value, src)
+        faces.append(pid)
+    known.learn(tid, "faces", tuple(faces), src)
+
+
+FACES = 4
 
 FEEL = ((-15, "bitter"), (-3, "freezing"), (5, "cold"), (12, "cool"), (20, "mild"), (27, "warm"), (34, "hot"))
 

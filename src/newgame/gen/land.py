@@ -36,6 +36,11 @@ class Land:
     wet: np.ndarray         # 0 dry .. 1 wet
     biome: np.ndarray       # Biome code
     relief: np.ndarray      # index into biomes.RELIEF
+    road: np.ndarray = None  # 1 where a road runs (laid by the folk who live here)  # type: ignore[assignment]
+
+    def __post_init__(self) -> None:
+        if self.road is None:
+            self.road = np.zeros((self.h, self.w), np.int8)
 
     def inside(self, x: int, y: int) -> bool:
         return 0 <= x < self.w and 0 <= y < self.h

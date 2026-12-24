@@ -15,6 +15,7 @@ from ..core.known import BROAD
 from ..data.words import NOUN, SHORT
 from ..gen import biomes as B
 from ..gen.biomes import LAKE_WATER, SEA_WATER
+from .folk import TOWNS, arrive, town_here
 from .hours import guess, span
 from .route import FORD, plan, step_hours
 
@@ -35,6 +36,8 @@ def _arrow(x: int, y: int, tx: int, ty: int) -> str:
 
 def place_name(view: View, eid: str) -> str:
     k = view.known
+    if k.get(eid, "type") in TOWNS:
+        return str(k.get(eid, "name") or f"the {k.get(eid, 'type')}")
     name = PLACE_LABEL[k.get(eid, "type")]
     if k.get(eid, "size") == "great" and k.get(eid, "type") in ("peak", "lake", "falls"):
         name = name.replace("the ", "the great ")
@@ -94,7 +97,7 @@ class Walk:
         places = []
         for eid in k.of_kind("place"):
             px, py = k.get(eid, "x"), k.get(eid, "y")
-            if (px, py) == (x, y):
+            if px is None or (px, py) == (x, y):
                 continue
             places.append((math.hypot(px - x, py - y), eid, px, py))
         for _d, eid, px, py in sorted(places)[:MAX_PLACES]:
@@ -152,6 +155,7 @@ class Walk:
         spent = 0.0
         last_biome = int(land.biome[world.you()[1], world.you()[0]])
         dark_at_start = known.get("sky", "period") == "night"
+        start_town = town_here(game.view())
         for _ in range(MAX_STEPS):
             x, y = world.you()
             if (x, y) == goal:
@@ -162,10 +166,10 @@ class Walk:
             nx, ny = found[0][0]
             b, r = int(land.biome[ny, nx]), int(land.river[ny, nx])
             rise = float(land.height[ny, nx] - land.height[y, x])
-            hours = step_hours(b, r, rise, nx != x and ny != y)
+            hours = step_hours(b, r, rise, nx != x and ny != y, bool(land.road[ny, nx] and land.road[y, x]))
             if hours is None:
                 known.map.see(nx, ny, 3, world.hour, height=float(land.height[ny, nx]), biome=b,
-                              water=int(land.water[ny, nx]), river=r)
+                              water=int(land.water[ny, nx]), river=r, road=int(land.road[ny, nx]))
                 continue
             game.apply(Event("moved", world.hour, "you", data={"x": nx, "y": ny}))
             game.apply(Event("passed", world.hour, "you", data={"hours": hours}))
@@ -194,7 +198,11 @@ class Walk:
         if not (beats and beats[-1].about.get("what") == "dark"):
             beats.append(Beat("trip.end", {"dest": dest, "hours": span(spent), "arrived": "yes" if arrived else "no",
                                            "kind": kind}))
-        if arrived and kind == "to":
+        town = town_here(game.view())
+        if town and town != start_town:
+            beats += arrive(game, town)
+            known.learn(town, "visited", True, known.when(town, "name"))
+        elif arrived and kind == "to":
             beats.append(Beat("at", {"key": goal_place, "type": known.get(goal_place, "type"),
                                      "size": known.get(goal_place, "size", "middling")}))
         return beats

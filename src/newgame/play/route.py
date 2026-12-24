@@ -16,15 +16,20 @@ FORD = {1: 0.3, 2: 1.0, 3: 3.0}        # hours to get over a stream, a river, a 
 STEEP = 1500.0                         # metres a tile you cannot climb
 
 
-def step_hours(biome: int, river: int, rise: float, diagonal: bool) -> float | None:
+ROAD_HOURS = 0.8                       # a road across a tile, on the flat
+
+
+def step_hours(biome: int, river: int, rise: float, diagonal: bool, road: bool = False) -> float | None:
     base = B.BIOMES[biome].hours
     if base is None:
         return None
     if abs(rise) > STEEP:
         return None
+    if road:
+        base = min(base, ROAD_HOURS)
     h = base * (1.41 if diagonal else 1.0)
     h += max(rise, 0.0) / 600.0 + max(-rise, 0.0) / 1800.0
-    return h + FORD.get(river, 0.0)
+    return h + FORD.get(river, 0.0) * (0.5 if road else 1.0)
 
 
 def known_cost(known: Known, x: int, y: int, nx: int, ny: int) -> float | None:
@@ -33,7 +38,7 @@ def known_cost(known: Known, x: int, y: int, nx: int, ny: int) -> float | None:
     if km.detail[ny, nx] < 2:
         return UNKNOWN_HOURS * (1.41 if diag else 1.0)
     rise = float(km.height[ny, nx] - km.height[y, x]) if not np.isnan(km.height[y, x]) else 0.0
-    h = step_hours(int(km.biome[ny, nx]), int(km.river[ny, nx]), rise, diag)
+    h = step_hours(int(km.biome[ny, nx]), int(km.river[ny, nx]), rise, diag, bool(km.road[ny, nx] and km.road[y, x]))
     if h is not None and km.walked[ny, nx]:
         h *= 0.9
     return h

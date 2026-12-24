@@ -14,6 +14,8 @@ suggests, he decides). Core rules of the new code: one truth (the world store), 
 with its source; the screen is drawn only from Known, a test checks the imports), everything happens as Events, a save is the
 seed plus the choices (replayed on load), content as data checked at start, no feature flags, imports one way.
 Run: `PYTHONPATH=src python -m newgame [SEED]`, bot: `python -m newgame SEED --bot STEPS`.
+Slices done: S0 core, S1 land (2026-12-24), S2 life and folk (2026-12-24: tongue, plants, beasts, food web, towns, roads,
+kin, the sim on numpy rows with tales that change as they are retold, talk in towns).
 
 ## How Carlo works
 

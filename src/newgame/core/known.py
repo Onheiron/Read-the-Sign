@@ -36,6 +36,7 @@ class KnownMap:
         self.height = np.full((h, w), np.nan, np.float32)
         self.water = np.full((h, w), -1, np.int8)
         self.river = np.zeros((h, w), np.int8)
+        self.road = np.zeros((h, w), np.int8)
         self.seen = np.full((h, w), -1.0, np.float32)
         self.walked = np.zeros((h, w), bool)
 
@@ -43,7 +44,7 @@ class KnownMap:
         return bool(self.detail[y, x] >= OUTLINE)
 
     def see(self, x: int, y: int, detail: int, hour: float, *, height: float, biome: int, water: int,
-            river: int) -> bool:
+            river: int, road: int = 0) -> bool:
         """Learn a tile as seen at this detail; True if anything new was learnt."""
         new = detail > self.detail[y, x]
         if new:
@@ -54,11 +55,13 @@ class KnownMap:
             self.biome[y, x] = biome
             self.water[y, x] = water
             self.river[y, x] = max(int(self.river[y, x]), river)
+            new = new or road > self.road[y, x]
+            self.road[y, x] = max(int(self.road[y, x]), road)
         self.seen[y, x] = hour
         return bool(new)
 
     def dump(self) -> dict[str, Any]:
-        return {k: getattr(self, k).tolist() for k in ("detail", "biome", "height", "water", "river", "seen", "walked")}
+        return {k: getattr(self, k).tolist() for k in ("detail", "biome", "height", "water", "river", "road", "seen", "walked")}
 
 
 class Known:

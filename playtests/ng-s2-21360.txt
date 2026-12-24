@@ -1,0 +1,376 @@
+# seed 21360
+The lander settles. The light is amber, as if the whole day were late afternoon.
+Around you is dry grassland with lone trees, level ground. Far off to the west and northwest lies high ground. To the west the land climbs into mountains. To the north and northwest, woodland. A stream runs to the west. A peak rises to the west. Full day now. Clouds drift over. It is spring here. The air is hot. Theihaiv trees rise here, dark red-leaved, hung with flowers that close by day. Omich bushes grow in clumps, hairy-leaved and purple, with berries among the leaves.
+> ← Walk to the peak (about 38h)
+You set out for the peak.
+9h 48m: a meeting of rivers comes into sight to the south.
+9h 48m: a village comes into sight to the southwest.
+15h 54m: a spring comes into sight to the southeast.
+18h 05m: the light is gone. You will not find your way in the dark; you stop.
+You stand on dry grassland with lone trees, the land steep, hilly about you. It is dark now. Cloud comes across the sky. The air is hot. Vaezaeq bushes grow in clumps, small hard-leaved and bronze, with berries among the leaves. The ground is covered in heiq tussocks, blade and bronze, gone to seed heads.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The air is warm. Peitkhom shrubs grow in clumps, small hard-leaved and dark red, with nuts among the leaves.
+> → Walk to the village (about 6h)
+You make for the village.
+You reach the village after 6h 10m.
+This is Haem, a village, they tell you, staring at your suit.
+Around you is dry grassland with lone trees, rolling ground. Full day now. The sky has closed over, flat and grey. The air is hot. Some ten folk are about the houses; the rest are out working the land.
+> ☻ Talk to an old woman (1h)
+An old woman takes your hand in both of theirs: Peizaipoq, of the Haevthot house.
+Peizaipoq says Eipshaim and Momqik had words in Zoinokh, a few days ago.
+> ☻ Talk to a woman (1h)
+You go up to a woman. Eizkom of the house of Imaem, they say; a trader.
+Eizkom says Ichopip brought down an iqaekheiv a few days ago; there was meat for all the house.
+> ↗ Walk on across the savanna (about 2h)
+You walk on toward the savanna to the northeast.
+After 2h 16m you stop and look about.
+To the southeast there is high ground.
+> ↙ Walk to where the rivers meet (about 4h)
+You set out for where the rivers meet.
+4h 16m: you wade across a river.
+You reach where the rivers meet after 4h 16m.
+You stand where two rivers run together into one.
+A river runs beside you through the dry grassland with lone trees. It begins to rain.
+> ← Walk to the spring (about 4h)
+You make for the spring.
+1h 18m: you wade across a stream.
+4h 09m: you wade across a stream.
+You reach the spring after 4h 09m.
+Here the water comes up out of the ground, cold and clear, and runs off as a stream.
+A stream runs beside you through the dry grassland with lone trees. A stream runs to the south. The light goes long and low: dusk. Clouds drift over. The air is scorching.
+> ↘ Walk on across the savanna (about 3h)
+You head for the savanna to the southeast.
+1h 43m: you wade across a stream.
+1h 43m: night comes down and you can no longer see the ground. You stop.
+A stream runs beside you through the dry grassland with lone trees. Night falls. The clouds break up; the sky is clear.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. Cloud comes across the sky. The air is warm. To the northeast, a few beasts: long-bodied, legless, shaggy, spined, no bigger than a cat. Chothaeth, they are called.
+> ↘ Walk on across the savanna (about 3h)
+You walk on toward the savanna to the southeast.
+2h 59m on, you stop.
+The land rises to the west. Away, to the west, mountains. Full day now. The air is hot.
+> → Walk on across the savanna (about 2h)
+You head for the savanna to the east.
+1h: a peak comes into sight to the south.
+After 2h 01m you stop and look about.
+Far off to the south lies uplands. In the distance, to the south, high peaks. Some ten beasts to the southeast, six-legged and plated, long-necked, the size of a deer: shaechik.
+> ← Walk to the peak (about 25h)
+You set out for the peak.
+16h 06m: the light is gone. You will not find your way in the dark; you stop.
+You stand on dry grassland with lone trees, the land steep, hilly about you. It is dark now. The sky has closed over, flat and grey.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. Rain is falling. The air is warm.
+> ← Walk to the peak (about 8h)
+You make for the peak.
+You reach the peak after 8h 28m.
+You stand on the summit. The land falls away on every side.
+Around you is dry grassland with lone trees, steep, hilly ground. Full day now. It is summer here.
+> ↖ Walk on across the savanna (about 4h)
+You walk on toward the land to the northwest.
+3h 05m on, you stop.
+You stand on dry grassland with lone trees, the land mountainous about you. A storm breaks: wind and hard rain.
+> ← Walk on across the savanna (about 2h)
+You head for the savanna to the west.
+After 2h 07m you stop and look about.
+Around you is dry grassland with lone trees, steep, hilly ground. Aimiq bushes grow in clumps, small hard-leaved and purple, with berries among the leaves. Iqin shrubs grow in clumps, thorned-leaved and purple, with berries among the leaves.
+> ↘ Walk to the peak (about 51h)
+You set out for the peak.
+7h 02m: night comes down and you can no longer see the ground. You stop.
+Night falls. The air is warm.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. Clouds drift over. The air is mild. A few shaechik to the northwest.
+> ↙ Walk on across the savanna (about 3h)
+You walk on toward the savanna to the southwest.
+3h: a peak comes into sight to the south.
+3h: a peak comes into sight to the north.
+3h on, you stop.
+Low brush lies to the west and northwest. A stream runs to the south. Full day now. To the southeast, a few chothaeth.
+> ↓ Walk to the peak (about 19h)
+You make for the peak.
+You reach the peak after 17h 31m.
+You come out on the top; there is nothing higher near.
+You stand on dry grassland with lone trees, the land hilly about you. It is dark now. The sky is clear. The air is hot. Squat oheih succulents grow among the stones, spined and bronze. Squat meinqeik spineplants grow among the stones, swollen and purple.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+To the southwest and west, low brush. To the west, a peak stands above the rest. Dawn comes up, grey, then coloured. Cloud comes across the sky. The air is mild. To the northeast, some twenty beasts: long-bodied, legless, feathered, crested, the size of a deer. Otainteit, they are called.
+> ← Walk to the peak (about 17h)
+You set out for the peak.
+1h 20m: you come into low brush.
+1h 20m: a peak comes into sight to the southeast.
+16h 56m: a peak comes into sight to the southeast.
+You reach the peak after 16h 56m.
+You stand on the summit. The land falls away on every side.
+Around you is low brush, steep, hilly ground. Full day now. The sky has closed over, flat and grey. The air is hot.
+> ↘ Walk to the peak (about 39h)
+You make for the peak.
+4h 03m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. The clouds break up; the sky is clear.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+A stream runs to the east. The sky pales in the east. Clouds drift over. The air is warm.
+> ↘ Walk to the peak (about 35h)
+You set out for the peak.
+15h 56m: you come into dry grassland with lone trees.
+17h 22m: a lake comes into sight to the south.
+20h 15m: night comes down and you can no longer see the ground. You stop.
+You stand on dry grassland with lone trees, the land gently rolling about you. It is dark now. Cloud comes across the sky. The air is hot.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+In the distance, to the east, rising land. Dawn comes up, grey, then coloured. The air is warm.
+> ↘ Walk to the peak (about 11h)
+You make for the peak.
+You reach the peak after 10h 05m.
+You come out on the top; there is nothing higher near.
+Around you is dry grassland with lone trees, gently rolling ground. Full day now. Fog has come down; you can hardly see.
+> ↗ Walk to the peak (about 17h)
+You set out for the peak.
+11h 38m: the light is gone. You will not find your way in the dark; you stop.
+You stand on dry grassland with lone trees, the land steep about you. Night falls. It begins to rain. The air is warm. A moon has risen. Low vihot leafplants spread over the ground, soft and bronze.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Woodland lies to the south. The sky pales in the east. The sky has closed over, flat and grey. Some ten beasts to the south, four-legged and plated, tusked, as big as an ox: eihit.
+> ↗ Walk to the peak (about 3h)
+You make for the peak.
+You reach the peak after 3h 29m.
+You stand on the summit. The land falls away on every side.
+Around you is dry grassland with lone trees, steep, hilly ground. To the north, low brush. Far off to the southeast lies woodland. Full day now.
+> → Walk on across the savanna (about 2h)
+You head for the savanna to the east.
+2h 05m: a village comes into sight to the south.
+After 2h 05m you stop and look about.
+You stand on dry grassland with lone trees, the land steep about you. To the east, the flat line of the sea. A stream runs to the south.
+> ↖ Walk on across the savanna (about 3h)
+You walk on toward the land to the northwest.
+2h 57m on, you stop.
+A stream runs to the northwest.
+> ↘ Walk to the village (about 14h)
+You set out for the village.
+11h 45m: you come into woodland.
+11h 45m: night comes down and you can no longer see the ground. You stop.
+You are among trees: woodland, the ground rolling underfoot. It is dark now. Rain is falling. The air is hot. A moon is up. Iqaith bushes grow in clumps, small hard-leaved and dark red, with nuts among the leaves.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over. The air is warm.
+> ↓ Walk to the village (about 3h)
+You make for the village.
+2h 54m: you wade across a stream.
+You reach the village after 2h 54m.
+You walk in among the houses. Someone calls out the name of the place to you: Iptaiq.
+Trees close round you; the woodland goes on as far as you can see in it. A stream passes close by, running to the southwest. Full day now. It begins to rain. The air is hot. A few folk are about the houses; the rest are out working the land.
+> ☻ Talk to a young man (1h)
+A young man looks you over, then gives a name: Ochaikh, a healer of the Titvich house.
+Ochaikh says Zeiq brought down an otainteit some days ago; there was meat for all the house.
+> ☻ Talk to a woman (1h)
+You go up to a woman. Waemwaik of the house of Qaipaev, they say; a crafter.
+Waemwaik says Weishoq and Haivip came to blows in Wikiv, some days ago.
+> ↙ Walk to the peak (about 37h)
+You set out for the peak.
+2h 40m: you come into dry grassland with lone trees.
+15h 31m: the light is gone. You will not find your way in the dark; you stop.
+Around you is dry grassland with lone trees, gently rolling ground. Night falls. Cloud comes across the sky. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Still water lies to the southwest. A lake shines to the southwest. The sky pales in the east. The sky is clear. The air is warm.
+> ↙ Walk to the peak (about 19h)
+You make for the peak.
+You reach the peak after 14h 53m.
+You come out on the top; there is nothing higher near.
+You stand on dry grassland with lone trees, the land rolling about you. Full day now. The air is scorching.
+> ↖ Walk on across the savanna (about 3h)
+You head for the land to the northwest.
+After 2h 58m you stop and look about.
+Around you is dry grassland with lone trees, hilly ground. Low brush spreads to the west. The sky has closed over, flat and grey.
+> ↑ Walk on across the savanna (about 2h)
+You walk on toward the land to the north.
+2h 04m on, you stop.
+Dusk comes on. Rain is falling. The air is hot. A moon is up.
+> ↑ Walk on across the savanna (about 2h)
+You head for the savanna to the north.
+1h 01m: night comes down and you can no longer see the ground. You stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The air is warm.
+> ↖ Walk on across the savanna (about 3h)
+You walk on toward the savanna to the northwest.
+After 2h 52m you stop and look about.
+You stand on dry grassland with lone trees, the land rolling about you. A stream runs to the northeast. Full day now. Low sheiz leafplants spread over the ground, fleshy and dark red.
+> ↖ Walk on across the savanna (about 3h)
+You head for the savanna to the northwest.
+2h 52m on, you stop.
+> ↖ Walk on across the savanna (about 3h)
+You walk on toward the savanna to the northwest.
+After 2h 52m you stop and look about.
+The air is scorching.
+> ↖ Walk on across the savanna (about 3h)
+You head for the savanna to the northwest.
+2h 51m on, you stop.
+Clouds drift over.
+> ↖ Walk on across the savanna (about 3h)
+You walk on toward the land to the northwest.
+After 2h 50m you stop and look about.
+> ↗ Walk on across the savanna (about 3h)
+You head for the savanna to the northeast.
+2h 52m on, you stop.
+The clouds break up; the sky is clear.
+> ↙ Walk on across the savanna (2h 34m)
+You walk on toward the savanna to the southwest.
+After 2h 51m you stop and look about.
+Night falls. The air is hot. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The air is warm.
+> ↙ Walk on across the savanna (about 3h)
+You head for the savanna to the southwest.
+2h 53m on, you stop.
+To the south, southwest and northwest, low brush. Full day now.
+> ↓ Cross onto the scrub (about 3h)
+You walk on toward the scrub to the south.
+1h 20m: you come into low brush.
+After 2h 39m you stop and look about.
+Around you is low brush, rolling ground.
+> ↙ Walk on across the scrub (about 4h)
+You head for the scrub to the southwest.
+3h 43m on, you stop.
+You stand on low brush, the land level about you. The air is scorching.
+> ↘ Walk on across the scrub (about 4h)
+You walk on toward the land to the southeast.
+After 3h 44m you stop and look about.
+Dry grassland with lone trees stretches to the south and southwest.
+> ↙ Cross onto the savanna (about 3h)
+You head for the land to the southwest.
+1h 25m: you come into dry grassland with lone trees.
+3h 16m: you come into low brush.
+3h 16m on, you stop.
+Around you is low brush, rolling ground.
+> ↓ Cross onto the savanna (about 2h)
+You walk on toward the savanna to the south.
+1h 01m: you come into dry grassland with lone trees.
+After 2h 02m you stop and look about.
+You stand on dry grassland with lone trees, the land gently rolling about you. To the east, southeast and south, low brush. Cloud comes across the sky.
+> ↘ Cross onto the scrub (about 3h)
+You head for the scrub to the southeast.
+3h 19m: you come into low brush.
+3h 19m on, you stop.
+Around you is low brush, gently rolling ground. It is dark now. It begins to rain. The air is hot. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. The sky has closed over, flat and grey. The air is warm.
+> ↘ Walk on across the scrub (about 2h)
+You walk on toward the scrub to the southeast.
+After 1h 51m you stop and look about.
+Full day now.
+> ← Walk on across the scrub (about 3h)
+You head for the scrub to the west.
+2h 37m on, you stop.
+The sky is clear.
+> ← Walk on across the scrub (about 1h)
+You walk on toward the scrub to the west.
+After 1h 18m you stop and look about.
+> → Walk on across the scrub (2h 23m)
+You head for the scrub to the east.
+2h 39m on, you stop.
+The air is scorching.
+> ↑ Walk on across the scrub (about 3h)
+You walk on toward the scrub to the north.
+After 2h 43m you stop and look about.
+> ↙ Walk on across the scrub (about 4h)
+You head for the scrub to the southwest.
+3h 43m on, you stop.
+> → Walk on across the scrub (2h 23m)
+You walk on toward the scrub to the east.
+After 2h 39m you stop and look about.
+Clouds drift over.
+> → Walk to the peak (about 18h)
+You set out for the peak.
+3h 56m: the light is gone. You will not find your way in the dark; you stop.
+A stream runs to the east. Night falls. Rain is falling. The air is hot. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The clouds break up; the sky is clear. The air is warm.
+> ↗ Walk on across the scrub (about 4h)
+You head for the scrub to the northeast.
+3h 48m on, you stop.
+Dry grassland with lone trees spreads to the northeast. Full day now. Cloud comes across the sky. The air is hot.
+> ↓ Go down to the stream (about 3h)
+You walk on toward the scrub to the south.
+2h 57m: you wade across a stream.
+After 2h 57m you stop and look about.
+It begins to rain.
+> ↗ Walk on across the scrub (about 4h)
+You head for the scrub to the northeast.
+3h 49m on, you stop.
+To the northeast, dry grassland with lone trees. A storm breaks: wind and hard rain.
+> ↓ Walk on across the scrub (about 3h)
+You walk on toward the scrub to the south.
+After 2h 39m you stop and look about.
+Rain is falling.
+> ⟲ Look around carefully (1h)
+You take your time and look about.
+Nothing has changed.
+> ↗ Walk on across the scrub (about 4h)
+You head for the scrub to the northeast.
+3h 52m on, you stop.
+You stand on low brush, the land steep, hilly about you.
+> ↗ Cross onto the savanna (about 3h)
+You walk on toward the savanna to the northeast.
+1h 32m: you come into dry grassland with lone trees.
+After 3h you stop and look about.
+Around you is dry grassland with lone trees, hilly ground. It is dark now. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. The sky has closed over, flat and grey. The air is warm.
+> ↖ Walk on across the savanna (about 3h)
+You head for the savanna to the northwest.
+2h 51m on, you stop.
+You stand on dry grassland with lone trees, the land gently rolling about you. Full day now. It begins to rain.
+> ↖ Walk on across the savanna (about 3h)
+You walk on toward the savanna to the northwest.
+After 2h 50m you stop and look about.
+> ← Walk on across the savanna (about 2h)
+You head for the savanna to the west.
+2h 03m on, you stop.
+Low brush lies to the west. A storm breaks: wind and hard rain.
+> ↖ Walk on across the savanna (about 3h)
+You walk on toward the savanna to the northwest.
+After 2h 50m you stop and look about.
+Rain is falling. The air is scorching.
+> ↖ Walk on across the savanna (about 3h)
+You head for the savanna to the northwest.
+1h 50m: you come into low brush.
+3h 15m: you come into dry grassland with lone trees.
+3h 15m on, you stop.
+> ↖ Walk on across the savanna (about 3h)
+You walk on toward the savanna to the northwest.
+After 2h 51m you stop and look about.
+> ↖ Cross onto the scrub (about 2h)
+You head for the scrub to the northwest.
+1h 51m: you come into low brush.
+1h 51m on, you stop.
+Around you is low brush, gently rolling ground. Clouds drift over.
+> ↑ Cross onto the savanna (about 2h)
+You walk on toward the savanna to the north.
+1h: you come into dry grassland with lone trees.
+After 2h 01m you stop and look about.
+You stand on dry grassland with lone trees, the land gently rolling about you. A stream runs to the north. The light goes long and low: dusk. The sky is clear. A moon has risen.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Night falls. The air is hot.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The air is warm.
+> ↗ Go down to the stream (about 4h)
+You head for the scrub to the northeast.
+1h 51m: you come into low brush.
+3h 59m: you wade across a stream.
+3h 59m on, you stop.
+A stream runs beside you through the low brush. A stream passes close by, running to the northeast. Full day now. The air is hot.
+> ↓ Cross onto the savanna (about 2h)
+You walk on toward the savanna to the south.
+2h 25m: you come into dry grassland with lone trees.
+After 2h 25m you stop and look about.
+Around you is dry grassland with lone trees, rolling ground.

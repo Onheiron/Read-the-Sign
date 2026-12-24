@@ -20,11 +20,12 @@ from .data import lines as _lines  # noqa: F401  (registers the rules)
 from .data.words import NOUN, WORDS
 from .narrate.rules import Narrator, check
 from .narrate.tell import Teller
-from .play import walk as _walk  # noqa: F401  (registers the actions)
+from .play import folk as _folk  # noqa: F401  (registers the actions)
+from .play import walk as _walk  # noqa: F401
 from .play.body import roll_stats
 from .sense.sight import Sight, look
 
-GROUPS = ("move", "look", "rest")
+GROUPS = ("folk", "move", "look", "rest")
 
 _problems = check(WORDS)
 if _problems:
@@ -41,6 +42,7 @@ class Game:
         self.commands: list[list] = []
         self.stats = roll_stats(seed)
         self.sky_news: dict[str, object] = {}
+        self.new_plants: list[str] = []
         self.last_sight = Sight()
         scan = Source("scan", 0.0)
         p = self.world.planet
@@ -74,6 +76,7 @@ class Game:
         choice = found[0]
         self.commands.append(list(key))
         self.sky_news = {}
+        self.new_plants = []
         self.last_sight = Sight()
         beats = ACTIONS[key[0]].perform(self, choice)
         arrived = key[:2] == ("walk", "to") and any(b.about.get("arrived") == "yes" for b in beats)
@@ -88,6 +91,7 @@ class Game:
     def look(self, careful: bool = False) -> Sight:
         sight = look(self.world, self.known, self.stats["Perception"], careful)
         self.sky_news.update(sight.sky)
+        self.new_plants += sight.new_plants
         return sight
 
     def rng(self, *name: object):
@@ -104,7 +108,8 @@ class Game:
             here = True
         if here:
             k.learn("you", "told_ground", ground, Source("seen", self.world.hour))
-        return self.teller.tell(self.view(), beats, sight.learned, sight.new_places, self.sky_news, here)
+        return self.teller.tell(self.view(), beats, sight.learned, sight.new_places, self.sky_news, here,
+                                self.new_plants, sight.herds, sight.folk)
 
     # saving ------------------------------------------------------------------
     def save(self, path: str | Path) -> None:

@@ -15,11 +15,19 @@ def pick(game: Game, rng: random.Random, visited: set[tuple[int, int]]) -> Choic
     choices = game.choices()
     k = game.known
     period = k.get("sky", "period")
+    talks = [c for c in choices if c.key[0] == "talk" and c.key[1] not in game.bot_talked]
+    if talks and rng.random() < 0.7:
+        c = talks[0]
+        game.bot_talked.add(c.key[1])
+        return c
     sleep = [c for c in choices if c.key[1:] == ("sleep",)]
     if sleep and period == "night":
         return sleep[0]
     places = [c for c in choices if c.key[:2] == ("walk", "to")
               and (k.get(c.key[2], "x"), k.get(c.key[2], "y")) not in visited]
+    towns = [c for c in places if k.get(c.key[2], "type") in ("village", "town")]
+    if towns and rng.random() < 0.8:
+        return min(towns, key=lambda c: c.hours or 99)
     if places and rng.random() < 0.6:
         return min(places, key=lambda c: c.hours or 99)
     x, y = game.view().here
@@ -43,6 +51,7 @@ def pick(game: Game, rng: random.Random, visited: set[tuple[int, int]]) -> Choic
 
 def play(seed: int, steps: int, bot_seed: int = 0) -> list[str]:
     game = Game(seed)
+    game.bot_talked = set()
     rng = random.Random(bot_seed)
     visited = {game.view().here}
     out = [f"# seed {seed}", *game.text]

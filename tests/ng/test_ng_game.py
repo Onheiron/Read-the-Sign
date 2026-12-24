@@ -47,8 +47,9 @@ def test_the_bot_plays_without_breaking():
 # What may import what: the screen is drawn from Known, so what draws never reaches the world.
 ALLOWED = {
     "core": {"core"},
-    "gen": {"core", "gen"},
+    "gen": {"core", "gen", "data"},
     "sense": {"core", "gen", "sense"},
+    "sim": {"core", "gen", "data", "sim"},
     "play": {"core", "gen", "sense", "play", "data"},
     "data": {"narrate", "data"},
     "narrate": {"core", "data", "narrate", "gen.biomes"},

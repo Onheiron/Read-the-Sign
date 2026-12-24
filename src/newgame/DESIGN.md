@@ -181,3 +181,10 @@ S0 and S1 are in (`src/newgame`, tests in `tests/ng`):
 - **front:** the text loop, the map from Known, the bot.
 
 A save is the seed and the choices; loading plays them again. A test checks that the layers import one way (what draws never reaches the world).
+
+S2 is in:
+- **gen/tongue:** a tongue's sounds and words that read as words (no three vowels, no stammer, no blocked or plain English word).
+- **gen/life:** 24 plants from forms (leaves coloured by the star), beasts from bodies, sizes and diets, the food web (grazers eat the plants of their land, hunters the beasts no bigger than them), herds with homes.
+- **gen/folk:** towns on good land by water, roads laid by the quickest way, houses of kin (couples, children, old parents), trades by what the land round allows, an elder for each town.
+- **sim/engine:** every person as a row of numbers (hunger, tiredness, health, fever, where, what they do), every hour in a few numpy steps: work by trade and season, meals from the house then the granary, fever that spreads in houses, births, old age, herds that breed and are hunted, beasts that strike when hungry, thieves at night, quarrels, traders who carry food and news between towns and stay a day. What happens is an Event; who saw it believes a Tale; at dusk folk tell what they heard, and each mouth may change it (a count grows, a name is forgotten, the day slips, a quarrel becomes a fight, "someone" becomes the one the teller dislikes). Forty days of a site take about 0.4 s.
+- **play:** sight sees plants close by, herds that are awake, the folk of a town and who is about; walking into a town tells you its name and makes you news; "Talk to" someone teaches their name, trade and house, and their version of the news, kept in Known as told by them; a second version says how it differs.
