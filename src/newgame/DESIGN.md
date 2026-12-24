@@ -103,14 +103,14 @@ The analysis of 2026-12-23 found the same faults in every layer. Each principle 
 ```
 newgame/
   core/      rng streams, store (entities, facts, lookups), Known (+ its map), events + effects, actions, rolls
-  gen/       cosmos and sky, land (terrain, water, climate, kinds of land), places; later life, peoples, tongue, history
+  gen/       cosmos and sky, land (terrain, water, climate, kinds of land), places, life, tongues, peoples, history, folk
   sense/     perception: what the world shows you goes into Known (sight now; hearing, being told later)
-  play/      the actions: walk, look, wait; the body; ways across the land
+  play/      the actions: walk, look, wait, talk, quests, ruins, the old days; the body; ways across the land; the director
   narrate/   the rule database, the grammar, the view told from Known
   data/      the content: words and the rules' lines
   front/     text loop, map from Known, bot (later the HUD)
   sim/       the living world on numpy rows: needs, work, food, fever, talk, trips, beasts
-  story/     troubles read from the sim, quests built from them, the validator, what folk truly know
+  story/     troubles read from the sim and the past, quests built from them, the validator, what folk truly know, tellings
   world.py   the world of a site, changed only by events;  game.py  the game the front ends see
 ```
 
@@ -200,3 +200,16 @@ S3 is in:
 - **front/journal:** `j` in the text loop: your troubles, what you did, what you can do now and where, what each step waits on, all from Known.
 - The bot takes troubles on and follows the steps: 7 runs of 700 choices, 18 quests mended of 22 taken.
 
+
+S4 is in:
+- **gen/peoples, gen/history:** 2-4 peoples a site (none on a land with no good spot), each with its tongue, looks, dress, greeting, burial, sacred kind of place, craft (by the land round its first town) and level (stone, bronze, iron: only with the ore and the wood, and big enough towns). A history of 220-360 years, a turn of 6 years at a time, on the site's real spots: each turn a deed is drawn from what the state allows (found, grow, learn, make a great thing, migrate, leave, make peace, war), with weights per kind and a cause read from the state (an old burning to avenge, a relic held by the others, land, hunger), or a refused bride written first. A war is repulsed, takes the town (maybe renamed) or burns it; relics are carried off or lost under the ash; peace and victories raise standing stones. Before them, the ones before: 1-2 ruins of a gone people, with what they left. `write` puts it all in the store: ruins (burned, left, old) with their finds, deepest last; towns with their founding, older names and mix; stones with their deed; relics where they are; every deed as an entity `past:*`; how each people feels about each other. History never reads set order (a test builds a site in two processes with other hash seeds) and ends at the present.
+- **gen/folk:** towns are the history's living towns, their people's; each house is of one people (mixed towns by their shares), names in its people's tongue.
+- **sim:** each person has a people; in a mixed town an old wrong between their peoples can start a quarrel.
+- **story/tellings:** who knows a deed (their own people's deeds, the old ones all of them and the young only what is in living memory; their own town's; the great wars of the land) and how their side tells it: the doers with their reason, their leader and few dead; those it was done to as a wrong, the doers' reason as an excuse, their dead doubled and the town by its old name; a third people only that it happened. Time as folk reckon it (in their own youth, their grandparents' day, N generations ago); a carving by its makers' own count of years.
+- **play/olddays:** "Ask X about the old days" (the oldest about, 2h, once a day): the deed they would tell first (of the ruin whose things you show them, of this place, their own people's, wars first), kept in Known as their telling, not sure; when another side told it otherwise you are told so. The translator learns a tongue by hearing it (every talk, every telling, a trader met on the road); at 3 it reads a people's carvings (standing stones, the stone over a ruin's gate) in full, with less a Tongues roll gives the gist, a tongue never heard is only marks.
+- **play/past:** searching a ruin (Perception, harder each time) finds what lies there, the shallow things first or what you were told lies there; a thing of a craft you have seen tells you who lived there (a guess, until someone says).
+- **story (past quests):** a relic of a living people kept by another or lost under a ruin is asked home by their first town's elder: learn where (the holders see it in their hall, the makers' old ones know the deed that carried it off), then dig it out of the ruin, ask the holders' elder to give it back (Presence) or take it unseen (Stealth); give it to the one who asked. An old wrong (a town burned or taken within 120 years, still felt) is told by an old one of the wronged: hear the doers' telling too (and the wronged's, if the asker's is not enough), then the doers' elder owns it (Presence) or you cut a stone of mourning where it was done (Craft). Done in the world's terms: the relic lies in their town, the two peoples feel better of each other (the sim's feelings change too). Truth, the validator (the relic lies where the step says, the asker is of its makers, the elder of the doers), progress, lines and rumours for all of it.
+- **play/director:** what happens on the road is read from the world (a trader of the sim on the way, a herd crossing, a bold hunter that has your scent and stops you an hour, the walls of a ruin by the way); the director only says when: 4 walking hours between two moments, 10 after a danger, a third as many on a way you walked before, a pity timer at 12 hours, the same herd or person not twice in two days.
+- **play/route:** a cost grid of every step from every tile you know (numpy), one search to every place you could walk to (the walk menu was the slowest thing in the game: a bot run is 4x faster).
+- No quest is given in a town you cannot walk to. Someone who said nothing can be done is not asked again for six days.
+- Bot: 6 fresh sites of 1100 choices: past quests taken and mended (a great drum asked back from the elder who kept it, carried home), old days asked, carvings read, 15-35 road moments a run.

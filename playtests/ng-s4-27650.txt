@@ -1,0 +1,4262 @@
+# seed 27650
+The lander settles. The light is amber, as if the whole day were late afternoon.
+Around you is tundra, rolling ground. Far off to the south and southwest lies rising land. Away, to the south and west, mountains. To the northwest, scree. A stream runs from the west to the northwest. A great peak dominates the sky to the south. Full day now. The sky is clear. The air is freezing. A purple ouvwou mat covers the ground, spongy underfoot. Eflev shrubs grow in clumps, hairy-leaved and dark red, with pods among the leaves.
+> ↓ Walk to the great peak (about 53h)
+You make for the great peak.
+4h 16m: a herd of beasts streams across the way ahead of you.
+7h 16m: you come into steppe.
+8h 43m: a meeting of rivers comes into sight to the west.
+8h 43m: a village comes into sight to the south.
+8h 43m: Ouwouq goes by with a heavy load for Iwaeloh, and nods to you.
+19h 57m: you come into evergreen forest.
+19h 57m: the light is gone. You will not find your way in the dark; you stop.
+You stand under close-set evergreens; the ground is soft with needles. Still water lies to the southeast. Night falls. The air is cold. A moon is up. Squat ikhouch spineplants grow among the stones, fleshy and purple. Squat foukhaeg succulents grow among the stones, swollen and dark red.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The sky has closed over, flat and grey. The air is freezing.
+> ↗ Walk to Iwaeloh (about 9h)
+You set out for Iwaeloh.
+1h 26m: you come into steppe.
+You reach Iwaeloh after 9h 49m.
+You walk in among the houses. Someone calls out the name of the place to you: Iwaeloh.
+The folk here are short and broad. They have pale skin and large dark eyes that hardly blink. They wear thick felted coats and live in tents of stitched hide. They call themselves the Vefi.
+Hides are stretched on frames everywhere: they work leather.
+You stand on steppe, the land rolling about you. A stream runs to the southeast. Full day now. The air is cool. A few folk are at work; children run between the houses.
+> ? Ask a woman what troubles the folk here (1h)
+Ouche says all is well enough here, for now.
+> ☻ Talk to Ouche, the crafter (1h)
+You speak with Ouche again.
+Ouche says Ouche and Oqae had words here, a few days ago.
+> ← Walk to where the rivers meet (about 10h)
+You make for where the rivers meet.
+7h 04m: a herd of chokhivih streams across the way ahead of you.
+10h 08m: you wade across a river.
+You reach where the rivers meet after 10h 08m.
+You stand where two rivers run together into one.
+A river runs beside you through the steppe. Tundra lies to the northwest. A river passes close by, running to the west. It is dark now. The air is cold. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+To the north and northwest there is high ground. To the southwest, west and northwest, tundra. Dawn comes up, grey, then coloured. The clouds break up; the sky is clear. The air is freezing. To the south, some ten beasts: six-legged, scaled, tusked, the size of a deer. Chokhivih, they are called.
+> ↙ Cross onto the tundra (about 4h)
+You walk on toward the land to the southwest.
+2h 01m: you come into tundra.
+After 4h you stop and look about.
+Around you is tundra, rolling ground. The land rises to the north and northwest. Full day now.
+> ↙ Walk on across the tundra (about 4h)
+You head for the tundra to the southwest.
+4h 08m: a great peak comes into sight to the north.
+4h 08m on, you stop.
+Scree spreads to the southwest and west. To the south there is high ground. Clouds drift over.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northwest.
+2h 03m: a few beasts lift their heads to watch you pass.
+After 4h 02m you stop and look about.
+The land rises to the west and northwest. A stream runs from the west to the northwest. Ouwe shrubs grow in clumps, small hard-leaved and dark red, with nuts among the leaves. Some ten beasts to the southwest, six-legged and bare-skinned, heavy-jawed, as big as an ox: chou.
+> → Walk to where the rivers meet (about 9h)
+You set out for where the rivers meet.
+10h 05m: you wade across a river.
+10h 05m: you come into steppe.
+You reach where the rivers meet after 10h 05m.
+You stand where two rivers run together into one.
+A river runs beside you through the steppe. Night falls. The sky is clear. The air is cold. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The air is freezing. Close by, some ten chokhivih.
+> ↖ Cross onto the tundra (about 5h)
+You head for the tundra to the northwest.
+2h 19m: you wade across a stream.
+2h 19m: you come into tundra.
+2h 19m: a herd of chokhivih streams across the way ahead of you.
+4h 41m: you wade across a stream.
+4h 41m on, you stop.
+A stream runs beside you through the tundra. Away, to the southwest, rising land. To the northwest, scree. Far off to the southwest lies a mountain wall. A stream passes close by, running to the northwest. Full day now.
+> ↖ Walk to the great peak (about 35h)
+You make for the great peak.
+10h: a great peak comes into sight to the southwest.
+10h: a meeting of rivers comes into sight to the southwest.
+13h 12m: you come into scree.
+16h 27m: night comes down and you can no longer see the ground. You stop.
+You stand on scree, the slope steep, hilly under you. It is dark now. The air is cold. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The air is freezing.
+> ↗ Walk on across the rock (about 7h)
+You walk on toward the rock to the northeast.
+After 6h 33m you stop and look about.
+Ice stretches to the north, northeast and west. To the west and northwest there is high ground. To the west the land climbs into mountains. Full day now. Cloud comes across the sky.
+> ↖ Walk to the great peak (about 19h)
+You set out for the great peak.
+16h 06m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. The clouds break up; the sky is clear. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+To the north and northeast, ice. The land rises to the northeast. A stream runs to the northwest. The sky pales in the east. The sky has closed over, flat and grey.
+> ↗ Walk on across the rock (about 5h)
+You head for the land to the northeast.
+6h 19m on, you stop.
+Ice lies to the north and northeast. Full day now. Snow is falling.
+> ↖ Walk to the great peak (about 16h)
+You make for the great peak.
+7h 41m: you come into ice.
+11h 13m: a great peak comes into sight to the southwest.
+You reach the great peak after 15h 57m.
+You stand on the summit of the great peak, cold wind across it, the land spread below.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. Clouds drift over.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. The air is bitter.
+> ↖ Walk on across the ice (about 6h)
+You walk on toward the land to the northwest.
+4h 15m: a lake comes into sight to the west.
+After 8h 37m you stop and look about.
+To the west and northwest, scree. Still water lies to the west and northwest. Full day now. The air is freezing.
+> ↗ Walk on across the ice (about 6h)
+You head for the land to the northeast.
+8h 38m on, you stop.
+The sky is clear.
+> ↓ Walk to where the rivers meet (about 58h)
+You set out for where the rivers meet.
+7h 55m: night comes down and you can no longer see the ground. You stop.
+Night falls. Cloud comes across the sky. The air is bitter.
+> ☾ Sleep until it is light
+You sleep through 13h of dark.
+The sky pales in the east. The clouds break up; the sky is clear.
+> → Walk on across the ice (about 5h)
+You walk on toward the land to the east.
+After 6h 13m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. Full day now. The air is freezing.
+> ↗ Walk on across the ice (about 6h)
+You head for the land to the northeast.
+8h 40m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Scree lies to the northeast. The sky has closed over, flat and grey.
+> ↗ Go down the slope (about 9h)
+You walk on toward the ice to the northeast.
+After 8h 37m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. Snow is falling.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+To the northeast, scree. Dawn comes up, grey, then coloured. Clouds drift over.
+> ↘ Walk on across the ice (about 6h)
+You head for the land to the southeast.
+8h 29m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Scree stretches to the east and southeast. To the east and southeast, tundra. Full day now. Cloud comes across the sky.
+> ↙ Walk to where the rivers meet (about 53h)
+You make for where the rivers meet.
+3h 11m: you come into scree.
+14h 24m: the light is gone. You will not find your way in the dark; you stop.
+You stand on scree, the slope hilly under you. Night falls. The sky has closed over, flat and grey. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Ice lies to the southwest. The sky pales in the east. The sky is clear.
+> ↓ Cross onto the ice (about 5h)
+You walk on toward the ice to the south.
+5h 17m: you come into ice.
+After 5h 17m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. Full day now. Clouds drift over.
+> ↙ Walk on across the ice (about 6h)
+You head for the land to the southwest.
+8h 43m on, you stop.
+To the southeast and south, scree. To the southeast, some twenty beasts: six-legged, shaggy, striped, no bigger than a cat. Gigev, they are called.
+> ↙ Walk to where the rivers meet (about 39h)
+You set out for where the rivers meet.
+6h 13m: you come into scree.
+8h 27m: night comes down and you can no longer see the ground. You stop.
+You stand on scree, the slope hilly under you. It is dark now. The clouds break up; the sky is clear. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+A stream runs to the southeast. Dawn comes up, grey, then coloured. Some twenty gigev to the southeast.
+> → Walk on across the rock (about 5h)
+You walk on toward the rock to the east.
+After 4h 30m you stop and look about.
+Full day now. Cloud comes across the sky.
+> ↙ Walk to where the rivers meet (about 36h)
+You make for where the rivers meet.
+18h 53m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. The sky is clear. The air is freezing. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east. The sky has closed over, flat and grey.
+> ↗ Walk on across the rock (5h 46m)
+You head for the rock to the northeast.
+6h 24m on, you stop.
+Full day now.
+> ↙ Walk to where the rivers meet (about 23h)
+You set out for where the rivers meet.
+8h 19m: you come into tundra.
+16h 24m: night comes down and you can no longer see the ground. You stop.
+You stand on tundra, the land gently rolling about you. It is dark now. The air is cold. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Dawn comes up, grey, then coloured. The clouds break up; the sky is clear. The air is freezing.
+> ↙ Walk to where the rivers meet (about 7h)
+You make for where the rivers meet.
+6h 57m: you wade across a river.
+You reach where the rivers meet after 6h 57m.
+You stand where two rivers run together into one.
+A river runs beside you through the tundra. A stream runs to the west. Full day now.
+> ← Walk to the great peak (about 28h)
+You set out for the great peak.
+6h 28m: you wade across a stream.
+6h 28m: you come into scree.
+16h 50m: you come into ice.
+16h 50m: the light is gone. You will not find your way in the dark; you stop.
+Ice underfoot, ridged and grey, and wind across it. Night falls. Snow is falling. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+The sky pales in the east.
+> ← Walk to the great peak (about 23h)
+You make for the great peak.
+23h 01m: night comes down and you can no longer see the ground. You stop.
+It is dark now. The sky is clear. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. Snow is falling. The air is bitter.
+> ← Walk to the great peak (about 6h)
+You set out for the great peak.
+You reach the great peak after 6h 22m.
+You stand on the summit of the great peak, cold wind across it, the land spread below.
+Ice underfoot, ridged and grey, and wind across it. Full day now. Clouds drift over.
+> ↓ Walk to the great peak (about 24h)
+You make for the great peak.
+16h 38m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. The air is bitter. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east. Snow is falling.
+> ↙ Walk to the great peak (about 15h)
+You set out for the great peak.
+You reach the great peak after 15h 08m.
+You stand on the summit of the great peak, cold wind across it, the land spread below.
+Ice underfoot, ridged and grey, and wind across it. Full day now. Cloud comes across the sky.
+> ↙ Go down the slope (about 9h)
+You walk on toward the ice to the southwest.
+After 8h 43m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. The air is bitter.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+Dawn comes up, grey, then coloured. The clouds break up; the sky is clear.
+> ↓ Walk on across the ice (about 6h)
+You head for the ice to the south.
+6h 08m on, you stop.
+Full day now.
+> ↓ Walk on across the ice (about 4h)
+You walk on toward the land to the south.
+After 6h 09m you stop and look about.
+A stream runs to the south.
+> → Walk to the great peak (about 69h)
+You make for the great peak.
+9h 35m: night comes down and you can no longer see the ground. You stop.
+Night falls. The sky has closed over, flat and grey. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. Snow is falling. The air is bitter.
+> ↘ Walk on across the ice (about 6h)
+You head for the land to the southeast.
+8h 36m on, you stop.
+Scree stretches to the east and southeast. A stream runs from the northeast to the east. Full day now. Clouds drift over.
+> → Walk to the great peak (about 60h)
+You set out for the great peak.
+13h 32m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now. The sky is clear. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. Cloud comes across the sky. The air is bitter.
+> ↘ Go down the slope (about 8h)
+You walk on toward the rock to the southeast.
+7h 34m: you come into scree.
+After 7h 34m you stop and look about.
+You stand on scree, the slope steep under you. Full day now. The air is freezing.
+> ↘ Walk on across the rock (about 6h)
+You head for the rock to the southeast.
+6h 20m on, you stop.
+You stand on scree, the slope hilly under you. To the east and southeast, tundra. Still water lies to the southeast. A stream runs to the southeast.
+> ↓ Walk on across the rock (about 4h)
+You walk on toward the rock to the south.
+After 4h 26m you stop and look about.
+A stream runs from the east to the south.
+> → Walk to the great peak (about 42h)
+You make for the great peak.
+1h 30m: you come into tundra.
+2h 58m: night comes down and you can no longer see the ground. You stop.
+Around you is tundra, steep, hilly ground. Night falls. The air is cold.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The air is freezing. Two beasts to the east, six-legged and plated, crested, as big as an ox: ouli.
+> → Walk to the great peak (about 39h)
+You set out for the great peak.
+1h 27m: one of the ouli stands across your way, watching. You keep very still for an hour, and at last it goes.
+You stop after 1h 27m.
+Full day now.
+> ↙ Walk on across the tundra (about 4h)
+You head for the tundra to the southwest.
+4h 09m on, you stop.
+Scree lies to the southwest. A stream runs to the southeast. The sky has closed over, flat and grey.
+> → Walk to the great peak (about 40h)
+You make for the great peak.
+7h 27m: you wade across a stream.
+16h 26m: you come into scree.
+16h 26m: the light is gone. You will not find your way in the dark; you stop.
+You stand on scree, the slope hilly under you. It is dark now. The clouds break up; the sky is clear. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Dawn comes up, grey, then coloured.
+> ↗ Walk on across the rock (about 6h)
+You walk on toward the rock to the northeast.
+After 6h 19m you stop and look about.
+Full day now.
+> → Walk to the great peak (about 27h)
+You set out for the great peak.
+16h 54m: night comes down and you can no longer see the ground. You stop.
+Night falls. Clouds drift over. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+To the southwest, ice. The sky pales in the east. The sky is clear.
+> → Walk to the great peak (about 24h)
+You make for the great peak.
+4h 21m: you come into ice.
+21h 01m: the light is gone. You will not find your way in the dark; you stop.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. Cloud comes across the sky. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. Snow is falling. The air is bitter.
+> → Walk on across the ice (about 6h)
+You head for the ice to the east.
+6h 04m: a peak comes into sight to the east.
+6h 04m on, you stop.
+Full day now. The sky has closed over, flat and grey. The air is freezing.
+> → Walk on across the ice (about 4h)
+You walk on toward the land to the east.
+After 6h 04m you stop and look about.
+> ↑ Walk to the great peak (about 7h)
+You set out for the great peak.
+You reach the great peak after 7h 09m.
+You stand on the summit of the great peak, cold wind across it, the land spread below.
+Ice underfoot, ridged and grey, and wind across it. Scree stretches to the north, east, southeast and northwest. To the northwest, tundra.
+> ↗ Walk on across the ice (about 6h)
+You head for the land to the northeast.
+4h 17m: night comes down and you can no longer see the ground. You stop.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east. The air is bitter.
+> → Go down the slope (about 6h)
+You walk on toward the ice to the east.
+6h 13m on, you stop.
+Scree stretches to the northeast and east. To the northeast, tundra. Full day now. The clouds break up; the sky is clear. The air is freezing.
+> → Walk to the peak (about 32h)
+You make for the peak.
+9h 24m: you come into scree.
+15h 42m: the light is gone. You will not find your way in the dark; you stop.
+You stand on scree, the slope rolling under you. It is dark now. Clouds drift over. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. Snow is falling.
+> → Walk to the peak (about 21h)
+You set out for the peak.
+8h 52m: a cave mouth comes into sight to the southeast.
+15h 44m: you come into ice.
+21h 53m: night comes down and you can no longer see the ground. You stop.
+Ice underfoot, ridged and grey, and wind across it. Night falls. Snow is falling. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Scree stretches to the northeast. The sky pales in the east. Cloud comes across the sky.
+> ↙ Walk to the cave (about 8h)
+You make for the cave.
+7h 35m: you come into scree.
+You reach the cave after 7h 35m.
+You stand at the cave mouth. Cold air breathes out of the dark.
+You stand on scree, the slope mountainous under you. To the southwest, tundra. Full day now.
+> → Walk to the peak (about 19h)
+You set out for the peak.
+6h 37m: you come into ice.
+16h 24m: the light is gone. You will not find your way in the dark; you stop.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. The sky is clear. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+Dawn comes up, grey, then coloured. The sky has closed over, flat and grey. The air is bitter.
+> → Walk on across the ice (about 6h)
+You head for the ice to the east.
+3h 04m: a great peak comes into sight to the southeast.
+After 6h 05m you stop and look about.
+Full day now. The air is freezing.
+> ← Walk to the peak (2h 44m)
+You make for the peak.
+You reach the peak after 3h 02m.
+You stand on the summit. The land falls away on every side.
+Ice underfoot, ridged and grey, and wind across it. Snow is falling.
+> ↘ Walk to the great peak (about 21h)
+You set out for the great peak.
+14h 35m: night comes down and you can no longer see the ground. You stop.
+Night falls. Snow is falling. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+Scree spreads to the southwest. The sky pales in the east. The air is bitter.
+> ↓ Go down the slope (about 6h)
+You walk on toward the ice to the south.
+6h 11m on, you stop.
+To the southwest, scree. Full day now. Clouds drift over. The air is freezing.
+> ↗ Climb toward the higher ground (about 9h)
+You head for the ice to the northeast.
+After 9h 08m you stop and look about.
+> ↗ Walk on across the ice (about 6h)
+You walk on toward the land to the northeast.
+8h 37m on, you stop.
+It is dark now. Snow is falling. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Scree lies to the northeast. Dawn comes up, grey, then coloured. The clouds break up; the sky is clear.
+> ↓ Walk to the great peak (about 16h)
+You make for the great peak.
+You reach the great peak after 15h 38m.
+You stand on the summit of the great peak, cold wind across it, the land spread below.
+Ice underfoot, ridged and grey, and wind across it. Full day now. Cloud comes across the sky.
+> ↗ Go down the slope (about 9h)
+You head for the ice to the northeast.
+After 8h 38m you stop and look about.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 13h of dark.
+The sky pales in the east. Snow is falling. The air is bitter.
+> ↘ Walk on across the ice (about 8h)
+You walk on toward the ice to the southeast.
+8h 29m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Full day now. The air is freezing.
+> → Walk on across the ice (about 6h)
+You head for the ice to the east.
+After 6h 02m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. To the northeast, scree. The sky has closed over, flat and grey.
+> → Walk on across the ice (about 4h)
+You walk on toward the land to the east.
+6h 07m on, you stop.
+The light goes long and low: dusk. A moon is up.
+> ↗ Cross onto the rock (about 6h)
+You head for the rock to the northeast.
+3h 08m: you come into scree.
+3h 08m: the light is gone. You will not find your way in the dark; you stop.
+You stand on scree, the slope steep, hilly under you. It is dark now. The sky is clear.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over.
+> ↗ Walk on across the rock (about 5h)
+You walk on toward the land to the northeast.
+After 6h 20m you stop and look about.
+Tundra stretches to the north, northeast and east. A stream runs to the east. Full day now.
+> ↑ Walk on across the rock (about 4h)
+You head for the rock to the north.
+4h 27m on, you stop.
+The clouds break up; the sky is clear.
+> ↖ Walk on across the rock (about 5h)
+You walk on toward the land to the northwest.
+After 6h 14m you stop and look about.
+To the north and northeast, tundra. In the distance, to the west, high ground.
+> ↖ Walk on across the rock (about 6h)
+You head for the rock to the northwest.
+6h 14m on, you stop.
+Tundra stretches to the north, northeast and northwest. A stream runs to the northeast. Night falls. Cloud comes across the sky. The air is freezing. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+To the north and northwest, tundra. A stream runs to the north. The sky pales in the east. Snow is falling.
+> ↖ Cross onto the tundra (about 4h)
+You walk on toward the tundra to the northwest.
+2h 01m: you come into tundra.
+After 4h you stop and look about.
+You stand on tundra, the land gently rolling about you. Scree spreads to the southwest and west. To the west, ice. A stream runs to the north. Full day now. The sky has closed over, flat and grey.
+> ↖ Walk on across the tundra (about 4h)
+You head for the land to the northwest.
+4h on, you stop.
+Around you is tundra, hilly ground. A stream passes close by, running to the northeast.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the land to the northwest.
+After 3h 59m you stop and look about.
+Far off to the north and west lies rising land. Scree stretches to the west. To the northwest, steppe. A stream runs from the north to the northwest. The sky is clear. The air is cool. To the northeast, some ten beasts: long-bodied, legless, scaled, long-tailed, no bigger than a cat. Aeqo, they are called.
+> ↖ Walk on across the tundra (about 4h)
+You head for the land to the northwest.
+4h 03m on, you stop.
+A stream passes close by, running from the southwest to the northwest. Clouds drift over.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the north.
+2h 50m: a village comes into sight to the northwest.
+After 2h 50m you stop and look about.
+You stand on tundra, the land gently rolling about you. Steppe lies to the north and northwest. Still water lies to the northwest. A river runs to the northwest. Ouchigae shrubs grow in clumps, hairy-leaved and bronze, with berries among the leaves.
+> ↖ Walk to the village (about 6h)
+You set out for the village.
+1h 02m: you come into steppe.
+2h 04m: night comes down and you can no longer see the ground. You stop.
+Around you is steppe, steep, hilly ground. A stream passes close by, running from the north to the northwest. It is dark now. The air is cold. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The air is freezing.
+> ↖ Walk to the village (about 3h)
+You make for the village.
+3h 11m: you wade across a stream.
+You reach the village after 3h 11m.
+This is Ouqoch, a village, they tell you, staring at your suit.
+The folk here are Vefi too.
+A stream runs beside you through the steppe. To the west, tundra. In the distance, to the north, a mountain wall. A river passes close by, running to the northwest. Full day now. The clouds break up; the sky is clear. A few folk are about the houses; the rest are out working the land.
+> ? Ask an old man what troubles the folk here (1h)
+Aegi thinks, then shakes their head: nothing is wrong here that they know of.
+> ☻ Talk to Aegi (1h)
+You speak with Aegi again.
+Aegi says Aeveg and Oukhael came to blows in Wilaev, some days ago.
+> ↑ Walk on across the steppe (about 2h)
+You head for the steppe to the north.
+1h 19m: you wade across a stream.
+2h 19m on, you stop.
+Still water lies to the north and northwest.
+> ← Walk on across the steppe (about 4h)
+You walk on toward the steppe to the west.
+2h 25m: you wade across a river.
+After 3h 50m you stop and look about.
+To the north there is high ground. The air is cool.
+> ← Walk on across the steppe (about 2h)
+You head for the steppe to the west.
+2h 03m on, you stop.
+> ↑ Walk on across the steppe (about 2h)
+You walk on toward the steppe to the north.
+After 2h 01m you stop and look about.
+Still water lies to the north, northeast and northwest. Far off to the north lies uplands.
+> ↖ Walk on that way (about 4h)
+You head for the land to the northwest.
+You stop after 1h.
+Far off, to the north, uplands.
+> ← Walk on that way (about 3h)
+You walk on toward the land to the west.
+You stop after 1h 26m.
+The land rises to the north. Cloud comes across the sky.
+> ← Walk on across the steppe (about 1h)
+You head for the steppe to the west.
+1h: a few chokhivih lift their heads to watch you pass.
+1h on, you stop.
+A lake lies at your side, past the steppe. To the north there is high ground.
+> ↙ Walk on across the steppe (about 3h)
+You walk on toward the steppe to the southwest.
+After 3h 04m you stop and look about.
+Tundra stretches to the southwest. Night falls. The air is cold. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The sky is clear. The air is freezing. To the north, some ten chokhivih.
+> ← Walk on across the steppe (about 2h)
+You head for the steppe to the west.
+2h 01m: a great lake comes into sight to the northwest.
+2h 01m on, you stop.
+Still water lies to the northwest. The land rises to the north and northeast. To the west, evergreen forest. A stream runs to the west. Full day now. The sky has closed over, flat and grey.
+> ← Walk on across the steppe (about 2h)
+You walk on toward the steppe to the west.
+After 2h 02m you stop and look about.
+> ← Walk on across the steppe (about 2h)
+You head for the land to the west.
+2h 01m on, you stop.
+Scree lies to the southwest. To the south, tundra. Ice stretches to the southwest. The clouds break up; the sky is clear. A bronze aelehaeh moss covers the ground, crusted underfoot.
+> ← Walk on across the steppe (about 2h)
+You walk on toward the land to the west.
+You stop after 1h 01m.
+> ↙ Walk on across the steppe (about 4h)
+You head for the land to the southwest.
+4h 03m: you come into evergreen forest.
+After 4h 03m you stop and look about.
+You stand under close-set evergreens; the ground is soft with needles. A stream passes close by, running to the southwest. The air is cool. Vehof trees rise here, bronze-leaved, hung with heavy hanging flowers.
+> ↘ Cross onto the tundra (about 4h)
+You walk on toward the land to the southeast.
+2h 09m: you come into tundra.
+4h 18m on, you stop.
+You stand on tundra, the land steep, hilly about you.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+After 2h 51m you stop and look about.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+1h 43m: you wade across a stream.
+3h 09m on, you stop.
+Around you is tundra, mountainous ground. It is dark now. The air is cold. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over. The air is freezing.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+After 2h 55m you stop and look about.
+Still water lies to the northwest. Full day now.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+2h 56m on, you stop.
+Evergreen forest stretches to the northwest. Some twenty aeqo to the northwest.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+After 2h 51m you stop and look about.
+A river runs to the northwest.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+2h 49m on, you stop.
+A river runs from the west to the northwest. Some twenty beasts to the west, two-legged and furred, horned, no bigger than a cat: voule. To the west, two beasts: two-legged, feathered, long-tailed, as big as an ox. Ivowaeg, they are called.
+> ↖ Go down to the stream (about 5h)
+You head for the pinewood to the northwest.
+2h 05m: a few ivowaeg lift their heads to watch you pass.
+4h 52m: you wade across a stream.
+4h 52m: you come into evergreen forest.
+After 4h 52m you stop and look about.
+You stand under close-set evergreens; the ground is soft with needles. To the northwest, tundra. A stream passes close by, running to the southwest. The sky is clear. The air is cool.
+> ↖ Walk on through the pinewood (about 5h)
+You walk on toward the pinewood to the northwest.
+4h 48m on, you stop.
+You stand under close-set evergreens; the ground is soft with needles. A river passes close by, running from the north to the west. Night falls. The air is cold. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The air is freezing. To the west, some ten ivowaeg.
+> ← Go down to the river (about 5h)
+You head for the pinewood to the west.
+2h 43m: you wade across a river.
+5h 27m: you wade across a river.
+After 5h 27m you stop and look about.
+A river passes close by, running to the west. Full day now. The air is cold.
+> ← Walk on through the pinewood (about 5h)
+You walk on toward the pinewood to the west.
+2h 44m: you wade across a river.
+5h 30m: you wade across a river.
+5h 30m on, you stop.
+You stand under close-set evergreens; the ground is soft with needles. Tundra lies to the southwest and northwest. A river runs to the west.
+> ← Cross onto the tundra (about 5h)
+You head for the tundra to the west.
+2h 34m: you wade across a river.
+2h 34m: you come into tundra.
+2h 34m: a few ivowaeg lift their heads to watch you pass.
+5h 12m: you wade across a river.
+After 5h 12m you stop and look about.
+A river runs beside you through the tundra. A river passes close by, running to the northwest. Some ten ivowaeg to the northwest. To the east, two ivowaeg.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+3h 22m: you wade across a stream.
+3h 22m on, you stop.
+To the west, scree. A stream passes close by, running to the west. Dusk comes on. A moon is up.
+> ↘ Walk to the great peak (about 46h)
+You set out for the great peak.
+1h 59m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. Cloud comes across the sky. The air is freezing. Some ten ivowaeg to the north.
+> ↓ Walk on across the tundra (about 3h)
+You head for the tundra to the south.
+After 2h 50m you stop and look about.
+Full day now.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+2h 57m on, you stop.
+You stand on tundra, the land rolling about you.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+After 3h 59m you stop and look about.
+Around you is tundra, steep, hilly ground.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the south.
+3h 01m on, you stop.
+Scree lies to the south.
+> ↙ Walk on across the tundra (about 4h)
+You head for the tundra to the southwest.
+After 3h 59m you stop and look about.
+The clouds break up; the sky is clear.
+> ↙ Go down the slope (about 4h)
+You walk on toward the tundra to the southwest.
+4h 09m on, you stop.
+The light goes long and low: dusk. The air is cold. A moon has risen.
+> ↘ Climb toward the higher ground (4h 03m)
+You head for the tundra to the southeast.
+2h 10m: night comes down and you can no longer see the ground. You stop.
+A lake lies at your side, past the tundra. Night falls.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east. The air is freezing.
+> ↘ Climb toward the higher ground (about 5h)
+You walk on toward the rock to the southeast.
+5h 44m: you come into scree.
+After 5h 44m you stop and look about.
+You stand on scree, the slope steep, hilly under you. Full day now. The sky has closed over, flat and grey.
+> ↓ Walk on across the rock (about 4h)
+You head for the rock to the south.
+4h 25m on, you stop.
+To the southwest, evergreen forest. A stream runs to the southwest.
+> ↓ Walk on across the rock (about 4h)
+You walk on toward the rock to the south.
+After 4h 26m you stop and look about.
+> ↑ Walk to where the rivers meet (about 56h)
+You make for where the rivers meet.
+2h 02m: you come into tundra.
+7h 47m: the light is gone. You will not find your way in the dark; you stop.
+You stand on tundra, the land steep, hilly about you. It is dark now. Snow is falling. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured.
+> ↘ Cross onto the rock (about 6h)
+You head for the rock to the southeast.
+3h 24m: you come into scree.
+6h 31m on, you stop.
+You stand on scree, the slope steep, hilly under you. Full day now. The sky is clear.
+> ↘ Walk on across the rock (about 7h)
+You walk on toward the rock to the southeast.
+After 6h 33m you stop and look about.
+> ↓ Walk on across the rock (about 4h)
+You head for the rock to the south.
+4h 28m on, you stop.
+> ↓ Cross onto the tundra (about 4h)
+You walk on toward the tundra to the south.
+3h 42m: you come into tundra.
+After 3h 42m you stop and look about.
+Around you is tundra, steep ground. Night falls. The air is cold. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+A stream runs to the south. The sky pales in the east. Clouds drift over. The air is freezing.
+> ◷ Wait an hour (1h)
+You wait 1h.
+All is as it was.
+> ↓ Go down the slope (about 3h)
+You head for the tundra to the south.
+3h on, you stop.
+You stand on tundra, the land hilly about you. A stream passes close by, running to the southeast. Full day now.
+> ↙ Walk on across the tundra (about 2h)
+You walk on toward the tundra to the southwest.
+After 2h you stop and look about.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+2h 50m on, you stop.
+Evergreen forest lies to the west.
+> ← Enter the pinewood (about 3h)
+You walk on toward the pinewood to the west.
+1h 43m: you come into evergreen forest.
+After 3h 27m you stop and look about.
+You stand under close-set evergreens; the ground is soft with needles. The air is cool.
+> ← Go down to the stream (about 4h)
+You head for the pinewood to the west.
+3h 43m: you wade across a stream.
+3h 43m on, you stop.
+You stand under close-set evergreens; the ground is soft with needles.
+> ← Walk on through the pinewood (about 3h)
+You walk on toward the pinewood to the west.
+After 3h 25m you stop and look about.
+Dusk comes on. The air is cold. A moon is up.
+> ← Walk on through the pinewood (about 3h)
+You head for the pinewood to the west.
+1h 43m: night comes down and you can no longer see the ground. You stop.
+It is dark now. The clouds break up; the sky is clear.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. Cloud comes across the sky. The air is freezing.
+> ← Walk on through the pinewood (about 3h)
+You walk on toward the pinewood to the west.
+3h 26m: a meeting of rivers comes into sight to the west.
+3h 26m on, you stop.
+To the northwest, scree. A river passes close by, running to the west. Full day now.
+> ← Walk to where the rivers meet (about 3h)
+You set out for where the rivers meet.
+2h 42m: you wade across a river.
+You reach where the rivers meet after 2h 42m.
+You stand where two rivers run together into one.
+You stand under close-set evergreens; the ground is soft with needles. Tundra spreads to the west. A stream passes close by, running to the west.
+> ← Walk on through the pinewood (about 3h)
+You head for the land to the west.
+2h 01m: you wade across a stream.
+4h 05m: you wade across a stream.
+After 4h 05m you stop and look about.
+A stream passes close by, running to the west. To the north, some twenty voule.
+> ← Walk on through the pinewood (about 4h)
+You walk on toward the land to the west.
+2h 06m: you wade across a stream.
+3h 55m: you wade across a stream.
+3h 55m: you come into tundra.
+3h 55m on, you stop.
+A stream runs beside you through the tundra. To the north, west and northwest, scree. The air is cool.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+After 3h 02m you stop and look about.
+Rain is falling.
+> ↖ Climb toward the higher ground (about 4h)
+You walk on toward the tundra to the northwest.
+4h 25m on, you stop.
+Scree lies to the northwest. Night falls. The sky has closed over, flat and grey. The air is freezing. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+To the north, scree. The sky pales in the east. The sky is clear.
+> ↖ Cross onto the rock (about 5h)
+You head for the land to the northwest.
+3h 21m: you come into scree.
+After 6h 44m you stop and look about.
+You stand on scree, the slope steep, hilly under you. Full day now.
+> ↖ Walk on across the rock (about 5h)
+You walk on toward the land to the northwest.
+7h 43m: you come into ice.
+7h 43m on, you stop.
+Ice underfoot, ridged and grey, and wind across it.
+> ↑ Walk on across the ice (about 4h)
+You head for the land to the north.
+After 6h 01m you stop and look about.
+Scree stretches to the northeast. The light goes long and low: dusk.
+> ↓ Walk on across the ice (5h 27m)
+You walk on toward the ice to the south.
+3h 04m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Dawn comes up, grey, then coloured.
+> ↓ Cross onto the rock (about 5h)
+You head for the rock to the south.
+5h 14m: you come into scree.
+5h 14m on, you stop.
+You stand on scree, the slope steep, hilly under you. Full day now. Clouds drift over.
+> ↓ Walk on across the rock (about 4h)
+You walk on toward the rock to the south.
+After 4h 28m you stop and look about.
+> ↓ Walk on across the rock (about 4h)
+You head for the rock to the south.
+4h 30m on, you stop.
+> ↑ Walk on across the rock (4h 14m)
+You walk on toward the rock to the north.
+After 4h 42m you stop and look about.
+> ↓ Walk on across the rock (4h 03m)
+You head for the rock to the south.
+2h 15m: night comes down and you can no longer see the ground. You stop.
+Night falls.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The clouds break up; the sky is clear.
+> ↓ Walk on across the rock (about 4h)
+You walk on toward the rock to the south.
+4h 29m on, you stop.
+Full day now.
+> ↑ Walk on across the rock (4h 12m)
+You head for the rock to the north.
+After 4h 40m you stop and look about.
+> ↘ Go down the slope (about 5h)
+You walk on toward the tundra to the southeast.
+5h 13m: you come into tundra.
+5h 13m on, you stop.
+Around you is tundra, steep, hilly ground. Cloud comes across the sky.
+> ← Cross onto the rock (about 4h)
+You head for the rock to the west.
+2h 19m: you come into scree.
+After 4h 34m you stop and look about.
+You stand on scree, the slope steep, hilly under you.
+> ↑ Walk on across the rock (4h 12m)
+You walk on toward the rock to the north.
+2h 19m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now. Snow is falling.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured.
+> ↑ Walk on across the rock (4h 14m)
+You head for the rock to the north.
+4h 42m on, you stop.
+Full day now.
+> ↘ Go down the slope (about 6h)
+You walk on toward the rock to the southeast.
+After 6h 22m you stop and look about.
+It begins to rain.
+> ↗ Walk on across the rock (about 5h)
+You head for the rock to the northeast.
+1h 59m: you come into tundra.
+5h 08m: you come into scree.
+5h 08m on, you stop.
+The sky has closed over, flat and grey.
+> ↑ Walk on across the rock (about 5h)
+You walk on toward the rock to the north.
+After 4h 41m you stop and look about.
+Night falls.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east.
+> ↑ Walk on across the rock (about 5h)
+You head for the rock to the north.
+4h 38m on, you stop.
+Full day now. Snow is falling.
+> ↑ Walk on across the rock (about 5h)
+You walk on toward the rock to the north.
+After 4h 33m you stop and look about.
+To the north and northwest, ice. Clouds drift over.
+> → Walk on across the rock (about 4h)
+You head for the rock to the east.
+4h 27m on, you stop.
+Some twenty voule to the southeast.
+> ↖ Cross onto the ice (about 8h)
+You walk on toward the ice to the northwest.
+7h 31m: you come into ice.
+After 7h 31m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. The sky is clear.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. Cloud comes across the sky.
+> ↖ Walk on across the ice (about 6h)
+You head for the land to the northwest.
+7h 23m: you come into scree.
+7h 23m on, you stop.
+You stand on scree, the slope rolling under you. Ice stretches to the northwest. A stream runs from the west to the northwest. Full day now.
+> ↖ Go down to the stream (about 9h)
+You walk on toward the ice to the northwest.
+4h 16m: you come into ice.
+8h 55m: you wade across a stream.
+After 8h 55m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. A stream runs to the north. Snow is falling.
+> ↗ Climb toward the higher ground (about 9h)
+You head for the ice to the northeast.
+4h 28m: night comes down and you can no longer see the ground. You stop.
+Night falls. The clouds break up; the sky is clear. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+A stream runs to the northwest. The sky pales in the east. The sky has closed over, flat and grey. The air is bitter.
+> → Walk on across the ice (about 6h)
+You walk on toward the ice to the east.
+6h 05m on, you stop.
+Full day now. The air is freezing.
+> ↓ Walk on across the ice (about 6h)
+You head for the ice to the south.
+After 6h 07m you stop and look about.
+Snow is falling.
+> ↗ Walk on across the ice (about 9h)
+You walk on toward the ice to the northeast.
+8h 48m on, you stop.
+Dusk comes on. Clouds drift over. A moon has risen.
+> ↗ Walk on across the ice (about 9h)
+You head for the ice to the northeast.
+4h 18m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 13h of dark.
+Dawn comes up, grey, then coloured. Snow is falling. The air is bitter.
+> ↑ Walk on across the ice (about 6h)
+You walk on toward the ice to the north.
+After 6h 06m you stop and look about.
+Full day now. Cloud comes across the sky. The air is freezing.
+> → Walk on across the ice (about 6h)
+You head for the ice to the east.
+6h 06m on, you stop.
+The sky is clear.
+> ↙ Walk on across the ice (about 8h)
+You walk on toward the ice to the southwest.
+After 8h 40m you stop and look about.
+Night falls. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. Snow is falling. The air is bitter.
+> → Walk on across the ice (about 6h)
+You head for the ice to the east.
+6h 06m on, you stop.
+Full day now. The sky has closed over, flat and grey. The air is freezing.
+> ↑ Walk on across the ice (about 6h)
+You walk on toward the ice to the north.
+After 6h 04m you stop and look about.
+The clouds break up; the sky is clear.
+> ↑ Walk on across the ice (about 6h)
+You head for the ice to the north.
+6h 13m on, you stop.
+Ice underfoot, ridged and grey, and wind across it.
+> → Walk on across the ice (about 6h)
+You walk on toward the ice to the east.
+3h 03m: night comes down and you can no longer see the ground. You stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over. The air is bitter.
+> ← Walk on across the ice (about 6h)
+You head for the ice to the west.
+After 6h 17m you stop and look about.
+Full day now. The air is freezing.
+> ↓ Walk on across the ice (about 6h)
+You walk on toward the ice to the south.
+6h 03m on, you stop.
+Ice underfoot, ridged and grey, and wind across it.
+> ↑ Walk on across the ice (5h 32m)
+You head for the ice to the north.
+After 6h 09m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it.
+> ↗ Walk on across the ice (about 8h)
+You walk on toward the ice to the northeast.
+4h 17m: the light is gone. You will not find your way in the dark; you stop.
+Night falls.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east. The sky is clear. The air is bitter.
+> ← Walk on across the ice (5h 37m)
+You head for the ice to the west.
+6h 15m on, you stop.
+Full day now. Cloud comes across the sky. The air is freezing.
+> ← Climb toward the higher ground (about 6h)
+You walk on toward the ice to the west.
+After 6h 29m you stop and look about.
+The clouds break up; the sky is clear.
+> → Go down the slope (5h 33m)
+You head for the ice to the east.
+6h 10m on, you stop.
+> ↙ Walk on across the ice (about 9h)
+You walk on toward the ice to the southwest.
+4h 15m: night comes down and you can no longer see the ground. You stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Dawn comes up, grey, then coloured. The air is bitter.
+> ↗ Walk on across the ice (about 8h)
+You head for the ice to the northeast.
+After 8h 32m you stop and look about.
+Full day now. The air is freezing.
+> ↓ Walk on across the ice (5h 29m)
+You walk on toward the ice to the south.
+6h 05m on, you stop.
+The sky has closed over, flat and grey.
+> ↗ Walk on across the ice (about 8h)
+You head for the ice to the northeast.
+After 8h 33m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. Night falls.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east. The sky is clear. The air is bitter.
+> ↗ Walk on across the ice (about 9h)
+You walk on toward the ice to the northeast.
+8h 33m on, you stop.
+A stream runs from the north to the northeast. Full day now. Clouds drift over. The air is freezing.
+> ↗ Go down to the stream (about 8h)
+You head for the rock to the northeast.
+7h 45m: you wade across a stream.
+7h 45m: you come into scree.
+After 7h 45m you stop and look about.
+You stand on scree, the slope hilly under you. Snow is falling.
+> ↗ Cross onto the ice (about 7h)
+You walk on toward the ice to the northeast.
+7h 28m: you come into ice.
+7h 28m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. It is dark now.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Dawn comes up, grey, then coloured. The clouds break up; the sky is clear.
+> ↗ Walk on across the ice (about 8h)
+You head for the ice to the northeast.
+2h 13m: you come into scree.
+8h 24m: you come into ice.
+After 8h 24m you stop and look about.
+Full day now. Snow is falling.
+> ← Walk on across the ice (about 6h)
+You walk on toward the ice to the west.
+6h 09m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Cloud comes across the sky.
+> ↘ Cross onto the rock (about 7h)
+You head for the rock to the southeast.
+7h 26m: you come into scree.
+After 7h 26m you stop and look about.
+You stand on scree, the slope steep, hilly under you. Night falls. The sky is clear. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east.
+> ↖ Cross onto the ice (7h 53m)
+You walk on toward the ice to the northwest.
+4h 25m: you come into ice.
+8h 46m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Full day now. The sky has closed over, flat and grey.
+> → Walk on across the ice (5h 27m)
+You head for the ice to the east.
+After 6h 03m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it.
+> ↙ Walk on across the ice (7h 33m)
+You walk on toward the ice to the southwest.
+2h 13m: you come into scree.
+8h 23m: you come into ice.
+8h 23m on, you stop.
+It is dark now. The clouds break up; the sky is clear. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over.
+> ↑ Walk on across the ice (about 6h)
+You head for the ice to the north.
+After 6h 10m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. Full day now. Fog has come down; you can hardly see.
+> → Walk on across the ice (5h 27m)
+You walk on toward the ice to the east.
+6h 03m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Cloud comes across the sky.
+> ← Walk on across the ice (5h 32m)
+You head for the ice to the west.
+After 6h 09m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. The sky is clear.
+> → Walk on across the ice (5h 27m)
+You walk on toward the ice to the east.
+3h 01m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east.
+> → Cross onto the rock (about 5h)
+You head for the rock to the east.
+5h 15m: you come into scree.
+5h 15m on, you stop.
+You stand on scree, the slope rolling under you. Full day now. The sky has closed over, flat and grey.
+> ↘ Walk on across the rock (about 6h)
+You walk on toward the rock to the southeast.
+6h 17m: a few ivowaeg lift their heads to watch you pass.
+After 6h 17m you stop and look about.
+You stand on scree, the slope steep, hilly under you. To the east, some ten ivowaeg.
+> ↘ Go down the slope (about 5h)
+You head for the tundra to the southeast.
+5h 15m: you come into tundra.
+5h 15m on, you stop.
+You stand on tundra, the land steep, hilly about you. A storm breaks: wind and hard rain.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northeast.
+After 3h 59m you stop and look about.
+Around you is tundra, steep ground. The light goes long and low: dusk. Snow is falling. A moon is up.
+> ↗ Walk to Iwaeloh (about 28h)
+You make for Iwaeloh.
+2h: night comes down and you can no longer see the ground. You stop.
+You stand on tundra, the land steep, hilly about you. It is dark now.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over. Some ten ivowaeg to the west.
+> ↑ Walk on across the tundra (about 3h)
+You head for the tundra to the north.
+2h 55m on, you stop.
+Full day now. The clouds break up; the sky is clear.
+> ↓ Walk on across the tundra (2h 33m)
+You walk on toward the tundra to the south.
+After 2h 50m you stop and look about.
+Cloud comes across the sky.
+> ↗ Walk on across the tundra (about 4h)
+You head for the tundra to the northeast.
+4h 02m on, you stop.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northwest.
+After 4h 17m you stop and look about.
+Rain is falling.
+> ↖ Cross onto the rock (about 6h)
+You head for the rock to the northwest.
+5h 54m: you come into scree.
+5h 54m on, you stop.
+You stand on scree, the slope hilly under you. Dusk comes on. Snow is falling. A moon has risen.
+> ↖ Walk on across the rock (about 6h)
+You walk on toward the rock to the northwest.
+1h 26m: you come into tundra.
+1h 26m: the light is gone. You will not find your way in the dark; you stop.
+Around you is tundra, hilly ground. Night falls.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east.
+> ↖ Walk on across the tundra (about 4h)
+You head for the tundra to the northwest.
+After 4h you stop and look about.
+Full day now. The sky has closed over, flat and grey.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northwest.
+4h on, you stop.
+> ↖ Climb toward the higher ground (about 7h)
+You head for the rock to the northwest.
+3h 17m: you come into scree.
+After 6h 41m you stop and look about.
+You stand on scree, the slope hilly under you. To the north, ice. A stream runs to the northeast. The sky is clear.
+> ↖ Climb toward the higher ground (about 8h)
+You walk on toward the ice to the northwest.
+7h 46m: you come into ice.
+7h 46m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. A stream runs to the north. It is dark now. Snow is falling. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+To the northwest there is high ground. A stream runs to the northwest. Dawn comes up, grey, then coloured. The clouds break up; the sky is clear.
+> ↖ Go down to the stream (about 9h)
+You head for the ice to the northwest.
+8h 47m: you wade across a stream.
+After 8h 47m you stop and look about.
+Full day now.
+> ↑ Walk on across the ice (about 6h)
+You walk on toward the ice to the north.
+6h 10m on, you stop.
+> ↑ Walk on across the ice (about 6h)
+You head for the ice to the north.
+After 6h 13m you stop and look about.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The air is bitter.
+> ↖ Climb toward the higher ground (about 7h)
+You walk on toward the land to the northwest.
+9h: a lake comes into sight to the north.
+9h on, you stop.
+Scree lies to the north and northwest. Still water lies to the north. A stream runs to the northwest. Full day now. The air is freezing.
+> ↖ Walk on across the ice (about 6h)
+You head for the land to the northwest.
+After 8h 38m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. To the north and northwest, scree. Still water lies to the northwest. Snow is falling.
+> ← Walk on across the ice (about 6h)
+You walk on toward the ice to the west.
+3h 01m: night comes down and you can no longer see the ground. You stop.
+It is dark now. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The sky is clear. The air is bitter.
+> ← Walk on across the ice (about 6h)
+You head for the ice to the west.
+6h 01m on, you stop.
+Scree spreads to the northwest. Full day now. Clouds drift over. The air is freezing.
+> ↙ Walk on across the ice (about 7h)
+You walk on toward the land to the southwest.
+After 9h 01m you stop and look about.
+Snow is falling.
+> ← Walk on across the ice (about 6h)
+You head for the ice to the west.
+6h 08m on, you stop.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+To the northwest, scree. A stream runs to the northwest. The sky pales in the east. The clouds break up; the sky is clear. The air is bitter.
+> ↗ Walk on across the ice (about 9h)
+You walk on toward the ice to the northeast.
+After 8h 33m you stop and look about.
+Full day now. The sky is clear. The air is freezing.
+> ↖ Walk on across the ice (about 8h)
+You head for the ice to the northwest.
+3h 09m: you come into scree.
+7h 33m: you come into ice.
+7h 33m on, you stop.
+Ice underfoot, ridged and grey, and wind across it.
+> ↖ Walk on across the ice (about 9h)
+You walk on toward the ice to the northwest.
+After 8h 43m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. Cloud comes across the sky. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+Dawn comes up, grey, then coloured. The air is bitter.
+> ↑ Walk on across the ice (about 6h)
+You head for the ice to the north.
+6h 13m on, you stop.
+Scree stretches to the northeast. Full day now. The air is freezing.
+> ↑ Walk on across the ice (about 6h)
+You walk on toward the ice to the north.
+After 6h 04m you stop and look about.
+To the north and northeast, scree. Snow is falling.
+> ↑ Walk on across the ice (about 6h)
+You head for the ice to the north.
+6h 07m on, you stop.
+The sky has closed over, flat and grey.
+> ↑ Walk on across the ice (about 5h)
+You walk on toward the ice to the north.
+2h 13m: you come into scree.
+2h 13m: the light is gone. You will not find your way in the dark; you stop.
+You stand on scree, the slope rolling under you. Ice spreads to the northeast. Night falls. The clouds break up; the sky is clear. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. Clouds drift over. The air is bitter.
+> ↑ Cross onto the ice (about 6h)
+You head for the ice to the north.
+3h 03m: you come into ice.
+After 6h 11m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. To the northeast, scree. Full day now. The air is freezing.
+> ↑ Cross onto the rock (about 4h)
+You walk on toward the land to the north.
+2h 16m: you come into scree.
+4h 35m on, you stop.
+You stand on scree, the slope steep under you. Tundra stretches to the north and northeast. To the east, ice.
+> ↗ Cross onto the tundra (about 5h)
+You head for the tundra to the northeast.
+5h 11m: you come into tundra.
+After 5h 11m you stop and look about.
+You stand on tundra, the land steep about you. Scree spreads to the northeast. Far off to the north lies steppe.
+> ↗ Cross onto the rock (about 6h)
+You walk on toward the rock to the northeast.
+5h 49m: you come into scree.
+5h 49m on, you stop.
+You stand on scree, the slope mountainous under you. To the southeast, ice. It is dark now. Snow is falling. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured.
+> ↗ Cross onto the tundra (about 4h)
+You head for the tundra to the northeast.
+2h 01m: you come into tundra.
+After 4h 02m you stop and look about.
+Around you is tundra, mountainous ground. Steppe stretches to the north and northeast. To the east, scree. Full day now. Cloud comes across the sky.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the land to the northeast.
+2h 01m: ruins comes into sight to the northeast.
+4h 03m on, you stop.
+You stand on tundra, the land steep, hilly about you. The land rises to the east. A stream runs to the northeast. To the northeast, some ten aeqo.
+> ↗ Walk to the ruins (about 6h)
+You set out for the ruins.
+3h 32m: you come into steppe.
+4h 58m: you pass walls of a make you do not know, older than anything here.
+You reach the ruins after 5h 59m.
+You stand among the ruins of whoever was here before: stones cut so close no blade goes between them. Nothing in it is like what folk build here now.
+Around you is steppe, gently rolling ground. The sky is clear. The air is cool.
+> ↗ Walk on across the steppe (about 3h)
+You head for the steppe to the northeast.
+After 2h 59m you stop and look about.
+To the southeast there is high ground. Some ten aeqo to the northeast.
+> ↑ Cross onto the tundra (about 3h)
+You walk on toward the tundra to the north.
+1h 27m: you come into tundra.
+1h 27m: a herd of aeqo streams across the way ahead of you.
+2h 51m: a village comes into sight to the north.
+2h 51m on, you stop.
+You stand on tundra, the land flat about you. Steppe lies to the north, northeast and northwest. The light goes long and low: dusk. The air is cold. A moon has risen.
+> ↑ Walk to the village (about 6h)
+You make for the village.
+1h 01m: you come into steppe.
+2h 02m: night comes down and you can no longer see the ground. You stop.
+Around you is steppe, gently rolling ground. Night falls.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+To the northeast, tundra. The sky pales in the east. The sky has closed over, flat and grey. The air is freezing.
+> ↖ Walk to the village (about 4h)
+You set out for the village.
+You reach the village after 3h 34m.
+You walk in among the houses. Someone calls out the name of the place to you: Gushotur.
+They call themselves the Oshor: small and round-faced, with grey skin with a faint sheen of scale and three fingers and a thumb to each hand. They go in thick felted coats; their homes are tents of stitched hide.
+Hides are stretched on frames everywhere: they work leather.
+A lake lies at your side, past the steppe. Still water lies to the southwest. Full day now. A few folk are at work; children run between the houses.
+> ? Ask an old man what troubles the folk here (1h)
+Two of them will not speak to each other, Vuru says; Usib frets about it.
+> ☻ Ask for Usib (1h)
+You ask for Usib; someone goes to fetch them, and they come.
+> ? Ask Usib what troubles the folk here (1h)
+Usib says Kele and Vouku have been at each other's throats, and it is tearing the place apart. Someone outside it might get them to talk.
+> ☻ Ask for Shoub (1h)
+You ask for Shoub; someone goes to fetch them, and they come.
+> ☻ Ask for Vouku (1h)
+Vouku is out at work, they tell you; back by dusk.
+> ☻ Ask for Kele (1h)
+Kele is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Vouku (1h)
+Vouku is out at work, they tell you; back by dusk.
+The clouds break up; the sky is clear. The air is cool.
+> ☻ Ask for Kele (1h)
+Kele is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+> ☻ Ask for Vouku (1h)
+Vouku is out at work, they tell you; back by dusk.
+> ☻ Ask for Kele (1h)
+Kele is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+Dusk comes on. The air is cold. A moon is up.
+> ☻ Ask for Vouku (1h)
+You ask for Vouku; someone goes to fetch them, and they come.
+It is dark now. A few folk go about their business.
+> ★ Ask Vouku for their side of the quarrel (1h)
+Vouku tells you their side of it, at length, and none of it kindly.
+The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☻ Ask for Kele (1h)
+Kele is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ☻ Ask for Kele (1h)
+Kele is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ☻ Ask for Kele (1h)
+You ask for Kele; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ★ Ask Kele for their side of the quarrel (1h)
+Kele tells you their side of it, at length, and none of it kindly.
+A few folk go about their business.
+> ☻ Ask for Shoub (1h)
+You ask for Shoub; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ★ Ask Shoub to hear Kele and Vouku and judge between them [Presence, 75%] (1h)
+[Presence: success]
+Shoub calls the two of them and hears them both. What is decided, both will keep.
+The two in Gushotur speak again.
+A few folk go about their business.
+> ? Ask a young man what troubles the folk here (1h)
+Two of them will not speak to each other, Roleti says; Sukou frets about it.
+A few folk go about their business.
+> ☻ Ask for Sukou (1h)
+Sukou is asleep; nobody will wake them for a stranger.
+Dawn comes up, grey, then coloured. The air is freezing.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+Full day now. A few folk are at work; children run between the houses.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+The air is cool.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+The light goes long and low: dusk. The air is cold. A moon has risen.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+Night falls. Everyone is asleep; only a light or two shows.
+> ☻ Ask for Sukou (1h)
+Sukou is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Clouds drift over.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ☻ Ask for Sukou (1h)
+Sukou is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ☻ Ask for Sukou (1h)
+You ask for Sukou; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ? Ask Sukou what troubles the folk here (1h)
+Sukou tells you what is wrong, then waves it away: nothing anyone could do now.
+A few folk go about their business.
+> ? Ask a young woman what troubles the folk here (1h)
+Two of them will not speak to each other, Eqese says; Sukou frets about it.
+> ? Ask a woman what troubles the folk here (1h)
+Two of them will not speak to each other, Boqo says; Sukou frets about it.
+> ? Ask a man what troubles the folk here (1h)
+Two of them will not speak to each other, Iqesir says; Sukou frets about it.
+Snow is falling. A few folk go about their business.
+> ? Ask a young woman what troubles the folk here (1h)
+Two of them will not speak to each other, Qetor says; Sukou frets about it.
+The sky pales in the east. The air is freezing. A few folk go about their business.
+> ? Ask a woman what troubles the folk here (1h)
+Two of them will not speak to each other, Goukuqour says; Sukou frets about it.
+> ? Ask a man what troubles the folk here (1h)
+Two of them will not speak to each other, Vigishe says; Sukou frets about it.
+Full day now. A few folk are at work; children run between the houses.
+> ? Ask Shoub what troubles the folk here (1h)
+Shoub tells you of the great drum, that was theirs and is theirs no longer. If it came home, the old ones could die easy. Will you find it?
+> ☙ Ask Shoub about the old days (2h)
+Shoub speaks of the great drum, made by Tisotuv seven generations ago, the pride of the Oshor.
+> ↗ Walk on across the steppe (about 3h)
+You head for the land to the northeast.
+After 2h 51m you stop and look about.
+You stand on steppe, the land gently rolling about you. A storm breaks: wind and hard rain.
+> ↗ Walk on across the steppe (about 3h)
+You walk on toward the steppe to the northeast.
+2h 51m on, you stop.
+It begins to rain. Waelifae trees rise here, dark red-leaved, hung with small pale flowers.
+> ↗ Enter the pinewood (about 2h)
+You head for the pinewood to the northeast.
+2h 28m: you come into evergreen forest.
+After 2h 28m you stop and look about.
+You stand under close-set evergreens; the ground is soft with needles.
+> ↓ Walk to the great peak (about 57h)
+You make for the great peak.
+1h 26m: you come into steppe.
+7h 39m: the light is gone. You will not find your way in the dark; you stop.
+Around you is steppe, flat ground. It is dark now. Snow is falling. The air is cold. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+Far off, to the east, uplands. Dawn comes up, grey, then coloured. Cloud comes across the sky. The air is freezing.
+> → Walk on across the steppe (about 2h)
+You walk on toward the steppe to the east.
+1h 36m on, you stop.
+Tundra lies to the southeast. Full day now.
+> ↗ Walk on across the steppe (about 3h)
+You head for the land to the northeast.
+After 2h 51m you stop and look about.
+You stand on steppe, the land rolling about you. To the northeast and east, evergreen forest.
+> ↑ Enter the pinewood (about 3h)
+You walk on toward the land to the north.
+1h 43m: you come into evergreen forest.
+3h 25m on, you stop.
+You stand under close-set evergreens; the ground is soft with needles.
+> → Walk on through the pinewood (about 3h)
+You head for the land to the east.
+After 3h 27m you stop and look about.
+> ↑ Walk on through the pinewood (about 3h)
+You walk on toward the land to the north.
+3h 25m on, you stop.
+> ↘ Walk on through the pinewood (about 4h)
+You head for the land to the southeast.
+After 4h 49m you stop and look about.
+Dusk comes on. The air is cold. A moon has risen.
+> ↘ Walk on through the pinewood (about 4h)
+You walk on toward the land to the southeast.
+2h 25m: night comes down and you can no longer see the ground. You stop.
+Night falls. Snow is falling.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The sky is clear. The air is freezing.
+> ↘ Walk on through the pinewood (about 4h)
+You head for the land to the southeast.
+2h 26m: a village comes into sight to the south.
+You stop after 2h 26m.
+Tundra stretches to the southeast. To the southeast and south, scree. Ice spreads to the south. Full day now.
+> ↓ Walk to the village (about 4h)
+You set out for the village.
+3h 11m: you come into steppe.
+3h 11m: a lake comes into sight to the east.
+You reach the village after 4h 14m.
+This is Eshe, a village, they tell you, staring at your suit.
+Oshor live here, as in the other town.
+Around you is steppe, rolling ground. The sky has closed over, flat and grey. A few folk are at work; children run between the houses.
+> ? Ask a woman where the great drum is now (1h)
+A woman does not know, but Elotu of Gushotur would.
+> ? Ask a woman where the great drum is now (1h)
+A woman does not know, but Elotu of Gushotur would.
+> ← Walk to Gushotur (about 12h)
+You make for Gushotur.
+You reach Gushotur after 11h 42m.
+Gushotur again.
+A lake lies at your side, past the steppe. It is dark now. The clouds break up; the sky is clear. The air is cold. A moon is up. A few folk go about their business.
+> ☻ Ask for Elotu (1h)
+You ask for Elotu; someone goes to fetch them, and they come.
+> ★ Ask Elotu where the great drum is now (1h)
+Elotu says it is at Vaewou; everyone there knows it, if nobody says so.
+Now you could ask Wigwile to give back the great drum or find Wigwile.
+The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☻ Ask for Sukou (1h)
+Sukou is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ☻ Ask for Sukou (1h)
+Sukou is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Clouds drift over. A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ? Ask a young woman what troubles the folk here (1h)
+There is a fever in a house here, Keturib says, lowering their voice; Kesou is nursing them.
+A few folk go about their business.
+> ☻ Ask for Kesou (1h)
+You ask for Kesou; someone goes to fetch them, and they come.
+> ☻ Ask for Sukou (1h)
+You ask for Sukou; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ? Ask Kesou what troubles the folk here (1h)
+Kesou says Iqesir is down with a fever and getting no better. They have done what they know. If you could find something that would help...
+> ? Ask Boqo what would ease the fever (1h)
+Boqo does not know, but Tourob of Eshe would.
+Next, you could ask Tourob to come and tend the sick of Gushotur.
+Dawn comes up, grey, then coloured. The air is freezing. A few folk go about their business.
+> ? Ask a man what would ease the fever (1h)
+A man does not know, but Tourob of Eshe would.
+To the south, some ten aeqo.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+Full day now. Two folk are about the houses; the rest are out working the land.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+The light goes long and low: dusk. The sky is clear. The air is cold. A moon has risen.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+Night falls. A few folk go about their business.
+> ☻ Ask for Sukou (1h)
+Sukou is asleep; nobody will wake them for a stranger.
+Everyone is asleep; only a light or two shows.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ☻ Ask for Sukou (1h)
+Sukou is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Cloud comes across the sky.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ☻ Ask for Sukou (1h)
+You ask for Sukou; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ? Ask Sukou what would ease the fever (1h)
+Sukou does not know, but Tourob of Eshe would.
+A few folk go about their business.
+> ? Ask a woman what would ease the fever (1h)
+A woman does not know, but Tourob of Eshe would.
+A few folk go about their business.
+> ? Ask a man what would ease the fever (1h)
+A man does not know, but Tourob of Eshe would.
+> ☻ Ask for Sukou (1h)
+You ask for Sukou; someone goes to fetch them, and they come.
+A few folk go about their business.
+> → Walk to Eshe (10h 21m)
+You set out for Eshe.
+3h 04m: Kesou goes by with a heavy load for Eshe, and nods to you.
+You reach Eshe after 11h 30m.
+You are back in Eshe.
+You stand on steppe, the land rolling about you. Full day now. The clouds break up; the sky is clear. The air is freezing.
+> ☻ Ask for Tourob (1h)
+You ask for Tourob; someone goes to fetch them, and they come.
+> ★ Ask Tourob what would ease the fever (1h)
+Tourob knows it: ouve, boiled, eases a fever. They tell you where it grows.
+That opens a way: gather ouve.
+The sky has closed over, flat and grey.
+> ★ Ask Tourob to come and tend the sick of Gushotur [Empathy, 70%] (1h)
+[Empathy: epic success]
+Tourob gathers their things: they will come.
+> ← Walk to where the ouve grows (about 11h)
+You make for where the ouve grows.
+7h 49m: the light is gone. You will not find your way in the dark; you stop.
+Around you is steppe, flat ground. It is dark now. The air is cold. A moon is up.
+> ✿ Gather the ouve shrubs (2h)
+You gather what you can of the ouve shrubs.
+> ↖ Walk to Gushotur (3h 30m)
+You set out for Gushotur.
+You reach Gushotur after 3h 53m.
+Gushotur again.
+A lake lies at your side, past the steppe. The town sleeps. A dog-like thing barks somewhere, then stops.
+> ♦ Give the ouve to the sick (1h)
+You give the ouve to the sick, as you were told. By evening the fever has broken.
+The fever has gone from Gushotur.
+> ☻ Ask for Sukou (1h)
+Sukou is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ☻ Ask for Sukou (1h)
+Sukou is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ◷ Wait an hour (1h)
+You wait 1h.
+The sky pales in the east. The air is freezing. A few folk go about their business.
+> ☻ Ask for Sukou (1h)
+You ask for Sukou; someone goes to fetch them, and they come.
+Some ten aeqo to the south. A few folk go about their business.
+> ↘ Walk to Vaewou (about 102h)
+You make for Vaewou.
+19h 27m: you come into tundra.
+21h 47m: night comes down and you can no longer see the ground. You stop.
+You stand on tundra, the land steep about you. Night falls. Clouds drift over. The air is freezing. A moon has risen.
+> ↘ Walk to Vaewou (about 82h)
+You set out for Vaewou.
+17h 08m: you come into steppe.
+17h 08m: a lake comes into sight to the east.
+17h 08m: ruins comes into sight to the southeast.
+17h 08m: a standing stone comes into sight to the southeast.
+19h 26m: you pass close by walls blackened with old fire.
+27h 04m: you come into tundra.
+29h 04m: a village comes into sight to the northeast.
+31h 02m: a herd of gigev streams across the way ahead of you.
+51h 41m: you come into steppe.
+54h 32m: a village comes into sight to the southwest.
+59h 32m: Ouchoul goes by with a heavy load for Wilaev, and nods to you.
+You reach Vaewou after 64h 06m.
+You come into Vaewou, a town of many houses; folk turn to watch you pass.
+The folk here are Vefi too.
+Around you is steppe, flat ground. Tundra spreads to the north. Full day now. Cloud comes across the sky. The air is freezing. A moon is up. Some ten folk are at work; children run between the houses.
+> ☻ Ask for Wigwile (1h)
+You ask for Wigwile; someone goes to fetch them, and they come.
+> ★ Ask Wigwile to give back the great drum [Presence, 65%] (1h)
+[Presence: failure]
+Wigwile will not, not now. Perhaps another day.
+> ☻ Talk to Wigwile, the elder (1h)
+You speak with Wigwile again.
+Someone's stores were robbed in Wilaev some days ago, Wigwile says: some ten meals' worth gone from Aech. Aeveg did it, they say.
+> ↗ Walk on across the steppe (about 3h)
+You walk on toward the steppe to the northeast.
+1h 43m: you wade across a stream.
+3h 09m on, you stop.
+You stand on steppe, the land rolling about you.
+> ↙ Walk to Vaewou (2h 49m)
+You make for Vaewou.
+1h 43m: you wade across a stream.
+You reach Vaewou after 3h 08m.
+You are back in Vaewou.
+Around you is steppe, flat ground. Dusk comes on. The air is cold. To the southeast, some ten beasts: two-legged, bare-skinned, long-tailed, no bigger than a cat. Ihevhi, they are called.
+> ? Ask Wigwile what troubles the folk here (1h)
+Two of them will not speak to each other, Wigwile says; Ougou frets about it.
+It is dark now. A few folk go about their business.
+> ☻ Ask for Ougou (1h)
+You ask for Ougou; someone goes to fetch them, and they come.
+> ? Ask Ougou what troubles the folk here (1h)
+Ougou says Egiv and Ekhil have been at each other's throats, and it is tearing the place apart. Someone outside it might get them to talk.
+The sky is clear. Everyone is asleep; only a light or two shows.
+> ☻ Ask for Wigwile (1h)
+Wigwile is asleep; nobody will wake them for a stranger.
+A moon has risen.
+> ☻ Ask for Ekhil (1h)
+Ekhil is asleep; nobody will wake them for a stranger.
+> ☻ Ask for Egiv (1h)
+Egiv is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ☻ Ask for Wigwile (1h)
+Wigwile is asleep; nobody will wake them for a stranger.
+> ☻ Ask for Ekhil (1h)
+You ask for Ekhil; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ★ Ask Ekhil for their side of the quarrel (1h)
+Ekhil tells you their side of it, at length, and none of it kindly.
+A few folk go about their business.
+> ☻ Ask for Egiv (1h)
+You ask for Egiv; someone goes to fetch them, and they come.
+The sky has closed over, flat and grey. A few folk go about their business.
+> ★ Ask Egiv for their side of the quarrel (1h)
+Egiv tells you their side of it, at length, and none of it kindly.
+> ☻ Ask for Wigwile (1h)
+Wigwile is asleep; nobody will wake them for a stranger.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+All is as it was.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ☻ Ask for Wigwile (1h)
+You ask for Wigwile; someone goes to fetch them, and they come.
+Dawn comes up, grey, then coloured. The air is freezing. A few folk go about their business.
+> ★ Ask Wigwile to give back the great drum [Presence, 65%] (1h)
+[Presence: failure]
+Wigwile will not, not now. Perhaps another day.
+Full day now. Some ten folk are at work; children run between the houses.
+> ★ Ask Wigwile to hear Egiv and Ekhil and judge between them [Presence, 75%] (1h)
+[Presence: failure]
+Wigwile will not, not now. Perhaps another day.
+> ☻ Talk to an old man (1h)
+An old man takes your hand in both of theirs: Owol, of the Wekhe house.
+Owol says Aeveg and Ivaeh came to blows in Wilaev, some days ago.
+> ☻ Talk to a young man (1h)
+You go up to a young man. Okhouv of the house of Holov, they say; a crafter.
+Okhouv says Ougoul and Ofochoul came to blows in Ouqoch, some days ago.
+> ↖ Walk to Wilaev (about 10h)
+You set out for Wilaev.
+You reach Wilaev after 10h 38m.
+You walk in among the houses. Someone calls out the name of the place to you: Wilaev.
+Vefi live here, as in the other town.
+Some of the folk here are Oshor.
+You stand on steppe, the land gently rolling about you. The clouds break up; the sky is clear. The air is cool. Some ten folk are at work; children run between the houses.
+> ? Ask a young woman what troubles the folk here (1h)
+Two of them will not speak to each other, Khohae says; Egweg frets about it.
+Clouds drift over.
+> ☻ Ask for Egweg (1h)
+Egweg is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+The light goes long and low: dusk. The air is cold.
+> ☻ Ask for Egweg (1h)
+You ask for Egweg; someone goes to fetch them, and they come.
+Rain is falling. Folk are coming together as the light goes, a great many of them, talking.
+> ↘ Walk to Vaewou (9h 30m)
+You make for Vaewou.
+48m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. Snow is falling.
+> ↘ Walk to Vaewou (8h 46m)
+You set out for Vaewou.
+You reach Vaewou after 9h 45m.
+Vaewou again.
+Around you is steppe, level ground. A moon is up. A few folk go about their business.
+> ☻ Ask for Wigwile (1h)
+You ask for Wigwile; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ★ Ask Wigwile to give back the great drum [Presence, 65%] (1h)
+[Presence: failure]
+Wigwile will not, not now. Perhaps another day.
+A few folk go about their business.
+> ★ Ask Wigwile to hear Egiv and Ekhil and judge between them [Presence, 75%] (1h)
+[Presence: failure]
+Wigwile will not, not now. Perhaps another day.
+A few folk go about their business.
+> ? Ask Wigwile what troubles the folk here (1h)
+Wigwile says all is well enough here, for now.
+A few folk go about their business.
+> ☻ Ask for Wigwile (1h)
+You ask for Wigwile; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ? Ask a young woman what troubles the folk here (1h)
+Aewe thinks, then shakes their head: nothing is wrong here that they know of.
+A few folk go about their business.
+> ☻ Talk to Aewe, the farmer (1h)
+You speak with Aewe again.
+Aewe looks at you: the whole place knows a stranger came in yesterday.
+> ☾ Sleep until it is light
+You sleep through 1h of dark.
+The sky pales in the east. The air is freezing.
+> ☻ Ask for Wigwile (1h)
+You ask for Wigwile; someone goes to fetch them, and they come.
+Full day now. Cloud comes across the sky.
+> → Walk on across the steppe (about 2h)
+You head for the steppe to the east.
+After 2h 02m you stop and look about.
+You stand on steppe, the land gently rolling about you.
+> ← Walk to Vaewou (1h 48m)
+You make for Vaewou.
+You reach Vaewou after 2h 01m.
+You are back in Vaewou.
+Around you is steppe, flat ground. A few folk are about the houses; the rest are out working the land.
+> → Walk on across the steppe (1h 49m)
+You walk on toward the steppe to the east.
+2h 02m on, you stop.
+You stand on steppe, the land rolling about you.
+> ← Walk to Vaewou (1h 48m)
+You set out for Vaewou.
+You reach Vaewou after 2h 01m.
+Vaewou again.
+Around you is steppe, flat ground.
+> ★ Ask Wigwile to give back the great drum [Presence, 65%] (1h)
+[Presence: failure]
+Wigwile will not, not now. Perhaps another day.
+> ★ Ask Wigwile to hear Egiv and Ekhil and judge between them [Presence, 75%] (1h)
+[Presence: partial]
+Wigwile calls the two of them and hears them both. What is decided, both will keep.
+The two in Vaewou speak again.
+> ↖ Walk on across the steppe (1h 02m)
+You head for the steppe to the northwest.
+1h 09m: Ouchoul goes by with a heavy load for Vaewou, and nods to you.
+After 1h 09m you stop and look about.
+A lake lies at your side, past the steppe.
+> ↘ Walk to Vaewou (1h 03m)
+You make for Vaewou.
+You reach Vaewou after 1h 10m.
+You are back in Vaewou.
+You stand on steppe, the land level about you.
+> → Walk on across the steppe (1h 49m)
+You walk on toward the steppe to the east.
+2h 02m on, you stop.
+Around you is steppe, rolling ground.
+> ← Walk to Vaewou (1h 48m)
+You set out for Vaewou.
+You reach Vaewou after 2h 01m.
+Vaewou again.
+You stand on steppe, the land level about you.
+> ↗ Walk on across the steppe (2h 50m)
+You head for the steppe to the northeast.
+1h 43m: you wade across a stream.
+After 3h 09m you stop and look about.
+Around you is steppe, gently rolling ground. It is dark now. The sky is clear. The air is cold.
+> ↙ Walk to Vaewou (2h 49m)
+You make for Vaewou.
+1h 43m: you wade across a stream.
+You reach Vaewou after 3h 08m.
+You are back in Vaewou.
+You stand on steppe, the land flat about you. The town sleeps. A dog-like thing barks somewhere, then stops.
+> ☻ Ask for Wigwile (1h)
+Wigwile is asleep; nobody will wake them for a stranger.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+Nothing has changed.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A moon has risen.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ◷ Wait an hour (1h)
+You sleep through 1h of dark.
+A few folk go about their business.
+> ☻ Ask for Wigwile (1h)
+You ask for Wigwile; someone goes to fetch them, and they come.
+A few folk go about their business.
+> ☾ Sleep until it is light
+You sleep through 8h of dark.
+Dawn comes up, grey, then coloured. The air is freezing. A few folk go about their business.
+> ★ Ask Wigwile to give back the great drum [Presence, 65%] (1h)
+[Presence: epic success]
+Wigwile is a long time deciding. Then they send for the great drum and put it in your hands: let it go home.
+A few folk go about their business.
+> ↖ Walk to Gushotur (about 74h)
+You set out for Gushotur.
+5h 46m: Khohae goes by with a heavy load for Vaewou, and nods to you.
+13h 29m: you come into tundra.
+19h 36m: night comes down and you can no longer see the ground. You stop.
+Around you is tundra, rolling ground. Night falls. Snow is falling. The air is freezing.
+> ↖ Walk to Gushotur (about 57h)
+You make for Gushotur.
+8h 05m: a herd of gigev streams across the way ahead of you.
+14h 47m: you come into steppe.
+20h 45m: you pass close by walls blackened with old fire.
+25h 32m: a great peak comes into sight to the east.
+33h 30m: a few ivowaeg lift their heads to watch you pass.
+You reach Gushotur after 57h 32m.
+Gushotur again.
+A lake lies at your side, past the steppe. Full day now. The sky has closed over, flat and grey. The air is freezing. A moon is up. Two folk are about the houses; the rest are out working the land.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+The clouds break up; the sky is clear.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You sit by the houses and let the time go by.
+> ☻ Ask for Sukou (1h)
+Sukou is out at work, they tell you; back by dusk.
+> ◷ Watch the town go about its day (2h)
+You stay a while and watch the town.
+Dusk comes on. The air is cold. A moon has risen. Some ten folk are at work; children run between the houses.
+> ☻ Ask for Sukou (1h)
+You ask for Sukou; someone goes to fetch them, and they come.
+It is dark now. A few folk go about their business.
+> ? Ask Sukou what troubles the folk here (1h)
+Sukou tells you what is wrong, then waves it away: nothing anyone could do now.
+> ☻ Talk to Sukou, the herder (1h)
+You speak with Sukou again.
+Sukou lowers their voice: Kesou died some days ago. They buried them by the houses.
+> ☻ Talk to a woman (1h)
+A woman looks you over, then gives a name: Ishi, a crafter of the Liqour house.
+Ishi tells you someone died a few days ago, in Eshe.
+> ☻ Talk to an old woman (1h)
+An old woman takes your hand in both of theirs: Qugor, of the Ousov house.
+Qugor lowers their voice: someone died some days ago. They buried them by the houses.
+> ☾ Sleep until it is light
+You sleep through 13h of dark.
+The sky pales in the east. The air is freezing. A few folk go about their business.
+> ☻ Talk to a man (1h)
+You go up to a man. Lushob of the house of Liqour, they say; a farmer.
+Lushob looks at you: the whole place knows a stranger came in yesterday.
+> ☙ Ask Ishi about the old days (2h)
+Ishi speaks of the great drum, made by Tisotuv seven generations ago, the pride of the Oshor.
+Full day now. To the northwest, some twenty gigev. Some ten folk are at work; children run between the houses.
+> ♦ Give the great drum back to Shoub (1h)
+You put the great drum into the hands of Shoub. For a long while they say nothing at all.
+What was lost is home in Gushotur again; they will sing of the day it came back.
+> ? Ask Ishi what troubles the folk here (1h)
+Two of them will not speak to each other, Ishi says; Sukou frets about it.
+Clouds drift over.
+> ? Ask Shoub what troubles the folk here (1h)
+Two of them will not speak to each other, Shoub says; Sukou frets about it.
+> ↓ Walk to where the ouve grows (about 1h)
+You set out for where the ouve grows.
+You reach where the ouve grows after 1h 01m.
+You are there.
+A lake lies at your side, past the steppe.
+> ↘ Walk on across the steppe (about 3h)
+You walk on toward the steppe to the southeast.
+2h 51m on, you stop.
+You stand on steppe, the land gently rolling about you. It begins to rain.
+> ↘ Cross onto the tundra (about 4h)
+You head for the tundra to the southeast.
+2h 27m: a few aeqo lift their heads to watch you pass.
+3h 53m: you come into tundra.
+After 3h 53m you stop and look about.
+Around you is tundra, rolling ground. To the southeast, steppe. The sky is clear. A few aeqo to the south.
+> ↘ Cross onto the steppe (about 3h)
+You walk on toward the land to the southeast.
+1h 26m: you come into steppe.
+2h 54m: a lake comes into sight to the south.
+2h 54m on, you stop.
+A lake lies at your side, past the steppe. Still water lies to the south. Far off to the southeast and south lies scree. Tundra lies to the southeast.
+> ↙ Walk on across the steppe (about 3h)
+You head for the steppe to the southwest.
+After 2h 50m you stop and look about.
+The light goes long and low: dusk. The air is cold. A moon is up.
+> ↙ Walk on across the steppe (about 3h)
+You walk on toward the steppe to the southwest.
+1h 26m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. Cloud comes across the sky.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The air is freezing. To the north, a few aeqo.
+> ↙ Walk on across the steppe (about 3h)
+You head for the steppe to the southwest.
+2h 55m on, you stop.
+You stand on steppe, the land hilly about you. To the southwest, tundra. Full day now. The clouds break up; the sky is clear.
+> ↖ Walk on across the steppe (about 3h)
+You walk on toward the steppe to the northwest.
+2h 52m: you pass walls of a make you do not know, older than anything here.
+After 2h 52m you stop and look about.
+Around you is steppe, gently rolling ground. The sky has closed over, flat and grey.
+> ↖ Walk on across the steppe (about 3h)
+You head for the steppe to the northwest.
+2h 56m on, you stop.
+> ↖ Walk on across the steppe (about 3h)
+You walk on toward the steppe to the northwest.
+After 2h 51m you stop and look about.
+> ↖ Cross onto the tundra (about 4h)
+You head for the tundra to the northwest.
+3h 32m: you come into tundra.
+3h 32m on, you stop.
+You stand on tundra, the land gently rolling about you.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the land to the northwest.
+After 4h 02m you stop and look about.
+Steppe stretches to the southwest and west. Dusk comes on. The air is cold. A moon has risen.
+> ↑ Walk on across the tundra (about 3h)
+You head for the land to the north.
+1h 24m: night comes down and you can no longer see the ground. You stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+The sky pales in the east. The sky is clear. The air is freezing.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the north.
+1h 24m: a herd of gigev streams across the way ahead of you.
+2h 49m on, you stop.
+Full day now. Clouds drift over. Some twenty gigev to the northeast.
+> ↖ Walk on across the tundra (about 4h)
+You head for the land to the northwest.
+After 3h 59m you stop and look about.
+To the northwest, steppe.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the land to the northeast.
+3h 59m on, you stop.
+> → Walk on across the tundra (about 3h)
+You head for the land to the east.
+2h 27m: you come into steppe.
+After 2h 27m you stop and look about.
+Around you is steppe, rolling ground.
+> ↓ Cross onto the tundra (about 3h)
+You walk on toward the tundra to the south.
+2h 31m: you come into tundra.
+2h 31m on, you stop.
+You stand on tundra, the land gently rolling about you.
+> ↗ Cross onto the steppe (about 3h)
+You head for the steppe to the northeast.
+1h 27m: you come into steppe.
+After 2h 52m you stop and look about.
+Around you is steppe, rolling ground. The light goes long and low: dusk. The air is cold.
+> → Cross onto the tundra (about 3h)
+You walk on toward the tundra to the east.
+1h 26m: you come into tundra.
+2h 50m on, you stop.
+You stand on tundra, the land rolling about you. Night falls. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. To the southwest, some twenty gigev.
+> → Walk on across the tundra (about 3h)
+You head for the tundra to the east.
+After 2h 51m you stop and look about.
+Evergreen forest lies to the east. Full day now.
+> ↘ Cross onto the steppe (about 3h)
+You walk on toward the steppe to the southeast.
+1h 26m: you come into steppe.
+2h 53m on, you stop.
+Around you is steppe, gently rolling ground. Snow is falling.
+> ↗ Walk on across the steppe (about 3h)
+You head for the steppe to the northeast.
+After 2h 53m you stop and look about.
+Rain is falling.
+> → Enter the pinewood (about 3h)
+You walk on toward the pinewood to the east.
+2h 48m: you come into evergreen forest.
+2h 48m on, you stop.
+You stand under close-set evergreens; the ground is soft with needles. Cloud comes across the sky.
+> ✿ Gather the iwogeg trees (2h)
+You gather what you can of the iwogeg trees.
+> → Walk on through the pinewood (about 4h)
+You head for the pinewood to the east.
+After 3h 31m you stop and look about.
+The clouds break up; the sky is clear.
+> → Walk on through the pinewood (about 3h)
+You walk on toward the pinewood to the east.
+3h 27m on, you stop.
+It is dark now. The air is cold.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The sky has closed over, flat and grey. The air is freezing.
+> → Walk on through the pinewood (about 3h)
+You head for the pinewood to the east.
+After 3h 25m you stop and look about.
+Full day now. Snow is falling.
+> → Walk on through the pinewood (about 4h)
+You walk on toward the pinewood to the east.
+3h 33m on, you stop.
+> → Walk on through the pinewood (about 3h)
+You head for the pinewood to the east.
+After 3h 28m you stop and look about.
+Clouds drift over.
+> → Walk on through the pinewood (about 3h)
+You walk on toward the land to the east.
+2h 46m: you come into steppe.
+2h 46m on, you stop.
+You stand on steppe, the land gently rolling about you. To the east, evergreen forest.
+> ↘ Walk on across the steppe (about 3h)
+You head for the steppe to the southeast.
+After 2h 51m you stop and look about.
+The sky is clear.
+> ← Walk to where the ouve grows (about 23h)
+You make for where the ouve grows.
+5h 03m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. Cloud comes across the sky. The air is cold.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The air is freezing.
+> → Walk on across the steppe (about 2h)
+You walk on toward the steppe to the east.
+1h 04m: a few waevekh lift their heads to watch you pass.
+2h 09m: ruins comes into sight to the northeast.
+2h 09m on, you stop.
+A stream runs to the north. Full day now. The clouds break up; the sky is clear.
+> ↗ Walk to the ruins (about 5h)
+You set out for the ruins.
+3h 51m: a spring comes into sight to the northwest.
+3h 51m: you pass close by walls blackened with old fire.
+You reach the ruins after 4h 51m.
+You walk among the burned houses. The walls are black to the height of a man and grass grows in the hearths.
+Around you is steppe, flat ground.
+> ← Walk to the spring (about 1h)
+You make for the spring.
+1h 18m: you wade across a stream.
+You reach the spring after 1h 18m.
+Here the water comes up out of the ground, cold and clear, and runs off as a stream.
+A stream runs beside you through the steppe.
+> → Walk on across the steppe (about 2h)
+You head for the steppe to the east.
+After 2h 04m you stop and look about.
+You stand on steppe, the land gently rolling about you.
+> → Enter the pinewood (about 3h)
+You walk on toward the pinewood to the east.
+2h 46m: you come into evergreen forest.
+2h 46m on, you stop.
+You stand under close-set evergreens; the ground is soft with needles.
+> ↓ Cross onto the steppe (about 2h)
+You head for the steppe to the south.
+1h 01m: you come into steppe.
+After 2h 01m you stop and look about.
+Around you is steppe, level ground.
+> ↗ Enter the pinewood (about 4h)
+You walk on toward the land to the northeast.
+2h 25m: you come into evergreen forest.
+4h 49m on, you stop.
+You stand under close-set evergreens; the ground is soft with needles. Dusk comes on. The air is cold.
+> → Walk on through the pinewood (about 3h)
+You head for the land to the east.
+1h 43m: night comes down and you can no longer see the ground. You stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The air is freezing.
+> → Walk on through the pinewood (about 3h)
+You walk on toward the land to the east.
+After 3h 27m you stop and look about.
+Full day now.
+> → Walk on through the pinewood (about 3h)
+You head for the land to the east.
+3h 30m on, you stop.
+You stand under close-set evergreens; the ground is soft with needles. Tundra stretches to the northeast and southeast. The sky has closed over, flat and grey.
+> ↗ Cross onto the tundra (about 4h)
+You walk on toward the land to the northeast.
+2h 05m: you come into tundra.
+After 4h 15m you stop and look about.
+You stand on tundra, the land hilly about you. To the south, evergreen forest. It begins to rain.
+> ↓ Walk to the standing stone (about 32h)
+You set out for the standing stone.
+4h 28m: you come into evergreen forest.
+10h 21m: the light is gone. You will not find your way in the dark; you stop.
+You stand under close-set evergreens; the ground is soft with needles. Night falls. The sky is clear. The air is cold.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Steppe spreads to the southwest. Still water lies to the south. A stream runs to the southwest. Dawn comes up, grey, then coloured. Snow is falling. The air is freezing.
+> ↓ Walk to the ruins (about 18h)
+You make for the ruins.
+1h 27m: you come into steppe.
+1h 27m: a lake comes into sight to the southeast.
+4h 17m: a few ivowaeg lift their heads to watch you pass.
+17h 32m: you pass close by walls blackened with old fire.
+You reach the ruins after 18h 41m.
+Charred beams lie where the roofs fell. Whatever happened here, it happened by fire.
+A lake lies at your side, past the steppe. The light goes long and low: dusk. The clouds break up; the sky is clear. The air is cold.
+> ⌂ Search the ruins [Perception, 95%] (2h)
+[Perception: success]
+Among the fallen stones you find a bone awl among the ashes: Oshor work, by the look of it.
+Among the fallen stones you find a quern stone for grinding grain.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+The sky pales in the east. The air is freezing.
+> → Walk to the village (about 10h)
+You set out for the village.
+8h 14m: you wade across a stream.
+10h 24m: you come into evergreen forest.
+You reach the village after 10h 24m.
+This is Guveshur, a village, they tell you, staring at your suit.
+The folk here are Vefi too.
+There are Oshor living here too, among the others.
+You stand under close-set evergreens; the ground is soft with needles. To the east, steppe. A river passes close by, running from the northeast to the east. Full day now. Rain is falling. A few folk are at work; children run between the houses.
+> ← Walk to the standing stone (about 7h)
+You make for the standing stone.
+1h 10m: you come into steppe.
+2h 29m: you wade across a stream.
+You reach the standing stone after 7h 16m.
+The stone is taller than you; someone set it here on purpose and cut words into it.
+A lake lies at your side, past the steppe. Still water lies to the north. The sky is clear.
+> ↓ Walk on across the steppe (2h 09m)
+You head for the steppe to the south.
+2h 23m on, you stop.
+Night falls. The air is cold. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over. The air is freezing.
+> ↘ Walk on across the steppe (2h 38m)
+You walk on toward the steppe to the southeast.
+1h 29m: a meeting of rivers comes into sight to the east.
+After 2h 56m you stop and look about.
+Around you is steppe, gently rolling ground. Away, to the east, evergreen forest. A river runs to the east. Full day now.
+> → Walk to where the rivers meet (about 10h)
+You set out for where the rivers meet.
+10h 10m: you wade across a river.
+10h 10m: you come into evergreen forest.
+You reach where the rivers meet after 10h 10m.
+You stand where two rivers run together into one.
+A river runs beside you through the evergreen forest. Far off to the east lies scree. A stream passes close by, running to the northeast.
+> ← Walk to Guveshur (about 4h)
+You make for Guveshur.
+1h 01m: you come into steppe.
+4h 46m: you come into evergreen forest.
+You reach Guveshur after 4h 46m.
+You are back in Guveshur.
+You stand under close-set evergreens; the ground is soft with needles. It begins to rain.
+> ↘ Cross onto the steppe (about 3h)
+You head for the steppe to the southeast.
+1h 27m: you come into steppe.
+2h 55m on, you stop.
+You stand on steppe, the land steep, hilly about you. It is dark now. Cloud comes across the sky. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Tundra lies to the southeast. The sky pales in the east. The clouds break up; the sky is clear.
+> ↘ Cross onto the tundra (about 4h)
+You walk on toward the tundra to the southeast.
+2h 06m: you come into tundra.
+After 4h 16m you stop and look about.
+Around you is tundra, steep, hilly ground. To the east and southeast, scree. In the distance, to the east, high ground. A stream runs from the northeast to the east. Full day now. Some twenty gigev to the west.
+> ↖ Walk to the standing stone (11h 33m)
+You set out for the standing stone.
+3h 29m: you come into steppe.
+8h 03m: you wade across a stream.
+You reach the standing stone after 12h 50m.
+You stand at the foot of the stone. Its face is cut with rows of marks, worn but clear.
+A lake lies at your side, past the steppe.
+> ↘ Walk on across the steppe (2h 33m)
+You head for the steppe to the southeast.
+2h 50m on, you stop.
+Dusk comes on. The air is cold. A moon has risen.
+> ↘ Walk on across the steppe (2h 09m)
+You walk on toward the steppe to the southeast.
+1h 11m: night comes down and you can no longer see the ground. You stop.
+You stand on steppe, the land gently rolling about you. Night falls.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The sky has closed over, flat and grey. The air is freezing.
+> ↓ Cross onto the tundra (2h 20m)
+You head for the tundra to the south.
+1h 07m: a herd of gigev streams across the way ahead of you.
+2h 36m: you come into tundra.
+After 2h 36m you stop and look about.
+Around you is tundra, gently rolling ground. Full day now.
+> ↘ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the southeast.
+4h 04m on, you stop.
+> ↙ Walk on across the tundra (about 4h)
+You head for the tundra to the southwest.
+4h 04m: a herd of voule streams across the way ahead of you.
+After 4h 04m you stop and look about.
+A stream runs from the southwest to the west. The sky is clear. To the southeast, some twenty voule.
+> ↘ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the southeast.
+4h 02m on, you stop.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+After 4h 06m you stop and look about.
+The light goes long and low: dusk. Clouds drift over.
+> ↘ Walk on across the tundra (about 4h)
+You walk on toward the land to the southeast.
+2h 04m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Scree lies to the southeast. The sky pales in the east. The clouds break up; the sky is clear.
+> → Walk on across the tundra (about 3h)
+You head for the land to the east.
+2h 50m: a few chou lift their heads to watch you pass.
+2h 50m on, you stop.
+To the east, ice. Full day now. A few chou to the northeast.
+> ↘ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the southeast.
+After 4h 03m you stop and look about.
+Cloud comes across the sky.
+> ↘ Cross onto the rock (about 5h)
+You head for the land to the southeast.
+3h 11m: you come into scree.
+6h 19m on, you stop.
+You stand on scree, the slope gently rolling under you. Tundra stretches to the south and southwest.
+> ↘ Walk on across the rock (about 5h)
+You walk on toward the land to the southeast.
+1h 25m: you come into tundra.
+5h 41m: you come into scree.
+After 5h 41m you stop and look about.
+You stand on scree, the slope steep, hilly under you. Dusk comes on. Snow is falling. A moon has risen.
+> ↘ Cross onto the tundra (about 4h)
+You head for the land to the southeast.
+1h 59m: you come into tundra.
+1h 59m: night comes down and you can no longer see the ground. You stop.
+You stand on tundra, the land hilly about you. Night falls. The sky has closed over, flat and grey.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+A stream runs to the southwest. Dawn comes up, grey, then coloured. The sky is clear.
+> ↘ Walk on across the tundra (about 4h)
+You walk on toward the land to the southeast.
+1h 59m: a few chokhivih lift their heads to watch you pass.
+3h 58m on, you stop.
+Full day now.
+> ↗ Climb toward the higher ground (about 7h)
+You head for the rock to the northeast.
+3h 19m: you come into scree.
+After 6h 45m you stop and look about.
+You stand on scree, the slope steep under you. To the northeast, ice. Tundra spreads to the south.
+> ↗ Climb toward the higher ground (about 9h)
+You walk on toward the ice to the northeast.
+4h 36m: you come into ice.
+9h 15m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+The sky pales in the east. The air is bitter. To the southwest, a few chokhivih.
+> ↗ Walk on across the ice (about 6h)
+You head for the land to the northeast.
+After 8h 29m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. Full day now. The air is freezing.
+> ↑ Walk on across the ice (about 4h)
+You walk on toward the land to the north.
+6h 02m on, you stop.
+Ice underfoot, ridged and grey, and wind across it.
+> ↑ Walk to the great peak (about 44h)
+You make for the great peak.
+7h 16m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. The air is bitter.
+> ↑ Walk to the great peak (about 40h)
+You set out for the great peak.
+11h 19m: you come into scree.
+22h 02m: night comes down and you can no longer see the ground. You stop.
+You stand on scree, the slope gently rolling under you. It is dark now. Clouds drift over. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Ice stretches to the southeast. The sky pales in the east. The air is bitter.
+> ↑ Walk to the great peak (about 33h)
+You make for the great peak.
+10h 42m: a peak comes into sight to the southeast.
+20h 37m: the light is gone. You will not find your way in the dark; you stop.
+You stand on scree, the slope mountainous under you. Night falls. The clouds break up; the sky is clear. The air is freezing. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+To the northwest, ice. Dawn comes up, grey, then coloured. Snow is falling. The air is bitter.
+> ↖ Walk to the great peak (about 25h)
+You set out for the great peak.
+9h 11m: you come into ice.
+21h 25m: night comes down and you can no longer see the ground. You stop.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. The sky is clear. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The air is bitter.
+> ↑ Walk to the great peak (about 15h)
+You make for the great peak.
+24h 02m: the light is gone. You will not find your way in the dark; you stop.
+Ice underfoot, ridged and grey, and wind across it. Night falls. Cloud comes across the sky. The air is bitter. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+Dawn comes up, grey, then coloured. The clouds break up; the sky is clear.
+> ↑ Walk to the great peak (about 3h)
+You set out for the great peak.
+You reach the great peak after 3h.
+You stand on the summit of the great peak, cold wind across it, the land spread below.
+Ice underfoot, ridged and grey, and wind across it. Scree lies to the northeast, east and northwest. To the northeast, tundra. A stream runs to the northwest. Full day now.
+> ↑ Walk on across the ice (about 6h)
+You head for the ice to the north.
+After 6h 03m you stop and look about.
+Scree spreads to the northeast and west. A stream runs to the northwest.
+> ↑ Walk on across the ice (about 6h)
+You walk on toward the ice to the north.
+6h 03m on, you stop.
+To the east and northwest, tundra. Scree spreads to the east. A stream runs to the east.
+> ↑ Walk on across the ice (about 4h)
+You head for the land to the north.
+After 6h 07m you stop and look about.
+It is dark now. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The sky has closed over, flat and grey. The air is bitter.
+> ↖ Walk on across the ice (about 6h)
+You walk on toward the land to the northwest.
+7h 29m: you come into scree.
+7h 29m on, you stop.
+You stand on scree, the slope hilly under you. Full day now. Snow is falling. The air is freezing.
+> ↑ Walk on across the rock (about 4h)
+You head for the land to the north.
+After 4h 29m you stop and look about.
+A stream runs to the west. Clouds drift over.
+> ↖ Walk on across the rock (about 3h)
+You walk on toward the rock to the northwest.
+3h 09m on, you stop.
+> ← Walk on across the rock (about 4h)
+You head for the land to the west.
+2h 14m: a spring comes into sight to the west.
+After 4h 29m you stop and look about.
+The light goes long and low: dusk. A moon has risen.
+> ← Walk to the spring (about 2h)
+You make for the spring.
+1h 43m: you wade across a stream.
+1h 43m: you come into tundra.
+You reach the spring after 1h 43m.
+Here the water comes up out of the ground, cold and clear, and runs off as a stream.
+A stream runs beside you through the tundra. Night falls.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+2h 50m on, you stop.
+A stream runs to the southwest. Full day now. Snow is falling.
+> ↘ Walk to the great peak (about 35h)
+You set out for the great peak.
+3h 38m: you come into scree.
+18h 56m: night comes down and you can no longer see the ground. You stop.
+You stand on scree, the slope hilly under you. Ice lies to the southeast. It is dark now. The sky is clear. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. Cloud comes across the sky. The air is bitter.
+> ↙ Walk on across the rock (about 6h)
+You head for the rock to the southwest.
+After 6h 14m you stop and look about.
+To the southwest, tundra. Full day now. The air is freezing.
+> ← Walk on across the rock (about 5h)
+You walk on toward the rock to the west.
+4h 33m on, you stop.
+You stand on scree, the slope mountainous under you. A stream runs to the southwest.
+> ↖ Walk on across the rock (about 6h)
+You head for the rock to the northwest.
+After 6h 21m you stop and look about.
+You stand on scree, the slope steep, hilly under you. Tundra lies to the southwest.
+> ↖ Walk on across the rock (about 7h)
+You walk on toward the rock to the northwest.
+3h 19m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+To the north and northwest, tundra. Dawn comes up, grey, then coloured. The air is bitter. Some twenty aeqo to the southwest.
+> ↖ Go down the slope (about 5h)
+You head for the tundra to the northwest.
+5h 17m: you come into tundra.
+5h 17m: something follows you: a beast, keeping its distance. You stop and wait an hour until it loses interest.
+5h 17m on, you stop.
+Around you is tundra, steep ground. Full day now. The air is freezing.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the land to the west.
+After 2h 54m you stop and look about.
+> ↓ Climb toward the higher ground (about 4h)
+You head for the rock to the south.
+4h 08m: you come into scree.
+4h 08m on, you stop.
+You stand on scree, the slope steep, hilly under you. Tundra stretches to the south and west.
+> ↓ Cross onto the tundra (about 4h)
+You walk on toward the tundra to the south.
+3h 43m: you come into tundra.
+After 3h 43m you stop and look about.
+You stand on tundra, the land hilly about you.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+4h 02m: a herd of aeqo streams across the way ahead of you.
+4h 02m on, you stop.
+It is dark now. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The clouds break up; the sky is clear. To the northwest, some twenty aeqo.
+> ↙ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the southwest.
+After 4h 02m you stop and look about.
+To the south and southwest, evergreen forest. A stream runs to the southwest. Full day now. The sky has closed over, flat and grey.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+4h 02m on, you stop.
+> ◷ Wait an hour (1h)
+You wait 1h.
+All is as it was.
+> ↘ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the southeast.
+After 4h 08m you stop and look about.
+Scree lies to the southeast. A stream runs to the southeast.
+> ↖ Walk on across the tundra (3h 36m)
+You head for the tundra to the northwest.
+4h on, you stop.
+> ◷ Wait an hour (1h)
+You wait 1h.
+Nothing has changed.
+> ↖ Walk on across the tundra (3h 35m)
+You walk on toward the tundra to the northwest.
+2h: night comes down and you can no longer see the ground. You stop.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+Dawn comes up, grey, then coloured. The sky is clear.
+> ↖ Walk on across the tundra (about 4h)
+You head for the tundra to the northwest.
+1h 59m: a herd of aeqo streams across the way ahead of you.
+After 4h 03m you stop and look about.
+Full day now.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the land to the northwest.
+4h 16m on, you stop.
+> ↘ Walk on across the tundra (3h 39m)
+You head for the tundra to the southeast.
+After 4h 03m you stop and look about.
+Clouds drift over.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the north.
+3h 07m on, you stop.
+> ↖ Walk on across the tundra (about 5h)
+You head for the tundra to the northwest.
+3h 23m: you come into scree.
+5h 29m: you come into tundra.
+After 5h 29m you stop and look about.
+It is dark now. Snow is falling. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. Cloud comes across the sky.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the south.
+2h 55m on, you stop.
+Full day now.
+> ↘ Walk on across the tundra (3h 39m)
+You head for the tundra to the southeast.
+After 4h 03m you stop and look about.
+The clouds break up; the sky is clear.
+> → Walk on across the tundra (about 3h)
+You walk on toward the tundra to the east.
+2h 52m on, you stop.
+> ↖ Walk on across the tundra (about 4h)
+You head for the tundra to the northwest.
+After 4h 13m you stop and look about.
+> ↘ Walk on across the tundra (3h 38m)
+You walk on toward the tundra to the southeast.
+2h 03m: a herd of aeqo streams across the way ahead of you.
+4h 02m on, you stop.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+2h 02m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. The sky has closed over, flat and grey. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+Dawn comes up, grey, then coloured.
+> → Walk on across the tundra (about 3h)
+You walk on toward the tundra to the east.
+After 2h 53m you stop and look about.
+Full day now. The sky is clear.
+> ↙ Walk on across the tundra (about 4h)
+You head for the tundra to the southwest.
+4h 01m on, you stop.
+Clouds drift over.
+> ⟲ Look around carefully (1h)
+You take your time and look about.
+All is as it was.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the south.
+After 2h 50m you stop and look about.
+The clouds break up; the sky is clear.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+4h 03m on, you stop.
+> ↙ Walk to Guveshur (about 17h)
+You make for Guveshur.
+5h 59m: night comes down and you can no longer see the ground. You stop.
+Around you is tundra, gently rolling ground. To the southwest, evergreen forest. It is dark now. Cloud comes across the sky. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. Snow is falling.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the south.
+After 2h 49m you stop and look about.
+A stream passes close by, running to the southeast. Full day now.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+2h 17m: you wade across a stream.
+4h 16m on, you stop.
+A river passes close by, running from the southeast to the south. The sky has closed over, flat and grey.
+> ↓ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the south.
+2h 24m: you wade across a river.
+After 3h 50m you stop and look about.
+> ↓ Go down to the stream (about 3h)
+You head for the tundra to the south.
+3h 14m: you wade across a stream.
+3h 14m on, you stop.
+Scree stretches to the southeast. A stream runs to the south. The sky is clear.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the land to the south.
+1h 44m: you wade across a stream.
+3h 27m: you wade across a stream.
+After 3h 27m you stop and look about.
+A stream runs to the southwest.
+> ↓ Walk on across the tundra (about 3h)
+You head for the tundra to the south.
+1h 44m: you wade across a stream.
+3h 13m on, you stop.
+A stream runs to the southwest. Night falls. Clouds drift over. The air is freezing. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+Dawn comes up, grey, then coloured. The clouds break up; the sky is clear. A few chou to the west.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the land to the south.
+After 2h 57m you stop and look about.
+Full day now.
+> ↓ Walk on across the tundra (about 3h)
+You head for the land to the south.
+2h 52m on, you stop.
+Cloud comes across the sky.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+After 2h 51m you stop and look about.
+> ↗ Walk on across the tundra (about 4h)
+You head for the tundra to the northeast.
+3h 59m on, you stop.
+To the northwest, a few chou.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northeast.
+After 3h 58m you stop and look about.
+You stand on tundra, the land steep, hilly about you.
+> ↓ Walk on across the tundra (about 3h)
+You head for the tundra to the south.
+2h 57m on, you stop.
+To the southeast, scree. Dusk comes on.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northeast.
+2h 01m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The sky is clear.
+> ↘ Climb toward the higher ground (about 6h)
+You head for the rock to the southeast.
+5h 32m: you come into scree.
+After 5h 32m you stop and look about.
+You stand on scree, the slope hilly under you. Full day now. The sky has closed over, flat and grey.
+> ↘ Climb toward the higher ground (about 8h)
+You walk on toward the ice to the southeast.
+7h 52m: you come into ice.
+7h 52m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Clouds drift over.
+> ↘ Climb toward the higher ground (about 9h)
+You head for the ice to the southeast.
+After 9h 05m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. Night falls. The clouds break up; the sky is clear.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. The air is bitter. A few chokhivih to the southwest.
+> ↘ Walk on across the ice (about 8h)
+You walk on toward the ice to the southeast.
+8h 30m on, you stop.
+Full day now. The air is freezing.
+> → Walk to the peak (about 40h)
+You set out for the peak.
+12h 03m: night comes down and you can no longer see the ground. You stop.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. Snow is falling.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The sky is clear. The air is bitter.
+> → Walk to the peak (about 35h)
+You make for the peak.
+20h 35m: the light is gone. You will not find your way in the dark; you stop.
+Ice underfoot, ridged and grey, and wind across it. Night falls. Cloud comes across the sky. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+Scree spreads to the northeast, east and southeast. A stream runs to the southeast. Dawn comes up, grey, then coloured. The clouds break up; the sky is clear. The air is bitter.
+> → Walk to the peak (about 25h)
+You set out for the peak.
+2h 14m: you come into scree.
+21h 47m: night comes down and you can no longer see the ground. You stop.
+You stand on scree, the slope steep, hilly under you. It is dark now. The sky has closed over, flat and grey. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+To the southeast, ice. The sky pales in the east. Snow is falling. The air is bitter.
+> → Walk to the peak (about 16h)
+You make for the peak.
+3h 05m: you come into ice.
+You reach the peak after 15h 46m.
+You come out on the top; there is nothing higher near.
+Ice underfoot, ridged and grey, and wind across it. Full day now. Snow is falling. The air is freezing.
+> ↓ Walk on across the ice (about 6h)
+You head for the ice to the south.
+After 6h 06m you stop and look about.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over. The air is bitter.
+> ↓ Walk on across the ice (about 6h)
+You walk on toward the ice to the south.
+6h 02m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Full day now.
+> ↓ Walk on across the ice (about 6h)
+You head for the ice to the south.
+After 6h 08m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it.
+> ↖ Walk on across the ice (about 9h)
+You walk on toward the ice to the northwest.
+8h 33m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. The air is freezing. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+The sky pales in the east. The sky is clear. The air is bitter.
+> ↓ Walk on across the ice (about 6h)
+You head for the ice to the south.
+After 6h 17m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. Full day now. The air is freezing.
+> ↘ Walk on across the ice (about 9h)
+You walk on toward the ice to the southeast.
+8h 41m on, you stop.
+Ice underfoot, ridged and grey, and wind across it.
+> ↙ Walk on across the ice (about 6h)
+You head for the land to the southwest.
+After 8h 33m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. Scree stretches to the south and southwest. Night falls. The clouds break up; the sky is clear. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+To the southeast, south and southwest, scree. Dawn comes up, grey, then coloured. The air is bitter.
+> ↙ Cross onto the rock (about 6h)
+You walk on toward the rock to the southwest.
+3h 11m: you come into scree.
+6h 20m on, you stop.
+You stand on scree, the slope steep, hilly under you. Full day now. Cloud comes across the sky. The air is freezing.
+> ↘ Walk on across the rock (about 6h)
+You head for the rock to the southeast.
+After 6h 15m you stop and look about.
+You stand on scree, the slope gently rolling under you.
+> ↘ Walk on across the rock (about 6h)
+You walk on toward the rock to the southeast.
+6h 13m on, you stop.
+The light goes long and low: dusk. The sky is clear. A moon is up.
+> ↓ Walk on across the rock (about 4h)
+You head for the rock to the south.
+2h 13m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The sky has closed over, flat and grey. The air is bitter.
+> ↓ Walk on across the rock (about 4h)
+You walk on toward the land to the south.
+After 4h 27m you stop and look about.
+A stream runs to the northwest. Full day now. Snow is falling. The air is freezing.
+> ↙ Walk on across the rock (about 5h)
+You head for the land to the southwest.
+5h 07m: you come into tundra.
+5h 07m on, you stop.
+Around you is tundra, hilly ground.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the land to the south.
+After 2h 52m you stop and look about.
+A stream runs to the southeast. Rain is falling.
+> ↙ Walk on across the tundra (about 4h)
+You head for the tundra to the southwest.
+3h 59m on, you stop.
+You stand on tundra, the land gently rolling about you. Scree spreads to the west.
+> ↙ Walk on across the tundra (about 4h)
+You walk on toward the land to the southwest.
+After 3h 59m you stop and look about.
+Around you is tundra, steep, hilly ground. Dusk comes on. Snow is falling.
+> ↙ Walk on across the tundra (about 4h)
+You head for the land to the southwest.
+2h: night comes down and you can no longer see the ground. You stop.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+A stream runs to the southeast. Dawn comes up, grey, then coloured. Two beasts to the southwest, long-bodied, legless and feathered, long-tailed, as big as an ox: okhaeve.
+> ↙ Walk on across the tundra (about 4h)
+You walk on toward the land to the southwest.
+4h on, you stop.
+You stand on tundra, the land rolling about you. Full day now.
+> ↖ Walk on across the tundra (about 4h)
+You head for the tundra to the northwest.
+After 4h 08m you stop and look about.
+Around you is tundra, hilly ground.
+> ↘ Walk on across the tundra (3h 36m)
+You walk on toward the tundra to the southeast.
+4h 01m on, you stop.
+You stand on tundra, the land gently rolling about you. It begins to rain.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+After 3h 59m you stop and look about.
+A stream runs to the northeast.
+> ↘ Walk on across the tundra (about 4h)
+You walk on toward the land to the southeast.
+4h 01m on, you stop.
+A stream runs to the northeast. The light goes long and low: dusk. Clouds drift over.
+> → Walk on across the tundra (about 3h)
+You head for the tundra to the east.
+1h 25m: the light is gone. You will not find your way in the dark; you stop.
+A stream passes close by, running to the northeast. It is dark now. The clouds break up; the sky is clear.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east.
+> ◷ Wait an hour (1h)
+You wait 1h.
+Full day now.
+> ↙ Walk on across the tundra (about 4h)
+You walk on toward the land to the southwest.
+After 4h 01m you stop and look about.
+Still water lies to the southeast. A stream runs from the south to the southwest.
+> ← Walk on across the tundra (about 3h)
+You head for the land to the west.
+2h 48m on, you stop.
+A stream runs to the southwest. Cloud comes across the sky.
+> ↘ Go down to the stream (about 4h)
+You walk on toward the tundra to the southeast.
+4h 18m: you wade across a stream.
+After 4h 18m you stop and look about.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+1h 59m: one of the ogae stands across your way, watching. You keep very still for an hour, and at last it goes.
+You stop after 1h 59m.
+> ↑ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the north.
+2h 16m: you wade across a stream.
+4h 17m on, you stop.
+Dusk comes on. Snow is falling. The air is cold.
+> ↘ Walk on across the tundra (about 5h)
+You head for the tundra to the southeast.
+1h 24m: night comes down and you can no longer see the ground. You stop.
+Night falls. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The sky has closed over, flat and grey. To the southeast, two beasts: long-bodied, legless, furred, spined, as big as an ox. Ogae, they are called.
+> → Walk on across the tundra (about 3h)
+You walk on toward the tundra to the east.
+After 2h 50m you stop and look about.
+Full day now.
+> → Walk on across the tundra (about 3h)
+You head for the land to the east.
+2h 50m on, you stop.
+> ↙ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the southwest.
+After 4h 04m you stop and look about.
+The sky is clear.
+> ↘ Walk on across the tundra (about 4h)
+You head for the land to the southeast.
+4h 02m on, you stop.
+A stream runs to the south.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the land to the south.
+After 2h 52m you stop and look about.
+A stream runs to the south. Clouds drift over.
+> ↓ Go down to the stream (about 3h)
+You head for the steppe to the south.
+1h 19m: you wade across a stream.
+1h 19m: you come into steppe.
+2h 37m: you wade across a stream.
+2h 37m on, you stop.
+A stream runs beside you through the steppe. To the southwest, tundra. The light goes long and low: dusk. The air is cold.
+> ↓ Cross onto the tundra (about 3h)
+You walk on toward the tundra to the south.
+1h 19m: you wade across a stream.
+1h 19m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now. Snow is falling.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Tundra lies to the southwest. The sky pales in the east. Cloud comes across the sky. The air is freezing.
+> ↓ Cross onto the tundra (about 3h)
+You head for the tundra to the south.
+1h 25m: you come into tundra.
+After 2h 51m you stop and look about.
+Around you is tundra, gently rolling ground. Full day now.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the south.
+2h 52m on, you stop.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+After 2h 56m you stop and look about.
+> ↙ Walk on across the tundra (about 4h)
+You walk on toward the land to the southwest.
+4h 09m on, you stop.
+To the south, a great many gigev.
+> ↖ Walk on across the tundra (about 4h)
+You head for the land to the northwest.
+After 4h 02m you stop and look about.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the land to the northwest.
+3h 59m on, you stop.
+Night falls. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+Dawn comes up, grey, then coloured. The clouds break up; the sky is clear.
+> ↖ Walk on across the tundra (about 4h)
+You head for the tundra to the northwest.
+After 4h 03m you stop and look about.
+Full day now.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northwest.
+3h 59m on, you stop.
+> ↖ Walk on across the tundra (about 4h)
+You head for the tundra to the northwest.
+After 4h 01m you stop and look about.
+You stand on tundra, the land hilly about you. A stream runs to the northwest. The sky has closed over, flat and grey.
+> ↖ Go down to the stream (about 4h)
+You walk on toward the tundra to the northwest.
+4h 18m: you wade across a stream.
+4h 18m on, you stop.
+A stream runs beside you through the tundra. The sky is clear.
+> ↖ Walk on across the tundra (about 4h)
+You head for the land to the northwest.
+After 3h 59m you stop and look about.
+It is dark now. The air is cold. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+The sky pales in the east. Clouds drift over. The air is freezing.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the north.
+2h 50m on, you stop.
+Full day now.
+> ↖ Walk on across the tundra (about 4h)
+You head for the land to the northwest.
+After 3h 59m you stop and look about.
+A great many voule to the north.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northwest.
+3h 58m on, you stop.
+> ↗ Walk on across the tundra (about 4h)
+You head for the tundra to the northeast.
+After 4h 07m you stop and look about.
+A stream runs to the west. The clouds break up; the sky is clear. To the north, a great many voule.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northeast.
+4h 10m on, you stop.
+The land rises to the northeast. Dusk comes on. The air is cold. A moon has risen.
+> ← Walk to Ouqoch (about 20h)
+You set out for Ouqoch.
+2h: night comes down and you can no longer see the ground. You stop.
+Night falls. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. A great many voule to the north.
+> ↗ Walk on across the tundra (about 4h)
+You head for the tundra to the northeast.
+2h 04m: a herd of voule streams across the way ahead of you.
+After 4h 06m you stop and look about.
+Far off to the north lies rising land. To the north and northeast, scree. A stream runs to the northeast. Full day now.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the north.
+2h 49m on, you stop.
+> ↖ Walk on across the tundra (about 4h)
+You head for the land to the northwest.
+After 4h 04m you stop and look about.
+Around you is tundra, flat ground. Scree lies to the north.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+2h 49m on, you stop.
+You stand on tundra, the land rolling about you. To the southwest, some twenty voule.
+> ↑ Walk on across the tundra (about 3h)
+You head for the tundra to the north.
+1h 24m: a herd of voule streams across the way ahead of you.
+After 2h 51m you stop and look about.
+A great many voule to the south.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the north.
+2h 53m on, you stop.
+A stream runs from the north to the northwest. The light goes long and low: dusk. Cloud comes across the sky. The air is cold. A moon is up.
+> ↑ Walk on across the tundra (about 3h)
+You head for the land to the north.
+1h 24m: the light is gone. You will not find your way in the dark; you stop.
+A stream runs to the northwest. It is dark now. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+To the north, scree. The sky pales in the east.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+After 2h 49m you stop and look about.
+Full day now.
+> ↑ Walk on across the tundra (about 3h)
+You head for the tundra to the north.
+2h 51m on, you stop.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northeast.
+After 4h 07m you stop and look about.
+Around you is tundra, hilly ground. Scree stretches to the northeast.
+> → Cross onto the rock (about 5h)
+You head for the rock to the east.
+2h 19m: you come into scree.
+4h 38m on, you stop.
+You stand on scree, the slope hilly under you.
+> → Walk on across the rock (about 4h)
+You walk on toward the rock to the east.
+After 4h 30m you stop and look about.
+Dusk comes on. The sky is clear. A moon has risen.
+> ↙ Walk to Ouqoch (about 32h)
+You make for Ouqoch.
+3h 08m: night comes down and you can no longer see the ground. You stop.
+Night falls.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured.
+> → Walk on across the rock (about 4h)
+You head for the rock to the east.
+4h 26m on, you stop.
+You stand on scree, the slope rolling under you. Full day now.
+> → Walk on across the rock (about 4h)
+You walk on toward the land to the east.
+After 4h 27m you stop and look about.
+> ↑ Walk on across the rock (about 5h)
+You head for the rock to the north.
+4h 33m on, you stop.
+You stand on scree, the slope hilly under you. Still water lies to the southeast.
+> ← Walk to Wilaev (about 41h)
+You set out for Wilaev.
+9h 21m: the light is gone. You will not find your way in the dark; you stop.
+You stand on scree, the slope gently rolling under you. To the south, tundra. It is dark now. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east.
+> ↑ Walk on across the rock (4h 09m)
+You walk on toward the rock to the north.
+After 4h 36m you stop and look about.
+You stand on scree, the slope hilly under you. Full day now.
+> ↑ Walk on across the rock (about 5h)
+You head for the rock to the north.
+4h 35m on, you stop.
+You stand on scree, the slope rolling under you. Ice stretches to the north and northwest.
+> ↗ Walk on across the rock (about 5h)
+You walk on toward the land to the northeast.
+After 6h 14m you stop and look about.
+You stand on scree, the slope hilly under you. Snow is falling.
+> ↙ Walk on across the rock (5h 38m)
+You head for the rock to the southwest.
+6h 16m on, you stop.
+You stand on scree, the slope gently rolling under you. Night falls. The sky has closed over, flat and grey. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. The air is bitter.
+> → Walk on across the rock (about 4h)
+You walk on toward the rock to the east.
+After 4h 25m you stop and look about.
+You stand on scree, the slope steep, hilly under you. Full day now. Clouds drift over. The air is freezing.
+> ↙ Walk on across the rock (about 6h)
+You head for the rock to the southwest.
+6h 15m on, you stop.
+Snow is falling.
+> ↙ Cross onto the tundra (about 5h)
+You walk on toward the tundra to the southwest.
+5h 10m: you come into tundra.
+After 5h 10m you stop and look about.
+You stand on tundra, the land hilly about you.
+> ↗ Cross onto the rock (5h 50m)
+You head for the rock to the northeast.
+3h 16m: you come into scree.
+6h 29m on, you stop.
+You stand on scree, the slope hilly under you. It is dark now. Cloud comes across the sky. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. Snow is falling. The air is bitter.
+> ↘ Walk on across the rock (about 6h)
+You walk on toward the rock to the southeast.
+After 6h 16m you stop and look about.
+You stand on scree, the slope gently rolling under you. Full day now. The sky has closed over, flat and grey. The air is freezing.
+> ↗ Walk to the peak (about 53h)
+You make for the peak.
+15h 12m: night comes down and you can no longer see the ground. You stop.
+You stand on scree, the slope steep, hilly under you. Night falls. Snow is falling. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+A stream runs to the northeast. Dawn comes up, grey, then coloured. The clouds break up; the sky is clear.
+> ↑ Walk on across the rock (about 4h)
+You head for the rock to the north.
+4h 27m on, you stop.
+A stream runs to the northeast. Full day now.
+> ↗ Go down to the stream (about 7h)
+You walk on toward the rock to the northeast.
+6h 32m: you wade across a stream.
+After 6h 32m you stop and look about.
+A stream runs beside you through the scree. A stream passes close by, running to the northeast. Clouds drift over.
+> ↑ Walk on across the rock (about 5h)
+You head for the rock to the north.
+4h 33m on, you stop.
+You stand on scree, the slope steep, hilly under you.
+> ↖ Walk on across the rock (about 6h)
+You walk on toward the rock to the northwest.
+After 6h 33m you stop and look about.
+It is dark now. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. Snow is falling. The air is bitter.
+> ↖ Cross onto the ice (about 9h)
+You head for the ice to the northwest.
+4h 22m: you come into ice.
+8h 43m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Full day now. Cloud comes across the sky. The air is freezing.
+> ↖ Walk on across the ice (about 6h)
+You walk on toward the land to the northwest.
+After 8h 31m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. To the north and northeast, scree. The sky is clear.
+> ↗ Cross onto the rock (about 6h)
+You head for the rock to the northeast.
+3h 10m: you come into scree.
+3h 10m: the light is gone. You will not find your way in the dark; you stop.
+You stand on scree, the slope steep, hilly under you. Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+Dawn comes up, grey, then coloured. Snow is falling. The air is bitter.
+> ↗ Walk on across the rock (about 6h)
+You walk on toward the rock to the northeast.
+6h 15m on, you stop.
+Tundra spreads to the northeast. A stream runs to the northeast. Full day now. The clouds break up; the sky is clear. The air is freezing.
+> ↗ Walk on across the rock (about 5h)
+You head for the land to the northeast.
+After 6h 19m you stop and look about.
+To the east, tundra. The sky has closed over, flat and grey.
+> ↗ Cross onto the tundra (about 5h)
+You walk on toward the tundra to the northeast.
+5h 10m: you come into tundra.
+5h 10m on, you stop.
+A lake lies at your side, past the tundra. Ice stretches to the northeast and east. To the northeast, scree.
+> ↗ Cross onto the rock (about 5h)
+You head for the rock to the northeast.
+5h 12m: you come into scree.
+After 5h 12m you stop and look about.
+You stand on scree, the slope rolling under you. It is dark now. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east. Snow is falling.
+> ↗ Walk on across the rock (about 6h)
+You walk on toward the rock to the northeast.
+6h 17m on, you stop.
+You stand on scree, the slope hilly under you. Full day now.
+> ↗ Walk on across the rock (about 5h)
+You head for the land to the northeast.
+After 6h 18m you stop and look about.
+You stand on scree, the slope mountainous under you. Tundra spreads to the north and northwest.
+> ↑ Walk on across the rock (about 4h)
+You walk on toward the land to the north.
+2h 16m: a lake comes into sight to the north.
+3h 44m: you come into tundra.
+3h 44m on, you stop.
+Around you is tundra, steep ground. To the northeast, scree. Clouds drift over.
+> ↗ Walk on across the tundra (about 4h)
+You head for the land to the northeast.
+After 4h 06m you stop and look about.
+Night falls. The air is freezing. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the land to the north.
+2h 54m on, you stop.
+Steppe stretches to the northwest. Still water lies to the northwest. Full day now.
+> ↗ Walk on across the tundra (about 4h)
+You head for the tundra to the northeast.
+After 4h 14m you stop and look about.
+You stand on tundra, the land steep, hilly about you. The sky is clear.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the north.
+1h 26m: a herd of chokhivih streams across the way ahead of you.
+2h 52m on, you stop.
+A stream runs to the west.
+> ↑ Walk on across the tundra (about 3h)
+You head for the tundra to the north.
+After 2h 50m you stop and look about.
+A stream runs to the north.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the land to the north.
+2h 55m on, you stop.
+> ↖ Cross onto the steppe (about 3h)
+You head for the steppe to the northwest.
+1h 28m: you come into steppe.
+1h 28m: a spring comes into sight to the northwest.
+After 2h 53m you stop and look about.
+Around you is steppe, gently rolling ground. To the northwest, tundra. Scree lies to the west.
+> ↑ Walk to the spring (about 1h)
+You set out for the spring.
+1h 18m: you wade across a stream.
+You reach the spring after 1h 18m.
+Here the water comes up out of the ground, cold and clear, and runs off as a stream.
+A stream runs beside you through the steppe. The light goes long and low: dusk. The air is cold. A moon is up.
+> ↖ Cross onto the tundra (about 4h)
+You walk on toward the tundra to the northwest.
+2h 04m: you come into tundra.
+2h 04m: night comes down and you can no longer see the ground. You stop.
+You stand on tundra, the land rolling about you. It is dark now.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The air is freezing.
+> ↖ Walk on across the tundra (about 4h)
+You head for the tundra to the northwest.
+4h 08m on, you stop.
+Full day now.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northwest.
+After 4h 09m you stop and look about.
+Around you is tundra, steep, hilly ground.
+> ↖ Walk on across the tundra (about 2h)
+You head for the tundra to the northwest.
+2h 02m on, you stop.
+Scree lies to the west.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+After 2h 56m you stop and look about.
+Cloud comes across the sky.
+> ↙ Climb toward the higher ground (about 6h)
+You head for the rock to the southwest.
+5h 35m: you come into scree.
+5h 35m on, you stop.
+You stand on scree, the slope hilly under you.
+> ↓ Walk on across the rock (about 5h)
+You walk on toward the rock to the south.
+2h 17m: a herd of aeqo streams across the way ahead of you.
+2h 17m: the light is gone. You will not find your way in the dark; you stop.
+Night falls. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The clouds break up; the sky is clear.
+> ↓ Walk on across the rock (about 4h)
+You head for the land to the south.
+3h 44m: you come into tundra.
+After 3h 44m you stop and look about.
+You stand on tundra, the land steep about you. To the south, scree. A stream runs to the south. Full day now.
+> ↖ Climb toward the higher ground (about 7h)
+You walk on toward the rock to the northwest.
+3h 22m: you come into scree.
+6h 38m on, you stop.
+You stand on scree, the slope steep, hilly under you. The sky has closed over, flat and grey.
+> ↑ Walk on across the rock (about 4h)
+You head for the rock to the north.
+After 4h 25m you stop and look about.
+Snow is falling.
+> ↑ Walk on across the rock (about 2h)
+You walk on toward the rock to the north.
+2h 13m on, you stop.
+Clouds drift over.
+> ↓ Walk on across the rock (4h 03m)
+You head for the rock to the south.
+After 4h 30m you stop and look about.
+It is dark now. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The sky is clear.
+> ↗ Walk on across the rock (about 6h)
+You walk on toward the rock to the northeast.
+6h 19m on, you stop.
+Full day now.
+> ↓ Walk on across the rock (about 4h)
+You head for the rock to the south.
+After 4h 37m you stop and look about.
+> ↓ Walk on across the rock (4h 04m)
+You walk on toward the rock to the south.
+4h 31m on, you stop.
+> ↘ Go down the slope (about 4h)
+You head for the tundra to the southeast.
+2h 05m: you come into tundra.
+2h 05m: a herd of aeqo streams across the way ahead of you.
+After 4h 12m you stop and look about.
+Around you is tundra, mountainous ground. A stream runs to the southwest. Dusk comes on. The air is cold. A moon has risen.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northeast.
+2h 08m: night comes down and you can no longer see the ground. You stop.
+You stand on tundra, the land steep, hilly about you. Night falls. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. Close by, some twenty aeqo.
+> ↑ Walk on across the tundra (about 3h)
+You head for the tundra to the north.
+3h 02m on, you stop.
+Full day now. Cloud comes across the sky.
+> → Walk on across the tundra (about 3h)
+You walk on toward the tundra to the east.
+After 2h 54m you stop and look about.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+4h 03m on, you stop.
+Around you is tundra, gently rolling ground. Rain is falling.
+> ↘ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the southeast.
+After 3h 59m you stop and look about.
+The sky has closed over, flat and grey. Some ten chokhivih to the southeast.
+> ↗ Cross onto the steppe (about 3h)
+You head for the steppe to the northeast.
+1h 45m: you wade across a stream.
+1h 45m: you come into steppe.
+3h 10m on, you stop.
+You stand on steppe, the land hilly about you. Tundra stretches to the northeast.
+> ↓ Walk on across the steppe (about 2h)
+You walk on toward the steppe to the south.
+1h 19m: you wade across a stream.
+After 2h 20m you stop and look about.
+Around you is steppe, gently rolling ground. The light goes long and low: dusk. The air is cold. A moon is up.
+> ↗ Walk on across the steppe (about 1h)
+You head for the steppe to the northeast.
+1h 25m on, you stop.
+It is dark now. The clouds break up; the sky is clear.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+The sky pales in the east. The air is freezing. To the south, some ten chokhivih.
+> ↖ Cross onto the tundra (about 3h)
+You walk on toward the tundra to the northwest.
+3h 31m: you come into tundra.
+After 3h 31m you stop and look about.
+You stand on tundra, the land hilly about you. Full day now. Clouds drift over.
+> ↙ Walk on across the tundra (3h 37m)
+You head for the tundra to the southwest.
+4h 01m on, you stop.
+Around you is tundra, gently rolling ground.
+> ↙ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the southwest.
+After 4h 04m you stop and look about.
+To the southwest, steppe.
+> ↙ Cross onto the steppe (about 3h)
+You head for the steppe to the southwest.
+1h 28m: you come into steppe.
+2h 54m on, you stop.
+A lake lies at your side, past the steppe. A stream runs to the northwest.
+> ↙ Cross onto the tundra (about 4h)
+You walk on toward the tundra to the southwest.
+3h 33m: you come into tundra.
+After 3h 33m you stop and look about.
+A lake lies at your side, past the tundra.
+> ↘ Cross onto the steppe (about 3h)
+You head for the steppe to the southeast.
+1h 27m: you come into steppe.
+2h 53m on, you stop.
+A lake lies at your side, past the steppe. Tundra lies to the southeast and southwest. Night falls. The air is cold. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The air is freezing.
+> ↘ Cross onto the tundra (about 4h)
+You walk on toward the tundra to the southeast.
+2h 02m: you come into tundra.
+After 4h 05m you stop and look about.
+You stand on tundra, the land hilly about you. Full day now. The sky is clear. Some ten chokhivih to the northeast.
+> ↗ Walk on across the tundra (about 4h)
+You head for the tundra to the northeast.
+3h 58m on, you stop.
+To the northwest, steppe.
+> ↑ Cross onto the steppe (about 2h)
+You walk on toward the steppe to the north.
+2h 26m: you come into steppe.
+After 2h 26m you stop and look about.
+Around you is steppe, rolling ground.
+> ↗ Cross onto the tundra (about 4h)
+You head for the tundra to the northeast.
+4h 01m: you come into tundra.
+4h 01m: a herd of chokhivih streams across the way ahead of you.
+4h 01m on, you stop.
+You stand on tundra, the land steep, hilly about you.
+> ⟲ Look around carefully (1h)
+You look about carefully and see nothing you had not seen.
+Nothing has changed.
+> ↑ Cross onto the steppe (about 2h)
+You walk on toward the steppe to the north.
+2h 27m: you come into steppe.
+After 2h 27m you stop and look about.
+Around you is steppe, hilly ground.
+> ↑ Go down to the stream (2h 05m)
+You head for the steppe to the north.
+2h 19m: you wade across a stream.
+2h 19m on, you stop.
+A stream runs beside you through the steppe. It is dark now. The air is cold. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 18h of dark.
+The sky pales in the east. Snow is falling. The air is freezing.
+> ↗ Cross onto the tundra (about 3h)
+You walk on toward the tundra to the northeast.
+3h 37m: you come into tundra.
+After 3h 37m you stop and look about.
+You stand on tundra, the land hilly about you. Full day now.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+2h 50m on, you stop.
+> ↘ Cross onto the steppe (2h 35m)
+You walk on toward the steppe to the southeast.
+1h 27m: you come into steppe.
+After 2h 52m you stop and look about.
+Around you is steppe, rolling ground. It begins to rain.
+> ↑ Cross onto the tundra (about 2h)
+You head for the tundra to the north.
+2h 38m: you come into tundra.
+2h 38m on, you stop.
+You stand on tundra, the land steep, hilly about you.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the north.
+After 3h 13m you stop and look about.
+> ↓ Walk on across the tundra (2h 39m)
+You head for the tundra to the south.
+2h 56m on, you stop.
+Cloud comes across the sky. To the west, some twenty aeqo. Some ten chokhivih to the south.
+> ↑ Walk on across the tundra (2h 54m)
+You walk on toward the tundra to the north.
+After 3h 13m you stop and look about.
+Night falls. The air is freezing. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured.
+> ↙ Go down the slope (about 4h)
+You head for the tundra to the southwest.
+4h 07m on, you stop.
+Full day now.
+> → Walk on across the tundra (2h 37m)
+You walk on toward the tundra to the east.
+After 2h 54m you stop and look about.
+> ↖ Walk on across the tundra (about 4h)
+You head for the tundra to the northwest.
+4h 04m on, you stop.
+The clouds break up; the sky is clear.
+> ↗ Climb toward the higher ground (about 4h)
+You walk on toward the tundra to the northeast.
+After 4h 30m you stop and look about.
+The sky has closed over, flat and grey.
+> ↙ Go down the slope (3h 43m)
+You head for the tundra to the southwest.
+4h 08m on, you stop.
+Dusk comes on. The air is cold. A moon is up.
+> ↙ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the southwest.
+2h 01m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now. Snow is falling.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The sky is clear. The air is freezing.
+> ↗ Walk on across the tundra (3h 54m)
+You head for the tundra to the northeast.
+After 4h 20m you stop and look about.
+Full day now.
+> → Walk on across the tundra (about 2h)
+You walk on toward the tundra to the east.
+1h 37m on, you stop.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+After 2h 55m you stop and look about.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the south.
+2h 52m on, you stop.
+> ← Walk to the great peak (about 45h)
+You make for the great peak.
+7h 23m: a herd of aeqo streams across the way ahead of you.
+9h 23m: night comes down and you can no longer see the ground. You stop.
+Night falls. Snow is falling. The air is cold. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over. The air is freezing. Some twenty aeqo to the north.
+> ↑ Walk on across the tundra (about 3h)
+You head for the tundra to the north.
+After 2h 57m you stop and look about.
+Full day now. The clouds break up; the sky is clear. To the southeast, some ten chokhivih.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the north.
+2h 57m on, you stop.
+> ↗ Walk on across the tundra (about 4h)
+You head for the tundra to the northeast.
+After 3h 59m you stop and look about.
+Around you is tundra, gently rolling ground.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the south.
+2h 50m on, you stop.
+Cloud comes across the sky.
+> ↘ Walk on across the tundra (3h 36m)
+You head for the tundra to the southeast.
+After 4h you stop and look about.
+Rain is falling.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+2h 54m on, you stop.
+The light goes long and low: dusk. Snow is falling. The air is cold.
+> → Walk on across the tundra (2h 33m)
+You head for the tundra to the east.
+1h 25m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The sky has closed over, flat and grey. The air is freezing. Some twenty aeqo to the west. To the southeast, some ten chokhivih.
+> ↓ Walk to the peak (about 65h)
+You set out for the peak.
+6h 42m: you come into steppe.
+12h 40m: you come into tundra.
+20h 26m: night comes down and you can no longer see the ground. You stop.
+You stand on tundra, the land steep, hilly about you. Night falls. The sky is clear. The air is cold.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The air is freezing.
+> ↖ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northwest.
+After 3h 59m you stop and look about.
+Around you is tundra, gently rolling ground. Full day now.
+> ↙ Walk on across the tundra (about 4h)
+You head for the tundra to the southwest.
+3h 58m on, you stop.
+You stand on tundra, the land hilly about you. A stream passes close by, running to the southwest.
+> ↘ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the southeast.
+After 4h 06m you stop and look about.
+Clouds drift over.
+> ↗ Walk on across the tundra (about 4h)
+You head for the tundra to the northeast.
+3h 58m on, you stop.
+A storm breaks: wind and hard rain.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northeast.
+After 4h 05m you stop and look about.
+Dusk comes on. Snow is falling. The air is cold.
+> ↑ Walk on across the tundra (about 3h)
+You head for the tundra to the north.
+1h 26m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. Cloud comes across the sky. The air is freezing.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northeast.
+4h 01m on, you stop.
+Full day now. Snow is falling.
+> ↓ Walk on across the tundra (about 3h)
+You head for the tundra to the south.
+After 2h 59m you stop and look about.
+Around you is tundra, steep ground. The sky has closed over, flat and grey.
+> ↓ Walk on across the tundra (2h 47m)
+You walk on toward the tundra to the south.
+3h 05m on, you stop.
+> ↓ Cross onto the rock (about 5h)
+You head for the rock to the south.
+2h 21m: you come into scree.
+After 4h 46m you stop and look about.
+You stand on scree, the slope steep under you. Ice lies to the southeast. It begins to rain.
+> ↓ Walk on across the rock (about 5h)
+You walk on toward the rock to the south.
+4h 40m on, you stop.
+The light goes long and low: dusk. Snow is falling.
+> ↓ Walk on across the rock (about 4h)
+You head for the land to the south.
+2h 13m: night comes down and you can no longer see the ground. You stop.
+Night falls. Clouds drift over.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. The air is bitter.
+> ↓ Walk on across the rock (about 4h)
+You walk on toward the rock to the south.
+After 4h 27m you stop and look about.
+You stand on scree, the slope steep, hilly under you. Full day now. The air is freezing.
+> ↙ Walk on across the rock (about 6h)
+You head for the rock to the southwest.
+6h 18m on, you stop.
+To the southwest, tundra. A stream runs to the southwest. Snow is falling.
+> ↗ Walk on across the rock (5h 50m)
+You walk on toward the rock to the northeast.
+After 6h 29m you stop and look about.
+> → Climb toward the higher ground (about 6h)
+You head for the ice to the east.
+5h 41m: you come into ice.
+5h 41m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. Cloud comes across the sky.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east. The air is bitter.
+> ↖ Cross onto the rock (about 6h)
+You walk on toward the rock to the northwest.
+3h 11m: you come into scree.
+After 6h 18m you stop and look about.
+You stand on scree, the slope steep under you. Full day now. The clouds break up; the sky is clear. The air is freezing.
+> ↗ Climb toward the higher ground (about 9h)
+You head for the ice to the northeast.
+4h 34m: you come into ice.
+9h 08m on, you stop.
+Ice underfoot, ridged and grey, and wind across it.
+> ↖ Go down the slope (about 7h)
+You walk on toward the rock to the northwest.
+7h 42m: you come into scree.
+After 7h 42m you stop and look about.
+You stand on scree, the slope steep under you. Night falls. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Dawn comes up, grey, then coloured.
+> ↑ Walk to the spring (about 18h)
+You make for the spring.
+1h 27m: you come into tundra.
+12h 51m: a herd of chokhivih streams across the way ahead of you.
+16h 43m: you come into steppe.
+19h 03m: you wade across a stream.
+You reach the spring after 19h 03m.
+Here the water comes up out of the ground, cold and clear, and runs off as a stream.
+A stream runs beside you through the steppe. Full day now. The sky is clear. The air is cool.
+> ↑ Cross onto the tundra (about 2h)
+You head for the tundra to the north.
+2h 30m: you come into tundra.
+2h 30m on, you stop.
+You stand on tundra, the land hilly about you. It is dark now. The air is cold. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The sky has closed over, flat and grey. The air is freezing. Some ten chokhivih to the south.
+> ↑ Walk on across the tundra (2h 44m)
+You walk on toward the tundra to the north.
+After 3h 02m you stop and look about.
+Full day now.
+> → Walk on across the tundra (about 3h)
+You head for the tundra to the east.
+3h 06m on, you stop.
+> ↓ Walk on across the tundra (2h 39m)
+You walk on toward the tundra to the south.
+After 2h 56m you stop and look about.
+> ↙ Go down to the stream (2h 54m)
+You head for the steppe to the southwest.
+1h 29m: you come into steppe.
+3h 13m: you wade across a stream.
+3h 13m on, you stop.
+A stream runs beside you through the steppe.
+> ↖ Cross onto the tundra (3h 42m)
+You walk on toward the tundra to the northwest.
+2h 04m: you come into tundra.
+After 4h 07m you stop and look about.
+Around you is tundra, gently rolling ground. The clouds break up; the sky is clear. The air is cool.
+> ✿ Gather the ouve shrubs (2h)
+You gather what you can of the ouve shrubs.
+> ↖ Walk on across the tundra (3h 44m)
+You head for the tundra to the northwest.
+4h 09m on, you stop.
+You stand on tundra, the land steep, hilly about you. Night falls. The air is cold. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over. The air is freezing.
+> → Walk on across the tundra (about 3h)
+You walk on toward the tundra to the east.
+After 2h 50m you stop and look about.
+Around you is tundra, gently rolling ground. Full day now.
+> ↑ Walk on across the tundra (about 3h)
+You head for the tundra to the north.
+2h 52m on, you stop.
+> ↙ Walk on across the tundra (3h 35m)
+You walk on toward the tundra to the southwest.
+After 3h 59m you stop and look about.
+You stand on tundra, the land steep, hilly about you.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+3h 01m on, you stop.
+Rain is falling.
+> ↗ Walk on across the tundra (about 4h)
+You walk on toward the tundra to the northeast.
+After 4h you stop and look about.
+Around you is tundra, rolling ground.
+> → Walk on across the tundra (about 3h)
+You head for the tundra to the east.
+2h 50m on, you stop.
+Dusk comes on. Cloud comes across the sky. The air is cold.
+> → Walk on across the tundra (about 3h)
+You walk on toward the tundra to the east.
+After 2h 56m you stop and look about.
+You stand on tundra, the land steep, hilly about you. It is dark now. The air is freezing. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The sky is clear.
+> ↘ Walk on across the tundra (3h 41m)
+You head for the tundra to the southeast.
+4h 06m on, you stop.
+Full day now. The sky has closed over, flat and grey.
+> ↖ Walk on across the tundra (3h 36m)
+You walk on toward the tundra to the northwest.
+After 4h you stop and look about.
+> ↙ Walk on across the tundra (about 4h)
+You head for the tundra to the southwest.
+4h 01m on, you stop.
+Around you is tundra, gently rolling ground.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the south.
+After 2h 50m you stop and look about.
+> ↓ Walk on across the tundra (2h 32m)
+You head for the tundra to the south.
+2h 49m on, you stop.
+> ↗ Walk on across the tundra (3h 35m)
+You walk on toward the tundra to the northeast.
+After 3h 59m you stop and look about.
+You stand on tundra, the land hilly about you. Night falls. The air is cold.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured. The clouds break up; the sky is clear. The air is freezing.
+> ↗ Climb toward the higher ground (4h 01m)
+You head for the tundra to the northeast.
+4h 28m on, you stop.
+Full day now.
+> ← Walk on across the tundra (2h 36m)
+You walk on toward the tundra to the west.
+After 2h 54m you stop and look about.
+> ↑ Walk on across the tundra (2h 39m)
+You head for the tundra to the north.
+2h 56m on, you stop.
+> ← Walk on across the tundra (2h 34m)
+You walk on toward the tundra to the west.
+After 2h 51m you stop and look about.
+Around you is tundra, rolling ground.
+> ↙ Walk on across the tundra (3h 35m)
+You head for the tundra to the southwest.
+3h 59m on, you stop.
+You stand on tundra, the land steep, hilly about you. Clouds drift over.
+> ↘ Walk on across the tundra (3h 37m)
+You walk on toward the tundra to the southeast.
+After 4h 01m you stop and look about.
+Around you is tundra, rolling ground. It is dark now. It begins to rain. The air is cold.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. Snow is falling. The air is freezing.
+> ↓ Walk on across the tundra (2h 32m)
+You head for the tundra to the south.
+2h 49m: a herd of chokhivih streams across the way ahead of you.
+2h 49m on, you stop.
+Full day now. Cloud comes across the sky. To the southeast, some ten chokhivih.
+> ↑ Walk on across the tundra (2h 32m)
+You walk on toward the tundra to the north.
+After 2h 49m you stop and look about.
+> ↑ Walk on across the tundra (2h 36m)
+You head for the tundra to the north.
+2h 54m on, you stop.
+The sky is clear.
+> ← Walk on across the tundra (2h 37m)
+You walk on toward the tundra to the west.
+After 2h 55m you stop and look about.
+You stand on tundra, the land hilly about you.
+> ↗ Walk on across the tundra (3h 34m)
+You head for the tundra to the northeast.
+3h 58m on, you stop.
+Around you is tundra, gently rolling ground.
+> ↓ Walk to the spring (about 8h)
+You set out for the spring.
+6h 15m: the light is gone. You will not find your way in the dark; you stop.
+You stand on tundra, the land hilly about you. Night falls. The air is cold.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The sky has closed over, flat and grey. The air is freezing. Some ten chokhivih to the south.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+After 2h 54m you stop and look about.
+Around you is tundra, gently rolling ground. Full day now.
+> ↗ Walk on across the tundra (about 4h)
+You head for the tundra to the northeast.
+4h on, you stop.
+You stand on tundra, the land hilly about you. The clouds break up; the sky is clear.
+> ↖ Walk on across the tundra (3h 40m)
+You walk on toward the tundra to the northwest.
+After 4h 04m you stop and look about.
+Around you is tundra, gently rolling ground. Clouds drift over.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+2h 54m on, you stop.
+> ← Walk on across the tundra (2h 37m)
+You walk on toward the tundra to the west.
+After 2h 54m you stop and look about.
+You stand on tundra, the land steep, hilly about you.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+3h 59m on, you stop.
+It is dark now. The air is cold.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The air is freezing.
+> ↖ Walk on across the tundra (3h 39m)
+You walk on toward the tundra to the northwest.
+After 4h 03m you stop and look about.
+Full day now.
+> → Walk on across the tundra (2h 33m)
+You head for the tundra to the east.
+2h 50m on, you stop.
+Around you is tundra, gently rolling ground.
+> → Walk on across the tundra (2h 33m)
+You walk on toward the tundra to the east.
+After 2h 50m you stop and look about.
+The sky is clear.
+> ↘ Walk on across the tundra (3h 35m)
+You head for the tundra to the southeast.
+3h 59m on, you stop.
+You stand on tundra, the land steep, hilly about you. The air is cool. To the south, some ten chokhivih.
+> ↓ Walk on across the tundra (2h 34m)
+You walk on toward the tundra to the south.
+After 2h 51m you stop and look about.
+> ↑ Walk on across the tundra (2h 39m)
+You head for the tundra to the north.
+2h 56m on, you stop.
+The light goes long and low: dusk. The air is cold.
+> ↙ Walk on across the tundra (3h 34m)
+You walk on toward the tundra to the southwest.
+1h 59m: night comes down and you can no longer see the ground. You stop.
+Around you is tundra, gently rolling ground. Night falls.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The air is freezing. Some ten chokhivih to the south.
+> ← Walk on across the tundra (about 3h)
+You head for the tundra to the west.
+After 2h 56m you stop and look about.
+You stand on tundra, the land hilly about you. Full day now.
+> ← Walk on across the tundra (2h 48m)
+You walk on toward the tundra to the west.
+3h 06m on, you stop.
+> ↖ Walk on across the tundra (about 4h)
+You head for the tundra to the northwest.
+After 4h 02m you stop and look about.
+Cloud comes across the sky.
+> ↘ Walk on across the tundra (3h 35m)
+You walk on toward the tundra to the southeast.
+3h 58m on, you stop.
+Rain is falling.
+> ↑ Walk on across the tundra (2h 33m)
+You head for the tundra to the north.
+After 2h 50m you stop and look about.
+> ← Walk on across the tundra (about 3h)
+You walk on toward the tundra to the west.
+2h 59m on, you stop.
+Dusk comes on. The sky has closed over, flat and grey. The air is cold. A moon is up.
+> ↑ Walk on across the tundra (1h 17m)
+You head for the tundra to the north.
+After 1h 25m you stop and look about.
+It is dark now. The air is freezing.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The clouds break up; the sky is clear.
+> ↓ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the south.
+3h on, you stop.
+Full day now.
+> ↓ Cross onto the rock (about 5h)
+You head for the rock to the south.
+2h 18m: you come into scree.
+2h 18m: a herd of aeqo streams across the way ahead of you.
+After 4h 31m you stop and look about.
+You stand on scree, the slope hilly under you. To the southeast, some twenty aeqo.
+> ↓ Go down the slope (about 3h)
+You walk on toward the tundra to the south.
+1h 28m: you come into tundra.
+2h 58m on, you stop.
+Around you is tundra, mountainous ground.
+> ↖ Climb toward the higher ground (5h 14m)
+You head for the rock to the northwest.
+5h 49m: you come into scree.
+After 5h 49m you stop and look about.
+You stand on scree, the slope steep, hilly under you.
+> ↗ Cross onto the tundra (about 5h)
+You walk on toward the tundra to the northeast.
+5h 10m: you come into tundra.
+5h 10m on, you stop.
+You stand on tundra, the land steep, hilly about you. Night falls. Clouds drift over. The air is freezing. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+Dawn comes up, grey, then coloured.
+> ↙ Cross onto the rock (5h 50m)
+You head for the rock to the southwest.
+3h 22m: you come into scree.
+After 6h 29m you stop and look about.
+You stand on scree, the slope hilly under you. Full day now.
+> ↖ Walk on across the rock (about 6h)
+You walk on toward the rock to the northwest.
+6h 21m on, you stop.
+> ↗ Walk on across the rock (5h 41m)
+You head for the rock to the northeast.
+After 6h 19m you stop and look about.
+> ↙ Walk on across the rock (5h 54m)
+You walk on toward the rock to the southwest.
+3h 16m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now. Snow is falling. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+The sky pales in the east. The sky is clear.
+> ↓ Walk on across the rock (about 4h)
+You head for the rock to the south.
+4h 33m on, you stop.
+Full day now.
+> ↘ Go down the slope (4h 42m)
+You walk on toward the tundra to the southeast.
+5h 13m: you come into tundra.
+After 5h 13m you stop and look about.
+Around you is tundra, mountainous ground.
+> ↙ Go down the slope (about 4h)
+You head for the tundra to the southwest.
+4h 06m on, you stop.
+You stand on tundra, the land hilly about you. A stream passes close by, running from the southwest to the west. Cloud comes across the sky.
+> → Walk on across the tundra (about 3h)
+You walk on toward the tundra to the east.
+After 2h 50m you stop and look about.
+It begins to rain.
+> → Walk to the spring (about 12h)
+You make for the spring.
+1h 25m: a herd of aeqo streams across the way ahead of you.
+4h 14m: night comes down and you can no longer see the ground. You stop.
+Night falls. A storm breaks: wind and hard rain. The air is cold. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The sky has closed over, flat and grey. The air is freezing. Some twenty aeqo to the north.
+> ↘ Walk on across the tundra (about 4h)
+You head for the tundra to the southeast.
+1h 02m: you come into steppe.
+3h 55m: you come into tundra.
+3h 55m: a herd of chokhivih streams across the way ahead of you.
+3h 55m on, you stop.
+Around you is tundra, rolling ground. Full day now. The clouds break up; the sky is clear.
+> ↙ Cross onto the steppe (about 1h)
+You walk on toward the steppe to the southwest.
+1h 27m: you come into steppe.
+After 1h 27m you stop and look about.
+A lake lies at your side, past the steppe.
+> ↘ Walk on across the steppe (about 3h)
+You head for the steppe to the southeast.
+2h 50m on, you stop.
+> ↓ Walk on across the steppe (1h 51m)
+You walk on toward the steppe to the south.
+After 2h 04m you stop and look about.
+The air is cool.
+> ↑ Walk on across the steppe (1h 49m)
+You head for the steppe to the north.
+2h 01m on, you stop.
+> ↗ Walk on across the steppe (2h 36m)
+You walk on toward the steppe to the northeast.
+After 2h 54m you stop and look about.
+You stand on steppe, the land steep, hilly about you. Clouds drift over.
+> ↘ Cross onto the tundra (about 4h)
+You head for the tundra to the southeast.
+2h 10m: you come into tundra.
+4h 22m on, you stop.
+Around you is tundra, steep, hilly ground. The light goes long and low: dusk. The air is cold.
+> ↑ Walk on across the tundra (about 3h)
+You walk on toward the tundra to the north.
+1h 24m: the light is gone. You will not find your way in the dark; you stop.
+It is dark now.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The sky is clear. The air is freezing.
+> ↙ Walk on across the tundra (about 4h)
+You head for the tundra to the southwest.
+After 4h 03m you stop and look about.
+Full day now. Cloud comes across the sky. To the north, some ten chokhivih.
+> ↖ Cross onto the steppe (about 3h)
+You walk on toward the steppe to the northwest.
+1h 27m: you come into steppe.
+2h 53m on, you stop.
+A lake lies at your side, past the steppe.
+> ← Walk on across the steppe (54m)
+You head for the steppe to the west.
+After 1h you stop and look about.
+> ↓ Walk on across the steppe (about 3h)
+You walk on toward the steppe to the south.
+2h 51m on, you stop.
+> ↗ Walk on across the steppe (2h 34m)
+You head for the steppe to the northeast.
+After 2h 52m you stop and look about.
+Rain is falling. The air is cool.
+> ↗ Cross onto the tundra (3h 09m)
+You walk on toward the tundra to the northeast.
+3h 30m: you come into tundra.
+3h 30m on, you stop.
+You stand on tundra, the land steep, hilly about you.
+> ↖ Walk on across the tundra (about 4h)
+You head for the tundra to the northwest.
+1h 59m: a herd of chokhivih streams across the way ahead of you.
+After 4h 02m you stop and look about.
+Around you is tundra, rolling ground. Night falls. The sky has closed over, flat and grey. The air is cold. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The clouds break up; the sky is clear. The air is freezing. Some ten chokhivih to the northwest.
+> ↘ Walk on across the tundra (3h 36m)
+You walk on toward the tundra to the southeast.
+4h on, you stop.
+You stand on tundra, the land steep, hilly about you. Full day now.
+> ← Walk to the spring (about 56h)
+You set out for the spring.
+1h 26m: you come into steppe.
+7h 19m: a herd of aeqo streams across the way ahead of you.
+10h 27m: you come into tundra.
+18h 30m: night comes down and you can no longer see the ground. You stop.
+It is dark now. Clouds drift over. The air is freezing. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 16h of dark.
+A stream runs to the southwest. Water wells up out of the ground here: a spring, the start of a stream. The sky pales in the east.
+> ↙ Walk to the spring (about 4h)
+You make for the spring.
+3h 50m: you wade across a stream.
+You reach the spring after 3h 50m.
+Here the water comes up out of the ground, cold and clear, and runs off as a stream.
+A stream runs beside you through the tundra. Full day now. Cloud comes across the sky. To the east, some twenty aeqo.
+> ↓ Cross onto the rock (about 5h)
+You head for the rock to the south.
+2h 18m: you come into scree.
+After 4h 42m you stop and look about.
+You stand on scree, the slope steep under you. Ice stretches to the southwest. The sky is clear.
+> ← Walk to the great peak (about 20h)
+You set out for the great peak.
+8h 01m: you come into ice.
+12h 32m: the light is gone. You will not find your way in the dark; you stop.
+Ice underfoot, ridged and grey, and wind across it. Night falls. The sky has closed over, flat and grey. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+Dawn comes up, grey, then coloured. The air is bitter.
+> → Walk on across the ice (about 6h)
+You walk on toward the ice to the east.
+6h 06m on, you stop.
+Full day now. The air is freezing. Some twenty aeqo to the northeast.
+> ← Walk on across the ice (5h 40m)
+You head for the ice to the west.
+After 6h 17m you stop and look about.
+To the northeast, some twenty aeqo.
+> ↖ Walk on across the ice (about 8h)
+You walk on toward the ice to the northwest.
+8h 52m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The air is bitter.
+> ↓ Walk on across the ice (5h 36m)
+You head for the ice to the south.
+After 6h 14m you stop and look about.
+Full day now. Snow is falling. The air is freezing.
+> ↖ Go down the slope (about 9h)
+You walk on toward the ice to the northwest.
+8h 44m on, you stop.
+Clouds drift over.
+> ↘ Climb toward the higher ground (8h 21m)
+You head for the ice to the southeast.
+After 9h 17m you stop and look about.
+Night falls. The clouds break up; the sky is clear. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 13h of dark.
+Dawn comes up, grey, then coloured. Cloud comes across the sky. The air is bitter.
+> ← Go down the slope (about 6h)
+You walk on toward the ice to the west.
+6h 12m on, you stop.
+Full day now. Snow is falling. The air is freezing.
+> ← Walk on across the ice (about 6h)
+You head for the ice to the west.
+After 6h 08m you stop and look about.
+The sky has closed over, flat and grey.
+> ↓ Walk on across the ice (about 6h)
+You walk on toward the ice to the south.
+6h 16m on, you stop.
+> ↓ Walk on across the ice (about 6h)
+You head for the ice to the south.
+3h 13m: night comes down and you can no longer see the ground. You stop.
+Ice underfoot, ridged and grey, and wind across it. It is dark now. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 17h of dark.
+The sky pales in the east. The sky is clear.
+> ↖ Walk on across the ice (about 9h)
+You walk on toward the ice to the northwest.
+After 8h 35m you stop and look about.
+To the southwest, scree. A stream runs to the south. Full day now.
+> ↘ Walk on across the ice (7h 57m)
+You head for the ice to the southeast.
+8h 50m on, you stop.
+Clouds drift over.
+> ↓ Walk on across the ice (about 6h)
+You walk on toward the ice to the south.
+After 6h 05m you stop and look about.
+Night falls. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+Dawn comes up, grey, then coloured.
+> ↓ Walk on across the ice (about 6h)
+You head for the ice to the south.
+6h 05m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. A stream runs to the west. Full day now. Cloud comes across the sky.
+> ↓ Cross onto the rock (about 4h)
+You walk on toward the rock to the south.
+2h 14m: you come into scree.
+After 4h 30m you stop and look about.
+You stand on scree, the slope steep, hilly under you. Ice spreads to the southeast. The clouds break up; the sky is clear.
+> ↓ Cross onto the ice (about 6h)
+You head for the ice to the south.
+3h 10m: you come into ice.
+6h 19m on, you stop.
+Ice underfoot, ridged and grey, and wind across it.
+> ↓ Cross onto the rock (about 5h)
+You walk on toward the rock to the south.
+5h 18m: you come into scree.
+5h 18m: something follows you: a beast, keeping its distance. You stop and wait an hour until it loses interest.
+After 5h 18m you stop and look about.
+You stand on scree, the slope mountainous under you. It is dark now. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east. Snow is falling.
+> → Cross onto the ice (about 6h)
+You head for the ice to the east.
+3h 10m: you come into ice.
+6h 21m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. To the south, tundra. A stream runs to the southwest. Full day now. The sky has closed over, flat and grey. A few chou to the southwest.
+> ↖ Walk on across the ice (about 8h)
+You walk on toward the ice to the northwest.
+After 8h 32m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it.
+> ⟲ Look around carefully (1h)
+You look about carefully and see nothing you had not seen.
+All is as it was.
+> ↗ Walk on across the ice (about 9h)
+You head for the ice to the northeast.
+8h 36m on, you stop.
+Night falls. Snow is falling. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+Dawn comes up, grey, then coloured. Clouds drift over.
+> ↘ Walk on across the ice (about 9h)
+You walk on toward the ice to the southeast.
+After 8h 38m you stop and look about.
+Full day now.
+> ↗ Walk on across the ice (about 8h)
+You head for the ice to the northeast.
+8h 32m on, you stop.
+Ice underfoot, ridged and grey, and wind across it.
+> ↓ Walk on across the ice (about 6h)
+You walk on toward the ice to the south.
+After 6h 17m you stop and look about.
+It is dark now. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+The sky pales in the east. The air is bitter.
+> ← Walk on across the ice (about 6h)
+You head for the ice to the west.
+6h 04m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Full day now. The air is freezing.
+> ↑ Walk on across the ice (about 6h)
+You walk on toward the ice to the north.
+After 6h 01m you stop and look about.
+> ↓ Walk on across the ice (5h 26m)
+You head for the ice to the south.
+6h 02m on, you stop.
+> ↓ Walk on across the ice (about 6h)
+You walk on toward the ice to the south.
+After 6h 03m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. Night falls. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 14h of dark.
+Dawn comes up, grey, then coloured. The sky is clear.
+> ↖ Walk on across the ice (about 9h)
+You head for the ice to the northwest.
+8h 33m on, you stop.
+Ice underfoot, ridged and grey, and wind across it. Full day now.
+> → Walk on across the ice (about 6h)
+You walk on toward the ice to the east.
+After 6h 06m you stop and look about.
+Cloud comes across the sky.
+> ↖ Walk on across the ice (7h 40m)
+You head for the ice to the northwest.
+8h 31m on, you stop.
+It is dark now. A moon has risen.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+The sky pales in the east. Snow is falling. The air is bitter.
+> ↙ Walk on across the ice (7h 39m)
+You walk on toward the ice to the southwest.
+8h 30m: something follows you: a beast, keeping its distance. You stop and wait an hour until it loses interest.
+After 8h 30m you stop and look about.
+Full day now. The sky has closed over, flat and grey. The air is freezing.
+> ↖ Go down the slope (about 6h)
+You head for the rock to the northwest.
+3h 13m: you come into scree.
+6h 24m on, you stop.
+You stand on scree, the slope mountainous under you. A stream passes close by, running from the west to the northwest.
+> ↗ Cross onto the ice (about 8h)
+You walk on toward the ice to the northeast.
+3h 30m: you wade across a stream.
+7h 59m: you come into ice.
+After 7h 59m you stop and look about.
+Ice underfoot, ridged and grey, and wind across it. Night falls. A moon is up.
+> ☾ Sleep until it is light
+You sleep through 15h of dark.
+Dawn comes up, grey, then coloured. Snow is falling.
+> ↙ Cross onto the rock (5h 58m)
+You head for the rock to the southwest.
+3h 29m: you wade across a stream.
+3h 29m: you come into scree.
+6h 37m on, you stop.
+You stand on scree, the slope steep under you. Full day now. Clouds drift over.

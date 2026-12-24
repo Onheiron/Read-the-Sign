@@ -497,6 +497,8 @@ rules(
     ({"how": "mended", "kind": "beast"}, ("The beast will not trouble #town# again.",)),
     ({"how": "mended", "kind": "theft"}, ("The theft in #town# is settled.",)),
     ({"how": "mended", "kind": "feud"}, ("The two in #town# speak again.",)),
+    ({"how": "mended", "kind": "relic"}, ("What was lost is home in #town# again; they will sing of the day it came back.",)),
+    ({"how": "mended", "kind": "wrong"}, ("The old wrong is owned at last. In #town# they say the names of their dead aloud, and no one hushes them.",)),
     ({"how": "passed"}, ("What was wrong in #town# has come right, though not by anything you did.",)),
     ({"how": "lost"}, ("There is nothing more to be done for #town#.",)),
     ({"how": "lost", "kind": "fever"}, ("You are too late: the sick of #town# has died.",)),

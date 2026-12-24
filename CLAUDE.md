@@ -17,7 +17,9 @@ Run: `PYTHONPATH=src python -m newgame [SEED]`, bot: `python -m newgame SEED --b
 Slices done: S0 core, S1 land (2026-12-24), S2 life and folk (2026-12-24: tongue, plants, beasts, food web, towns, roads,
 kin, the sim on numpy rows with tales that change as they are retold, talk in towns), S3 quests (2026-12-24: troubles read
 from the sim, quests as step graphs cast with real folk, one truth of who knows what, a validator, steps done in the world's
-terms, the journal `j`; `tools/ng_quests.py N` sweeps N sites). The director moved to S4 (trips have no events to pace yet).
+terms, the journal `j`; `tools/ng_quests.py N` sweeps N sites), S4 past and peoples (2026-12-24: peoples with tongues and
+crafts, a rationalised history on the real map, ruins, relics and stones, tellings by side in Known, the translator and carvings,
+relic and old-wrong quests, the trip director, routes in one search). Next: propose S5 to Carlo before building it.
 
 ## How Carlo works
 

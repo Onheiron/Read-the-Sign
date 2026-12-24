@@ -35,7 +35,7 @@ TOPIC = {
     "house": "where the stolen food was carried",
     "named": "what came into their house that night",
     "side": "for their side of the quarrel",
-    "whereabouts": "where the {relic} is now",
+    "whereabouts": "where {relic} is now",
     "telling": "how it went at {place}, in their people's telling",
 }
 
