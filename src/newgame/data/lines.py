@@ -395,7 +395,7 @@ rules(
     ({"fact": "plenty"}, ("#teller.cap# says #what# had a good year; they would have food to spare, if anyone asked.",)),
     ({"fact": "ground"}, ("#teller.cap# knows where the #what# bed down, and tells you the way.",)),
     ({"fact": "side"}, ("#teller.cap# tells you their side of it, at length, and none of it kindly.",)),
-    ({"fact": "look"}, ("#teller.cap# saw someone that night, they admit: not their face, but enough to know them again.",)),
+    ({"fact": "glimpse"}, ("#teller.cap# saw someone that night, they admit: not their face, but enough to know them again.",)),
     ({"fact": "house"}, ("#teller.cap# saw food carried into a house that night, and tells you whose.",)),
     ({"fact": "named"}, ("#teller.cap# looks at the floor a long while, then names them: #what#.",)),
     ({"fact": "whereabouts"}, ("#teller.cap# knows where it is: #what#.",

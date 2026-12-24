@@ -3,20 +3,20 @@
 A strategy is a list of symbols done in order; a tuple of symbols in it can be done in any order
 (each starts from what came before, and what follows waits on all of them). After Doran and Parberry: ``<learn F>`` and ``<have I>``
 are expanded by the story's grammar against what you already know and carry (nothing to do
-if you do), the rest are steps you do yourself: ask, gather, hunt, give, persuade, face,
-lure, show, accuse, await. Roles in a strategy (``sick``, ``donor``, ``cure``...) are cast
-from the trouble and from the world.
+if you do); the rest are steps you do yourself, written ``verb object role``. Each symbol is a
+rule declared with its kind (story/kinds); roles in a strategy (``sick``, ``donor``, ``cure``...)
+are cast from the trouble and from the world.
 """
 
 # trouble -> strategies (name: symbols)
 STRATEGIES = {
     "hunger": {
-        "plenty": ("<learn plenty>", "persuade donor_elder send", "await food"),
+        "plenty": ("<learn plenty>", "persuade send donor_elder", "await food"),
         "hunt": ("<learn ground game>", "show game"),
     },
     "fever": {
         "cure": ("<learn cure>", "<have cure>", "give cure sick"),
-        "healer": ("<meet healer>", "persuade healer come", "await healer"),
+        "healer": ("<meet healer>", "persuade come healer", "await healer"),
     },
     "beast": {
         "slay": ("<learn ground beast>", "face beast"),
@@ -27,16 +27,16 @@ STRATEGIES = {
         "make good": ("<have food loss>", "give food house"),
     },
     "feud": {
-        "between": (("<learn side a>", "<learn side b>", "<have want b>"), "give want b", "persuade a peace"),
-        "elder": (("<learn side a>", "<learn side b>"), "persuade elder judge"),
+        "between": (("<learn side a>", "<learn side b>", "<have want b>"), "give want b", "persuade peace a"),
+        "elder": (("<learn side a>", "<learn side b>"), "persuade judge elder"),
     },
     "relic": {
         "dig": ("<learn whereabouts relic>", "<have relic>", "give relic giver"),
-        "ask back": ("<learn whereabouts relic>", "persuade holder_elder return", "give relic giver"),
+        "ask back": ("<learn whereabouts relic>", "persuade return holder_elder", "give relic giver"),
         "take": ("<learn whereabouts relic>", "take relic", "give relic giver"),
     },
     "wrong": {
-        "amends": (("<learn telling deed doer>", "<learn telling deed wronged>"), "persuade doer_elder amends"),
+        "amends": (("<learn telling deed doer>", "<learn telling deed wronged>"), "persuade amends doer_elder"),
         "stone": (("<learn telling deed doer>", "<learn telling deed wronged>"), "carve deed"),
     },
 }
@@ -79,9 +79,9 @@ KNOWERS = {
     "telling": ("old", "elder", "healer", "crafter", "farmer", "herder", "trader"),
 }
 WRONG_YEARS = 120       # a burning or a taking this recent is still a wrong
-WRONG_FEEL = -0.6
+WRONG_FEEL = -0.6       # a people that feels this ill of another still holds it
 AMENDS = 0.5            # how much two peoples' feeling mends when amends are made or a stone of mourning cut
-RELIC_WARMTH = 30       # what folk think the better of you for their relic home, their wrong owned       # a people that feels this ill of another still holds it
+RELIC_WARMTH = 30       # what folk think the better of you for their relic home, their wrong owned
 FAVOUR = 0.35       # a knower asks something of you first
 GIFT = 3            # bringing someone what they value helps persuade them
 GOAL_DAYS = 6.0     # a granary that holds this many days is no longer a hunger

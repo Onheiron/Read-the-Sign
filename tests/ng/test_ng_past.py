@@ -197,7 +197,7 @@ def _past_quest(kind: str):
 
 def _given(g, q):
     from newgame.core.known import Source
-    from newgame.play import quest as Q
+    from newgame.play import steps as Q
     from newgame.play.deeds import do
     do(g, "quest given", {"quest": q}, quest=q.id)
     said = Source("told", g.world.hour, by=q.giver)
@@ -208,7 +208,7 @@ def _given(g, q):
 
 
 def test_an_old_wrong_is_heard_from_both_sides_and_mended():
-    from newgame.play import quest as Q
+    from newgame.play import steps as Q
     from newgame.play.deeds import do
     from newgame.story import lore, tellings
     from newgame.story.progress import step_done
@@ -234,10 +234,10 @@ def test_an_old_wrong_is_heard_from_both_sides_and_mended():
 
 
 def test_a_relic_is_found_and_brought_home():
-    from newgame.play import quest as Q
+    from newgame.play import steps as Q
     from newgame.play.deeds import do
     from newgame.story import lore
-    from newgame.story.truth import relic_place
+    from newgame.story.kinds.relic import relic_place
     g, q = _past_quest("relic")
     _given(g, q)
     relic = q.trouble.roles["relic"]
@@ -246,7 +246,8 @@ def test_a_relic_is_found_and_brought_home():
     assert asks
     for s in asks:
         assert lore.answer(g.world, q, s.roles["person"], "whereabouts") == where
-    Q.hand_over(g, relic, where)
+    from newgame.play.kinds.relic import hand_over
+    hand_over(g, relic, where)
     assert relic_place(g.world, relic) == "you"
     st = g.world.store
     st.set("you", "x", st.get(q.town, "x"))

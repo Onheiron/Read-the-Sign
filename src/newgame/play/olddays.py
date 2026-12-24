@@ -17,7 +17,7 @@ from ..core.rolls import odds, roll
 from ..story import tellings as T
 from .folk import town_here
 from .past import place_here
-from .quest import faces, name_of, speak
+from .steps import faces, name_of, speak
 from .told import telling_beats
 
 READ = 3            # talks among a people before the translator reads their carvings

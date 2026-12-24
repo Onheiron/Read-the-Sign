@@ -8,7 +8,7 @@ import numpy as np
 
 from ..core.actions import Choice
 from ..game import Game
-from ..play import quest as Q
+from ..play import steps as Q
 from ..play.walk import DIRS
 
 

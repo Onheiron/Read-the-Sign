@@ -10,10 +10,8 @@ from __future__ import annotations
 import math
 
 from ..core.actions import View
-from ..play import quest as Q
+from ..play import steps as Q
 
-TROUBLE = {"hunger": "Hunger in {town}", "fever": "Fever in {town}", "beast": "A beast near {town}",
-           "theft": "A theft in {town}", "feud": "A feud in {town}"}
 ENDED = {"mended": "mended", "passed": "came right by itself", "lost": "lost"}
 
 
@@ -24,8 +22,7 @@ def render(view: View) -> list[str]:
         return ["JOURNAL", "", "You have taken on nothing yet. Ask the folk of a town what troubles them."]
     out = ["JOURNAL", ""]
     for qid in sorted(quests, key=lambda q: (k.get(q, "status") != "open", -(k.get(q, "given") or 0))):
-        town = Q.name_of(view, k.get(qid, "town"))
-        title = TROUBLE[k.get(qid, "trouble")].format(town=town)
+        title = Q.title(view, qid)
         status = k.get(qid, "status")
         if status != "open":
             out.append(f"  {title}: {ENDED[status]}.")
@@ -47,7 +44,7 @@ def render(view: View) -> list[str]:
             if len(told) < len(wait):
                 out.append(f"    ◌ {Q.words(view, sid)}: you do not know yet what it takes. Ask about.")
             else:
-                out.append(f"    ◌ {Q.words(view, sid)}, once you {Q._and([Q.words(view, w) for w in told[:3]])}")
+                out.append(f"    ◌ {Q.words(view, sid)}, once you {Q.and_words([Q.words(view, w) for w in told[:3]])}")
         if not now and not later:
             out.append("    Nothing you know of is left to try.")
         out.append("")

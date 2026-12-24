@@ -24,7 +24,8 @@ from .narrate.tell import Teller
 from .play import folk as _folk  # noqa: F401  (registers the actions)
 from .play import olddays as _olddays  # noqa: F401
 from .play import past as _past  # noqa: F401
-from .play import quest as quests
+from .play import quest as _quest  # noqa: F401
+from .play import steps as quests
 from .play import walk as _walk  # noqa: F401
 from .play.body import roll_stats
 from .play.deeds import DEEDS  # noqa: F401  (registers the deeds' effects)

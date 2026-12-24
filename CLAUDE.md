@@ -19,7 +19,10 @@ kin, the sim on numpy rows with tales that change as they are retold, talk in to
 from the sim, quests as step graphs cast with real folk, one truth of who knows what, a validator, steps done in the world's
 terms, the journal `j`; `tools/ng_quests.py N` sweeps N sites), S4 past and peoples (2026-12-24: peoples with tongues and
 crafts, a rationalised history on the real map, ruins, relics and stones, tellings by side in Known, the translator and carvings,
-relic and old-wrong quests, the trip director, routes in one search). Next: propose S5 to Carlo before building it.
+relic and old-wrong quests, the trip director, routes in one search). Then the kernel (2026-12-24, Carlo: "a kernel, then more rounds of evaluate-understand-rewrite"): each kind of trouble is
+declared once, in `story/kinds/<kind>.py` and `play/kinds/<kind>.py`, on the registries of `story/registry.py` (Kind, Fact,
+Rule) and the tables of `play/steps.py` (words, topics, plays) and `play/deeds.py` (GIVING, AGREED); the engines never name a
+kind (a test checks it). Next: S5 body and ship (approved: S5a body, S5b ship and system, S5c many landings), on the same rules.
 
 ## How Carlo works
 

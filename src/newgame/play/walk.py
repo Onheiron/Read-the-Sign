@@ -17,8 +17,8 @@ from ..gen import biomes as B
 from ..gen.biomes import LAKE_WATER, SEA_WATER
 from .folk import TOWNS, arrive, town_here
 from .hours import guess, span
-from .quest import quest_places
 from .route import FORD, plan, step_hours, ways
+from .steps import quest_places
 
 ARROWS = ("↑", "↗", "→", "↘", "↓", "↙", "←", "↖")
 DIRS = ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))

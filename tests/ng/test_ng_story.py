@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from newgame import world as worldgen
 from newgame.game import Game
-from newgame.play import quest as Q
+from newgame.play import steps as Q
 from newgame.play.deeds import do
 from newgame.story.quest import build, reach_from
 from newgame.story.sweep import sweep
@@ -66,3 +66,27 @@ def test_a_feud_is_mended_when_the_two_make_peace():
     assert q.status == "mended", [b.concept for b in beats]
     assert g.known.get(q.id, "status") == "mended"
     assert "mended" in " ".join(f"{b.concept}:{b.about.get('how')}" for b in beats)
+
+
+def test_every_kind_is_declared_whole():
+    """Each kind of trouble has its strategies, its play (a title) and words for every rule it can make."""
+    from newgame.data.quests import STRATEGIES
+    from newgame.play.steps import PLAY, TOPICS, WORDS
+    from newgame.story.registry import FACTS, KINDS, RULES
+
+    assert set(KINDS) == set(STRATEGIES) == set(PLAY)
+    assert set(RULES) - {r for r in RULES if r.startswith(("learn ", "have "))} <= set(WORDS) | {"learn thief"}
+    assert {r for r in RULES if r.startswith("have ")} - set(WORDS) <= {"have cure", "have meat", "have food", "have want"}
+    for k in KINDS.values():
+        assert set(k.topics) <= set(FACTS), k.name
+    assert {f for f in FACTS} <= set(TOPICS)
+
+
+def test_the_validator_finds_a_broken_quest():
+    g, q = _quest("fever")
+    reach = reach_from(g.world)
+    ask = next(s for s in q.steps.values() if s.verb == "ask")
+    child = next(p for p in g.world.store.of_kind("person") if g.world.store.get(p, "trade") == "child")
+    ask.roles["person"] = child
+    found = problems(g.world, g.known, q, reach)
+    assert any("child" in p for p in found) and any("does not know" in p for p in found)

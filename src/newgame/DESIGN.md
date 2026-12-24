@@ -89,6 +89,7 @@ The analysis of 2026-12-23 found the same faults in every layer. Each principle 
    - A **validator** (reachability over the graph) runs on every generated quest: it can be finished; every lock has a key you can reach first; no step asks for what the world says you already are.
    - The journal and "what blocks me" read the same graph.
 7. **Troubles are recognised, not authored.** What is wrong in a town is a sifting pattern over the sim's state and log: hunger, a fever, a beast, a feud, an outlaw, a theft, an heir disputed. New kinds of trouble = new patterns plus the strategies that answer them, in data.
+   - **A kind is declared once.** Everything a kind of trouble is lives in its own two modules: `story/kinds/<kind>.py` (how it is found, who it is cast with, its goal, the facts it asks for and who truly knows them, the rules its steps come from and when each is done) and `play/kinds/<kind>.py` (how its steps are said, the deeds only it has, what giving and agreeing mean for it). The engines (quest builder, validator, progress, talk, journal) ask the registries and never name a kind: a test fails if they compare with a kind's, a fact's or a rule's name. The old game's 30 `if kind == ...` branches across five files were the mush this rule keeps out.
 8. **One narrator.**
    - A rule database: a query of the moment from Known, then the most specific rule, then a replacement grammar.
    - "Told already" is kept as memory facts.
@@ -106,11 +107,15 @@ newgame/
   gen/       cosmos and sky, land (terrain, water, climate, kinds of land), places, life, tongues, peoples, history, folk
   sense/     perception: what the world shows you goes into Known (sight now; hearing, being told later)
   play/      the actions: walk, look, wait, talk, quests, ruins, the old days; the body; ways across the land; the director
+             steps (your quests as Known has them; the tables kinds fill: words, topics, titles, gifts)
+             kinds/<kind>  what a kind adds to play
   narrate/   the rule database, the grammar, the view told from Known
   data/      the content: words and the rules' lines
   front/     text loop, map from Known, bot (later the HUD)
   sim/       the living world on numpy rows: needs, work, food, fever, talk, trips, beasts
-  story/     troubles read from the sim and the past, quests built from them, the validator, what folk truly know, tellings
+  story/     troubles read from the sim and the past, quests built from them, the validator, tellings
+             registry (Kind, Fact, Rule: what a kind, a thing to learn and a step are)
+             kinds/<kind>  one kind of trouble, whole
   world.py   the world of a site, changed only by events;  game.py  the game the front ends see
 ```
 
@@ -193,7 +198,7 @@ S2 is in:
 S3 is in:
 - **story/troubles:** patterns read what is wrong in each town from the sim: a granary under 4 days (hunger), a sick person (fever), a beast that struck near it (beast), a theft nobody saw with the thief alive (theft), two of different houses who hate each other (feud). Each has a giver, someone it hurts, with a motive.
 - **story/quest:** strategies are data (`data/quests.py`: hunger by plenty or by the hunt, fever by the cure or the healer, a beast slain or led away, a theft by witnesses or made good, a feud talked out or judged). The grammar expands what a way needs (`<learn F>`, `<have I>`) into steps, with nothing to do for what you know or carry already; casting picks real folk by thresholds (alive, grown, hale, within reach); a knower may want a favour first (what they value). A quest is a graph of steps whose needs are alternatives of steps (DNF); steps cast for an alternative that came to nothing are pruned.
-- **story/truth:** one answer to who knows what (a healer the cure, a trader or elder where there is food to spare, a hunter or herder the grounds near their town), read by the casting, the validator and the talk, so a knower never says "I do not know".
+- **story/truth** (now each fact's `knows` in story/kinds): one answer to who knows what (a healer the cure, a trader or elder where there is food to spare, a hunter or herder the grounds near their town), read by the casting, the validator and the talk, so a knower never says "I do not know".
 - **story/validate:** every step can open, no rings, every step serves a way, nothing already done, every person, town, herd and plant spot real and reachable, the knowers truly know, clues point to one person only, a donor has the food and a herd the meat. `tools/ng_quests.py 30`: 1108 quests (698 distinct) on 30 sites, no problem (a test asks for 1,000).
 - **story/progress:** a step is done in the world's terms: Known facts for what you learnt, the pack for what you carry, the deeds for what you did, the sim's events for what others did; a goal is measured in the sim (the granary holds 6 days, the sick are well, the beast is gone or far, the two think no ill of each other); lost when the sick or a party dies.
 - **play/quest, play/deeds:** ask a town what troubles it (the one it hurts gives you the quest, others name them), ask for someone by name (out at work, asleep, away), ask what a step needs (a favour first, a roll for the hard ones), gather, hunt, face or lure a beast, give (food to a granary, a cure to the sick, a gift), persuade (send food, come and heal, make peace, judge), tell the hunters where game grazes, name a thief. Every deed is an Event the sim answers (food sent along the road, a healer who comes, a herd driven off). A step tells you only what you were told or know (the thief's name, the cure, the donor stay hidden until found out); what you learn fills the steps in. After every choice you see which steps are done and what that opens.
@@ -213,3 +218,8 @@ S4 is in:
 - **play/route:** a cost grid of every step from every tile you know (numpy), one search to every place you could walk to (the walk menu was the slowest thing in the game: a bot run is 4x faster).
 - No quest is given in a town you cannot walk to. Someone who said nothing can be done is not asked again for six days.
 - Bot: 6 fresh sites of 1100 choices: past quests taken and mended (a great drum asked back from the elder who kept it, carried home), old days asked, carvings read, 15-35 road moments a run.
+
+The kernel (2026-12-24, before S5):
+- The seven kinds were spread over truth, lore, progress, validate, the quest builder and a 1145-line play/quest. Now each is two modules (story/kinds, play/kinds) on three registries: **Kind** (find, cast, goal, lost, what the asker tells), **Fact** (who truly knows it, who you would ask, what they answer and teach; an ask rule and a learn rule come with it), **Rule** (a grammar symbol: how its steps are cast, when one is done, what of it you can see, what can be wrong with it). The engines are generic: the builder looks up `verb object` in RULES, the validator runs each rule's and kind's checks on a `Check` that knows reach, progress asks the rule, the talk asks the fact.
+- Proof: 375 quests on 8 sites at 3 dates and 3 starts are step for step those of the old code; five bot runs of 700 choices tell the same text line for line (one line better: a gift step whose thing you do not know yet is "give X something they value", it said "the cure").
+

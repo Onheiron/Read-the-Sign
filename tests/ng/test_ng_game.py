@@ -54,7 +54,7 @@ ALLOWED = {
     "play": {"core", "gen", "sense", "play", "data", "sim", "story"},
     "data": {"narrate", "data"},
     "narrate": {"core", "data", "narrate", "gen.biomes"},
-    "front": {"core", "front", "game", "play.walk", "play.quest", "narrate"},
+    "front": {"core", "front", "game", "play.walk", "play.steps", "narrate"},
 }
 
 
@@ -75,10 +75,31 @@ def _imports(path: Path) -> list[str]:
 def test_layers_import_one_way():
     bad = []
     for layer, allowed in ALLOWED.items():
-        for path in (PACKAGE / layer).glob("*.py"):
+        for path in (PACKAGE / layer).rglob("*.py"):
             for mod in _imports(path):
                 if not mod:
                     continue
                 if not any(mod == a or mod.startswith(a + ".") for a in allowed):
                     bad.append(f"{path.relative_to(PACKAGE)} imports {mod}")
+    assert bad == []
+
+
+def test_no_kind_is_named_outside_its_own_module():
+    """The generic machinery asks the kinds (story/kinds, play/kinds); it never branches on one by name."""
+    from newgame.story.registry import FACTS, KINDS, RULES
+
+    names = set(KINDS) | set(FACTS) | {r for r in RULES if " " in r}
+    bad = []
+    for layer in ("story", "play", "front", "narrate", "sim"):
+        for path in (PACKAGE / layer).rglob("*.py"):
+            if "kinds" in path.parts:
+                continue
+            for node in ast.walk(ast.parse(path.read_text())):
+                if not isinstance(node, ast.Compare):
+                    continue
+                for side in (node.left, *node.comparators):
+                    consts = side.elts if isinstance(side, (ast.Tuple, ast.List, ast.Set)) else [side]
+                    for c in consts:
+                        if isinstance(c, ast.Constant) and c.value in names:
+                            bad.append(f"{path.relative_to(PACKAGE)}:{node.lineno} compares with {c.value!r}")
     assert bad == []
