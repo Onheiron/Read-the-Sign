@@ -24,7 +24,6 @@ from .land import NEIGHBOURS, Land
 from .tongue import Namer
 
 
-
 def score(land: Land) -> np.ndarray:
     """How good each tile is to build a town on (-1e9 where none can stand)."""
     fert = np.array([D.FERTILE.get(b.name, 0.0) for b in B.BIOMES])[land.biome]

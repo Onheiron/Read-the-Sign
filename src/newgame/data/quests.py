@@ -30,6 +30,15 @@ STRATEGIES = {
         "between": (("<learn side a>", "<learn side b>", "<have want b>"), "give want b", "persuade a peace"),
         "elder": (("<learn side a>", "<learn side b>"), "persuade elder judge"),
     },
+    "relic": {
+        "dig": ("<learn whereabouts relic>", "<have relic>", "give relic giver"),
+        "ask back": ("<learn whereabouts relic>", "persuade holder_elder return", "give relic giver"),
+        "take": ("<learn whereabouts relic>", "take relic", "give relic giver"),
+    },
+    "wrong": {
+        "amends": (("<learn telling deed doer>", "<learn telling deed wronged>"), "persuade doer_elder amends"),
+        "stone": (("<learn telling deed doer>", "<learn telling deed wronged>"), "carve deed"),
+    },
 }
 
 # step verb -> the stat it is rolled with and its difficulty (no stat: no roll), and hours it takes
@@ -45,6 +54,9 @@ STEPS = {
     "show": ("", 0, 1.0),
     "accuse": ("", 0, 1.0),
     "await": ("", 0, 0.0),
+    "search": ("Perception", 10, 2.0),
+    "take": ("Stealth", 14, 2.0),
+    "carve": ("Craft", 12, 4.0),
 }
 # persuading: who, to do what -> stat and difficulty
 PERSUADE = {
@@ -52,6 +64,8 @@ PERSUADE = {
     "come": ("Empathy", 11),
     "peace": ("Presence", 13),
     "judge": ("Presence", 12),
+    "return": ("Presence", 14),
+    "amends": ("Presence", 13),
 }
 BEAST_DC = {"small": 10, "medium": 13, "large": 16}
 HUNT_DC = {"small": 12, "medium": 11, "large": 13}
@@ -61,7 +75,13 @@ KNOWERS = {
     "plenty": ("trader", "elder"),
     "cure": ("healer",),
     "ground": ("hunter", "herder"),
+    "whereabouts": ("elder", "old", "crafter", "trader", "healer", "farmer"),
+    "telling": ("old", "elder", "healer", "crafter", "farmer", "herder", "trader"),
 }
+WRONG_YEARS = 120       # a burning or a taking this recent is still a wrong
+WRONG_FEEL = -0.6
+AMENDS = 0.5            # how much two peoples' feeling mends when amends are made or a stone of mourning cut
+RELIC_WARMTH = 30       # what folk think the better of you for their relic home, their wrong owned       # a people that feels this ill of another still holds it
 FAVOUR = 0.35       # a knower asks something of you first
 GIFT = 3            # bringing someone what they value helps persuade them
 GOAL_DAYS = 6.0     # a granary that holds this many days is no longer a hunger

@@ -22,11 +22,13 @@ from .data.words import NOUN, WORDS
 from .narrate.rules import Narrator, check
 from .narrate.tell import Teller
 from .play import folk as _folk  # noqa: F401  (registers the actions)
+from .play import olddays as _olddays  # noqa: F401
 from .play import past as _past  # noqa: F401
 from .play import quest as quests
 from .play import walk as _walk  # noqa: F401
 from .play.body import roll_stats
 from .play.deeds import DEEDS  # noqa: F401  (registers the deeds' effects)
+from .play.director import Director
 from .sense.sight import Sight, look
 
 GROUPS = ("quest", "folk", "move", "look", "rest")
@@ -48,6 +50,7 @@ class Game:
         self.sky_news: dict[str, object] = {}
         self.new_plants: list[str] = []
         self.last_sight = Sight()
+        self.director = Director(seed)
         scan = Source("scan", 0.0)
         p = self.world.planet
         for attr, value in (("star", p.star), ("day", p.day_hours), ("moons", len(p.moons)), ("gravity", p.gravity)):

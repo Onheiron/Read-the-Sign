@@ -12,9 +12,10 @@ from __future__ import annotations
 from ..core.known import Known, Source
 from ..data import quests as D
 from ..sim.engine import T
+from . import tellings
 from .quest import Quest
 from .troubles import clue_look
-from .truth import knows
+from .truth import knows, where_known_by
 
 PLANT_LOOKS = ("name", "form", "noun", "layer", "leaf", "colour", "bloom", "bears", "tall")
 BEAST_LOOKS = ("name", "size", "legs", "cover", "feature", "active")
@@ -24,7 +25,8 @@ def topics(known: Known, q_id: str) -> list[str]:
     """What you could ask about, for a quest you know of."""
     kind = known.get(q_id, "trouble")
     base = {"hunger": ["plenty"], "fever": ["cure"], "beast": ["ground"],
-            "theft": ["look", "house", "named"], "feud": ["side"]}.get(kind, [])
+            "theft": ["look", "house", "named"], "feud": ["side"], "relic": ["whereabouts"],
+            "wrong": ["telling"]}.get(kind, [])
     steps = [known.get(s, "roles", {}).get("fact") for s in known.get(q_id, "steps", ()) if known.get(s, "verb") == "ask"]
     return list(dict.fromkeys(base + [f for f in steps if f]))
 
@@ -41,6 +43,11 @@ def answer(world, q: Quest, pid: str, fact: str) -> object | None:
             if knows(world, pid, fact, a):
                 return a
         return None
+    if fact == "whereabouts":
+        return where_known_by(world, pid, q.trouble.roles["relic"]) or None
+    if fact == "telling":
+        d = q.trouble.roles["deed"]
+        return d if tellings.knows(world, pid, d) else None
     if fact == "side":
         return q.trouble.roles["b" if pid == q.trouble.roles["a"] else "a"] if pid in (q.trouble.roles["a"],
                                                                                     q.trouble.roles["b"]) else None
@@ -85,6 +92,15 @@ def teach(world, known: Known, q: Quest, pid: str, fact: str, value: object) -> 
         ground = (st.get(value, "home_x"), st.get(value, "home_y"))
         known.learn(value, "ground", ground, said)
         out.append(_spot(known, f"spot:{value}", ground, "herd", value, said))
+    elif fact == "whereabouts":
+        relic = q.trouble.roles["relic"]
+        known.learn(relic, "where", value, said)
+        for attr in ("name", "type", "x", "y", "size", "height", "seen_by"):
+            known.learn(value, attr, st.get(value, attr), said)
+        known.learn(value, "kind", "place", said)
+        out.append(value)
+    elif fact == "telling":
+        tellings.learn(world, known, tellings.telling(world, pid, value), pid, said)
     elif fact == "side":
         theirs = [e for e in world.sim.log.events if e.verb in ("quarrel", "fight", "theft")
                   and {e.actor, e.roles.get("whom")} == {pid, value}]

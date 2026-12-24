@@ -68,7 +68,7 @@ class Teller:
                 line = self._say(view, beat.concept, a)
             if not line:
                 continue
-            (trip if beat.concept.startswith("trip.") else out).append(line)
+            (trip if beat.concept.startswith(("trip.", "road.")) else out).append(line)
         if trip:
             out.insert(0, "\n".join(trip))
         seen: list[str] = []

@@ -101,3 +101,81 @@ def test_an_empty_land_has_no_peoples():
     st = w.store
     assert not [e for e in st.of_kind("place") if st.get(e, "type") in ("village", "town")]
     assert not [p for p in st.of_kind("people") if not st.get(p, "gone")]
+
+
+def test_each_side_tells_it_its_own_way(sites):
+    from newgame.story import tellings
+    seen = collections.Counter()
+    for w in sites.values():
+        st = w.store
+        wars = [d for d in st.of_kind("past") if st.get(d, "verb") in ("burned", "took") and not st.get(st.get(d, "a"), "gone")]
+        for d in wars:
+            doers = [p for p in st.of_kind("person") if tellings.side(w, p, d) == "doer" and tellings.knows(w, p, d)]
+            wronged = [p for p in st.of_kind("person") if tellings.side(w, p, d) == "done to" and tellings.knows(w, p, d)]
+            if not (doers and wronged):
+                continue
+            a, b = tellings.telling(w, doers[0], d), tellings.telling(w, wronged[0], d)
+            assert a["side"] == "doer" and b["side"] == "done to"
+            assert a["dead"] <= int(st.get(d, "dead") or 0) <= b["dead"] or not st.get(d, "dead")
+            if st.get(d, "cause") in tellings.D.REASONS:
+                assert a["why"] != b["why"]
+            seen["both"] += 1
+    assert seen["both"] >= 2
+
+
+def test_old_ones_tell_the_past_into_known():
+    g = Game(777)
+    st = g.world.store
+    town = next(e for e in st.of_kind("place") if st.get(e, "type") in ("village", "town"))
+    g.apply(Event("moved", 0, "you", data={"x": st.get(town, "x") + 1, "y": st.get(town, "y")}))
+    g.look()
+    g.choose(("walk", "to", town))
+    told = 0
+    for _ in range(8):
+        c = next((c for c in g.choices() if c.key[0] == "old days"), None)
+        if c is None:
+            g.choose(("linger",))
+            continue
+        g.choose(c.key)
+        told += 1
+    tells = g.known.of_kind("telling")
+    assert told and tells
+    for t in tells:
+        deed = g.known.get(t, "deed")
+        assert st.get(deed, "kind") == "past"
+        assert g.known.when(t, "verb").how == "told" and not g.known.when(t, "verb").sure
+    assert g.known.get(f"tongue:{st.get(town, 'people')}", "heard") >= 1
+
+
+def test_past_quests_are_valid_and_can_be_won():
+    from newgame.story.quest import build, reach_from
+    from newgame.story.troubles import find
+    from newgame.story.validate import problems
+    kinds = collections.Counter()
+    for seed in (5, 302, 4817, 9040, 15121, 31337, 4242):
+        g = Game(seed)
+        for tr in find(g.world.sim):
+            if tr.kind in ("relic", "wrong"):
+                q = build(g.world, g.known, tr, "quest:t")
+                st, reach = g.world.store, reach_from(g.world)
+                if q is None:
+                    assert not reach[st.get(tr.town, "y"), st.get(tr.town, "x")] < 1e9, (seed, tr)
+                    continue
+                assert problems(g.world, g.known, q, reach_from(g.world)) == [], (seed, tr)
+                kinds[tr.kind] += 1
+    assert kinds["wrong"] >= 2
+
+
+def test_the_same_seed_makes_the_same_world_in_any_process():
+    """No set or dict order leaks into what is made: two processes with other hash seeds agree."""
+    import os
+    import subprocess
+    import sys
+    code = ("from newgame.game import Game; import hashlib; g = Game(9040); st = g.world.store; "
+            "print(hashlib.md5(repr([(e, sorted((k, str(v)) for k, v in st.attrs(e).items())) "
+            "for e in sorted(st.of_kind('past') + st.of_kind('person') + st.of_kind('relic'))]).encode()).hexdigest())")
+    out = set()
+    for h in ("1", "2"):
+        env = {**os.environ, "PYTHONHASHSEED": h, "PYTHONPATH": "src"}
+        out.add(subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True).stdout)
+    assert len(out) == 1

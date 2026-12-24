@@ -18,7 +18,7 @@ from ..gen.biomes import LAKE_WATER, SEA_WATER
 from .folk import TOWNS, arrive, town_here
 from .hours import guess, span
 from .quest import quest_places
-from .route import FORD, plan, step_hours
+from .route import FORD, plan, step_hours, ways
 
 ARROWS = ("↑", "↗", "→", "↘", "↓", "↙", "←", "↖")
 DIRS = ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))
@@ -111,24 +111,24 @@ class Walk:
         wanted = quest_places(view)
         places.sort()
         chosen = places[:MAX_PLACES] + [p for p in places[MAX_PLACES:] if p[1] in wanted]
+        km = k.map
+        targets = {}
+        for i, (dx, dy) in enumerate(DIRS):
+            for reach in (2, 1):
+                tx, ty = x + dx * reach, y + dy * reach
+                if 0 <= tx < km.w and 0 <= ty < km.h and km.water[ty, tx] not in (SEA_WATER, LAKE_WATER):
+                    targets[i] = (tx, ty)
+                    break
+        found_all = ways(k, (x, y), {(px, py) for _d, _e, px, py in chosen} | set(targets.values()))
         for _d, eid, px, py in chosen:
-            found = plan(k, (x, y), (px, py))
+            found = found_all.get((px, py))
             if found is None:
                 continue
             path, hours = found
             out.append(Choice(("walk", "to", eid), f"Walk to {place_name(view, eid)} ({guess(hours, _exact(view, path))})",
                               "move", hours, rank=hours, glyph=_arrow(x, y, px, py)))
-        km = k.map
-        for i, (dx, dy) in enumerate(DIRS):
-            target = None
-            for reach in (2, 1):
-                tx, ty = x + dx * reach, y + dy * reach
-                if 0 <= tx < km.w and 0 <= ty < km.h and km.water[ty, tx] not in (SEA_WATER, LAKE_WATER):
-                    target = (tx, ty)
-                    break
-            if target is None:
-                continue
-            found = plan(k, (x, y), target)
+        for i, target in targets.items():
+            found = found_all.get(target)
             if found is None:
                 continue
             path, hours = found
@@ -185,6 +185,7 @@ class Walk:
             game.apply(Event("moved", world.hour, "you", data={"x": nx, "y": ny}))
             game.apply(Event("passed", world.hour, "you", data={"hours": hours}))
             spent += hours
+            was_walked = bool(known.map.walked[ny, nx])
             known.map.walked[ny, nx] = True
             sight = game.look()
             when = span(spent)
@@ -202,6 +203,12 @@ class Walk:
             for eid in sight.new_places:
                 beats.append(Beat("trip.sight", {"place": eid, "time": when, "from": (nx, ny)}))
             game.last_sight = sight
+            moment, stop = game.director.step(game, hours, was_walked)
+            for m in moment:
+                m.about["time"] = when
+            beats += moment
+            if stop and world.you() != goal:
+                break
             if not dark_at_start and known.get("sky", "period") == "night" and world.you() != goal:
                 beats.append(Beat("trip.step", {"what": "dark", "time": when}))
                 break

@@ -18,7 +18,7 @@ def test_a_thousand_quests_pass_the_validator():
     assert quests >= 1000
     assert distinct >= 500
     assert {k for k in bad if not k.startswith("no way could be cast")} == set(), bad
-    assert set(kinds) == {"hunger", "fever", "beast", "theft", "feud"}
+    assert set(kinds) == {"hunger", "fever", "beast", "theft", "feud", "relic", "wrong"}
 
 
 def _quest(kind: str, seeds=range(1, 40)):

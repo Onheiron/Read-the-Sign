@@ -44,8 +44,11 @@ class Search:
         st = world.store
         rid = choice.key[1]
         game.apply_hours(2.0)
+        sought = {known.get(q, "relic") for q in known.of_kind("quest") if known.get(q, "status") == "open"
+                  and known.get(known.get(q, "relic"), "where") == rid}
+        # what you were told lies here you look for first; the rest, the shallow things first
         found = sorted((f for f in st.where("at", rid) if st.get(f, "kind") == "find" and not st.get(f, "taken")),
-                       key=lambda f: st.get(f, "depth"))
+                       key=lambda f: (st.get(f, "of") not in sought, st.get(f, "depth")))
         deep = int(known.get(rid, "searched") or 0)
         seen = Source("seen", world.hour)
         fate = str(known.get(rid, "fate") or "")
@@ -62,6 +65,8 @@ class Search:
             st.set(f, "taken", True)
             item = got(game, st.get(f, "of"), 1, 0.0, False, str(st.get(f, "name")))
             known.learn(item, "found_at", rid, seen)
+            if st.get(f, "relic"):
+                known.learn(st.get(f, "of"), "where", "you", seen)
             maker = st.get(f, "made_by")
             craft = known.get(maker, "craft")
             ours = bool(craft) and str(st.get(f, "of")).startswith(f"thing:{craft}:")

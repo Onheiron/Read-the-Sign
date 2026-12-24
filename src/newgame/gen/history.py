@@ -212,7 +212,7 @@ class _Run:
         out: list[tuple[float, str, tuple]] = []
         W = D.WEIGHTS
         towns = self.towns()
-        living = {s.people for s in towns}
+        living = sorted({s.people for s in towns})
         for people in living:
             if len(towns) < MAX_TOWNS:
                 own = self.towns(people)
@@ -433,7 +433,7 @@ class _Run:
     def run(self, years: int) -> None:
         self.begin()
         self.arrive()
-        while self.year < years:
+        while self.year + D.TURN <= years:          # the last turn ends by the present, never after it
             self.year += D.TURN
             self.arrive()
             self.turn()

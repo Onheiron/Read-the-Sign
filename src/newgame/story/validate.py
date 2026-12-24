@@ -16,10 +16,11 @@ import numpy as np
 from ..core.known import Known
 from ..data import quests as D
 from ..sim.engine import MEAT, NEED, T
+from . import tellings
 from .progress import alive_steps, step_done
 from .quest import Quest, Step
 from .troubles import clue_look, hale
-from .truth import knows
+from .truth import knows, relic_place
 
 VERBS = tuple(D.STEPS)
 
@@ -68,6 +69,18 @@ def problems(world, known: Known, q: Quest, reach: np.ndarray) -> list[str]:
         out.append("a feud of one")
     if q.kind == "theft":
         out += _clues(world, q)
+    if q.kind == "relic":
+        relic = roles["relic"]
+        if st.get(relic, "made_by") != st.get(q.giver, "people"):
+            out.append("a relic asked home by someone not of its makers")
+        if relic_place(world, relic) == q.town:
+            out.append("the relic is home already")
+    if q.kind == "wrong":
+        d = roles["deed"]
+        if st.get(q.giver, "people") != st.get(d, "b"):
+            out.append("a wrong told by someone it was not done to")
+        if st.get(roles["doer_elder"], "people") != st.get(d, "a"):
+            out.append("amends asked of a people that did not do it")
     if q.kind == "hunger" and "donor" in q.cast:
         d = sim.town_of[q.cast["donor"]]
         pop = int((sim.alive & (sim.home == d)).sum())
@@ -152,6 +165,24 @@ def _step(world, known: Known, q: Quest, s: Step, reach: np.ndarray) -> list[str
             out.append("a favour for something they do not want")
     if s.verb == "persuade" and r["what"] == "come" and sim.trade[sim.row[r["person"]]] != T["healer"]:
         out.append("asked to come and heal, but no healer")
+    if s.verb == "search":
+        relic, ruin = r["relic"], r["ruin"]
+        if st.get(ruin, "type") != "ruin":
+            out.append("searching a place that is no ruin")
+        if not any(st.get(f, "of") == relic and not st.get(f, "taken") for f in st.where("at", ruin)):
+            out.append("the relic does not lie in that ruin")
+        if not _walk(reach, st.get(ruin, "x"), st.get(ruin, "y")):
+            out.append("the ruin cannot be walked to")
+    if s.verb == "take" and relic_place(world, r["relic"]) != r["from"]:
+        out.append("the relic is not kept where it would be taken from")
+    if s.verb == "carve" and not _walk(reach, st.get(r["at"], "x"), st.get(r["at"], "y")):
+        out.append("the place of the wrong cannot be walked to")
+    if s.verb == "persuade" and r["what"] == "return" and relic_place(world, r["relic"]) != r["from"]:
+        out.append("asked to give back what they do not keep")
+    if s.verb == "persuade" and r["what"] == "amends" and st.get(r["person"], "people") != st.get(r["deed"], "a"):
+        out.append("amends asked of someone whose people did not do it")
+    if s.verb == "give" and str(r.get("item", "")).startswith("relic:") and r["to"] != q.giver:
+        out.append("the relic given to someone other than its keeper")
     if s.verb == "lure":
         prey = st.get(st.get(r["herd"], "species"), "eats")
         if not any(str(q.cast.get("prey")) and st.get(q.cast["prey"], "species") == p for p in prey):
@@ -195,6 +226,20 @@ def _knows(world, known: Known, q: Quest, s: Step) -> list[str]:
             out.append("named by someone not of the thief's house")
         if fact != "named" and pid == about:
             out.append("the thief as their own witness")
+    elif fact == "whereabouts":
+        if not knows(world, pid, "whereabouts", about):
+            out.append(f"{pid} is asked where the relic is but does not know")
+        if known.get(about, "where"):
+            out.append("you know where the relic is already")
+    elif fact == "telling":
+        side = r.get("side")
+        people = st.get(pid, "people")
+        if people != st.get(about, "a" if side == "doer" else "b"):
+            out.append("a side's telling asked of someone not of that side")
+        if not knows(world, pid, "telling", about):
+            out.append(f"{pid} does not know the deed")
+        if any(known.get(t, "side") == side for t in tellings.tellings_of(known, about)):
+            out.append("you have heard that side already")
     elif fact == "side" and pid not in (q.trouble.roles["a"], q.trouble.roles["b"]):
         out.append("a side told by someone not in the quarrel")
     return out

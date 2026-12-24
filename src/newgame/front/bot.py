@@ -42,7 +42,7 @@ def quest_pick(game: Game, choices: list[Choice], rng: random.Random) -> Choice 
     view = game.view()
     open_q = Q.known_quests(view)
     for c in choices:
-        if c.group == "quest" and c.glyph in ("★", "♦", "⚖", "✿", "⚔", "↝") and (c.key[0] != "accuse" or c.rank == 0):
+        if c.group == "quest" and c.glyph in ("★", "♦", "⚖", "✿", "⚔", "↝", "✋", "✎") and (c.key[0] != "accuse" or c.rank == 0):
             if c.key[0] == "hunt" and not any(k.get(s, "verb") == "hunt" for q in open_q for s in Q.known_steps(view, q)):
                 continue
             if c.key[0] == "gather" and c.key[1] in game.bot_gathered:
@@ -52,6 +52,10 @@ def quest_pick(game: Game, choices: list[Choice], rng: random.Random) -> Choice 
             return c
     for c in choices:
         if c.key[0] == "ask" and c.glyph == "★":
+            return c
+    sought = {k.get(s, "at") for q in open_q for s in Q.known_steps(view, q) if k.get(s, "verb") == "search"}
+    for c in choices:
+        if c.key[0] == "search" and c.key[1] in sought:
             return c
     for c in choices:
         if c.key[0] == "seek":
@@ -94,6 +98,11 @@ def pick(game: Game, rng: random.Random, visited: set[tuple[int, int]]) -> Choic
     talks = [c for c in choices if c.key[0] == "talk" and c.key[1] not in game.bot_talked]
     if talks and rng.random() < 0.7:
         c = talks[0]
+        game.bot_talked.add(c.key[1])
+        return c
+    lore = [c for c in choices if c.key[0] in ("old days", "read", "search") and c.key[1] not in game.bot_talked]
+    if lore and rng.random() < 0.5:
+        c = lore[0]
         game.bot_talked.add(c.key[1])
         return c
     sleep = [c for c in choices if c.key[1:] == ("sleep",)]

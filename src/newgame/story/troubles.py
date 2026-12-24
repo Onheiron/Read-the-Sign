@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from ..data import quests as D
 from ..sim.engine import Sim, T
 
 HUNGRY_DAYS = 4.0       # a granary that holds less is a hunger
@@ -195,3 +196,76 @@ def clue_look(world, pid: str) -> tuple[str, str, str]:
     years = sim.age[sim.row[pid]] / 8766.0
     age = "young" if years < 30 else "old" if years >= 55 else "grown"
     return st.get(pid, "sex"), age, st.get(pid, "trade")
+
+
+# -------------------------------------------------------------------------------------------- from the past
+def _eldest(sim: Sim, t: int, people: str = "", least: float = 0.0) -> str:
+    st = sim.world.store
+    rows = [i for i in adults(sim, t) if hale(sim, i) and (not people or st.get(sim.ids[i], "people") == people)
+            and sim.age[i] / 8766.0 >= least]
+    return sim.ids[max(rows, key=lambda i: sim.age[i])] if rows else ""
+
+
+def _speaker(sim: Sim, t: int) -> str:
+    """Who speaks for a town: its elder if hale, else its eldest hale grown person of its people."""
+    st = sim.world.store
+    town = sim.towns[t]
+    e = st.get(town, "elder")
+    if e and hale(sim, sim.row[e]):
+        return e
+    return _eldest(sim, t, st.get(town, "people"))
+
+
+@pattern("relic")
+def _relic(sim: Sim, t: int) -> list[Trouble]:
+    """A people's great thing is not among them: lost under a ruin, or kept by another people. Their first town asks."""
+    st = sim.world.store
+    town = sim.towns[t]
+    people = st.get(town, "people")
+    own = [x for x in sim.towns if st.get(x, "people") == people]
+    if town != max(own, key=lambda x: (st.get(x, "pop"), x)):
+        return []
+    for r in st.of_kind("relic"):
+        if st.get(r, "made_by") != people or st.get(r, "at") in own and not st.get(r, "lost"):
+            continue
+        at = st.get(r, "at")
+        if st.get(at, "type") in ("village", "town") and st.get(at, "people") == people:
+            continue
+        giver = _speaker(sim, t)
+        if not giver:
+            return []
+        return [Trouble("relic", town, giver, "reputation", {"relic": r}, 0.0)]
+    return []
+
+
+@pattern("wrong")
+def _wrong(sim: Sim, t: int) -> list[Trouble]:
+    """An old wrong between peoples still felt: a town burned or taken within memory, by a people living near."""
+    st = sim.world.store
+    town = sim.towns[t]
+    folk_here = {st.get(sim.ids[i], "people") for i in adults(sim, t)}
+    deeds = sorted((d for d in st.of_kind("past") if st.get(d, "verb") in ("burned", "took")
+                    and st.get(d, "ago") <= D.WRONG_YEARS), key=lambda d: st.get(d, "ago"))
+    for d in deeds:
+        a, b = st.get(d, "a"), st.get(d, "b")
+        if b not in folk_here or st.get(b, f"feels:{a}", 0.0) > D.WRONG_FEEL:
+            continue
+        at = st.get(d, "at")
+        # the town that carries the wrong: the taken town itself, or the wronged people's town nearest the ruin
+        theirs = [x for x in sim.towns if any(st.get(sim.ids[i], "people") == b for i in adults(sim, sim.town_of[x]))]
+        if not theirs:
+            continue
+        home = at if at in theirs else min(theirs, key=lambda x: (st.get(x, "x") - st.get(at, "x")) ** 2
+                                           + (st.get(x, "y") - st.get(at, "y")) ** 2)
+        if home != town:
+            continue
+        giver = _eldest(sim, t, b, least=35)
+        doers = [x for x in sim.towns if st.get(x, "people") == a]
+        if not giver or not doers:
+            continue
+        near = min(doers, key=lambda x: (st.get(x, "x") - st.get(town, "x")) ** 2 + (st.get(x, "y") - st.get(town, "y")) ** 2)
+        elder = _speaker(sim, sim.town_of[near])
+        if not elder or elder == giver:
+            continue
+        return [Trouble("wrong", town, giver, "serenity", {"deed": d, "doer_elder": elder}, 0.0)]
+    return []

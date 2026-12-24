@@ -306,6 +306,10 @@ rules(
     ({"verb": "made peace"}, ("#teller# says #who# and #whom# made it up #where#, #when#.",)),
     ({"verb": "showed the herd"}, ("#teller# says #who# showed the hunters #where# where the #whom# graze.",)),
     ({"verb": "stranger came", "here": "yes"}, ("#teller# looks at you: the whole place knows a stranger came in #when#.",)),
+    ({"verb": "relic home"}, ("#teller# says #who# brought #whom# back to #where# #when#, after all these years.",)),
+    ({"verb": "amends made"}, ("#teller# says #who# owned the old wrong done to the #whom#, #where#, #when#.",)),
+    ({"verb": "stone of mourning"}, ("#teller# says #who# cut a stone for the dead of the #whom# #when#.",)),
+    ({"verb": "stranger caught stealing"}, ("#teller# says #who# was caught trying to steal #whom# #where#, #when#.",)),
 )
 
 concept("tale.differs", "other", "what")
@@ -325,7 +329,8 @@ concept("linger")
 rules("linger", ({}, ("You stay a while and watch the town.", "You sit by the houses and let the time go by.")))
 
 # ---------------------------------------------------------------------------------------------- quests
-KIND_WORD = {"hunger": "hunger", "fever": "fever", "beast": "beast", "theft": "theft", "feud": "feud"}
+KIND_WORD = {"hunger": "hunger", "fever": "fever", "beast": "beast", "theft": "theft", "feud": "feud", "relic": "relic",
+             "wrong": "wrong"}
 
 concept("trouble.none", "teller")
 rules("trouble.none", ({}, ("#teller.cap# thinks, then shakes their head: nothing is wrong here that they know of.",
@@ -340,12 +345,14 @@ rules(
     ({"kind": "beast"}, ("A beast has been coming in from the wild, #teller# says. Ask #giver#: it was theirs it struck.",)),
     ({"kind": "theft"}, ("Someone was robbed, #teller# says, and nobody saw who. #giver.cap# was the one robbed.",)),
     ({"kind": "feud"}, ("Two of them will not speak to each other, #teller# says; #giver# frets about it.",)),
+    ({"kind": "relic"}, ("Something of theirs was lost long ago, #teller# says; #giver# would tell you what.",)),
+    ({"kind": "wrong"}, ("There is an old grief here, #teller# says. Ask #giver#: they remember.",)),
 )
 
 concept("trouble.hopeless", "teller", "kind")
 rules("trouble.hopeless", ({}, ("#teller.cap# tells you what is wrong, then waves it away: nothing anyone could do now.",)))
 
-concept("quest.given", "teller", "kind", "sick", "a", "b", "beast", "victim")
+concept("quest.given", "teller", "kind", "sick", "a", "b", "beast", "victim", "relic", "place", "doers")
 rules(
     "quest.given",
     ({}, ("#teller.cap# tells you what is wrong, and asks if you will help.",)),
@@ -361,6 +368,10 @@ rules(
                          "Will you find out who, or help them make it good?"),)),
     ({"kind": "feud"}, (("#teller.cap# says #a# and #b# have been at each other's throats, and it is tearing the place apart. "
                         "Someone outside it might get them to talk."),)),
+    ({"kind": "relic"}, (("#teller.cap# tells you of #relic#, that was theirs and is theirs no longer. "
+                         "If it came home, the old ones could die easy. Will you find it?"),)),
+    ({"kind": "wrong"}, (("#teller.cap# has told you what the #doers# did at #place#. Nobody of the #doers# has ever owned it. "
+                         "Will you make them hear it?"),)),
 )
 
 concept("seek", "name", "where", "place")
@@ -385,6 +396,8 @@ rules(
     ({"fact": "look"}, ("#teller.cap# saw someone that night, they admit: not their face, but enough to know them again.",)),
     ({"fact": "house"}, ("#teller.cap# saw food carried into a house that night, and tells you whose.",)),
     ({"fact": "named"}, ("#teller.cap# looks at the floor a long while, then names them: #what#.",)),
+    ({"fact": "whereabouts"}, ("#teller.cap# knows where it is: #what#.",
+                               "#teller.cap# says it is at #what#; everyone there knows it, if nobody says so.")),
 )
 
 concept("ask.nothing", "teller", "fact", "other", "place")
@@ -438,7 +451,7 @@ rules(
     ({"to": "person"}, ("You give #whom# the #what#. They are pleased.",)),
 )
 
-concept("persuaded", "who", "what")
+concept("persuaded", "who", "what", "relic", "place")
 rules(
     "persuaded",
     ({}, ("#who.cap# agrees.",)),
@@ -446,6 +459,8 @@ rules(
     ({"what": "come"}, ("#who.cap# gathers their things: they will come.",)),
     ({"what": "peace"}, ("#who.cap# is quiet a long time, then goes to find the other. You do not hear what they say.",)),
     ({"what": "judge"}, ("#who.cap# calls the two of them and hears them both. What is decided, both will keep.",)),
+    ({"what": "return"}, ("#who.cap# is a long time deciding. Then they send for #relic# and put it in your hands: let it go home.",)),
+    ({"what": "amends"}, ("#who.cap# hears both tellings of #place#, and does not deny it. They will send gifts, and their own old ones to say it was wrong.",)),
 )
 concept("persuade.refused", "who")
 rules("persuade.refused", ({}, ("#who.cap# will not, not now. Perhaps another day.",)))
@@ -487,3 +502,115 @@ rules(
 
 concept("fallen")
 rules("fallen", ({}, ("You fall, and do not get up.",)))
+
+# ---------------------------------------------------------------------------------------------- the old days
+concept("telling", "verb", "side", "a", "b", "place", "leader", "whom", "why", "dead", "ago", "teller", "relic", "level",
+        "frm", "cause")
+LEFT_FOR = {"fever": "a fever that would not leave them", "drought": "the rains failed three years running",
+            "hunger": "years of hunger"}
+rules(
+    "telling",
+    ({}, ("#teller# tells you of something the #a# did #ago#, at #place#.",)),
+    ({"verb": "came"}, ("#teller# says the #a# came into this land #ago# and built #place#, the first of their towns.",)),
+    ({"verb": "came", "side": "doer"}, ("#teller# tells it with pride: #ago# the #a# came over the land, led by #leader#, and built #place#, first of all their towns.",
+                                        "#ago.cap#, #teller# says, #leader# brought the #a# to this land, and #place# was the first town they raised.")),
+    ({"verb": "founded"}, ("#teller# says the #a# founded #place# #ago#.",)),
+    ({"verb": "founded", "side": "doer"}, ("#ago.cap#, #teller# says, #leader# led families out of #frm# and founded #place#.",
+                                           "#teller# says #place# was founded #ago#, by #leader# and the families who followed out of #frm#.")),
+    ({"verb": "rebuilt"}, ("#teller# says #place# was built again #ago#, on the stones of a town of the #b#.",)),
+    ({"verb": "rebuilt", "side": "doer"}, ("#teller# says the #a# built #place# #ago# on old stones: the #b# had lived there before them.",)),
+    ({"verb": "learned"}, ("#teller# says the #a# learnt to work #level# #ago#.",)),
+    ({"verb": "learned", "side": "doer"}, ("#teller# says it was #leader# who first worked #level#, #ago#, and nothing was the same after.",)),
+    ({"verb": "made"}, ("#teller# says the #a# have a great thing, #relic#, made #ago#.",)),
+    ({"verb": "made", "side": "doer"}, ("#teller# speaks of #relic#, made by #leader# #ago#, the pride of the #a#.",)),
+    ({"verb": "moved"}, ("#teller# says families of the #a# went to live in #place# #ago#, among the #b#.",)),
+    ({"verb": "moved", "side": "done to"}, ("#teller# says the #a# came to live among them in #place# #ago#; they were let in.",)),
+    ({"verb": "left"}, ("#teller# says #place# was left empty #ago#.",)),
+    ({"verb": "left", "side": "doer"}, ("#teller# says #place# was left #ago#, after #cause#; its folk came away to the other towns.",)),
+    ({"verb": "peace"}, ("#teller# says the #a# and the #b# made peace #ago#, and set up a stone to swear it on.",)),
+    ({"verb": "peace", "side": "doer"}, ("#teller# says #ago# #leader# of the #a# and #whom# of the #b# made peace, and swore it on a stone.",)),
+    ({"verb": "wed"}, ("#teller# says a daughter of the #a# was wed to a son of the #b# #ago#, to bind a peace.",)),
+    ({"verb": "refused"}, ("#teller# says the #a# refused the #b# a bride #ago#.",)),
+    ({"verb": "refused", "side": "doer"}, ("#teller# says #ago# the #b# asked for a bride of theirs, and #leader# said no: she was promised elsewhere.",)),
+    ({"verb": "refused", "side": "done to"}, ("#teller# says the #a# promised them a bride #ago# and then gave her to another. It is not forgotten.",)),
+    ({"verb": "repulsed"}, ("#teller# says the #a# came against #place# #ago# and were driven off.",)),
+    ({"verb": "repulsed", "side": "doer"}, ("#teller# speaks of a raid on #place# #ago# that went badly; #dead# of theirs did not come home.",)),
+    ({"verb": "repulsed", "side": "done to"}, ("#teller# says the #a# came against #place# #ago#, #why#, and they drove them off; #whom# led the defence.",
+                                               "#ago.cap#, #teller# says, the #a# came to #place# #why#, and were beaten back from the walls.")),
+    ({"verb": "took"}, ("#teller# says the #a# took #place# from the #b# #ago#; each side tells it its own way.",)),
+    ({"verb": "took", "side": "doer"}, ("#teller# says the #a# took #place# #ago#, #why#. #leader# led them, and only #dead# of theirs fell.",
+                                        "#ago.cap#, #teller# says, #leader# led the #a# into #place#, #why#.")),
+    ({"verb": "took", "side": "done to"}, ("#teller#'s face darkens. #ago.cap# the #a# took #place# from them, #why#. #dead# of theirs were killed; #whom# fell defending it.",
+                                           "#teller# says it as if it were yesterday: #ago# the #a# came, #why#, and took #place#. #dead# died.")),
+    ({"verb": "burned"}, ("#teller# says #place# was burned by the #a# #ago#; the #b# lived there.",)),
+    ({"verb": "burned", "side": "doer"}, ("#teller# says #ago# the #a# burned #place#, #why#. #leader# led them.",)),
+    ({"verb": "burned", "side": "done to"}, ("#teller# goes quiet, then says it: #ago# the #a# came and burned #place#, #why#. #dead# died in the fire.",
+                                             "#teller# tells it slowly. #ago.cap# the #a# came by night to #place#, #why#, and burned it. #dead# died. #whom# was the last to fall.")),
+)
+concept("telling.relic", "relic", "side", "verb")
+rules(
+    "telling.relic",
+    ({}, ("#relic.cap# was carried off.",)),
+    ({"side": "doer"}, ("They brought #relic# home with them.",)),
+    ({"side": "done to"}, ("And #relic# was taken from them.", "#relic.cap# was lost to them that day.")),
+)
+concept("telling.differs", "other", "people")
+rules("telling.differs", ({}, ("That is not how #other# told it.",)),
+      ({"people": lambda v: bool(v)}, ("That is not how #other#, of the #people#, told it to you.",)))
+concept("olddays.none", "teller")
+rules("olddays.none", ({}, ("#teller# has told you all they know of the old days.", "#teller# has no more old stories for you.")))
+concept("olddays.shown", "teller", "thing")
+rules("olddays.shown", ({}, ("You show #teller# #thing#. They turn it over in their hands a long while.",)))
+concept("carving.worn")
+rules("carving.worn", ({}, ("The marks are worn past reading.",)))
+concept("carving.strange")
+rules("carving.strange", ({}, ("Your translator has never heard the tongue these marks were cut in. They are only marks.",
+                               "The marks mean nothing yet: your translator has heard nothing of whoever cut them.")))
+concept("carving.unread", "people")
+rules("carving.unread", ({}, ("You cannot make the marks out; your translator needs to hear more of the tongue.",)),
+      ({"people": lambda v: bool(v)}, ("It is the tongue of the #people#, but your translator has heard too little of it to read this.",)))
+concept("carving.gist", "verb", "people", "place")
+rules(
+    "carving.gist",
+    ({}, ("You make out only the gist: something the #people# did, long ago.",)),
+    ({"verb": ("burned", "took")}, ("You make out the gist: it tells of a victory of the #people#, at #place#.",)),
+    ({"verb": ("peace", "wed")}, ("You make out the gist: a peace, sworn here by the #people# and another people.",)),
+    ({"verb": ("came", "founded", "rebuilt")}, ("You make out the gist: the founding of #place#, by the #people#.",)),
+)
+
+concept("gave.relic", "relic", "whom")
+rules("gave.relic", ({}, ("You put #relic# into the hands of #whom#. For a long while they say nothing at all.",
+                          "#whom.cap# takes #relic# from you as if it might break. Folk gather to see it.")))
+concept("took relic", "relic")
+rules("took relic", ({}, ("No one sees you. When you walk out, #relic# is under your arm.",)))
+concept("take.gone", "relic")
+rules("take.gone", ({}, ("#relic.cap# is not where you were told it was.",)))
+concept("caught", "how")
+rules("caught", ({}, ("Someone sees you near it, and shouts. You walk away fast; they will know you again.",)),
+      ({"how": "badly"}, ("They catch you with your hands on it, and they are not gentle.",)))
+concept("carved", "place")
+rules("carved", ({}, (("You cut it as both sides told it, the names of the dead of both, and set the stone up at #place#. "
+                       "By evening folk have come to look."),)))
+concept("carve.early")
+rules("carve.early", ({}, ("You do not know enough yet to cut it truly.",)))
+concept("carve.failed")
+rules("carve.failed", ({}, ("The stone splits along a flaw. You will need another, and a day's rest.",)))
+concept("carve.spoiled")
+rules("carve.spoiled", ({}, ("You cut it wrong: a name misspelt, a side slighted. Nobody will stand by it now.",)))
+
+# ---------------------------------------------------------------------------------------------- on the road
+concept("road.trader", "name", "to", "load", "time")
+rules("road.trader", ({}, ("#time#: a trader comes the other way, #name#, bound for #to#. You pass the time of day.",
+                           "#time#: you fall in for a while with #name#, a trader on the way to #to#.")),
+      ({"load": "heavy"}, ("#time#: #name# goes by with a heavy load for #to#, and nods to you.",)))
+concept("road.herd", "name", "many", "time")
+rules("road.herd", ({}, ("#time#: a few #name# lift their heads to watch you pass.",)),
+      ({"many": "yes"}, ("#time#: a herd of #name# streams across the way ahead of you.",)))
+concept("road.hunter", "name", "size", "time")
+rules("road.hunter", ({}, ("#time#: something follows you: #name#, keeping its distance. You stop and wait an hour until it loses interest.",)),
+      ({"size": "large"}, ("#time#: one of the #name# stands across your way, watching. You keep very still for an hour, and at last it goes.",)))
+concept("road.ruin", "fate", "name", "time")
+rules("road.ruin", ({}, ("#time#: you pass close by broken walls.",)),
+      ({"fate": "burned"}, ("#time#: you pass close by walls blackened with old fire.",)),
+      ({"fate": "old"}, ("#time#: you pass walls of a make you do not know, older than anything here.",)),
+      ({"name": lambda v: bool(v)}, ("#time#: you pass close by the ruins of #name#.",)))

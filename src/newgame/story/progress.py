@@ -12,7 +12,9 @@ from collections.abc import Callable
 
 from ..core.known import Known
 from ..data import quests as D
+from . import tellings
 from .quest import Quest, Step, carried
+from .truth import relic_place
 
 DONE: dict[str, Callable[[object, Known, Quest, Step], bool]] = {}
 GOALS: dict[str, Callable[[object, Quest], bool]] = {}
@@ -62,6 +64,10 @@ def _ask(world, known: Known, q: Quest, s: Step) -> bool:
         return known.knows(about, "ground")
     if fact == "side":
         return bool(known.get(s.roles["person"], "side"))
+    if fact == "whereabouts":
+        return bool(known.get(about, "where")) or relic_place(world, about) in ("you", q.town)
+    if fact == "telling":
+        return any(known.get(t, "side") == s.roles["side"] for t in tellings.tellings_of(known, about))
     return bool(known.get(q.id, fact))
 
 
@@ -211,3 +217,47 @@ def why_lost(world, q: Quest, closed: set[str]) -> str:
         return why
     alive = alive_steps(q, closed)
     return "" if any(last in alive for last in q.ways.values()) else "no way left"
+
+
+# the past -------------------------------------------------------------------------------------
+@done("search")
+def _search(world, known: Known, q: Quest, s: Step) -> bool:
+    return _relic_had(world, q, s.roles["relic"])
+
+
+@done("take")
+def _taken(world, known: Known, q: Quest, s: Step) -> bool:
+    return _relic_had(world, q, s.roles["relic"])
+
+
+def _relic_had(world, q: Quest, relic: str) -> bool:
+    return relic_place(world, relic) in ("you", q.town)
+
+
+@done("carve")
+def _carve(world, known: Known, q: Quest, s: Step) -> bool:
+    return deed(world, "carved", deed=s.roles["deed"])
+
+
+@goal("relic")
+def _home(world, q: Quest) -> bool:
+    return relic_place(world, q.trouble.roles["relic"]) == q.town
+
+
+@goal("wrong")
+def _mended(world, q: Quest) -> bool:
+    st = world.store
+    d = q.trouble.roles["deed"]
+    return st.get(st.get(d, "b"), f"feels:{st.get(d, 'a')}", 0.0) > D.WRONG_FEEL
+
+
+@lost("relic")
+def _keeper_gone(world, q: Quest) -> str:
+    sim = world.sim
+    return "died" if not sim.alive[sim.row[q.giver]] else ""
+
+
+@lost("wrong")
+def _no_one_left(world, q: Quest) -> str:
+    sim = world.sim
+    return "died" if not sim.alive[sim.row[q.giver]] else ""

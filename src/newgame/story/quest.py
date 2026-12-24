@@ -28,8 +28,9 @@ from ..core.rng import stream
 from ..data import quests as D
 from ..gen.ways import hours_from
 from ..sim.engine import MEAT, NEED, T, road_hours
-from .troubles import Trouble, adults, clue_look, hale, kin_of
-from .truth import knows
+from . import tellings
+from .troubles import Trouble, _speaker, adults, clue_look, hale, kin_of
+from .truth import knows, relic_place
 
 Dnf = tuple[tuple[str, ...], ...]       # alternatives, each a set of steps all needed
 TRUE: Dnf = ((),)                       # nothing needed
@@ -267,6 +268,35 @@ class Builder:
     def cast_want_b(self) -> object:
         return self.st.get(self.role("b"), "want")
 
+    def cast_relic(self) -> str:
+        return self.trouble.roles["relic"]
+
+    def cast_holder(self) -> str:
+        """The town of another people that keeps the relic ("" if it lies in a ruin or you carry it)."""
+        at = relic_place(self.world, self.role("relic"))
+        st = self.st
+        ok = st.get(at, "type") in ("village", "town") and st.get(at, "people") != st.get(self.trouble.town, "people")
+        return at if ok and self.town_ok(at) else ""
+
+    def cast_holder_elder(self) -> str:
+        e = _speaker(self.sim, self.sim.town_of[self.role("holder")])
+        return e if e and e != self.trouble.giver and self.person_ok(e) else ""
+
+    def cast_giver(self) -> str:
+        return self.trouble.giver
+
+    def cast_deed(self) -> str:
+        return self.trouble.roles["deed"]
+
+    def cast_doer_elder(self) -> str:
+        e = self.trouble.roles["doer_elder"]
+        return e if self.person_ok(e) else ""
+
+    def cast_site(self) -> str:
+        """Where the deed was done (a ruin, or a town taken), if you can walk there."""
+        at = self.st.get(self.role("deed"), "at")
+        return at if at and self.town_ok(at) else ""
+
     # the grammar ----------------------------------------------------------------------------
     def step(self, verb: str, roles: dict[str, object], at: str, needs: Dnf, stat: str | None = None,
              dc: int | None = None) -> Dnf:
@@ -312,7 +342,7 @@ class Builder:
             first = self.favour(pid, first)
         return self.step("ask", {"person": pid, "fact": fact, "about": about, **more}, self.town_of(pid), first)
 
-    def learn(self, what: str, arg: str, after: Dnf) -> Dnf:
+    def learn(self, what: str, arg: str, after: Dnf, *more: str) -> Dnf:
         k = self.known
         if what == "plenty":
             donor = self.role("donor")
@@ -340,6 +370,24 @@ class Builder:
             return self.ask(p, "side", self.role("b" if arg == "a" else "a"), after)
         if what == "thief":
             return self.learn_thief(after)
+        if what == "whereabouts":
+            relic = self.role(arg)
+            if k.get(relic, "where") or relic_place(self.world, relic) == "you":
+                return after
+            people = self.knowers(D.KNOWERS["whereabouts"], fact="whereabouts", about=relic)
+            return or_(*(self.ask(p, "whereabouts", relic, after) for p in people)) if people else FALSE
+        if what == "telling":
+            deed = self.role(arg)
+            side = "doer" if more[0] == "doer" else "done to"
+            if any(k.get(t, "side") == side for t in tellings.tellings_of(k, deed)):
+                return after
+            people = self.st.get(deed, "a" if side == "doer" else "b")
+            sim = self.sim
+            rows = [int(i) for i in np.nonzero(sim.alive & np.isin(sim.trade, [T[t] for t in D.KNOWERS["telling"]]))[0]
+                    if self.st.get(sim.ids[int(i)], "people") == people]
+            pids = [sim.ids[i] for i in self.near(rows) if sim.ids[i] not in (self.trouble.giver,)
+                    and self.person_ok(sim.ids[i]) and knows(self.world, sim.ids[i], "telling", deed)][:2]
+            return or_(*(self.ask(p, "telling", deed, after, side=side) for p in pids)) if pids else FALSE
         raise ValueError(f"nothing to learn called {what!r}")
 
     def learn_thief(self, after: Dnf) -> Dnf:
@@ -412,6 +460,14 @@ class Builder:
             return self.have_food(loss, after)
         if what == "want":
             return self.have_thing(self.role(f"want_{arg}"), after)
+        if what == "relic":
+            relic = self.role("relic")
+            if relic_place(self.world, relic) == "you":
+                return after
+            at = self.st.get(relic, "at")
+            if not self.st.get(relic, "lost") or self.st.get(at, "type") != "ruin" or not self.town_ok(at):
+                raise CastFailed("relic")
+            return self.step("search", {"relic": relic, "ruin": at}, at, after)
         raise ValueError(f"nothing to have called {what!r}")
 
     def have_food(self, meals: int, after: Dnf) -> Dnf:
@@ -446,6 +502,10 @@ class Builder:
                 roles["meals"] = round(self.need_meals())
             if what in ("peace", "judge"):
                 roles["a"], roles["b"] = r("a"), r("b")
+            if what == "return":
+                roles["relic"], roles["from"] = r("relic"), r("holder")
+            if what == "amends":
+                roles["deed"] = r("deed")
             first = and_(self.meet(pid, TRUE), after) if what != "peace" else after
             return self.step("persuade", roles, self.town_of(pid), first, stat, dc)
         if verb == "await":
@@ -464,6 +524,14 @@ class Builder:
             if item == "want":
                 p = r(to)
                 return self.step("give", {"item": r(f"want_{to}"), "to": p}, self.town_of(p), after)
+            if item == "relic":
+                return self.step("give", {"item": r("relic"), "to": r("giver")}, town, after)
+        if verb == "take":
+            holder = r("holder")
+            return self.step("take", {"relic": r("relic"), "from": holder}, holder, after)
+        if verb == "carve":
+            site = r("site")
+            return self.step("carve", {"deed": r("deed"), "at": site}, site, after)
         if verb in ("face", "lure"):
             herd = r(args[0])
             size = self.st.get(self.st.get(herd, "species"), "size")
@@ -478,7 +546,7 @@ class Builder:
             verb, *args = sym.strip("<>").split()
             arg = args[1] if len(args) > 1 else ""
             if verb == "learn":
-                return self.learn(args[0], arg, done)
+                return self.learn(args[0], arg, done, *args[2:])
             if verb == "have":
                 return self.have(args[0], arg, done)
             if verb == "meet":
@@ -523,6 +591,8 @@ def reach_from(world) -> np.ndarray:
 def build(world, known: Known, trouble: Trouble, qid: str, variant: int = 0) -> Quest | None:
     """The quest for a trouble, as you could take it on now; None if no way to mend it can be cast."""
     b = Builder(world, known, trouble, qid, variant)
+    if not b.town_ok(trouble.town):
+        return None             # a town you cannot walk to: nobody there can ask you anything
     for name, symbols in D.STRATEGIES[trouble.kind].items():
         b.strategy(name, symbols)
     if not b.q.ways:

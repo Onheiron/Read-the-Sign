@@ -119,6 +119,8 @@ class Talk:
             known.learn(pid, attr, st.get(pid, attr), said)
         known.learn(pid, "family", st.get(st.get(pid, "house"), "name"), said)
         known.learn(pid, "met", True, Source("seen", hour))
+        known.learn(f"tongue:{st.get(pid, 'people')}", "heard",
+                    int(known.get(f"tongue:{st.get(pid, 'people')}", "heard") or 0) + 1, Source("heard", hour))
         tell_want(world, known, pid, said)
         beats = [Beat("talk", {"who": before, "name": known.get(pid, "name"), "trade": known.get(pid, "trade"),
                                "family": known.get(pid, "family"), "first": "yes" if first else "no", "key": pid})]

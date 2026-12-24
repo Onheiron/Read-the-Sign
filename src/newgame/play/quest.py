@@ -16,13 +16,15 @@ from ..core.known import Source
 from ..core.rolls import roll
 from ..data import quests as D
 from ..sim.engine import MEAT
-from ..story import lore
+from ..story import lore, tellings
 from ..story.progress import alive_steps, mended, ready, step_done, why_lost
 from ..story.quest import build, reach_from
 from ..story.troubles import find
+from ..story.truth import relic_place as relic_place_of
 from ..story.validate import problems
 from .deeds import do, got, sync_pack
 from .folk import tell_want, town_here, who
+from .told import telling_beats
 
 NEAR_HOURS = 3.0         # a herd seen this recently, this near, can be gone after
 TOPIC = {
@@ -33,6 +35,8 @@ TOPIC = {
     "house": "where the stolen food was carried",
     "named": "what came into their house that night",
     "side": "for their side of the quarrel",
+    "whereabouts": "where the {relic} is now",
+    "telling": "how it went at {place}, in their people's telling",
 }
 
 
@@ -85,6 +89,7 @@ SAYS = {    # what you are told of a step when you learn of it; the rest only on
     "meet": ("person",), "ask": ("person", "fact"), "persuade": ("person", "what", "to", "a", "b", "meals"),
     "give": ("to", "favour", "amount"), "gather": ("amount",), "hunt": ("herd",), "face": ("herd", "to"),
     "lure": ("herd", "to"), "show": ("herd", "to"), "accuse": ("to",), "await": ("what", "to"),
+    "search": ("relic",), "take": ("relic", "from"), "carve": ("deed", "at"),
 }
 
 
@@ -102,6 +107,10 @@ def _known_as(world, known, s, role: str, value) -> bool:
         return False
     if s.verb == "ask" and role == "about":
         return False
+    if role in ("relic", "deed"):
+        return True
+    if s.verb == "search" and role == "ruin":
+        return bool(known.get(s.roles["relic"], "where"))
     if s.verb == "accuse" or (s.verb == "give" and world.store.get(value, "heals") == "fever"):
         return bool(known.get(value, "heals")) if role == "item" else False
     if s.verb == "gather" and role in ("plant", "spot"):
@@ -180,6 +189,8 @@ ASK_WORDS = {
     "look": "ask {p} what they saw the night of the theft",
     "house": "ask {p} where the stolen food was carried",
     "named": "ask {p} what came into their house that night",
+    "whereabouts": "ask {p} where {relic} is now",
+    "telling": "hear from {p} how it went at {place}",
 }
 
 
@@ -202,13 +213,16 @@ def words(view: View, sid: str) -> str:
     if verb == "meet":
         return f"find {n('person', 'someone')}"
     if verb == "ask":
-        return ASK_WORDS[r["fact"]].format(p=n("person", "someone"), beast=n("about", "the beasts"))
+        return ASK_WORDS[r["fact"]].format(p=n("person", "someone"), beast=n("about", "the beasts"),
+                                           relic=relic_words(view, k.get(sid, "quest")), place=deed_place(view, k.get(sid, "quest")))
     if verb == "give":
         if r.get("favour"):
             what = "fresh meat" if r.get("item") == "meat" else f"some {n('item', 'of what they want')}"
             return f"bring {n('to', 'them')} {what}"
         if r.get("amount"):
             return f"give {n('to', 'the robbed house')} {r['amount']} meals of food for what they lost"
+        if str(r.get("item", "")).startswith("relic:"):
+            return f"bring {relic_words(view, k.get(sid, 'quest'))} home to {n('to', 'its keeper')}"
         return f"give {n('item', 'the cure')} to {n('to', 'the sick')}"
     if verb == "gather":
         return f"gather {n('plant', 'what is wanted')}"
@@ -219,7 +233,16 @@ def words(view: View, sid: str) -> str:
         return {"send": f"ask {p} to send food to {n('to', 'the town')}",
                 "come": f"ask {p} to come and tend the sick of {n('to', 'the town')}",
                 "peace": f"ask {p} to make peace with {n('b', 'the other')}",
-                "judge": f"ask {p} to hear {n('a', 'the one')} and {n('b', 'the other')} and judge between them"}[r["what"]]
+                "judge": f"ask {p} to hear {n('a', 'the one')} and {n('b', 'the other')} and judge between them",
+                "return": f"ask {p} to give back {relic_words(view, k.get(sid, 'quest'))}",
+                "amends": f"ask {p} to make amends for what was done at {deed_place(view, k.get(sid, 'quest'))}"}[r["what"]]
+    if verb == "search":
+        return f"search {n('ruin', 'a ruin')} for {relic_words(view, k.get(sid, 'quest'))}" if r.get("ruin") \
+            else f"find out where {relic_words(view, k.get(sid, 'quest'))} lies"
+    if verb == "take":
+        return f"take {relic_words(view, k.get(sid, 'quest'))} back from {n('from', 'those who keep it')} unseen"
+    if verb == "carve":
+        return f"cut a stone of mourning at {n('at', 'the place')}, in both tongues"
     if verb == "await":
         return f"wait in {n('to', 'the town')} for the {'food' if r['what'] == 'food' else 'healer'} to come"
     if verb == "show":
@@ -231,6 +254,18 @@ def words(view: View, sid: str) -> str:
     if verb == "accuse":
         return f"name the thief before the elder of {n('to', 'the town')}"
     return str(verb)
+
+
+def relic_words(view: View, qid: str) -> str:
+    k = view.known
+    relic = k.get(qid, "relic")
+    return str(k.get(relic, "gloss") or "the lost thing")
+
+
+def deed_place(view: View, qid: str) -> str:
+    k = view.known
+    deed = k.get(qid, "deed")
+    return str(k.get(k.get(deed, "at"), "name") or "the old town")
 
 
 def speak(game, pid: str) -> None:
@@ -357,6 +392,9 @@ class AskTrouble:
     def _give(self, game, pid: str, tr) -> list[Beat]:
         world, known = game.world, game.known
         qid = f"quest:{len(world.quests)}"
+        said = Source("told", world.hour, by=pid)
+        if tr.kind == "wrong":
+            tellings.learn(world, known, tellings.telling(world, pid, tr.roles["deed"]), pid, said)
         q = build(world, known, tr, qid)
         if q is None or problems(world, known, q, reach_from(world)):
             return [Beat("trouble.hopeless", {"teller": name_of(game.view(), pid), "kind": tr.kind})]
@@ -366,14 +404,23 @@ class AskTrouble:
                             ("ways", tuple(q.ways)), ("given", world.hour)):
             known.learn(qid, attr, value, said)
         for role, eid in tr.roles.items():
-            if role in ("sick", "a", "b", "victim", "beast"):
+            if role in ("sick", "a", "b", "victim", "beast", "relic", "deed"):
                 known.learn(qid, role, eid, said)
                 _learn_name(world, known, eid, said)
+            if role == "relic":
+                for attr in ("gloss", "made_by", "what"):
+                    known.learn(eid, attr, world.store.get(eid, attr), said)
+                known.learn(eid, "kind", "relic", said)
         if "sick" in tr.roles:
             known.learn(tr.roles["sick"], "sick", True, said)
         reveal(game, qid, list(q.ways.values()), said)
         reveal(game, qid, knowable(game, q), said)
-        return [Beat("quest.given", {"teller": name_of(game.view(), pid), "kind": tr.kind, "key": qid,
+        extra = {}
+        if tr.kind == "relic":
+            extra = {"relic": relic_words(game.view(), qid)}
+        if tr.kind == "wrong":
+            extra = {"place": deed_place(game.view(), qid), "doers": str(known.get(world.store.get(tr.roles["deed"], "a"), "name"))}
+        return [Beat("quest.given", {"teller": name_of(game.view(), pid), "kind": tr.kind, "key": qid, **extra,
                                      **{r: name_of(game.view(), e) for r, e in tr.roles.items()
                                         if r in ("sick", "a", "b", "beast", "victim")}})]
 
@@ -457,7 +504,7 @@ class Ask:
                     sid = _step_for(view, "ask", person=pid, fact=fact)
                     if sid and (_refused(view, sid) or not known_ready(view, sid)):
                         continue
-                    label = TOPIC[fact]
+                    label = TOPIC[fact].format(relic=relic_words(view, qid), place=deed_place(view, qid))
                     if fact == "ground" and k.get(qid, "beast"):
                         label = f"where the {k.get(k.get(k.get(qid, 'beast'), 'species'), 'name')} beds down"
                     if fact == "ground" and k.get(qid, "trouble") == "hunger":
@@ -478,6 +525,15 @@ class Ask:
             return not any(k.get(p, "heals") for p in k.of_kind("plant"))
         if fact == "plenty":
             return not any(k.get(t, "plenty") for t in k.of_kind("place"))
+        if fact == "whereabouts":
+            return not k.get(k.get(qid, "relic"), "where") and pid != k.get(qid, "giver")
+        if fact == "telling":
+            deed = k.get(qid, "deed")
+            people = view.known.get(pid, "people")
+            if people not in (k.get(deed, "a"), k.get(deed, "b")):
+                return False
+            side = "doer" if people == k.get(deed, "a") else "done to"
+            return not any(k.get(t, "side") == side for t in tellings.tellings_of(k, deed))
         return True
 
     def perform(self, game, choice: Choice) -> list[Beat]:
@@ -523,6 +579,8 @@ class Ask:
             return [beat]
         lore.teach(world, known, q, pid, fact, value)
         known.learn(qid, f"heard:{fact}", pid, said)
+        if fact == "telling":
+            return telling_beats(game.view(), f"telling:{value}:{pid}", teller)
         return [Beat("ask.told", {"teller": teller, "fact": fact, "what": name_of(game.view(), value), "key": f"{qid}:{fact}"})]
 
     def _who_knows(self, game, q, fact: str, pid: str) -> str:
@@ -697,8 +755,14 @@ class Give:
                     if k.get(of, "heals") == "fever":
                         out.append(Choice(("give", of, k.get(qid, "sick"), qid),
                                           f"Give the {k.get(item, 'name')} to the sick (1h)", "quest", 1.0, rank=0, glyph="♦"))
-            if kind == "theft" and k.get(qid, "house"):
-                pass
+            relic = k.get(qid, "relic")
+            if kind == "relic" and pid_here(view, k.get(qid, "giver")):
+                held = next((i for i in k.of_kind("item") if k.get(i, "holder") == "you" and k.get(i, "count")
+                             and k.get(i, "of") == relic), "")
+                if held:
+                    out.append(Choice(("give", relic, k.get(qid, "giver"), qid),
+                                      f"Give {relic_words(view, qid)} back to {name_of(view, k.get(qid, 'giver'))} (1h)",
+                                      "quest", 1.0, rank=0, glyph="♦"))
             sid = _step_for(view, "give", item="food")
             if kind == "theft" and sid and carried(view, "food") >= int(k.get(sid, "roles")["amount"]):
                 house = k.get(sid, "roles")["to"]
@@ -730,9 +794,13 @@ class Give:
         if str(of).startswith("meat:") and world.store.get(to, "want") == "meat":
             item, data["take"] = "meat", of
         do(game, "gave", data, item=item, to=to, town=tid)
-        if to.startswith("person:"):
+        if to.startswith("person:") and not str(of).startswith("relic:"):
             game.known.learn(to, "gift", True, Source("seen", world.hour))
+        if str(of).startswith("relic:"):
+            game.known.learn(of, "where", tid, Source("seen", world.hour))
         sync_pack(game)
+        if str(of).startswith("relic:"):
+            return [Beat("gave.relic", {"relic": relic_words(game.view(), qid), "whom": name_of(game.view(), to), "key": qid})]
         return [Beat("gave", {"what": "food" if of == "food" else name_of(game.view(), of),
                               "to": "granary" if to.startswith("place:") else "house" if to.startswith("house:")
                               else "sick" if data.get("cure") else "person",
@@ -774,8 +842,11 @@ class Persuade:
         beats = [Beat("roll", {"stat": s.stat, "degree": r.word})]
         if r.done:
             do(game, "persuaded", {"quest": qid, "meals": s.roles.get("meals", 0)},
-               **{k: v for k, v in s.roles.items() if k in ("person", "what", "to", "from", "a", "b")})
-            return beats + [Beat("persuaded", {"who": teller, "what": s.roles["what"]})]
+               **{k: v for k, v in s.roles.items() if k in ("person", "what", "to", "from", "a", "b", "deed", "relic")})
+            if s.roles["what"] == "return":
+                hand_over(game, s.roles["relic"], s.roles["from"])
+            return beats + [Beat("persuaded", {"who": teller, "what": s.roles["what"],
+                                               "relic": relic_words(game.view(), qid), "place": deed_place(game.view(), qid)})]
         if r.degree == 0:
             do(game, "closed", quest=qid, step=sid)
             return beats + [Beat("persuade.closed", {"who": teller})]
@@ -844,6 +915,100 @@ class Accuse:
                 if s.verb == "accuse":
                     do(game, "closed", quest=qid, step=s.id)
         return [Beat("accused", {"name": known.get(pid, "name"), "right": "yes" if right else "no"})]
+
+
+def pid_here(view: View, pid: str) -> bool:
+    return pid in faces(view)
+
+
+def hand_over(game, relic: str, at: str) -> str:
+    """The relic into your pack, from the hall that kept it."""
+    st = game.world.store
+    item = got(game, relic, 1, 0.0, False, str(st.get(relic, "name")))
+    game.known.learn(relic, "where", "you", Source("seen", game.world.hour))
+    game.known.learn(item, "found_at", at, Source("seen", game.world.hour))
+    return item
+
+
+@action
+class Take:
+    """Take a relic back from the hall that keeps it, unseen."""
+    name = "take"
+
+    def offer(self, view: View) -> list[Choice]:
+        k = view.known
+        tid = town_here(view)
+        out = []
+        for qid in known_quests(view):
+            for sid in known_steps(view, qid):
+                r = k.get(sid, "roles") or {}
+                if k.get(sid, "verb") == "take" and r.get("from") == tid and not _refused(view, sid) \
+                        and known_ready(view, sid):
+                    out.append(_rolled(("take", sid), cap(words(view, sid)), k.get(sid, "stat"), k.get(sid, "dc"), view,
+                                       k.get(sid, "hours"), "✋"))
+        return out
+
+    def perform(self, game, choice: Choice) -> list[Beat]:
+        world, known = game.world, game.known
+        sid = choice.key[1]
+        qid = known.get(sid, "quest")
+        q = world.quests[qid]
+        s = q.steps[sid]
+        game.apply_hours(s.hours)
+        if relic_place_of(world, s.roles["relic"]) != s.roles["from"]:
+            return [Beat("take.gone", {"relic": relic_words(game.view(), qid)})]
+        r = roll(game.rng("take"), s.stat, game.stats[s.stat], 0, s.dc)
+        beats = [Beat("roll", {"stat": s.stat, "degree": r.word})]
+        if r.done:
+            hand_over(game, s.roles["relic"], s.roles["from"])
+            do(game, "took relic", {"quest": qid}, relic=s.roles["relic"], to=s.roles["from"])
+            return beats + [Beat("took relic", {"relic": relic_words(game.view(), qid)})]
+        do(game, "caught", {"quest": qid}, relic=s.roles["relic"], to=s.roles["from"])
+        if r.degree == 0:
+            do(game, "closed", quest=qid, step=sid)
+            return beats + [Beat("caught", {"how": "badly"})] + hurt(game, 3, "the guards of the hall")
+        known.learn(sid, "refused", int(world.hour // 24), Source("seen", world.hour))
+        return beats + [Beat("caught", {"how": "seen"})]
+
+
+@action
+class Carve:
+    """Cut a stone of mourning where the wrong was done, telling it as both sides tell it."""
+    name = "carve"
+
+    def offer(self, view: View) -> list[Choice]:
+        k = view.known
+        out = []
+        for qid in known_quests(view):
+            for sid in known_steps(view, qid):
+                r = k.get(sid, "roles") or {}
+                at = r.get("at")
+                if k.get(sid, "verb") != "carve" or not at or (k.get(at, "x"), k.get(at, "y")) != view.here \
+                        or _refused(view, sid) or not known_ready(view, sid):
+                    continue
+                out.append(_rolled(("carve", sid), cap(words(view, sid)), k.get(sid, "stat"), k.get(sid, "dc"), view,
+                                   k.get(sid, "hours"), "✎"))
+        return out
+
+    def perform(self, game, choice: Choice) -> list[Beat]:
+        world, known = game.world, game.known
+        sid = choice.key[1]
+        qid = known.get(sid, "quest")
+        q = world.quests[qid]
+        s = q.steps[sid]
+        game.apply_hours(s.hours)
+        if not ready(world, known, q, s, q.closed):
+            return [Beat("carve.early", {})]
+        r = roll(game.rng("carve"), s.stat, game.stats[s.stat], 0, s.dc)
+        beats = [Beat("roll", {"stat": s.stat, "degree": r.word})]
+        if r.done:
+            do(game, "carved", {"quest": qid}, deed=s.roles["deed"], at=s.roles["at"])
+            return beats + [Beat("carved", {"place": deed_place(game.view(), qid)})]
+        if r.degree == 0:
+            do(game, "closed", quest=qid, step=sid)
+            return beats + [Beat("carve.spoiled", {})]
+        known.learn(sid, "refused", int(world.hour // 24), Source("seen", world.hour))
+        return beats + [Beat("carve.failed", {})]
 
 
 # ------------------------------------------------------------------------------------------ after every choice

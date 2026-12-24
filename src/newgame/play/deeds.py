@@ -91,7 +91,31 @@ def _gave(world, e: Event) -> None:
     elif e.data.get("cure"):
         sick = [int(j) for j in (sim.row[p] for p in e.data["sick"])]
         sim.cure(sick, t)
+    if str(item).startswith("relic:"):
+        st = world.store
+        st.put(item, at=e.roles["town"], lost=False)
+        sim.event("relic home", "you", whom=item, town=t, witnesses=sim.present(t)[:20])
+        _warm(world, st.get(item, "made_by"), t, D.RELIC_WARMTH)
     world.deeds.append(e)
+
+
+def _warm(world, people: str, t: int, by: float) -> None:
+    """Folk of a people think better of you for a deed done for them all."""
+    sim, st = world.sim, world.store
+    for j in range(len(sim.ids)):
+        if sim.alive[j] and st.get(sim.ids[j], "people") == people:
+            sim.opinion[j]["you"] = sim.opinion[j].get("you", 0) + (by if sim.home[j] == t else by / 2)
+
+
+def mend(world, a: str, b: str, by: float) -> None:
+    """Two peoples think better of each other: in the store's record and in the living sim."""
+    st, sim = world.store, world.sim
+    for x, y in ((a, b), (b, a)):
+        st.set(x, f"feels:{y}", min(1.0, st.get(x, f"feels:{y}", 0.0) + by))
+    if a in sim.peoples and b in sim.peoples:
+        i, j = sim.peoples.index(a), sim.peoples.index(b)
+        sim.feel[i, j] = st.get(a, f"feels:{b}")
+        sim.feel[j, i] = st.get(b, f"feels:{a}")
 
 
 @effect("persuaded")
@@ -104,6 +128,46 @@ def _persuaded(world, e: Event) -> None:
         sim.call_healer(sim.row[e.roles["person"]], t)
     elif what in ("peace", "judge"):
         sim.reconcile(e.roles["a"], e.roles["b"], t, by="you" if what == "peace" else e.roles["person"])
+    elif what == "amends":
+        st = world.store
+        d = e.roles["deed"]
+        mend(world, st.get(d, "a"), st.get(d, "b"), D.AMENDS)
+        sim.event("amends made", e.roles["person"], whom=st.get(d, "b"), town=t, witnesses=sim.present(t)[:20])
+        _warm(world, st.get(d, "b"), t, D.RELIC_WARMTH)
+    elif what == "return":
+        world.store.put(e.roles["relic"], at="", lost=False)
+    world.deeds.append(e)
+
+
+@effect("carved")
+def _carved(world, e: Event) -> None:
+    st, sim = world.store, world.sim
+    d = e.roles["deed"]
+    a, b = st.get(d, "a"), st.get(d, "b")
+    mend(world, a, b, D.AMENDS)
+    at = e.roles["at"]
+    stone = st.new("place", type="stone", x=st.get(at, "x"), y=st.get(at, "y"), seen_by=st.get(at, "seen_by"),
+                   size=0, height=st.get(at, "height"), deed=d, by="you")
+    st.set(at, "mourned", stone)
+    near = min(sim.towns, key=lambda x: (st.get(x, "x") - st.get(at, "x")) ** 2 + (st.get(x, "y") - st.get(at, "y")) ** 2)
+    sim.event("stone of mourning", "you", whom=b, town=sim.town_of[near], witnesses=sim.present(sim.town_of[near])[:12])
+    _warm(world, b, sim.town_of[near], D.RELIC_WARMTH)
+    world.deeds.append(e)
+
+
+@effect("took relic")
+def _took_relic(world, e: Event) -> None:
+    world.store.put(e.roles["relic"], at="", lost=False)
+    world.deeds.append(e)
+
+
+@effect("caught")
+def _caught(world, e: Event) -> None:
+    sim = world.sim
+    t = sim.town_of[e.roles["to"]]
+    for j in sim.present(t)[:20]:
+        sim.opinion[j]["you"] = sim.opinion[j].get("you", 0) - 25
+    sim.event("stranger caught stealing", "you", whom=e.roles["relic"], town=t, witnesses=sim.present(t)[:20])
     world.deeds.append(e)
 
 

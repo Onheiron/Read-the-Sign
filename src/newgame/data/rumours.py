@@ -29,8 +29,12 @@ NEWS = {
     "judged": (4, "", ""),
     "made peace": (3, "", ""),
     "showed the herd": (2, "", ""),
+    "relic home": (5, "", ""),
+    "amends made": (5, "", ""),
+    "stone of mourning": (4, "", ""),
+    "stranger caught stealing": (4, "", ""),
 }
-NEGATIVE = ("theft", "quarrel", "fight")      # verbs that make the listeners think worse of who did it
+NEGATIVE = ("theft", "quarrel", "fight", "stranger caught stealing")      # verbs that make the listeners think worse of who did it
 
 GROW = 0.3          # a count grows when told on (after the first mouth)
 VAGUE = 0.06        # a name is forgotten: "someone"
