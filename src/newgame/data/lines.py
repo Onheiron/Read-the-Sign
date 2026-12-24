@@ -370,8 +370,10 @@ rules(
                         "Someone outside it might get them to talk."),)),
     ({"kind": "relic"}, (("#teller.cap# tells you of #relic#, that was theirs and is theirs no longer. "
                          "If it came home, the old ones could die easy. Will you find it?"),)),
-    ({"kind": "wrong"}, (("#teller.cap# has told you what the #doers# did at #place#. Nobody of the #doers# has ever owned it. "
-                         "Will you make them hear it?"),)),
+    ({"kind": "wrong"}, (("Nobody of the #doers# has ever owned what was done at #place#, #teller# says. "
+                         "Will you make them hear it?"),
+                        ("It is not forgotten here, #teller# says, and the #doers# have never once said it was wrong. "
+                         "Someone should make them hear it."))),
 )
 
 concept("seek", "name", "where", "place")
@@ -528,10 +530,10 @@ rules(
     ({"verb": "left"}, ("#teller# says #place# was left empty #ago#.",)),
     ({"verb": "left", "side": "doer"}, ("#teller# says #place# was left #ago#, after #cause#; its folk came away to the other towns.",)),
     ({"verb": "peace"}, ("#teller# says the #a# and the #b# made peace #ago#, and set up a stone to swear it on.",)),
-    ({"verb": "peace", "side": "doer"}, ("#teller# says #ago# #leader# of the #a# and #whom# of the #b# made peace, and swore it on a stone.",)),
+    ({"verb": "peace", "side": "doer"}, ("#teller# says that #ago#, #leader# of the #a# and #whom# of the #b# made peace, and swore it on a stone.",)),
     ({"verb": "wed"}, ("#teller# says a daughter of the #a# was wed to a son of the #b# #ago#, to bind a peace.",)),
     ({"verb": "refused"}, ("#teller# says the #a# refused the #b# a bride #ago#.",)),
-    ({"verb": "refused", "side": "doer"}, ("#teller# says #ago# the #b# asked for a bride of theirs, and #leader# said no: she was promised elsewhere.",)),
+    ({"verb": "refused", "side": "doer"}, ("#teller# says that #ago#, the #b# asked for a bride of theirs, and #leader# said no: she was promised elsewhere.",)),
     ({"verb": "refused", "side": "done to"}, ("#teller# says the #a# promised them a bride #ago# and then gave her to another. It is not forgotten.",)),
     ({"verb": "repulsed"}, ("#teller# says the #a# came against #place# #ago# and were driven off.",)),
     ({"verb": "repulsed", "side": "doer"}, ("#teller# speaks of a raid on #place# #ago# that went badly; #dead# of theirs did not come home.",)),
@@ -542,8 +544,12 @@ rules(
                                         "#ago.cap#, #teller# says, #leader# led the #a# into #place#, #why#.")),
     ({"verb": "took", "side": "done to"}, ("#teller#'s face darkens. #ago.cap# the #a# took #place# from them, #why#. #dead# of theirs were killed; #whom# fell defending it.",
                                            "#teller# says it as if it were yesterday: #ago# the #a# came, #why#, and took #place#. #dead# died.")),
+    ({"verb": "took", "side": "doer", "dead": "none"}, ("#teller# says the #a# took #place# #ago#, #why#. #leader# led them, and not one of theirs fell.",)),
+    ({"verb": "took", "side": "done to", "dead": "none"}, ("#teller#'s face darkens. #ago.cap# the #a# took #place# from them, #why#, and they could do nothing.",)),
+    ({"verb": "repulsed", "side": "doer", "dead": "none"}, ("#teller# speaks of a raid on #place# #ago# that came to nothing.",)),
+    ({"verb": "burned", "side": "done to", "dead": "none"}, ("#teller# goes quiet, then says it: #ago# the #a# came and burned #place#, #why#. They got out with their lives and little else.",)),
     ({"verb": "burned"}, ("#teller# says #place# was burned by the #a# #ago#; the #b# lived there.",)),
-    ({"verb": "burned", "side": "doer"}, ("#teller# says #ago# the #a# burned #place#, #why#. #leader# led them.",)),
+    ({"verb": "burned", "side": "doer"}, ("#teller# says that #ago#, the #a# burned #place#, #why#. #leader# led them.",)),
     ({"verb": "burned", "side": "done to"}, ("#teller# goes quiet, then says it: #ago# the #a# came and burned #place#, #why#. #dead# died in the fire.",
                                              "#teller# tells it slowly. #ago.cap# the #a# came by night to #place#, #why#, and burned it. #dead# died. #whom# was the last to fall.")),
 )
@@ -574,8 +580,10 @@ rules(
     "carving.gist",
     ({}, ("You make out only the gist: something the #people# did, long ago.",)),
     ({"verb": ("burned", "took")}, ("You make out the gist: it tells of a victory of the #people#, at #place#.",)),
+    ({"verb": ("burned", "took"), "place": ""}, ("You make out the gist: it tells of a victory of the #people#, over a town.",)),
     ({"verb": ("peace", "wed")}, ("You make out the gist: a peace, sworn here by the #people# and another people.",)),
     ({"verb": ("came", "founded", "rebuilt")}, ("You make out the gist: the founding of #place#, by the #people#.",)),
+    ({"verb": ("came", "founded", "rebuilt"), "place": ""}, ("You make out the gist: the founding of a town, by the #people#.",)),
 )
 
 concept("gave.relic", "relic", "whom")

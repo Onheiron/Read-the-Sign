@@ -179,3 +179,80 @@ def test_the_same_seed_makes_the_same_world_in_any_process():
         env = {**os.environ, "PYTHONHASHSEED": h, "PYTHONPATH": "src"}
         out.add(subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True).stdout)
     assert len(out) == 1
+
+
+def _past_quest(kind: str):
+    from newgame.story.quest import build, reach_from
+    from newgame.story.troubles import find
+    from newgame.story.validate import problems
+    for seed in (5, 302, 4817, 9040, 15121, 31337, 4242, 777, 2024, 8080):
+        g = Game(seed)
+        for tr in find(g.world.sim):
+            if tr.kind == kind:
+                q = build(g.world, g.known, tr, "quest:0")
+                if q is not None and not problems(g.world, g.known, q, reach_from(g.world)):
+                    return g, q
+    pytest.skip(f"no {kind} quest on these sites")
+
+
+def _given(g, q):
+    from newgame.core.known import Source
+    from newgame.play import quest as Q
+    from newgame.play.deeds import do
+    do(g, "quest given", {"quest": q}, quest=q.id)
+    said = Source("told", g.world.hour, by=q.giver)
+    for attr, value in (("kind", "quest"), ("trouble", q.kind), ("town", q.town), ("giver", q.giver),
+                        ("status", "open"), ("given", g.world.hour), *((r, e) for r, e in q.trouble.roles.items())):
+        g.known.learn(q.id, attr, value, said)
+    Q.reveal(g, q.id, list(q.ways.values()), said)
+
+
+def test_an_old_wrong_is_heard_from_both_sides_and_mended():
+    from newgame.play import quest as Q
+    from newgame.play.deeds import do
+    from newgame.story import lore, tellings
+    from newgame.story.progress import step_done
+    g, q = _past_quest("wrong")
+    _given(g, q)
+    deed = q.trouble.roles["deed"]
+    for s in q.steps.values():
+        if s.verb == "ask" and s.roles["fact"] == "telling":
+            value = lore.answer(g.world, q, s.roles["person"], s.roles["fact"])
+            assert value == deed, s.roles
+            lore.teach(g.world, g.known, q, s.roles["person"], "telling", value)
+            assert step_done(g.world, g.known, q, s)
+    assert tellings.both_sides(g.known, deed)
+    elder = q.trouble.roles["doer_elder"]
+    st = g.world.store
+    st.set("you", "x", st.get(q.town, "x"))
+    st.set("you", "y", st.get(q.town, "y"))
+    g.look()
+    do(g, "persuaded", {"quest": q.id}, person=elder, what="amends", to=q.town, deed=deed)
+    Q.update(g)
+    assert q.status == "mended"
+    assert st.get(st.get(deed, "b"), f"feels:{st.get(deed, 'a')}") > -0.6
+
+
+def test_a_relic_is_found_and_brought_home():
+    from newgame.play import quest as Q
+    from newgame.play.deeds import do
+    from newgame.story import lore
+    from newgame.story.truth import relic_place
+    g, q = _past_quest("relic")
+    _given(g, q)
+    relic = q.trouble.roles["relic"]
+    where = relic_place(g.world, relic)
+    asks = [s for s in q.steps.values() if s.verb == "ask" and s.roles["fact"] == "whereabouts"]
+    assert asks
+    for s in asks:
+        assert lore.answer(g.world, q, s.roles["person"], "whereabouts") == where
+    Q.hand_over(g, relic, where)
+    assert relic_place(g.world, relic) == "you"
+    st = g.world.store
+    st.set("you", "x", st.get(q.town, "x"))
+    st.set("you", "y", st.get(q.town, "y"))
+    g.look()
+    do(g, "gave", {"quest": q.id, "count": 1}, item=relic, to=q.giver, town=q.town)
+    Q.update(g)
+    assert relic_place(g.world, relic) == q.town
+    assert q.status == "mended"

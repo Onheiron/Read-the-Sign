@@ -37,17 +37,17 @@ FACT_CAST = {"cure": ("cure",), "plenty": ("donor",), "ground": ("beast", "game"
 def answer(world, q: Quest, pid: str, fact: str) -> object | None:
     """What this person truly knows of it (None: nothing)."""
     st, sim = world.store, world.sim
+    if fact == "whereabouts":
+        return where_known_by(world, pid, q.trouble.roles["relic"]) or None
+    if fact == "telling":
+        d = q.trouble.roles["deed"]
+        return d if tellings.knows(world, pid, d) else None
     if fact in D.KNOWERS:
         asked = [s.roles["about"] for s in q.steps.values() if s.verb == "ask" and s.roles["fact"] == fact]
         for a in dict.fromkeys(asked + [q.cast.get(c) for c in FACT_CAST[fact] if q.cast.get(c)]):
             if knows(world, pid, fact, a):
                 return a
         return None
-    if fact == "whereabouts":
-        return where_known_by(world, pid, q.trouble.roles["relic"]) or None
-    if fact == "telling":
-        d = q.trouble.roles["deed"]
-        return d if tellings.knows(world, pid, d) else None
     if fact == "side":
         return q.trouble.roles["b" if pid == q.trouble.roles["a"] else "a"] if pid in (q.trouble.roles["a"],
                                                                                     q.trouble.roles["b"]) else None

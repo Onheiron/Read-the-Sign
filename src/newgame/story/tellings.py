@@ -155,6 +155,9 @@ def learn(world, known: Known, t: dict[str, object], by: str, src: Source) -> st
     for p in (t["a"], t["b"]):
         if p and not known.get(p, "name"):
             known.learn(p, "name", st.get(p, "name"), src)
+    frm = t.get("frm")
+    if frm and not known.get(frm, "name"):          # the town they came out of: by name, not where it lies
+        known.learn(frm, "name", st.get(frm, "name"), src)
     at = t["at"]
     if at and st.get(at, "type") == "ruin":
         known.learn(at, "name", t["place"] if t["side"] != "done to" or not st.get(deed, "old_name") else st.get(at, "name"),

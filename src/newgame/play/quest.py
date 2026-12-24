@@ -40,6 +40,9 @@ TOPIC = {
 }
 
 
+HOPELESS_HOURS = 24 * 6     # someone who told you nothing can be done is not asked again this soon
+
+
 # ------------------------------------------------------------------------------------------ helpers
 def known_quests(view: View, status: str = "open") -> list[str]:
     k = view.known
@@ -359,6 +362,9 @@ class AskTrouble:
             asked = view.known.get(pid, "asked")
             if asked is not None and view.hour - asked < 24:
                 continue
+            hopeless = view.known.get(pid, "hopeless")
+            if hopeless is not None and view.hour - hopeless < HOPELESS_HOURS:
+                continue
             out.append(Choice(("trouble", pid), f"Ask {name_of(view, pid)} what troubles the folk here (1h)", "folk", 1.0,
                               rank=10 + i, glyph="?"))
         return out
@@ -392,12 +398,15 @@ class AskTrouble:
     def _give(self, game, pid: str, tr) -> list[Beat]:
         world, known = game.world, game.known
         qid = f"quest:{len(world.quests)}"
-        said = Source("told", world.hour, by=pid)
+        said = Source("told", world.hour, by=pid, sure=False)
+        story: list[Beat] = []
         if tr.kind == "wrong":
-            tellings.learn(world, known, tellings.telling(world, pid, tr.roles["deed"]), pid, said)
+            tid = tellings.learn(world, known, tellings.telling(world, pid, tr.roles["deed"]), pid, said)
+            story = telling_beats(game.view(), tid, name_of(game.view(), pid))
         q = build(world, known, tr, qid)
         if q is None or problems(world, known, q, reach_from(world)):
-            return [Beat("trouble.hopeless", {"teller": name_of(game.view(), pid), "kind": tr.kind})]
+            known.learn(pid, "hopeless", world.hour, said)
+            return story + [Beat("trouble.hopeless", {"teller": name_of(game.view(), pid), "kind": tr.kind})]
         do(game, "quest given", {"quest": q}, quest=qid)
         said = Source("told", world.hour, by=pid)
         for attr, value in (("kind", "quest"), ("trouble", tr.kind), ("town", tr.town), ("giver", pid), ("status", "open"),
@@ -420,7 +429,7 @@ class AskTrouble:
             extra = {"relic": relic_words(game.view(), qid)}
         if tr.kind == "wrong":
             extra = {"place": deed_place(game.view(), qid), "doers": str(known.get(world.store.get(tr.roles["deed"], "a"), "name"))}
-        return [Beat("quest.given", {"teller": name_of(game.view(), pid), "kind": tr.kind, "key": qid, **extra,
+        return story + [Beat("quest.given", {"teller": name_of(game.view(), pid), "kind": tr.kind, "key": qid, **extra,
                                      **{r: name_of(game.view(), e) for r, e in tr.roles.items()
                                         if r in ("sick", "a", "b", "beast", "victim")}})]
 

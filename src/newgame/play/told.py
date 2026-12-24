@@ -54,11 +54,12 @@ def _ago(k, tid: str) -> str:
         return f"in the {_nth(int(k.get(tid, 'year') or 1))} year of the {name}"
     g = round(int(k.get(tid, "ago") or 0) / T.GEN)
     return {"saw": "in their own youth", "parents": "when their parents were young", "grandparents": "in their grandparents' day",
-            "generations": f"{_count(g)} generations ago", "long": "long ago, before anyone's grandmother's grandmother"}[str(w)]
+            "generations": f"{_count(g)} generations ago",
+            "long": f"{_count(g)} generations ago" if g <= 10 else "long ago, in the first days"}[str(w)]
 
 
 def _count(n: int) -> str:
-    return ("one", "two", "three", "four", "five", "six")[min(max(n, 1), 6) - 1]
+    return ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")[min(max(n, 1), 10) - 1]
 
 
 def _nth(n: int) -> str:
